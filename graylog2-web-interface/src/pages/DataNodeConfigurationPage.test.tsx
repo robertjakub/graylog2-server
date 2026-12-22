@@ -652,6 +652,13 @@ describe('DataNodeConfigurationPage', () => {
         expect(input).toHaveValue(85);
         await userEvent.click(screen.getByRole('button', { name: 'Stop allocating shards at unit: % disk used' }));
         await userEvent.click(await screen.findByRole('menuitem', { name: unitLabel }));
+        // Wait for the dropdown to finish closing and restoring focus to its trigger button,
+        // so that doesn't race with the interactions on the input below (userEvent types into
+        // the active element).
+        await waitFor(() => expect(screen.queryByRole('menuitem', { name: unitLabel })).not.toBeInTheDocument());
+        await waitFor(() =>
+          expect(screen.getByRole('button', { name: `Stop allocating shards at unit: ${unitLabel}` })).toHaveFocus(),
+        );
         await userEvent.clear(input);
         expect(screen.getByRole('button', { name: `Stop allocating shards at unit: ${unitLabel}` })).toHaveTextContent(
           unitLabel,
@@ -676,15 +683,25 @@ describe('DataNodeConfigurationPage', () => {
       await screen.findByRole('spinbutton', { name: 'Stop allocating shards at (% disk used)' });
       await userEvent.click(screen.getByRole('button', { name: 'Stop allocating shards at unit: % disk used' }));
       await userEvent.click(await screen.findByRole('menuitem', { name: 'Ratio (0–1)' }));
+      // The dropdown restores focus to its trigger button when it finishes closing, which can
+      // happen a moment after the menu items are already gone. userEvent types into the active
+      // element, so wait for that focus change to settle; otherwise it races with the typing.
+      await waitFor(() => expect(screen.queryByRole('menuitem', { name: 'Ratio (0–1)' })).not.toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: 'Stop allocating shards at unit: Ratio (0–1)' })).toHaveFocus(),
+      );
       const input = screen.getByRole('spinbutton', { name: 'Stop allocating shards at (Ratio (0–1))' });
       expect(input).toHaveValue(null);
       expect(input).toHaveAttribute('min', '0');
       expect(input).toHaveAttribute('max', '1');
       await userEvent.type(input, '0.85');
       await userEvent.click(getApplyButton());
-      await waitFor(() => expect(getApplyButton()).toBeDisabled());
-      expect(update).toHaveBeenCalledWith({ [lowWatermarkName]: '0.85' }, null);
-      expect(screen.getByRole('spinbutton', { name: 'Stop allocating shards at (Ratio (0–1))' })).toHaveValue(0.85);
+      // Wait for the actual save request instead of the disabled Apply button: the button is
+      // disabled as soon as `isSubmitting` becomes true, which happens before the update call.
+      await waitFor(() => expect(update).toHaveBeenCalledWith({ [lowWatermarkName]: '0.85' }, null));
+      await waitFor(() =>
+        expect(screen.getByRole('spinbutton', { name: 'Stop allocating shards at (Ratio (0–1))' })).toHaveValue(0.85),
+      );
     });
 
     it('loads saved ratios without changing them and saves only edited fields', async () => {

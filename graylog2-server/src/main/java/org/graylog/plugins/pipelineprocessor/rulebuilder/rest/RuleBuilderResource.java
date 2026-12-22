@@ -159,8 +159,14 @@ public class RuleBuilderResource extends RestResource implements PluginRestResou
     public RuleBuilderSimulatorResponse simulate(@Parameter(name = "rule", required = true) @NotNull SimulateRuleBuilderRequest simulateRuleBuilderRequest) {
         Message message = ruleSimulator.createMessage(simulateRuleBuilderRequest.message());
 
+        final String conditionsSource;
+        try {
+            conditionsSource = ruleBuilderParser.generateSimulatorRuleSourceEvaluatingConditions(simulateRuleBuilderRequest.ruleBuilderDto().ruleBuilder());
+        } catch (IllegalArgumentException e) {
+            throw new BadRequestException(e.getMessage(), e);
+        }
         RuleSource ruleSourceConditions = RuleSource.builder()
-                .source(ruleBuilderParser.generateSimulatorRuleSourceEvaluatingConditions(simulateRuleBuilderRequest.ruleBuilderDto().ruleBuilder()))
+                .source(conditionsSource)
                 .build();
         final Rule rule1 = pipelineRuleService.parseRuleOrThrow(ruleSourceConditions.id(), ruleSourceConditions.source(), true);
         final Message conditionResult = ruleSimulator.simulate(rule1, message);
@@ -176,12 +182,18 @@ public class RuleBuilderResource extends RestResource implements PluginRestResou
     private RuleSource toRuleSource(RuleBuilderDto ruleBuilderDto, boolean generateSimulatorFields) {
         final RuleBuilder ruleBuilder = (generateSimulatorFields) ? ruleBuilderDto.ruleBuilder() :
                 ruleBuilderDto.ruleBuilder().normalize();
+        final String source;
+        try {
+            source = ruleBuilderParser.generateRuleSource(ruleBuilderDto.title(), ruleBuilder, generateSimulatorFields);
+        } catch (IllegalArgumentException e) {
+            throw new BadRequestException(e.getMessage(), e);
+        }
         return RuleSource.builder()
                 .scope(DefaultEntityScope.NAME)
                 .title(ruleBuilderDto.title())
                 .description(ruleBuilderDto.description())
                 .ruleBuilder(ruleBuilderParser.generateTitles(ruleBuilder))
-                .source(ruleBuilderParser.generateRuleSource(ruleBuilderDto.title(), ruleBuilder, generateSimulatorFields))
+                .source(source)
                 .simulatorMessage(ruleBuilderDto.simulatorMessage())
                 .build();
     }

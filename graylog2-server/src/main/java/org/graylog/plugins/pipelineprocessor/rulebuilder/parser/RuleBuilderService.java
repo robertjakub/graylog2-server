@@ -20,6 +20,7 @@ import com.swrve.ratelimitedlogger.RateLimitedLog;
 import freemarker.cache.StringTemplateLoader;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
+import org.apache.commons.text.StringEscapeUtils;
 import org.graylog.plugins.pipelineprocessor.rulebuilder.RuleBuilder;
 import org.graylog.plugins.pipelineprocessor.rulebuilder.RuleBuilderStep;
 import org.graylog2.bindings.providers.SecureFreemarkerConfigProvider;
@@ -68,7 +69,9 @@ public class RuleBuilderService {
     }
 
     public String generateRuleSource(String title, RuleBuilder ruleBuilder, boolean generateSimulatorFields) {
-        final String rule = String.format(Locale.ROOT, RULE_TEMPLATE, title,
+        // The title becomes the rule name string literal. Escape it, so it cannot end the literal early. Escaping also
+        // makes the parsed rule name equal to the title.
+        final String rule = String.format(Locale.ROOT, RULE_TEMPLATE, StringEscapeUtils.escapeJava(title),
                 conditionParser.generate(ruleBuilder.conditions(), ruleBuilder.operator(), 1),
                 actionParser.generate(ruleBuilder.actions(), generateSimulatorFields));
         log.debug(rule);

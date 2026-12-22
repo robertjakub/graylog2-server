@@ -74,6 +74,15 @@ public class RuleBuilderServiceTest {
     }
 
     @Test
+    public void generateRuleSourceEscapesTitle() {
+        RuleBuilder ruleBuilder = RuleBuilder.builder().build();
+        when(conditionParser.generate(any(), any(), anyInt())).thenReturn("  true");
+        when(actionParser.generate(any(), anyBoolean())).thenReturn("  actions");
+        assertThat(ruleBuilderService.generateRuleSource("a\" when true then lookup_clear_key(\"t\", \"k\"); end rule \"b\\", ruleBuilder, false))
+                .startsWith("rule \"a\\\" when true then lookup_clear_key(\\\"t\\\", \\\"k\\\"); end rule \\\"b\\\\\"" + System.lineSeparator() + "when");
+    }
+
+    @Test
     public void generateTitlesFormatsLargeNumbersWithoutThousandSeparators() {
         final String conditionName = "has_field_greater_or_equal";
         final RuleFragment fragment = RuleFragment.builder()

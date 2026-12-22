@@ -18,6 +18,7 @@ package org.graylog.plugins.pipelineprocessor.rulebuilder.parser;
 
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
+import org.apache.commons.lang3.StringUtils;
 import org.graylog.plugins.pipelineprocessor.ast.functions.FunctionDescriptor;
 import org.graylog.plugins.pipelineprocessor.rulebuilder.RuleBuilderRegistry;
 import org.graylog.plugins.pipelineprocessor.rulebuilder.RuleBuilderStep;
@@ -57,6 +58,9 @@ public class ActionParser {
         }
 
         FunctionDescriptor<?> function = ruleFragment.descriptor();
+        if (StringUtils.isNotEmpty(step.outputvariable())) {
+            ParserUtil.requireIdentifier(step.outputvariable(), "output variable");
+        }
 
         String syntax = "  ";
         if (Objects.nonNull(step.outputvariable()) && ruleFragment.isFunction()) { // only set output variables to result of functions

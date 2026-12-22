@@ -27,6 +27,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -222,6 +223,116 @@ public class ParserUtilTest {
         when(step.parameters()).thenReturn(params);
         assertThat(ParserUtil.generateForFragment(step, configuration))
                 .isEqualTo("( has_field(\"bytes\") && to_long($message.\"bytes\") <= 10000 )");
+    }
+
+    // Rule code injection
+
+    @Test
+    public void addFunctionParameterRejectsVariableReferenceThatIsNotAnIdentifier() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("function1")
+                .parameters(Map.of("foo", "$x); lookup_clear_key(\"table\", \"key\"); let y = (1")).build();
+        final ParameterDescriptor descriptor = string("foo").build();
+
+        assertThatThrownBy(() -> ParserUtil.addFunctionParameter(descriptor, step))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("variable reference");
+    }
+
+    @Test
+    public void addFunctionParameterRejectsNonScalarValues() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("function1")
+                .parameters(Map.of("foo", Map.of("a); lookup_clear_key(\"table\", \"key\"", "b"))).build();
+        final ParameterDescriptor descriptor = string("foo").build();
+
+        assertThatThrownBy(() -> ParserUtil.addFunctionParameter(descriptor, step))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unsupported value type");
+    }
+
+    @Test
+    public void addFunctionParameterAcceptsBooleanAndDecimalValues() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("function1")
+                .parameters(Map.of("foo", true, "bar", 1.5)).build();
+
+        assertThat(ParserUtil.addFunctionParameter(string("foo").build(), step)).isEqualTo("    foo : true");
+        assertThat(ParserUtil.addFunctionParameter(string("bar").build(), step)).isEqualTo("    bar : 1.5");
+    }
+
+    @Test
+    public void generateForFragmentRejectsUnescapedDoubleQuote() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("test_fragment1")
+                .parameters(Map.of("field", "x\"; lookup_clear_key(\"table\", \"key\"); let y = \"")).build();
+
+        assertThatThrownBy(() -> ParserUtil.generateForFragment(step, configuration))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("unescaped double quote");
+    }
+
+    @Test
+    public void generateForFragmentRejectsVariableReferenceThatIsNotAnIdentifier() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("test_fragment1")
+                .parameters(Map.of("field", "$x; lookup_clear_key(\"table\", \"key\")")).build();
+
+        assertThatThrownBy(() -> ParserUtil.generateForFragment(step, configuration))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("variable reference");
+    }
+
+    @Test
+    public void generateForFragmentRejectsNonScalarValues() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("test_fragment1")
+                .parameters(Map.of("field", List.of("a"))).build();
+
+        assertThatThrownBy(() -> ParserUtil.generateForFragment(step, configuration))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unsupported value type");
+    }
+
+    @Test
+    public void generateForFragmentKeepsValidEscapeSequencesUnchanged() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("test_fragment1")
+                .parameters(Map.of("field", "a\\\\d\\\"b\\u00e4")).build();
+
+        assertThat(ParserUtil.generateForFragment(step, configuration))
+                .isEqualTo("let gl2_fragmentvar_v1 = $message.\"a\\\\d\\\"b\\u00e4\";");
+    }
+
+    @Test
+    public void generateForFragmentAcceptsVariableReference() {
+        final RuleBuilderStep step = RuleBuilderStep.builder().function("test_fragment1")
+                .parameters(Map.of("field", "$output_1")).build();
+
+        assertThat(ParserUtil.generateForFragment(step, configuration))
+                .isEqualTo("let gl2_fragmentvar_v1 = $message.output_1;");
+    }
+
+    @Test
+    public void isValidStringLiteralContent() {
+        assertThat(ParserUtil.isValidStringLiteralContent("")).isTrue();
+        assertThat(ParserUtil.isValidStringLiteralContent("plain text\nwith newline")).isTrue();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\b\\t\\n\\f\\r\\\"\\'\\\\")).isTrue();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\0\\12\\377\\777")).isTrue();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\u00e4\\uABCD")).isTrue();
+
+        assertThat(ParserUtil.isValidStringLiteralContent("\"")).isFalse();
+        assertThat(ParserUtil.isValidStringLiteralContent("a\\")).isFalse();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\d")).isFalse();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\u12")).isFalse();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\u12G4")).isFalse();
+        assertThat(ParserUtil.isValidStringLiteralContent("\\\\\"")).isFalse();
+    }
+
+    @Test
+    public void requireIdentifier() {
+        assertThat(ParserUtil.requireIdentifier("output_1", "variable")).isEqualTo("output_1");
+        assertThat(ParserUtil.requireIdentifier("_x", "variable")).isEqualTo("_x");
+
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier("1x", "variable")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier("x y", "variable")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier("`x`", "variable")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier("x\"", "variable")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier("", "variable")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> ParserUtil.requireIdentifier(null, "variable")).isInstanceOf(IllegalArgumentException.class);
     }
 
 }

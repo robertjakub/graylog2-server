@@ -17,10 +17,11 @@
 import * as React from 'react';
 
 import { FormikFormGroup } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const EmailFormGroup = () => (
   <FormikFormGroup
-    label="E-Mail Address"
+    label={translate('E-Mail Address')}
     name="email"
     maxLength={254}
     type="email"

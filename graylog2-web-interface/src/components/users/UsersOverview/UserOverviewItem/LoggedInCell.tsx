@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import type UserOverview from 'logic/users/UserOverview';
 import { OverlayTrigger, RelativeTime, StatusIcon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type Props = {
   lastActivity: UserOverview['lastActivity'];
@@ -45,7 +46,7 @@ const LoggedInCell = ({ lastActivity, sessionActive, clientAddress }: Props) => 
             <div>Client address: {clientAddress ?? '-'}</div>
           </>
         ) : (
-          <>Not logged in</>
+          <>{translate('Not logged in')}</>
         )
       }
       rootClose>

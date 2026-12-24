@@ -27,6 +27,7 @@ import { FormikFormGroup, Select, InputList, TimezoneSelect } from 'components/c
 import { Alert, Button, ButtonToolbar, Row, Col, Input } from 'components/bootstrap';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import type { WizardFormValues } from './BackendWizardContext';
 import BackendWizardContext from './BackendWizardContext';
@@ -69,6 +70,7 @@ const UserSyncStep = ({
   validateOnMount,
   roles,
 }: Props) => {
+  const { t } = useTranslation();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { setStepsState, ...stepsState } = useContext(BackendWizardContext);
   const { backendValidationErrors } = stepsState;
@@ -105,28 +107,28 @@ const UserSyncStep = ({
         <Form className="form form-horizontal">
           <FormikFormGroup
             help={help.userSearchBase}
-            label="Search Base DN"
+            label={t('Search Base DN')}
             error={backendValidationErrors?.userSearchBase}
             name="userSearchBase"
-            placeholder="Search Base DN"
+            placeholder={t('Search Base DN')}
             validate={validateField(FORM_VALIDATION.userSearchBase)}
           />
 
           <FormikFormGroup
             help={help.userSearchPattern}
-            label="Search Pattern"
+            label={t('Search Pattern')}
             name="userSearchPattern"
             error={backendValidationErrors?.userSearchPattern}
-            placeholder="Search Pattern"
+            placeholder={t('Search Pattern')}
             validate={validateField(FORM_VALIDATION.userSearchPattern)}
           />
 
           <FormikFormGroup
             help={help.userNameAttribute}
-            label="Name Attribute"
+            label={t('Name Attribute')}
             name="userNameAttribute"
             error={backendValidationErrors?.userNameAttribute}
-            placeholder="Name Attribute"
+            placeholder={t('Name Attribute')}
             validate={validateField(FORM_VALIDATION.userNameAttribute)}
           />
 
@@ -138,12 +140,12 @@ const UserSyncStep = ({
                   help={help.emailAttributes}
                   error={error ?? backendValidationErrors?.emailAttributes}
                   id="email-attributes-input"
-                  label="Email Attributes"
+                  label={t('Email Attributes')}
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9">
                   <StyledInputList
                     id="userEmailAttributes"
-                    placeholder="Email Attributes"
+                    placeholder={t('Email Attributes')}
                     name={name}
                     values={value}
                     isClearable
@@ -155,9 +157,9 @@ const UserSyncStep = ({
           )}
           <FormikFormGroup
             help={help.userFullNameAttribute}
-            label="Full Name Attribute"
+            label={t('Full Name Attribute')}
             name="userFullNameAttribute"
-            placeholder="Full Name Attribute"
+            placeholder={t('Full Name Attribute')}
             error={backendValidationErrors?.userFullNameAttribute}
             validate={validateField(FORM_VALIDATION.userFullNameAttribute)}
           />
@@ -165,9 +167,9 @@ const UserSyncStep = ({
           {!excludedFields.userUniqueIdAttribute && (
             <FormikFormGroup
               help={help.userUniqueIdAttribute}
-              label="ID Attribute"
+              label={t('ID Attribute')}
               name="userUniqueIdAttribute"
-              placeholder="ID Attribute"
+              placeholder={t('ID Attribute')}
               error={backendValidationErrors?.userUniqueIdAttribute}
               validate={validateField(FORM_VALIDATION.userUniqueIdAttribute)}
             />
@@ -176,8 +178,10 @@ const UserSyncStep = ({
           <Row>
             <Col sm={9} smOffset={3}>
               <Alert bsStyle="info">
-                Changing the default role and time zone assignments will only affect new users created via{' '}
-                {stepsState.authBackendMeta.serviceTitle}!
+                {t(
+                  'Changing the default role and time zone assignments will only affect new users created via {service}!',
+                  { service: stepsState.authBackendMeta.serviceTitle },
+                )}
               </Alert>
             </Col>
           </Row>
@@ -189,7 +193,7 @@ const UserSyncStep = ({
                 help={help.defaultRoles}
                 error={error ?? backendValidationErrors?.defaultRoles}
                 id="default-roles-select"
-                label="Default Roles"
+                label={t('Default Roles')}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9">
                 <Select
@@ -197,7 +201,7 @@ const UserSyncStep = ({
                   onBlur={onBlur}
                   onChange={(selectedRoles) => onChange({ target: { value: selectedRoles, name } })}
                   options={rolesOptions}
-                  placeholder="Search for roles"
+                  placeholder={t('Search for roles')}
                   value={value}
                 />
               </Input>
@@ -209,7 +213,7 @@ const UserSyncStep = ({
               <Input
                 id="default-user-timezone-select"
                 help={help.defaultUserTimezone}
-                label="Default User Time Zone"
+                label={t('Default User Time Zone')}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9">
                 <TimezoneSelect
@@ -224,7 +228,7 @@ const UserSyncStep = ({
           <Row>
             <Col sm={9} smOffset={3}>
               <Alert bsStyle="info">
-                We recommend you test your user login in the sidebar panel to verify your settings.
+                {t('We recommend you test your user login in the sidebar panel to verify your settings.')}
               </Alert>
             </Col>
           </Row>
@@ -233,7 +237,7 @@ const UserSyncStep = ({
 
           <ButtonToolbar className="pull-right">
             <Button disabled={isSubmitting} onClick={() => _onSubmitAll(validateForm)} type="button">
-              Finish & Save Identity Service
+              {t('Finish & Save Identity Service')}
             </Button>
             <Button
               bsStyle="primary"
@@ -244,7 +248,7 @@ const UserSyncStep = ({
                 });
               }}
               type="submit">
-              Next: Group Synchronization
+              {t('Next: Group Synchronization')}
             </Button>
           </ButtonToolbar>
         </Form>

@@ -19,6 +19,7 @@ import * as React from 'react';
 import { ReadOnlyFormGroup } from 'components/common';
 import type User from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   user: User;
@@ -38,20 +39,21 @@ const ProfileSection = ({
     authServiceEnabled,
   },
 }: Props) => {
+  const { t } = useTranslation();
   const isOldUser = () => fullName && !firstName && !lastName;
 
   return (
-    <SectionComponent title="Profile">
-      <ReadOnlyFormGroup label="Username" value={username} />
-      {isOldUser() && <ReadOnlyFormGroup label="Full name" value={fullName} />}
-      <ReadOnlyFormGroup label="First Name" value={firstName} />
-      <ReadOnlyFormGroup label="Last Name" value={lastName} />
-      <ReadOnlyFormGroup label="E-Mail Address" value={email} />
-      <ReadOnlyFormGroup label="Client Address" value={clientAddress} />
-      <ReadOnlyFormGroup label="Last Activity" value={lastActivity} />
-      <ReadOnlyFormGroup label="Logged In" value={sessionActive} />
+    <SectionComponent title={t('Profile')}>
+      <ReadOnlyFormGroup label={t('Username')} value={username} />
+      {isOldUser() && <ReadOnlyFormGroup label={t('Full name')} value={fullName} />}
+      <ReadOnlyFormGroup label={t('First Name')} value={firstName} />
+      <ReadOnlyFormGroup label={t('Last Name')} value={lastName} />
+      <ReadOnlyFormGroup label={t('E-Mail Address')} value={email} />
+      <ReadOnlyFormGroup label={t('Client Address')} value={clientAddress} />
+      <ReadOnlyFormGroup label={t('Last Activity')} value={lastActivity} />
+      <ReadOnlyFormGroup label={t('Logged In')} value={sessionActive} />
       <ReadOnlyFormGroup
-        label="Enabled"
+        label={t('Enabled')}
         value={accountStatus === 'enabled'}
         help={
           !authServiceEnabled && accountStatus === 'enabled'

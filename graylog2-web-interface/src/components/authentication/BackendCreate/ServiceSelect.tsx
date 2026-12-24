@@ -29,6 +29,7 @@ import type { HistoryFunction } from 'routing/useHistory';
 import useHistory from 'routing/useHistory';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const ElementsContainer = styled.div`
   display: flex;
@@ -53,6 +54,7 @@ const _onSubmit = (history: HistoryFunction, { authServiceType }: FormState) => 
 };
 
 const BackendCreateSelect = () => {
+  const { t } = useTranslation();
   const authServices = PluginStore.exports('authentication.services');
   const sortedAuthServices = authServices.sort((s1, s2) => defaultCompare(s1.displayName, s2.displayName));
   const authServicesOptions = sortedAuthServices.map((service) => ({
@@ -92,7 +94,7 @@ const BackendCreateSelect = () => {
                         onChange({ target: { value: authService, name } });
                       }}
                       options={authServicesOptions}
-                      placeholder="Select a service"
+                      placeholder={t('Select a service')}
                       value={value}
                     />
                     <InputDescription error={error} />
@@ -102,7 +104,7 @@ const BackendCreateSelect = () => {
             </FormGroup>
             &nbsp;
             <Button bsStyle="primary" disabled={isSubmitting || !isValid} type="submit">
-              Get started
+              {t('Get started')}
             </Button>
           </ElementsContainer>
         </StyledForm>

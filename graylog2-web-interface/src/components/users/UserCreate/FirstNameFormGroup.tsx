@@ -17,9 +17,16 @@
 import * as React from 'react';
 
 import { FormikFormGroup } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const FirstNameFormGroup = () => (
-  <FormikFormGroup label="First Name" name="first_name" maxLength={200} required help="The user's first name." />
+  <FormikFormGroup
+    label={translate('First Name')}
+    name="first_name"
+    maxLength={200}
+    required
+    help="The user's first name."
+  />
 );
 
 export default FirstNameFormGroup;

@@ -20,6 +20,7 @@ import { IfPermitted, LinkContainer } from 'components/common';
 import type User from 'logic/users/User';
 import Routes from 'routing/Routes';
 import { ButtonToolbar, Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   userId: User['id'];
@@ -31,19 +32,19 @@ const UserActionLinks = ({ userId, userIsReadOnly, username }: Props) => (
   <ButtonToolbar>
     <IfPermitted permissions={`users:edit:${username}`}>
       <LinkContainer to={Routes.SYSTEM.USERS.show(userId)}>
-        <Button>View Details</Button>
+        <Button>{translate('View Details')}</Button>
       </LinkContainer>
     </IfPermitted>
     {!userIsReadOnly && (
       <IfPermitted permissions={`users:edit:${username}`}>
         <LinkContainer to={Routes.SYSTEM.USERS.edit(userId)}>
-          <Button bsStyle="primary">Edit User</Button>
+          <Button bsStyle="primary">{translate('Edit User')}</Button>
         </LinkContainer>
       </IfPermitted>
     )}
     <IfPermitted permissions={[`users:tokenlist:${username}`]}>
       <LinkContainer to={Routes.SYSTEM.USERS.TOKENS.edit(userId)}>
-        <Button bsStyle="primary">Edit Tokens</Button>
+        <Button bsStyle="primary">{translate('Edit Tokens')}</Button>
       </LinkContainer>
     </IfPermitted>
   </ButtonToolbar>

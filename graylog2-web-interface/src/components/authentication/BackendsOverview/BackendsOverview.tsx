@@ -28,6 +28,7 @@ import { Col, Row } from 'components/bootstrap';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
 import type { AuthenticationBackendJSON } from 'logic/authentication/AuthenticationBackend';
+import useTranslation from 'i18n/useTranslation';
 
 import BackendsFilter from './BackendsFilter';
 import BackendsOverviewItem from './BackendsOverviewItem';
@@ -74,6 +75,7 @@ const _backendsOverviewItem = (
 );
 
 const BackendsOverview = () => {
+  const { t } = useTranslation();
   const { page, pageSize: perPage, resetPage } = usePaginationQueryParameter();
   const [paginatedRoles, setPaginatedRoles] = useState<PaginatedRoles | undefined>();
   const [query, setQuery] = useState('');
@@ -105,10 +107,12 @@ const BackendsOverview = () => {
   return (
     <Row className="content">
       <Col xs={12}>
-        <h2>Configured Authentication Services</h2>
+        <h2>{t('Configured Authentication Services')}</h2>
         <Header>{isFetching && <LoadingSpinner text="" delay={0} />}</Header>
         <p className="description">
-          Found {paginatedBackends.pagination.total} configured authentication services on the system.
+          {t('Found {count} configured authentication services on the system.', {
+            count: paginatedBackends.pagination.total,
+          })}
         </p>
         <PaginatedList totalItems={paginatedBackends.pagination.total}>
           <DataTable

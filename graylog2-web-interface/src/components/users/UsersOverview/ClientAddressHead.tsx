@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import useDisclosure from 'util/hooks/useDisclosure';
 import { Icon, Tooltip } from 'components/common';
 import { Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   title: string;
@@ -30,6 +31,7 @@ const IconWithHelp = styled(Icon)`
 `;
 
 const ClientAddressHead = ({ title }: Props) => {
+  const { t } = useTranslation();
   const [opened, { toggle }] = useDisclosure(false);
 
   return (
@@ -38,7 +40,9 @@ const ClientAddressHead = ({ title }: Props) => {
       <Tooltip
         opened={opened}
         withArrow
-        label="The address of the client used to initially establish the session, not necessarily its current address.">
+        label={t(
+          'The address of the client used to initially establish the session, not necessarily its current address.',
+        )}>
         <Button bsStyle="link" onClick={toggle}>
           <IconWithHelp name="help" />
         </Button>

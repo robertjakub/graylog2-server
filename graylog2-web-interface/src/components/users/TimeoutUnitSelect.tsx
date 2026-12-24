@@ -18,6 +18,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { Select } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import { MS_DAY, MS_HOUR, MS_MINUTE, MS_SECOND } from './timeoutConstants';
 
@@ -32,6 +33,12 @@ const OPTIONS = [
   { value: `${MS_DAY}`, label: 'Days' },
 ];
 
-const TimeoutUnitSelect = (props) => <TimeoutSelect {...props} aria-label="Timeout unit" options={OPTIONS} />;
+const TimeoutUnitSelect = (props) => (
+  <TimeoutSelect
+    {...props}
+    aria-label={translate('Timeout unit')}
+    options={OPTIONS.map((option) => ({ ...option, label: translate(option.label) }))}
+  />
+);
 
 export default TimeoutUnitSelect;

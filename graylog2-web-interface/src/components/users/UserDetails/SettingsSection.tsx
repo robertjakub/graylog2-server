@@ -25,6 +25,7 @@ import SectionComponent from 'components/common/Section/SectionComponent';
 import useStream from 'components/streams/hooks/useStream';
 import useIsGlobalTimeoutEnabled from 'hooks/useIsGlobalTimeoutEnabled';
 import { getView } from 'views/api/views';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   user: User;
@@ -49,6 +50,7 @@ const _sessionTimeout = (sessionTimeout: { value: number; unitString: string }, 
 };
 
 const StartpageValue = ({ type, id }: { type: string | null | undefined; id: string | null | undefined }) => {
+  const { t } = useTranslation();
   const [viewTitle, setViewTitle] = useState<string | undefined>();
   const isStream = type === 'stream';
   const { data: stream } = useStream(id ?? '', { enabled: isStream && !!id });
@@ -62,7 +64,7 @@ const StartpageValue = ({ type, id }: { type: string | null | undefined; id: str
   }, [id, type, isStream]);
 
   if (!type || !id) {
-    return <span>No start page set</span>;
+    return <span>{t('No start page set')}</span>;
   }
 
   const title = isStream ? stream?.title : viewTitle;
@@ -76,14 +78,18 @@ const StartpageValue = ({ type, id }: { type: string | null | undefined; id: str
 };
 
 const SettingsSection = ({ user: { timezone, serviceAccount, sessionTimeout, startpage } }: Props) => {
+  const { t } = useTranslation();
   const isGlobalTimeoutEnabled = useIsGlobalTimeoutEnabled();
 
   return (
-    <SectionComponent title="Settings">
-      <ReadOnlyFormGroup label="Sessions Timeout" value={_sessionTimeout(sessionTimeout, isGlobalTimeoutEnabled)} />
-      <ReadOnlyFormGroup label="Service Account" value={serviceAccount} />
-      <ReadOnlyFormGroup label="Timezone" value={timezone} />
-      <ReadOnlyFormGroup label="Startpage" value={<StartpageValue type={startpage?.type} id={startpage?.id} />} />
+    <SectionComponent title={t('Settings')}>
+      <ReadOnlyFormGroup
+        label={t('Sessions Timeout')}
+        value={_sessionTimeout(sessionTimeout, isGlobalTimeoutEnabled)}
+      />
+      <ReadOnlyFormGroup label={t('Service Account')} value={serviceAccount} />
+      <ReadOnlyFormGroup label={t('Timezone')} value={timezone} />
+      <ReadOnlyFormGroup label={t('Startpage')} value={<StartpageValue type={startpage?.type} id={startpage?.id} />} />
     </SectionComponent>
   );
 };

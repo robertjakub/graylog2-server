@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Users } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 const deleteToken = async (userId: string, tokenId: string) => Users.revokeToken(userId, tokenId);
 
@@ -29,11 +30,14 @@ const useDeleteTokenMutation = (userId: string, tokenId: string) => {
     mutationFn: () => deleteToken(userId, tokenId),
 
     onError: (errorThrown) => {
-      UserNotification.error(`Token deletion failed: ${errorThrown}`, 'Could not delete token');
+      UserNotification.error(
+        translate('Token deletion failed: {error}', { error: errorThrown }),
+        translate('Could not delete token'),
+      );
     },
 
     onSuccess: () => {
-      UserNotification.success('Token has been successfully deleted.', 'Success!');
+      UserNotification.success(translate('Token has been successfully deleted.'), translate('Success!'));
 
       queryClient.invalidateQueries({
         queryKey: ['token-management', 'overview'],

@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import mockedPermissions from 'logic/permissions/mocked';
 import { SearchForm, Select } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import SharedEntitiesQueryHelper from './SharedEntitiesQueryHelper';
 
@@ -79,21 +80,21 @@ const SharedEntitiesFilter = ({ onSearch, onFilter }: Props) => (
 
     <Filters>
       <SelectWrapper>
-        <label htmlFor="entity-type-select">Entity Type</label>
+        <label htmlFor="entity-type-select">{translate('Entity Type')}</label>
         <StyledSelect
           inputId="entity-type-select"
           onChange={(entityType: string) => onFilter('entity_type', entityType)}
           options={entityTypeOptions}
-          placeholder="Filter entity types"
+          placeholder={translate('Filter entity types')}
         />
       </SelectWrapper>
       <SelectWrapper>
-        <label htmlFor="capability-select">Capability</label>
+        <label htmlFor="capability-select">{translate('Capability')}</label>
         <StyledSelect
           inputId="capability-select"
           onChange={(capability: string) => onFilter('capability', capability)}
           options={capabilityOptions}
-          placeholder="Filter capabilities"
+          placeholder={translate('Filter capabilities')}
         />
       </SelectWrapper>
     </Filters>

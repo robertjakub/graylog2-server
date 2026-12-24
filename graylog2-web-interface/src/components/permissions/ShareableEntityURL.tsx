@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { ClipboardButton, Icon, TextInput } from 'components/common';
 import { FormGroup, InputGroup } from 'components/bootstrap';
 import useShowRouteFromGRN from 'routing/hooks/useShowRouteFromGRN';
+import useTranslation from 'i18n/useTranslation';
 
 const InputGroupAddon = styled(InputGroup.Addon)`
   padding: 0;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const ShareableEntityURL = ({ entityGRN }: Props) => {
+  const { t } = useTranslation();
   const entityRoute = useShowRouteFromGRN(entityGRN);
   const entityUrl = `${window.location.origin.toString()}${entityRoute}`;
 
@@ -52,7 +54,7 @@ const ShareableEntityURL = ({ entityGRN }: Props) => {
           </InputGroupAddon>
         </InputGroup>
       </FormGroup>
-      <div>You or anyone authorized to view can access this link.</div>
+      <div>{t('You or anyone authorized to view can access this link.')}</div>
     </div>
   );
 };

@@ -25,6 +25,7 @@ import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import type Role from 'logic/roles/Role';
 import { Button } from 'components/bootstrap';
 import { Select, Spinner, ErrorAlert } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   assignedRolesIds: Immutable.Set<string>;
@@ -97,6 +98,7 @@ const RolesSelector = ({
   identifier = (role) => role.id,
   submitOnSelect = false,
 }: Props) => {
+  const { t } = useTranslation();
   const [paginatedRoles, setPaginatedRoles] = useState<PaginatedRoles | undefined>();
   const [selectedRoleNames, setselectedRoleNames] = useState<string | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -136,7 +138,7 @@ const RolesSelector = ({
           onChange={onChange}
           optionRenderer={_renderRoleOption}
           options={options}
-          placeholder="Search for roles"
+          placeholder={t('Search for roles')}
           multi
           value={selectedRoleNames}
         />
@@ -145,9 +147,9 @@ const RolesSelector = ({
             bsStyle="primary"
             onClick={_onSubmit}
             disabled={isSubmitting || !selectedRoleNames}
-            title="Assign Role"
+            title={t('Assign Role')}
             type="button">
-            Assign Role
+            {t('Assign Role')}
           </SubmitButton>
         )}
       </FormElements>

@@ -19,15 +19,16 @@ import * as React from 'react';
 import type Role from 'logic/roles/Role';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import { ReadOnlyFormGroup } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type Props = {
   role: Role;
 };
 
 const ProfileSection = ({ role: { name, description } }: Props) => (
-  <SectionComponent title="Profile">
-    <ReadOnlyFormGroup label="Name" value={name} />
-    <ReadOnlyFormGroup label="Description" value={description} />
+  <SectionComponent title={translate('Profile')}>
+    <ReadOnlyFormGroup label={translate('Name')} value={name} />
+    <ReadOnlyFormGroup label={translate('Description')} value={description} />
   </SectionComponent>
 );
 

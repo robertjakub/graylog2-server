@@ -24,6 +24,7 @@ import { IfPermitted, Link, NoSearchResult, ReadOnlyFormGroup } from 'components
 import type User from 'logic/users/User';
 import type { StartPage } from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 import TimezoneFormGroup from '../UserCreate/TimezoneFormGroup';
 import TimeoutFormGroup from '../UserCreate/TimeoutFormGroup';
@@ -67,10 +68,11 @@ const SettingsSection = ({
   user: { id, timezone, sessionTimeoutMs, startpage, permissions, serviceAccount },
   onSubmit,
 }: Props) => {
+  const { t } = useTranslation();
   const isGlobalTimeoutEnabled = useIsGlobalTimeoutEnabled();
 
   return (
-    <SectionComponent title="Settings">
+    <SectionComponent title={t('Settings')}>
       <Formik<SettingsFormValues>
         onSubmit={onSubmit}
         validate={_validate}
@@ -80,14 +82,16 @@ const SettingsSection = ({
             <IfPermitted permissions="*">
               {isGlobalTimeoutEnabled ? (
                 <GlobalTimeoutMessage
-                  label="Sessions Timeout"
+                  label={t('Sessions Timeout')}
                   value={
                     <NoSearchResult>
-                      User session timeout is not editable because the{' '}
-                      <IfPermitted permissions={['clusterconfigentry:read']}>
-                        <Link to={Routes.SYSTEM.CONFIGURATIONS}>global session timeout</Link>
-                      </IfPermitted>{' '}
-                      is enabled.
+                      {t('User session timeout is not editable because the {link} is enabled.', {
+                        link: (
+                          <IfPermitted permissions={['clusterconfigentry:read']}>
+                            <Link to={Routes.SYSTEM.CONFIGURATIONS}>{t('global session timeout')}</Link>
+                          </IfPermitted>
+                        ),
+                      })}
                     </NoSearchResult>
                   }
                 />
@@ -104,8 +108,12 @@ const SettingsSection = ({
             <Row className="no-bm">
               <Col xs={12}>
                 <div className="pull-right">
-                  <Button bsStyle="primary" disabled={isSubmitting || !isValid} title="Update Settings" type="submit">
-                    Update Settings
+                  <Button
+                    bsStyle="primary"
+                    disabled={isSubmitting || !isValid}
+                    title={t('Update Settings')}
+                    type="submit">
+                    {t('Update Settings')}
                   </Button>
                 </div>
               </Col>

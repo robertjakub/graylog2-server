@@ -17,10 +17,11 @@
 import * as React from 'react';
 
 import QueryHelper from 'components/common/QueryHelper';
+import { translate } from 'i18n/translate';
 
 const queryExample = (
   <p>
-    Find users with a email containing example.com:
+    {translate('Find users with a email containing example.com:')}
     <br />
     <kbd>email:example.com</kbd>
     <br />

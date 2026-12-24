@@ -31,6 +31,7 @@ import BootstrapModalConfirm from 'components/bootstrap/BootstrapModalConfirm';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { FormValues as GranteesSelectFormValues } from 'components/permissions/Grantee/GranteesSelector';
+import useTranslation from 'i18n/useTranslation';
 
 import EntityShareSettings from './EntityShareSettings';
 
@@ -53,6 +54,7 @@ const EntityShareModal = ({
   onClose,
   showShareableEntityURL = true,
 }: Props) => {
+  const { t } = useTranslation();
   const entityGRN = createGRN(entityType, entityId);
   const { data: entityShareState } = useEntityShareState(entityGRN);
   const setEntityShareState = useSetEntityShareState();
@@ -111,7 +113,7 @@ const EntityShareModal = ({
   return (
     <BootstrapModalConfirm
       confirmButtonDisabled={disableSubmit}
-      confirmButtonText="Update sharing"
+      confirmButtonText={t('Update sharing')}
       onConfirm={_handleSave}
       onCancel={onClose}
       showModal

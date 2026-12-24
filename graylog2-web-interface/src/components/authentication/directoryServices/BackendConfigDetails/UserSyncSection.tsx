@@ -21,6 +21,7 @@ import type { DirectoryServiceBackend } from 'logic/authentication/directoryServ
 import type Role from 'logic/roles/Role';
 import { ReadOnlyFormGroup } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 import EditLinkButton from './EditLinkButton';
 
@@ -41,6 +42,7 @@ type Props = {
 };
 
 const UserSyncSection = ({ authenticationBackend, roles, excludedFields = {} }: Props) => {
+  const { t } = useTranslation();
   const {
     userSearchBase,
     userSearchPattern,
@@ -53,20 +55,20 @@ const UserSyncSection = ({ authenticationBackend, roles, excludedFields = {} }: 
 
   return (
     <SectionComponent
-      title="User Synchronization"
+      title={t('User Synchronization')}
       headerActions={<EditLinkButton authenticationBackendId={authenticationBackend.id} stepKey={USER_SYNC_KEY} />}>
-      <ReadOnlyFormGroup label="Search Base DN" value={userSearchBase} />
-      <ReadOnlyFormGroup label="Search Pattern" value={userSearchPattern} />
-      <ReadOnlyFormGroup label="Name Attribute" value={userNameAttribute} />
-      <ReadOnlyFormGroup label="Full Name Attribute" value={userFullNameAttribute} />
+      <ReadOnlyFormGroup label={t('Search Base DN')} value={userSearchBase} />
+      <ReadOnlyFormGroup label={t('Search Pattern')} value={userSearchPattern} />
+      <ReadOnlyFormGroup label={t('Name Attribute')} value={userNameAttribute} />
+      <ReadOnlyFormGroup label={t('Full Name Attribute')} value={userFullNameAttribute} />
       {!excludedFields.emailAttributes && (
-        <ReadOnlyFormGroup label="Email Attribute" value={emailAttributes.join(',')} />
+        <ReadOnlyFormGroup label={t('Email Attribute')} value={emailAttributes.join(',')} />
       )}
       {!excludedFields.userUniqueIdAttribute && (
-        <ReadOnlyFormGroup label="ID Attribute" value={userUniqueIdAttribute} />
+        <ReadOnlyFormGroup label={t('ID Attribute')} value={userUniqueIdAttribute} />
       )}
-      <ReadOnlyFormGroup label="Default Roles" value={rolesList(defaultRoles, roles)} />
-      <ReadOnlyFormGroup label="Default User Time Zone" value={defaultUserTimezone || "Browser's time zone"} />
+      <ReadOnlyFormGroup label={t('Default Roles')} value={rolesList(defaultRoles, roles)} />
+      <ReadOnlyFormGroup label={t('Default User Time Zone')} value={defaultUserTimezone || "Browser's time zone"} />
     </SectionComponent>
   );
 };

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import styled from 'styled-components';
 
 import type UserOverview from 'logic/users/UserOverview';
@@ -39,7 +40,7 @@ const StatusCell = ({ accountStatus, authServiceEnabled }: Props) => (
       label={
         <>
           {`User is ${accountStatus}`}
-          {!authServiceEnabled ? ' (authentication service is disabled)' : ''}
+          {!authServiceEnabled ? translate(' (authentication service is disabled)') : ''}
         </>
       }>
       <div>

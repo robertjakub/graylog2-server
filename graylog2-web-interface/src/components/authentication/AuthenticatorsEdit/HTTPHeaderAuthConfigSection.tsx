@@ -29,13 +29,16 @@ import type { HTTPHeaderAuthConfigJSON } from 'logic/authentication/HTTPHeaderAu
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const HTTPHeaderAuthConfigSection = () => {
+  const { t } = useTranslation();
   const [submitError, setSubmitError] = useState<string | undefined>();
   const productName = useProductName();
 
   const [loadedConfig, setLoadedConfig] = useState<HTTPHeaderAuthConfig | undefined | void>();
-  const sectionTitle = 'Trusted Header Authentication';
+  const sectionTitle = translate('Trusted Header Authentication');
   const history = useHistory();
   const sendTelemetry = useSendTelemetry('authenticator-trustedheader');
 
@@ -69,13 +72,17 @@ const HTTPHeaderAuthConfigSection = () => {
 
   return (
     <SectionComponent title={sectionTitle}>
-      <p>This authenticator enables you to login a user, based on a HTTP header without further interaction.</p>
+      <p>{t('This authenticator enables you to login a user, based on a HTTP header without further interaction.')}</p>
       <Formik onSubmit={_onSubmit} initialValues={loadedConfig.toJSON()}>
         {({ isSubmitting, isValid }) => (
           <Form className="form form-horizontal">
-            <Input id="enable-http-header-auth" labelClassName="col-sm-3" wrapperClassName="col-sm-9" label="Enabled">
+            <Input
+              id="enable-http-header-auth"
+              labelClassName="col-sm-3"
+              wrapperClassName="col-sm-9"
+              label={t('Enabled')}>
               <FormikFormGroup
-                label="Enable single sign-on via HTTP header"
+                label={t('Enable single sign-on via HTTP header')}
                 name="enabled"
                 formGroupClassName="form-group no-bm"
                 wrapperClassName="col-xs-12"
@@ -83,7 +90,7 @@ const HTTPHeaderAuthConfigSection = () => {
               />
             </Input>
             <FormikFormGroup
-              label="Username header"
+              label={t('Username header')}
               name="username_header"
               required
               help="HTTP header containing the implicitly trusted name of the user. (The header match is ignoring case sensitivity)"
@@ -91,8 +98,8 @@ const HTTPHeaderAuthConfigSection = () => {
             <Row>
               <Col mdOffset={3} md={9}>
                 <Alert bsStyle="info">
-                  Please configure the <code>trusted_proxies</code> setting in the {productName} server configuration
-                  file.
+                  {t('Please configure the')} <code>trusted_proxies</code>{' '}
+                  {t('setting in the {productName} server configuration file.', { productName })}
                 </Alert>
               </Col>
             </Row>
@@ -100,8 +107,12 @@ const HTTPHeaderAuthConfigSection = () => {
             <Row className="no-bm">
               <Col xs={12}>
                 <div className="pull-right">
-                  <Button bsStyle="primary" disabled={isSubmitting || !isValid} title="Update Config" type="submit">
-                    Update Config
+                  <Button
+                    bsStyle="primary"
+                    disabled={isSubmitting || !isValid}
+                    title={t('Update Config')}
+                    type="submit">
+                    {t('Update Config')}
                   </Button>
                 </div>
               </Col>

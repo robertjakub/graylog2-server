@@ -29,6 +29,7 @@ import { Section, Spinner } from 'components/common';
 import usePluggableEntityShareFormGroup from 'hooks/usePluggableEntityShareFormGroup';
 import type { SelectionRequest } from 'components/permissions/Grantee/GranteesSelector';
 import GranteesList from 'components/permissions/Grantee/GranteesList';
+import useTranslation from 'i18n/useTranslation';
 
 import EntityCreateCapabilitySelect from './EntityCreateCapabilitySelect';
 import {
@@ -100,6 +101,7 @@ const EntityCreateShareFormGroup = ({
   dependenciesGRN = null,
   defaultSharePayload = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const entityGRN = entityId && createGRN(entityType, entityId);
   const { data: entityShareState } = useEntityShareState(entityGRN);
   const setEntityShareState = useSetEntityShareState();
@@ -186,7 +188,7 @@ const EntityCreateShareFormGroup = ({
       {entityShareState ? (
         <>
           <ShareFormSection>
-            <GranteesSelectorHeadline>Add Collaborator</GranteesSelectorHeadline>
+            <GranteesSelectorHeadline>{t('Add Collaborator')}</GranteesSelectorHeadline>
             <p>{description}</p>
             <ShareFormElements>
               <GranteesSelect
@@ -195,7 +197,7 @@ const EntityCreateShareFormGroup = ({
                 options={_granteesOptions(
                   getAvailableGrantee(entityShareState.availableGrantees, entityShareState.selectedGranteeCapabilities),
                 )}
-                placeholder="Search for users and teams"
+                placeholder={t('Search for users and teams')}
                 value={shareSelection.granteeId}
               />
               <EntityCreateCapabilitySelect
@@ -205,10 +207,10 @@ const EntityCreateShareFormGroup = ({
               />
               <ShareSubmitButton
                 bsStyle="primary"
-                title="Add Collaborator"
+                title={t('Add Collaborator')}
                 onClick={handleAddCollaborator}
                 disabled={disableSubmit || !shareSelection.granteeId}>
-                Add Collaborator
+                {t('Add Collaborator')}
               </ShareSubmitButton>
             </ShareFormElements>
           </ShareFormSection>
@@ -221,7 +223,7 @@ const EntityCreateShareFormGroup = ({
               onDelete={handleDeletion}
               onCapabilityChange={handleSelection}
               selectedGrantees={entityShareState?.selectedGrantees}
-              title="Collaborators"
+              title={t('Collaborators')}
               isCreating
             />
           </ShareFormSection>

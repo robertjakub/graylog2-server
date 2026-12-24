@@ -24,6 +24,7 @@ import type EntityShareState from 'logic/permissions/EntityShareState';
 import type Capability from 'logic/permissions/Capability';
 import type Grantee from 'logic/permissions/Grantee';
 import { Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import GranteesSelectorFormGroup from './GranteesSelectorFormGroup';
 
@@ -82,6 +83,7 @@ const GranteesSelector = ({
   onSubmit,
   formRef = null,
 }: Props) => {
+  const { t } = useTranslation();
   const initialCapabilityId = _initialCapabilityId(availableCapabilities);
 
   const _handelSubmit = (data, resetForm) => {
@@ -106,9 +108,9 @@ const GranteesSelector = ({
               <SubmitButton
                 bsStyle="primary"
                 disabled={isSubmitting || !isValid}
-                title="Add Collaborator"
+                title={t('Add Collaborator')}
                 type="submit">
-                Add Collaborator
+                {t('Add Collaborator')}
               </SubmitButton>
             </FormElements>
             {errors && (

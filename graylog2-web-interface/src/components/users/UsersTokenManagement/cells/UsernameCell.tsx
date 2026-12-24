@@ -19,6 +19,7 @@ import * as React from 'react';
 import Routes from 'routing/Routes';
 import { Link } from 'components/common';
 import ErrorPopover from 'components/lookup-tables/ErrorPopover';
+import { translate } from 'i18n/translate';
 
 import type { Token } from '../hooks/useTokens';
 
@@ -28,7 +29,9 @@ type Props = {
 
 const UsernameCell = ({ token }: Props) => (
   <>
-    {token.user_deleted && <ErrorPopover placement="right" errorText="User does not exist." title="Token user error" />}
+    {token.user_deleted && (
+      <ErrorPopover placement="right" errorText="User does not exist." title={translate('Token user error')} />
+    )}
     <Link to={Routes.SYSTEM.USERS.show(token.user_id)}>{token.username}</Link>
   </>
 );

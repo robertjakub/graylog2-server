@@ -19,6 +19,7 @@ import * as React from 'react';
 import type { DirectoryServiceBackend } from 'logic/authentication/directoryServices/types';
 import { ReadOnlyFormGroup } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 import EditLinkButton from './EditLinkButton';
 
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const ServerConfigSection = ({ authenticationBackend }: Props) => {
+  const { t } = useTranslation();
   const {
     title,
     description,
@@ -38,15 +40,15 @@ const ServerConfigSection = ({ authenticationBackend }: Props) => {
 
   return (
     <SectionComponent
-      title="Server Configuration"
+      title={t('Server Configuration')}
       headerActions={<EditLinkButton authenticationBackendId={authenticationBackend.id} stepKey={SERVER_CONFIG_KEY} />}>
-      <ReadOnlyFormGroup label="Title" value={title} />
-      <ReadOnlyFormGroup label="Description" value={description} />
-      <ReadOnlyFormGroup label="Server Address" value={serverUrls} />
-      <ReadOnlyFormGroup label="System Username" value={systemUserDn} />
-      <ReadOnlyFormGroup label="System Password" value={systemUserPassword?.isSet ? '******' : null} />
-      <ReadOnlyFormGroup label="Transport Security" value={transportSecurity} />
-      <ReadOnlyFormGroup label="Verify Certificates" value={verifyCertificates} />
+      <ReadOnlyFormGroup label={t('Title')} value={title} />
+      <ReadOnlyFormGroup label={t('Description')} value={description} />
+      <ReadOnlyFormGroup label={t('Server Address')} value={serverUrls} />
+      <ReadOnlyFormGroup label={t('System Username')} value={systemUserDn} />
+      <ReadOnlyFormGroup label={t('System Password')} value={systemUserPassword?.isSet ? '******' : null} />
+      <ReadOnlyFormGroup label={t('Transport Security')} value={transportSecurity} />
+      <ReadOnlyFormGroup label={t('Verify Certificates')} value={verifyCertificates} />
     </SectionComponent>
   );
 };

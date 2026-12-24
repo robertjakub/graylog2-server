@@ -21,12 +21,14 @@ import SharedEntitiesOverview from 'components/permissions/SharedEntitiesOvervie
 import EntityShareDomain from 'domainActions/permissions/EntityShareDomain';
 import type User from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   userId: User['id'];
 };
 
 const SharedEntitiesSection = ({ userId }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const _searchPaginated = useCallback(
     (pagination) => EntityShareDomain.loadUserSharesPaginated(userId, pagination),
@@ -34,7 +36,7 @@ const SharedEntitiesSection = ({ userId }: Props) => {
   );
 
   return (
-    <SectionComponent title="Shared Entities" showLoading={loading}>
+    <SectionComponent title={t('Shared Entities')} showLoading={loading}>
       <SharedEntitiesOverview setLoading={setLoading} entityType="user" searchPaginated={_searchPaginated} />
     </SectionComponent>
   );

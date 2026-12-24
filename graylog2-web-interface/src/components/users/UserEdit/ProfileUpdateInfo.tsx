@@ -17,11 +17,13 @@
 import * as React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const ProfileUpdateInfo = () => (
-  <Alert bsStyle="info" title="First and Last Name">
-    With Graylog 4.1, we&apos;ve added distinct first and last name fields. These must be provided before the user’s
-    profile can be saved.
+  <Alert bsStyle="info" title={translate('First and Last Name')}>
+    {translate(
+      "With Graylog 4.1, we've added distinct first and last name fields. These must be provided before the user's profile can be saved.",
+    )}
   </Alert>
 );
 

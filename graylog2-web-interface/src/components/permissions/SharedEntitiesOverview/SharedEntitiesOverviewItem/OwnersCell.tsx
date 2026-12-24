@@ -25,6 +25,7 @@ import type { GranteesList } from 'logic/permissions/EntityShareState';
 import useShowRouteFromGRN from 'routing/hooks/useShowRouteFromGRN';
 import usePermissions from 'hooks/usePermissions';
 import { getValuesFromGRN } from 'logic/permissions/GRN';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   owners: GranteesList;
@@ -54,6 +55,7 @@ type OwnerTitleProps = {
 };
 
 const OwnerTitle = ({ owner: { type, id: grn, title } }: OwnerTitleProps) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const { id: ownerId } = getValuesFromGRN(grn);
 
@@ -77,7 +79,7 @@ const OwnerTitle = ({ owner: { type, id: grn, title } }: OwnerTitleProps) => {
 
       return <TitleWithLink title={title} entityGrn={grn} />;
     case 'global':
-      return <span>Everyone</span>;
+      return <span>{t('Everyone')}</span>;
     default:
       return assertUnreachable(type);
   }

@@ -21,10 +21,13 @@ import type HTTPHeaderAuthConfig from 'logic/authentication/HTTPHeaderAuthConfig
 import HTTPHeaderAuthConfigDomain from 'domainActions/authentication/HTTPHeaderAuthConfigDomain';
 import { Spinner, ReadOnlyFormGroup } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const HTTPHeaderAuthConfigSection = () => {
+  const { t } = useTranslation();
   const [loadedConfig, setLoadedConfig] = useState<HTTPHeaderAuthConfig | undefined>();
-  const sectionTitle = 'Trusted Header Authentication';
+  const sectionTitle = translate('Trusted Header Authentication');
 
   useEffect(() => {
     HTTPHeaderAuthConfigDomain.load().then(setLoadedConfig);
@@ -40,9 +43,9 @@ const HTTPHeaderAuthConfigSection = () => {
 
   return (
     <SectionComponent title={sectionTitle}>
-      <p>This authenticator enables you to login a user, based on a HTTP header without further interaction.</p>
-      <ReadOnlyFormGroup label="Enabled" value={loadedConfig.enabled} />
-      <ReadOnlyFormGroup label="Username header" value={loadedConfig.usernameHeader} />
+      <p>{t('This authenticator enables you to login a user, based on a HTTP header without further interaction.')}</p>
+      <ReadOnlyFormGroup label={t('Enabled')} value={loadedConfig.enabled} />
+      <ReadOnlyFormGroup label={t('Username header')} value={loadedConfig.usernameHeader} />
     </SectionComponent>
   );
 };

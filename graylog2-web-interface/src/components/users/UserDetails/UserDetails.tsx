@@ -24,6 +24,7 @@ import useCurrentUser from 'hooks/useCurrentUser';
 import usePluginEntities from 'hooks/usePluginEntities';
 import usePermissions from 'hooks/usePermissions';
 import TelemetrySettingsConfig from 'logic/telemetry/TelemetrySettingsConfig';
+import { translate } from 'i18n/translate';
 
 import PreferencesSection from './PreferencesSection';
 import ProfileSection from './ProfileSection';
@@ -55,7 +56,7 @@ const UserDetails = ({ user }: Props) => {
   const userSegments: Array<{ value: UserSegment; label: string }> = [
     ...editableUserSegments,
     ...activePluggableSegments.map((s) => ({ value: s.value, label: s.label })),
-    { value: 'shared_entities', label: 'Shared Entities' },
+    { value: 'shared_entities', label: translate('Shared Entities') },
   ];
   const editPermissionRequiredSections = [
     'profile',

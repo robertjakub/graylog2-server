@@ -28,6 +28,7 @@ import type { PaginatedRoles } from 'hooks/useAuthzRoles';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import RolesSelector from 'components/permissions/RolesSelector';
 import RolesQueryHelper from 'components/roles/RolesQueryHelper';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   user: User;
@@ -40,6 +41,7 @@ const Container = styled.div`
 `;
 
 const RolesSection = ({ user, onSubmit }: Props) => {
+  const { t } = useTranslation();
   const { username } = user;
   const [loading, setLoading] = useState(false);
   const [updating, setUpdating] = useState(false);
@@ -106,17 +108,17 @@ const RolesSection = ({ user, onSubmit }: Props) => {
   };
 
   return (
-    <SectionComponent title="Roles" showLoading={loading || updating}>
-      <h3>Assign Roles</h3>
+    <SectionComponent title={t('Roles')} showLoading={loading || updating}>
+      <h3>{t('Assign Roles')}</h3>
       <Container>
         <RolesSelector onSubmit={_onAssignRole} assignedRolesIds={user.roles} identifier={(role) => role.name} />
       </Container>
 
       <ErrorAlert onClose={setErrors}>{errors}</ErrorAlert>
-      <h3>Selected Roles</h3>
+      <h3>{t('Selected Roles')}</h3>
       <Container>
         <PaginatedItemOverview
-          noDataText="No selected roles have been found."
+          noDataText={t('No selected roles have been found.')}
           onLoad={_onLoad}
           overrideList={paginatedRoles}
           onDeleteItem={onDeleteRole}

@@ -18,6 +18,7 @@ import UserNotification from 'util/UserNotification';
 import type { WizardSubmitPayload } from 'logic/authentication/directoryServices/types';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import { createAuthBackend } from 'hooks/useAuthentication';
+import { translate } from 'i18n/translate';
 
 import type { WizardFormValues, AuthBackendMeta } from './BackendWizard/BackendWizardContext';
 
@@ -28,9 +29,13 @@ export default (
   shouldUpdateGroupSync: boolean | undefined = true,
 ) => {
   const enterpriseGroupSyncPlugin = getEnterpriseGroupSyncPlugin();
-  const notifyOnSuccess = () => UserNotification.success('Authentication service was created successfully.', 'Success');
+  const notifyOnSuccess = () =>
+    UserNotification.success(translate('Authentication service was created successfully.'), translate('Success'));
   const notifyOnError = (error) =>
-    UserNotification.error(`Creating authentication service failed with status: ${error}`, 'Error');
+    UserNotification.error(
+      translate('Creating authentication service failed with status: {error}', { error: error }),
+      translate('Error'),
+    );
 
   return createAuthBackend(payload)
     .then((result) => {

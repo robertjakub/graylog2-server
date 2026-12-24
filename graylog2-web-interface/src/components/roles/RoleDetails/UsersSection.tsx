@@ -21,12 +21,14 @@ import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import { PaginatedItemOverview } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import type Role from 'logic/roles/Role';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   role: Role;
 };
 
 const UsersSection = ({ role: { id, name } }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
   const _onLoad = useCallback(
@@ -43,8 +45,8 @@ const UsersSection = ({ role: { id, name } }: Props) => {
   );
 
   return (
-    <SectionComponent title="Users" showLoading={loading}>
-      <PaginatedItemOverview noDataText="No selected users have been found." onLoad={_onLoad} />
+    <SectionComponent title={t('Users')} showLoading={loading}>
+      <PaginatedItemOverview noDataText={t('No selected users have been found.')} onLoad={_onLoad} />
     </SectionComponent>
   );
 };

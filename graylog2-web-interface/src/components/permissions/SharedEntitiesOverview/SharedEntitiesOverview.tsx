@@ -23,6 +23,7 @@ import mockedPermissions from 'logic/permissions/mocked';
 import type { PaginatedEntityShares } from 'actions/permissions/EntityShareActions';
 import { DataTable, PaginatedList, Spinner, NoSearchResult } from 'components/common';
 import usePluggableSharedEntityTableElements from 'hooks/usePluggableSharedEntityTableElements';
+import useTranslation from 'i18n/useTranslation';
 
 import SharedEntitiesFilter from './SharedEntitiesFilter';
 import SharedEntitiesOverviewItem from './SharedEntitiesOverviewItem';
@@ -63,6 +64,7 @@ const _loadSharedEntities = (pagination, searchPaginated, setPaginatedEntityShar
 };
 
 const SharedEntitiesOverview = ({ entityType, searchPaginated, setLoading }: Props) => {
+  const { t } = useTranslation();
   const [paginatedEntityShares, setPaginatedEntityShares] = useState<PaginatedEntityShares | undefined>();
   const [pagination, setPagination] = useState<Pagination>(DEFAULT_PAGINATION);
   const { list, context, pagination: { total } = { total: 0 } } = paginatedEntityShares || {};
@@ -88,7 +90,7 @@ const SharedEntitiesOverview = ({ entityType, searchPaginated, setLoading }: Pro
   return (
     <>
       <p className="description">
-        Found {total} entities which are shared with the {entityType}.
+        {t('Found {total} entities which are shared with the {entityType}.', { total, entityType })}
       </p>
       <StyledPaginatedList
         activePage={page}
@@ -99,7 +101,7 @@ const SharedEntitiesOverview = ({ entityType, searchPaginated, setLoading }: Pro
           customFilter={<SharedEntitiesFilter onSearch={_handleSearch} onFilter={_handleFilter} />}
           dataRowFormatter={(sharedEntity) => _sharedEntityOverviewItem(sharedEntity, context)}
           filterKeys={[]}
-          noDataText={<NoSearchResult>No shared entities have been found.</NoSearchResult>}
+          noDataText={<NoSearchResult>{t('No shared entities have been found.')}</NoSearchResult>}
           headers={tableHeaders}
           id="shared-entities"
           rowClassName="no-bm"

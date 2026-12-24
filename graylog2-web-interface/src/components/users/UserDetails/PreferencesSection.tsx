@@ -21,6 +21,7 @@ import { ReadOnlyFormGroup } from 'components/common';
 import Store from 'logic/local-storage/Store';
 import type User from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   user: User;
@@ -34,6 +35,7 @@ const defaultPreferences = {
 };
 
 const PreferencesSection = ({ user: { preferences: databasePreferences, readOnly } }: Props) => {
+  const { t } = useTranslation();
   let preferences = databasePreferences || defaultPreferences;
 
   if (readOnly) {
@@ -48,12 +50,12 @@ const PreferencesSection = ({ user: { preferences: databasePreferences, readOnly
   const { enableSmartSearch, updateUnfocussed, searchSidebarIsPinned, dashboardSidebarIsPinned } = preferences;
 
   return (
-    <SectionComponent title="Preferences">
-      <ReadOnlyFormGroup label="Search autocompletion" value={enableSmartSearch ?? false} />
-      <ReadOnlyFormGroup label="Update unfocused" value={updateUnfocussed ?? false} />
-      <ReadOnlyFormGroup label="Pin search sidebar" value={searchSidebarIsPinned ?? false} />
-      <ReadOnlyFormGroup label="Pin dashboard sidebar" value={dashboardSidebarIsPinned ?? false} />
-      <ReadOnlyFormGroup label="Theme mode" value={preferences?.[PREFERENCES_THEME_MODE] ?? 'Not configured'} />
+    <SectionComponent title={t('Preferences')}>
+      <ReadOnlyFormGroup label={t('Search autocompletion')} value={enableSmartSearch ?? false} />
+      <ReadOnlyFormGroup label={t('Update unfocused')} value={updateUnfocussed ?? false} />
+      <ReadOnlyFormGroup label={t('Pin search sidebar')} value={searchSidebarIsPinned ?? false} />
+      <ReadOnlyFormGroup label={t('Pin dashboard sidebar')} value={dashboardSidebarIsPinned ?? false} />
+      <ReadOnlyFormGroup label={t('Theme mode')} value={preferences?.[PREFERENCES_THEME_MODE] ?? 'Not configured'} />
     </SectionComponent>
   );
 };

@@ -23,6 +23,7 @@ import AuthenticationDomain from 'domainActions/authentication/AuthenticationDom
 import { FormikInput, Spinner } from 'components/common';
 import { Button, Row, Col } from 'components/bootstrap';
 import type { LoginTestResult } from 'hooks/useAuthentication';
+import useTranslation from 'i18n/useTranslation';
 
 import ConnectionErrors, { NotificationContainer } from './ConnectionErrors';
 import type { WizardFormValues } from './BackendWizardContext';
@@ -33,6 +34,7 @@ type Props = {
 };
 
 const UserLoginTest = ({ prepareSubmitPayload }: Props) => {
+  const { t } = useTranslation();
   const { authBackendMeta } = useContext(BackendWizardContext);
   const initialLoginStatus = {
     loading: false,
@@ -85,20 +87,23 @@ const UserLoginTest = ({ prepareSubmitPayload }: Props) => {
   return (
     <>
       <p>
-        Verify the settings by loading the entry for the given user name. If you omit the password, no authentication
-        attempt will be made.
+        {t(
+          'Verify the settings by loading the entry for the given user name. If you omit the password, no authentication attempt will be made.',
+        )}
       </p>
       <Formik onSubmit={_handleLoginTest} initialValues={{ password: '', username: '' }}>
         <Form className="form">
           <Row className="no-bm">
             <Col sm={6}>
-              <FormikInput label="Username" name="username" id="user-login-username" required />
+              <FormikInput label={t('Username')} name="username" id="user-login-username" required />
             </Col>
             <Col sm={6}>
-              <FormikInput label="Password" name="password" type="password" id="user-login-password" required />
+              <FormikInput label={t('Password')} name="password" type="password" id="user-login-password" required />
             </Col>
           </Row>
-          <Button type="submit">{loading ? <Spinner delay={0} text="Test User Login" /> : 'Test User Login'}</Button>
+          <Button type="submit">
+            {loading ? <Spinner delay={0} text={t('Test User Login')} /> : 'Test User Login'}
+          </Button>
           {!hasErrors && testFinished && (
             <NotificationContainer bsStyle={success ? 'success' : 'danger'}>
               <b>
@@ -111,8 +116,8 @@ const UserLoginTest = ({ prepareSubmitPayload }: Props) => {
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>User Attribute</th>
-                        <th>Value</th>
+                        <th>{t('User Attribute')}</th>
+                        <th>{t('Value')}</th>
                       </tr>
                     </thead>
 

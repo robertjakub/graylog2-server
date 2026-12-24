@@ -19,6 +19,7 @@ import * as React from 'react';
 import { DocumentTitle } from 'components/common';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import type { WizardFormValues } from 'components/authentication/directoryServices/BackendWizard/BackendWizardContext';
+import { translate } from 'i18n/translate';
 
 import WizardPageHeader from './WizardPageHeader';
 
@@ -30,57 +31,80 @@ export const AUTH_BACKEND_META = {
   serviceTitle: 'LDAP',
 };
 
-export const HELP = {
+export const getHelp = () => ({
   // server config help
   systemUserDn: (
     <span>
-      The username for the initial connection to the LDAP server, e.g. <code>cn=admin,dc=example,dc=com</code>, this
-      might be optional depending on your LDAP server.
+      {translate(
+        'The username for the initial connection to the LDAP server, e.g. {example}, this might be optional depending on your LDAP server.',
+        { example: <code>cn=admin,dc=example,dc=com</code> },
+      )}
     </span>
   ),
-  systemUserPassword: 'The password for the initial connection to the LDAP server.',
+  systemUserPassword: translate('The password for the initial connection to the LDAP server.'),
   // user sync help
   userSearchBase: (
     <span>
-      The base tree to limit the LDAP search query to, e.g. <code>cn=users,dc=example,dc=com</code>.
+      {translate('The base tree to limit the LDAP search query to, e.g. {example}.', {
+        example: <code>cn=users,dc=example,dc=com</code>,
+      })}
     </span>
   ),
   userSearchPattern: (
     <span>
-      For example <code className="text-nowrap">{'(&(uid={0})(objectClass=inetOrgPerson))'}</code>. The string{' '}
-      <code>{'{0}'}</code> will be replaced by the entered username.
+      {translate('For example {pattern}. The string {placeholder} will be replaced by the entered username.', {
+        pattern: <code className="text-nowrap">{`(&(uid={0})(objectClass=inetOrgPerson))`}</code>,
+        placeholder: <code>{'{0}'}</code>,
+      })}
     </span>
   ),
   userNameAttribute: (
     <span>
-      Which LDAP attribute to use for the username of the synchronized user, e.g <code>uid</code>.<br />
-      Try to load a test user in the sidebar section <i>User Login Test</i>, if you are unsure which attribute to use.
+      {translate(
+        'Which LDAP attribute to use for the username of the synchronized user, e.g {attribute}. Try to load a test user in the sidebar section {section}, if you are unsure which attribute to use.',
+        {
+          attribute: <code>uid</code>,
+          section: <i>{translate('User Login Test')}</i>,
+        },
+      )}
     </span>
   ),
   userFullNameAttribute: (
     <span>
-      Which LDAP attribute to use for the full name of a synchronized user, e.g. <code>cn</code>.<br />
+      {translate('Which LDAP attribute to use for the full name of a synchronized user, e.g. {attribute}.', {
+        attribute: <code>cn</code>,
+      })}
     </span>
   ),
   userUniqueIdAttribute: (
     <span>
-      Which LDAP attribute to use for the ID of a synchronized user, e.g. <code>entryUUID</code>.<br />
+      {translate('Which LDAP attribute to use for the ID of a synchronized user, e.g. {attribute}.', {
+        attribute: <code>entryUUID</code>,
+      })}
     </span>
   ),
   defaultRoles: (
     <span>
-      The default roles synchronized user will obtain. All users need the <code>Reader</code> role, to use the web
-      interface
+      {translate(
+        'The default roles synchronized user will obtain. All users need the {role} role, to use the web interface',
+        { role: <code>{translate('Reader')}</code> },
+      )}
     </span>
   ),
-  defaultUserTimezone: <span>Choose the default time zone for new users.</span>,
+  defaultUserTimezone: <span>{translate('Choose the default time zone for new users.')}</span>,
   emailAttributes: (
     <span>
-      Which LDAP attribute to use for the user&apos;s email address, e.g. <code>mail</code>.<br />
-      You can specify multiple attributes, type <kbd>Tab</kbd> or <kbd>Enter</kbd> to accept your value.
+      {translate(
+        "Which LDAP attribute to use for the user's email address, e.g. {attribute}. You can specify multiple attributes, type {tab} or {enter} to accept your value.",
+        {
+          attribute: <code>mail</code>,
+          tab: <kbd>{translate('Tab')}</kbd>,
+          enter: <kbd>{translate('Enter')}</kbd>,
+        },
+      )}
     </span>
   ),
-};
+});
 
 const INITIAL_VALUES: Partial<WizardFormValues> = {
   title: AUTH_BACKEND_META.serviceTitle,
@@ -98,11 +122,11 @@ const BackendCreate = () => {
   const enterpriseGroupSyncPlugin = getEnterpriseGroupSyncPlugin();
   const { help: groupSyncHelp = {}, initialValues: initialGroupSyncValues = {} } =
     enterpriseGroupSyncPlugin?.wizardConfig?.ldap ?? {};
-  const help = { ...HELP, ...groupSyncHelp };
+  const help = { ...getHelp(), ...groupSyncHelp };
   const initialValues = { ...INITIAL_VALUES, ...initialGroupSyncValues };
 
   return (
-    <DocumentTitle title="Create LDAP Authentication Service">
+    <DocumentTitle title={translate('Create LDAP Authentication Service')}>
       <WizardPageHeader />
       <BackendWizard
         onSubmit={handleCreate}

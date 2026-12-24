@@ -25,6 +25,7 @@ import { AUTHZ_ROLES_QUERY_KEY } from 'hooks/useAuthzRoles';
 import { DataTable, Spinner, PaginatedList, NoSearchResult } from 'components/common';
 import { Col, Row } from 'components/bootstrap';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
+import useTranslation from 'i18n/useTranslation';
 
 import RolesOverviewItem from './RolesOverviewItem';
 import RolesFilter from './RolesFilter';
@@ -72,6 +73,7 @@ const getUseTeamMembersHook = () => {
 };
 
 const RolesOverview = () => {
+  const { t } = useTranslation();
   const { page, pageSize: perPage, resetPage } = usePaginationQueryParameter();
   const [query, setQuery] = useState('');
   const queryClient = useQueryClient();
@@ -120,7 +122,7 @@ const RolesOverview = () => {
       <Row className="content">
         <Col xs={12}>
           <Header>
-            <h2>Roles</h2>
+            <h2>{t('Roles')}</h2>
             {isFetching && <LoadingSpinner text="" delay={0} />}
           </Header>
           <p className="description">Found {paginatedRoles.pagination.total} roles on the system.</p>
@@ -132,7 +134,7 @@ const RolesOverview = () => {
               headerCellFormatter={_headerCellFormatter}
               sortByKey="name"
               rows={roles.toJS()}
-              noDataText={<NoSearchResult>No roles have been found.</NoSearchResult>}
+              noDataText={<NoSearchResult>{t('No roles have been found.')}</NoSearchResult>}
               customFilter={searchFilter}
               dataRowFormatter={_rolesOverviewItem}
               filterKeys={[]}

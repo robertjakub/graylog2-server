@@ -23,6 +23,7 @@ import { FormikFormGroup, ReadOnlyFormGroup } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import type User from 'logic/users/User';
 import type { PreferencesUpdateMap } from 'api/preferences';
+import { translate } from 'i18n/translate';
 
 type Props = {
   user: User;
@@ -30,7 +31,7 @@ type Props = {
 };
 
 const PreferencesSection = ({ user, onSubmit }: Props) => (
-  <SectionComponent title="Preferences">
+  <SectionComponent title={translate('Preferences')}>
     <Formik<PreferencesUpdateMap> onSubmit={onSubmit} initialValues={user.preferences}>
       {({ isSubmitting, isValid }) => (
         <Form className="form form-horizontal">
@@ -38,9 +39,9 @@ const PreferencesSection = ({ user, onSubmit }: Props) => (
             id="timeout-controls"
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
-            label="Search autocompletion">
+            label={translate('Search autocompletion')}>
             <FormikFormGroup
-              label="Enable autocompletion"
+              label={translate('Enable autocompletion')}
               name="enableSmartSearch"
               formGroupClassName="form-group no-bm"
               type="checkbox"
@@ -51,9 +52,9 @@ const PreferencesSection = ({ user, onSubmit }: Props) => (
             id="update-unfocused-controls"
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
-            label="Update unfocused">
+            label={translate('Update unfocused')}>
             <FormikFormGroup
-              label="Update unfocused"
+              label={translate('Update unfocused')}
               name="updateUnfocussed"
               formGroupClassName="form-group no-bm"
               type="checkbox"
@@ -64,13 +65,13 @@ const PreferencesSection = ({ user, onSubmit }: Props) => (
             id="search-sidebar-controls"
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
-            label="Search sidebar">
+            label={translate('Search sidebar')}>
             <FormikFormGroup
-              label="Is pinned"
+              label={translate('Is pinned')}
               name="searchSidebarIsPinned"
               formGroupClassName="form-group no-bm"
               type="checkbox"
-              help="Can also be changed by using the search sidebar pin icon"
+              help={translate('Can also be changed by using the search sidebar pin icon')}
             />
           </Input>
 
@@ -78,27 +79,31 @@ const PreferencesSection = ({ user, onSubmit }: Props) => (
             id="dashboard-sidebar-controls"
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
-            label="Dashboard sidebar">
+            label={translate('Dashboard sidebar')}>
             <FormikFormGroup
-              label="Is pinned"
+              label={translate('Is pinned')}
               name="dashboardSidebarIsPinned"
               formGroupClassName="form-group no-bm"
               type="checkbox"
-              help="Can also be changed by using the dashboard sidebar pin icon"
+              help={translate('Can also be changed by using the dashboard sidebar pin icon')}
             />
           </Input>
 
           <ReadOnlyFormGroup
-            label="Theme mode"
+            label={translate('Theme mode')}
             value={user.preferences?.[PREFERENCES_THEME_MODE] ?? 'Not configured'}
-            help="Can be changed by using the toggle in the user dropdown"
+            help={translate('Can be changed by using the toggle in the user dropdown')}
           />
 
           <Row className="no-bm">
             <Col xs={12}>
               <div className="pull-right">
-                <Button bsStyle="primary" disabled={isSubmitting || !isValid} title="Update Preferences" type="submit">
-                  Update Preferences
+                <Button
+                  bsStyle="primary"
+                  disabled={isSubmitting || !isValid}
+                  title={translate('Update Preferences')}
+                  type="submit">
+                  {translate('Update Preferences')}
                 </Button>
               </div>
             </Col>

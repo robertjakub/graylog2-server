@@ -23,6 +23,7 @@ import styled from 'styled-components';
 import { Button } from 'components/bootstrap';
 import type { TypeAheadInputOnKeyDown, TypeAheadInputRef } from 'components/common/TypeAheadInput';
 import TypeAheadInput from 'components/common/TypeAheadInput';
+import { translate } from 'i18n/translate';
 
 const StyledButton = styled(Button)`
   margin-left: 5px;
@@ -204,10 +205,10 @@ const TypeAheadDataFilter = ({
           onKeyDown={onFilterKeyDown}
         />
         <StyledButton type="button" onClick={applyFilters}>
-          Filter
+          {translate('Filter')}
         </StyledButton>
         <StyledButton type="button" onClick={resetFilters} disabled={filterText === ''}>
-          Reset
+          {translate('Reset')}
         </StyledButton>
       </div>
     </div>

@@ -21,6 +21,7 @@ import type { WizardSubmitPayload } from 'logic/authentication/directoryServices
 import AuthenticationDomain from 'domainActions/authentication/AuthenticationDomain';
 import { Button } from 'components/bootstrap';
 import { Spinner } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import ConnectionErrors, { NotificationContainer } from './ConnectionErrors';
 import type { WizardFormValues } from './BackendWizardContext';
@@ -45,6 +46,7 @@ type Props = {
 };
 
 const ServerConnectionTest = ({ prepareSubmitPayload }: Props) => {
+  const { t } = useTranslation();
   const { authBackendMeta } = useContext(BackendWizardContext);
   const [{ loading, success, message, errors }, setConnectionStatus] = useState({
     loading: false,
@@ -76,11 +78,12 @@ const ServerConnectionTest = ({ prepareSubmitPayload }: Props) => {
   return (
     <>
       <p>
-        Performs a background connection check with the address and credentials defined in the step &quot;Server
-        Configuration&quot;.
+        {t(
+          'Performs a background connection check with the address and credentials defined in the step "Server Configuration".',
+        )}
       </p>
       <Button onClick={_handleConnectionCheck} type="button">
-        {loading ? <Spinner delay={0} text="Test Server Connection" /> : 'Test Server Connection'}
+        {loading ? <Spinner delay={0} text={t('Test Server Connection')} /> : 'Test Server Connection'}
       </Button>
       {success && (
         <NotificationContainer bsStyle="success">

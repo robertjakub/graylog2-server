@@ -30,6 +30,7 @@ import SectionComponent from 'components/common/Section/SectionComponent';
 import usePasswordComplexityConfig from 'components/users/usePasswordComplexityConfig';
 import type { PasswordComplexityConfigType } from 'components/configurations/Types';
 import usePasswordHelpText from 'components/users/usePasswordHelpText';
+import useTranslation from 'i18n/useTranslation';
 
 import { validatePasswords } from '../UserCreate/PasswordFormGroup';
 
@@ -70,6 +71,7 @@ const _onSubmit = (formData, userId) => {
 };
 
 const PasswordGroup = ({ passwordComplexityConfig }: PasswordGroupProps) => {
+  const { t } = useTranslation();
   const minLength = passwordComplexityConfig.min_length;
   const effectiveHelpText = usePasswordHelpText({ passwordComplexityConfig });
 
@@ -84,7 +86,7 @@ const PasswordGroup = ({ passwordComplexityConfig }: PasswordGroupProps) => {
   return (
     <>
       <FormikFormGroup
-        label="New Password"
+        label={t('New Password')}
         name="password"
         type="password"
         help={effectiveHelpText}
@@ -96,7 +98,7 @@ const PasswordGroup = ({ passwordComplexityConfig }: PasswordGroupProps) => {
         required
       />
       <FormikFormGroup
-        label="Repeat Password"
+        label={t('Repeat Password')}
         name="password_repeat"
         type="password"
         minLength={minLength}
@@ -115,6 +117,7 @@ const InvisibleInput = styled.input`
 `;
 
 const PasswordSection = ({ user: { id } }: Props) => {
+  const { t } = useTranslation();
   const currentUser = useCurrentUser();
   const { isPermitted } = usePermissions();
   const passwordComplexityConfig = usePasswordComplexityConfig();
@@ -127,11 +130,11 @@ const PasswordSection = ({ user: { id } }: Props) => {
   }
 
   return (
-    <SectionComponent title="Password">
-      <Alert bsStyle="info" title="Changing the Password">
-        Changing the password will log the user out and will invalidate all their current sessions. If you are changing
-        your own password, you will be logged out right after saving. In that case, make sure to save any pending
-        changes first.
+    <SectionComponent title={t('Password')}>
+      <Alert bsStyle="info" title={t('Changing the Password')}>
+        {t(
+          'Changing the password will log the user out and will invalidate all their current sessions. If you are changing your own password, you will be logged out right after saving. In that case, make sure to save any pending changes first.',
+        )}
       </Alert>
       <Formik onSubmit={(formData) => _onSubmit(formData, id)} validate={validate} initialValues={{}}>
         {({ isSubmitting, isValid }) => (
@@ -145,7 +148,7 @@ const PasswordSection = ({ user: { id } }: Props) => {
             />
             {requiresOldPassword && (
               <FormikFormGroup
-                label="Old Password"
+                label={t('Old Password')}
                 name="old_password"
                 type="password"
                 maxLength={100}
@@ -159,8 +162,12 @@ const PasswordSection = ({ user: { id } }: Props) => {
             <Row className="no-bm">
               <Col xs={12}>
                 <div className="pull-right">
-                  <Button bsStyle="primary" disabled={isSubmitting || !isValid} title="Change Password" type="submit">
-                    Change Password
+                  <Button
+                    bsStyle="primary"
+                    disabled={isSubmitting || !isValid}
+                    title={t('Change Password')}
+                    type="submit">
+                    {t('Change Password')}
                   </Button>
                 </div>
               </Col>

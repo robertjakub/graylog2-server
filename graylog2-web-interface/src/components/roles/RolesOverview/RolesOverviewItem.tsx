@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { Link, TextOverflowEllipsis } from 'components/common';
 import Routes from 'routing/Routes';
 import type Role from 'logic/roles/Role';
+import { translate } from 'i18n/translate';
 import type { UserContext } from 'hooks/useAuthzRoles';
 
 import ActionsCell from './ActionsCell';
@@ -42,7 +43,7 @@ const RolesOverviewItem = ({ role: { id, name, description, readOnly }, users, o
       <Link to={Routes.SYSTEM.AUTHZROLES.show(id)}>{name}</Link>
     </td>
     <DescriptionCell>
-      <TextOverflowEllipsis>{description}</TextOverflowEllipsis>
+      <TextOverflowEllipsis>{translate(description)}</TextOverflowEllipsis>
     </DescriptionCell>
     <UsersCell users={Immutable.Set(users)} />
     <ActionsCell roleId={id} roleName={name} readOnly={readOnly} onDeleted={onDeleted} />

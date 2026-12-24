@@ -28,6 +28,7 @@ import type Role from 'logic/roles/Role';
 import type { PaginatedList } from 'stores/PaginationTypes';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import UsersSelector from './UsersSelector';
 
@@ -41,6 +42,7 @@ const Container = styled.div`
 `;
 
 const UsersSection = ({ role: { id, name }, role }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [paginatedUsers, setPaginatedUsers] = useState<PaginatedList<UserOverview>>();
   const [errors, setErrors] = useState<string | undefined>();
@@ -100,16 +102,16 @@ const UsersSection = ({ role: { id, name }, role }: Props) => {
   };
 
   return (
-    <SectionComponent title="Users" showLoading={loading}>
-      <h3>Assign Users</h3>
+    <SectionComponent title={t('Users')} showLoading={loading}>
+      <h3>{t('Assign Users')}</h3>
       <Container>
         <UsersSelector onSubmit={_onAssignUser} role={role} refreshVersion={refreshVersion} />
       </Container>
       <ErrorAlert onClose={setErrors}>{errors}</ErrorAlert>
-      <h3>Selected Users</h3>
+      <h3>{t('Selected Users')}</h3>
       <Container>
         <PaginatedItemOverview
-          noDataText="No selected users have been found."
+          noDataText={t('No selected users have been found.')}
           onLoad={_onLoad}
           overrideList={paginatedUsers}
           onDeleteItem={_onUnassignUser}

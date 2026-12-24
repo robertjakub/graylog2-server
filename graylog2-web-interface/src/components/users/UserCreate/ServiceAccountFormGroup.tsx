@@ -20,8 +20,10 @@ import { Field } from 'formik';
 
 import { Input, BootstrapModalConfirm } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
+import useTranslation from 'i18n/useTranslation';
 
 const ServiceAccountFormGroup = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
 
   return (
@@ -53,9 +55,9 @@ const ServiceAccountFormGroup = () => {
               id="service-account-controls"
               labelClassName="col-sm-3"
               wrapperClassName="col-sm-9"
-              label="Service Account">
+              label={t('Service Account')}>
               <Input
-                label="User is a Service Account"
+                label={t('User is a Service Account')}
                 id="service_account"
                 type="checkbox"
                 wrapperClassName="col-sm-9"
@@ -67,11 +69,12 @@ const ServiceAccountFormGroup = () => {
             </Input>
             <BootstrapModalConfirm
               showModal={showModal}
-              title="Are you sure?"
+              title={t('Are you sure?')}
               onConfirm={handleCheckServiceAccount}
               onCancel={handleCancel}>
-              Changing this user to a Service Account prevents the user from logging into the web interface and editing
-              their settings. (e.g., API tokens) Do you wish to proceed?
+              {t(
+                'Changing this user to a Service Account prevents the user from logging into the web interface and editing their settings. (e.g., API tokens) Do you wish to proceed?',
+              )}
             </BootstrapModalConfirm>
           </>
         );

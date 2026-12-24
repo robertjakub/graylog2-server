@@ -23,6 +23,7 @@ import { ReadOnlyFormGroup } from 'components/common';
 import type User from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 
 import ProfileUpdateInfo from './ProfileUpdateInfo';
 
@@ -47,14 +48,15 @@ const StyledReadOnlyFormGroup = styled(ReadOnlyFormGroup)`
 `;
 
 const ProfileSection = ({ user, onSubmit }: Props) => {
+  const { t } = useTranslation();
   const { username, fullName, firstName, lastName, email } = user;
 
   const _getUserNameGroup = () => {
     if (isCloud) {
-      return <StyledReadOnlyFormGroup label="Email" value={email} />;
+      return <StyledReadOnlyFormGroup label={t('Email')} value={email} />;
     }
 
-    return <StyledReadOnlyFormGroup label="Username" value={username} />;
+    return <StyledReadOnlyFormGroup label={t('Username')} value={username} />;
   };
 
   const _getEmailGroup = () => {
@@ -68,12 +70,12 @@ const ProfileSection = ({ user, onSubmit }: Props) => {
   const isOldUser = () => fullName && !firstName && !lastName;
 
   return (
-    <SectionComponent title="Profile">
+    <SectionComponent title={t('Profile')}>
       {isOldUser() && <ProfileUpdateInfo />}
       <Formik onSubmit={onSubmit} initialValues={{ email, first_name: firstName, last_name: lastName }}>
         {({ isSubmitting, isValid }) => (
           <Form className="form form-horizontal">
-            {isOldUser() && <StyledReadOnlyFormGroup label="Full Name" value={fullName} />}
+            {isOldUser() && <StyledReadOnlyFormGroup label={t('Full Name')} value={fullName} />}
             <FirstNameFormGroup />
             <LastNameFormGroup />
             {_getUserNameGroup()}
@@ -81,8 +83,12 @@ const ProfileSection = ({ user, onSubmit }: Props) => {
             <Row className="no-bm">
               <Col xs={12}>
                 <div className="pull-right">
-                  <Button bsStyle="primary" disabled={isSubmitting || !isValid} title="Update Profile" type="submit">
-                    Update Profile
+                  <Button
+                    bsStyle="primary"
+                    disabled={isSubmitting || !isValid}
+                    title={t('Update Profile')}
+                    type="submit">
+                    {t('Update Profile')}
                   </Button>
                 </div>
               </Col>

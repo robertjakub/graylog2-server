@@ -22,6 +22,7 @@ import type { DirectoryServiceBackend } from 'logic/authentication/directoryServ
 import type Role from 'logic/roles/Role';
 import { EnterprisePluginNotFound } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 import EditLinkButton from './EditLinkButton';
 
@@ -34,13 +35,14 @@ type Props = {
 };
 
 const GroupSyncSection = ({ authenticationBackend, roles, excludedFields = undefined }: Props) => {
+  const { t } = useTranslation();
   const enterpriseGroupSyncPlugin = getEnterpriseGroupSyncPlugin();
   const GroupSyncSectionPlugin = enterpriseGroupSyncPlugin?.components.GroupSyncSection;
 
   if (!GroupSyncSectionPlugin) {
     return (
       <SectionComponent
-        title="Group Synchronization"
+        title={t('Group Synchronization')}
         headerActions={<EditLinkButton authenticationBackendId={authenticationBackend.id} stepKey={GROUP_SYNC_KEY} />}>
         <EnterprisePluginNotFound featureName="group synchronization" />
       </SectionComponent>

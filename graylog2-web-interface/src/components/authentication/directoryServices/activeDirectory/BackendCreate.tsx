@@ -19,56 +19,74 @@ import * as React from 'react';
 import { DocumentTitle } from 'components/common';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import type { WizardFormValues } from 'components/authentication/directoryServices/BackendWizard/BackendWizardContext';
+import { translate } from 'i18n/translate';
 
 import WizardPageHeader from './WizardPageHeader';
 
 import BackendWizard from '../BackendWizard';
 import handleCreate from '../HandleCreate';
 
-export const HELP = {
+export const getHelp = () => ({
   // server config help
   systemUserDn: (
     <span>
-      The username for the initial connection to the Active Directory server, e.g. <code>ldapbind@some.domain</code>.
-      <br />
-      This needs to match the <code>userPrincipalName</code> of that user.
+      {translate(
+        'The username for the initial connection to the Active Directory server, e.g. {example}. This needs to match the {attribute} of that user.',
+        {
+          example: <code>ldapbind@some.domain</code>,
+          attribute: <code>userPrincipalName</code>,
+        },
+      )}
     </span>
   ),
-  systemUserPassword: 'The password for the initial connection to the Active Directory server.',
+  systemUserPassword: translate('The password for the initial connection to the Active Directory server.'),
   // user sync help
   userSearchBase: (
     <span>
-      The base tree to limit the Active Directory search query to, e.g. <code>cn=users,dc=example,dc=com</code>.
+      {translate('The base tree to limit the Active Directory search query to, e.g. {example}.', {
+        example: <code>cn=users,dc=example,dc=com</code>,
+      })}
     </span>
   ),
   userSearchPattern: (
     <span>
-      For example{' '}
-      <code className="text-nowrap">{'(&(objectClass=user)(|(sAMAccountName={0})(userPrincipalName={0})))'}</code>. The
-      string <code>{'{0}'}</code> will be replaced by the entered username.
+      {translate('For example {pattern}. The string {placeholder} will be replaced by the entered username.', {
+        pattern: (
+          <code className="text-nowrap">{`(&(objectClass=user)(|(sAMAccountName={0})(userPrincipalName={0})))`}</code>
+        ),
+        placeholder: <code>{'{0}'}</code>,
+      })}
     </span>
   ),
   userNameAttribute: (
     <span>
-      Which Active Directory attribute to use for the full name of the synchronized user, e.g.{' '}
-      <code>userPrincipalName</code>.<br />
-      Try to load a test user in the sidebar section <i>User Login Test</i>, if you are unsure which attribute to use.
+      {translate(
+        'Which Active Directory attribute to use for the full name of the synchronized user, e.g. {attribute}. Try to load a test user in the sidebar section {section}, if you are unsure which attribute to use.',
+        {
+          attribute: <code>userPrincipalName</code>,
+          section: <i>{translate('User Login Test')}</i>,
+        },
+      )}
     </span>
   ),
   userFullNameAttribute: (
     <span>
-      Which Active Directory attribute to use for the full name of a synchronized user, e.g. <code>displayName</code>.
-      <br />
+      {translate(
+        'Which Active Directory attribute to use for the full name of a synchronized user, e.g. {attribute}.',
+        { attribute: <code>displayName</code> },
+      )}
     </span>
   ),
   defaultRoles: (
     <span>
-      The default roles synchronized user will obtain. All users need the <code>Reader</code> role, to use the web
-      interface
+      {translate(
+        'The default roles synchronized user will obtain. All users need the {role} role, to use the web interface',
+        { role: <code>{translate('Reader')}</code> },
+      )}
     </span>
   ),
-  defaultUserTimezone: <span>Choose the default time zone for new users.</span>,
-};
+  defaultUserTimezone: <span>{translate('Choose the default time zone for new users.')}</span>,
+});
 
 export const AUTH_BACKEND_META = {
   serviceTitle: 'Active Directory',
@@ -93,12 +111,12 @@ const BackendCreate = () => {
     excludedFields: groupSyncExcludedFields = {},
     initialValues: initialGroupSyncValues,
   } = enterpriseGroupSyncPlugin?.wizardConfig?.activeDirectory ?? {};
-  const help = { ...HELP, ...groupSyncHelp };
+  const help = { ...getHelp(), ...groupSyncHelp };
   const initialValues = { ...INITIAL_VALUES, ...initialGroupSyncValues };
   const excludedFields = { ...groupSyncExcludedFields, userUniqueIdAttribute: true, emailAttributes: true };
 
   return (
-    <DocumentTitle title="Create Active Directory Authentication Services">
+    <DocumentTitle title={translate('Create Active Directory Authentication Services')}>
       <WizardPageHeader />
       <BackendWizard
         authBackendMeta={AUTH_BACKEND_META}

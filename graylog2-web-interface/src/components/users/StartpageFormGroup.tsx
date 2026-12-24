@@ -35,6 +35,7 @@ import type { SettingsFormValues } from 'components/users/UserEdit/SettingsSecti
 // eslint-disable-next-line no-restricted-imports
 import { hasAdminPermission, isAnyPermitted, isPermitted } from 'util/PermissionsMixin';
 import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -152,6 +153,7 @@ const useStartPageOptions = (userId, permissions) => {
 };
 
 const StartpageFormGroup = ({ userId, permissions }: Props) => {
+  const { t } = useTranslation();
   const {
     data: { valid: validSecurityLicense },
   } = usePluggableLicenseCheck('/license/security');
@@ -173,17 +175,17 @@ const StartpageFormGroup = ({ userId, permissions }: Props) => {
           : value?.id && options.findIndex(({ value: v }) => v === value.id) < 0;
 
         const error = isMissingPermission ? (
-          <Alert bsStyle="warning">User is missing permission for the configured page</Alert>
+          <Alert bsStyle="warning">{t('User is missing permission for the configured page')}</Alert>
         ) : null;
 
         const resetBtn = value?.type ? (
-          <ResetBtn onClick={() => onChange({ target: { name, value: null } })}>Reset</ResetBtn>
+          <ResetBtn onClick={() => onChange({ target: { name, value: null } })}>{t('Reset')}</ResetBtn>
         ) : null;
 
         return (
           <Input
             id="startpage"
-            label="Start page"
+            label={t('Start page')}
             help="Select the page the user sees right after log in. Only entities are selectable which the user has permissions for."
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
@@ -192,7 +194,7 @@ const StartpageFormGroup = ({ userId, permissions }: Props) => {
               <Container>
                 <TypeSelect
                   options={showSecurityOption ? [...typeOptions, securityOverviewOption] : typeOptions}
-                  placeholder="Select type"
+                  placeholder={t('Select type')}
                   onChange={(newType) => {
                     if (!newType) {
                       onChange({ target: { name, value: null } });

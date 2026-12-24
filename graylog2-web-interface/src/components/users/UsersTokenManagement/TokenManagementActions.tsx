@@ -19,6 +19,7 @@ import React, { useState } from 'react';
 import { Button, ButtonToolbar } from 'components/bootstrap';
 import { ConfirmDialog, IfPermitted } from 'components/common';
 import useDeleteTokenMutation from 'components/users/UsersTokenManagement/hooks/useDeleteTokenMutation';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   userId: string;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const TokenActions = ({ userId, username, tokenId, tokenName, onDeleteCallback = () => {} }: Props) => {
+  const { t } = useTranslation();
   const { deleteToken } = useDeleteTokenMutation(userId, tokenId);
   const [showDeleteDialog, setShowDeleteDialog] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
@@ -54,8 +56,12 @@ const TokenActions = ({ userId, username, tokenId, tokenName, onDeleteCallback =
   return (
     <IfPermitted permissions={[`users:tokenremove:${username}`]}>
       {showDeleteDialog && (
-        <ConfirmDialog show={showDeleteDialog} title="Deleting token" onCancel={cancelDelete} onConfirm={handleDelete}>
-          <p>You are about to delete the token: &quot;{tokenName}&quot;. Are you sure?</p>
+        <ConfirmDialog
+          show={showDeleteDialog}
+          title={t('Deleting token')}
+          onCancel={cancelDelete}
+          onConfirm={handleDelete}>
+          <p>{t('You are about to delete the token: "{name}". Are you sure?', { name: tokenName })}</p>
         </ConfirmDialog>
       )}
 

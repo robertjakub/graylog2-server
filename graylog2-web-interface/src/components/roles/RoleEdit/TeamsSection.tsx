@@ -20,17 +20,19 @@ import { PluginStore } from 'graylog-web-plugin/plugin';
 import type Role from 'logic/roles/Role';
 import { EnterprisePluginNotFound } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   role: Role;
 };
 
 const TeamsSection = ({ role }: Props) => {
+  const { t } = useTranslation();
   const teamsPlugin = PluginStore.exports('teams');
   const RoleTeamsAssignment = teamsPlugin?.[0]?.RoleTeamsAssignment;
 
   return (
-    <SectionComponent title="Teams">
+    <SectionComponent title={t('Teams')}>
       {RoleTeamsAssignment ? <RoleTeamsAssignment role={role} /> : <EnterprisePluginNotFound featureName="teams" />}
     </SectionComponent>
   );

@@ -26,6 +26,8 @@ import { Button, MenuItem, ButtonToolbar, DeleteMenuItem } from 'components/boot
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { MoreActions } from 'components/common/EntityDataTable';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   user: UserOverview;
@@ -46,20 +48,24 @@ const EditTokensAction = ({
   wrapperComponent: React.ComponentType<any>;
 }) => (
   <LinkContainer to={Routes.SYSTEM.USERS.TOKENS.edit(id)}>
-    <WrapperComponent id={`edit-tokens-${id}`} bsSize="xs" title={`Edit tokens of user ${fullName}`}>
-      Edit tokens
+    <WrapperComponent
+      id={`edit-tokens-${id}`}
+      bsSize="xs"
+      title={translate('Edit tokens of user {fullName}', { fullName })}>
+      {translate('Edit tokens')}
     </WrapperComponent>
   </LinkContainer>
 );
 
 const ReadOnlyActions = ({ user }: { user: UserOverview }) => {
-  const tooltip = <>System users can only be modified in the server configuration file.</>;
+  const { t } = useTranslation();
+  const tooltip = <>{t('System users can only be modified in the server configuration file.')}</>;
 
   return (
     <>
       <OverlayTrigger placement="left" overlay={tooltip} trigger={['hover']}>
         <Button bsSize="xs" bsStyle="info" disabled>
-          System user
+          {t('System user')}
         </Button>
       </OverlayTrigger>
       <EditTokensAction user={user} wrapperComponent={Button} />
@@ -118,8 +124,8 @@ const EditActions = ({
     <>
       <IfPermitted permissions={[`users:edit:${username}`]}>
         <LinkContainer to={Routes.SYSTEM.USERS.edit(id)}>
-          <Button id={`edit-user-${id}`} bsSize="xs" title={`Edit user ${fullName}`}>
-            Edit
+          <Button id={`edit-user-${id}`} bsSize="xs" title={translate('Edit user {fullName}', { fullName })}>
+            {translate('Edit')}
           </Button>
         </LinkContainer>
       </IfPermitted>
@@ -132,8 +138,8 @@ const EditActions = ({
             <MenuItem
               id={`set-status-user-${id}`}
               onClick={_toggleStatus}
-              title={`Set new account status for ${fullName}`}>
-              {accountStatus === 'enabled' ? 'Disable' : 'Enable'}
+              title={translate('Set new account status for {fullName}', { fullName })}>
+              {translate(accountStatus === 'enabled' ? 'Disable' : 'Enable')}
             </MenuItem>
           )}
           <DeleteMenuItem id={`delete-user-${id}`} title={`Delete user ${fullName}`} onClick={_deleteUser} />

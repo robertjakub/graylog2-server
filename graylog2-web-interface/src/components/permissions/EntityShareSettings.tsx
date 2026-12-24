@@ -32,6 +32,7 @@ import type {
 import GranteesSelector from 'components/permissions/Grantee/GranteesSelector';
 import GranteesList from 'components/permissions/Grantee/GranteesList';
 import usePluggableEntityCollectionGranteeList from 'hooks/usePluggableEntityCollectionGranteeList';
+import { translate } from 'i18n/translate';
 
 import ShareableEntityURL from './ShareableEntityURL';
 import EntityShareValidationsDependencies from './EntityShareValidationsDependencies';
@@ -129,7 +130,7 @@ const EntityShareSettings = ({
   return (
     <>
       <Section>
-        <GranteesSelectorHeadline>Add Collaborator</GranteesSelectorHeadline>
+        <GranteesSelectorHeadline>{translate('Add Collaborator')}</GranteesSelectorHeadline>
         <p>{description}</p>
         <GranteesSelector
           availableGrantees={filteredGrantees}
@@ -146,11 +147,11 @@ const EntityShareSettings = ({
         onDelete={_handleDeletion}
         onCapabilityChange={_handleSelection}
         selectedGrantees={selectedGrantees}
-        title="Direct Collaborators"
+        title={translate('Direct Collaborators')}
       />
       {CollectionGranteeList && (
         <CollectionGranteeList
-          title="Shared via Collections"
+          title={translate('Shared via Collections')}
           entityType={entityType}
           entityTypeTitle={entityTypeTitle}
           entityGRN={entityGRN}

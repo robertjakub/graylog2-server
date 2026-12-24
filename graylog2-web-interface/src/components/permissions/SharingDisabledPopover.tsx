@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import HoverForHelp from 'components/common/HoverForHelp';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   type: string;
@@ -24,10 +25,11 @@ type Props = {
 };
 
 const SharingDisabledPopover = ({ type, description = undefined }: Props) => {
+  const { t } = useTranslation();
   const getReadableType = (_type: string) => _type.replaceAll('_', ' ');
 
   return (
-    <HoverForHelp title="Sharing not possible" pullRight={false}>
+    <HoverForHelp title={t('Sharing not possible')} pullRight={false}>
       {description || `Only owners of this ${getReadableType(type)} are allowed to share it.`}
     </HoverForHelp>
   );

@@ -26,6 +26,7 @@ import SectionComponent from 'components/common/Section/SectionComponent';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
 import type UserOverview from 'logic/users/UserOverview';
 import type { Pagination } from 'stores/PaginationTypes';
+import useTranslation from 'i18n/useTranslation';
 
 import SyncedUsersOverviewItem from './SyncedUsersOverviewItem';
 import SyncedUsersFilter from './SyncedUsersFilter';
@@ -66,6 +67,7 @@ type Props = {
 };
 
 const SyncedUsersSection = ({ roles, authenticationBackend }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [paginatedUsers, setPaginatedUsers] = useState<PaginatedUsers | undefined>();
   const [pagination, setPagination] = useState(DEFAULT_PAGINATION);
@@ -84,8 +86,10 @@ const SyncedUsersSection = ({ roles, authenticationBackend }: Props) => {
   const _userOverviewItem = (user: UserOverview) => <SyncedUsersOverviewItem user={user} roles={roles} />;
 
   return (
-    <SectionComponent title="Synchronized Users" showLoading={loading}>
-      <p className="description">Found {paginatedUsers.pagination.total} synchronized users.</p>
+    <SectionComponent title={t('Synchronized Users')} showLoading={loading}>
+      <p className="description">
+        {t('Found {count} synchronized users.', { count: paginatedUsers.pagination.total })}
+      </p>
       <PaginatedList
         activePage={page}
         totalItems={paginatedUsers.pagination.total}
@@ -103,7 +107,7 @@ const SyncedUsersSection = ({ roles, authenticationBackend }: Props) => {
           headerCellFormatter={_headerCellFormatter}
           headers={TABLE_HEADERS}
           id="synced-users-overview"
-          noDataText={<NoSearchResult>No synchronized users have been found.</NoSearchResult>}
+          noDataText={<NoSearchResult>{t('No synchronized users have been found.')}</NoSearchResult>}
           rowClassName="no-bm"
           rows={users.toJS()}
           sortByKey="username"

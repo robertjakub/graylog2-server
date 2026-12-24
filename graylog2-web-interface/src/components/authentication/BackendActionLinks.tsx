@@ -20,6 +20,7 @@ import { LinkContainer } from 'components/common';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
 import Routes from 'routing/Routes';
 import { ButtonToolbar, Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   activeBackend: AuthenticationBackend | undefined;
@@ -29,16 +30,16 @@ type Props = {
 const BackendActionLinks = ({ activeBackend, finishedLoading }: Props) => (
   <ButtonToolbar>
     <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.BACKENDS.ACTIVE}>
-      <Button disabled={!finishedLoading || !activeBackend}>View active service</Button>
+      <Button disabled={!finishedLoading || !activeBackend}>{translate('View active service')}</Button>
     </LinkContainer>
     <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.BACKENDS.edit(activeBackend?.id)}>
       <Button disabled={!activeBackend || !finishedLoading} type="button">
-        Edit active service
+        {translate('Edit active service')}
       </Button>
     </LinkContainer>
     <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.BACKENDS.CREATE}>
       <Button bsStyle="primary" type="button">
-        Create service
+        {translate('Create service')}
       </Button>
     </LinkContainer>
   </ButtonToolbar>

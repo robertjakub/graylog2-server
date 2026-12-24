@@ -17,10 +17,11 @@
 import * as React from 'react';
 
 import QueryHelper from 'components/common/QueryHelper';
+import { translate } from 'i18n/translate';
 
 const queryExample = (
   <p>
-    Find backends with a title containing LDAP:
+    {translate('Find backends with a title containing LDAP:')}
     <br />
     <kbd>title:LDAP</kbd>
     <br />

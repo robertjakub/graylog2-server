@@ -37,6 +37,7 @@ import { Headline } from 'components/common/Section/SectionComponent';
 import useProductName from 'brand-customization/useProductName';
 import usePasswordComplexityConfig from 'components/users/usePasswordComplexityConfig';
 import type { PasswordComplexityConfigType } from 'components/configurations/Types';
+import useTranslation from 'i18n/useTranslation';
 
 import TimezoneFormGroup from './TimezoneFormGroup';
 import TimeoutFormGroup from './TimeoutFormGroup';
@@ -102,6 +103,7 @@ const EmailGroup = () => {
 };
 
 const UserCreate = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const initialRole = {
     name: 'Reader',
@@ -202,24 +204,26 @@ const UserCreate = () => {
           {({ isSubmitting, isValidating, isValid }) => (
             <Form className="form form-horizontal">
               <div>
-                <Headline>Profile</Headline>
+                <Headline>{t('Profile')}</Headline>
                 <FirstNameFormGroup />
                 <LastNameFormGroup />
                 <UserNameGroup />
                 <EmailGroup />
               </div>
               <div>
-                <Headline>Settings</Headline>
+                <Headline>{t('Settings')}</Headline>
                 {isGlobalTimeoutEnabled ? (
                   <GlobalTimeoutMessage
-                    label="Sessions Timeout"
+                    label={t('Sessions Timeout')}
                     value={
                       <NoSearchResult>
-                        User session timeout is not editable because the
-                        <IfPermitted permissions={['clusterconfigentry:read']}>
-                          <Link to={Routes.SYSTEM.CONFIGURATIONS}>global session timeout</Link>
-                        </IfPermitted>{' '}
-                        is enabled.
+                        {t('User session timeout is not editable because the {link} is enabled.', {
+                          link: (
+                            <IfPermitted permissions={['clusterconfigentry:read']}>
+                              <Link to={Routes.SYSTEM.CONFIGURATIONS}>{t('global session timeout')}</Link>
+                            </IfPermitted>
+                          ),
+                        })}
                       </NoSearchResult>
                     }
                   />
@@ -230,12 +234,12 @@ const UserCreate = () => {
                 <ServiceAccountFormGroup />
               </div>
               <div>
-                <Headline>Roles</Headline>
+                <Headline>{t('Roles')}</Headline>
                 <Input
                   id="roles-selector-input"
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9"
-                  label="Assign Roles">
+                  label={t('Assign Roles')}>
                   <RolesSelector
                     onSubmit={_onAssignRole}
                     assignedRolesIds={user.roles}
@@ -248,7 +252,7 @@ const UserCreate = () => {
                   id="selected-roles-overview"
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9"
-                  label="Selected Roles">
+                  label={t('Selected Roles')}>
                   <>
                     {selectedRoles
                       .map((role) => (
@@ -257,20 +261,23 @@ const UserCreate = () => {
                       .toArray()}
                     {!hasValidRole && (
                       <Alert bsStyle="danger">
-                        You need to select at least one of the <em>Reader</em> or <em>Admin</em> roles.
+                        {t('You need to select at least one of the {reader} or {admin} roles.', {
+                          reader: <em>{t('Reader')}</em>,
+                          admin: <em>{t('Admin')}</em>,
+                        })}
                       </Alert>
                     )}
                   </>
                 </Input>
               </div>
               <div>
-                <Headline>Password</Headline>
+                <Headline>{t('Password')}</Headline>
                 <PasswordGroup passwordComplexityConfig={passwordComplexityConfig} />
               </div>
               {submitError && (
                 <Row>
                   <Col xs={9} xsOffset={3}>
-                    <Alert bsStyle="danger" title="Failed to create user">
+                    <Alert bsStyle="danger" title={t('Failed to create user')}>
                       {showSubmitError(submitError)}
                     </Alert>
                   </Col>
@@ -280,8 +287,8 @@ const UserCreate = () => {
                 <Col md={9} mdOffset={3}>
                   <FormSubmit
                     disabledSubmit={!isValid || !hasValidRole || isValidating}
-                    submitButtonText="Create user"
-                    submitLoadingText="Creating user..."
+                    submitButtonText={t('Create user')}
+                    submitLoadingText={t('Creating user...')}
                     isSubmitting={isSubmitting}
                     isAsyncSubmit
                     onCancel={_handleCancel}

@@ -25,6 +25,7 @@ import { FormikFormGroup, FormikInput, InputOptionalInfo as Opt } from 'componen
 import { Input, Button, ButtonToolbar } from 'components/bootstrap';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import type { WizardFormValues } from './BackendWizardContext';
 import BackendWizardContext from './BackendWizardContext';
@@ -91,6 +92,7 @@ type Props = {
 };
 
 const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAllError, validateOnMount }: Props) => {
+  const { t } = useTranslation();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { setStepsState, ...stepsState } = useContext(BackendWizardContext);
   const {
@@ -139,7 +141,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
       validateOnMount={validateOnMount}>
       {({ isSubmitting, setFieldValue, values, validateForm }) => (
         <Form className="form form-horizontal">
-          <FormikFormGroup help={help.title} label="Title" name="title" placeholder="Title" />
+          <FormikFormGroup help={help.title} label={t('Title')} name="title" placeholder={t('Title')} />
 
           <FormikFormGroup
             help={help.description}
@@ -150,10 +152,10 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
             }
             type="textarea"
             name="description"
-            placeholder="Description"
+            placeholder={t('Description')}
           />
 
-          <Input id="uri-host" label="Server Address" labelClassName="col-sm-3" wrapperClassName="col-sm-9">
+          <Input id="uri-host" label={t('Server Address')} labelClassName="col-sm-3" wrapperClassName="col-sm-9">
             <>
               <ServerUrl className="input-group">
                 <FormikInput
@@ -161,7 +163,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
                   name="serverHost"
                   id="serverHost"
                   error={backendValidationErrors?.serverHost}
-                  placeholder="Hostname"
+                  placeholder={t('Hostname')}
                   validate={validateField(FORM_VALIDATION.serverHost)}
                 />
                 <span className="input-group-addon input-group-separator">:</span>
@@ -170,7 +172,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
                   name="serverPort"
                   id="serverPort"
                   error={backendValidationErrors?.serverPort}
-                  placeholder="Port"
+                  placeholder={t('Port')}
                   type="number"
                   validate={validateField(FORM_VALIDATION.serverPort)}
                 />
@@ -184,7 +186,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
                         defaultChecked={value === 'none'}
                         formGroupClassName=""
                         id={name}
-                        label="None"
+                        label={t('None')}
                         onBlur={onBlur}
                         onChange={(e) => _onTransportSecurityChange(e, values, setFieldValue, onChange)}
                         type="radio"
@@ -204,7 +206,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
                         defaultChecked={value === 'start_tls'}
                         formGroupClassName=""
                         id={name}
-                        label="StartTLS"
+                        label={t('StartTLS')}
                         onBlur={onBlur}
                         onChange={(e) => _onTransportSecurityChange(e, values, setFieldValue, onChange)}
                         type="radio"
@@ -216,7 +218,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
 
                 <FormikInput
                   formGroupClassName=""
-                  label="Verify Certificates"
+                  label={t('Verify Certificates')}
                   name="verifyCertificates"
                   id="verifyCertificates"
                   type="checkbox"
@@ -227,10 +229,10 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
           <FormikFormGroup
             help={help.systemUserDn}
             error={backendValidationErrors?.systemUserDn}
-            label="System User DN"
+            label={t('System User DN')}
             name="systemUserDn"
             validate={validateField(FORM_VALIDATION.systemUserDn)}
-            placeholder="System User DN"
+            placeholder={t('System User DN')}
             required
           />
 
@@ -245,7 +247,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
               labelClassName="col-sm-3"
               wrapperClassName="col-sm-9">
               <Button type="button" onClick={() => setFieldValue('systemUserPassword', '')}>
-                Reset Password
+                {t('Reset Password')}
               </Button>
             </Input>
           ) : (
@@ -254,7 +256,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
               buttonAfter={
                 backendHasPassword && values.systemUserPassword !== undefined ? (
                   <Button type="button" onClick={() => setFieldValue('systemUserPassword', undefined)}>
-                    Undo Reset
+                    {t('Undo Reset')}
                   </Button>
                 ) : undefined
               }
@@ -266,7 +268,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
               }
               name="systemUserPassword"
               error={backendValidationErrors?.systemUserPassword}
-              placeholder="System Password"
+              placeholder={t('System Password')}
               validate={validateField(FORM_VALIDATION.systemUserPassword)}
               type="password"
             />
@@ -276,7 +278,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
 
           <ButtonToolbar className="pull-right">
             <Button disabled={isSubmitting} onClick={() => _onSubmitAll(validateForm)} type="button">
-              Finish & Save Service
+              {t('Finish & Save Service')}
             </Button>
             <Button
               bsStyle="primary"
@@ -287,7 +289,7 @@ const ServerConfigStep = ({ formRef, help = {}, onSubmit, onSubmitAll, submitAll
                 });
               }}
               type="submit">
-              Next: User Synchronization
+              {t('Next: User Synchronization')}
             </Button>
           </ButtonToolbar>
         </Form>

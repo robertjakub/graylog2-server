@@ -30,6 +30,7 @@ import CurrentUser from 'logic/users/CurrentUser';
 import TelemetrySettingsConfig from 'logic/telemetry/TelemetrySettingsConfig';
 import type { UserUpdate } from 'hooks/useUsers';
 import { USERS_QUERY_KEY } from 'hooks/useUsers';
+import useTranslation from 'i18n/useTranslation';
 
 import ReadOnlyWarning from './ReadOnlyWarning';
 import SettingsSection from './SettingsSection';
@@ -48,6 +49,7 @@ type Props = {
 };
 
 const UserEdit = ({ user }: Props) => {
+  const { t } = useTranslation();
   const currentUser = useCurrentUser();
   const queryClient = useQueryClient();
   const [selectedSegment, setSelectedSegment] = useState<UserSegment>('profile');
@@ -106,10 +108,11 @@ const UserEdit = ({ user }: Props) => {
           {selectedSegment === 'profile' && (
             <>
               {user.external && (
-                <SectionComponent title="External User">
+                <SectionComponent title={t('External User')}>
                   <Alert bsStyle="warning">
-                    This user was synced from an external server, therefore neither the profile nor the password can be
-                    changed. Please contact your administrator for more information.
+                    {t(
+                      'This user was synced from an external server, therefore neither the profile nor the password can be changed. Please contact your administrator for more information.',
+                    )}
                   </Alert>
                 </SectionComponent>
               )}

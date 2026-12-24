@@ -20,6 +20,7 @@ import type { FormikProps } from 'formik';
 
 import type { WizardSubmitPayload } from 'logic/authentication/directoryServices/types';
 import type Role from 'logic/roles/Role';
+import { translate } from 'i18n/translate';
 
 import type { WizardFormValues } from './BackendWizardContext';
 import ServerConfigStep, { STEP_KEY as SERVER_CONFIG_KEY } from './ServerConfigStep';
@@ -58,7 +59,7 @@ const wizardSteps = ({
     title: (
       <>
         <StepTitleWarning invalidStepKeys={invalidStepKeys} stepKey={SERVER_CONFIG_KEY} />
-        Server Configuration
+        {translate('Server Configuration')}
       </>
     ),
     component: (
@@ -77,7 +78,7 @@ const wizardSteps = ({
     title: (
       <>
         <StepTitleWarning invalidStepKeys={invalidStepKeys} stepKey={USER_SYNC_KEY} />
-        User Synchronization
+        {translate('User Synchronization')}
       </>
     ),
     component: (
@@ -98,7 +99,7 @@ const wizardSteps = ({
     title: (
       <>
         <StepTitleWarning invalidStepKeys={invalidStepKeys} stepKey={GROUP_SYNC_KEY} />
-        Group Synchronization (Opt.)
+        {translate('Group Synchronization (Opt.)')}
       </>
     ),
     component: (

@@ -23,12 +23,14 @@ import type { PaginatedListType } from 'components/common/PaginatedItemOverview'
 import PaginatedItemOverview from 'components/common/PaginatedItemOverview';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import RolesQueryHelper from 'components/roles/RolesQueryHelper';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   user: User;
 };
 
 const RolesSection = ({ user: { username } }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
   const _onLoad = useCallback(
@@ -47,9 +49,9 @@ const RolesSection = ({ user: { username } }: Props) => {
   );
 
   return (
-    <SectionComponent title="Roles" showLoading={loading}>
+    <SectionComponent title={t('Roles')} showLoading={loading}>
       <PaginatedItemOverview
-        noDataText="No selected roles have been found."
+        noDataText={t('No selected roles have been found.')}
         onLoad={_onLoad}
         queryHelper={<RolesQueryHelper />}
       />

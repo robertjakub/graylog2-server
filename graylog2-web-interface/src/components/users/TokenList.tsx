@@ -32,6 +32,7 @@ import { sortByDate } from 'util/SortUtils';
 import { Headline } from 'components/common/Section/SectionComponent';
 import useCurrentUser from 'hooks/useCurrentUser';
 import type { BasicUser } from 'hooks/useBasicUser';
+import useTranslation from 'i18n/useTranslation';
 
 import CreateTokenForm from './CreateTokenForm';
 import TokenActions from './UsersTokenManagement/TokenManagementActions';
@@ -54,6 +55,7 @@ type Props = {
 };
 
 const TokenList = ({ creatingToken = false, onCreate, user, onDelete = () => {}, tokens = [] }: Props) => {
+  const { t } = useTranslation();
   const currentUser = useCurrentUser();
   const [createdToken, setCreatedToken] = useState<Token | undefined>();
   const [query, setQuery] = useState('');
@@ -75,7 +77,7 @@ const TokenList = ({ creatingToken = false, onCreate, user, onDelete = () => {},
   return (
     <>
       <IfPermitted permissions={[`users:tokencreate:${user.username}`]} anyPermissions>
-        <Headline>Create And Edit Tokens</Headline>
+        <Headline>{t('Create And Edit Tokens')}</Headline>
         <CreateTokenForm
           onCreate={handleTokenCreation}
           creatingToken={creatingToken}
@@ -90,7 +92,7 @@ const TokenList = ({ creatingToken = false, onCreate, user, onDelete = () => {},
               Token <em>{createdToken.name}</em> created!
             </>
           }>
-          <p>This is your new token. Make sure to copy it now, you will not be able to see it again.</p>
+          <p>{t('This is your new token. Make sure to copy it now, you will not be able to see it again.')}</p>
           <pre>
             {createdToken.token}
             <StyledCopyTokenButton title={<Icon name="content_copy" />} text={createdToken.token} bsSize="xsmall" />
@@ -102,19 +104,19 @@ const TokenList = ({ creatingToken = false, onCreate, user, onDelete = () => {},
       )}
       <hr />
 
-      <Headline>Tokens</Headline>
-      <StyledSearchForm onSearch={updateQuery} onReset={updateQuery} label="Filter" useLoadingState={false} />
+      <Headline>{t('Tokens')}</Headline>
+      <StyledSearchForm onSearch={updateQuery} onReset={updateQuery} label={t('Filter')} useLoadingState={false} />
       {effectiveTokens.length === 0 ? (
         <NoEntitiesExist>{query === '' ? 'No tokens to display.' : 'No tokens match the filter.'}</NoEntitiesExist>
       ) : (
         <Table bordered condensed>
           <thead>
             <tr>
-              <th>Token Name</th>
-              <th>Created</th>
-              <th>Last Access</th>
-              <th>Expires At</th>
-              <th className="text-right">Actions</th>
+              <th>{t('Token Name')}</th>
+              <th>{t('Created')}</th>
+              <th>{t('Last Access')}</th>
+              <th>{t('Expires At')}</th>
+              <th className="text-right">{t('Actions')}</th>
             </tr>
           </thead>
           <tbody>

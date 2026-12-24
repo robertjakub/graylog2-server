@@ -25,6 +25,7 @@ import type { UserTelemetrySettings } from 'logic/telemetry/useTelemetrySettings
 import useTelemetrySettings, { useUpdateTelemetrySettings } from 'logic/telemetry/useTelemetrySettings';
 import AppConfig from 'util/AppConfig';
 import TelemetryInfoText from 'logic/telemetry/TelemetryInfoText';
+import { translate } from 'i18n/translate';
 
 const TelemetrySettingsConfigComponent = () => {
   const { data: settings } = useTelemetrySettings();
@@ -58,14 +59,18 @@ const TelemetrySettingsConfigComponent = () => {
   };
 
   return (
-    <SectionComponent title="Telemetry">
+    <SectionComponent title={translate('Telemetry')}>
       <TelemetryInfoText />
       <Formik<UserTelemetrySettings> onSubmit={onSubmit} initialValues={settings}>
         {({ isSubmitting, isValid }) => (
           <Form className="form form-horizontal">
-            <Input id="timeout-controls" labelClassName="col-sm-3" wrapperClassName="col-sm-9" label="Enable telemetry">
+            <Input
+              id="timeout-controls"
+              labelClassName="col-sm-3"
+              wrapperClassName="col-sm-9"
+              label={translate('Enable telemetry')}>
               <FormikFormGroup
-                label="enabled"
+                label={translate('Enabled')}
                 name="telemetry_enabled"
                 formGroupClassName="form-group no-bm"
                 type="checkbox"
@@ -78,9 +83,9 @@ const TelemetrySettingsConfigComponent = () => {
                   <Button
                     bsStyle="primary"
                     disabled={isSubmitting || !isValid}
-                    title="Update Preferences"
+                    title={translate('Update Preferences')}
                     type="submit">
-                    Update telemetry
+                    {translate('Update telemetry')}
                   </Button>
                 </div>
               </Col>

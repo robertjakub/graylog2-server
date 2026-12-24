@@ -22,6 +22,7 @@ import { DEFAULT_PASSWORD_COMPLEXITY_CONFIG, passwordComplexityErrors } from 'lo
 import type { PasswordComplexityConfigType } from 'components/configurations/Types';
 import PasswordRules from 'components/users/PasswordRules';
 import usePasswordHelpText from 'components/users/usePasswordHelpText';
+import useTranslation from 'i18n/useTranslation';
 
 export const validatePasswords = (
   errors: { [name: string]: React.ReactNode },
@@ -52,13 +53,14 @@ type Props = {
 };
 
 const PasswordFormGroup = ({ passwordComplexityConfig }: Props) => {
+  const { t } = useTranslation();
   const minLength = passwordComplexityConfig.min_length;
   const effectiveHelpText = usePasswordHelpText({ passwordComplexityConfig });
 
   return (
     <Input
       id="password-field"
-      label="Password"
+      label={t('Password')}
       help={effectiveHelpText}
       labelClassName="col-sm-3"
       wrapperClassName="col-sm-9">
@@ -69,7 +71,7 @@ const PasswordFormGroup = ({ passwordComplexityConfig }: Props) => {
             id="password"
             maxLength={100}
             type="password"
-            placeholder="Password"
+            placeholder={t('Password')}
             required
             formGroupClassName="form-group no-bm"
             wrapperClassName="col-xs-12"
@@ -82,7 +84,7 @@ const PasswordFormGroup = ({ passwordComplexityConfig }: Props) => {
             id="password_repeat"
             maxLength={100}
             type="password"
-            placeholder="Repeat password"
+            placeholder={t('Repeat password')}
             formGroupClassName="form-group no-bm"
             required
             wrapperClassName="col-xs-12"

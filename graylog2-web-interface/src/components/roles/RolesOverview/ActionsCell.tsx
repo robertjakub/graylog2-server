@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 import { useState } from 'react';
+import { translate } from 'i18n/translate';
 import styled from 'styled-components';
 
 import { LinkContainer, IfPermitted, Spinner } from 'components/common';
@@ -23,6 +24,7 @@ import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import Routes from 'routing/Routes';
 import type Role from 'logic/roles/Role';
 import { Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   readOnly: Role['readOnly'];
@@ -65,6 +67,7 @@ const _deleteRole = (
 };
 
 const ActionsCell = ({ roleId, roleName, readOnly, onDeleted }: Props) => {
+  const { t } = useTranslation();
   const [deleting, setDeleting] = useState(false);
 
   return (
@@ -72,8 +75,12 @@ const ActionsCell = ({ roleId, roleName, readOnly, onDeleted }: Props) => {
       <ActionsWrapper>
         <IfPermitted permissions={[`roles:edit:${roleName}`]}>
           <LinkContainer to={Routes.SYSTEM.AUTHZROLES.edit(encodeURIComponent(roleId))}>
-            <Button id={`edit-role-${roleId}`} bsSize="xs" title={`Edit role ${roleName}`} type="button">
-              Edit
+            <Button
+              id={`edit-role-${roleId}`}
+              bsSize="xs"
+              title={translate('Edit role {roleName}', { roleName })}
+              type="button">
+              {translate('Edit')}
             </Button>
           </LinkContainer>
         </IfPermitted>
@@ -85,10 +92,10 @@ const ActionsCell = ({ roleId, roleName, readOnly, onDeleted }: Props) => {
                 id={`delete-role-${roleId}`}
                 bsStyle="danger"
                 bsSize="xs"
-                title={`Delete role ${roleName}`}
+                title={translate('Delete role {roleName}', { roleName })}
                 onClick={() => _deleteRole(roleId, roleName, setDeleting, onDeleted)}
                 type="button">
-                {deleting ? <Spinner text="Deleting" delay={0} /> : 'Delete'}
+                {deleting ? <Spinner text={t('Deleting')} delay={0} /> : t('Delete')}
               </Button>
             </>
           </IfPermitted>

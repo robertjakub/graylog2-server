@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Row, Col } from 'components/bootstrap';
 import { EmptyEntity } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import ServiceSelect from './ServiceSelect';
 
@@ -30,9 +31,9 @@ const GettingStarted = ({ title = undefined }: Props) => (
     <Col md={6} mdOffset={3}>
       <EmptyEntity title={title}>
         <p>
-          Beside the built-in authentication mechanisms like its internal user database or LDAP/Active Directory,
-          authentication services can also be extended by plugins to support other authentication mechanisms. Select an
-          authentication service to setup a new one.
+          {translate(
+            'Beside the built-in authentication mechanisms like its internal user database or LDAP/Active Directory, authentication services can also be extended by plugins to support other authentication mechanisms. Select an authentication service to setup a new one.',
+          )}
         </p>
         <ServiceSelect />
       </EmptyEntity>

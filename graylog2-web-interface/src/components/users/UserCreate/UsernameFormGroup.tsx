@@ -21,6 +21,7 @@ import { Users } from '@graylog/server-api';
 
 import debounceWithPromise from 'views/logic/debounceWithPromise';
 import { FormikFormGroup } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type UsernameData = {
   username: string;
@@ -44,14 +45,15 @@ const validateUsername = async (value: string | undefined) => {
 const debouncedValidateUsername = debounceWithPromise(validateUsername, debounceTimeoutMs);
 
 const UsernameFormGroup = () => {
+  const { t } = useTranslation();
   const { setFieldTouched } = useFormikContext();
 
   return (
     <FormikFormGroup
-      label="Username"
+      label={t('Username')}
       name="username"
       required
-      help="Select a unique user name used to log in with."
+      help={t('Select a unique user name used to log in with.')}
       validate={debouncedValidateUsername}
       onChange={() => setFieldTouched('username')}
     />

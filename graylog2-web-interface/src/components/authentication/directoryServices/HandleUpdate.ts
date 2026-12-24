@@ -18,6 +18,7 @@ import UserNotification from 'util/UserNotification';
 import type { WizardSubmitPayload } from 'logic/authentication/directoryServices/types';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import { updateAuthBackend } from 'hooks/useAuthentication';
+import { translate } from 'i18n/translate';
 
 import type { WizardFormValues } from './BackendWizard/BackendWizardContext';
 
@@ -30,9 +31,13 @@ export default (
   shouldUpdateGroupSync: boolean | undefined = true,
 ) => {
   const enterpriseGroupSyncPlugin = getEnterpriseGroupSyncPlugin();
-  const notifyOnSuccess = () => UserNotification.success('Authentication service was updated successfully.', 'Success');
+  const notifyOnSuccess = () =>
+    UserNotification.success(translate('Authentication service was updated successfully.'), translate('Success'));
   const notifyOnError = (error) =>
-    UserNotification.error(`Updating authentication service failed with status: ${error}`, 'Error');
+    UserNotification.error(
+      translate('Updating authentication service failed with status: {error}', { error: error }),
+      translate('Error'),
+    );
 
   return updateAuthBackend(backendId, {
     ...payload,

@@ -26,6 +26,7 @@ import { DataTable, Spinner, PaginatedList, NoSearchResult } from 'components/co
 import { Col, Row } from 'components/bootstrap';
 import type UserOverview from 'logic/users/UserOverview';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
+import useTranslation from 'i18n/useTranslation';
 
 import UserOverviewItem from './UserOverviewItem';
 import UsersFilter from './UsersFilter';
@@ -84,6 +85,7 @@ const buildUsersOverviewItem =
   };
 
 const UsersOverview = () => {
+  const { t } = useTranslation();
   const { page, pageSize: perPage, resetPage } = usePaginationQueryParameter();
   const currentUser = useCurrentUser();
   const queryClient = useQueryClient();
@@ -131,10 +133,10 @@ const UsersOverview = () => {
       <Row className="content">
         <Col xs={12}>
           <Header>
-            <h2>Users</h2>
+            <h2> {t('Users')}</h2>
             {isFetching && <LoadingSpinner text="" delay={0} />}
           </Header>
-          <p className="description">Found {total} registered users on the system.</p>
+          <p className="description">{t('Found {total} registered users on the system.', { total })}</p>
           <StyledPaginatedList totalItems={total}>
             <DataTable
               id="users-overview"
@@ -142,7 +144,7 @@ const UsersOverview = () => {
               headers={TABLE_HEADERS}
               headerCellFormatter={_headerCellFormatter}
               sortByKey="fullName"
-              noDataText={<NoSearchResult>No users have been found.</NoSearchResult>}
+              noDataText={<NoSearchResult>{t('No users have been found.')}</NoSearchResult>}
               rows={users.toJS()}
               customFilter={searchFilter}
               dataRowFormatter={buildUsersOverviewItem(currentUser, onUserDeleted, onUserStatusChange)}

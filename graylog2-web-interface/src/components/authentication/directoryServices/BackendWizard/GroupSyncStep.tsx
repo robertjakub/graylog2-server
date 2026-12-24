@@ -20,6 +20,7 @@ import type { FormikProps } from 'formik';
 
 import { Row, Col, Button, ButtonToolbar } from 'components/bootstrap';
 import { EnterprisePluginNotFound } from 'components/common';
+import { translate } from 'i18n/translate';
 import type Role from 'logic/roles/Role';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import type { WizardSubmitPayload } from 'logic/authentication/directoryServices/types';
@@ -74,7 +75,7 @@ const GroupSyncStep = ({
 
               onSubmitAll(false);
             }}>
-            Finish & Save Service
+            {translate('Finish & Save Service')}
           </Button>
         </ButtonToolbar>
       </>

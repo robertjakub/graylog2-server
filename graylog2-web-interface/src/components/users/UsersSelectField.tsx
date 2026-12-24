@@ -19,6 +19,7 @@ import { useCallback } from 'react';
 
 import UsersDomain from 'domainActions/users/UsersDomain';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import PaginatedSelect from '../common/Select/PaginatedSelect';
 
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const UsersSelectField = ({ value, onChange }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
 
   const loadUsers = useCallback(
@@ -56,7 +58,7 @@ const UsersSelectField = ({ value, onChange }: Props) => {
     <PaginatedSelect
       id="user-select-list"
       value={value}
-      placeholder="Select user(s)..."
+      placeholder={t('Select user(s)...')}
       onLoadOptions={loadUsers}
       multi
       onChange={onChange}

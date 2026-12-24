@@ -20,17 +20,23 @@ import DocsHelper from 'util/DocsHelper';
 import DocumentationLink from 'components/support/DocumentationLink';
 import { Col, Row, Alert } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const PermissionsUpdateInfo = () => (
   <Row className="content">
     <Col xs={12}>
-      <Alert bsStyle="info" title="Granting Permissions">
-        Granting permissions for an entity like streams and dashboards can be configured using the{' '}
-        <b>
-          <Icon name="person_add" /> Share
-        </b>{' '}
-        button of an entity. You can find the button e.g. on the entities overview page. Learn more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.PERMISSIONS} text="documentation" />.
+      <Alert bsStyle="info" title={translate('Granting Permissions')}>
+        {translate(
+          'Granting permissions for an entity like streams and dashboards can be configured using the {shareButton} button of an entity. You can find the button e.g. on the entities overview page. Learn more in the {link}.',
+          {
+            shareButton: (
+              <b>
+                <Icon name="person_add" /> {translate('Share')}
+              </b>
+            ),
+            link: <DocumentationLink page={DocsHelper.PAGES.PERMISSIONS} text={translate('documentation')} />,
+          },
+        )}
       </Alert>
     </Col>
   </Row>

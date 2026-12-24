@@ -23,6 +23,7 @@ import { fetchTokens, keyFn } from 'components/users/UsersTokenManagement/hooks/
 import type { Token } from 'components/users/UsersTokenManagement/hooks/useTokens';
 import { PaginatedEntityTable, QueryHelper } from 'components/common';
 import TokenActions from 'components/users/UsersTokenManagement/TokenManagementActions';
+import useTranslation from 'i18n/useTranslation';
 
 import CustomColumnRenderers from './ColumnRenderers';
 
@@ -38,6 +39,7 @@ const Header = styled.div`
 `;
 
 const TokenManagement = () => {
+  const { t } = useTranslation();
   const tokenAction = useCallback(
     ({ user_id, username, id: tokenId, NAME: tokenName }: Token) => (
       <TokenActions userId={user_id} username={username} tokenId={tokenId} tokenName={tokenName} />
@@ -56,13 +58,13 @@ const TokenManagement = () => {
   const tokenExamples = (
     <>
       <p>
-        Find tokens created by a given user:
+        {t('Find tokens created by a given user:')}
         <br />
         <code>username:givenName</code>
         <br />
       </p>
       <p>
-        Find token by a given token name:
+        {t('Find token by a given token name:')}
         <br />
         <code>name:tokenName</code>
         <br />
@@ -75,7 +77,7 @@ const TokenManagement = () => {
       <Row className="content">
         <Col xs={12}>
           <Header>
-            <h2>Tokens</h2>
+            <h2>{t('Tokens')}</h2>
           </Header>
           <PaginatedEntityTable<Token>
             humanName="tokens"

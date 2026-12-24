@@ -19,9 +19,10 @@ import * as React from 'react';
 import type { DirectoryServiceBackend } from 'logic/authentication/directoryServices/types';
 import { DocumentTitle, Spinner } from 'components/common';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
+import useTranslation from 'i18n/useTranslation';
 
 import WizardPageHeader from './WizardPageHeader';
-import { HELP, AUTH_BACKEND_META } from './BackendCreate';
+import { getHelp, AUTH_BACKEND_META } from './BackendCreate';
 
 import prepareInitialWizardValues from '../PrepareInitialWizardValues';
 import BackendWizard from '../BackendWizard';
@@ -35,13 +36,14 @@ type Props = {
 const _optionalWizardProps = (initialStepKey: string | null | undefined) => ({ initialStepKey });
 
 const BackendEdit = ({ authenticationBackend, initialStepKey }: Props) => {
+  const { t } = useTranslation();
   const enterpriseGroupSyncPlugin = getEnterpriseGroupSyncPlugin();
   const {
     help: groupSyncHelp = {},
     excludedFields: groupSyncExcludedFields = {},
     initialValues: initialGroupSyncValues = {},
   } = enterpriseGroupSyncPlugin?.wizardConfig?.activeDirectory ?? {};
-  const help = { ...HELP, ...groupSyncHelp };
+  const help = { ...getHelp(), ...groupSyncHelp };
   const excludedFields = { ...groupSyncExcludedFields, userUniqueIdAttribute: true, emailAttributes: true };
   let initialValues = prepareInitialWizardValues(authenticationBackend);
 
@@ -75,7 +77,7 @@ const BackendEdit = ({ authenticationBackend, initialStepKey }: Props) => {
     );
 
   return (
-    <DocumentTitle title="Edit Active Directory Authentication Service">
+    <DocumentTitle title={t('Edit Active Directory Authentication Service')}>
       <WizardPageHeader authenticationBackend={authenticationBackend} />
       <BackendWizard
         {..._optionalWizardProps(initialStepKey)}

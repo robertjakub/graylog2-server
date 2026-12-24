@@ -27,6 +27,7 @@ import type UserOverview from 'logic/users/UserOverview';
 import UsersDomain from 'domainActions/users/UsersDomain';
 import { Button } from 'components/bootstrap';
 import { Select, ErrorAlert } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onSubmit: (user: Immutable.Set<UserOverview>) => Promise<PaginatedListType | null | undefined>;
@@ -72,6 +73,7 @@ const _renderOption = ({ label }: { label: string }) => <SelectOption>{label}</S
 const _isRequired = (field) => (value) => (!value ? `The ${field} is required` : undefined);
 
 const UsersSelector = ({ role, onSubmit, refreshVersion = 0 }: Props) => {
+  const { t } = useTranslation();
   const [users, setUsers] = useState<Immutable.List<UserOverview>>(Immutable.List.of());
   const [options, setOptions] = useState([]);
   const [error, setError] = useState<string | undefined>();
@@ -136,13 +138,17 @@ const UsersSelector = ({ role, onSubmit, refreshVersion = 0 }: Props) => {
                     optionRenderer={_renderOption}
                     multi
                     options={options}
-                    placeholder="Search for users"
+                    placeholder={t('Search for users')}
                     value={value}
                   />
                 )}
               </Field>
-              <SubmitButton bsStyle="primary" disabled={isSubmitting || !isValid} title="Assign User" type="submit">
-                Assign User
+              <SubmitButton
+                bsStyle="primary"
+                disabled={isSubmitting || !isValid}
+                title={t('Assign User')}
+                type="submit">
+                {t('Assign User')}
               </SubmitButton>
             </FormElements>
             {errors && (

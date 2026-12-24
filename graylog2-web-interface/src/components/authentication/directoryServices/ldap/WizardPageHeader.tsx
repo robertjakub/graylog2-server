@@ -24,6 +24,8 @@ import type { OktaBackend } from 'logic/authentication/okta/types';
 import { PageHeader } from 'components/common';
 import useActiveBackend from 'components/authentication/useActiveBackend';
 import BackendActionLinks from 'components/authentication/BackendActionLinks';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   authenticationBackend?: DirectoryServiceBackend | OktaBackend;
@@ -36,7 +38,7 @@ const _pageTitle = (authBackend, title) => {
 
     return (
       <>
-        Edit Authentication Service - <i>{backendTitle}</i>
+        {translate('Edit Authentication Service')} - <i>{backendTitle}</i>
       </>
     );
   }
@@ -45,6 +47,7 @@ const _pageTitle = (authBackend, title) => {
 };
 
 const WizardPageHeader = ({ authenticationBackend: authBackend = undefined, title = undefined }: Props) => {
+  const { t } = useTranslation();
   const { finishedLoading, activeBackend } = useActiveBackend();
   const pageTitle = _pageTitle(authBackend, title);
 
@@ -58,7 +61,7 @@ const WizardPageHeader = ({ authenticationBackend: authBackend = undefined, titl
           title: 'Authentication documentation',
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
     </>
   );

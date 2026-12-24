@@ -23,6 +23,8 @@ import BackendActionLinks from 'components/authentication/BackendActionLinks';
 import DocsHelper from 'util/DocsHelper';
 import StringUtils from 'util/StringUtils';
 import type { DirectoryServiceBackend } from 'logic/authentication/directoryServices/types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   authenticationBackend?: DirectoryServiceBackend;
@@ -34,7 +36,7 @@ const _pageTitle = (authBackend) => {
 
     return (
       <>
-        Edit Authentication Service - <i>{backendTitle}</i>
+        {translate('Edit Authentication Service')} - <i>{backendTitle}</i>
       </>
     );
   }
@@ -43,6 +45,7 @@ const _pageTitle = (authBackend) => {
 };
 
 const WizardPageHeader = ({ authenticationBackend: authBackend = undefined }: Props) => {
+  const { t } = useTranslation();
   const { finishedLoading, activeBackend } = useActiveBackend();
   const pageTitle = _pageTitle(authBackend);
 
@@ -56,7 +59,7 @@ const WizardPageHeader = ({ authenticationBackend: authBackend = undefined }: Pr
           title: 'Authentication documentation',
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
     </>
   );

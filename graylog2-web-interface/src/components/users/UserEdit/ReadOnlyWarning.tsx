@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Alert, Col, Row } from 'components/bootstrap';
 import type User from 'logic/users/User';
+import { translate } from 'i18n/translate';
 
 type Props = {
   fullName: User['fullName'];
@@ -26,7 +27,7 @@ type Props = {
 const ReadOnlyWarning = ({ fullName }: Props) => (
   <Row className="content">
     <Col xs={12}>
-      <Alert bsStyle="danger">The selected user {fullName} can&apos;t be edited.</Alert>
+      <Alert bsStyle="danger">{translate("The selected user {user} can't be edited.", { user: fullName })}</Alert>
     </Col>
   </Row>
 );

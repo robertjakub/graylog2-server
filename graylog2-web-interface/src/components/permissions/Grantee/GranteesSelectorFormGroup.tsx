@@ -22,6 +22,7 @@ import type { CapabilitiesList, GranteesList } from 'logic/permissions/EntitySha
 import { Select } from 'components/common';
 import SelectGroup from 'components/common/SelectGroup';
 import type Grantee from 'logic/permissions/Grantee';
+import useTranslation from 'i18n/useTranslation';
 
 import CapabilitySelect from '../CapabilitySelect';
 import { StyledGranteeIcon } from '../CommonStyledComponents';
@@ -60,6 +61,7 @@ const _renderGranteesSelectOption = ({ label, granteeType }: { label: string; gr
   </GranteesSelectOption>
 );
 const GranteesSelectorFormGroup = ({ availableGrantees, availableCapabilities }: Props) => {
+  const { t } = useTranslation();
   const granteesOptions = _granteesOptions(availableGrantees);
 
   return (
@@ -70,7 +72,7 @@ const GranteesSelectorFormGroup = ({ availableGrantees, availableCapabilities }:
             onChange={(granteeId) => onChange({ target: { value: granteeId, name } })}
             optionRenderer={_renderGranteesSelectOption}
             options={granteesOptions}
-            placeholder="Search for users and teams"
+            placeholder={t('Search for users and teams')}
             value={value}
           />
         )}

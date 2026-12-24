@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Button, ControlLabel, FormGroup, HelpBlock } from 'components/bootstrap';
 import { Spinner, ISODurationInput, TextInput } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import useTokenTTL from './useTokenTTL';
 
@@ -55,6 +56,7 @@ const CreateTokenForm = ({
   disableTtl = false,
   onCreate,
 }: Props) => {
+  const { t } = useTranslation();
   const [tokenName, setTokenName] = useState('');
   const [isTtlValid, setIsTtlValid] = useState(true);
   // Remounts the TTL input after creating a token, so it drops text which was never valid.
@@ -80,11 +82,11 @@ const CreateTokenForm = ({
   return (
     <StyledForm className="form-inline" onSubmit={createToken}>
       <FormGroup controlId="create-token-input">
-        <ControlLabel>Token Name</ControlLabel>
+        <ControlLabel>{t('Token Name')}</ControlLabel>
         <TokenNameInput
           id="create-token-input"
           disabled={disableForm}
-          placeholder="What is this token for?"
+          placeholder={t('What is this token for?')}
           value={tokenName}
           onChange={(event) => setTokenName((event.target as HTMLInputElement).value)}
         />
@@ -96,7 +98,7 @@ const CreateTokenForm = ({
           duration={tokenTtl}
           update={(value) => setTokenTtl(value)}
           onValidityChange={setIsTtlValid}
-          label="Token TTL"
+          label={t('Token TTL')}
           help=""
           validator={ttlValidator}
           errorText="invalid (min: 1 minute)"
@@ -109,10 +111,10 @@ const CreateTokenForm = ({
         disabled={disableForm || tokenName === '' || creatingToken || (!disableTtl && !isTtlValid)}
         type="submit"
         bsStyle="primary">
-        {creatingToken ? <Spinner text="Creating..." /> : 'Create Token'}
+        {creatingToken ? <Spinner text={t('Creating...')} /> : 'Create Token'}
       </Button>
       <HelpBlock>
-        TTL Syntax Examples: for 60 seconds: PT60S, for 60 minutes: PT60M, for 24 hours: PT24H, for 30 days: P30D
+        {t('TTL Syntax Examples: for 60 seconds: PT60S, for 60 minutes: PT60M, for 24 hours: PT24H, for 30 days: P30D')}
       </HelpBlock>
     </StyledForm>
   );

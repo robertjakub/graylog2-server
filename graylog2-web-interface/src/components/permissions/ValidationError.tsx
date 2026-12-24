@@ -21,6 +21,7 @@ import capitalize from 'lodash/capitalize';
 import { Alert } from 'components/bootstrap';
 import type { GranteesList } from 'logic/permissions/EntityShareState';
 import type ValidationResult from 'logic/permissions/ValidationResult';
+import { translate } from 'i18n/translate';
 
 const Container = styled(Alert)`
   margin-top: 20px;
@@ -51,7 +52,7 @@ const ValidationError = ({ validationResult, availableGrantees }: Props) => {
     <Container bsStyle="danger">
       <List>
         <li>
-          Removing the following owners will leave the entity ownerless: <br />
+          {translate('Removing the following owners will leave the entity ownerless:')} <br />
           {pastOwners
             .map((owner, key) => (
               <span key={owner?.id}>

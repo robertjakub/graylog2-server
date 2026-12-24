@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import StringUtils from 'util/StringUtils';
 import type { MissingDependencies, GranteesList } from 'logic/permissions/EntityShareState';
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   missingDependencies: MissingDependencies;
@@ -44,7 +45,7 @@ const List = styled.ul`
 const _cap = StringUtils.capitalizeFirstLetter;
 
 const DependenciesWarning = ({ missingDependencies, availableGrantees }: Props) => (
-  <Container bsStyle="danger" title="There are missing dependencies for the current set of collaborators">
+  <Container bsStyle="danger" title={translate('There are missing dependencies for the current set of collaborators')}>
     <List>
       {missingDependencies
         .entrySeq()

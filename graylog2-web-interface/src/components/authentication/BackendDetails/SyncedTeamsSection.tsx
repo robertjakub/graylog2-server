@@ -20,18 +20,20 @@ import { EnterprisePluginNotFound } from 'components/common';
 import { getEnterpriseAuthenticationPlugin } from 'util/AuthenticationService';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   authenticationBackend: AuthenticationBackend;
 };
 
 const SyncedTeamsSection = ({ authenticationBackend }: Props) => {
+  const { t } = useTranslation();
   const enterpriseAuthenticationPlugin = getEnterpriseAuthenticationPlugin();
   const EnterpriseSyncedTeamsSection = enterpriseAuthenticationPlugin?.components.SyncedTeamsSection;
 
   if (!EnterpriseSyncedTeamsSection) {
     return (
-      <SectionComponent title="Synchronized Teams">
+      <SectionComponent title={t('Synchronized Teams')}>
         <EnterprisePluginNotFound featureName="teams" />
       </SectionComponent>
     );

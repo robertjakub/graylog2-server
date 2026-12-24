@@ -20,6 +20,7 @@ import type UserOverview from 'logic/users/UserOverview';
 import { DataTable } from 'components/common';
 import { Col, Row } from 'components/bootstrap';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   adminUser: UserOverview;
@@ -29,14 +30,17 @@ type Props = {
 };
 
 const SystemAdministratorOverview = ({ adminUser, dataRowFormatter, headers, headerCellFormatter }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
     <Row className="content">
       <Col xs={12}>
-        <h2>System Administrator</h2>
+        <h2>{t('System Administrator')}</h2>
         <p className="description">
-          The system administrator can only be edited in the {productName} configuration file.
+          {t('The system administrator can only be edited in the {product} configuration file.', {
+            product: productName,
+          })}
         </p>
         <DataTable
           id="users-overview"

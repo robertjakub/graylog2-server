@@ -113,7 +113,6 @@ export { default as PaginatedDataTable } from './PaginatedDataTable';
 export { default as PaginatedItemOverview } from './PaginatedItemOverview/PaginatedItemOverview';
 export { default as PaginatedList } from './PaginatedList';
 export { default as Pagination } from './Pagination';
-export { default as Pluralize } from './Pluralize';
 export { default as PreviewBadge } from './PreviewBadge';
 export { default as Progress } from './Progress';
 export { default as ProgressBar } from './ProgressBar';

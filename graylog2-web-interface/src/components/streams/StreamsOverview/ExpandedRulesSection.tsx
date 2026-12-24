@@ -35,28 +35,26 @@ import React from 'react';
 
 import StreamRuleList from 'components/streamrules/StreamRuleList';
 import type { Stream } from 'logic/streams/types';
-import { Pluralize } from 'components/common';
-
-const verbalMatchingType = (matchingType: 'OR' | 'AND') => {
-  switch (matchingType) {
-    case 'OR':
-      return 'at least one';
-    case 'AND':
-    default:
-      return 'all';
-  }
-};
+import { translate } from 'i18n/translate';
 
 type Props = {
   stream: Stream;
 };
 
+const matchingTypeSentence = (stream: Stream) =>
+  stream.matching_type === 'OR'
+    ? translate(
+        'Must match at least one of the {count, plural, one{# configured stream rule} other{# configured stream rules}}.',
+        { count: stream.rules.length },
+      )
+    : translate(
+        'Must match all of the {count, plural, one{# configured stream rule} other{# configured stream rules}}.',
+        { count: stream.rules.length },
+      );
+
 const ExpandedRulesSection = ({ stream }: Props) => (
   <>
-    <p>
-      Must match {verbalMatchingType(stream.matching_type)} of the {stream.rules.length} configured stream{' '}
-      <Pluralize value={stream.rules.length} plural="rules" singular="rule" />.
-    </p>
+    <p>{matchingTypeSentence(stream)}</p>
     <StreamRuleList stream={stream} />
   </>
 );

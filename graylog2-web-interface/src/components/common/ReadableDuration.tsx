@@ -18,8 +18,7 @@
 import * as React from 'react';
 
 import { durationInSeconds, durationInMinutes } from 'util/DateTime';
-
-import Pluralize from './Pluralize';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   duration: number | string;
@@ -30,22 +29,15 @@ type Props = {
  */
 
 const ReadableDuration = ({ duration }: Props) => {
+  const { t } = useTranslation();
   const durationInSec = durationInSeconds(duration);
   const durationInMin = durationInMinutes(duration);
 
   if (durationInSec < 60) {
-    return (
-      <span>
-        {durationInSec} <Pluralize singular="second" plural="seconds" value={durationInSec} />
-      </span>
-    );
+    return <span>{t('{count, plural, one{# second} other{# seconds}}', { count: durationInSec })}</span>;
   }
 
-  return (
-    <span>
-      {durationInMin} <Pluralize singular="minute" plural="minutes" value={durationInMin} />
-    </span>
-  );
+  return <span>{t('{count, plural, one{# minute} other{# minutes}}', { count: durationInMin })}</span>;
 };
 
 export default ReadableDuration;

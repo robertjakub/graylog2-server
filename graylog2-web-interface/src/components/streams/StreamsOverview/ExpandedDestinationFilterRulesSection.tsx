@@ -22,10 +22,11 @@ import * as Immutable from 'immutable';
 import type { Stream } from 'logic/streams/types';
 import { DEFAULT_PAGINATION } from 'stores/PaginationTypes';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
-import { DataTable, NoSearchResult, PaginatedList, Spinner, Text, Pluralize } from 'components/common';
+import { DataTable, NoSearchResult, PaginatedList, Spinner, Text } from 'components/common';
 import { DEFAULT_PAGE_SIZES } from 'hooks/usePaginationQueryParameter';
 import useStreamOutputFilters from 'components/streams/hooks/useStreamOutputFilters';
 import FilterStatusCell from 'components/streams/StreamDetails/output-filter/FilterStatusCell';
+import useTranslation from 'i18n/useTranslation';
 
 const TABLE_HEADERS = ['Title', 'Destination', 'Status'];
 
@@ -67,6 +68,7 @@ type Props = {
 };
 
 const ExpandedDestinationFilterRulesSection = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const [pagination, setPagination] = useState(DEFAULT_PAGINATION);
   const { data: paginatedFilters, isLoading } = useStreamOutputFilters(stream.id, undefined, pagination);
 
@@ -87,8 +89,10 @@ const ExpandedDestinationFilterRulesSection = ({ stream }: Props) => {
   return (
     <>
       <p>
-        Showing {total} configured filter <Pluralize value={total} singular="rule" plural="rules" /> across all
-        destinations.
+        {t(
+          'Showing {count, plural, one{# configured filter rule} other{# configured filter rules}} across all destinations.',
+          { count: total },
+        )}
       </p>
       <PaginatedList
         totalItems={total}
@@ -103,7 +107,7 @@ const ExpandedDestinationFilterRulesSection = ({ stream }: Props) => {
           headers={TABLE_HEADERS}
           headerCellFormatter={_headerCellFormatter}
           sortByKey="title"
-          noDataText={<NoSearchResult>No filter rules have been found.</NoSearchResult>}
+          noDataText={<NoSearchResult>{t('No filter rules have been found.')}</NoSearchResult>}
           rows={filters.toJS()}
           dataRowFormatter={filterRuleItem}
         />

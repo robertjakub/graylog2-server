@@ -19,13 +19,32 @@ import capitalize from 'lodash/capitalize';
 import uniq from 'lodash/uniq';
 
 import { Alert, Button, BootstrapModalConfirm } from 'components/bootstrap';
-import { Pluralize, SelectPopover } from 'components/common';
+import { SelectPopover } from 'components/common';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import type { SidecarCollectorPairType } from '../types';
 
 const PROCESS_ACTIONS = ['start', 'restart', 'stop'];
+
+const ACTION_LABELS: Record<string, string> = {
+  start: 'Start',
+  restart: 'Restart',
+  stop: 'Stop',
+};
+
+const ACTION_GERUNDS: Record<string, string> = {
+  start: 'Starting',
+  restart: 'Restarting',
+  stop: 'Stopping',
+};
+
+const ACTION_SUMMARY_MESSAGES: Record<string, string> = {
+  start: 'You are going to start log collectors in {count, plural, one{this sidecar} other{these sidecars}}:',
+  restart: 'You are going to restart log collectors in {count, plural, one{this sidecar} other{these sidecars}}:',
+  stop: 'You are going to stop log collectors in {count, plural, one{this sidecar} other{these sidecars}}:',
+};
 
 type Props = {
   selectedSidecarCollectorPairs: SidecarCollectorPairType[];
@@ -33,6 +52,7 @@ type Props = {
 };
 
 const CollectorProcessControl = ({ selectedSidecarCollectorPairs, onProcessAction }: Props) => {
+  const { t } = useTranslation();
   const [selectedAction, setSelectedAction] = useState<string>('');
   const [isConfigurationWarningHidden, setIsConfigurationWarningHidden] = useState(false);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -71,23 +91,29 @@ const CollectorProcessControl = ({ selectedSidecarCollectorPairs, onProcessActio
   const renderSummaryContent = (selectedSidecars: string[]) => (
     <>
       <p>
-        You are going to <strong>{selectedAction}</strong> log collectors in&nbsp;
-        <Pluralize singular="this sidecar" plural="these sidecars" value={selectedSidecars.length} />:
+        {t(ACTION_SUMMARY_MESSAGES[selectedAction] ?? ACTION_SUMMARY_MESSAGES.start, {
+          count: selectedSidecars.length,
+        })}
       </p>
       <p>{selectedSidecars.join(', ')}</p>
-      <p>Are you sure you want to proceed with this action?</p>
+      <p>{t('Are you sure you want to proceed with this action?')}</p>
     </>
   );
 
   const renderConfigurationWarning = () => (
-    <Alert bsStyle="info" title="Collectors without Configuration">
+    <Alert bsStyle="info" title={t('Collectors without Configuration')}>
       <p>
-        At least one selected Collector is not configured yet. To start a new Collector, assign a Configuration to it
-        and the Sidecar will start the process for you.
+        {t(
+          'At least one selected Collector is not configured yet. To start a new Collector, assign a Configuration to it and the Sidecar will start the process for you.',
+        )}
       </p>
-      <p>{capitalize(selectedAction)}ing a Collector without Configuration will have no effect.</p>
+      <p>
+        {t('{action} a Collector without Configuration will have no effect.', {
+          action: t(ACTION_GERUNDS[selectedAction] ?? ACTION_GERUNDS.start),
+        })}
+      </p>
       <Button bsSize="xsmall" bsStyle="primary" onClick={hideConfigurationWarning}>
-        Understood, continue anyway
+        {t('Understood, continue anyway')}
       </Button>
     </Alert>
   );
@@ -105,7 +131,7 @@ const CollectorProcessControl = ({ selectedSidecarCollectorPairs, onProcessActio
     return (
       <BootstrapModalConfirm
         showModal={showModal}
-        title="Process action summary"
+        title={t('Process action summary')}
         confirmButtonDisabled={shouldShowConfigurationWarning}
         onConfirm={confirmProcessAction}
         onCancel={cancelProcessAction}>
@@ -116,15 +142,15 @@ const CollectorProcessControl = ({ selectedSidecarCollectorPairs, onProcessActio
     );
   };
 
-  const actionFormatter = (action: string) => capitalize(action);
+  const actionFormatter = (action: string) => t(ACTION_LABELS[action] ?? capitalize(action));
 
   return (
     <span>
       <SelectPopover
-        title="Manage collector processes"
+        title={t('Manage collector processes')}
         triggerNode={
           <Button bsStyle="primary" bsSize="small">
-            Process
+            {t('Process')}
           </Button>
         }
         items={PROCESS_ACTIONS}

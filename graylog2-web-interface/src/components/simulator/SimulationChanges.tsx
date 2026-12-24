@@ -18,7 +18,8 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Col, Row } from 'components/bootstrap';
-import { Pluralize } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SimulationChangesWrap = styled.div`
   padding-top: 15px;
@@ -95,6 +96,7 @@ type Props = {
 };
 
 const SimulationChanges = (props: Props) => {
+  const { t, intl } = useTranslation();
   const _isOriginalMessageRemoved = (originalMessage, processedMessages) =>
     !processedMessages.find((message) => message.id === originalMessage.id);
 
@@ -122,7 +124,7 @@ const SimulationChanges = (props: Props) => {
 
     return (
       <FieldResultWrap resultType="added">
-        <h4>Added fields</h4>
+        <h4>{t('Added fields')}</h4>
         <dl>{formattedFields}</dl>
       </FieldResultWrap>
     );
@@ -144,7 +146,7 @@ const SimulationChanges = (props: Props) => {
 
     return (
       <FieldResultWrap resultType="removed">
-        <h4>Removed fields</h4>
+        <h4>{t('Removed fields')}</h4>
         <dl>{formattedFields}</dl>
       </FieldResultWrap>
     );
@@ -167,7 +169,7 @@ const SimulationChanges = (props: Props) => {
 
     return (
       <FieldResultWrap resultType="mutated">
-        <h4>Mutated fields</h4>
+        <h4>{t('Mutated fields')}</h4>
         <dl>{formattedFields}</dl>
       </FieldResultWrap>
     );
@@ -178,7 +180,7 @@ const SimulationChanges = (props: Props) => {
     const processedMessages = simulationResults.messages;
 
     if (_isOriginalMessageRemoved(originalMessage, processedMessages)) {
-      return <p>Original message would be dropped during processing.</p>;
+      return <p>{t('Original message would be dropped during processing.')}</p>;
     }
 
     const processedMessage = processedMessages.find((message) => message.id === originalMessage.id);
@@ -188,7 +190,7 @@ const SimulationChanges = (props: Props) => {
     const formattedMutatedFields = _formatMutatedFields(processedMessage.decoration_stats.changed_fields);
 
     if (!formattedAddedFields && !formattedRemovedFields && !formattedMutatedFields) {
-      return <p>Original message would be not be modified during processing.</p>;
+      return <p>{t('Original message would be not be modified during processing.')}</p>;
     }
 
     return (
@@ -207,7 +209,7 @@ const SimulationChanges = (props: Props) => {
       <Row className="row-sm">
         <Col md={12}>
           <h3>
-            Changes in original message{' '}
+            {translate('Changes in original message')}{' '}
             <small>
               <em>{originalMessage.id}</em>
             </small>
@@ -230,12 +232,20 @@ const SimulationChanges = (props: Props) => {
     return (
       <Row className="row-sm">
         <Col md={12}>
-          <h3>Other changes</h3>
+          <h3>{t('Other changes')}</h3>
           <p>
-            There would be {createdMessages.length}{' '}
-            <Pluralize singular="message" plural="messages" value={createdMessages.length} /> created. Switch to the{' '}
-            <em>Results preview</em> view option to see{' '}
-            <Pluralize singular="it" plural="them" value={createdMessages.length} />.
+            {intl.formatMessage(
+              {
+                id: 'There would be {count, plural, one{# message} other{# messages}} created. Switch to the {resultsPreview} view option to see {pronoun}.',
+                defaultMessage:
+                  'There would be {count, plural, one{# message} other{# messages}} created. Switch to the {resultsPreview} view option to see {pronoun}.',
+              },
+              {
+                count: createdMessages.length,
+                resultsPreview: <em>{t('Results preview')}</em>,
+                pronoun: t('{count, plural, one{it} other{them}}', { count: createdMessages.length }),
+              },
+            )}
           </p>
         </Col>
       </Row>

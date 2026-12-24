@@ -17,13 +17,14 @@
 import * as React from 'react';
 
 import type { Stream } from 'logic/streams/types';
-import { Link, Pluralize, Spinner } from 'components/common';
+import { Link, Spinner } from 'components/common';
 import { ListGroup, ListGroupItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import type { Output } from 'hooks/useOutputs';
 import useStreamOutputs from 'hooks/useStreamOutputs';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 const editOutputUrl = (streamId: string, outputId: string) =>
   `${Routes.stream_view(streamId)}?segment=destinations&edit_output=${outputId}`;
@@ -44,6 +45,7 @@ const OutputTitle = ({ streamId, output }: { streamId: string; output: Output })
 
 const ExpandedOutputsSection = ({ stream }: Props) => {
   const { data, isInitialLoading } = useStreamOutputs(stream.id);
+  const { t } = useTranslation();
 
   if (isInitialLoading) {
     return <Spinner />;
@@ -55,9 +57,7 @@ const ExpandedOutputsSection = ({ stream }: Props) => {
 
   return (
     <>
-      <p>
-        {outputs.length} connected <Pluralize value={outputs.length} singular="output" plural="outputs" />.
-      </p>
+      <p>{t('{count, plural, one{# connected output} other{# connected outputs}}.', { count: outputs.length })}</p>
       <ListGroup componentClass="ul">
         {outputs.map((output) => (
           <ListGroupItem key={output.id}>

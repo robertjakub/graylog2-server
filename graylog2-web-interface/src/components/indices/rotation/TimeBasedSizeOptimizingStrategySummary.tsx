@@ -16,7 +16,7 @@
  */
 import * as React from 'react';
 
-import { Pluralize } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import type { TimeBasedSizeOptimizingStrategyConfig } from './TimeBasedSizeOptimizingStrategyConfiguration';
 import { durationToRoundedDays } from './TimeBasedSizeOptimizingStrategyConfiguration';
@@ -26,23 +26,24 @@ const TimeBasedSizeOptimizingStrategySummary = ({
 }: {
   config: TimeBasedSizeOptimizingStrategyConfig;
 }) => {
+  const { t } = useTranslation();
   const minLifetimeAsDays = durationToRoundedDays(index_lifetime_min);
   const maxLifetimeAsDays = durationToRoundedDays(index_lifetime_max);
 
   return (
     <div>
       <dl>
-        <dt>Index rotation strategy:</dt>
-        <dd>Index Time Size Optimizing</dd>
-        <dt>Minimum lifetime:</dt>
+        <dt>{t('Index rotation strategy:')}</dt>
+        <dd>{t('Index Time Size Optimizing')}</dd>
+        <dt>{t('Minimum lifetime:')}</dt>
         <dd>
-          {index_lifetime_min} ({minLifetimeAsDays} <Pluralize singular="day" plural="days" value={minLifetimeAsDays} />{' '}
-          )
+          {index_lifetime_min} ({minLifetimeAsDays}{' '}
+          {t('{count, plural, one{# day} other{# days}}', { count: minLifetimeAsDays })})
         </dd>
-        <dt>Maximum lifetime:</dt>
+        <dt>{t('Maximum lifetime:')}</dt>
         <dd>
-          {index_lifetime_max} ({maxLifetimeAsDays} <Pluralize singular="day" plural="days" value={maxLifetimeAsDays} />
-          )
+          {index_lifetime_max} ({maxLifetimeAsDays}{' '}
+          {t('{count, plural, one{# day} other{# days}}', { count: maxLifetimeAsDays })})
         </dd>
       </dl>
     </div>

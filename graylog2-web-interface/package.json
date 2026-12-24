@@ -27,7 +27,12 @@
     "check-production-build": "jiti checkProductionBuild.js",
     "format": "oxfmt src test docs",
     "postinstall": "patch-package",
-    "i18n:gates": "jest src/i18n"
+    "i18n:gates": "jest src/i18n",
+    "i18n:sweep": "node dev/i18n/sweep.js",
+    "i18n:locale": "node dev/i18n/localeCheck.js",
+    "i18n:sentences": "node dev/i18n/sentences.js",
+    "i18n:mixed": "node dev/i18n/mixed.js",
+    "i18n:terms": "node dev/i18n/termAudit.js"
   },
   "eslintConfig": {
     "extends": "graylog"

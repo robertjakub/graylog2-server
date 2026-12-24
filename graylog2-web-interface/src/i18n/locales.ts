@@ -21,7 +21,7 @@
  * Add a new language by extending this list, adding a message catalog in `messages/`
  * and a display name in `LOCALE_DISPLAY_NAMES`.
  */
-export const SUPPORTED_LOCALES = ['en-US', 'de-DE', 'pl-PL'] as const;
+export const SUPPORTED_LOCALES = ['en-US', 'de-DE', 'pl-PL', 'fr-FR'] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
@@ -45,6 +45,7 @@ export const LOCALE_DISPLAY_NAMES: Record<SupportedLocale, string> = {
   'en-US': 'English',
   'de-DE': 'Deutsch',
   'pl-PL': 'Polski',
+  'fr-FR': 'Français',
 };
 
 /**

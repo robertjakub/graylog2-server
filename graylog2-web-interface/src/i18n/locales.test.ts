@@ -32,6 +32,9 @@ describe('normalizeLocale', () => {
   it('falls back to the language subtag', () => {
     expect(normalizeLocale('de-AT')).toBe('de-DE');
     expect(normalizeLocale('pl')).toBe('pl-PL');
+    expect(normalizeLocale('fr')).toBe('fr-FR');
+    expect(normalizeLocale('fr-CA')).toBe('fr-FR');
+    expect(normalizeLocale('FR_fr')).toBe('fr-FR');
   });
 
   it('returns undefined for unsupported or invalid values', () => {
@@ -93,6 +96,7 @@ describe('resolveLocale', () => {
     setBrowserLanguages(['de-DE'], 'de-DE');
 
     expect(resolveLocale('pl_PL')).toBe('pl-PL');
+    expect(resolveLocale('fr_FR')).toBe('fr-FR');
   });
 
   it('uses the browser language when there is no valid preference', () => {

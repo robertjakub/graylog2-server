@@ -44,6 +44,13 @@ const readDomain = (locale: string, file: string): Record<string, string> =>
   JSON.parse(fs.readFileSync(path.join(MESSAGES_DIR, locale, file), 'utf8'));
 
 /**
+ * Values that are code, not prose, and must keep their ASCII apostrophes.
+ * Only fr-FR is gated on this (see below); the other locales legitimately use
+ * ASCII apostrophes in English-derived contractions and quoted code tokens.
+ */
+const CODE_KEEP = new Set(["subsystem == 'com.apple.securityd'"]);
+
+/**
  * An ASCII apostrophe is an ICU escape character. It only actually breaks a
  * message when it is followed by `{`, `}` or another `'` — that is what turns
  * `'{title}'` into a literal `{title}` that never interpolates (bug class 11).
@@ -177,6 +184,23 @@ describe('message catalog quality', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('uses typographic apostrophes in fr-FR', () => {
+    // French orthography requires ’ (U+2019), which is also ICU-safe.
+    // Other locales are deliberately NOT gated: en-US uses ASCII apostrophes in
+    // contractions ("we're", "collector's") and de/pl in quoted code tokens
+    // ("'_' '-' '+'"), all of which are correct there.
+    const offenders: string[] = [];
+
+    domainFiles('fr-FR').forEach((file) => {
+      Object.entries(readDomain('fr-FR', file)).forEach(([key, value]) => {
+        if (value.includes("'") && !CODE_KEEP.has(value)) {
+          offenders.push(`fr-FR/${file} ${key}`);
+        }
+      });
+    });
+
+    expect(offenders).toEqual([]);
+  });
 });
 
 describe('message catalog renders', () => {
@@ -280,6 +304,7 @@ const COMMON_RANGES: [number, number][] = [
 const LOCALE_SCRIPTS: Record<string, string[]> = {
   'en-US': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
   'de-DE': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
+  'fr-FR': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
   'pl-PL': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
 };
 

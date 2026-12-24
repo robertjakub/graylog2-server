@@ -14,6 +14,7 @@ import moment from 'moment';
 // Side-effect imports: moment does not bundle locales automatically.
 import 'moment/locale/de';
 import 'moment/locale/pl';
+import 'moment/locale/fr';
 
 /**
  * Syncs moment's global locale with the active app locale so relative times
@@ -24,7 +25,6 @@ import 'moment/locale/pl';
  */
 export const setMomentLocale = (locale: string): void => {
   const language = String(locale || 'en').split('-')[0];
-  const supportedLanguages = ['en', 'pl', 'de'];
 
-  moment.locale(supportedLanguages.includes(language) ? language : 'en');
+  moment.locale(language === 'pl' || language === 'de' || language === 'fr' ? language : 'en');
 };

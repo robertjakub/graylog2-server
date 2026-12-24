@@ -28,6 +28,7 @@ import type { HistoryContext } from 'routing/withHistory';
 import withHistory from 'routing/withHistory';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import withTelemetry from 'logic/telemetry/withTelemetry';
+import { translate } from 'i18n/translate';
 
 type ValidationMessageProps = {
   validationErrors: any;
@@ -228,7 +229,7 @@ class CollectorForm extends React.Component<
             <Input
               type="text"
               id="name"
-              label="Name"
+              label={translate('Name')}
               onChange={this._onNameChange}
               bsStyle={this._validationState('name')}
               help={
@@ -244,13 +245,13 @@ class CollectorForm extends React.Component<
             />
 
             <FormGroup controlId="service_type" validationState={this._validationState('service_type')}>
-              <ControlLabel>Process management</ControlLabel>
+              <ControlLabel>{translate('Process management')}</ControlLabel>
               <Select
                 inputId="service_type"
                 options={formatServiceTypes()}
                 value={formData.service_type}
                 onChange={this._formDataUpdate('service_type')}
-                placeholder="Service Type"
+                placeholder={translate('Service Type')}
                 required
               />
               <HelpBlock>
@@ -265,13 +266,13 @@ class CollectorForm extends React.Component<
             <FormGroup
               controlId="node_operating_system"
               validationState={this._validationState('node_operating_system')}>
-              <ControlLabel>Operating System</ControlLabel>
+              <ControlLabel>{translate('Operating System')}</ControlLabel>
               <Select
                 inputId="node_operating_system"
                 options={formatOperatingSystems()}
                 value={formData.node_operating_system}
                 onChange={this._formDataUpdate('node_operating_system')}
-                placeholder="Name"
+                placeholder={translate('Name')}
                 required
               />
               <HelpBlock>
@@ -286,7 +287,7 @@ class CollectorForm extends React.Component<
             <Input
               type="text"
               id="executablePath"
-              label="Executable Path"
+              label={translate('Executable Path')}
               onChange={this._onInputChange('executable_path')}
               bsStyle={this._validationState('executable_path')}
               help={
@@ -311,8 +312,8 @@ class CollectorForm extends React.Component<
               onChange={this._onInputChange('execute_parameters')}
               help={
                 <span>
-                  Parameters the collector is started with.
-                  <strong> %s will be replaced by the path to the configuration file.</strong>
+                  {translate('Parameters the collector is started with.')}
+                  <strong> {translate('%s will be replaced by the path to the configuration file.')}</strong>
                 </span>
               }
               value={executeParameters || ''}
@@ -323,14 +324,15 @@ class CollectorForm extends React.Component<
               id="validationParameters"
               label={
                 <span>
-                  Parameters for Configuration Validation <small className="text-muted">(Optional)</small>
+                  {translate('Parameters for Configuration Validation')}{' '}
+                  <small className="text-muted">(Optional)</small>
                 </span>
               }
               onChange={this._onInputChange('validation_parameters')}
               help={
                 <span>
-                  Parameters that validate the configuration file.{' '}
-                  <strong> %s will be replaced by the path to the configuration file.</strong>
+                  {translate('Parameters that validate the configuration file.')}{' '}
+                  <strong>{translate(' %s will be replaced by the path to the configuration file.')}</strong>
                 </span>
               }
               value={validationParameters || ''}
@@ -347,7 +349,7 @@ class CollectorForm extends React.Component<
                 value={formData.default_template || ''}
                 onChange={this._formDataUpdate('default_template')}
               />
-              <HelpBlock>The default Collector configuration.</HelpBlock>
+              <HelpBlock>{translate('The default Collector configuration.')}</HelpBlock>
             </FormGroup>
           </fieldset>
 

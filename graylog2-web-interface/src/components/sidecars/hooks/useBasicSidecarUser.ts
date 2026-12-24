@@ -21,6 +21,7 @@ import { Sidecar } from '@graylog/server-api';
 import { onError } from 'util/conditional/onError';
 import type FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 const BASIC_FORWARDER_USER_QUERY_KEY = 'basic_forwarder_user';
 
@@ -51,7 +52,10 @@ const useBasicSidecarUser = (): {
     queryFn: () =>
       onError(getSidecarUser(), (error: FetchError) => {
         if (error.status !== 403) {
-          UserNotification.error(`Loading Sidecar User failed with status: ${error}`, 'Could not load Sidecar User');
+          UserNotification.error(
+            translate('Loading Sidecar User failed with status: {error}', { error: error }),
+            translate('Could not load Sidecar User'),
+          );
         }
       }),
   });

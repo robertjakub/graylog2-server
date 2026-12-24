@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { BootstrapModalForm, Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type CloneMenuModalProps = {
   error?: string;
@@ -42,16 +43,16 @@ const CloneMenuModal = ({
 }: CloneMenuModalProps) => (
   <BootstrapModalForm
     show={showModal}
-    title="Clone"
+    title={translate('Clone')}
     onSubmitForm={onSave}
     onCancel={onClose}
     submitButtonDisabled={Boolean(error)}
-    submitButtonText="Done">
+    submitButtonText={translate('Done')}>
     <fieldset>
       <Input
         type="text"
         id={id}
-        label="Name"
+        label={translate('Name')}
         defaultValue={name}
         onChange={onChange}
         bsStyle={error ? 'error' : null}

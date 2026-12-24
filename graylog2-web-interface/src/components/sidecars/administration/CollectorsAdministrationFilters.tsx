@@ -26,6 +26,7 @@ import CollectorIndicator from 'components/sidecars/common/CollectorIndicator';
 import ColorLabel from 'components/sidecars/common/ColorLabel';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
 import type { Collector } from 'components/sidecars/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Configuration = {
   id: string;
@@ -45,6 +46,7 @@ type Props = {
 };
 
 const CollectorsAdministrationFilters = (props: Props) => {
+  const { t } = useTranslation();
   const onFilterChange = (name: string, value: string, callback: () => void) => {
     const { filter } = props;
 
@@ -84,7 +86,7 @@ const CollectorsAdministrationFilters = (props: Props) => {
 
     return (
       <SelectPopover
-        title="Filter by collector"
+        title={t('Filter by collector')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
             Collector <span className="caret" />
@@ -135,7 +137,7 @@ const CollectorsAdministrationFilters = (props: Props) => {
 
     return (
       <SelectPopover
-        title="Filter by configuration"
+        title={t('Filter by configuration')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
             Configuration <span className="caret" />
@@ -163,7 +165,7 @@ const CollectorsAdministrationFilters = (props: Props) => {
 
     return (
       <SelectPopover
-        title="Filter by OS"
+        title={t('Filter by OS')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
             OS <span className="caret" />
@@ -188,7 +190,7 @@ const CollectorsAdministrationFilters = (props: Props) => {
 
     return (
       <SelectPopover
-        title="Filter by collector status"
+        title={t('Filter by collector status')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
             Collector Status <span className="caret" />

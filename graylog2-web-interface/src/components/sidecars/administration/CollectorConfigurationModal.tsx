@@ -24,6 +24,8 @@ import { SearchForm, Icon, ModalSubmit, Link } from 'components/common';
 import CollectorIndicator from 'components/sidecars/common/CollectorIndicator';
 import ColorLabel from 'components/sidecars/common/ColorLabel';
 import Alert from 'components/bootstrap/Alert';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { Collector, ConfigurationSummary, SidecarSummary } from '../types';
 
@@ -154,6 +156,7 @@ const CollectorConfigurationModal = ({
   unassignedConfigs,
   getRowData,
 }: Props) => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedConfigurations, setSelectedConfigurations] = useState<string[]>(initialAssignedConfigs);
   const [partiallySelectedConfigurations, setPartiallySelectedConfigurations] = useState<string[]>(
@@ -223,7 +226,7 @@ const CollectorConfigurationModal = ({
             {collector ? (
               <CollectorIndicator collector={collector.name} operatingSystem={collector.node_operating_system} />
             ) : (
-              <em>Unknown collector</em>
+              <em>{t('Unknown collector')}</em>
             )}
           </small>
         </CollectorTableCell>
@@ -265,7 +268,7 @@ const CollectorConfigurationModal = ({
                 <TableRow>
                   <td colSpan={6}>
                     <NoConfigurationMessage>
-                      No configurations available for the selected log collector.
+                      {t('No configurations available for the selected log collector.')}
                     </NoConfigurationMessage>
                   </td>
                 </TableRow>
@@ -288,7 +291,7 @@ const CollectorConfigurationModal = ({
       </Modal.Body>
       <Modal.Footer>
         <ModalSubmit
-          submitButtonText="Save"
+          submitButtonText={translate('Save')}
           disabledSubmit={isNotDirty}
           onSubmit={() => onSave(selectedConfigurations, partiallySelectedConfigurations)}
           onCancel={onCancel}

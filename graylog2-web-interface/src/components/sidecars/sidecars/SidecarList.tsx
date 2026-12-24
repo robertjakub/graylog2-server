@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Button, Col, Row, Table } from 'components/bootstrap';
 import { Icon, SortIcon, PaginatedList, NoSearchResult, NoEntitiesExist } from 'components/common';
 import SidecarSearchForm from 'components/sidecars/common/SidecarSearchForm';
+import { translate } from 'i18n/translate';
 
 import SidecarRow from './SidecarRow';
 import style from './SidecarList.css';
@@ -88,12 +89,17 @@ class SidecarList extends React.Component<
 
   formatNoMatchingListAlert = () => {
     const { onlyActive } = this.props;
-    const showInactiveHint = onlyActive ? ' and/or click on "Include inactive sidecars"' : null;
 
     return (
       <NoSearchResult>
         <Icon name="info" />
-        &nbsp;There are no sidecars matching the search criteria. Try adjusting your search filter{showInactiveHint}.
+        &nbsp;
+        {onlyActive
+          ? translate(
+              'There are no sidecars matching the search criteria. Try adjusting your search filter and/or click on "{includeInactive}".',
+              { includeInactive: translate('Include inactive sidecars') },
+            )
+          : translate('There are no sidecars matching the search criteria. Try adjusting your search filter.')}
       </NoSearchResult>
     );
   };
@@ -105,13 +111,12 @@ class SidecarList extends React.Component<
       return this.formatNoMatchingListAlert();
     }
 
-    return <NoEntitiesExist>There are no sidecars configured.</NoEntitiesExist>;
+    return <NoEntitiesExist>{translate('There are no sidecars configured.')}</NoEntitiesExist>;
   };
 
   render() {
     const { sidecars, onlyActive, pagination, query, onQueryChange, onPageChange, toggleShowInactive } = this.props;
     const sidecarRows = sidecars.map((sidecar) => <SidecarRow key={sidecar.node_id} sidecar={sidecar} />);
-    const showOrHideInactive = onlyActive ? 'Include' : 'Hide';
     const sidecarList = sidecarRows.length > 0 ? this.formatSidecarList(sidecarRows) : this.renderEmptyList();
 
     return (
@@ -119,7 +124,7 @@ class SidecarList extends React.Component<
         <div className={style.sidecarsFilter}>
           <SidecarSearchForm query={query} onSearch={onQueryChange} onReset={onQueryChange}>
             <Button bsStyle="primary" onClick={toggleShowInactive} className={style.inactiveSidecarsButton}>
-              {showOrHideInactive} inactive sidecars
+              {onlyActive ? translate('Include inactive sidecars') : translate('Hide inactive sidecars')}
             </Button>
           </SidecarSearchForm>
         </div>

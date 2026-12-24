@@ -21,6 +21,8 @@ import styled from 'styled-components';
 import { Button, Col, Row, Table } from 'components/bootstrap';
 import { PaginatedList, NoSearchResult, NoEntitiesExist, SortIcon } from 'components/common';
 import SidecarSearchForm from 'components/sidecars/common/SidecarSearchForm';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import SidecarFailureTrackingRows from './SidecarFailureTrackingRows';
 
@@ -61,11 +63,14 @@ type Props = {
 };
 
 const NoMatchingListAlert = ({ onlyActive, query }: { onlyActive: boolean; query: string }) => {
-  const showInactiveHint = onlyActive && ' and/or click on "Include inactive sidecars"';
+  const { t } = useTranslation();
 
   return (
     <NoSearchResult>
-      {`There are no sidecars with failures matching the search criteria. Try adjusting your search filter: ${query} ${showInactiveHint}`}
+      {onlyActive
+        ? t('There are no sidecars with failures matching the search criteria: {query} and/or click on "{includeInactive}".',
+            { query, includeInactive: t('Include inactive sidecars') })
+        : t('There are no sidecars with failures matching the search criteria: {query}.', { query })}
     </NoSearchResult>
   );
 };
@@ -123,11 +128,12 @@ const SidecarTable = ({
 };
 
 const EmptyList = ({ query, onlyActive }: { query: string; onlyActive: boolean }) => {
+  const { t } = useTranslation();
   if (query) {
     return <NoMatchingListAlert onlyActive={onlyActive} query={query} />;
   }
 
-  return <NoEntitiesExist>There are no sidecars with failures.</NoEntitiesExist>;
+  return <NoEntitiesExist>{t('There are no sidecars with failures.')}</NoEntitiesExist>;
 };
 
 const SidecarFailureTrackingList = ({
@@ -154,14 +160,13 @@ const SidecarFailureTrackingList = ({
       onShowDetails={setCollectorDetailsToShow}
     />
   ));
-  const showOrHideInactive = onlyActive ? 'Include' : 'Hide';
 
   return (
     <div>
       <div>
         <SidecarSearchForm query={query} onSearch={onQueryChange} onReset={onQueryChange}>
           <Button bsStyle="primary" onClick={toggleShowInactive}>
-            {showOrHideInactive} inactive sidecars
+            {onlyActive ? translate('Include inactive sidecars') : translate('Hide inactive sidecars')}
           </Button>
         </SidecarSearchForm>
       </div>

@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Col, Row, Tabs } from 'components/bootstrap';
 import { Section } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import TemplatesHelper from './TemplatesHelper';
 import ConfigurationVariablesHelper from './ConfigurationVariablesHelper';
@@ -28,28 +29,32 @@ type Props = {
 };
 
 const ConfigurationHelper = ({ onVariableRename }: Props) => (
-  <Section title="Collector Configuration Reference" titleAs="h3">
+  <Section title={translate('Collector Configuration Reference')} titleAs="h3">
     <Row className="row-sm">
       <Col md={12}>
         <Tabs defaultValue="runtime-variables">
           <Tabs.List>
-            <Tabs.Tab value="runtime-variables">Runtime Variables</Tabs.Tab>
-            <Tabs.Tab value="variables">Variables</Tabs.Tab>
-            <Tabs.Tab value="reference">Reference</Tabs.Tab>
+            <Tabs.Tab value="runtime-variables">{translate('Runtime Variables')}</Tabs.Tab>
+            <Tabs.Tab value="variables">{translate('Variables')}</Tabs.Tab>
+            <Tabs.Tab value="reference">{translate('Reference')}</Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="runtime-variables">
             <p className={ConfigurationHelperStyle.marginQuickReferenceText}>
-              These variables will be filled with the runtime information from each Sidecar
+              {translate('These variables will be filled with the runtime information from each Sidecar')}
             </p>
             <TemplatesHelper />
           </Tabs.Panel>
           <Tabs.Panel value="variables">
             <p className={ConfigurationHelperStyle.marginQuickReferenceText}>
-              Use variables to share text snippets across multiple configurations.
+              {translate('Use variables to share text snippets across multiple configurations.')}
               <br />
-              If your configuration format needs to use literals like <code>$&#123;foo&#125;</code>, which shall not act
-              as a variable, you will have to write it as
-              <code>$&#123;&apos;$&apos;&#125;&#123;foo&#125;</code>.
+              {translate(
+                'If your configuration format needs to use literals like {literal}, which shall not act as a variable, you will have to write it as {escaped}.',
+                {
+                  literal: <code>$&#123;foo&#125;</code>,
+                  escaped: <code>$&#123;&apos;$&apos;&#125;&#123;foo&#125;</code>,
+                },
+              )}
             </p>
             <ConfigurationVariablesHelper onVariableRename={onVariableRename} />
           </Tabs.Panel>
@@ -57,9 +62,9 @@ const ConfigurationHelper = ({ onVariableRename }: Props) => (
             <Row className="row-sm">
               <Col md={12}>
                 <p className={ConfigurationHelperStyle.marginQuickReferenceText}>
-                  We provide collector configuration templates to get you started.
+                  {translate('We provide collector configuration templates to get you started.')}
                   <br />
-                  For further information please refer to the official documentation of your collector.
+                  {translate('For further information please refer to the official documentation of your collector.')}
                 </p>
                 <ul className={ConfigurationHelperStyle.ulStyle}>
                   <li>
@@ -67,7 +72,7 @@ const ConfigurationHelper = ({ onVariableRename }: Props) => (
                       href="https://www.elastic.co/guide/en/beats/filebeat/current/index.html"
                       target="_blank"
                       rel="noopener noreferrer">
-                      Filebeat Reference
+                      {translate('Filebeat Reference')}
                     </a>{' '}
                   </li>
                   <li>
@@ -75,7 +80,7 @@ const ConfigurationHelper = ({ onVariableRename }: Props) => (
                       href="https://www.elastic.co/guide/en/beats/winlogbeat/current/index.html"
                       target="_blank"
                       rel="noopener noreferrer">
-                      Winlogbeat Reference
+                      {translate('Winlogbeat Reference')}
                     </a>{' '}
                   </li>
                   <li>
@@ -83,7 +88,7 @@ const ConfigurationHelper = ({ onVariableRename }: Props) => (
                       href="https://nxlog.co/docs/nxlog-ce/nxlog-reference-manual.html"
                       target="_blank"
                       rel="noopener noreferrer">
-                      NXLog Reference Manual
+                      {translate('NXLog Reference Manual')}
                     </a>{' '}
                   </li>
                 </ul>

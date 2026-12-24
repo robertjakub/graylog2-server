@@ -19,6 +19,7 @@ import React from 'react';
 import Routes from 'routing/Routes';
 import { ClearFloat, Spinner } from 'components/common';
 import { Button, Alert, Table, Modal, BootstrapModalConfirm, BootstrapModalWrapper } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 import {
   deleteConfigurationVariable,
   fetchAllConfigurationVariables,
@@ -191,9 +192,9 @@ class ConfigurationVariablesHelper extends React.Component<
           <Table responsive>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th className={ConfigurationHelperStyle.actionsColumn}>Actions</th>
+                <th>{translate('Name')}</th>
+                <th>{translate('Description')}</th>
+                <th className={ConfigurationHelperStyle.actionsColumn}>{translate('Actions')}</th>
               </tr>
             </thead>
             <tbody>{this._configurationVariableListBuilder()}</tbody>
@@ -203,14 +204,16 @@ class ConfigurationVariablesHelper extends React.Component<
         <BootstrapModalWrapper showModal={showModal} onHide={this._closeErrorModal}>
           <Modal.Header>
             <Modal.Title>
-              Error deleting configuration variable <strong>$&#123;user.{variableToDelete?.name}&#125;</strong>
+              {translate('Error deleting configuration variable')}{' '}
+              <strong>$&#123;user.{variableToDelete?.name}&#125;</strong>
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <Alert bsStyle="warning">
               <p>
-                Cannot delete this configuration variable as it is still in use. Please remove the variable from the
-                following configurations and try again.
+                {translate(
+                  'Cannot delete this configuration variable as it is still in use. Please remove the variable from the following configurations and try again.',
+                )}
                 {errorModalContent}
               </p>
             </Alert>
@@ -222,11 +225,13 @@ class ConfigurationVariablesHelper extends React.Component<
 
         <BootstrapModalConfirm
           showModal={showConfirmModal}
-          title="Delete Configuration Variable?"
+          title={translate('Delete Configuration Variable?')}
           onConfirm={this._handleDeleteConfirm}
           onCancel={this._closeErrorModal}>
           <p>
-            Are you sure you want to remove the configuration variable <strong>{variableToDelete?.name}</strong>?
+            {translate('Are you sure you want to remove the configuration variable {name}?', {
+              name: <strong>{variableToDelete?.name}</strong>,
+            })}
           </p>
         </BootstrapModalConfirm>
       </div>

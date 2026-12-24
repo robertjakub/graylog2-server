@@ -24,6 +24,7 @@ import { naturalSortIgnoreCase } from 'util/SortUtils';
 import { BootstrapModalConfirm } from 'components/bootstrap';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import CollectorConfigurationModal from './CollectorConfigurationModal';
 
@@ -61,6 +62,7 @@ const CollectorConfigurationModalContainer = ({
   onCancel,
   onSubmitConfigurationModal,
 }: Props) => {
+  const { t } = useTranslation();
   const [nextAssignedConfigurations, setNextAssignedConfigurations] = useState<string[]>([]);
   const [nextPartiallyAssignedConfigurations, setNextPartiallyAssignedConfigurations] = useState<string[]>([]);
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
@@ -198,13 +200,11 @@ const CollectorConfigurationModalContainer = ({
     return (
       <BootstrapModalConfirm
         showModal={showConfirmModal}
-        title="Configuration summary"
+        title={t('Configuration summary')}
         onConfirm={confirmConfigurationChange}
         onCancel={cancelConfigurationChange}>
         <ConfigurationSummary>
-          <p>
-            Are you sure you want to proceed with this action for <b>{summary}</b>?
-          </p>
+          <p>{t('Are you sure you want to proceed with this action for {summary}?', { summary: <b>{summary}</b> })}</p>
         </ConfigurationSummary>
       </BootstrapModalConfirm>
     );

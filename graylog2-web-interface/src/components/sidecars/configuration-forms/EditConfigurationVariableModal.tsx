@@ -20,6 +20,7 @@ import React from 'react';
 
 import { Button, BootstrapModalForm, Input } from 'components/bootstrap';
 import { validateConfigurationVariable } from 'api/configuration-variables';
+import { translate } from 'i18n/translate';
 
 import ConfigurationHelperStyle from './ConfigurationHelper.css';
 
@@ -161,7 +162,7 @@ class EditConfigurationVariableModal extends React.Component<
     if (create) {
       triggerButtonContent = 'Create Variable';
     } else {
-      triggerButtonContent = <span>Edit</span>;
+      triggerButtonContent = <span>{translate('Edit')}</span>;
     }
 
     return (
@@ -184,12 +185,12 @@ class EditConfigurationVariableModal extends React.Component<
           onSubmitForm={this._save}
           onCancel={this.closeModal}
           submitButtonDisabled={this._hasErrors()}
-          submitButtonText="Save">
+          submitButtonText={translate('Save')}>
           <fieldset>
             <Input
               type="text"
               id={this._getId('variable-name')}
-              label="Name"
+              label={translate('Name')}
               name="name"
               defaultValue={formData.name}
               onChange={this._handleInputChange}
@@ -210,13 +211,13 @@ class EditConfigurationVariableModal extends React.Component<
               name="description"
               defaultValue={formData.description}
               onChange={this._handleInputChange}
-              help="Type a description for this variable"
+              help={translate('Type a description for this variable')}
               spellCheck={false}
             />
             <Input
               type="textarea"
               id={this._getId('variable-content')}
-              label="Content"
+              label={translate('Content')}
               name="content"
               rows={10}
               className={ConfigurationHelperStyle.monoSpaceFont}

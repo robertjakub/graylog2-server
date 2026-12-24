@@ -24,6 +24,7 @@ import useEntityTypeTitle from 'hooks/useEntityTypeTitle';
 import { getValuesFromGRN } from 'logic/permissions/GRN';
 import useHasEntityPermissionByGRN from 'hooks/useHasEntityPermissionByGRN';
 import useShowRouteFromGRN from 'routing/hooks/useShowRouteFromGRN';
+import { translate } from 'i18n/translate';
 
 export const StyledListGroupItem = styled(ListGroupItem)`
   display: flex;
@@ -53,7 +54,7 @@ type Props = {
 const EntityItem = ({ title, grn, timestamp = undefined }: Props) => {
   const { id, type } = getValuesFromGRN(grn);
   const hasReadPermission = useHasEntityPermissionByGRN(grn, 'read');
-  const entityTypeTitle = useEntityTypeTitle(type) ?? 'unknown';
+  const entityTypeTitle = useEntityTypeTitle(type) ?? translate('unknown');
   const entityLink = useShowRouteFromGRN(grn);
   const entityTitle = title ?? id;
   const showLink = !!entityLink && hasReadPermission;

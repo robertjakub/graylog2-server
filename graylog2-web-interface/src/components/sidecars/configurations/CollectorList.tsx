@@ -20,6 +20,7 @@ import { LinkContainer, DataTable, PaginatedList, SearchForm } from 'components/
 import { Col, Row, Button } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import type { Collector, CollectorValidation } from 'components/sidecars/types';
+import { translate } from 'i18n/translate';
 
 import CollectorRow from './CollectorRow';
 import style from './CollectorList.css';
@@ -67,7 +68,7 @@ class CollectorList extends React.Component<CollectorListProps> {
             <div className="pull-right">
               <LinkContainer to={Routes.SYSTEM.SIDECARS.NEW_COLLECTOR}>
                 <Button bsStyle="primary" bsSize="small">
-                  Create Log Collector
+                  {translate('Create Log Collector')}
                 </Button>
               </LinkContainer>
             </div>
@@ -76,7 +77,11 @@ class CollectorList extends React.Component<CollectorListProps> {
             </h2>
           </Col>
           <Col md={12}>
-            <p>Manage Log Collectors that you can configure and supervise through sidecars and the web interface.</p>
+            <p>
+              {translate(
+                'Manage Log Collectors that you can configure and supervise through sidecars and the web interface.',
+              )}
+            </p>
           </Col>
         </Row>
 
@@ -86,7 +91,7 @@ class CollectorList extends React.Component<CollectorListProps> {
               query={query}
               onSearch={onQueryChange}
               onReset={onQueryChange}
-              placeholder="Find collectors"
+              placeholder={translate('Find collectors')}
               wrapperClass={style.inline}
               topMargin={0}
               useLoadingState
@@ -106,7 +111,7 @@ class CollectorList extends React.Component<CollectorListProps> {
                   headerCellFormatter={headerCellFormatter}
                   rows={collectors}
                   dataRowFormatter={this.collectorFormatter}
-                  noDataText="There are no log collectors to display, why don't you create one?"
+                  noDataText={translate('There are no log collectors to display, why don’t you create one?')}
                   filterLabel=""
                   filterKeys={[]}
                   useResponsiveTable={false}

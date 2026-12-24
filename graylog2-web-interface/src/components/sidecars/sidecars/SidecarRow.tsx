@@ -24,6 +24,7 @@ import OperatingSystemIcon from 'components/sidecars/common/OperatingSystemIcon'
 import StatusIndicator from 'components/sidecars/common/StatusIndicator';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
 import recentMessagesTimeRange from 'util/TimeRangeHelper';
+import { translate } from 'i18n/translate';
 
 import style from './SidecarRow.css';
 
@@ -104,7 +105,7 @@ class SidecarRow extends React.Component<
           <ButtonToolbar>
             <LinkContainer to={`${Routes.SYSTEM.SIDECARS.ADMINISTRATION}?node_id=${sidecar.node_id}`}>
               <Button bsSize="xsmall" bsStyle="info">
-                Manage sidecar
+                {translate('Manage sidecar')}
               </Button>
             </LinkContainer>
             <LinkContainer
@@ -114,7 +115,7 @@ class SidecarRow extends React.Component<
                 recentMessagesTimeRange(),
               )}>
               <Button bsSize="xsmall" bsStyle="info">
-                Show messages
+                {translate('Show messages')}
               </Button>
             </LinkContainer>
           </ButtonToolbar>

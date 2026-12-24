@@ -17,8 +17,10 @@
 import React from 'react';
 
 import { Table } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const TemplatesHelper = () => {
+  const { t } = useTranslation();
   const _buildVariableName = (name) => `\${sidecar.${name}}`;
 
   return (
@@ -26,8 +28,8 @@ const TemplatesHelper = () => {
       <Table responsive>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Description</th>
+            <th>{t('Name')}</th>
+            <th>{t('Description')}</th>
           </tr>
         </thead>
         <tbody>
@@ -36,41 +38,42 @@ const TemplatesHelper = () => {
               <code>{_buildVariableName('operatingSystem')}</code>
             </td>
             <td>
-              Name of the operating system the sidecar is running on, e.g.{' '}
-              <code>&quot;Linux&quot;, &quot;Windows&quot;</code>
+              {t('Name of the operating system the sidecar is running on, e.g.')} <code>{t('"Linux", "Windows"')}</code>
             </td>
           </tr>
           <tr>
             <td>
               <code>{_buildVariableName('nodeName')}</code>
             </td>
-            <td>The name of the sidecar, defaults to hostname if not set.</td>
+            <td>{t('The name of the sidecar, defaults to hostname if not set.')}</td>
           </tr>
           <tr>
             <td>
               <code>{_buildVariableName('nodeId')}</code>
             </td>
-            <td>UUID of the sidecar.</td>
+            <td>{t('UUID of the sidecar.')}</td>
           </tr>
           <tr>
             <td>
               <code>{_buildVariableName('sidecarVersion')}</code>
             </td>
-            <td>Version string of the running sidecar.</td>
+            <td>{t('Version string of the running sidecar.')}</td>
           </tr>
           <tr>
             <td>
               <code>{_buildVariableName('spoolDir')}</code>
             </td>
-            <td>A directory that is unique per configuration and can be used to store collector data.</td>
+            <td>{t('A directory that is unique per configuration and can be used to store collector data.')}</td>
           </tr>
           <tr>
             <td>
               <code>{_buildVariableName('tags.<tag>')}</code>
             </td>
             <td>
-              A map of tags that are set for the sidecar. This can be used to render conditional configuration snippets.
-              e.g.: <br />
+              {t(
+                'A map of tags that are set for the sidecar. This can be used to render conditional configuration snippets. e.g.:',
+              )}{' '}
+              <br />
               <code>
                 {' '}
                 &lt;#if sidecar.tags.webserver??&gt;

@@ -19,6 +19,7 @@ import React from 'react';
 import { LinkContainer, DataTable, PaginatedList, SearchForm } from 'components/common';
 import { Col, Row, Button } from 'components/bootstrap';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 import ConfigurationRow from './ConfigurationRow';
 import style from './ConfigurationList.css';
@@ -72,7 +73,7 @@ class ConfigurationList extends React.Component<Props> {
             <div className="pull-right">
               <LinkContainer to={Routes.SYSTEM.SIDECARS.NEW_CONFIGURATION}>
                 <Button onClick={this.openModal} bsStyle="primary" bsSize="small">
-                  Create Configuration
+                  {translate('Create Configuration')}
                 </Button>
               </LinkContainer>
             </div>
@@ -82,8 +83,9 @@ class ConfigurationList extends React.Component<Props> {
           </Col>
           <Col md={12}>
             <p>
-              These are the Configurations to use in your Collectors. Remember to apply new configurations to Collectors
-              in the Administration page.
+              {translate(
+                'These are the Configurations to use in your Collectors. Remember to apply new configurations to Collectors in the Administration page.',
+              )}
             </p>
           </Col>
         </Row>
@@ -94,7 +96,7 @@ class ConfigurationList extends React.Component<Props> {
               query={query}
               onSearch={onQueryChange}
               onReset={onQueryChange}
-              placeholder="Find configurations"
+              placeholder={translate('Find configurations')}
               wrapperClass={style.inline}
               topMargin={0}
               useLoadingState
@@ -115,7 +117,9 @@ class ConfigurationList extends React.Component<Props> {
                   rows={configurations}
                   rowClassName="row-sm"
                   dataRowFormatter={this._collectorConfigurationFormatter}
-                  noDataText="There are no configurations to display, try creating one or changing your query."
+                  noDataText={translate(
+                    'There are no configurations to display, try creating one or changing your query.',
+                  )}
                   filterLabel=""
                   filterKeys={[]}
                   useResponsiveTable={false}

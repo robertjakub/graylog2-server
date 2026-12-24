@@ -17,6 +17,7 @@
 import React from 'react';
 
 import MultiSelect from 'components/common/MultiSelect';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   tags: string[];
@@ -25,11 +26,18 @@ type Props = {
 };
 
 const ConfigurationTagsSelect = ({ tags, availableTags, onChange }: Props) => {
+  const { t } = useTranslation();
   const tagsValue = tags.join(',');
   const tagsOptions = availableTags.map((tag) => ({ value: tag.name, label: tag.name }));
 
   return (
-    <MultiSelect options={tagsOptions} value={tagsValue} onChange={onChange} placeholder="Choose tags..." allowCreate />
+    <MultiSelect
+      options={tagsOptions}
+      value={tagsValue}
+      onChange={onChange}
+      placeholder={t('Choose tags...')}
+      allowCreate
+    />
   );
 };
 

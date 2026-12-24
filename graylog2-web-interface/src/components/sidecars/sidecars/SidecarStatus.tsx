@@ -23,6 +23,7 @@ import { Icon } from 'components/common';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
 import commonStyles from 'components/sidecars/common/CommonSidecarStyles.css';
 import type { SidecarSummary, Collector, NodeDetails } from 'components/sidecars/types';
+import { translate } from 'i18n/translate';
 
 import SidecarStatusFileList from './SidecarStatusFileList';
 import VerboseMessageModal from './VerboseMessageModal';
@@ -36,8 +37,9 @@ const formatNodeDetails = (details: NodeDetails) => {
   if (!details) {
     return (
       <p>
-        Node details are currently unavailable. Please wait a moment and ensure the sidecar is correctly connected to
-        the server.
+        {translate(
+          'Node details are currently unavailable. Please wait a moment and ensure the sidecar is correctly connected to the server.',
+        )}
       </p>
     );
   }
@@ -46,17 +48,17 @@ const formatNodeDetails = (details: NodeDetails) => {
 
   return (
     <dl className={`${commonStyles.deflist} ${commonStyles.topMargin}`}>
-      <dt>IP Address</dt>
-      <dd>{details.ip ?? 'Not available'}</dd>
-      <dt>Operating System</dt>
-      <dd>{details.operating_system ?? 'Not available'}</dd>
-      <dt>CPU Idle</dt>
+      <dt>{translate('IP Address')}</dt>
+      <dd>{details.ip ?? translate('Not available')}</dd>
+      <dt>{translate('Operating System')}</dt>
+      <dd>{details.operating_system ?? translate('Not available')}</dd>
+      <dt>{translate('CPU Idle')}</dt>
       <dd>{isNumber(metrics?.cpu_idle) ? `${metrics?.cpu_idle}%` : 'Not available'}</dd>
-      <dt>Load</dt>
+      <dt>{translate('Load')}</dt>
       <dd>{metrics?.load_1 ?? 'Not available'}</dd>
-      <dt>Volumes &gt; 75% full</dt>
+      <dt>{translate('Volumes > 75% full')}</dt>
       {metrics?.disks_75 === undefined ? (
-        <dd>Not available</dd>
+        <dd>{translate('Not available')}</dd>
       ) : (
         <dd>{metrics?.disks_75.length > 0 ? metrics?.disks_75.join(', ') : 'None'}</dd>
       )}
@@ -72,8 +74,9 @@ const formatCollectorStatus = (
   if (!details || !collectors) {
     return (
       <p>
-        Collectors status are currently unavailable. Please wait a moment and ensure the sidecar is correctly connected
-        to the server.
+        {translate(
+          'Collectors status are currently unavailable. Please wait a moment and ensure the sidecar is correctly connected to the server.',
+        )}
       </p>
     );
   }
@@ -81,8 +84,12 @@ const formatCollectorStatus = (
   if (!details.status) {
     return (
       <p>
-        Did not receive collectors status, set the option <code>send_status: true</code> in the sidecar configuration to
-        see this information.
+        {translate(
+          'Did not receive collectors status, set the option {option} in the sidecar configuration to see this information.',
+          {
+            option: <code>{translate('send_status: true')}</code>,
+          },
+        )}
       </p>
     );
   }
@@ -90,7 +97,7 @@ const formatCollectorStatus = (
   const collectorStatuses = details.status.collectors;
 
   if (collectorStatuses.length === 0) {
-    return <p>There are no collectors configured in this sidecar.</p>;
+    return <p>{translate('There are no collectors configured in this sidecar.')}</p>;
   }
 
   const statuses = [];
@@ -117,7 +124,7 @@ const formatCollectorStatus = (
         if (status.verbose_message) {
           verboseButton = (
             <Button bsStyle="link" bsSize="xs" onClick={() => _onShowVerbose(collector.name, status.verbose_message)}>
-              Show Details
+              {translate('Show Details')}
             </Button>
           );
         }
@@ -170,13 +177,13 @@ const SidecarStatus = ({ sidecar, collectors }: Props) => {
     <div>
       <Row className="content">
         <Col md={12}>
-          <h2>Node details</h2>
+          <h2>{translate('Node details')}</h2>
           {formatNodeDetails(sidecar.node_details)}
         </Col>
       </Row>
       <Row className="content">
         <Col md={12}>
-          <h2>Collectors status</h2>
+          <h2>{translate('Collectors status')}</h2>
           <div className={commonStyles.topMargin}>
             {formatCollectorStatus(sidecar.node_details, collectors, _onShowVerbose)}
           </div>
@@ -184,8 +191,8 @@ const SidecarStatus = ({ sidecar, collectors }: Props) => {
       </Row>
       <Row className="content" hidden={logFileList.length === 0}>
         <Col md={12}>
-          <h2>Log Files</h2>
-          <p className={commonStyles.topMargin}>Recently modified files will be highlighted in blue.</p>
+          <h2>{translate('Log Files')}</h2>
+          <p className={commonStyles.topMargin}>{translate('Recently modified files will be highlighted in blue.')}</p>
           <div>
             <SidecarStatusFileList files={logFileList} />
           </div>

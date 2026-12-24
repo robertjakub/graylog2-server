@@ -19,19 +19,23 @@ import React from 'react';
 import { SearchForm } from 'components/common';
 import QueryHelper from 'components/common/QueryHelper';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 const queryExamples = (
   <>
     <p>
-      Find sidecars that have not communicated since a specific date:
+      {translate('Find sidecars that have not communicated since a specific date:')}
       <br />
       <kbd>{'last_seen:<=2018-04-10'}</kbd>
       <br />
     </p>
     <p>
-      Find sidecars with <code>failing</code> or <code>unknown</code> status:
+      {translate('Find sidecars with {failing} or {unknown} status:', {
+        failing: <code>{translate('failing')}</code>,
+        unknown: <code>{translate('unknown')}</code>,
+      })}
       <br />
-      <kbd>status:failing status:unknown</kbd>
+      <kbd>{translate('status:failing status:unknown')}</kbd>
       <br />
     </p>
   </>
@@ -50,7 +54,7 @@ const SidecarQueryHelper = () => {
 
   return (
     <QueryHelper
-      entityName="sidecar"
+      entityName={translate('sidecar')}
       example={queryExamples}
       commonFields={['name']}
       fieldMap={fieldMap(productName)}
@@ -69,7 +73,7 @@ const SidecarSearchForm = ({ query, onSearch, onReset, children = undefined }: P
     query={query}
     onSearch={onSearch}
     onReset={onReset}
-    placeholder="Find sidecars"
+    placeholder={translate('Find sidecars')}
     queryHelpComponent={<SidecarQueryHelper />}
     topMargin={0}
     useLoadingState>

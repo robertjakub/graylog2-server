@@ -24,6 +24,7 @@ import ColorLabel from 'components/sidecars/common/ColorLabel';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { MoreActions } from 'components/common/EntityDataTable';
+import { translate } from 'i18n/translate';
 
 import CopyConfigurationModal from './CopyConfigurationModal';
 import styles from './ConfigurationRow.css';
@@ -89,7 +90,7 @@ class ConfigurationRow extends React.Component<
         </td>
         <td>
           <CollectorIndicator
-            collector={collector.name || 'Unknown collector'}
+            collector={collector.name || translate('Unknown collector')}
             operatingSystem={collector.node_operating_system}
           />
         </td>
@@ -101,7 +102,7 @@ class ConfigurationRow extends React.Component<
               </Button>
             </LinkContainer>
             <MoreActions>
-              <MenuItem onSelect={() => this.openModal()}>Clone</MenuItem>
+              <MenuItem onSelect={() => this.openModal()}>{translate('Clone')}</MenuItem>
 
               <MenuItem divider />
               <DeleteMenuItem onSelect={this._handleDelete} />

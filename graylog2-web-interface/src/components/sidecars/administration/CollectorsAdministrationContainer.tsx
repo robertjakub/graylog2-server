@@ -30,6 +30,7 @@ import { assignConfigurations } from 'hooks/useSidecars';
 import type { PaginationQueryParameterResult } from 'hooks/usePaginationQueryParameter';
 import type { SidecarCollectorPairType, ConfigurationSummary, Collector } from 'components/sidecars/types';
 import useSidecarsAdministration, { useSetSidecarAction } from 'hooks/useSidecarsAdministration';
+import useTranslation from 'i18n/useTranslation';
 
 import CollectorsAdministration, { PAGE_SIZES } from './CollectorsAdministration';
 
@@ -41,6 +42,7 @@ type Props = {
 const SEARCH_DEBOUNCE_THRESHOLD = 500;
 
 const CollectorsAdministrationContainer = ({ ...props }: Props) => {
+  const { t } = useTranslation();
   const { data: collectors } = useCollectorsAll();
   const { data: configurations } = useAllCollectorConfigurations();
 
@@ -146,7 +148,7 @@ const CollectorsAdministrationContainer = ({ ...props }: Props) => {
   }, [collectors, sidecars?.sidecars, configurations]);
 
   if (!sidecarCollectors) {
-    return <Spinner text="Loading collector list..." />;
+    return <Spinner text={t('Loading collector list...')} />;
   }
 
   return (

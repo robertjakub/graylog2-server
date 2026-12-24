@@ -25,6 +25,8 @@ import { useRules, deleteRule } from 'components/rules/hooks/useRules';
 import type { RuleType } from 'components/rules/hooks/useRules';
 import usePermissions from 'hooks/usePermissions';
 import { PIPELINE_QUERY_KEY } from 'hooks/usePipeline';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import StageForm from './StageForm';
 import StageRules, { INPUT_SETUP_WIZARD_ROUTING_RULE_DESCRIPTION } from './StageRules';
@@ -41,6 +43,7 @@ type Props = {
 };
 
 const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit = false }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const queryClient = useQueryClient();
   const { data: allRules } = useRules();
@@ -84,12 +87,14 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
       .finally(() => setRemovingRuleId(undefined));
   }, [pipeline.id, queryClient, removingRuleId, rulePendingRemoval]);
 
-  const suffix = `Contains ${stage.rules.length === 1 ? '1 rule' : `${stage.rules.length} rules`}`;
+  const suffix = translate('Contains {count, plural, one{# rule} other{# rules}}', {
+    count: stage.rules.length,
+  });
 
   const throughput = (
     <MetricContainer
       name={`org.graylog.plugins.pipelineprocessor.ast.Pipeline.${pipeline.id}.stage.${stage.stage}.executed`}>
-      <CounterRate showTotal={false} prefix="Throughput: " suffix="msg/s" />
+      <CounterRate showTotal={false} prefix={translate('Throughput: ')} suffix="msg/s" />
     </MetricContainer>
   );
 
@@ -114,28 +119,33 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
 
   if (isLastStage) {
     description =
-      'There are no further stages in this pipeline. Once rules in this stage are applied, the pipeline will have finished processing.';
+      translate(
+        'There are no further stages in this pipeline. Once rules in this stage are applied, the pipeline will have finished processing.',
+      );
   } else {
     let matchText;
 
     switch (stage.match) {
+      // `match` is the server enum; only the display text is translated.
       case 'ALL':
-        matchText = 'all rules';
+        matchText = t('all rules');
         break;
       case 'EITHER':
-        matchText = 'at least one rule';
+        matchText = t('at least one rule');
         break;
       case 'PASS':
-        matchText = 'none or more rules';
+        matchText = t('none or more rules');
         break;
       default:
-        matchText = 'UNKNOWN';
+        matchText = t('UNKNOWN');
         break;
     }
 
     description = (
       <span>
-        Messages satisfying <strong>{matchText}</strong> in this stage, will continue to the next stage.
+        {t('Messages satisfying {match} in this stage, will continue to the next stage.', {
+          match: <strong>{matchText}</strong>,
+        })}
       </span>
     );
   }
@@ -172,13 +182,15 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
       />
       {rulePendingRemoval && (
         <ConfirmDialog
-          title="Remove Routing Rule"
+          title={t('Remove Routing Rule')}
           show
           onConfirm={confirmRemoveRoutingRule}
           onCancel={closeRemoveRoutingRuleDialog}
           btnConfirmText="Remove">
           <span>
-            Do you really want to remove routing rule <b>{rulePendingRemoval.title}</b>?
+            {t('Do you really want to remove routing rule {rule}?', {
+              rule: <b>{rulePendingRemoval.title}</b>,
+            })}
           </span>
         </ConfirmDialog>
       )}

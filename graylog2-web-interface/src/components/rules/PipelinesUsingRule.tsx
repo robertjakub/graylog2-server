@@ -20,6 +20,7 @@ import { Link } from 'components/common';
 import Routes from 'routing/Routes';
 import { PipelineRulesContext } from 'components/rules/RuleContext';
 import { Input } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import RuleFormStyle from './RuleForm.css';
 
@@ -28,6 +29,7 @@ type PipelinesUsingRuleProps = {
 };
 
 const PipelinesUsingRule = ({ create }: PipelinesUsingRuleProps) => {
+  const { t } = useTranslation();
   const { usedInPipelines } = useContext(PipelineRulesContext);
 
   if (create) {
@@ -44,8 +46,8 @@ const PipelinesUsingRule = ({ create }: PipelinesUsingRuleProps) => {
   return (
     <Input
       id="used-in-pipelines"
-      label="Used in pipelines"
-      help="Pipelines that use this rule in one or more of their stages.">
+      label={t('Used in pipelines')}
+      help={t('Pipelines that use this rule in one or more of their stages.')}>
       <div className="form-control-static">
         {usedInPipelines.length === 0 ? (
           'This rule is not being used in any pipelines.'

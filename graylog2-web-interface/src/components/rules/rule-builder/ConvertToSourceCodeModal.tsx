@@ -27,6 +27,7 @@ import { saveRuleSourceCode } from 'hooks/useRuleBuilder';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { ModalButtonToolbar } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import type { RuleBuilderRule } from './types';
 
@@ -72,7 +73,7 @@ const ConvertToSourceCodeModal = ({ show, onHide, onNavigateAway, rule }: Props)
               await onNavigateAway(rule);
               history.push(Routes.SYSTEM.PIPELINES.RULE('new'));
             }}>
-            Create new Rule from Code
+            {translate('Create new Rule from Code')}
           </Button>
           <Button
             type="button"
@@ -86,7 +87,7 @@ const ConvertToSourceCodeModal = ({ show, onHide, onNavigateAway, rule }: Props)
               UserNotification.success('Rule source code copied to clipboard!');
               onHide();
             }}>
-            Copy & Close
+            {translate('Copy & Close')}
           </Button>
         </ModalButtonToolbar>
       </Modal.Footer>

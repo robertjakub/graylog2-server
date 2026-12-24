@@ -20,6 +20,7 @@ import { PipelinesPipelines } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { PipelineRulesMetadata } from 'components/rules/types';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   functions: [],
@@ -50,8 +51,8 @@ const usePipelineRulesMetadata = (
     queryFn: () =>
       defaultOnError(
         getMetaData({ pipelineId }),
-        'Loading pipeline rules metadata failed with status',
-        'Could not load pipeline rules metadata',
+        translate('Loading pipeline rules metadata failed with status'),
+        translate('Could not load pipeline rules metadata'),
       ),
     enabled,
   });

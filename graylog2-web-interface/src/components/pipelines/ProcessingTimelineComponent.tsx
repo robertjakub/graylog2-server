@@ -25,6 +25,7 @@ import usePipelineConnections from 'hooks/usePipelineConnections';
 import usePipelineMutations from 'hooks/usePipelineMutations';
 import usePipelinesPaginated from 'hooks/usePipelinesPaginated';
 import { useProcessingLoadContext } from 'components/pipelines/processing-load';
+import { translate } from 'i18n/translate';
 
 import type { PipelineType } from './types';
 import PipelineListItem from './PipelineListItem';
@@ -50,7 +51,7 @@ const PipelineFilter = ({ query, onSearch }: { query: string; onSearch: (query: 
   <SearchForm
     query={query}
     onSearch={onSearch}
-    queryHelpComponent={<QueryHelper entityName="Pipeline" />}
+    queryHelpComponent={<QueryHelper entityName={translate('Pipeline')} />}
     wrapperClass="has-bm"
     onReset={() => onSearch('')}
     topMargin={0}
@@ -100,13 +101,22 @@ const ProcessingTimelineComponent = () => {
       className = 'actions';
     }
 
-    return <th className={className}>{header}</th>;
+    // `header` doubles as the column identity (see the 'Actions' check above),
+    // so it stays an English key and is translated here, at render.
+    return <th className={className}>{translate(header)}</th>;
   };
 
   const _deletePipeline = (pipeline: PipelineType) => {
     // TODO: Replace with ConfirmDialog components
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to delete pipeline "${pipeline.title}"? This action cannot be undone.`)) {
+     
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(
+        translate('Do you really want to delete pipeline "{title}"? This action cannot be undone.', {
+          title: pipeline.title,
+        }),
+      )
+    ) {
       deletePipeline({ pipelineId: pipeline.id }).then(() => {
         setPagination({ page: Math.max(DEFAULT_PAGINATION.page, page - 1) });
       });
@@ -140,8 +150,8 @@ const ProcessingTimelineComponent = () => {
           rows={pipelines}
           customFilter={searchFilter}
           filterKeys={[]}
-          filterLabel="Filter Pipelines"
-          noDataText="No pipelines have been found"
+          filterLabel={translate('Filter Pipelines')}
+          noDataText={translate('No pipelines have been found')}
           dataRowFormatter={dataRowFormater}
         />
       </StyledPaginatedList>

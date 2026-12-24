@@ -20,6 +20,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import { Spinner } from 'components/common';
 import { Alert, BootstrapModalForm, Input } from 'components/bootstrap';
 import * as FormsUtils from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 type RuleMetricsConfigProps = {
   config?: any;
@@ -78,7 +79,7 @@ export default class RuleMetricsConfig extends React.Component<
     if (!config) {
       return (
         <p>
-          <Spinner text="Loading metrics config..." />
+          <Spinner text={translate('Loading metrics config...')} />
         </p>
       );
     }
@@ -86,13 +87,14 @@ export default class RuleMetricsConfig extends React.Component<
     return (
       <BootstrapModalForm
         show
-        title="Rule Metrics Configuration"
+        title={translate('Rule Metrics Configuration')}
         onSubmitForm={this.saveConfiguration}
         onCancel={this.closeModal}
-        submitButtonText="Update configuration">
+        submitButtonText={translate('Update configuration')}>
         <Alert bsStyle="warning">
-          Rule metrics should only be enabled to debug a performance issue because collecting the metrics will slow down
-          message processing and increase memory usage.
+          {translate(
+            'Rule metrics should only be enabled to debug a performance issue because collecting the metrics will slow down message processing and increase memory usage.',
+          )}
         </Alert>
         <fieldset>
           <Input
@@ -100,7 +102,7 @@ export default class RuleMetricsConfig extends React.Component<
             id="metrics-enabled"
             name="metrics_enabled"
             value="true"
-            label="Enable rule metrics"
+            label={translate('Enable rule metrics')}
             onChange={this.handleChange}
             checked={nextConfig.metrics_enabled}
           />
@@ -110,20 +112,22 @@ export default class RuleMetricsConfig extends React.Component<
             id="metrics-disabled"
             name="metrics_enabled"
             value="false"
-            label="Disable rule metrics"
+            label={translate('Disable rule metrics')}
             onChange={this.handleChange}
             checked={!nextConfig.metrics_enabled}
           />
         </fieldset>
         <p>
-          Enabling these metrics will add a new column to the Pipeline and Pipeline Rule pages called{' '}
-          <strong>Pipeline Load</strong>, which will contain % values showing relatively, which of your Pipelines is
-          consuming the most thread time.
+          {translate(
+            'Enabling these metrics will add a new column to the Pipeline and Pipeline Rule pages called {column}, which will contain % values showing relatively, which of your Pipelines is consuming the most thread time.',
+            { column: <strong>{translate('Pipeline Load')}</strong> },
+          )}
         </p>
         <p>
-          Enabling these metrics will also add a new column to the Pipeline Detail page called{' '}
-          <strong>Rule Load</strong>, This will identify which Pipeline rules within the selected Pipeline are the most
-          expensive.
+          {translate(
+            'Enabling these metrics will also add a new column to the Pipeline Detail page called {column}, This will identify which Pipeline rules within the selected Pipeline are the most expensive.',
+            { column: <strong>{translate('Rule Load')}</strong> },
+          )}
         </p>
       </BootstrapModalForm>
     );

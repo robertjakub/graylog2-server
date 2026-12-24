@@ -23,6 +23,8 @@ import type { PipelineType } from 'components/pipelines/types';
 import { DEFAULT_PIPELINE } from 'components/pipelines/types';
 import { FormSubmit } from 'components/common';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import BootstrapModalForm from '../bootstrap/BootstrapModalForm';
 
@@ -43,6 +45,7 @@ const PipelineForm = ({
   onCancel = () => {},
   disableEdit = false,
 }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [nextPipeline, setNextPipeline] = useState<PipelineType>(cloneDeep(pipeline));
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -85,10 +88,10 @@ const PipelineForm = ({
         type="text"
         id="title"
         name="title"
-        label="Title"
+        label={t('Title')}
         required
         onChange={_onChange}
-        help="Pipeline name."
+        help={t('Pipeline name.')}
         value={nextPipeline.title}
       />
 
@@ -96,9 +99,9 @@ const PipelineForm = ({
         type="text"
         id="description"
         name="description"
-        label="Description"
+        label={t('Description')}
         onChange={_onChange}
-        help="Pipeline description."
+        help={t('Pipeline description.')}
         value={nextPipeline.description}
       />
     </fieldset>
@@ -108,15 +111,17 @@ const PipelineForm = ({
     return (
       <span>
         <Button disabled={!isPermitted('pipeline:edit') || disableEdit} onClick={_openModal} bsStyle="primary">
-          {create ? 'Add new pipeline' : 'Edit pipeline details'}
+          {create ? translate('Add new pipeline') : translate('Edit pipeline details')}
         </Button>
         <BootstrapModalForm
           show={showModal}
-          title={`${create ? 'Add new' : 'Edit'} pipeline ${nextPipeline.title}`}
-          data-telemetry-title={`${create ? 'Add new' : 'Edit'} pipeline`}
+          title={create
+            ? translate('Add new pipeline {title}', { title: nextPipeline.title })
+            : translate('Edit pipeline {title}', { title: nextPipeline.title })}
+          data-telemetry-title={create ? 'Add new pipeline' : 'Edit pipeline'}
           onSubmitForm={_handleSubmit}
           onCancel={_closeModal}
-          submitButtonText={create ? 'Add pipeline' : 'Update pipeline'}>
+          submitButtonText={create ? translate('Add pipeline') : translate('Update pipeline')}>
           {content}
         </BootstrapModalForm>
       </span>
@@ -128,7 +133,10 @@ const PipelineForm = ({
       {content}
       <Row>
         <Col md={12}>
-          <FormSubmit submitButtonText={create ? 'Create pipeline' : 'Update pipeline'} onCancel={onCancel} />
+          <FormSubmit
+            submitButtonText={create ? translate('Create pipeline') : translate('Update pipeline')}
+            onCancel={onCancel}
+          />
         </Col>
       </Row>
     </form>

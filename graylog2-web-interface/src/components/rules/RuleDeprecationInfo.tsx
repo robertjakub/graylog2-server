@@ -21,6 +21,7 @@ import { Label } from 'components/bootstrap';
 import { HoverForHelp } from 'components/common';
 import usePipelineRulesMetadata from 'components/rules/hooks/usePipelineRulesMetadata';
 import useRuleDeprecatedFunctions from 'components/rules/hooks/useRuleDeprecatedFunctions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   pipelineId?: string;
@@ -47,6 +48,7 @@ const StyledList = styled.ul(
 );
 
 const RuleDeprecationInfo = ({ pipelineId = undefined, ruleId = undefined, showFor = 'rule' }: Props) => {
+  const { t } = useTranslation();
   const { data: pipelineMetaData, isLoading: isLoadingPipelineMetaData } = usePipelineRulesMetadata(pipelineId, {
     enabled: !!pipelineId,
   });
@@ -84,7 +86,7 @@ const RuleDeprecationInfo = ({ pipelineId = undefined, ruleId = undefined, showF
 
   return (
     <DeprecatedLabel bsStyle="warning">
-      <span>Deprecated Function</span>
+      <span>{t('Deprecated Function')}</span>
       <HoverForHelp trigger="hover" type="info" title={`This ${showFor} contains at least one deprecated function:`}>
         <StyledList>
           {deprecatedFunctions?.map((func) => (

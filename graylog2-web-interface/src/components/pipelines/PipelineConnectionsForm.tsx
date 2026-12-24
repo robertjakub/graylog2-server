@@ -24,6 +24,7 @@ import type { PipelineType } from 'components/pipelines/types';
 import type { Stream } from 'logic/streams/types';
 import type { PipelineConnectionsType } from 'hooks/usePipelineConnections';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   pipeline: PipelineType;
@@ -42,6 +43,7 @@ const formatStreams = (streams: Stream[]): FormattedStream[] =>
   streams.map((s) => ({ value: s.id, label: s.title })).sort((s1, s2) => naturalSort(s1.label, s2.label));
 
 const PipelineConnectionsForm = ({ pipeline, connections, streams, save, disableEdit }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [showModal, setShowModal] = useState<boolean>(false);
 
@@ -86,30 +88,31 @@ const PipelineConnectionsForm = ({ pipeline, connections, streams, save, disable
 
   const streamsHelp = (
     <span>
-      Select the streams you want to connect to this pipeline, or create one in the{' '}
-      <Link to={Routes.STREAMS}>Streams page</Link>.
+      {t('Select the streams you want to connect to this pipeline, or create one in the {link}.', {
+        link: <Link to={Routes.STREAMS}>{t('Streams page')}</Link>,
+      })}
     </span>
   );
 
   return (
     <span>
       <Button disabled={!isPermitted('pipeline_connection:edit') || disableEdit} onClick={_openModal} bsStyle="info">
-        <span>Edit connections</span>
+        <span>{t('Edit connections')}</span>
       </Button>
       <BootstrapModalForm
         show={showModal}
         title={
           <span>
-            Edit connections for <em>{pipeline.title}</em>
+            {t('Edit connections for')} <em>{pipeline.title}</em>
           </span>
         }
-        data-telemetry-title="Edit connections for pipeline"
+        data-telemetry-title={t('Edit connections for pipeline')}
         onSubmitForm={_save}
         onCancel={_closeModal}
-        submitButtonText="Update connections">
+        submitButtonText={t('Update connections')}>
         <fieldset>
           <FormGroup id="streamsConnections">
-            <ControlLabel>Streams</ControlLabel>
+            <ControlLabel>{t('Streams')}</ControlLabel>
             <SelectableList
               options={formatStreams(notConnectedStreams)}
               onChange={_onStreamsChange}

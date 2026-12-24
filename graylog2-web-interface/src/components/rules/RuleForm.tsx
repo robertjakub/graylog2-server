@@ -20,6 +20,8 @@ import { Button, Col, ControlLabel, FormGroup, Row, Input } from 'components/boo
 import { ConfirmLeaveDialog, SourceCodeEditor, FormSubmit } from 'components/common';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { PipelineRulesContext } from './RuleContext';
 import PipelinesUsingRule from './PipelinesUsingRule';
@@ -31,6 +33,7 @@ type Props = {
 };
 
 const RuleForm = ({ create = false, isManaged = false }: Props) => {
+  const { t } = useTranslation();
   const {
     description,
     handleDescription,
@@ -88,8 +91,8 @@ const RuleForm = ({ create = false, isManaged = false }: Props) => {
     <form onSubmit={handleSubmit}>
       <fieldset>
         <FormGroup id="ruleTitleInformation">
-          <ControlLabel>Title</ControlLabel>
-          <p>You can set the rule title in the rule source. See the quick reference for more information.</p>
+          <ControlLabel>{t('Title')}</ControlLabel>
+          <p>{t('You can set the rule title in the rule source. See the quick reference for more information.')}</p>
         </FormGroup>
 
         {isDirty && (
@@ -99,20 +102,20 @@ const RuleForm = ({ create = false, isManaged = false }: Props) => {
         <Input
           type="textarea"
           id="description"
-          label="Description"
+          label={t('Description')}
           value={description}
           onChange={handleDescriptionChange}
           autoFocus
           rows={1}
-          help="Rule description (optional)."
+          help={t('Rule description (optional).')}
         />
 
         <PipelinesUsingRule create={create} />
 
         <Input
           id="rule-source-editor"
-          label="Rule source"
-          help="Rule source, see quick reference for more information."
+          label={t('Rule source')}
+          help={t('Rule source, see quick reference for more information.')}
           error={errorMessage}>
           <SourceCodeEditor
             id={`source${create ? '-create' : '-edit'}`}
@@ -130,12 +133,12 @@ const RuleForm = ({ create = false, isManaged = false }: Props) => {
       <Row>
         <Col md={12}>
           <FormSubmit
-            submitButtonText={create ? 'Create rule' : 'Update rule & close'}
+            submitButtonText={create ? translate('Create rule') : translate('Update rule & close')}
             disabledSubmit={isManaged}
             centerCol={
               !create && (
                 <Button type="button" bsStyle="info" disabled={isManaged} onClick={handleApply}>
-                  Update rule
+                  {t('Update rule')}
                 </Button>
               )
             }

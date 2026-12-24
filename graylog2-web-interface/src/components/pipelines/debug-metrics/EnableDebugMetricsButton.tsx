@@ -20,6 +20,7 @@ import { Button } from 'components/bootstrap';
 import IfPermitted from 'components/common/IfPermitted';
 import Popover from 'components/common/Popover';
 import RuleMetricsConfigContainer from 'components/rules/RuleMetricsConfigContainer';
+import { translate } from 'i18n/translate';
 
 import useDebugMetricsConfig from './useDebugMetricsConfig';
 
@@ -54,7 +55,7 @@ const EnableDebugMetricsButton = () => {
             onFocus={() => setShowHelp(true)}
             onBlur={() => setShowHelp(false)}>
             <Button bsStyle="info" bsSize="md" onClick={() => setShowConfigModal(true)}>
-              Enable debug metrics
+              {translate('Enable debug metrics')}
             </Button>
           </span>
         </Popover.Target>

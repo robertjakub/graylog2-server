@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Input, Row, Col } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import type { RuleBuilderRule } from './types';
 
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const RuleBuilderForm = ({ rule, onChange }: Props) => {
+  const { t } = useTranslation();
   const handleTitleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange({ ...rule, title: event.target.value });
   };
@@ -43,23 +45,23 @@ const RuleBuilderForm = ({ rule, onChange }: Props) => {
           <Input
             type="text"
             id="title"
-            label="Title"
+            label={t('Title')}
             value={rule.title}
             onChange={handleTitleChange}
             autoFocus
             required
-            help="Rule title."
+            help={t('Rule title.')}
           />
         </Col>
         <Col xs={6}>
           <Input
             type="textarea"
             id="description"
-            label="Description"
+            label={t('Description')}
             value={rule.description}
             onChange={handleDescriptionChange}
             rows={1}
-            help="Rule description (optional)."
+            help={t('Rule description (optional).')}
           />
         </Col>
       </Row>

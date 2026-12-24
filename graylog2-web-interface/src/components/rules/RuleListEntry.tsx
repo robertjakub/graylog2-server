@@ -25,6 +25,7 @@ import type { RuleType, PipelineSummary } from 'components/rules/hooks/useRules'
 import StringUtils from 'util/StringUtils';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import RuleDeprecationInfo from 'components/rules/RuleDeprecationInfo';
+import useTranslation from 'i18n/useTranslation';
 import {
   PipelineLoadCell,
   getRuleLoadPercent,
@@ -67,6 +68,7 @@ const RuleListEntry = ({
   processingLoad: processingLoadProp = undefined,
   processingLoadError: processingLoadErrorProp = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const {
     metricsEnabled,
     processingLoad: processingLoadContext,
@@ -83,9 +85,9 @@ const RuleListEntry = ({
   const actions = (
     <ButtonToolbar>
       <LinkContainer to={Routes.SYSTEM.PIPELINES.RULE(id)}>
-        <Button bsSize="xsmall">Edit</Button>
+        <Button bsSize="xsmall">{t('Edit')}</Button>
       </LinkContainer>
-      <Button bsStyle="danger" bsSize="xsmall" onClick={onDelete(rule)} title="Delete rule">
+      <Button bsStyle="danger" bsSize="xsmall" onClick={onDelete(rule)} title={t('Delete rule')}>
         Delete
       </Button>
     </ButtonToolbar>
@@ -107,7 +109,7 @@ const RuleListEntry = ({
       </React.Fragment>
     ));
   if (loadingScopePermissions) {
-    return <Spinner text="Loading Rule" />;
+    return <Spinner text={t('Loading Rule')} />;
   }
 
   return (
@@ -116,7 +118,7 @@ const RuleListEntry = ({
         <Link to={Routes.SYSTEM.PIPELINES.RULE(id)}>{title}</Link>
         {isManaged && (
           <DefaultLabel bsStyle="default" bsSize="xsmall">
-            Managed by Application
+            {t('Managed by Application')}
           </DefaultLabel>
         )}
         <RuleDeprecationInfo ruleId={id} />

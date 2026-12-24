@@ -23,6 +23,7 @@ import type { RuleType } from 'components/rules/hooks/useRules';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import * as JSON from 'util/json';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { PipelineRulesContext, SimulationFieldType } from './RuleContext';
 import type { RuleBuilderRule } from './rule-builder/types';
@@ -73,6 +74,7 @@ type Props = {
 };
 
 const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {} }: Props) => {
+  const { t } = useTranslation();
   const {
     rule,
     simulateRule,
@@ -170,7 +172,7 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
   return (
     <StyledFormGroup>
       <ControlLabel>
-        Rule Simulation <small className="text-muted">(Optional)</small>
+        {t('Rule Simulation')} <small className="text-muted">{t('(Optional)')}</small>
       </ControlLabel>
       <div>
         <ButtonGroup>
@@ -182,12 +184,12 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
           <Button
             active={simulationFieldType === SimulationFieldType.KeyValue}
             onClick={() => handleFieldTypeChange(SimulationFieldType.KeyValue)}>
-            Key Value
+            {t('Key Value')}
           </Button>
           <Button
             active={simulationFieldType === SimulationFieldType.Simple}
             onClick={() => handleFieldTypeChange(SimulationFieldType.Simple)}>
-            Simple Message
+            {t('Simple Message')}
           </Button>
         </ButtonGroup>
         <Input
@@ -196,8 +198,10 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
           placeholder={getPlaceHolderByType()}
           value={rawMessageToSimulate}
           onChange={handleRawMessageChange}
-          title="Simple message field, Key-Value pairs or JSON"
-          help="Enter a normal string to simulate the message field, Key-Value pairs or a JSON to simulate the whole message."
+          title={t('Simple message field, Key-Value pairs or JSON')}
+          help={t(
+            'Enter a normal string to simulate the message field, Key-Value pairs or a JSON to simulate the whole message.',
+          )}
           error={ruleErrorMessage || simulationErrorMessage}
           rows={4}
         />
@@ -206,10 +210,10 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
           bsSize="xsmall"
           disabled={!rawMessageToSimulate || Boolean(ruleErrorMessage)}
           onClick={handleRunRuleSimulation}>
-          Run rule simulation
+          {t('Run rule simulation')}
         </Button>
         <ResetButton bsStyle="default" bsSize="xsmall" onClick={handleResetRuleSimulation}>
-          Reset
+          {t('Reset')}
         </ResetButton>
         {rawMessageToSimulate && ruleSimulationResult && (
           <>
@@ -220,7 +224,7 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
               <>
                 {conditionsOutputKeys.length > 0 && (
                   <OutputContainer data-testid="conditions-output">
-                    <label htmlFor="simulation_conditions_output">Conditions Output</label>
+                    <label htmlFor="simulation_conditions_output">{t('Conditions Output')}</label>
                     {conditionsOutputKeys.map((conditionsOutputKey) => (
                       <OutputText key={conditionsOutputKey}>
                         <ActionOutputIndex>{conditionsOutputKey}</ActionOutputIndex>:{' '}
@@ -231,7 +235,7 @@ const RuleSimulation = ({ rule: currentRule = undefined, onSaveMessage = () => {
                 )}
                 {ruleSimulationResult?.simulator_action_variables?.length > 0 && (
                   <OutputContainer data-testid="actions-output">
-                    <label htmlFor="simulation_actions_output">Actions Output</label>
+                    <label htmlFor="simulation_actions_output">{t('Actions Output')}</label>
                     {ruleSimulationResult?.simulator_action_variables?.map(
                       (actionOutputKeyValue: Record<string, unknown>) => {
                         const keyValue = Object.entries(actionOutputKeyValue)[0];

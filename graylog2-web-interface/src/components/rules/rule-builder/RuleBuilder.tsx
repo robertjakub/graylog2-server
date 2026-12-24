@@ -25,6 +25,7 @@ import useRuleBuilder from 'hooks/useRuleBuilder';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import generateObjectId from 'logic/generateObjectId';
+import useTranslation from 'i18n/useTranslation';
 
 import RuleBuilderProvider from './RuleBuilderProvider';
 import RuleBuilderBlock from './RuleBuilderBlock';
@@ -57,6 +58,7 @@ const getLastOutputIndexFromRule = (rule: RuleBuilderRule): number => {
 };
 
 const RuleBuilder = () => {
+  const { t } = useTranslation();
   const {
     rule: initialRule,
     conditionsDict,
@@ -292,9 +294,9 @@ const RuleBuilder = () => {
             <RuleBuilderForm rule={rule} onChange={setRule} />
           </Col>
           <Col xs={8}>
-            <label htmlFor="rule_builder">Rule Builder</label>
+            <label htmlFor="rule_builder">{t('Rule Builder')}</label>
             <Section
-              title="When"
+              title={t('When')}
               titleAs="h3"
               collapsible
               actions={
@@ -333,7 +335,7 @@ const RuleBuilder = () => {
                 }
               />
             </Section>
-            <Section title="Then" titleAs="h3" collapsible>
+            <Section title={t('Then')} titleAs="h3" collapsible>
               {rule.rule_builder.actions.map((action, index) => (
                 <RuleBuilderBlock
                   key={action.id}
@@ -370,11 +372,11 @@ const RuleBuilder = () => {
                 initialRule && (
                   <>
                     <Button type="button" bsStyle="info" onClick={handleSave} disabled={hasRuleBuilderErrors(rule)}>
-                      Update rule
+                      {t('Update rule')}
                     </Button>
                     <Button
                       bsStyle="info"
-                      title="Convert Rule Builder to Source Code"
+                      title={t('Convert Rule Builder to Source Code')}
                       disabled={hasRuleBuilderErrors(rule)}
                       onClick={() => {
                         sendTelemetry(TELEMETRY_EVENT_TYPE.PIPELINE_RULE_BUILDER.CONVERT_TO_SOURCE_CODE_CLICKED, {
@@ -383,7 +385,7 @@ const RuleBuilder = () => {
 
                         setRuleSourceCodeToShow(rule);
                       }}>
-                      Convert to Source Code
+                      {t('Convert to Source Code')}
                     </Button>
                   </>
                 )

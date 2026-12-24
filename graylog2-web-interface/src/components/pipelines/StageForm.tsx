@@ -25,6 +25,8 @@ import type { PipelineType, StageType } from 'components/pipelines/types';
 import { useRules } from 'components/rules/hooks/useRules';
 import type { RuleType } from 'components/rules/hooks/useRules';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   pipeline: PipelineType;
@@ -45,6 +47,7 @@ const StageForm = ({
   save,
   disableEdit = false,
 }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [showModal, setShowModal] = useState<boolean>(false);
 
@@ -104,7 +107,7 @@ const StageForm = ({
   const rulesHelp = (
     <span>
       Select the rules evaluated on this stage, or create one in the{' '}
-      <Link to={Routes.SYSTEM.PIPELINES.RULES}>Pipeline Rules page</Link>.
+      <Link to={Routes.SYSTEM.PIPELINES.RULES}>{t('Pipeline Rules page')}</Link>.
     </span>
   );
 
@@ -114,21 +117,23 @@ const StageForm = ({
         disabled={!isPermitted('pipeline:edit') || disableEdit}
         onClick={openModal}
         bsStyle={create ? 'primary' : 'info'}>
-        {create ? 'Add new stage' : 'Edit'}
+        {create ? translate('Add new stage') : translate('Edit')}
       </Button>
       <BootstrapModalForm
         show={showModal}
-        title={`${create ? 'Add new' : 'Edit'} stage ${nextStage.stage}`}
-        data-telemetry-title={`${create ? 'Add new' : 'Edit'} stage`}
+        title={create
+          ? translate('Add new stage {stage}', { stage: nextStage.stage })
+          : translate('Edit stage {stage}', { stage: nextStage.stage })}
+        data-telemetry-title={create ? 'Add new stage' : 'Edit stage'}
         onSubmitForm={_handleSave}
         onCancel={_closeModal}
-        submitButtonText={create ? 'Add stage' : 'Update stage'}>
+        submitButtonText={create ? translate('Add stage') : translate('Update stage')}>
         <fieldset>
           <Input
             type="number"
             id="stage"
             name="stage"
-            label="Stage"
+            label={t('Stage')}
             autoFocus
             min={NumberUtils.JAVA_INTEGER_MIN_VALUE + 1}
             max={NumberUtils.JAVA_INTEGER_MAX_VALUE}
@@ -136,14 +141,14 @@ const StageForm = ({
             bsStyle={isOverridingStage ? 'error' : null}
             help={
               isOverridingStage
-                ? 'Stage is already in use, please use another number or edit the existing stage.'
-                : 'Stage priority. The lower the number, the earlier it will execute.'
+                ? translate('Stage is already in use, please use another number or edit the existing stage.')
+                : translate('Stage priority. The lower the number, the earlier it will execute.')
             }
             value={nextStage.stage}
           />
 
           <FormGroup>
-            <ControlLabel>Continue processing on next stage when</ControlLabel>
+            <ControlLabel>{t('Continue processing on next stage when')}</ControlLabel>
           </FormGroup>
 
           <Input
@@ -151,7 +156,7 @@ const StageForm = ({
             id="match_all"
             name="match"
             value="ALL"
-            label="All rules on this stage match the message"
+            label={t('All rules on this stage match the message')}
             onChange={_onChange}
             checked={nextStage.match === 'ALL'}
           />
@@ -161,7 +166,7 @@ const StageForm = ({
             id="match_any"
             name="match"
             value="EITHER"
-            label="At least one of the rules on this stage matches the message"
+            label={t('At least one of the rules on this stage matches the message')}
             onChange={_onChange}
             checked={nextStage.match === 'EITHER'}
           />
@@ -171,12 +176,12 @@ const StageForm = ({
             id="match_pass"
             name="match"
             value="PASS"
-            label="None or more rules on this stage match"
+            label={t('None or more rules on this stage match')}
             onChange={_onChange}
             checked={nextStage.match === 'PASS'}
           />
 
-          <Input id="stage-rules-select" label="Stage rules" help={rulesHelp}>
+          <Input id="stage-rules-select" label={t('Stage rules')} help={rulesHelp}>
             <SelectableList
               options={_getFormattedOptions()}
               onChange={_onRulesChange}

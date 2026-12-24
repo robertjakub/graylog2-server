@@ -21,6 +21,7 @@ import { Button, Col, Label, Row, MenuItem, DeleteMenuItem } from 'components/bo
 import { IconButton } from 'components/common';
 import { MORE_ACTIONS_TITLE, MORE_ACTIONS_HOVER_TITLE } from 'components/common/EntityDataTable/Constants';
 import OverlayDropdownButton from 'components/common/OverlayDropdownButton';
+import useTranslation from 'i18n/useTranslation';
 
 import type { BlockDict, BlockType, RuleBlock, RuleBuilderTypeName } from './types';
 import { RuleBuilderTypes } from './types';
@@ -117,6 +118,7 @@ const RuleBlockDisplay = ({
   selectedBlockDict = undefined,
   type,
 }: Props) => {
+  const { t } = useTranslation();
   const [showActions, setShowActions] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [highlightedOutput, setHighlightedOutput] = useRuleBuilder().useHighlightedOutput;
@@ -205,20 +207,20 @@ const RuleBlockDisplay = ({
       <Col xs={3} md={2} className="text-right">
         {showActions && type === 'condition' && (
           <ActionsContainer>
-            <IconButton name="edit_square" onClick={onEdit} title="Edit" />
-            <IconButton name="delete" onClick={onDelete} title="Delete" />
+            <IconButton name="edit_square" onClick={onEdit} title={t('Edit')} />
+            <IconButton name="delete" onClick={onDelete} title={t('Delete')} />
           </ActionsContainer>
         )}
         {showActions && type === 'action' && (
           <ActionsContainer>
-            <EditIconButton name="edit_square" onClick={onEdit} title="Edit" />
+            <EditIconButton name="edit_square" onClick={onEdit} title={t('Edit')} />
             <OverlayDropdownButton
-              title={MORE_ACTIONS_TITLE}
-              buttonTitle={MORE_ACTIONS_HOVER_TITLE}
+              title={t(MORE_ACTIONS_TITLE)}
+              buttonTitle={t(MORE_ACTIONS_HOVER_TITLE)}
               bsSize="xsmall"
               onToggle={handleDropdownToggle}
               dropdownZIndex={1500}>
-              <MenuItem onClick={onEdit}>Edit</MenuItem>
+              <MenuItem onClick={onEdit}>{t('Edit')}</MenuItem>
               <MenuItem
                 onClick={() => {
                   onDuplicate();
@@ -227,8 +229,8 @@ const RuleBlockDisplay = ({
                 Duplicate
               </MenuItem>
               <MenuItem divider />
-              <MenuItem onClick={onInsertAbove}>Insert above</MenuItem>
-              <MenuItem onClick={onInsertBelow}>Insert below</MenuItem>
+              <MenuItem onClick={onInsertAbove}>{t('Insert above')}</MenuItem>
+              <MenuItem onClick={onInsertBelow}>{t('Insert below')}</MenuItem>
               <MenuItem divider />
               <DeleteMenuItem onClick={onDelete} />
             </OverlayDropdownButton>

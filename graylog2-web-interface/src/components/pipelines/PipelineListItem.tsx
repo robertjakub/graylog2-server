@@ -28,12 +28,14 @@ import type { Stream } from 'logic/streams/types';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import RuleDeprecationInfo from 'components/rules/RuleDeprecationInfo';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 import {
   PipelineLoadCell,
   getPipelineLoadPercent,
   useProcessingLoadContext,
   type ProcessingLoadResponse,
 } from 'components/pipelines/processing-load';
+import { translate } from 'i18n/translate';
 
 import PipelineProcessingErrors from './PipelineProcessingErrors';
 
@@ -96,6 +98,7 @@ const PipelineListItem = ({
   processingLoad: processingLoadProp = undefined,
   processingLoadError: processingLoadErrorProp = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const {
     metricsEnabled,
     processingLoad: processingLoadContext,
@@ -126,16 +129,20 @@ const PipelineListItem = ({
         if (stageNumbers.indexOf(usedStage) === -1) {
           return (
             <PipelineStage key={`${pipeline.id}-stage${usedStage}`} $idle>
-              Idle
+              {translate('Idle')}
             </PipelineStage>
           );
         }
 
-        return <PipelineStage key={`${pipeline.id}-stage${usedStage}`}>Stage {usedStage}</PipelineStage>;
+        return (
+          <PipelineStage key={`${pipeline.id}-stage${usedStage}`}>
+            {translate('Stage')} {usedStage}
+          </PipelineStage>
+        );
       });
   };
   if (loadingScopePermissions) {
-    return <Spinner text="Loading pipeline..." />;
+    return <Spinner text={t('Loading pipeline...')} />;
   }
 
   return (
@@ -146,7 +153,7 @@ const PipelineListItem = ({
         </Link>
         {isManaged && (
           <DefaultLabel bsStyle="default" bsSize="xsmall">
-            Managed by Application
+            {t('Managed by Application')}
           </DefaultLabel>
         )}
         <RuleDeprecationInfo pipelineId={pipeline.id} showFor="pipeline" />
@@ -154,7 +161,7 @@ const PipelineListItem = ({
         {description}
         <br />
         <MetricContainer name={`org.graylog.plugins.pipelineprocessor.ast.Pipeline.${id}.executed`}>
-          <CounterRate prefix="Throughput:" suffix="msg/s" />
+          <CounterRate prefix={translate('Throughput:')} suffix="msg/s" />
         </MetricContainer>
       </PipelineNameTD>
       <StreamListTD>
@@ -163,7 +170,7 @@ const PipelineListItem = ({
           connections={connections}
           streams={streams}
           streamsFormatter={_formatConnectedStreams}
-          noConnectionsMessage={<em>Not connected</em>}
+          noConnectionsMessage={<em>{t('Not connected')}</em>}
         />
       </StreamListTD>
       <td>
@@ -180,18 +187,18 @@ const PipelineListItem = ({
       <td>{_formatStages()}</td>
       <td>
         <ButtonToolbar>
-          <LinkContainer to={Routes.SYSTEM.PIPELINES.PIPELINE(id)} aria-label="Edit Pipeline">
+          <LinkContainer to={Routes.SYSTEM.PIPELINES.PIPELINE(id)} aria-label={t('Edit Pipeline')}>
             <Button disabled={!isPermitted('pipeline:edit')} bsSize="xsmall">
-              Edit
+              {t('Edit')}
             </Button>
           </LinkContainer>
           <Button
-            aria-label="Delete Pipeline"
+            aria-label={t('Delete Pipeline')}
             disabled={!isPermitted('pipeline:delete') || isNotDeletable}
             bsStyle="danger"
             bsSize="xsmall"
             onClick={() => onDeletePipeline()}>
-            Delete
+            {t('Delete')}
           </Button>
         </ButtonToolbar>
       </td>

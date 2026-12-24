@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Alert, Button } from 'components/bootstrap';
 import IfPermitted from 'components/common/IfPermitted';
+import useTranslation from 'i18n/useTranslation';
 
 import useDebugMetricsConfig, { type UseDebugMetricsConfig } from './useDebugMetricsConfig';
 
@@ -37,6 +38,7 @@ type Props = {
 };
 
 const DebugMetricsBanner = ({ config = undefined }: Props) => {
+  const { t } = useTranslation();
   const hookConfig = useDebugMetricsConfig({ loadOnMount: config === undefined });
   const { metricsEnabled, isLoading, disable } = config ?? hookConfig;
 
@@ -45,16 +47,16 @@ const DebugMetricsBanner = ({ config = undefined }: Props) => {
   }
 
   return (
-    <Alert bsStyle="warning" title="Debug metrics are enabled">
+    <Alert bsStyle="warning" title={t('Debug metrics are enabled')}>
       <p>
-        Debug metrics add overhead to message processing and increase memory usage. Disable them when you are finished
-        troubleshooting. Pipeline Load values are smoothed over a 15-minute window and may take a few minutes to
-        stabilize after enabling.
+        {t(
+          'Debug metrics add overhead to message processing and increase memory usage. Disable them when you are finished troubleshooting. Pipeline Load values are smoothed over a 15-minute window and may take a few minutes to stabilize after enabling.',
+        )}
       </p>
       <IfPermitted permissions={[EDIT_PERMISSION]}>
         <BannerActions>
           <Button bsStyle="warning" bsSize="small" onClick={disable}>
-            Disable debug metrics
+            {t('Disable debug metrics')}
           </Button>
         </BannerActions>
       </IfPermitted>

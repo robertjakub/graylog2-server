@@ -23,6 +23,7 @@ import { Button, Col, Label, Row } from 'components/bootstrap';
 import RuleBlockFormField from 'components/rules/rule-builder/RuleBlockFormField';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import Errors from './Errors';
 import { RuleBuilderTypes } from './types';
@@ -112,6 +113,7 @@ const RuleBlockForm = ({
   selectedBlockDict = undefined,
   type,
 }: Props) => {
+  const { t } = useTranslation();
   const [initialValues, setInitialValues] = useState<{}>({});
 
   const sendTelemetry = useSendTelemetry('pipeline-rule-builder');
@@ -231,7 +233,7 @@ const RuleBlockForm = ({
                           trigger="click"
                           rootClose
                           placement="right"
-                          title="Function Syntax Help"
+                          title={t('Function Syntax Help')}
                           width={700}
                           overlay={
                             <RuleHelperTable
@@ -240,7 +242,7 @@ const RuleBlockForm = ({
                             />
                           }>
                           <Button bsStyle="link">
-                            <Icon name="help" title="Function Syntax Help" data-testid="funcSyntaxHelpIcon" />
+                            <Icon name="help" title={t('Function Syntax Help')} data-testid="funcSyntaxHelpIcon" />
                           </Button>
                         </OverlayTrigger>
                         {selectedBlockDict.deprecated && (

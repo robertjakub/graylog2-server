@@ -20,6 +20,7 @@ import { useField } from 'formik';
 import { FormikFormGroup, InputOptionalInfo } from 'components/common';
 import SelectFormik from 'components/common/Select/SelectFormik';
 import { Button, ControlLabel } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import { RuleBuilderTypes } from './types';
 import type { OutputVariables, BlockFieldDict, BlockType, RuleBuilderTypeName } from './types';
@@ -50,6 +51,7 @@ const RuleBlockFormField = ({
   blockType,
   resetField,
 }: Props) => {
+  const { t } = useTranslation();
   const [primaryInputToggle, setPrimaryInputToggle] = useState<'custom' | 'select' | undefined>(undefined);
   const [field, fieldMeta] = useField(param.name);
 
@@ -100,7 +102,7 @@ const RuleBlockFormField = ({
   const primaryInputButtonAfter = () => {
     if (!shouldHandlePrimaryParam() || filteredOutputVariableList().length <= 0) return null;
 
-    return <Button onClick={() => onPrimaryInputToggle('select')}>Use output from previous steps</Button>;
+    return <Button onClick={() => onPrimaryInputToggle('select')}>{t('Use output from previous steps')}</Button>;
   };
 
   const showOutputVariableSelect = () => {
@@ -144,7 +146,7 @@ const RuleBlockFormField = ({
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
         options={outputVariableOptions()}
-        placeholder="Select output from list"
+        placeholder={t('Select output from list')}
         clearable={param.optional}
         required={!param.optional}
         buttonAfter={<Button onClick={() => onPrimaryInputToggle('custom')}>{`Set custom ${param.name}`}</Button>}
@@ -210,7 +212,7 @@ const RuleBlockFormField = ({
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9"
             options={outputVariableOptions()}
-            placeholder="Select output from list"
+            placeholder={t('Select output from list')}
             clearable={param.optional}
             required={!param.optional}
             help={!filteredOutputVariableList().length && param.optional ? typeNotFoundErrorMessage : param.description}

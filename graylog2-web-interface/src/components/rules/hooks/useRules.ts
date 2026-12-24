@@ -27,6 +27,7 @@ import type { Pagination, PaginatedListJSON, ListPagination } from 'stores/Pagin
 import type FetchError from 'logic/errors/FetchError';
 import type { StubResponse } from 'util/UtilityTypes';
 import type { RuleBuilderType, BlockDict } from 'components/rules/rule-builder/types';
+import { translate } from 'i18n/translate';
 
 export type RuleType = StubResponse<typeof PipelinesRules.get>;
 export type MetricsConfigType = {
@@ -68,8 +69,8 @@ export const RULE_METRICS_CONFIG_QUERY_KEY = ['rule-metrics-config'] as const;
 export const fetchRules = (): Promise<Array<RuleType>> =>
   PipelinesRules.getAll().catch((error: Error) => {
     UserNotification.error(
-      `Fetching rules failed with status: ${error.message}`,
-      'Could not retrieve processing rules',
+      translate('Fetching rules failed with status: {error}', { error: error.message }),
+      translate('Could not retrieve processing rules'),
     );
 
     throw error;
@@ -90,7 +91,10 @@ export const fetchRulesPaginated = ({ page, perPage, query }: Pagination): Promi
     }),
     (error: FetchError) => {
       if (!error.additional || error.additional.status !== 404) {
-        UserNotification.error(`Loading rules list failed with status: ${error}`, 'Could not load rules.');
+        UserNotification.error(
+          translate('Loading rules list failed with status: {error}', { error: error }),
+          translate('Could not load rules.'),
+        );
       }
 
       throw error;
@@ -100,8 +104,8 @@ export const fetchRulesPaginated = ({ page, perPage, query }: Pagination): Promi
 export const getRule = (ruleId: string): Promise<RuleType> =>
   PipelinesRules.get(ruleId).catch((error: Error) => {
     UserNotification.error(
-      `Fetching rule "${ruleId}" failed with status: ${error.message}`,
-      `Could not retrieve processing rule "${ruleId}"`,
+      translate('Fetching rule "{ruleId}" failed with status: {error}', { ruleId: ruleId, error: error.message }),
+      translate('Could not retrieve processing rule "{ruleId}"', { ruleId: ruleId }),
     );
 
     throw error;
@@ -117,14 +121,17 @@ export const saveRule = (ruleSource: RuleType): Promise<RuleType> => {
 
   return PipelinesRules.createFromParser(rule).then(
     (response) => {
-      UserNotification.success(`Rule "${response.title}" created successfully`);
+      UserNotification.success(translate('Rule "{title}" created successfully', { title: response.title }));
 
       return response;
     },
     (error: Error) => {
       UserNotification.error(
-        `Saving rule "${ruleSource.title}" failed with status: ${error.message}`,
-        `Could not save processing rule "${ruleSource.title}"`,
+        translate('Saving rule "{title}" failed with status: {error}', {
+          title: ruleSource.title,
+          error: error.message,
+        }),
+        translate('Could not save processing rule "{title}"', { title: ruleSource.title }),
       );
 
       throw error;
@@ -143,14 +150,17 @@ export const updateRule = (ruleSource: RuleType): Promise<RuleType> => {
 
   return PipelinesRules.update(rule, ruleSource.id).then(
     (response) => {
-      UserNotification.success(`Rule "${response.title}" updated successfully`);
+      UserNotification.success(translate('Rule "{title}" updated successfully', { title: response.title }));
 
       return response;
     },
     (error: Error) => {
       UserNotification.error(
-        `Updating rule "${ruleSource.title}" failed with status: ${error.message}`,
-        `Could not update processing rule "${ruleSource.title}"`,
+        translate('Updating rule "{title}" failed with status: {error}', {
+          title: ruleSource.title,
+          error: error.message,
+        }),
+        translate('Could not update processing rule "{title}"', { title: ruleSource.title }),
       );
 
       throw error;
@@ -161,12 +171,12 @@ export const updateRule = (ruleSource: RuleType): Promise<RuleType> => {
 export const deleteRule = (rule: RuleType): Promise<void> =>
   PipelinesRules.remove(rule.id).then(
     () => {
-      UserNotification.success(`Rule "${rule.title}" was deleted successfully`);
+      UserNotification.success(translate('Rule "{title}" was deleted successfully', { title: rule.title }));
     },
     (error: Error) => {
       UserNotification.error(
-        `Deleting rule "${rule.title}" failed with status: ${error.message}`,
-        `Could not delete processing rule "${rule.title}"`,
+        translate('Deleting rule "{title}" failed with status: {error}', { title: rule.title, error: error.message }),
+        translate('Could not delete processing rule "{title}"', { title: rule.title }),
       );
 
       throw error;
@@ -265,7 +275,7 @@ export const fetchRuleMetricsConfig = (): Promise<MetricsConfigType> =>
     (response: MetricsConfigType) => response,
     (error: Error) => {
       UserNotification.error(
-        `Couldn't load rule metrics config: ${error.message}`,
+        translate("Couldn't load rule metrics config: {error}", { error: error.message }),
         "Couldn't load rule metrics config",
       );
 
@@ -276,13 +286,13 @@ export const fetchRuleMetricsConfig = (): Promise<MetricsConfigType> =>
 export const updateRuleMetricsConfig = (nextConfig: MetricsConfigType): Promise<MetricsConfigType> =>
   PipelinesRules.updateMetricsConfig(nextConfig).then(
     (response: MetricsConfigType) => {
-      UserNotification.success('Successfully updated rule metrics config');
+      UserNotification.success(translate('Successfully updated rule metrics config'));
 
       return response;
     },
     (error: Error) => {
       UserNotification.error(
-        `Couldn't update rule metrics config: ${error.message}`,
+        translate("Couldn't update rule metrics config: {error}", { error: error.message }),
         "Couldn't update rule metrics config",
       );
 

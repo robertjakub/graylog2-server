@@ -21,6 +21,7 @@ import { Row, Col } from 'components/bootstrap';
 import { RelativeTime } from 'components/common';
 import { MetricContainer, CounterRate } from 'components/metrics';
 import type { PipelineType } from 'components/pipelines/types';
+import useTranslation from 'i18n/useTranslation';
 
 import PipelineForm from './PipelineForm';
 
@@ -59,6 +60,7 @@ const PipelineDetails = ({
   onCancel = () => {},
   disableEdit = false,
 }: Props) => {
+  const { t } = useTranslation();
   if (create) {
     return <PipelineForm create save={onChange} onCancel={onCancel} modal={false} />;
   }
@@ -70,21 +72,21 @@ const PipelineDetails = ({
           <div className="pull-right">
             <PipelineForm pipeline={pipeline} save={onChange} disableEdit={disableEdit} />
           </div>
-          <h2>Details</h2>
+          <h2>{t('Details')}</h2>
           <PipelineDl className="dl-horizontal">
-            <dt>Title</dt>
+            <dt>{t('Title')}</dt>
             <dd>{pipeline.title}</dd>
-            <dt>Description</dt>
+            <dt>{t('Description')}</dt>
             <dd>{pipeline.description}</dd>
-            <dt>Created</dt>
+            <dt>{t('Created')}</dt>
             <dd>
               <RelativeTime dateTime={pipeline.created_at} />
             </dd>
-            <dt>Last modified</dt>
+            <dt>{t('Last modified')}</dt>
             <dd>
               <RelativeTime dateTime={pipeline.modified_at} />
             </dd>
-            <dt>Current throughput</dt>
+            <dt>{t('Current throughput')}</dt>
             <dd>
               <MetricContainer name={`org.graylog.plugins.pipelineprocessor.ast.Pipeline.${pipeline.id}.executed`}>
                 <CounterRate suffix="msg/s" />

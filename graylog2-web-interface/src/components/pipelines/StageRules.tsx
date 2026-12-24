@@ -30,6 +30,7 @@ import {
   useProcessingLoadContext,
   type ProcessingLoadResponse,
 } from 'components/pipelines/processing-load';
+import { translate } from 'i18n/translate';
 
 type Props = {
   pipeline: PipelineType;
@@ -85,7 +86,10 @@ const StageRules = ({
     ...(canRemoveRoutingRules ? ['Actions'] : []),
   ];
 
-  const headerCellFormatter = useCallback((header: string) => <th>{header}</th>, []);
+  const headerCellFormatter = useCallback(
+    (header: string) => <th>{translate(header)}</th>,
+    [],
+  );
 
   const getMetricName = useCallback(
     (ruleId: string, metricType: 'executed' | 'failed'): string =>
@@ -164,8 +168,8 @@ const StageRules = ({
                   bsSize="xsmall"
                   disabled={Boolean(removingRuleId)}
                   onClick={() => removableRule && onRemoveRule(removableRule)}
-                  title={`Remove ${removableRule.title}`}>
-                  {removingRuleId === removableRule.id ? 'Removing...' : 'Remove'}
+                  title={translate('Remove {title}', { title: removableRule.title })}>
+                  {removingRuleId === removableRule.id ? translate('Removing...') : translate('Remove')}
                 </Button>
               )}
             </td>
@@ -194,7 +198,7 @@ const StageRules = ({
       headerCellFormatter={headerCellFormatter}
       rows={rules}
       dataRowFormatter={ruleRowFormatter}
-      noDataText="This stage has no rules yet. Click on edit to add some."
+      noDataText={translate('This stage has no rules yet. Click on edit to add some.')}
       filterLabel=""
       filterKeys={[]}
     />

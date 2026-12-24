@@ -20,6 +20,7 @@ import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import type { PipelineType } from 'components/pipelines/types';
 import type { PipelineConnectionsType } from 'hooks/usePipelineConnections';
 import type { Stream } from 'logic/streams/types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   pipeline: PipelineType;
@@ -34,7 +35,7 @@ const PipelineConnectionsList = ({
   connections,
   streams,
   streamsFormatter,
-  noConnectionsMessage = 'Pipeline not connected to any streams',
+  noConnectionsMessage,
 }: Props) => {
   const streamsUsingPipeline = connections
     .filter((c) => c.pipeline_ids && c.pipeline_ids.includes(pipeline.id)) // Get connections for this pipeline
@@ -43,7 +44,11 @@ const PipelineConnectionsList = ({
     .sort((s1, s2) => naturalSort(s1.title, s2.title));
 
   return (
-    <span>{streamsUsingPipeline.length === 0 ? noConnectionsMessage : streamsFormatter(streamsUsingPipeline)}</span>
+    <span>
+      {streamsUsingPipeline.length === 0
+        ? (noConnectionsMessage ?? translate('Pipeline not connected to any streams'))
+        : streamsFormatter(streamsUsingPipeline)}
+    </span>
   );
 };
 

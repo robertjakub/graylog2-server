@@ -23,6 +23,7 @@ import DocumentationLink from 'components/support/DocumentationLink';
 import withPaginationQueryParameter from 'components/common/withPaginationQueryParameter';
 import DocsHelper from 'util/DocsHelper';
 import { useRuleFunctionDescriptors } from 'components/rules/hooks/useRules';
+import useTranslation from 'i18n/useTranslation';
 
 import { functionSignature } from './helpers';
 import RuleHelperStyle from './RuleHelper.css';
@@ -45,6 +46,7 @@ type Props = {
 };
 
 const RuleHelper = ({ paginationQueryParameter, hideExampleTab = false }: Props) => {
+  const { t } = useTranslation();
   const { data: functionDescriptors } = useRuleFunctionDescriptors();
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const [currentPage, setCurrentPage] = useState<number>(paginationQueryParameter.page);
@@ -103,12 +105,15 @@ const RuleHelper = ({ paginationQueryParameter, hideExampleTab = false }: Props)
   const pagedEntries = ruleDescriptors.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
-    <Section title="Rules quick reference" titleAs="h3">
+    <Section title={t('Rules quick reference')} titleAs="h3">
       <Row className="row-sm rule-ref-descriptions">
         <Col md={12}>
           <p className={RuleHelperStyle.marginQuickReferenceText}>
-            Read the <DocumentationLink page={DocsHelper.PAGES.PIPELINE_RULES} text="full documentation" /> to gain a
-            better understanding of how pipeline rules work.
+            {t('Read the {documentationLink} to gain a better understanding of how pipeline rules work.', {
+              documentationLink: (
+                <DocumentationLink page={DocsHelper.PAGES.PIPELINE_RULES} text={t('full documentation')} />
+              ),
+            })}
           </p>
         </Col>
       </Row>
@@ -130,8 +135,8 @@ const RuleHelper = ({ paginationQueryParameter, hideExampleTab = false }: Props)
           <Col md={12}>
             <Tabs defaultValue="functions">
               <Tabs.List>
-                <Tabs.Tab value="functions">Functions</Tabs.Tab>
-                <Tabs.Tab value="example">Example</Tabs.Tab>
+                <Tabs.Tab value="functions">{t('Functions')}</Tabs.Tab>
+                <Tabs.Tab value="example">{t('Example')}</Tabs.Tab>
               </Tabs.List>
               <Tabs.Panel value="functions">
                 <Row className="rule-ref-descriptions">
@@ -146,7 +151,7 @@ const RuleHelper = ({ paginationQueryParameter, hideExampleTab = false }: Props)
                   <Col sm={12}>
                     <SearchForm
                       onSearch={filterDescriptors}
-                      label="Filter rules"
+                      label={t('Filter rules')}
                       topMargin={0}
                       onReset={onFilterReset}
                     />
@@ -168,7 +173,7 @@ const RuleHelper = ({ paginationQueryParameter, hideExampleTab = false }: Props)
               </Tabs.Panel>
               <Tabs.Panel value="example">
                 <p className={RuleHelperStyle.marginTab}>
-                  Do you want to see how a pipeline rule looks like? Take a look at this example:
+                  {t('Do you want to see how a pipeline rule looks like? Take a look at this example:')}
                 </p>
                 <pre className={`${RuleHelperStyle.marginTab} ${RuleHelperStyle.exampleFunction}`}>{ruleTemplate}</pre>
               </Tabs.Panel>

@@ -52,6 +52,11 @@ const baseConfig = {
     // you can now require('file') instead of require('file.coffee')
     extensions: ['.js', '.json', '.jsx', '.ts', '.tsx'],
     modules: [APP_PATH, path.resolve(ROOT_PATH, 'node_modules'), path.resolve(ROOT_PATH, 'public')],
+    alias: {
+      // Mirror webpack/core.js and tsconfig.json so the generated API definitions
+      // (@graylog/server-api -> target/api) also resolve inside the preflight bundle.
+      '@graylog/server-api': path.resolve(ROOT_PATH, 'target', 'api'),
+    },
   },
   module: {
     rules: core.rules(TARGET, supportedBrowsers),

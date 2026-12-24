@@ -26,7 +26,8 @@
     "test": "jest --maxWorkers=50%",
     "check-production-build": "jiti checkProductionBuild.js",
     "format": "oxfmt src test docs",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "i18n:gates": "jest src/i18n"
   },
   "eslintConfig": {
     "extends": "graylog"
@@ -65,6 +66,7 @@
     "classnames": "^2.2.0",
     "core-js": "3.49.0",
     "cronstrue": "^3.14.0",
+    "date-fns": "^4.1.0",
     "dompurify": "^3.0.0",
     "embla-carousel-react": "^8.6.0",
     "fast-xml-parser": "^5.2.5",
@@ -94,6 +96,7 @@
     "react-fast-compare": "^3.2.0",
     "react-grid-layout": "^1.5.2",
     "react-hotkeys-hook": "^5.4.0",
+    "react-intl": "^7.1.14",
     "react-leaflet": "^4.0.2",
     "react-plotly.js": "4.1.0",
     "react-resizable": "^3.1.3",

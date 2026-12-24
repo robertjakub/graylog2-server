@@ -20,6 +20,7 @@ import type { ColorScheme } from 'theme/sawmill';
 import type { PREFERENCES_THEME_MODE } from 'theme/constants';
 import UserNotification from 'util/UserNotification';
 import CurrentUser from 'logic/users/CurrentUser';
+import { translate } from 'i18n/translate';
 
 type BooleanString = 'true' | 'false';
 
@@ -28,6 +29,8 @@ export type PreferencesUpdateMap = {
   updateUnfocussed: boolean | BooleanString;
   dashboardSidebarIsPinned?: boolean | BooleanString;
   searchSidebarIsPinned?: boolean | BooleanString;
+  /** The UI language, see `i18n/locales`. */
+  locale?: string;
   [PREFERENCES_THEME_MODE]?: ColorScheme;
 };
 
@@ -36,6 +39,8 @@ export type PreferencesMap = {
   updateUnfocussed: boolean;
   dashboardSidebarIsPinned?: boolean;
   searchSidebarIsPinned?: boolean;
+  /** The UI language, see `i18n/locales`. */
+  locale?: string;
   [PREFERENCES_THEME_MODE]: ColorScheme;
 };
 
@@ -66,7 +71,7 @@ export const saveUserPreferences = (
   return Users.savePreferences(encodeURIComponent(userName), { preferences: convertedPreferences }).then(
     () => {
       if (displaySuccessNotification) {
-        UserNotification.success('User preferences successfully saved');
+        UserNotification.success(translate('User preferences successfully saved'));
       }
 
       callback(preferences);
@@ -74,8 +79,11 @@ export const saveUserPreferences = (
     },
     (errorThrown) => {
       UserNotification.error(
-        `Saving of preferences for "${userName}" failed with status: ${errorThrown}`,
-        'Could not save user preferences',
+        translate('Saving of preferences for "{userName}" failed with status: {error}', {
+          userName: userName,
+          error: errorThrown,
+        }),
+        translate('Could not save user preferences'),
       );
     },
   );

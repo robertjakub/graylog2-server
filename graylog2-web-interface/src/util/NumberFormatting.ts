@@ -1,3 +1,4 @@
+import { getCurrentLocale } from 'i18n/translate';
 /*
  * Copyright (C) 2020 Graylog, Inc.
  *
@@ -36,7 +37,7 @@ const fractionDigitsFor = (s: string | number, defaultDigits: number) => {
 };
 
 const format = (num: number, options: Intl.NumberFormatOptions) =>
-  new Intl.NumberFormat(undefined, options).format(num);
+  new Intl.NumberFormat(getCurrentLocale(), options).format(num);
 
 export const formatNumber = (num: number, { digits, ...options }: Options = {}) =>
   format(num, {

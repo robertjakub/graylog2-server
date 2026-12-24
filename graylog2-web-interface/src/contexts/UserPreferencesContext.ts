@@ -28,6 +28,8 @@ export interface UserPreferences {
   searchSidebarIsPinned?: boolean;
   dashboardSidebarIsPinned?: boolean;
   'views.widgetSummary.doNotAskAgain'?: boolean;
+  /** The UI language of the user, one of the `SUPPORTED_LOCALES` from `i18n/locales`. */
+  locale?: string;
   [PREFERENCES_THEME_MODE]?: ColorScheme;
 }
 

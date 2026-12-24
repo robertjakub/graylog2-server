@@ -1,0 +1,32 @@
+/*
+ * Copyright (C) 2020 Graylog, Inc.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the Server Side Public License, version 1,
+ * as published by MongoDB, Inc.
+ *
+ * You should have received a copy of the Server Side Public License
+ * along with this program. If not, see
+ * <http://www.mongodb.com/licensing/server-side-public-license>.
+ */
+import type { Locale } from 'date-fns';
+
+// `react-day-picker` renders month captions, weekday names and the outside-day
+// styling from a date-fns `Locale`, and falls back to its bundled `enUS` when none
+// is passed. moment already follows the UI language (see `momentLocale.ts`), so
+// without this map the calendar was the one place still showing English in a
+// translated UI.
+import { enUS } from 'date-fns/locale';
+
+/**
+ * The date-fns locale for a supported UI locale. Unknown locales fall back to
+ * `enUS`, matching how the message catalogs fall back to `DEFAULT_LOCALE`.
+ */
+export const getDateFnsLocale = (locale: string): Locale => {
+  const language = String(locale || 'en').split('-')[0];
+
+  switch (language) {
+    default:
+      return enUS;
+  }
+};

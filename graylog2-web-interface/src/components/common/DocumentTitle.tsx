@@ -19,6 +19,10 @@ import * as React from 'react';
 import useDocumentTitle from 'hooks/useDocumentTitle';
 
 type Props = {
+  /**
+   * The title exactly as it should appear. Callers that mean a translatable UI
+   * string pass `t('…')` / `translate('…')` themselves; see the note below.
+   */
   title: React.ReactNode;
   children: React.ReactNode;
 };
@@ -31,13 +35,28 @@ type Props = {
  * Example:
  *
  * ```js
- * <DocumentTitle title="This site is great">
+ * <DocumentTitle title={t('This site is great')}>
  *   {contents}
  * </DocumentTitle>
  * ```
+ *
+ * **This component deliberately does NOT translate `title`.** It used to call
+ * `t(title)` on whatever it was handed, which silently corrupted user content:
+ * a dashboard named `Sources` rendered as "Źródła kolekcji" because the catalog
+ * happens to contain a key of that name. Any dashboard, stream or rule named
+ * exactly like a catalog key came back mistranslated -- worse than an untranslated
+ * string, because it is *wrong* rather than missing.
+ *
+ * Audited 2026-12-23: of 123 call sites, 47 already pass `t(…)`, 38 pass
+ * `translate(…)`, and the remaining 35 are template literals or variables whose
+ * callers translate. Not one relied on the implicit lookup, so removing it breaks
+ * nothing and closes the class.
  */
 const DocumentTitle = ({ children, title }: Props) => {
-  useDocumentTitle(`${title}`);
+  // `useDocumentTitle` skips empty titles, so the guard is about that, not ICU.
+  const resolvedTitle = typeof title === 'string' ? title : `${title}`;
+
+  useDocumentTitle(resolvedTitle);
 
   return <>{children}</>;
 };

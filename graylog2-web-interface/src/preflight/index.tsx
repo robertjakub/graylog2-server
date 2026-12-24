@@ -22,6 +22,7 @@ import PreflightThemeProvider from 'preflight/theme/PreflightThemeProvider';
 import GlobalThemeStyles from 'preflight/theme/GlobalThemeStyles';
 import DefaultQueryClientProvider from 'contexts/DefaultQueryClientProvider';
 import ThemeWrapper from 'preflight/theme/ThemeWrapper';
+import AppIntlProvider from 'i18n/AppIntlProvider';
 
 import App from './App';
 
@@ -37,7 +38,9 @@ root.render(
       <ThemeWrapper>
         <>
           <Notifications />
-          <App />
+          <AppIntlProvider>
+            <App />
+          </AppIntlProvider>
         </>
       </ThemeWrapper>
     </DefaultQueryClientProvider>

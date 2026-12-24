@@ -24,6 +24,7 @@ import { PluginManifest, PluginStore } from 'graylog-web-plugin/plugin';
 import AppFacade from 'routing/AppFacade';
 import ServerAvailabilityProvider from 'contexts/ServerAvailabilityProvider';
 import DocumentTitleContextProvider from 'contexts/DocumentTitleContextProvider';
+import AppIntlProvider from 'i18n/AppIntlProvider';
 import ViewsBindings from 'views/bindings';
 import ThreatIntelBindings from 'threatintel/bindings';
 import AwsBindings from 'aws/bindings';
@@ -80,13 +81,15 @@ const appContainer = document.querySelector('div#app-root');
 const root = createRoot(appContainer);
 
 root.render(
-  <LoginQueryClientProvider>
-    <TelemetryInit>
-      <ServerAvailabilityProvider>
-        <DocumentTitleContextProvider>
-          <AppFacade />
-        </DocumentTitleContextProvider>
-      </ServerAvailabilityProvider>
-    </TelemetryInit>
-  </LoginQueryClientProvider>,
+  <AppIntlProvider>
+    <LoginQueryClientProvider>
+      <TelemetryInit>
+        <ServerAvailabilityProvider>
+          <DocumentTitleContextProvider>
+            <AppFacade />
+          </DocumentTitleContextProvider>
+        </ServerAvailabilityProvider>
+      </TelemetryInit>
+    </LoginQueryClientProvider>
+  </AppIntlProvider>,
 );

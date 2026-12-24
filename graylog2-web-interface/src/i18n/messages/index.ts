@@ -34,6 +34,24 @@ import en_pipelines_rules from './en-US/pipelines-rules.json';
 import en_content_packs from './en-US/content-packs.json';
 import en_sidecars from './en-US/sidecars.json';
 import en_preflight from './en-US/preflight.json';
+import pl_common from './pl-PL/common.json';
+import pl_server from './pl-PL/server.json';
+import pl_search from './pl-PL/search.json';
+import pl_indices from './pl-PL/indices.json';
+import pl_events from './pl-PL/events.json';
+import pl_datanode from './pl-PL/datanode.json';
+import pl_collectors from './pl-PL/collectors.json';
+import pl_integrations from './pl-PL/integrations.json';
+import pl_pages from './pl-PL/pages.json';
+import pl_lookup_tables from './pl-PL/lookup-tables.json';
+import pl_inputs_outputs from './pl-PL/inputs-outputs.json';
+import pl_users_auth from './pl-PL/users-auth.json';
+import pl_system_config from './pl-PL/system-config.json';
+import pl_streams from './pl-PL/streams.json';
+import pl_pipelines_rules from './pl-PL/pipelines-rules.json';
+import pl_content_packs from './pl-PL/content-packs.json';
+import pl_sidecars from './pl-PL/sidecars.json';
+import pl_preflight from './pl-PL/preflight.json';
 
 export type Messages = Record<string, string>;
 
@@ -93,6 +111,26 @@ const messagesByLocale: Record<SupportedLocale, Messages> = {
     'content-packs': en_content_packs,
     sidecars: en_sidecars,
     preflight: en_preflight,
+  }),
+  'pl-PL': mergeDomains({
+    common: pl_common,
+    server: pl_server,
+    search: pl_search,
+    indices: pl_indices,
+    events: pl_events,
+    datanode: pl_datanode,
+    collectors: pl_collectors,
+    integrations: pl_integrations,
+    pages: pl_pages,
+    'lookup-tables': pl_lookup_tables,
+    'inputs-outputs': pl_inputs_outputs,
+    'users-auth': pl_users_auth,
+    'system-config': pl_system_config,
+    streams: pl_streams,
+    'pipelines-rules': pl_pipelines_rules,
+    'content-packs': pl_content_packs,
+    sidecars: pl_sidecars,
+    preflight: pl_preflight,
   }),
 };
 

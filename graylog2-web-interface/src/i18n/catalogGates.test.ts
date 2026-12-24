@@ -279,6 +279,7 @@ const COMMON_RANGES: [number, number][] = [
  */
 const LOCALE_SCRIPTS: Record<string, string[]> = {
   'en-US': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
+  'pl-PL': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
 };
 
 const codePointAllowed = (code: number, allowed: Set<[number, number]>): boolean => {

@@ -80,6 +80,17 @@ describe('AppIntlProvider', () => {
   });
 
 
+  it('prefers the locale stored in the user preferences', async () => {
+    mockCurrentUserSnapshot.currentUser = {
+      username: 'admin',
+      read_only: false,
+      preferences: { locale: 'pl-PL' },
+    };
+    renderWithProvider();
+
+    await screen.findByText('Wyloguj się');
+    expect(screen.getByTestId('current-locale')).toHaveTextContent('pl-PL');
+  });
 
 
 

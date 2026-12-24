@@ -16,7 +16,7 @@ import type { Locale } from 'date-fns';
 // is passed. moment already follows the UI language (see `momentLocale.ts`), so
 // without this map the calendar was the one place still showing English in a
 // translated UI.
-import { enUS } from 'date-fns/locale';
+import { enUS, pl } from 'date-fns/locale';
 
 /**
  * The date-fns locale for a supported UI locale. Unknown locales fall back to
@@ -26,6 +26,8 @@ export const getDateFnsLocale = (locale: string): Locale => {
   const language = String(locale || 'en').split('-')[0];
 
   switch (language) {
+    case 'pl':
+      return pl;
     default:
       return enUS;
   }

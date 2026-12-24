@@ -19,14 +19,17 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES, detectBrowserLocale, normalizeLocale
 describe('normalizeLocale', () => {
   it('matches supported locales', () => {
     expect(normalizeLocale('en-US')).toBe('en-US');
+    expect(normalizeLocale('pl-PL')).toBe('pl-PL');
   });
 
   it('normalizes underscores, casing and whitespace', () => {
     expect(normalizeLocale('en_US')).toBe('en-US');
+    expect(normalizeLocale(' pl_PL ')).toBe('pl-PL');
   });
 
   it('falls back to the language subtag', () => {
     expect(normalizeLocale('en')).toBe('en-US');
+    expect(normalizeLocale('pl')).toBe('pl-PL');
   });
 
   it('returns undefined for unsupported or invalid values', () => {
@@ -59,9 +62,9 @@ describe('detectBrowserLocale', () => {
   });
 
   it('falls back to navigator.language', () => {
-    setBrowserLanguages(undefined, 'en-GB');
+    setBrowserLanguages(undefined, 'pl-PL');
 
-    expect(detectBrowserLocale()).toBe('en-US');
+    expect(detectBrowserLocale()).toBe('pl-PL');
   });
 
   it('returns undefined when no browser language is supported', () => {
@@ -87,7 +90,7 @@ describe('resolveLocale', () => {
   it('prefers the stored preference over the browser language', () => {
     setBrowserLanguages(['de-DE'], 'de-DE');
 
-    expect(resolveLocale('en_GB')).toBe('en-US');
+    expect(resolveLocale('pl_PL')).toBe('pl-PL');
   });
 
   it('uses the browser language when there is no valid preference', () => {

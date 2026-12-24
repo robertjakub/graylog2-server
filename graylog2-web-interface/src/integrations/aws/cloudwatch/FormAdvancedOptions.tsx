@@ -21,6 +21,7 @@ import { Input } from 'components/bootstrap';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { AdvancedOptionsContext } from 'integrations/aws/context/AdvancedOptions';
 import AdditionalFields from 'integrations/aws/common/AdditionalFields';
+import { translate } from 'i18n/translate';
 
 type FormAdvancedOptionsProps = {
   onChange: (...args: any[]) => void;
@@ -43,7 +44,7 @@ const FormAdvancedOptions = ({ onChange }: FormAdvancedOptionsProps) => {
   };
 
   return (
-    <AdditionalFields title="Advanced Options" visible={isAdvancedOptionsVisible} onToggle={handleToggle}>
+    <AdditionalFields title={translate('Advanced Options')} visible={isAdvancedOptionsVisible} onToggle={handleToggle}>
       <ThrottlingCheckbox
         id="awsCloudWatchThrottleEnabled"
         defaultChecked={awsCloudWatchThrottleEnabled?.value}
@@ -56,8 +57,8 @@ const FormAdvancedOptions = ({ onChange }: FormAdvancedOptionsProps) => {
         value="enable-logprefix"
         defaultChecked={awsCloudWatchAddFlowLogPrefix && awsCloudWatchAddFlowLogPrefix.value}
         onChange={onChange}
-        label="Add Flow Log field name prefix"
-        help='Add field with the Flow Log prefix e. g. "src_addr" -> "flow_log_src_addr".'
+        label={translate('Add Flow Log field name prefix')}
+        help={translate('Add field with the Flow Log prefix e. g. "src_addr" -> "flow_log_src_addr".')}
       />
 
       <Input
@@ -66,8 +67,8 @@ const FormAdvancedOptions = ({ onChange }: FormAdvancedOptionsProps) => {
         value="enable-store-full-message"
         defaultChecked={awsCloudWatchStoreFullMessage?.value}
         onChange={onChange}
-        label="Store full message?"
-        help="Store the original Kinesis/CloudWatch log event payload in the full_message field."
+        label={translate('Store full message?')}
+        help={translate('Store the original Kinesis/CloudWatch log event payload in the full_message field.')}
       />
 
       <Input
@@ -75,8 +76,10 @@ const FormAdvancedOptions = ({ onChange }: FormAdvancedOptionsProps) => {
         type="text"
         value={overrideSource?.value}
         onChange={onChange}
-        label="Override Source (optional)"
-        help="The message source is set to aws-kinesis-raw-logs by default. If desired, you may override it with a custom value."
+        label={translate('Override Source (optional)')}
+        help={translate(
+          'The message source is set to aws-kinesis-raw-logs by default. If desired, you may override it with a custom value.',
+        )}
       />
 
       <Input
@@ -84,8 +87,10 @@ const FormAdvancedOptions = ({ onChange }: FormAdvancedOptionsProps) => {
         type="number"
         value={awsCloudWatchBatchSize.value || awsCloudWatchBatchSize.defaultValue}
         onChange={onChange}
-        label="Kinesis Record batch size"
-        help="The number of Kinesis records to fetch at a time. Each record may be up to 1MB in size. The AWS default is 10,000. Enter a smaller value to process smaller chunks at a time."
+        label={translate('Kinesis Record batch size')}
+        help={translate(
+          'The number of Kinesis records to fetch at a time. Each record may be up to 1MB in size. The AWS default is 10,000. Enter a smaller value to process smaller chunks at a time.',
+        )}
       />
     </AdditionalFields>
   );

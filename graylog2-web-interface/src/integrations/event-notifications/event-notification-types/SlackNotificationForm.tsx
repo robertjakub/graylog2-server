@@ -24,6 +24,7 @@ import { ColorPickerPopover, TextInput, TimezoneSelect } from 'components/common
 import ColorLabel from 'components/sidecars/common/ColorLabel';
 import DocumentationLink from 'components/support/DocumentationLink';
 import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
+import { translate } from 'i18n/translate';
 
 type EventProcedureCheckboxProps = {
   checked: boolean;
@@ -42,7 +43,7 @@ function EventProcedureCheckbox({ checked, onChange, validation }: EventProcedur
     <Input
       id="include_event_procedure"
       name="include_event_procedure"
-      label="Include Event Procedure"
+      label={translate('Include Event Procedure')}
       help={
         validation?.errors?.include_event_procedure?.[0] ||
         "Append a formatted version of the event definition's event procedure to the end of the notification body."
@@ -150,8 +151,9 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
 
   const element = (
     <p>
-      Custom message to be appended below the alert title. See{' '}
-      <DocumentationLink text="docs" page="alerts#notifications" /> for more details.
+      {translate('Custom message to be appended below the alert title. See {link} for more details.', {
+        link: <DocumentationLink text={translate('docs')} page="alerts#notifications" />,
+      })}
     </p>
   );
 
@@ -171,12 +173,12 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
             />
           </div>
         </div>
-        <HelpBlock>Choose a color to use for this configuration.</HelpBlock>
+        <HelpBlock>{translate('Choose a color to use for this configuration.')}</HelpBlock>
       </FormGroup>
       <Input
         id="notification-webhookUrl"
         name="webhook_url"
-        label="Webhook URL"
+        label={translate('Webhook URL')}
         type="text"
         bsStyle={validation.errors.webhook_url ? 'error' : null}
         help={validation?.errors?.webhook_url?.[0] || 'Slack "Incoming Webhook" URL'}
@@ -187,7 +189,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       <Input
         id="notification-channel"
         name="channel"
-        label="Channel"
+        label={translate('Channel')}
         type="text"
         bsStyle={validation.errors.channel ? 'error' : null}
         help={validation?.errors?.channel?.[0] || 'Name of Slack #channel or @user for a direct message'}
@@ -198,7 +200,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       <Input
         id="notification-customMessage"
         name="custom_message"
-        label="Custom Message (optional)"
+        label={translate('Custom Message (optional)')}
         type="textarea"
         bsStyle={validation.errors.custom_message ? 'error' : null}
         help={validation?.errors?.custom_message?.[0] || element}
@@ -212,8 +214,8 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       />
       <Input
         id="notification-time-zone"
-        help="Time zone used for timestamps in the notification body."
-        label="Time zone for date/time values">
+        help={translate('Time zone used for timestamps in the notification body.')}
+        label={translate('Time zone for date/time values')}>
         <TimezoneSelect
           className="timezone-select"
           name="time_zone"
@@ -223,7 +225,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
         />
       </Input>
       <FormGroup>
-        <ControlLabel>Message Backlog Limit (optional)</ControlLabel>
+        <ControlLabel>{translate('Message Backlog Limit (optional)')}</ControlLabel>
         <InputGroup>
           <InputGroup.Addon>
             <input
@@ -231,7 +233,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
               type="checkbox"
               checked={isBacklogSizeEnabled}
               onChange={toggleBacklogSize}
-              aria-label="Toggle message backlog limit"
+              aria-label={translate('Toggle message backlog limit')}
             />
           </InputGroup.Addon>
           <TextInput
@@ -245,15 +247,16 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
           />
         </InputGroup>
         <HelpBlock>
-          Limit the number of backlog messages sent as part of the Slack notification. If set to 0, no limit will be
-          enforced.
+          {translate(
+            'Limit the number of backlog messages sent as part of the Slack notification. If set to 0, no limit will be enforced.',
+          )}
         </HelpBlock>
       </FormGroup>
 
       <Input
         id="notification-userName"
         name="user_name"
-        label="User Name (optional)"
+        label={translate('User Name (optional)')}
         type="text"
         bsStyle={validation.errors.user_name ? 'error' : null}
         help={validation?.errors?.user_name?.[0] || 'User name of the sender in Slack'}
@@ -265,7 +268,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
           <Input
             id="include_title"
             name="include_title"
-            label="Include Title"
+            label={translate('Include Title')}
             bsStyle={validation.errors.include_title ? 'error' : null}
             help={
               validation?.errors?.include_title?.[0] ||
@@ -280,7 +283,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
           <Input
             id="notification-notifyChannel"
             name="notify_channel"
-            label="Notify Channel"
+            label={translate('Notify Channel')}
             type="checkbox"
             bsStyle={validation.errors.notify_channel ? 'error' : null}
             help={
@@ -294,7 +297,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
           <Input
             id="notification-notifyHere"
             name="notify_here"
-            label="Notify Here"
+            label={translate('Notify Here')}
             type="checkbox"
             bsStyle={validation.errors.notify_here ? 'error' : null}
             help={
@@ -308,7 +311,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       <Input
         id="notification-linkNames"
         name="link_names"
-        label="Link Names"
+        label={translate('Link Names')}
         type="checkbox"
         bsStyle={validation.errors.link_names ? 'error' : null}
         help={validation?.errors?.link_names?.[0] || 'Find and link channel names and user names'}
@@ -318,7 +321,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       <Input
         id="notification-iconUrl"
         name="icon_url"
-        label="Icon URL (optional)"
+        label={translate('Icon URL (optional)')}
         type="text"
         bsStyle={validation.errors.icon_url ? 'error' : null}
         help={validation?.errors?.icon_url?.[0] || 'Image to use as the icon for this message'}
@@ -328,7 +331,7 @@ const SlackNotificationForm = ({ config, validation, onChange }: Props) => {
       <Input
         id="notification-iconEmoji"
         name="icon_emoji"
-        label="Icon Emoji (optional)"
+        label={translate('Icon Emoji (optional)')}
         type="text"
         bsStyle={validation.errors.icon_emoji ? 'error' : null}
         help={validation?.errors?.icon_emoji?.[0] || 'Emoji to use as the icon for this message (overrides Icon URL)'}

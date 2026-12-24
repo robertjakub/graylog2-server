@@ -23,6 +23,7 @@ import { ColorPickerPopover, TextInput, TimezoneSelect } from 'components/common
 import ColorLabel from 'components/sidecars/common/ColorLabel';
 import DocsHelper from 'util/DocsHelper';
 import DocumentationLink from 'components/support/DocumentationLink';
+import { translate } from 'i18n/translate';
 
 import type { ConfigType, ValidationType } from '../types';
 
@@ -120,8 +121,9 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
 
   const element = (
     <p>
-      Custom message to be appended below the alert title. See{' '}
-      <DocumentationLink page={DocsHelper.PAGES.ALERTS} text="docs " /> for more details.
+      {translate('Custom message to be appended below the alert title. See {link} for more details.', {
+        link: <DocumentationLink page={DocsHelper.PAGES.ALERTS} text={translate('docs')} />,
+      })}
     </p>
   );
 
@@ -141,12 +143,12 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
             />
           </div>
         </div>
-        <HelpBlock>Choose a color to use for this configuration.</HelpBlock>
+        <HelpBlock>{translate('Choose a color to use for this configuration.')}</HelpBlock>
       </FormGroup>
       <Input
         id="notification-webhookUrl"
         name="webhook_url"
-        label="Webhook URL"
+        label={translate('Webhook URL')}
         type="text"
         bsStyle={validation.errors.webhook_url ? 'error' : null}
         help={validation?.errors?.webhook_url?.[0] ?? 'Teams "Incoming Webhook" URL'}
@@ -157,7 +159,7 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
       <Input
         id="notification-customMessage"
         name="custom_message"
-        label="Custom Message (optional)"
+        label={translate('Custom Message (optional)')}
         type="textarea"
         bsStyle={validation.errors.custom_message ? 'error' : null}
         help={validation?.errors?.custom_message?.[0] ?? element}
@@ -168,8 +170,8 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
       <FormGroup>
         <Input
           id="notification-time-zone"
-          help="Time zone used for timestamps in the notification body."
-          label="Time zone for date/time values">
+          help={translate('Time zone used for timestamps in the notification body.')}
+          label={translate('Time zone for date/time values')}>
           <TimezoneSelect
             className="timezone-select"
             name="time_zone"
@@ -178,7 +180,7 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
             clearable={false}
           />
         </Input>
-        <ControlLabel>Message Backlog Limit (optional)</ControlLabel>
+        <ControlLabel>{translate('Message Backlog Limit (optional)')}</ControlLabel>
         <InputGroup>
           <InputGroup.Addon>
             <input
@@ -186,7 +188,7 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
               type="checkbox"
               checked={isBacklogSizeEnabled}
               onChange={toggleBacklogSize}
-              aria-label="Toggle message backlog limit"
+              aria-label={translate('Toggle message backlog limit')}
             />
           </InputGroup.Addon>
           <TextInput
@@ -200,15 +202,16 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
           />
         </InputGroup>
         <HelpBlock>
-          Limit the number of backlog messages sent as part of the Microsoft Teams notification. If set to 0, no limit
-          will be enforced.
+          {translate(
+            'Limit the number of backlog messages sent as part of the Microsoft Teams notification. If set to 0, no limit will be enforced.',
+          )}
         </HelpBlock>
       </FormGroup>
 
       <Input
         id="notification-iconUrl"
         name="icon_url"
-        label="Icon URL (optional)"
+        label={translate('Icon URL (optional)')}
         type="text"
         bsStyle={validation.errors.icon_url ? 'error' : null}
         help={validation?.errors?.icon_url?.[0] ?? 'Image to use as the icon for this message'}

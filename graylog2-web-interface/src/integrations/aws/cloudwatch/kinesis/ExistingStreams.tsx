@@ -30,6 +30,7 @@ import formValidation from 'integrations/aws/utils/formValidation';
 import Spinner from 'components/common/Spinner';
 import useProductName from 'brand-customization/useProductName';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
+import { translate } from 'i18n/translate';
 
 import FormAdvancedOptions from '../FormAdvancedOptions';
 
@@ -79,17 +80,19 @@ const KinesisStreams = ({ onChange, onSubmit, toggleSetup = () => {} }: KinesisS
 
   useEffect(() => {
     setSidebar(
-      <Alert bsStyle="info" title="Don't see the stream you need?">
+      <Alert bsStyle="info" title={translate('Don’t see the stream you need?')}>
         <AutoSetupContent>
           <p>
-            At least one Kinesis stream must exist in the specified region in order to continue with the setup. The log
-            stream must contain at least a few log messages.
+            {translate(
+              'At least one Kinesis stream must exist in the specified region in order to continue with the setup. The log stream must contain at least a few log messages.',
+            )}
           </p>
 
           <p>
-            {productName} also supports the ability to create a Kinesis stream for you and subscribe it to a CloudWatch
-            log group of your choice. Please be aware that this option will create additional resources in your AWS
-            environment that will incur billing charges.
+            {translate(
+              '{product} also supports the ability to create a Kinesis stream for you and subscribe it to a CloudWatch log group of your choice. Please be aware that this option will create additional resources in your AWS environment that will incur billing charges.',
+              { product: productName },
+            )}
           </p>
         </AutoSetupContent>
 
@@ -99,7 +102,7 @@ const KinesisStreams = ({ onChange, onSubmit, toggleSetup = () => {} }: KinesisS
             toggleSetup();
           }}
           type="button">
-          Setup Kinesis Automatically
+          {translate('Setup Kinesis Automatically')}
         </Button>
       </Alert>,
     );
@@ -115,7 +118,11 @@ const KinesisStreams = ({ onChange, onSubmit, toggleSetup = () => {} }: KinesisS
     ? {
         full_message: logDataStatus.error,
         nice_message: (
-          <span>We were unable to find any logs in this Kinesis stream. Please select a different Kinesis stream.</span>
+          <span>
+            {translate(
+              'We were unable to find any logs in this Kinesis stream. Please select a different Kinesis stream.',
+            )}
+          </span>
         ),
       }
     : null;
@@ -129,27 +136,32 @@ const KinesisStreams = ({ onChange, onSubmit, toggleSetup = () => {} }: KinesisS
       <Modal show={logDataStatus.loading} bsSize="small" onHide={() => {}} closable={false}>
         <LoadingContent>
           <StyledSpinner />
-          <LoadingMessage>This request may take a few moments.</LoadingMessage>
+          <LoadingMessage>{translate('This request may take a few moments.')}</LoadingMessage>
         </LoadingContent>
       </Modal>
 
       <FormWrap
         onSubmit={handleSubmit}
-        buttonContent="Verify Stream &amp; Format"
+        buttonContent={translate('Verify Stream & Format')}
         loading={logDataStatus.loading}
         error={formError}
         disabled={formValidation.isFormValid(['awsCloudWatchKinesisStream'], formData)}
-        title="Select Kinesis Stream"
+        title={translate('Select Kinesis Stream')}
         description={
           <>
-            <p>Below is a list of all Kinesis streams found within the specified AWS account.</p>
+            <p>{translate('Below is a list of all Kinesis streams found within the specified AWS account.')}</p>
             <p>
-              Please select the stream you would like to read messages from, or follow the&nbsp;
-              <DocumentationLink
-                page={DocsRoutes.INTEGRATIONS.AWS.AWS_KINESIS_CLOUDWATCH_INPUTS}
-                text="AWS Kinesis/CloudWatch Input "
-              />
-              documentation for more details on this set up.
+              {translate(
+                'Please select the stream you would like to read messages from, or follow the {link} documentation for more details on this set up.',
+                {
+                  link: (
+                    <DocumentationLink
+                      page={DocsRoutes.INTEGRATIONS.AWS.AWS_KINESIS_CLOUDWATCH_INPUTS}
+                      text={translate('AWS Kinesis/CloudWatch Input')}
+                    />
+                  ),
+                },
+              )}
             </p>
           </>
         }>
@@ -157,9 +169,9 @@ const KinesisStreams = ({ onChange, onSubmit, toggleSetup = () => {} }: KinesisS
           id="awsCloudWatchKinesisStream"
           fieldData={formData.awsCloudWatchKinesisStream}
           onChange={onChange}
-          label="Select Stream"
+          label={translate('Select Stream')}
           options={availableStreams}
-          placeholder="Select Kinesis Stream"
+          placeholder={translate('Select Kinesis Stream')}
           required
         />
 

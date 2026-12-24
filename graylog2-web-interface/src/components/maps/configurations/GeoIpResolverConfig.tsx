@@ -27,6 +27,7 @@ import type { GeoVendorType, GeoIpConfigType, OptionType } from 'components/maps
 import { CLOUD_STORAGE_OPTION } from 'components/maps/configurations/types';
 import GCSGeoIpFormGroup from 'components/maps/configurations/GCSGeoIpFormGroup';
 import ABSGeoIpFormGroup from 'components/maps/configurations/ABSGeoIpFormGroup';
+import { translate } from 'i18n/translate';
 
 type Props = {
   config?: GeoIpConfigType;
@@ -97,32 +98,36 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
 
   return (
     <div>
-      <h3>Geo-Location Processor Configuration</h3>
+      <h3>{translate('Geo-Location Processor Configuration')}</h3>
 
       <p>
-        The Geo-Location Processor plugin scans all messages for fields containing <strong>exclusively</strong> an IP
-        address, and puts their geo-location information (coordinates, ISO country code, and city name) into different
-        fields. Read more in the <DocumentationLink page="geolocation" text="documentation" />.
+        {translate(
+          'The Geo-Location Processor plugin scans all messages for fields containing {exclusively} an IP address, and puts their geo-location information (coordinates, ISO country code, and city name) into different fields. Read more in the {link}.',
+          {
+            exclusively: <strong>{translate('exclusively')}</strong>,
+            link: <DocumentationLink page="geolocation" text={translate('documentation')} />,
+          },
+        )}
       </p>
 
       <dl className="deflist">
-        <dt>Enabled:</dt>
-        <dd>{config.enabled === true ? 'Yes' : 'No'}</dd>
+        <dt>{translate('Enabled:')}</dt>
+        <dd>{config.enabled === true ? translate('Yes') : translate('No')}</dd>
         {config.enabled && (
           <>
-            <dt>Enforce default schema:</dt>
-            <dd>{config.enforce_graylog_schema === true ? 'Yes' : 'No'}</dd>
-            <dt>Database vendor type:</dt>
+            <dt>{translate('Enforce default schema:')}</dt>
+            <dd>{config.enforce_graylog_schema === true ? translate('Yes') : translate('No')}</dd>
+            <dt>{translate('Database vendor type:')}</dt>
             <dd>{activeVendorType(config.db_vendor_type)}</dd>
-            <dt>City database path:</dt>
+            <dt>{translate('City database path:')}</dt>
             <dd>{config.city_db_path}</dd>
-            <dt>ASN database path:</dt>
+            <dt>{translate('ASN database path:')}</dt>
             <dd>{config.asn_db_path === '' ? '-' : config.asn_db_path}</dd>
-            <dt>Database refresh interval:</dt>
+            <dt>{translate('Database refresh interval:')}</dt>
             <dd>
               {config.refresh_interval} {config.refresh_interval_unit}
             </dd>
-            <dt>Pull files from cloud storage bucket:</dt>
+            <dt>{translate('Pull files from cloud storage bucket:')}</dt>
             <dd>
               {config.pull_from_cloud
                 ? cloudStorageOptions.find((option) => option.value === config.pull_from_cloud)?.label
@@ -139,7 +144,7 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
           onClick={() => {
             setShowModal(true);
           }}>
-          Edit configuration
+          {translate('Edit configuration')}
         </Button>
       </IfPermitted>
       <Modal show={showModal} onHide={resetConfig}>
@@ -152,26 +157,31 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
               <Modal.Body>
                 <Row>
                   <Col sm={6}>
-                    <FormikInput id="enabled" type="checkbox" label="Enable Geo-Location processor" name="enabled" />
+                    <FormikInput
+                      id="enabled"
+                      type="checkbox"
+                      label={translate('Enable Geo-Location processor')}
+                      name="enabled"
+                    />
                   </Col>
                   <Col sm={6}>
                     <FormikInput
                       id="enforce_graylog_schema"
                       type="checkbox"
                       disabled={!values.enabled}
-                      label="Enforce default schema"
+                      label={translate('Enforce default schema')}
                       name="enforce_graylog_schema"
                     />
                   </Col>
                 </Row>
                 <Field id="db_vendor_type_select" name="db_vendor_type_field">
                   {() => (
-                    <Input id="db_vendor_type_input" label="Select the GeoIP database vendor">
+                    <Input id="db_vendor_type_input" label={translate('Select the GeoIP database vendor')}>
                       <Select
                         id="db_vendor_type"
                         name="db_vendor_type"
                         clearable={false}
-                        placeholder="Select the GeoIP database vendor"
+                        placeholder={translate('Select the GeoIP database vendor')}
                         required
                         disabled={!values.enabled}
                         options={availableVendorTypes()}
@@ -187,7 +197,7 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
                   id="city_db_path"
                   type="text"
                   disabled={!values.enabled}
-                  label="Path to the city database"
+                  label={translate('Path to the city database')}
                   name="city_db_path"
                   required
                 />
@@ -195,16 +205,18 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
                   id="asn_db_path"
                   type="text"
                   disabled={!values.enabled}
-                  label="Path to the ASN database"
+                  label={translate('Path to the ASN database')}
                   name="asn_db_path"
                 />
                 <TimeUnitInput
-                  label="Database refresh interval"
+                  label={translate('Database refresh interval')}
                   update={(value, unit) => {
                     setFieldValue('refresh_interval', value);
                     setFieldValue('refresh_interval_unit', unit);
                   }}
-                  help="Interval at which the database files are checked for modifications and refreshed changes are detected on disk."
+                  help={translate(
+                    'Interval at which the database files are checked for modifications and refreshed changes are detected on disk.',
+                  )}
                   value={values.refresh_interval}
                   unit={values.refresh_interval_unit || 'MINUTES'}
                   defaultEnabled={values.enabled}
@@ -219,13 +231,13 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
                       id="pull_from_cloud_input"
                       label={
                         <>
-                          Pull files from cloud storage bucket <InputOptionalInfo />
+                          {translate('Pull files from cloud storage bucket')} <InputOptionalInfo />
                         </>
                       }>
                       <Select
                         id="pull_from_cloud"
                         name="pull_from_cloud"
-                        placeholder="Select cloud storage"
+                        placeholder={translate('Select cloud storage')}
                         disabled={!values.enabled}
                         options={cloudStorageOptions}
                         value={values.pull_from_cloud}
@@ -251,8 +263,8 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
                   onCancel={resetConfig}
                   isSubmitting={isSubmitting}
                   isAsyncSubmit
-                  submitButtonText="Update configuration"
-                  submitLoadingText="Updating configuration..."
+                  submitButtonText={translate('Update configuration')}
+                  submitLoadingText={translate('Updating configuration...')}
                 />
               </Modal.Footer>
             </Form>

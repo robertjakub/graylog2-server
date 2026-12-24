@@ -18,6 +18,7 @@ import React from 'react';
 
 import { TimeUnit } from 'components/common';
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const BLOCKLIST_TYPE = {
   DOMAINS: 'Domain blocklist',
@@ -32,15 +33,19 @@ type Props = {
 const AbuseChRansomAdapterSummary = ({ dataAdapter: { config } }: Props) => (
   <div>
     <dl>
-      <dt>Blocklist type</dt>
+      <dt>{translate('Blocklist type')}</dt>
       <dd>{BLOCKLIST_TYPE[config.blocklist_type]}</dd>
-      <dt>Update interval</dt>
+      <dt>{translate('Update interval')}</dt>
       <dd>
         <TimeUnit value={config.refresh_interval} unit={config.refresh_interval_unit} />
       </dd>
     </dl>
-    <Alert style={{ marginBottom: 10 }} bsStyle="warning" title="Deprecation Warning">
-      <p>The abuse.ch Ransomware Tracker was shut down on 2019-12-08. This Data Adapter should not be used.</p>
+    <Alert style={{ marginBottom: 10 }} bsStyle="warning" title={translate('Deprecation Warning')}>
+      <p>
+        {translate(
+          'The abuse.ch Ransomware Tracker was shut down on 2019-12-08. This Data Adapter should not be used.',
+        )}
+      </p>
     </Alert>
   </div>
 );

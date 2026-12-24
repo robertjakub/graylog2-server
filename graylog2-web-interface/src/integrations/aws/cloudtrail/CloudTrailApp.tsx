@@ -18,15 +18,17 @@ import React from 'react';
 
 import PageHeader from 'components/common/PageHeader';
 import { ExternalLink } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import EmbeddedCloudTrailApp from './EmbeddedCloudTrailApp';
 
 const CloudTrailApp = () => (
   <>
-    <PageHeader title="AWS CloudTrail Integrations">
-      <span>This feature retrieves log records from AWS CloudTrail Platform.</span>
+    <PageHeader title={translate('AWS CloudTrail Integrations')}>
+      <span>{translate('This feature retrieves log records from AWS CloudTrail Platform.')}</span>
       <p>
-        You need to have <ExternalLink href="https://aws.amazon.com/console/">AWS CloudTrail</ExternalLink>.{' '}
+        You need to have{' '}
+        <ExternalLink href="https://aws.amazon.com/console/">{translate('AWS CloudTrail')}</ExternalLink>.{' '}
       </p>
     </PageHeader>
     <EmbeddedCloudTrailApp />

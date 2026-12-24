@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import ValidatedInput from 'integrations/aws/common/ValidatedInput';
 import MaskedInput from 'integrations/aws/common/MaskedInput';
+import { translate } from 'i18n/translate';
 
 const StyledMaskedInput = styled(MaskedInput)`
   margin-bottom: 0;
@@ -36,7 +37,7 @@ const KeySecret = ({ onChange, awsKey = undefined, awsSecret = undefined, requir
     <ValidatedInput
       id="awsAccessKey"
       type="text"
-      label="AWS Access Key"
+      label={translate('AWS Access Key')}
       placeholder="AK****************"
       onChange={onChange}
       fieldData={awsKey}
@@ -52,7 +53,7 @@ const KeySecret = ({ onChange, awsKey = undefined, awsSecret = undefined, requir
 
     <StyledMaskedInput
       id="awsSecretKey"
-      label="AWS Secret Key"
+      label={translate('AWS Secret Key')}
       placeholder="***********"
       onChange={onChange}
       fieldData={awsSecret}

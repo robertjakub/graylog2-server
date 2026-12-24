@@ -23,6 +23,7 @@ import { getValueFromInput } from 'util/FormsUtils';
 import NumberUtils from 'util/NumberUtils';
 import Wizard from 'components/common/Wizard';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 import StepSubscribe from './StepSubscribe';
 import StepReview from './StepReview';
@@ -83,19 +84,19 @@ const CloudTrail = ({ externalInputSubmit, onSubmit = undefined }: Props) => {
     return [
       {
         key: 'authorize',
-        title: <>AWS CloudTrail Connection Configuration</>,
+        title: <>{translate('AWS CloudTrail Connection Configuration')}</>,
         component: <StepAuthorize onSubmit={handleSubmit} onChange={handleFieldUpdate} />,
         disabled: isDisabledStep('authorize'),
       },
       {
         key: 'subscribe',
-        title: <>AWS CloudTrail Input Configuration</>,
+        title: <>{translate('AWS CloudTrail Input Configuration')}</>,
         component: <StepSubscribe onSubmit={handleSubmit} onChange={handleFieldUpdate} />,
         disabled: isDisabledStep('subscribe'),
       },
       {
         key: 'review',
-        title: <>AWS CloudTrail Final Review</>,
+        title: <>{translate('AWS CloudTrail Final Review')}</>,
         component: <StepReview onSubmit={handleSubmit} externalInputSubmit={externalInputSubmit} />,
         disabled: isDisabledStep('review'),
       },

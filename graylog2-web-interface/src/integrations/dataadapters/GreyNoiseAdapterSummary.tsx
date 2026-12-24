@@ -16,9 +16,11 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 const GreyNoiseAdapterSummary = () => (
   <dl>
-    <dt>API Token</dt>
+    <dt>{translate('API Token')}</dt>
     <dd>******</dd>
   </dl>
 );

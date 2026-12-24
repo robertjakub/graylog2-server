@@ -21,6 +21,7 @@ import type { SlackNotificationSummaryType } from 'integrations/event-notificati
 import { ReadOnlyFormGroup } from 'components/common';
 import { Well } from 'components/bootstrap';
 import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
+import { translate } from 'i18n/translate';
 
 const NewExampleWell = styled(Well)(
   ({ theme }) => css`
@@ -34,28 +35,28 @@ const NewExampleWell = styled(Well)(
 
 const SlackNotificationDetails = ({ notification }: SlackNotificationSummaryType) => (
   <>
-    <ReadOnlyFormGroup label="Webhook URL" value={notification.config.webhook_url} />
-    <ReadOnlyFormGroup label="Channel" value={notification.config.channel} />
+    <ReadOnlyFormGroup label={translate('Webhook URL')} value={notification.config.webhook_url} />
+    <ReadOnlyFormGroup label={translate('Channel')} value={notification.config.channel} />
     <ReadOnlyFormGroup
-      label="Custom Message Template "
+      label={translate('Custom Message Template')}
       value={
         <NewExampleWell bsSize="small">{notification.config.custom_message || <em>Empty body</em>}</NewExampleWell>
       }
     />
     {usePluggableLicenseCheck('/license/security')?.data?.valid && (
       <ReadOnlyFormGroup
-        label="Include Event Procedure in Email Body"
+        label={translate('Include Event Procedure in Email Body')}
         value={notification.config.include_event_procedure}
       />
     )}
-    <ReadOnlyFormGroup label="Message Backlog Limit" value={notification.config.backlog_size} />
-    <ReadOnlyFormGroup label="User Name" value={notification.config.user_name} />
-    <ReadOnlyFormGroup label="Include Title" value={notification.config.include_title} />
-    <ReadOnlyFormGroup label="Notify Channel" value={notification.config.notify_channel} />
-    <ReadOnlyFormGroup label="Link Names" value={notification.config.link_names} />
-    <ReadOnlyFormGroup label="Icon URL" value={notification.config.icon_url} />
-    <ReadOnlyFormGroup label="Icon Emoji" value={notification.config.icon_emoji} />
-    <ReadOnlyFormGroup label="Time Zone" value={notification.config.time_zone} />
+    <ReadOnlyFormGroup label={translate('Message Backlog Limit')} value={notification.config.backlog_size} />
+    <ReadOnlyFormGroup label={translate('User Name')} value={notification.config.user_name} />
+    <ReadOnlyFormGroup label={translate('Include Title')} value={notification.config.include_title} />
+    <ReadOnlyFormGroup label={translate('Notify Channel')} value={notification.config.notify_channel} />
+    <ReadOnlyFormGroup label={translate('Link Names')} value={notification.config.link_names} />
+    <ReadOnlyFormGroup label={translate('Icon URL')} value={notification.config.icon_url} />
+    <ReadOnlyFormGroup label={translate('Icon Emoji')} value={notification.config.icon_emoji} />
+    <ReadOnlyFormGroup label={translate('Time Zone')} value={notification.config.time_zone} />
   </>
 );
 

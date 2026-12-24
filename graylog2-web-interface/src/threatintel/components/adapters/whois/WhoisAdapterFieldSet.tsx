@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Input } from 'components/bootstrap';
 import type { ValidationState } from 'components/common/types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   config: {
@@ -35,7 +36,7 @@ const WhoisAdapterFieldSet = ({ config, handleFormEvent, validationMessage, vali
       type="number"
       id="connect_timeout"
       name="connect_timeout"
-      label="Connect timeout"
+      label={translate('Connect timeout')}
       required
       onChange={handleFormEvent}
       help={validationMessage('connect_timeout', 'WHOIS connection timeout in milliseconds.')}
@@ -48,7 +49,7 @@ const WhoisAdapterFieldSet = ({ config, handleFormEvent, validationMessage, vali
       type="number"
       id="read_timeout"
       name="read_timeout"
-      label="Read timeout"
+      label={translate('Read timeout')}
       required
       onChange={handleFormEvent}
       help={validationMessage('read_timeout', 'WHOIS connection read timeout in milliseconds.')}

@@ -18,6 +18,7 @@ import React, { useState, useCallback } from 'react';
 
 import { Alert, Button, Modal } from 'components/bootstrap';
 import { ModalSubmit } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import Agree from './Agree';
 import KinesisSetupSteps from './KinesisSetupSteps';
@@ -34,8 +35,8 @@ const SetupModal = ({ onSubmit, onCancel, groupName, streamName }: SetupModalPro
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(false);
 
-  const buttonOtherText = !error && !success ? 'Creating...' : 'Close';
-  const buttonText = success ? 'Continue Setup' : buttonOtherText;
+  const buttonOtherText = !error && !success ? translate('Creating...') : translate('Close');
+  const buttonText = success ? translate('Continue Setup') : buttonOtherText;
 
   const handleSuccess = () => {
     setSuccess(true);
@@ -62,16 +63,19 @@ const SetupModal = ({ onSubmit, onCancel, groupName, streamName }: SetupModalPro
 
         {agreed && success && (
           <Alert key="delayedLogs" bsStyle="warning">
-            It may take up to ten minutes for the first messages to arrive in the Kinesis stream. The Kinesis Health
-            Check in the following step will not complete successfully until messages are present in the stream. Please
-            see the official{' '}
-            <a
-              href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
-              target="_blank"
-              rel="noopener noreferrer">
-              CloudWatch Subscriptions
-            </a>{' '}
-            documentation for more information.
+            {translate(
+              'It may take up to ten minutes for the first messages to arrive in the Kinesis stream. The Kinesis Health Check in the following step will not complete successfully until messages are present in the stream. Please see the official {link} documentation for more information.',
+              {
+                link: (
+                  <a
+                    href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    {translate('CloudWatch Subscriptions')}
+                  </a>
+                ),
+              },
+            )}
           </Alert>
         )}
       </Modal.Body>
@@ -83,7 +87,7 @@ const SetupModal = ({ onSubmit, onCancel, groupName, streamName }: SetupModalPro
           </Button>
         ) : (
           <ModalSubmit
-            submitButtonText="I Agree! Create these AWS resources now."
+            submitButtonText={translate('I Agree! Create these AWS resources now.')}
             onSubmit={() => setAgreed(true)}
             submitButtonType="button"
             onCancel={onCancel}

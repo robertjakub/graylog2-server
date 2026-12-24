@@ -28,6 +28,7 @@ import { AWS_AUTH_TYPES } from 'integrations/aws/common/constants';
 import useFetch from 'integrations/hooks/useFetch';
 import formValidation from 'integrations/aws/utils/formValidation';
 import { validateExternalIdRequiresArn } from 'integrations/aws/utils/awsValidation';
+import { translate } from 'i18n/translate';
 import AWSAuthenticationTypes from 'integrations/aws/authentication/AWSAuthenticationTypes';
 import AWSCustomEndpoints from 'integrations/aws/authentication/AWSCustomEndpoints';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
@@ -149,12 +150,14 @@ const StepAuthorize = ({ onChange, onSubmit, sidebarComponent = null }: StepAuth
   return (
     <FormWrap
       onSubmit={handleSubmit}
-      buttonContent="Authorize &amp; Choose Stream"
+      buttonContent={translate('Authorize & Choose Stream')}
       loading={fetchRegionsStatus.loading || fetchStreamsStatus.loading}
       disabled={isFormValid}
       error={formError}
-      title="Create Input &amp; Authorize AWS"
-      description="This integration allows reading messages directly from a Kinesis stream. CloudWatch messages can optionally be forwarded to Kinesis via CloudWatch subscriptions and then processed.">
+      title={translate('Create Input & Authorize AWS')}
+      description={translate(
+        'This integration allows reading messages directly from a Kinesis stream. CloudWatch messages can optionally be forwarded to Kinesis via CloudWatch subscriptions and then processed.',
+      )}>
       <DisappearingInput id="name" type="text" />
       <DisappearingInput id="password" type="password" />
 
@@ -163,8 +166,8 @@ const StepAuthorize = ({ onChange, onSubmit, sidebarComponent = null }: StepAuth
         type="text"
         fieldData={formData.awsCloudWatchName}
         onChange={onChange}
-        placeholder="Input Name"
-        label="Input Name"
+        placeholder={translate('Input Name')}
+        label={translate('Input Name')}
         autoComplete="off"
         required
       />
@@ -175,8 +178,8 @@ const StepAuthorize = ({ onChange, onSubmit, sidebarComponent = null }: StepAuth
         id="awsCloudWatchAwsRegion"
         fieldData={formData.awsCloudWatchAwsRegion}
         onChange={onChange}
-        label="AWS Region"
-        help="The AWS Region your service is running in."
+        label={translate('AWS Region')}
+        help={translate('The AWS Region your service is running in.')}
         options={availableRegions}
         placeholder={fetchRegionsStatus.loading ? 'Loading...' : 'Choose AWS Region'}
         disabled={fetchRegionsStatus.loading}

@@ -20,6 +20,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import { Input } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 import type { PagerDutyConfig } from './PagerDutyConfig';
 
@@ -63,7 +64,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-routing_key"
         name="routing_key"
-        label="Routing Key"
+        label={translate('Routing Key')}
         type="text"
         bsStyle={validation.errors.routing_key ? 'error' : null}
         help={validation.errors?.routing_key?.[0] ?? 'The Pager Duty integration Routing Key.'}
@@ -74,7 +75,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-pager_duty_title"
         name="pager_duty_title"
-        label="Incident Title"
+        label={translate('Incident Title')}
         type="text"
         bsStyle={validation.errors.pager_duty_title ? 'error' : null}
         help={
@@ -87,7 +88,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-custom_incident"
         name="custom_incident"
-        label="Use Custom Incident Key"
+        label={translate('Use Custom Incident Key')}
         type="checkbox"
         bsStyle={validation.errors.custom_incident ? 'error' : null}
         help={validation.errors?.custom_incident?.[0] ?? 'Generate a custom incident key.'}
@@ -97,7 +98,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-key_prefix"
         name="key_prefix"
-        label="Incident Key Prefix"
+        label={translate('Incident Key Prefix')}
         type="text"
         bsStyle={validation.errors.key_prefix ? 'error' : null}
         help={
@@ -110,7 +111,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-incident_key"
         name="incident_key"
-        label="Incident Key"
+        label={translate('Incident Key')}
         type="text"
         bsStyle={validation.errors.incident_key ? 'error' : null}
         help={
@@ -123,7 +124,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-client_name"
         name="client_name"
-        label="Client Name"
+        label={translate('Client Name')}
         type="text"
         bsStyle={validation.errors.client_name ? 'error' : null}
         help={
@@ -137,7 +138,7 @@ const PagerDutyNotificationForm = ({ config, validation, onChange }: PagerDutyNo
       <Input
         id="pagerduty-notification-v2-client_url"
         name="client_url"
-        label="Client URL"
+        label={translate('Client URL')}
         type="text"
         bsStyle={validation.errors.client_url ? 'error' : null}
         help={

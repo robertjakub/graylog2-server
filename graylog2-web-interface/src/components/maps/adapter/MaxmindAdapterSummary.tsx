@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { TimeUnit } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const DATABASE_TYPES = {
   MAXMIND_ASN: 'ASN database',
@@ -32,11 +33,11 @@ type Props = {
 
 const MaxmindAdapterSummary = ({ dataAdapter: { config } }: Props) => (
   <dl>
-    <dt>Database file path</dt>
+    <dt>{translate('Database file path')}</dt>
     <dd>{config.path}</dd>
-    <dt>Database type</dt>
+    <dt>{translate('Database type')}</dt>
     <dd>{DATABASE_TYPES[config.database_type]}</dd>
-    <dt>Check interval</dt>
+    <dt>{translate('Check interval')}</dt>
     <dd>
       <TimeUnit value={config.check_interval} unit={config.check_interval_unit} />
     </dd>

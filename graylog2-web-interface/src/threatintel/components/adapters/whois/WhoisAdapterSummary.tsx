@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 type WhoisAdapterSummaryProps = {
   dataAdapter: {
     config?: {
@@ -30,9 +32,9 @@ const WhoisAdapterSummary = ({ dataAdapter }: WhoisAdapterSummaryProps) => {
 
   return (
     <dl>
-      <dt>Connect timeout</dt>
+      <dt>{translate('Connect timeout')}</dt>
       <dd>{config.connect_timeout} ms</dd>
-      <dt>Read timeout</dt>
+      <dt>{translate('Read timeout')}</dt>
       <dd>{config.read_timeout} ms</dd>
     </dl>
   );

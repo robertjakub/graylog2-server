@@ -21,6 +21,7 @@ import { Input } from 'components/bootstrap';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { AdvancedOptionsContext } from 'integrations/aws/context/AdvancedOptions';
 import AdditionalFields from 'integrations/aws/common/AdditionalFields';
+import { translate } from 'i18n/translate';
 
 import type { HandleSqsBatchSizeType } from './types';
 
@@ -51,7 +52,7 @@ const FormAdvancedOptions = ({ onChange, handleSqsMessageBatchSizeChange }: Form
   };
 
   return (
-    <AdditionalFields title="Advanced Options" visible={isAdvancedOptionsVisible} onToggle={handleToggle}>
+    <AdditionalFields title={translate('Advanced Options')} visible={isAdvancedOptionsVisible} onToggle={handleToggle}>
       <ThrottlingCheckbox
         id="awsCloudTrailThrottleEnabled"
         defaultChecked={awsCloudTrailThrottleEnabled?.value}
@@ -63,8 +64,8 @@ const FormAdvancedOptions = ({ onChange, handleSqsMessageBatchSizeChange }: Form
         type="text"
         value={overrideSource?.value}
         onChange={onChange}
-        label="Override Source (optional)"
-        help="The source is set to aws-cloudtrail by default. If desired, you may override it with a custom value."
+        label={translate('Override Source (optional)')}
+        help={translate('The source is set to aws-cloudtrail by default. If desired, you may override it with a custom value.')}
       />
 
       <Input
@@ -73,8 +74,8 @@ const FormAdvancedOptions = ({ onChange, handleSqsMessageBatchSizeChange }: Form
         min="1"
         value={sqsMessageBatchSize?.value}
         onChange={internalHandleSqsBatchSizeChange}
-        label="SQS Message Batch Size"
-        help="The maximum number of messages to query from SQS at a time. The maximum acceptable value is 10."
+        label={translate('SQS Message Batch Size')}
+        help={translate('The maximum number of messages to query from SQS at a time. The maximum acceptable value is 10.')}
       />
 
       <Input
@@ -82,8 +83,8 @@ const FormAdvancedOptions = ({ onChange, handleSqsMessageBatchSizeChange }: Form
         type="checkbox"
         checked={includeFullMessageJson?.value}
         onChange={onChange}
-        label="Include full_message_json?"
-        help="Store the complete CloudTrail event as JSON in the full_message_json field?"
+        label={translate('Include full_message_json?')}
+        help={translate('Store the complete CloudTrail event as JSON in the full_message_json field?')}
       />
     </AdditionalFields>
   );

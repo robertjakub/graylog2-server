@@ -22,6 +22,7 @@ import { ControlLabel, FormGroup, HelpBlock, InputGroup } from 'components/boots
 import { URLAllowListInput, SourceCodeEditor, TextInput } from 'components/common';
 import DocsHelper from 'util/DocsHelper';
 import DocumentationLink from 'components/support/DocumentationLink';
+import { translate } from 'i18n/translate';
 
 import type { ValidationType, ConfigV2Type } from '../types';
 
@@ -182,15 +183,16 @@ const TeamsNotificationV2Form = ({ config, validation, onChange }: TeamsNotifica
 
   const element = (
     <p>
-      Adaptive Card to post to Teams. See <DocumentationLink page={DocsHelper.PAGES.ALERTS} text="docs " /> for more
-      details.
+      {translate('Adaptive Card to post to Teams. See {link} for more details.', {
+        link: <DocumentationLink page={DocsHelper.PAGES.ALERTS} text={translate('docs')} />,
+      })}
     </p>
   );
 
   return (
     <>
       <URLAllowListInput
-        label="Webhook URL"
+        label={translate('Webhook URL')}
         onChange={handleWebhookUrlChange}
         validationState={validation.errors.webhook_url ? 'error' : null}
         validationMessage={validation?.errors?.webhook_url?.[0] ?? 'Teams "Incoming Webhook" URL'}
@@ -209,12 +211,12 @@ const TeamsNotificationV2Form = ({ config, validation, onChange }: TeamsNotifica
         <HelpBlock>{validation?.errors?.adaptive_card?.[0] ?? element}</HelpBlock>
       </FormGroup>
       <FormGroup>
-        <ControlLabel>Message Backlog Limit (optional)</ControlLabel>
+        <ControlLabel>{translate('Message Backlog Limit (optional)')}</ControlLabel>
         <InputGroup>
           <InputGroup.Addon>
             <input
               id="toggle_backlog_size"
-              aria-label="Enable message backlog limit"
+              aria-label={translate('Enable message backlog limit')}
               type="checkbox"
               checked={isBacklogSizeEnabled}
               onChange={toggleBacklogSize}
@@ -231,8 +233,9 @@ const TeamsNotificationV2Form = ({ config, validation, onChange }: TeamsNotifica
           />
         </InputGroup>
         <HelpBlock>
-          Limit the number of backlog messages sent as part of the Microsoft Teams notification. If set to 0, no limit
-          will be enforced.
+          {translate(
+            'Limit the number of backlog messages sent as part of the Microsoft Teams notification. If set to 0, no limit will be enforced.',
+          )}
         </HelpBlock>
       </FormGroup>
     </>

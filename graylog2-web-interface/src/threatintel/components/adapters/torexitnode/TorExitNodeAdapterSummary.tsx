@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
-const TorExitNodeAdapterSummary = (): React.ReactElement => <i>No configuration necessary</i>;
+import { translate } from 'i18n/translate';
+
+const TorExitNodeAdapterSummary = (): React.ReactElement => <i>{translate('No configuration necessary')}</i>;
 
 export default TorExitNodeAdapterSummary;

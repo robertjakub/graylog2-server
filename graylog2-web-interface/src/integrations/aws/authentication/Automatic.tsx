@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Table } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import { SectionTitle, SectionNote } from 'integrations/aws/common/sharedStyles';
+import { translate } from 'i18n/translate';
 
 const StyledTable = styled(Table)`
   margin: 0;
@@ -30,40 +31,42 @@ const Automatic = () => (
     <thead>
       <tr>
         <td colSpan={2}>
-          <SectionTitle>Automatic authentication will attempt each of the following in the listed order.</SectionTitle>
+          <SectionTitle>
+            {translate('Automatic authentication will attempt each of the following in the listed order.')}
+          </SectionTitle>
         </td>
       </tr>
     </thead>
 
     <tbody>
       <tr>
-        <th>Environment variables</th>
+        <th>{translate('Environment variables')}</th>
         <td>
           <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>
         </td>
       </tr>
       <tr>
-        <th>Java system properties</th>
+        <th>{translate('Java system properties')}</th>
         <td>
           <code>aws.accessKeyId</code> and <code>aws.secretKey</code>
         </td>
       </tr>
       <tr>
-        <th>Default credential profiles file</th>
+        <th>{translate('Default credential profiles file')}</th>
         <td>
-          Typically located at <code>~/.aws/credentials</code>
+          {translate('Typically located at')} <code>~/.aws/credentials</code>
         </td>
       </tr>
       <tr>
-        <th>Amazon ECS container credentials</th>
+        <th>{translate('Amazon ECS container credentials')}</th>
         <td>
-          Loaded from the Amazon ECS if the environment variable <code>AWS_CONTAINER_CREDENTIALS_RELATIVE_URI</code> is
-          set
+          {translate('Loaded from the Amazon ECS if the environment variable')}{' '}
+          <code>AWS_CONTAINER_CREDENTIALS_RELATIVE_URI</code> {translate('is set')}
         </td>
       </tr>
       <tr>
-        <th>Instance profile credentials</th>
-        <td>Used on EC2 instances, and delivered through the Amazon EC2 metadata service</td>
+        <th>{translate('Instance profile credentials')}</th>
+        <td>{translate('Used on EC2 instances, and delivered through the Amazon EC2 metadata service')}</td>
       </tr>
     </tbody>
 
@@ -76,7 +79,7 @@ const Automatic = () => (
               href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html"
               target="_blank"
               rel="noopener noreferrer">
-              AWS Credential Configuration Documentation <Icon name="open_in_new" />
+              {translate('AWS Credential Configuration Documentation')} <Icon name="open_in_new" />
             </a>
           </SectionNote>
         </td>

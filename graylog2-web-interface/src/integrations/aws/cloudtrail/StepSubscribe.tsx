@@ -18,6 +18,7 @@ import React, { useContext, useState } from 'react';
 
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import FormAdvancedOptions from './FormAdvancedOptions';
 import type { ErrorMessageType, HandleFieldUpdateType, HandleSubmitType } from './types';
@@ -77,7 +78,7 @@ const StepSubscribe = ({ onSubmit, onChange }: Props) => {
   };
 
   return (
-    <FormWrap onSubmit={handleSubmit} buttonContent="Proceed" title="" error={formError} description="">
+    <FormWrap onSubmit={handleSubmit} buttonContent={translate('Proceed')} title="" error={formError} description="">
       <Input
         id="pollingInterval"
         name="pollingInterval"
@@ -88,8 +89,8 @@ const StepSubscribe = ({ onSubmit, onChange }: Props) => {
         step="1"
         onChange={onChange}
         required
-        help="Determines how often (in minutes) new data will be checked for in AWS CloudTrail. The smallest allowable interval is 1 minute."
-        label="Polling Interval"
+        help={translate('Determines how often (in minutes) new data will be checked for in AWS CloudTrail. The smallest allowable interval is 1 minute.')}
+        label={translate('Polling Interval')}
       />
 
       <FormAdvancedOptions onChange={onChange} handleSqsMessageBatchSizeChange={handleSqsMessageBatchSizeChange} />

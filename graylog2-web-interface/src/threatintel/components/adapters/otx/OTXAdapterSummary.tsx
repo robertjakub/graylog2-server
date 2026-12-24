@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 type OTXAdapterSummaryProps = {
   dataAdapter: {
     config: {
@@ -32,19 +34,19 @@ type OTXAdapterSummaryProps = {
 
 const OTXAdapterSummary = ({ dataAdapter: { config } }: OTXAdapterSummaryProps) => (
   <dl>
-    <dt>Indicator</dt>
+    <dt>{translate('Indicator')}</dt>
     <dd>{config.indicator}</dd>
-    <dt>OTX API Key</dt>
+    <dt>{translate('OTX API Key')}</dt>
     <dd>{config.api_key || 'n/a'}</dd>
-    <dt>OTX API URL</dt>
+    <dt>{translate('OTX API URL')}</dt>
     <dd>{config.api_url}</dd>
-    <dt>HTTP User-Agent</dt>
+    <dt>{translate('HTTP User-Agent')}</dt>
     <dd>{config.http_user_agent}</dd>
-    <dt>HTTP Connect Timeout</dt>
+    <dt>{translate('HTTP Connect Timeout')}</dt>
     <dd>{config.http_connect_timeout} ms</dd>
-    <dt>HTTP Write Timeout</dt>
+    <dt>{translate('HTTP Write Timeout')}</dt>
     <dd>{config.http_write_timeout} ms</dd>
-    <dt>HTTP Read Timeout</dt>
+    <dt>{translate('HTTP Read Timeout')}</dt>
     <dd>{config.http_read_timeout} ms</dd>
   </dl>
 );

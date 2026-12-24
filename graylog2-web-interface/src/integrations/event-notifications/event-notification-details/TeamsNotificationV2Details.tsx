@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { ReadOnlyFormGroup } from 'components/common';
 import { Well } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import type { TeamsNotificationSummaryV2Type } from '../types';
 
@@ -34,12 +35,12 @@ const NewExampleWell = styled(Well)(
 
 const TeamsNotificationDetails = ({ notification }: TeamsNotificationSummaryV2Type) => (
   <>
-    <ReadOnlyFormGroup label="Webhook URL" value={notification.config.webhook_url} />
+    <ReadOnlyFormGroup label={translate('Webhook URL')} value={notification.config.webhook_url} />
     <ReadOnlyFormGroup
-      label="Adaptive Card Template"
+      label={translate('Adaptive Card Template')}
       value={<NewExampleWell bsSize="small">{notification.config.adaptive_card}</NewExampleWell>}
     />
-    <ReadOnlyFormGroup label="Message Backlog Limit" value={notification.config.backlog_size} />
+    <ReadOnlyFormGroup label={translate('Message Backlog Limit')} value={notification.config.backlog_size} />
   </>
 );
 

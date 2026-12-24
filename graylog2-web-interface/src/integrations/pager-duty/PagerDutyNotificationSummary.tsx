@@ -17,6 +17,7 @@
 import React from 'react';
 
 import CommonNotificationSummary from 'components/event-notifications/event-notification-types/CommonNotificationSummary';
+import { translate } from 'i18n/translate';
 
 import type { PagerDutyConfig } from './PagerDutyConfig';
 
@@ -32,26 +33,26 @@ function PagerDutyNotificationSummary({ notification, ...restProps }: PagerDutyN
   return (
     <CommonNotificationSummary {...restProps} notification={notification}>
       <tr>
-        <td>Routing Key</td>
+        <td>{translate('Routing Key')}</td>
         <td>
           <code>{notification?.config?.routing_key}</code>
         </td>
       </tr>
       <tr>
-        <td>Incident Title</td>
+        <td>{translate('Incident Title')}</td>
         <td>
           <code>{notification?.config?.pager_duty_title ?? 'Default'}</code>
         </td>
       </tr>
       <tr>
-        <td>Use Custom Incident Key</td>
+        <td>{translate('Use Custom Incident Key')}</td>
         <td>
-          <code>{notification?.config?.custom_incident ? 'Yes' : 'No'}</code>
+          <code>{notification?.config?.custom_incident ? translate('Yes') : translate('No')}</code>
         </td>
       </tr>
       {notification?.config?.custom_incident && notification?.config?.key_prefix && (
         <tr>
-          <td>Incident Key Prefix</td>
+          <td>{translate('Incident Key Prefix')}</td>
           <td>
             <code>{notification?.config?.key_prefix}</code>
           </td>
@@ -59,20 +60,20 @@ function PagerDutyNotificationSummary({ notification, ...restProps }: PagerDutyN
       )}
       {notification?.config?.custom_incident && notification?.config?.incident_key && (
         <tr>
-          <td>Incident Key</td>
+          <td>{translate('Incident Key')}</td>
           <td>
             <code>{notification?.config?.incident_key}</code>
           </td>
         </tr>
       )}
       <tr>
-        <td>Client Name</td>
+        <td>{translate('Client Name')}</td>
         <td>
           <code>{notification?.config?.client_name}</code>
         </td>
       </tr>
       <tr>
-        <td>Client URL</td>
+        <td>{translate('Client URL')}</td>
         <td>
           <code>{notification?.config?.client_url}</code>
         </td>

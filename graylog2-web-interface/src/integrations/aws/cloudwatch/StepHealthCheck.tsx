@@ -27,6 +27,7 @@ import { KINESIS_LOG_TYPES } from 'integrations/aws/common/constants';
 import { ApiContext } from 'integrations/aws/context/Api';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
+import { translate } from 'i18n/translate';
 
 const CheckAgain = styled.p`
   display: flex;
@@ -102,15 +103,17 @@ const StepHealthCheck = ({ onChange, onSubmit }: StepHealthCheckProps) => {
 
   if (!logData) {
     return (
-      <Alert bsStyle="warning" title="We haven't received a response back from Amazon yet.">
+      <Alert bsStyle="warning" title={translate("We haven't received a response back from Amazon yet.")}>
         <p>
-          Hang out for a few moments while we keep checking your AWS stream for logs. Amazon&apos;s servers parse logs
-          every 10 minutes, so grab a cup of coffee because this may take some time!
+          {translate(
+            "Hang out for a few moments while we keep checking your AWS stream for logs. Amazon's servers parse logs every 10 minutes, so grab a cup of coffee because this may take some time!",
+          )}
         </p>
 
         <CheckAgain>
           <strong>
-            Checking again in: <Countdown timeInSeconds={120} callback={checkForLogs} paused={pauseCountdown} />
+            {translate('Checking again in:')}{' '}
+            <Countdown timeInSeconds={120} callback={checkForLogs} paused={pauseCountdown} />
           </strong>
 
           <Button type="button" bsStyle="primary" bsSize="sm" onClick={checkForLogs} disabled={logDataProgress.loading}>
@@ -120,8 +123,9 @@ const StepHealthCheck = ({ onChange, onSubmit }: StepHealthCheckProps) => {
 
         <p>
           <em>
-            Do not refresh your browser, we are continually checking for your logs and this page will automatically
-            refresh when your logs are available.
+            {translate(
+              'Do not refresh your browser, we are continually checking for your logs and this page will automatically refresh when your logs are available.',
+            )}
           </em>
         </p>
 
@@ -140,14 +144,20 @@ const StepHealthCheck = ({ onChange, onSubmit }: StepHealthCheckProps) => {
   return (
     <FormWrap
       onSubmit={handleSubmit}
-      buttonContent="Review &amp; Finalize"
+      buttonContent={translate('Review & Finalize')}
       disabled={false}
-      title="Create Kinesis Stream"
-      description={<p>If available, a parsed sample {logTypeLabel} message from the stream will be shown below.</p>}>
+      title={translate('Create Kinesis Stream')}
+      description={
+        <p>
+          {translate('If available, a parsed sample {logType} message from the stream will be shown below.', {
+            logType: logTypeLabel,
+          })}
+        </p>
+      }>
       <Input
         id="awsCloudWatchLog"
         type="textarea"
-        label="Formatted Log Message"
+        label={translate('Formatted Log Message')}
         value={logData.message || 'No messages found in stream.'}
         rows={10}
         disabled

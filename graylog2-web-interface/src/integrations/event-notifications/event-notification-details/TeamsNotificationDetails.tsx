@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { ReadOnlyFormGroup } from 'components/common';
 import { Well } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import type { TeamsNotificationSummaryType } from '../types';
 
@@ -34,16 +35,16 @@ const NewExampleWell = styled(Well)(
 
 const TeamsNotificationDetails = ({ notification }: TeamsNotificationSummaryType) => (
   <>
-    <ReadOnlyFormGroup label="Webhook URL" value={notification.config.webhook_url} />
+    <ReadOnlyFormGroup label={translate('Webhook URL')} value={notification.config.webhook_url} />
     <ReadOnlyFormGroup
-      label="Custom Message Template "
+      label={translate('Custom Message Template')}
       value={
         <NewExampleWell bsSize="small">{notification.config.custom_message || <em>Empty body</em>}</NewExampleWell>
       }
     />
-    <ReadOnlyFormGroup label="Message Backlog Limit" value={notification.config.backlog_size} />
-    <ReadOnlyFormGroup label="Icon URL" value={notification.config.icon_url} />
-    <ReadOnlyFormGroup label="Time Zone" value={notification.config.time_zone} />
+    <ReadOnlyFormGroup label={translate('Message Backlog Limit')} value={notification.config.backlog_size} />
+    <ReadOnlyFormGroup label={translate('Icon URL')} value={notification.config.icon_url} />
+    <ReadOnlyFormGroup label={translate('Time Zone')} value={notification.config.time_zone} />
   </>
 );
 

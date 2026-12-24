@@ -24,6 +24,7 @@ import AdditionalFields from 'integrations/aws/common/AdditionalFields';
 import ValidatedInput from 'integrations/aws/common/ValidatedInput';
 import { SectionTitle, SectionNote } from 'integrations/aws/common/sharedStyles';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 const INPUT_PATTERN = 'https://(.*)';
 const INPUT_MESSAGE = "Domain should begin with 'https://'";
@@ -52,16 +53,23 @@ const AWSCustomEndpoints = ({ onChange }: AWSCustomEndpointsProps) => {
   };
 
   return (
-    <AdditionalFields title="Optional AWS VPC Endpoints" visible={isAWSCustomEndpointsVisible} onToggle={handleToggle}>
+    <AdditionalFields
+      title={translate('Optional AWS VPC Endpoints')}
+      visible={isAWSCustomEndpointsVisible}
+      onToggle={handleToggle}>
       <StyledSectionTitle>
-        Overrides the default AWS API endpoint URL that {productName} communicates with.
+        {translate('Overrides the default AWS API endpoint URL that {product} communicates with.', {
+          product: productName,
+        })}
       </StyledSectionTitle>
       <StyledSectionNote>
-        Only specify these if you are using{' '}
-        <ExternalLink href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html">
-          VPC Endpoints
-        </ExternalLink>{' '}
-        for AWS services.
+        {translate('Only specify these if you are using {link} for AWS services.', {
+          link: (
+            <ExternalLink href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html">
+              {translate('VPC Endpoints')}
+            </ExternalLink>
+          ),
+        })}
       </StyledSectionNote>
 
       <ValidatedInput
@@ -69,7 +77,7 @@ const AWSCustomEndpoints = ({ onChange }: AWSCustomEndpointsProps) => {
         type="text"
         fieldData={awsEndpointCloudWatch}
         onChange={onChange}
-        label="CloudWatch API Endpoint Override"
+        label={translate('CloudWatch API Endpoint Override')}
         placeholder={INPUT_PLACEHOLDER}
         pattern={INPUT_PATTERN}
         title={INPUT_MESSAGE}
@@ -80,7 +88,7 @@ const AWSCustomEndpoints = ({ onChange }: AWSCustomEndpointsProps) => {
         type="text"
         fieldData={awsEndpointIAM}
         onChange={onChange}
-        label="IAM API Endpoint Override"
+        label={translate('IAM API Endpoint Override')}
         placeholder={INPUT_PLACEHOLDER}
         pattern={INPUT_PATTERN}
         title={INPUT_MESSAGE}
@@ -91,7 +99,7 @@ const AWSCustomEndpoints = ({ onChange }: AWSCustomEndpointsProps) => {
         type="text"
         fieldData={awsEndpointDynamoDB}
         onChange={onChange}
-        label="DynamoDB API Endpoint Override"
+        label={translate('DynamoDB API Endpoint Override')}
         placeholder={INPUT_PLACEHOLDER}
         pattern={INPUT_PATTERN}
         title={INPUT_MESSAGE}
@@ -102,7 +110,7 @@ const AWSCustomEndpoints = ({ onChange }: AWSCustomEndpointsProps) => {
         type="text"
         fieldData={awsEndpointKinesis}
         onChange={onChange}
-        label="Kinesis API Endpoint Override"
+        label={translate('Kinesis API Endpoint Override')}
         placeholder={INPUT_PLACEHOLDER}
         pattern={INPUT_PATTERN}
         title={INPUT_MESSAGE}

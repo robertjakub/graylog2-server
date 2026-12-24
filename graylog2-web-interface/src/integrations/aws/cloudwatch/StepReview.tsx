@@ -28,6 +28,7 @@ import { ApiRoutes } from 'integrations/aws/common/Routes';
 import { DEFAULT_KINESIS_LOG_TYPE, KINESIS_LOG_TYPES } from 'integrations/aws/common/constants';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
 import Store from 'logic/local-storage/Store';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div`
   border: 1px solid #a6afbd;
@@ -154,7 +155,7 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
   const formError = fetchSubmitStatus.error
     ? {
         full_message: fetchSubmitStatus.error,
-        nice_message: <span>We were unable to save your Input, please try again in a few moments.</span>,
+        nice_message: <span>{translate('We were unable to save your Input, please try again in a few moments.')}</span>,
       }
     : null;
 
@@ -171,80 +172,82 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
   return (
     <FormWrap
       onSubmit={handleSubmit}
-      buttonContent="Complete CloudWatch Setup"
+      buttonContent={translate('Complete CloudWatch Setup')}
       loading={fetchSubmitStatus.loading}
       error={formError}
-      title="Final Review"
-      description="Check out everything below to make sure it's correct, then click the button below to complete your CloudWatch setup!">
+      title={translate('Final Review')}
+      description={translate(
+        'Check out everything below to make sure it’s correct, then click the button below to complete your CloudWatch setup!',
+      )}>
       <Container>
         <Subheader>
           Setting up CloudWatch{' '}
           <small>
-            <EditAnchor onClick={onEditClick('authorize')}>Edit</EditAnchor>
+            <EditAnchor onClick={onEditClick('authorize')}>{translate('Edit')}</EditAnchor>
           </small>
         </Subheader>
         <ReviewItems>
           <li>
-            <strong>Name</strong>
+            <strong>{translate('Name')}</strong>
             <span>{awsCloudWatchName.value}</span>
           </li>
 
           <li>
-            <strong>Authorization Type</strong>
+            <strong>{translate('Authorization Type')}</strong>
             <span>{awsAuthenticationType.value}</span>
           </li>
 
           {awsAccessKey.value && (
             <li>
-              <strong>AWS Key</strong>
+              <strong>{translate('AWS Key')}</strong>
               <span>{awsAccessKey.value}</span>
             </li>
           )}
 
           {awsAssumeRoleARN.value && (
             <li>
-              <strong>AWS Assumed ARN Role</strong>
+              <strong>{translate('AWS Assumed ARN Role')}</strong>
               <span>{awsAssumeRoleARN.value}</span>
             </li>
           )}
 
           {awsExternalId.value && (
             <li>
-              <strong>AWS External ID</strong>
+              <strong>{translate('AWS External ID')}</strong>
               <span>{awsExternalId.value}</span>
             </li>
           )}
 
           {awsEndpointCloudWatch.value && (
             <li>
-              <strong>CloudWatch VPC Endpoint</strong>
+              <strong>{translate('CloudWatch VPC Endpoint')}</strong>
               <span>{awsEndpointCloudWatch.value}</span>
             </li>
           )}
 
           {awsEndpointDynamoDB.value && (
             <li>
-              <strong>DynamoDB VPC Endpoint</strong>
+              <strong>{translate('DynamoDB VPC Endpoint')}</strong>
               <span>{awsEndpointDynamoDB.value}</span>
             </li>
           )}
 
           {awsEndpointIAM.value && (
             <li>
-              <strong>IAM VPC Endpoint</strong>
+              <strong>{translate('IAM VPC Endpoint')}</strong>
               <span>{awsEndpointIAM.value}</span>
             </li>
           )}
 
           {awsEndpointKinesis.value && (
             <li>
-              <strong>Kinesis VPC Endpoint</strong>
+              <strong>{translate('Kinesis VPC Endpoint')}</strong>
               <span>{awsEndpointKinesis.value}</span>
             </li>
           )}
 
           <li>
-            <strong>AWS Region</strong>
+            <strong>{translate('AWS Region')}</strong>
             <span>{awsCloudWatchAwsRegion.value}</span>
           </li>
         </ReviewItems>
@@ -252,21 +255,22 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
         <Subheader>
           Setting up Kinesis{' '}
           <small>
-            <EditAnchor onClick={onEditClick('kinesis-setup')}>Edit</EditAnchor>
+            <EditAnchor onClick={onEditClick('kinesis-setup')}>{translate('Edit')}</EditAnchor>
           </small>
         </Subheader>
         <ReviewItems>
           <li>
-            <strong>Kinesis Stream</strong>
+            <strong>{translate('Kinesis Stream')}</strong>
             <span>{awsCloudWatchKinesisStream.value}</span>
           </li>
           <li>
-            <strong>Kinesis Stream ARN</strong>
+            <strong>{translate('Kinesis Stream ARN')}</strong>
             <span>
               {!awsCloudwatchKinesisStreamArn ? (
                 <ArnErrorMessage>
-                  Error: Failed to get stream ARN. Please ensure the IAM role includes the kinesis:DescribeStream
-                  permission.
+                  {translate(
+                    'Error: Failed to get stream ARN. Please ensure the IAM role includes the kinesis:DescribeStream permission.',
+                  )}
                 </ArnErrorMessage>
               ) : (
                 awsCloudwatchKinesisStreamArn
@@ -275,13 +279,13 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
           </li>
 
           <li>
-            <strong>Global Input</strong>
+            <strong>{translate('Global Input')}</strong>
             <span>
               <Icon name="check" />
             </span>
           </li>
           <li>
-            <strong>Record Batch Size</strong>
+            <strong>{translate('Record Batch Size')}</strong>
             <span>
               {awsCloudWatchBatchSize.value ? (
                 awsCloudWatchBatchSize.value
@@ -291,41 +295,45 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
             </span>
           </li>
           <li>
-            <strong>Enable Throttling</strong>
+            <strong>{translate('Enable Throttling')}</strong>
             <span>
               <StatusIcon active={throttleEnabled} />
             </span>
           </li>
           <li>
-            <strong>Add Flow Log prefix to field names</strong>
+            <strong>{translate('Add Flow Log prefix to field names')}</strong>
             <span>
               <StatusIcon active={addPrefix} />
             </span>
           </li>
           <li>
-            <strong>Store full message</strong>
+            <strong>{translate('Store full message')}</strong>
             <span>
               <StatusIcon active={storeFullMessage} />
             </span>
           </li>
           {overrideSource.value && (
             <li>
-              <strong>Override Source</strong>
+              <strong>{translate('Override Source')}</strong>
               <span>{overrideSource.value}</span>
             </li>
           )}
         </ReviewItems>
 
-        <Subheader>Formatting</Subheader>
+        <Subheader>{translate('Formatting')}</Subheader>
         <ReviewItems>
           <li>
-            <strong>Log Type</strong>
+            <strong>{translate('Log Type')}</strong>
             <span>{KINESIS_LOG_TYPES.find((type) => type.value === awsCloudWatchKinesisInputType.value).label}</span>
           </li>
         </ReviewItems>
         <p>
-          If you need your logs parsed differently check out our{' '}
-          <Link to={Routes.SYSTEM.PIPELINES.RULES}>Pipeline Rule</Link> for additional details and instructions.
+          {translate(
+            'If you need your logs parsed differently check out our {link} for additional details and instructions.',
+            {
+              link: <Link to={Routes.SYSTEM.PIPELINES.RULES}>Pipeline Rule</Link>,
+            },
+          )}
         </p>
 
         <Input

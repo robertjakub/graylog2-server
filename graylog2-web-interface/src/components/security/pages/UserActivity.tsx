@@ -23,6 +23,7 @@ import viewJson from 'components/security/teaser/sample-dashboards/user_activity
 import searchJson from 'components/security/teaser/sample-dashboards/user_activity_search.json';
 import resultJson from 'components/security/teaser/sample-dashboards/user_activity_results.json';
 import type { SearchJson } from 'views/logic/search/Search';
+import { translate } from 'i18n/translate';
 
 const hotspots = [
   {
@@ -53,7 +54,7 @@ const hotspots = [
 ];
 
 const UserActivity = () => (
-  <DocumentTitle title="User activity">
+  <DocumentTitle title={translate('User activity')}>
     <TeaserSearch
       viewJson={viewJson}
       searchJson={searchJson as SearchJson}

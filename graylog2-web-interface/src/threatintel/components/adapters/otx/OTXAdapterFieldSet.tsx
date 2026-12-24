@@ -20,6 +20,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import { Input } from 'components/bootstrap';
 import { Select } from 'components/common';
 import type { ValidationState } from 'components/common/types';
+import { translate } from 'i18n/translate';
 
 const OTX_INDICATORS = [
   { label: 'IP Auto-Detect', value: 'IPAutoDetect' },
@@ -61,7 +62,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
     <fieldset>
       <Input
         id="indicator"
-        label="Indicator"
+        label={translate('Indicator')}
         required
         onChange={handleFormEvent}
         help={validationMessage('indicator', 'The OTX indicator type that should be used for lookups.')}
@@ -69,7 +70,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9">
         <Select
-          placeholder="Select indicator"
+          placeholder={translate('Select indicator')}
           clearable={false}
           options={OTX_INDICATORS}
           onChange={handleSelect('indicator')}
@@ -80,7 +81,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="text"
         id="api_key"
         name="api_key"
-        label="OTX API Key"
+        label={translate('OTX API Key')}
         onChange={handleFormEvent}
         help={validationMessage('api_key', 'Your OTX API key.')}
         bsStyle={validationState('api_key')}
@@ -92,7 +93,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="text"
         id="api_url"
         name="api_url"
-        label="OTX API URL"
+        label={translate('OTX API URL')}
         onChange={handleFormEvent}
         help={validationMessage('api_url', 'URL of the OTX API server.')}
         bsStyle={validationState('api_url')}
@@ -104,7 +105,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="text"
         id="http_user_agent"
         name="http_user_agent"
-        label="HTTP User-Agent"
+        label={translate('HTTP User-Agent')}
         required
         onChange={handleFormEvent}
         help={validationMessage('http_user_agent', 'The User-Agent header that should be used for the HTTP request.')}
@@ -117,7 +118,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="number"
         id="http_connect_timeout"
         name="http_connect_timeout"
-        label="HTTP Connect Timeout"
+        label={translate('HTTP Connect Timeout')}
         required
         onChange={handleFormEvent}
         help={validationMessage('http_connect_timeout', 'HTTP connection timeout in milliseconds.')}
@@ -130,7 +131,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="number"
         id="http_write_timeout"
         name="http_write_timeout"
-        label="HTTP Write Timeout"
+        label={translate('HTTP Write Timeout')}
         required
         onChange={handleFormEvent}
         help={validationMessage('http_write_timeout', 'HTTP write timeout in milliseconds.')}
@@ -143,7 +144,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         type="number"
         id="http_read_timeout"
         name="http_read_timeout"
-        label="HTTP Read Timeout"
+        label={translate('HTTP Read Timeout')}
         required
         onChange={handleFormEvent}
         help={validationMessage('http_read_timeout', 'HTTP read timeout in milliseconds.')}

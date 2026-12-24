@@ -17,13 +17,14 @@
 import React from 'react';
 
 import PageHeader from 'components/common/PageHeader';
+import { translate } from 'i18n/translate';
 
 import EmbeddedCloudWatchApp from './EmbeddedCloudWatchApp';
 
 const CloudWatchApp = () => (
   <>
-    <PageHeader title="AWS Integrations">
-      <span>This feature retrieves log messages from various AWS sources.</span>
+    <PageHeader title={translate('AWS Integrations')}>
+      <span>{translate('This feature retrieves log messages from various AWS sources.')}</span>
     </PageHeader>
     <EmbeddedCloudWatchApp />
   </>

@@ -18,15 +18,21 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import DocumentationLink from 'components/support/DocumentationLink';
+import { translate } from 'i18n/translate';
 import DocsHelper from 'util/DocsHelper';
 
 export default function SidebarPermissions() {
   return (
-    <Alert bsStyle="info" title="AWS Policy Permissions">
+    <Alert bsStyle="info" title={translate('AWS Policy Permissions')}>
       <p>
-        Please refer to the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.AWS_KINESIS_CLOUDWATCH_INPUT} text="official documentation" /> for
-        information on required AWS permissions.
+        {translate('Please refer to the {link} for information on required AWS permissions.', {
+          link: (
+            <DocumentationLink
+              page={DocsHelper.PAGES.AWS_KINESIS_CLOUDWATCH_INPUT}
+              text={translate('official documentation')}
+            />
+          ),
+        })}
         <br />
       </p>
     </Alert>

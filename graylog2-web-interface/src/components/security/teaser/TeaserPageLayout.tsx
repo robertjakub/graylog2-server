@@ -21,6 +21,7 @@ import styled, { css } from 'styled-components';
 
 import { Alert, Button } from 'components/bootstrap';
 import { Icon, ConfirmDialog } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledAlert = styled(Alert)`
   padding: ${({ theme }) => theme.spacings.lg};
@@ -98,6 +99,7 @@ const RIGHT_COLUMN_ITEM_LIST = [
 ];
 
 const TeaserPageLayout = ({ children }: PropsWithChildren) => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState(true);
 
   return (
@@ -105,11 +107,11 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
       <StyledAlert bsStyle="info" noIcon>
         <Banner>
           <LeftItems>
-            <BoldText>Security Demo</BoldText>
-            <span>For more information and booking a full demo of the product visit Graylog website.</span>
+            <BoldText>{t('Security Demo')}</BoldText>
+            <span>{t('For more information and booking a full demo of the product visit Graylog website.')}</span>
           </LeftItems>
           <Button bsStyle="primary" role="link" target="_blank" href="https://graylog.org/explore-security/">
-            Graylog Security <Icon name="open_in_new" />
+            {t('Graylog Security')} <Icon name="open_in_new" />
           </Button>
         </Banner>
       </StyledAlert>
@@ -118,17 +120,16 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
       {showModal && (
         <ConfirmDialog
           show
-          title="Security Demo"
+          title={t('Security Demo')}
           onConfirm={() => setShowModal(false)}
           onCancel={() => setShowModal(false)}
           btnConfirmText="Close">
           <Col>
             <h2 className="text-danger">OVERVIEW</h2>
             <p>
-              Graylog Security is designed to revolutionize cybersecurity for IT teams, offering the combined
-              capabilities of SIEM, Security Analytics, Incident Investigation, and Anomaly Detection. By using our
-              platform, you can work more efficiently, tackling critical tasks quicker, and mitigating risk caused by
-              malicious actors and credential-based attacks.
+              {t(
+                'Graylog Security is designed to revolutionize cybersecurity for IT teams, offering the combined capabilities of SIEM, Security Analytics, Incident Investigation, and Anomaly Detection. By using our platform, you can work more efficiently, tackling critical tasks quicker, and mitigating risk caused by malicious actors and credential-based attacks.',
+              )}
             </p>
             <Row $justify="space-between" $fullWidth>
               <Col>

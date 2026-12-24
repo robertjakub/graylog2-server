@@ -14,10 +14,11 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-/* eslint-disable react/no-unescaped-entities */
+ 
 import React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const CITY_FIELDS = `{
     "city": { "geoname_id": 5375480, "names": { "en": "Mountain View" } },
@@ -56,36 +57,41 @@ const ASN_FIELDS = `{
 
 const MaxmindAdapterDocumentation = () => (
   <div>
-    <p>The GeoIP data adapter supports reading MaxMind's GeoIP2 databases.</p>
+    <p>{translate("The GeoIP data adapter supports reading MaxMind's GeoIP2 databases.")}</p>
 
-    <Alert style={{ marginBottom: 10 }} bsStyle="info" title="Limitations">
-      <p>Currently the ASN, city and country databases are supported.</p>
-      <p>For support of additional database types, please visit our support channels.</p>
+    <Alert style={{ marginBottom: 10 }} bsStyle="info" title={translate('Limitations')}>
+      <p>{translate('Currently the ASN, city and country databases are supported.')}</p>
+      <p>{translate('For support of additional database types, please visit our support channels.')}</p>
     </Alert>
 
     <hr />
 
-    <h3 style={{ marginBottom: 10 }}>ASN database fields</h3>
+    <h3 style={{ marginBottom: 10 }}>{translate('ASN database fields')}</h3>
 
     <pre>{ASN_FIELDS}</pre>
 
-    <h3 style={{ marginBottom: 10 }}>Country database fields</h3>
+    <h3 style={{ marginBottom: 10 }}>{translate('Country database fields')}</h3>
 
     <pre>{COUNTRY_FIELDS}</pre>
 
-    <h3 style={{ marginBottom: 10 }}>City database fields</h3>
+    <h3 style={{ marginBottom: 10 }}>{translate('City database fields')}</h3>
 
     <p>
-      In addition to the fields provided by the country database, the city database also includes the following fields:
+      {translate(
+        'In addition to the fields provided by the country database, the city database also includes the following fields:',
+      )}
     </p>
 
     <pre>{CITY_FIELDS}</pre>
 
     <p>
-      For a complete documentation of the fields, please see MaxMind's{' '}
-      <a href="http://maxmind.github.io/GeoIP2-java/" target="_blank" rel="noopener noreferrer">
-        developer documentation
-      </a>
+      {translate("For a complete documentation of the fields, please see MaxMind's {link}.", {
+        link: (
+          <a href="http://maxmind.github.io/GeoIP2-java/" target="_blank" rel="noopener noreferrer">
+            {translate('developer documentation')}
+          </a>
+        ),
+      })}
     </p>
   </div>
 );

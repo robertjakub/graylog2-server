@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type ARNProps = {
   awsARN?: {
@@ -43,8 +44,8 @@ const ARN = ({
       type="text"
       value={awsARN.value}
       onChange={onChange}
-      label="AWS Assume Role (ARN)"
-      help="Amazon Resource Name with required cross account permission"
+      label={translate('AWS Assume Role (ARN)')}
+      help={translate('Amazon Resource Name with required cross account permission')}
       placeholder="arn:aws:sts::123456789012:assumed-role/some-role"
       maxLength={2048}
     />
@@ -54,8 +55,10 @@ const ARN = ({
       name="awsExternalId"
       value={awsExternalId.value}
       onChange={onChange}
-      label="AWS External ID (optional)"
-      help="An external ID added to the AssumeRole request to prevent the confused deputy problem. Required only if your role trust policy enforces it."
+      label={translate('AWS External ID (optional)')}
+      help={translate(
+        'An external ID added to the AssumeRole request to prevent the confused deputy problem. Required only if your role trust policy enforces it.',
+      )}
     />
   </>
 );

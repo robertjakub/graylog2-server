@@ -21,6 +21,7 @@ import { AWSCloudTrail } from '@graylog/server-api';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import formValidation from 'integrations/aws/utils/formValidation';
 import { validateExternalIdRequiresArn } from 'integrations/aws/utils/awsValidation';
+import { translate } from 'i18n/translate';
 
 import type { ErrorMessageType, HandleFieldUpdateType, HandleSubmitType } from './types';
 
@@ -108,7 +109,7 @@ const StepAuthorize = ({ onSubmit, onChange }: StepAuthorizeProps) => {
   return (
     <FormWrap
       onSubmit={handleSubmit}
-      buttonContent="Verify Connection &amp; Proceed"
+      buttonContent={translate('Verify Connection & Proceed')}
       disabled={isFormValid}
       loading={loading}
       title=""
@@ -120,10 +121,10 @@ const StepAuthorize = ({ onSubmit, onChange }: StepAuthorizeProps) => {
         type="text"
         fieldData={formData.awsCloudTrailName}
         onChange={onChange}
-        placeholder="Input Name"
-        label="Input Name"
+        placeholder={translate('Input Name')}
+        label={translate('Input Name')}
         autoComplete="off"
-        help="Select a name of your new input that describes it."
+        help={translate('Select a name of your new input that describes it.')}
         defaultValue={awsSecretKey?.value}
         required
       />
@@ -134,22 +135,22 @@ const StepAuthorize = ({ onSubmit, onChange }: StepAuthorizeProps) => {
         id="awsCloudTrailSqsRegion"
         onChange={onChange}
         fieldData={formData.awsCloudTrailSqsRegion}
-        help="AWS region where the SQS queue is located."
+        help={translate('AWS region where the SQS queue is located.')}
         options={regions}
-        placeholder="Choose SQS region"
+        placeholder={translate('Choose SQS region')}
         required
-        label="AWS SQS Region"
+        label={translate('AWS SQS Region')}
       />
 
       <ValidatedSelect
         id="awsCloudTrailS3Region"
         onChange={onChange}
         fieldData={formData.awsCloudTrailS3Region}
-        help="AWS region where the S3 bucket is located."
+        help={translate('AWS region where the S3 bucket is located.')}
         options={regions}
-        placeholder="Choose S3 region"
+        placeholder={translate('Choose S3 region')}
         required
-        label="AWS S3 Region"
+        label={translate('AWS S3 Region')}
       />
 
       <ValidatedInput
@@ -158,8 +159,8 @@ const StepAuthorize = ({ onSubmit, onChange }: StepAuthorizeProps) => {
         type="text"
         onChange={onChange}
         fieldData={formData.awsCloudTrailSqsQueueName}
-        help="SQS queue name created by the CloudTrail Subscriber"
-        label="SQS Queue Name"
+        help={translate('SQS queue name created by the CloudTrail Subscriber')}
+        label={translate('SQS Queue Name')}
         required
       />
     </FormWrap>

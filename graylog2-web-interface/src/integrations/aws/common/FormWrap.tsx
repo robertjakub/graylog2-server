@@ -18,6 +18,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import { Alert, Button } from 'components/bootstrap';
 import Collapsible from 'components/common/Collapsible';
+import { translate } from 'i18n/translate';
 
 type ErrorMessageProps = {
   fullMessage: string;
@@ -43,8 +44,8 @@ export const ErrorMessage = ({ fullMessage, niceMessage = null }: ErrorMessagePr
   <Alert bsStyle="danger">
     {niceMessage || fullMessage}
     {niceMessage && (
-      <Collapsible label="More Info">
-        <strong>Additional Information: </strong>
+      <Collapsible label={translate('More Info')}>
+        <strong>{translate('Additional Information:')} </strong>
         {fullMessage}
       </Collapsible>
     )}
@@ -52,7 +53,7 @@ export const ErrorMessage = ({ fullMessage, niceMessage = null }: ErrorMessagePr
 );
 
 const FormWrap = ({
-  buttonContent = 'Submit',
+  buttonContent,
   children,
   className = undefined,
   disabled = false,
@@ -87,7 +88,7 @@ const FormWrap = ({
       {children}
 
       <Button type="button" onClick={disabledButton ? null : onSubmit} bsStyle="primary" disabled={disabledButton}>
-        {loading ? 'Loading...' : buttonContent}
+        {loading ? translate('Loading...') : (buttonContent ?? translate('Submit'))}
       </Button>
     </form>
   );

@@ -22,6 +22,7 @@ import AdditionalFields from 'integrations/aws/common/AdditionalFields';
 import ValidatedSelect from 'integrations/aws/common/ValidatedSelect';
 import { KINESIS_LOG_TYPES } from 'integrations/aws/common/constants';
 import FormDataContext from 'integrations/contexts/FormDataContext';
+import { translate } from 'i18n/translate';
 
 const StyledFormWrap = styled(FormWrap)`
   padding-top: 25px;
@@ -36,11 +37,11 @@ const SkipHealthCheck = ({ onChange, onSubmit }: SkipHealthCheckProps) => {
   const { formData } = useContext(FormDataContext);
 
   return (
-    <AdditionalFields title="Skip Health Check">
+    <AdditionalFields title={translate('Skip Health Check')}>
       <StyledFormWrap
         onSubmit={onSubmit}
-        buttonContent="Confirm"
-        title="Choose Log Type &amp; Skip Health Check"
+        buttonContent={translate('Confirm')}
+        title={translate('Choose Log Type & Skip Health Check')}
         disabled={!(formData.awsCloudWatchKinesisInputType && formData.awsCloudWatchKinesisInputType.value)}
         description={
           <p>
@@ -53,9 +54,9 @@ const SkipHealthCheck = ({ onChange, onSubmit }: SkipHealthCheckProps) => {
           id="awsCloudWatchKinesisInputType"
           fieldData={formData.awsCloudWatchKinesisInputType}
           onChange={onChange}
-          label="Choose AWS Input Type"
+          label={translate('Choose AWS Input Type')}
           options={KINESIS_LOG_TYPES}
-          placeholder="Choose Log Type"
+          placeholder={translate('Choose Log Type')}
           required
         />
       </StyledFormWrap>

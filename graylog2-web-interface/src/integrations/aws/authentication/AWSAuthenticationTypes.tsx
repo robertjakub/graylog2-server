@@ -22,6 +22,7 @@ import Select from 'components/common/Select';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { AWS_AUTH_TYPES } from 'integrations/aws/common/constants';
 import AppConfig from 'util/AppConfig';
+import { translate } from 'i18n/translate';
 
 import KeySecret from './KeySecret';
 import Automatic from './Automatic';
@@ -82,7 +83,7 @@ const AWSAuthenticationTypes = ({ onChange, requireCredentials = true }: AWSAuth
         <KeySecret awsKey={awsAccessKey} awsSecret={awsSecretKey} onChange={onChange} required={requireCredentials} />
       ) : (
         <>
-          <Input id="awsAuthType" label="AWS Authentication Type">
+          <Input id="awsAuthType" label={translate('AWS Authentication Type')}>
             <Select
               inputId="awsAuthType"
               name="awsAuthType"

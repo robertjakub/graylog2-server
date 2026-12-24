@@ -17,6 +17,7 @@
 import React from 'react';
 
 import CommonNotificationSummary from 'components/event-notifications/event-notification-types/CommonNotificationSummary';
+import { translate } from 'i18n/translate';
 
 import type { TeamsNotificationSummaryType } from '../types';
 
@@ -24,28 +25,28 @@ function TeamsNotificationSummary({ notification, ...restProps }: TeamsNotificat
   return (
     <CommonNotificationSummary {...restProps} notification={notification}>
       <tr>
-        <td>Color</td>
+        <td>{translate('Color')}</td>
         <td>{notification?.config?.color}</td>
       </tr>
       <tr>
-        <td>Webhook URL</td>
+        <td>{translate('Webhook URL')}</td>
         <td>{notification.config.webhook_url}</td>
       </tr>
 
       <tr>
-        <td>Custom Message</td>
+        <td>{translate('Custom Message')}</td>
         <td>{notification.config.custom_message}</td>
       </tr>
       <tr>
-        <td>Time Zone</td>
+        <td>{translate('Time Zone')}</td>
         <td>{notification.config.time_zone}</td>
       </tr>
       <tr>
-        <td>Message Backlog Limit</td>
+        <td>{translate('Message Backlog Limit')}</td>
         <td>{notification.config.backlog_size}</td>
       </tr>
       <tr>
-        <td>Icon URL</td>
+        <td>{translate('Icon URL')}</td>
         <td>{notification.config.icon_url}</td>
       </tr>
     </CommonNotificationSummary>

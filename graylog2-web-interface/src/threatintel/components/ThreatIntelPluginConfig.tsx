@@ -19,6 +19,7 @@ import { useState } from 'react';
 
 import { Button, BootstrapModalForm, Input } from 'components/bootstrap';
 import { IfPermitted } from 'components/common';
+import { translate } from 'i18n/translate';
 import ObjectUtils from 'util/ObjectUtils';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { SystemConfigurationComponentProps } from 'views/types';
@@ -78,36 +79,38 @@ const ThreatIntelPluginConfig = ({ config: initialConfig = defaultConfig, update
 
   return (
     <div>
-      <h3>Threat Intelligence Lookup Configuration</h3>
+      <h3>{translate('Threat Intelligence Lookup Configuration')}</h3>
 
-      <p>Configuration for threat intelligence lookup plugin.</p>
+      <p>{translate('Configuration for threat intelligence lookup plugin.')}</p>
 
       <dl className="deflist">
-        <dt>Tor exit nodes:</dt>
-        <dd>{config.tor_enabled === true ? 'Enabled' : 'Disabled'}</dd>
+        <dt>{translate('Tor exit nodes:')}</dt>
+        <dd>{config.tor_enabled === true ? translate('Enabled') : translate('Disabled')}</dd>
 
-        <dt>Spamhaus:</dt>
-        <dd>{config.spamhaus_enabled === true ? 'Enabled' : 'Disabled'}</dd>
+        <dt>{translate('Spamhaus:')}</dt>
+        <dd>{config.spamhaus_enabled === true ? translate('Enabled') : translate('Disabled')}</dd>
       </dl>
 
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={_openModal}>
-          Edit configuration
+          {translate('Edit configuration')}
         </Button>
       </IfPermitted>
 
       <BootstrapModalForm
         show={showModal}
-        title="Update Threat Intelligence plugin Configuration"
+        title={translate('Update Threat Intelligence plugin Configuration')}
         onSubmitForm={_saveConfig}
         onCancel={_resetConfig}
-        submitButtonText="Update configuration">
+        submitButtonText={translate('Update configuration')}>
         <fieldset>
           <Input
             type="checkbox"
             id="tor-checkbox"
-            label="Allow Tor exit node lookups?"
-            help="Enable to include Tor exit node lookup in global pipeline function, disabling also stops refreshing the data."
+            label={translate('Allow Tor exit node lookups?')}
+            help={translate(
+              'Enable to include Tor exit node lookup in global pipeline function, disabling also stops refreshing the data.',
+            )}
             name="tor_enabled"
             checked={config.tor_enabled}
             onChange={_onCheckboxClick}
@@ -116,8 +119,8 @@ const ThreatIntelPluginConfig = ({ config: initialConfig = defaultConfig, update
           <Input
             type="checkbox"
             id="spamhaus-checkbox"
-            label="Allow Spamhaus DROP/EDROP lookups?"
-            help="Enable to include Spamhaus lookup in global pipeline function, disabling also stops refreshing the data."
+            label={translate('Allow Spamhaus DROP/EDROP lookups?')}
+            help={translate('Enable to include Spamhaus lookup in global pipeline function, disabling also stops refreshing the data.')}
             name="spamhaus_enabled"
             checked={config.spamhaus_enabled}
             onChange={_onCheckboxClick}

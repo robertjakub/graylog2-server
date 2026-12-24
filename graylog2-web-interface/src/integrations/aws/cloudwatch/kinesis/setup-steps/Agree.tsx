@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 type AgreeProps = {
   groupName: string;
   streamName: string;
@@ -24,20 +26,23 @@ type AgreeProps = {
 const Agree = ({ groupName, streamName }: AgreeProps) => (
   <>
     <p>
-      This auto setup will create the following AWS resources. Click below to acknowledge that you understand that these
-      resources will be created and that you are solely responsible for any associated AWS fees incurred from them. Note
-      that all resources must be manually deleted by you if they are not needed.
+      {translate(
+        'This auto setup will create the following AWS resources. Click below to acknowledge that you understand that these resources will be created and that you are solely responsible for any associated AWS fees incurred from them. Note that all resources must be manually deleted by you if they are not needed.',
+      )}
     </p>
 
     <ol>
+      <li>{translate('Create a Kinesis stream with {n} shard.', { n: 1 })}</li>
       <li>
-        Create a Kinesis stream with <strong>1</strong> shard.
+        {translate(
+          'Create an IAM Role and Policy to allow the specified CloudWatch group {group} to publish log messages to the Kinesis stream {stream}',
+          {
+            group: <strong>{groupName}</strong>,
+            stream: <strong>{streamName}</strong>,
+          },
+        )}
       </li>
-      <li>
-        Create an IAM Role and Policy to allow the specified CloudWatch group <strong>{groupName}</strong> to publish
-        log messages to the Kinesis stream <strong>{streamName}</strong>
-      </li>
-      <li>Create a CloudWatch Subscription, which publishes log messages to the Kinesis stream.</li>
+      <li>{translate('Create a CloudWatch Subscription, which publishes log messages to the Kinesis stream.')}</li>
     </ol>
   </>
 );

@@ -21,6 +21,7 @@ import ObjectUtils from 'util/ObjectUtils';
 import { Input } from 'components/bootstrap';
 import { Select, TimeUnitInput } from 'components/common';
 import type { ValidationState } from 'components/common/types';
+import useTranslation from 'i18n/useTranslation';
 
 export type Config = {
   path: string;
@@ -43,6 +44,7 @@ const MaxmindAdapterFieldSet = ({
   validationState,
   validationMessage,
 }: MaxmindAdapterFieldSetProps) => {
+  const { t } = useTranslation();
   const isCloud = AppConfig.isCloud();
 
   const pathsForCloud = {
@@ -97,7 +99,7 @@ const MaxmindAdapterFieldSet = ({
           type="text"
           id="path"
           name="path"
-          label="File path"
+          label={t('File path')}
           autoFocus
           required
           onChange={handleFormEvent}
@@ -110,14 +112,14 @@ const MaxmindAdapterFieldSet = ({
       )}
       <Input
         id="database-type-select"
-        label="Database type"
+        label={t('Database type')}
         required
         autoFocus
-        help="Select the type of the database file"
+        help={t('Select the type of the database file')}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9">
         <Select
-          placeholder="Select the type of database file"
+          placeholder={t('Select the type of database file')}
           clearable={false}
           options={databaseTypes}
           onChange={onDbTypeSelect}
@@ -125,8 +127,8 @@ const MaxmindAdapterFieldSet = ({
         />
       </Input>
       <TimeUnitInput
-        label="Refresh file"
-        help="If enabled, the database file is checked for modifications and refreshed when it changed on disk."
+        label={t('Refresh file')}
+        help={t('If enabled, the database file is checked for modifications and refreshed when it changed on disk.')}
         update={updateCheckInterval}
         value={config.check_interval}
         unit={config.check_interval_unit || 'MINUTES'}

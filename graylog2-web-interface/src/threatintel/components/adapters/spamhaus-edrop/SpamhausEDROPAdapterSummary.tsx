@@ -16,9 +16,11 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 const SpamhausEDROPAdapterSummary = (): React.ReactElement => (
   <dl>
-    <i>No configuration required.</i>
+    <i>{translate('No configuration required.')}</i>
   </dl>
 );
 

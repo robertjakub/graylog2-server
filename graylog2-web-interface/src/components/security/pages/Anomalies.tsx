@@ -23,6 +23,7 @@ import viewJson from 'components/security/teaser/sample-dashboards/anomalies_vie
 import searchJson from 'components/security/teaser/sample-dashboards/anomalies_search.json';
 import resultJson from 'components/security/teaser/sample-dashboards/anomalies_results.json';
 import type { SearchJson } from 'views/logic/search/Search';
+import { translate } from 'i18n/translate';
 
 const hotspots = [
   {
@@ -48,7 +49,7 @@ const hotspots = [
   },
 ];
 const Anomalies = () => (
-  <DocumentTitle title="Anomalies">
+  <DocumentTitle title={translate('Anomalies')}>
     <TeaserSearch
       viewJson={viewJson}
       searchJson={searchJson as SearchJson}

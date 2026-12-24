@@ -27,6 +27,7 @@ import formValidation from 'integrations/aws/utils/formValidation';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { ApiContext } from 'integrations/aws/context/Api';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
+import { translate } from 'i18n/translate';
 
 import SetupModal from './setup-steps/SetupModal';
 
@@ -72,7 +73,7 @@ const KinesisSetup = ({ onChange, onSubmit, toggleSetup = null }: KinesisSetupPr
       full_message: groupNamesStatus.error,
       nice_message: (
         <span>
-          We&apos;re unable to find any groups in your chosen region. Please try selecting a different region.
+          {translate("We're unable to find any groups in your chosen region. Please try selecting a different region.")}
         </span>
       ),
     };
@@ -98,43 +99,49 @@ const KinesisSetup = ({ onChange, onSubmit, toggleSetup = null }: KinesisSetupPr
   return (
     <FormWrap
       onSubmit={handleFormSubmit}
-      buttonContent="Begin Automated Setup"
+      buttonContent={translate('Begin Automated Setup')}
       disabled={
         formValidation.isFormValid(['awsCloudWatchKinesisStream', 'awsCloudWatchAwsGroupName'], formData) ||
         disabledForm
       }
       loading={groupNamesStatus.loading}
       error={formError}
-      title="Set Up Kinesis Automatically"
+      title={translate('Set Up Kinesis Automatically')}
       description="">
       <p>
-        Complete the fields below to start the automated Kinesis setup. This will perform the following operations
-        within your AWS account. See{' '}
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html">
-          Using CloudWatch Logs Subscription Filters
-        </a>{' '}
-        in the AWS documentation for more information.
+        {translate(
+          'Complete the fields below to start the automated Kinesis setup. This will perform the following operations within your AWS account. See {link} in the AWS documentation for more information.',
+          {
+            link: (
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html">
+                {translate('Using CloudWatch Logs Subscription Filters')}
+              </a>
+            ),
+          },
+        )}
       </p>
 
       <ol>
-        <li>Create a new Kinesis stream with the specified name.</li>
-        <li>Create the IAM role/policy needed to subscribe the Kinesis stream to the CloudWatch Log Group.</li>
-        <li>Subscribe the new Kinesis stream to the Log Group.</li>
+        <li>{translate('Create a new Kinesis stream with the specified name.')}</li>
+        <li>
+          {translate('Create the IAM role/policy needed to subscribe the Kinesis stream to the CloudWatch Log Group.')}
+        </li>
+        <li>{translate('Subscribe the new Kinesis stream to the Log Group.')}</li>
       </ol>
 
       <ValidatedInput
         id="awsCloudWatchKinesisStream"
         type="text"
-        label="Kinesis Stream Name"
-        placeholder="Stream Name"
+        label={translate('Kinesis Stream Name')}
+        placeholder={translate('Stream Name')}
         onChange={onChange}
         fieldData={formData.awsCloudWatchKinesisStream}
         disabled={disabledForm}
         pattern="[a-zA-Z0-9_.-]{1,128}$"
-        help="1-128 alphanumeric characters and special characters underscore (_), period (.), and hyphen (-)."
+        help={translate('1-128 alphanumeric characters and special characters underscore (_), period (.), and hyphen (-).')}
         required
       />
 
@@ -142,7 +149,7 @@ const KinesisSetup = ({ onChange, onSubmit, toggleSetup = null }: KinesisSetupPr
         id="awsCloudWatchAwsGroupName"
         fieldData={formData.awsCloudWatchAwsGroupName}
         onChange={onChange}
-        label="CloudWatch Group Name"
+        label={translate('CloudWatch Group Name')}
         options={availableGroups}
         placeholder={groupNamesStatus.loading ? 'Loading...' : 'Choose CloudWatch Group'}
         required
@@ -151,7 +158,7 @@ const KinesisSetup = ({ onChange, onSubmit, toggleSetup = null }: KinesisSetupPr
 
       {toggleSetup && (
         <BackButton onClick={toggleSetup} type="button" disabled={disabledForm}>
-          Back to stream Selection
+          {translate('Back to stream Selection')}
         </BackButton>
       )}
 

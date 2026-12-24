@@ -21,6 +21,7 @@ import { ApiRoutes } from 'integrations/aws/common/Routes';
 import useFetch from 'integrations/hooks/useFetch';
 import FormDataContext from 'integrations/contexts/FormDataContext';
 import { toAWSRequest } from 'integrations/aws/common/formDataAdapter';
+import { translate } from 'i18n/translate';
 
 import KinesisSetupStep from './KinesisSetupStep';
 
@@ -95,9 +96,9 @@ const KinesisSetupSteps = ({ onSuccess, onError }: KinesisSetupStepsProps) => {
 
   return (
     <StepItems>
-      <KinesisSetupStep label="Kinesis Stream" progress={createStreamProgress} />
-      <KinesisSetupStep label="Subscription Policy" progress={createPolicyProgress} />
-      <KinesisSetupStep label="Subscription" progress={createSubsciptionProgress} />
+      <KinesisSetupStep label={translate('Kinesis Stream')} progress={createStreamProgress} />
+      <KinesisSetupStep label={translate('Subscription Policy')} progress={createPolicyProgress} />
+      <KinesisSetupStep label={translate('Subscription')} progress={createSubsciptionProgress} />
     </StepItems>
   );
 };

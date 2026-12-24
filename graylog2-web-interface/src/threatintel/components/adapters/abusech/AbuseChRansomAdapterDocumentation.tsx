@@ -17,11 +17,16 @@
 import React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const AbuseChRansomAdapterDocumentation = (): React.ReactElement => (
   <div>
-    <Alert style={{ marginBottom: 10 }} bsStyle="warning" title="Deprecation Warning">
-      <p>The abuse.ch Ransomware Tracker was shut down on 2019-12-08. This Data Adapter should not be used.</p>
+    <Alert style={{ marginBottom: 10 }} bsStyle="warning" title={translate('Deprecation Warning')}>
+      <p>
+        {translate(
+          'The abuse.ch Ransomware Tracker was shut down on 2019-12-08. This Data Adapter should not be used.',
+        )}
+      </p>
     </Alert>
   </div>
 );

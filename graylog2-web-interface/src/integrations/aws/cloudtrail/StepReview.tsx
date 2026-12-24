@@ -21,6 +21,7 @@ import FormDataContext from 'integrations/contexts/FormDataContext';
 import useFetch from 'integrations/hooks/useFetch';
 import { StatusIcon } from 'components/common';
 import Store from 'logic/local-storage/Store';
+import { translate } from 'i18n/translate';
 
 import { ApiRoutes } from './common/Routes';
 import { toAWSCloudTrailInputCreateRequest } from './common/formDataAdapter';
@@ -91,7 +92,7 @@ const StepReview = ({ onSubmit, externalInputSubmit = false }: Props) => {
   const formError = saveInput.error
     ? {
         full_message: saveInput.error,
-        nice_message: <span>We were unable to save your Input, please try again in a few moments.</span>,
+        nice_message: <span>{translate('We were unable to save your Input, please try again in a few moments.')}</span>,
       }
     : null;
 
@@ -108,57 +109,59 @@ const StepReview = ({ onSubmit, externalInputSubmit = false }: Props) => {
   return (
     <FormWrap
       onSubmit={handleSubmit}
-      buttonContent="Save and Start Input"
+      buttonContent={translate('Save and Start Input')}
       loading={saveInput.loading}
       error={formError}
-      description="Check out everything below to make sure it's correct, then click the button below to complete your AWS CloudTrail setup!">
+      description={translate(
+        'Check out everything below to make sure it’s correct, then click the button below to complete your AWS CloudTrail setup!',
+      )}>
       <Container>
-        <Subheader>Input Configuration</Subheader>
+        <Subheader>{translate('Input Configuration')}</Subheader>
         <ReviewItems>
           <li>
-            <strong>Name </strong>
+            <strong>{translate('Name')}</strong>
             <span>{formData.awsCloudTrailName.value}</span>
           </li>
           {formData.awsAccessKey?.value && (
             <li>
-              <strong>AWS Access Key </strong>
+              <strong>{translate('AWS Access Key')}</strong>
               <span>{formData.awsAccessKey?.value}</span>
             </li>
           )}
           <li>
-            <strong>SQS Region </strong>
+            <strong>{translate('SQS Region')}</strong>
             <span>{formData.awsCloudTrailSqsRegion.value}</span>
           </li>
           <li>
-            <strong>S3 Region </strong>
+            <strong>{translate('S3 Region')}</strong>
             <span>{formData.awsCloudTrailS3Region.value}</span>
           </li>
           {formData.awsAssumeRoleARN?.value && (
             <li>
-              <strong>AWS Assume Role (ARN) </strong>
+              <strong>{translate('AWS Assume Role (ARN)')}</strong>
               <span>{formData.awsAssumeRoleARN?.value}</span>
             </li>
           )}
           {formData.awsExternalId?.value && (
             <li>
-              <strong>AWS External ID </strong>
+              <strong>{translate('AWS External ID')}</strong>
               <span>{formData.awsExternalId?.value}</span>
             </li>
           )}
           <li>
-            <strong>AWS SQS Queue name </strong>
+            <strong>{translate('AWS SQS Queue name')}</strong>
             <span>{formData.awsCloudTrailSqsQueueName?.value}</span>
           </li>
           <li>
-            <strong>SQS Message Batch Size </strong>
+            <strong>{translate('SQS Message Batch Size')}</strong>
             <span>{formData.sqsMessageBatchSize?.value}</span>
           </li>
           <li>
-            <strong>Polling Interval </strong>
+            <strong>{translate('Polling Interval')}</strong>
             <span>{formData.pollingInterval.value}</span>
           </li>
           <li>
-            <strong>Enable Throttling</strong>
+            <strong>{translate('Enable Throttling')}</strong>
             <span>
               <StatusIcon active={throttleEnabled} />
             </span>

@@ -19,6 +19,7 @@ import React from 'react';
 import ObjectUtils from 'util/ObjectUtils';
 import { Input } from 'components/bootstrap';
 import { Select, TimeUnitInput } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type AbuseChRansomAdapterFieldSetProps = {
   config: any;
@@ -65,15 +66,15 @@ class AbuseChRansomAdapterFieldSet extends React.Component<
     return (
       <fieldset>
         <Input
-          label="Blocklist type"
+          label={translate('Blocklist type')}
           id="blocklist-type-selector"
           required
           autoFocus
-          help="Select the type of the abuse.ch ransomware blocklist"
+          help={translate('Select the type of the abuse.ch ransomware blocklist')}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9">
           <Select
-            placeholder="Select the type of blocklist"
+            placeholder={translate('Select the type of blocklist')}
             clearable={false}
             options={blocklistTypes}
             onChange={this._onBlocklistTypeSelect}
@@ -81,8 +82,8 @@ class AbuseChRansomAdapterFieldSet extends React.Component<
           />
         </Input>
         <TimeUnitInput
-          label="Refresh blocklist"
-          help="If enabled, the abuse.ch ransomware blocklist is refreshed when it changed."
+          label={translate('Refresh blocklist')}
+          help={translate('If enabled, the abuse.ch ransomware blocklist is refreshed when it changed.')}
           update={this.updateRefreshInterval}
           value={config.refresh_interval}
           unit={config.refresh_interval_unit || 'MINUTES'}

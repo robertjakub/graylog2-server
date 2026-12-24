@@ -20,6 +20,7 @@ import { useFormikContext } from 'formik';
 import { FormikInput, InputOptionalInfo } from 'components/common';
 import GCSSetupInfo from 'components/gcs/GCSSetupInfo';
 import type { GeoIpConfigType } from 'components/maps/configurations/types';
+import { translate } from 'i18n/translate';
 
 const GCSGeoIpFormGroup = () => {
   const { values } = useFormikContext<GeoIpConfigType>();
@@ -33,7 +34,7 @@ const GCSGeoIpFormGroup = () => {
         disabled={!values.enabled}
         label={
           <>
-            Google Cloud Storage Project ID <InputOptionalInfo />
+            {translate('Google Cloud Storage Project ID')} <InputOptionalInfo />
           </>
         }
         name="gcs_project_id"

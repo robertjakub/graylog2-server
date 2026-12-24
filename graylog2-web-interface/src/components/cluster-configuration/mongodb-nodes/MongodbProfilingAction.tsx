@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { ConfirmDialog } from 'components/common';
 import { Alert, Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import useMongodbProfilingToggle from './useMongodbProfilingToggle';
 import buildMongodbProfilingActionView from './buildMongodbProfilingActionView';
@@ -50,6 +51,7 @@ const ActionBlock = styled.div`
 `;
 
 const MongodbProfilingAction = () => {
+  const { t } = useTranslation();
   const [showProfilingDialog, setShowProfilingDialog] = useState(false);
   const { action, state, profilingStatusByLevel, slowMs, isStatusReady, isTogglingProfiling, runToggleAction } =
     useMongodbProfilingToggle();
@@ -92,7 +94,9 @@ const MongodbProfilingAction = () => {
         <AlertContent>
           <MessageBlock>
             <p>
-              MongoDB profiling helps identify slow queries and troubleshoot performance issues across cluster nodes.
+              {t(
+                'MongoDB profiling helps identify slow queries and troubleshoot performance issues across cluster nodes.',
+              )}
             </p>
             <p>{statusSummary}</p>
           </MessageBlock>
@@ -114,13 +118,16 @@ const MongodbProfilingAction = () => {
           show
           title={actionLabel}
           btnConfirmText={actionLabel}
-          submitLoadingText="Enabling profiling..."
+          submitLoadingText={t('Enabling profiling...')}
           isAsyncSubmit
           isSubmitting={isTogglingProfiling}
           onConfirm={onConfirmProfilingAction}
           onCancel={() => setShowProfilingDialog(false)}>
-          Enable <b>Slow Ops</b> profiling ({enableThresholdLabel}) on all MongoDB nodes? It applies immediately without
-          restart, but resets after restart unless configured at startup.
+          {t('Enable')} <b>{t('Slow Ops')}</b>{' '}
+          {t(
+            'profiling ({threshold}) on all MongoDB nodes? It applies immediately without restart, but resets after restart unless configured at startup.',
+            { threshold: enableThresholdLabel },
+          )}
         </ConfirmDialog>
       )}
     </>

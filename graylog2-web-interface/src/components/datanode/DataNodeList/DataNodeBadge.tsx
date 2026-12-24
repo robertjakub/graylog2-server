@@ -21,6 +21,7 @@ import type { DataNodeStatus } from 'preflight/types';
 import { Badge } from 'preflight/components/common';
 import Icon from 'components/common/Icon';
 import Spinner from 'components/common/Spinner';
+import { translate } from 'i18n/translate';
 
 const NodeId = styled(Badge)`
   margin-right: 3px;
@@ -59,7 +60,7 @@ const isConnecting = (status: DataNodeStatus) => status === 'STARTING';
 const ConnectingSpinner = () => <Spinner text="" />;
 
 const DataNodeBadge = ({ nodeId, transportAddress, status }: NodeProps) => (
-  <NodeId color={colorByState(status, transportAddress)} title="Short node id">
+  <NodeId color={colorByState(status, transportAddress)} title={translate('Short node id')}>
     <SecureIcon name={lockIcon(transportAddress)} />
     {nodeId}
     {isConnecting(status) ? (

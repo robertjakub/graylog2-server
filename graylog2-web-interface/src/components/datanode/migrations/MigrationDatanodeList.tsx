@@ -22,6 +22,7 @@ import { Alert, Table } from 'components/bootstrap';
 import { DocumentationLink } from 'components/support';
 import useDataNodes from 'components/datanode/hooks/useDataNodes';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   showProvisioningState?: boolean;
@@ -32,11 +33,12 @@ const StyledIcon = styled(Icon)`
 `;
 
 const MigrationDatanodeList = ({ showProvisioningState = true }: Props) => {
+  const { t } = useTranslation();
   const { data: dataNodes, isLoading } = useDataNodes();
   const productName = useProductName();
 
   if (isLoading) {
-    return <Spinner text="Loading Data Nodes" />;
+    return <Spinner text={t('Loading Data Nodes')} />;
   }
 
   return (
@@ -45,34 +47,38 @@ const MigrationDatanodeList = ({ showProvisioningState = true }: Props) => {
         <>
           <p>
             <StyledIcon name="info" />
-            There are no Data Nodes found.
+            {t('There are no Data Nodes found.')}
           </p>
-          <Alert bsStyle="warning" title="No Data Nodes found">
-            Please start at least a Data Node to continue the migration process. You can find more information on how to
-            start a Data Nodes in our <DocumentationLink page="graylog-data-node" text="documentation" />.
+          <Alert bsStyle="warning" title={t('No Data Nodes found')}>
+            {t(
+              'Please start at least a Data Node to continue the migration process. You can find more information on how to start a Data Nodes in our {link}.',
+              { link: <DocumentationLink page="graylog-data-node" text={t('documentation')} /> },
+            )}
           </Alert>
           <p>
-            <Spinner text="Looking for Data Nodes..." />
+            <Spinner text={t('Looking for Data Nodes...')} />
           </p>
         </>
       ) : (
         <>
           <h4>Data Nodes found: {dataNodes?.list.length}</h4>
           {dataNodes.list.find((datanode) => !datanode.version_compatible) && (
-            <Alert bsStyle="warning" title="Incompatible Data Nodes found">
-              There are Data Nodes running with versions incompatible to your current {productName} version. Please make
-              sure to use the same version for both {productName} and Data Node.
+            <Alert bsStyle="warning" title={t('Incompatible Data Nodes found')}>
+              {t(
+                'There are Data Nodes running with versions incompatible to your current {product} version. Please make sure to use the same version for both {product} and Data Node.',
+                { product: productName },
+              )}
             </Alert>
           )}
           <br />
           <Table bordered condensed>
             <thead>
               <tr>
-                <th>Hostname</th>
-                <th>Transport address</th>
-                <th>Status</th>
-                <th>Certificate valid until</th>
-                <th>Version</th>
+                <th>{t('Hostname')}</th>
+                <th>{t('Transport address')}</th>
+                <th>{t('Status')}</th>
+                <th>{t('Certificate valid until')}</th>
+                <th>{t('Version')}</th>
               </tr>
             </thead>
             <tbody>

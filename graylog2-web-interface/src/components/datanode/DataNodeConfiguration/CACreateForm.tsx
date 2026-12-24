@@ -28,6 +28,7 @@ import { MIGRATION_STATE_QUERY_KEY } from 'components/datanode/hooks/useMigratio
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 type FormValues = {
   organization: string;
@@ -36,6 +37,7 @@ type FormValues = {
 const createCA = (caData: FormValues) => CA.createCA(caData);
 
 const CaCreateForm = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const sendTelemetry = useSendTelemetry('migration');
   const productName = useProductName();
@@ -44,13 +46,13 @@ const CaCreateForm = () => {
     mutationFn: createCA,
 
     onSuccess: () => {
-      UserNotification.success('CA created successfully');
+      UserNotification.success(t('CA created successfully'));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_CA_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MIGRATION_STATE_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`CA creation failed with error: ${error}`);
+      UserNotification.error(t('CA creation failed with error: {error}', { error }));
     },
   });
 
@@ -65,8 +67,10 @@ const CaCreateForm = () => {
   return (
     <div>
       <p>
-        Click on the &ldquo;Create CA&rdquo; button to quickly create a new certificate authority for your {productName}{' '}
-        Data Nodes.
+        {t(
+          'Click on the “Create CA” button to quickly create a new certificate authority for your {product} Data Nodes.',
+          { product: productName },
+        )}
       </p>
       <Formik
         initialValues={{ organization: `${productName} CA` }}
@@ -75,9 +79,9 @@ const CaCreateForm = () => {
           <Form>
             <FormikInput
               id="organization"
-              placeholder="Organization Name"
+              placeholder={t('Organization Name')}
               name="organization"
-              label="Organization Name"
+              label={t('Organization Name')}
               required
             />
             <Button bsStyle="primary" bsSize="small" disabled={isSubmitting || !isValid} type="submit">

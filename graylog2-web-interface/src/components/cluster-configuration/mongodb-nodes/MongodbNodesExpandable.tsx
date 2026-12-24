@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 
 import { IfPermitted, PaginatedEntityTable } from 'components/common';
 import type { FetchOptions } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import useTranslation from 'i18n/useTranslation';
 
 import { createColumnRenderers, DEFAULT_VISIBLE_COLUMNS } from './MongodbNodesColumnConfiguration';
 import type { MongodbNode, MongodbNodesResponse } from './fetchClusterMongodbNodes';
@@ -43,6 +44,7 @@ const MongodbNodesExpandable = ({
   pageSizeLimit = undefined,
   refetchInterval = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [totalMongodbNodes, setTotalMongodbNodes] = useState<number | undefined>(undefined);
   const handleDataLoaded = (data: MongodbNodesResponse) => {
     setTotalMongodbNodes(data.pagination?.total ?? data.list.length);
@@ -62,7 +64,7 @@ const MongodbNodesExpandable = ({
 
   return (
     <ClusterNodesSectionWrapper
-      title="MongoDB Nodes"
+      title={t('MongoDB Nodes')}
       titleCount={totalMongodbNodes}
       onTitleCountClick={onSelectNodeType ?? null}
       collapsible={collapsible}>

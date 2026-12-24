@@ -17,6 +17,7 @@
 import React from 'react';
 
 import NumberUtils from 'util/NumberUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import { buildRatioIndicator } from './RatioIndicator';
 import { MetricPlaceholder, MetricsColumn, MetricsRow, SecondaryText } from './NodeMetricsLayout';
@@ -34,6 +35,7 @@ const CpuMetricsCell = ({
   warningThreshold = Number.NaN,
   dangerThreshold = Number.NaN,
 }: Props) => {
+  const { t } = useTranslation();
   if (cpuPercent == null && loadAverage == null) {
     return <MetricPlaceholder />;
   }
@@ -47,7 +49,7 @@ const CpuMetricsCell = ({
       )}
       {loadLabel && (
         <MetricsRow>
-          <span>Load (1m)</span>
+          <span>{t('Load (1m)')}</span>
           <SecondaryText>
             <span>{loadLabel}</span>
           </SecondaryText>

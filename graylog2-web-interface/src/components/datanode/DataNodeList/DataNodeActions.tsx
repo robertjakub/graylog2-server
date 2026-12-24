@@ -24,6 +24,7 @@ import type { DataNode } from 'components/datanode/Types';
 import { MoreActions } from 'components/common/EntityDataTable';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import sleep from 'logic/sleep';
+import useTranslation from 'i18n/useTranslation';
 
 import DataNodeLogsDialog from './DataNodeLogsDialog';
 
@@ -68,6 +69,7 @@ const DIALOG_TEXT = {
 };
 
 const DataNodeActions = ({ dataNode, refetch = undefined, displayAs = 'dropdown' }: Props) => {
+  const { t } = useTranslation();
   const [showLogsDialog, setShowLogsDialog] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [dialogType, setDialogType] = useState(null);
@@ -156,18 +158,18 @@ const DataNodeActions = ({ dataNode, refetch = undefined, displayAs = 'dropdown'
     <IfPermitted permissions="datanode:start">
       {displayAs === 'dropdown' && (
         <MoreActions>
-          <MenuItem onSelect={() => renewDatanodeCertificate(dataNode.node_id)}>Renew certificate</MenuItem>
-          {!isDatanodeRunning && <MenuItem onSelect={handleStartDatanode}>Start</MenuItem>}
-          {isDatanodeRunning && <MenuItem onSelect={() => handleAction(DIALOG_TYPES.STOP)}>Stop</MenuItem>}
-          {isDatanodeRemoved && <MenuItem onSelect={() => handleAction(DIALOG_TYPES.REJOIN)}>Rejoin</MenuItem>}
+          <MenuItem onSelect={() => renewDatanodeCertificate(dataNode.node_id)}>{t('Renew certificate')}</MenuItem>
+          {!isDatanodeRunning && <MenuItem onSelect={handleStartDatanode}>{t('Start')}</MenuItem>}
+          {isDatanodeRunning && <MenuItem onSelect={() => handleAction(DIALOG_TYPES.STOP)}>{t('Stop')}</MenuItem>}
+          {isDatanodeRemoved && <MenuItem onSelect={() => handleAction(DIALOG_TYPES.REJOIN)}>{t('Rejoin')}</MenuItem>}
           {(!isDatanodeRemoved || isRemovingDatanode) && (
-            <MenuItem onSelect={() => handleAction(DIALOG_TYPES.REMOVE)}>Remove</MenuItem>
+            <MenuItem onSelect={() => handleAction(DIALOG_TYPES.REMOVE)}>{t('Remove')}</MenuItem>
           )}
           <MenuItem
             onSelect={() => {
               setShowLogsDialog(true);
             }}>
-            Show logs
+            {t('Show logs')}
           </MenuItem>
         </MoreActions>
       )}
@@ -175,7 +177,7 @@ const DataNodeActions = ({ dataNode, refetch = undefined, displayAs = 'dropdown'
         <>
           {!isDatanodeRunning && (
             <ActionButton onClick={handleStartDatanode} bsSize="small">
-              Start
+              {t('Start')}
             </ActionButton>
           )}
           {isDatanodeRunning && (
@@ -198,7 +200,7 @@ const DataNodeActions = ({ dataNode, refetch = undefined, displayAs = 'dropdown'
               setShowLogsDialog(true);
             }}
             bsSize="small">
-            Show logs
+            {t('Show logs')}
           </ActionButton>
         </>
       )}

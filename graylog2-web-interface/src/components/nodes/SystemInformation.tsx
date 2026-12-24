@@ -19,6 +19,7 @@ import moment from 'moment';
 import styled from 'styled-components';
 
 import { Timestamp } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const _getInitialState = () => ({ time: moment() });
 
@@ -82,22 +83,22 @@ class SystemInformation extends React.Component<
         </span>
       );
     } else {
-      jvmInformationText = <span>JMV information for this node is unavailable.</span>;
+      jvmInformationText = <span>{translate('JMV information for this node is unavailable.')}</span>;
     }
 
     return (
       <StyledDl>
-        <dt>Hostname:</dt>
+        <dt>{translate('Hostname:')}</dt>
         <dd>{hostname}</dd>
-        <dt>Node ID:</dt>
+        <dt>{translate('Node ID:')}</dt>
         <dd>{node.node_id}</dd>
-        <dt>Version:</dt>
+        <dt>{translate('Version:')}</dt>
         <dd>
           {version}, codename <em>{codename}</em>
         </dd>
         <dt>JVM:</dt>
         <dd>{jvmInformationText}</dd>
-        <dt>Time:</dt>
+        <dt>{translate('Time:')}</dt>
         <dd>
           <Timestamp dateTime={time} format="withTz" tz={timezone} />
         </dd>

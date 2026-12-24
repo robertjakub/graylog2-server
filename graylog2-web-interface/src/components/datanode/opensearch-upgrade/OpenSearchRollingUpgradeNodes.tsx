@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Alert, Col, Label, Row } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import type { OpenSearchVersionNode } from './hooks/useOpenSearchClusterStats';
 import OpenSearchRollingUpgradeNodeTable from './OpenSearchRollingUpgradeNodeTable';
@@ -95,10 +96,11 @@ const STATE_STYLE: Record<RollingRestartState, 'default' | 'info' | 'success' | 
 };
 
 const OpenSearchRollingUpgradeNodes = ({ job, versionNodes }: Props) => {
+  const { t } = useTranslation();
   const data = job?.data;
 
   if (!data) {
-    return <Alert bsStyle="info">No OpenSearch rolling upgrade has been started yet.</Alert>;
+    return <Alert bsStyle="info">{t('No OpenSearch rolling upgrade has been started yet.')}</Alert>;
   }
 
   const versionNodeById = new Map(versionNodes.map((versionNode) => [versionNode.node_id, versionNode]));

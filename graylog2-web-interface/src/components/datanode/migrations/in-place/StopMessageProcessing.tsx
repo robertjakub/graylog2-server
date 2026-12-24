@@ -20,19 +20,21 @@ import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/co
 import type { MigrationStepComponentProps } from 'components/datanode/Types';
 import { Alert } from 'components/bootstrap';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const StopMessageProcessing = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
     <>
       <p>{productName} processing is stopped.</p>
-      <Alert bsStyle="warning" title="Stop OpenSearch">
-        <p>Please stop your OpenSearch cluster before proceeding.</p>
+      <Alert bsStyle="warning" title={t('Stop OpenSearch')}>
+        <p>{t('Please stop your OpenSearch cluster before proceeding.')}</p>
         <p>
-          If you are migrating existing OpenSearch data by pointing the data node to its data directory, make sure to
-          change the owner of the data directory to the user running the data node (usually graylog-datanode) and reset
-          the correct permissions, e.g. by running
+          {t(
+            'If you are migrating existing OpenSearch data by pointing the data node to its data directory, make sure to change the owner of the data directory to the user running the data node (usually graylog-datanode) and reset the correct permissions, e.g. by running',
+          )}
         </p>
         <p>
           <code>sudo chown -R graylog-datanode:graylog-datanode &lt;your_data_directory&gt;</code>

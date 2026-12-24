@@ -24,6 +24,7 @@ import useIncompatibleIndices from 'components/indices/hooks/useIncompatibleIndi
 import IncompatibleIndicesTable from 'components/indices/incompatible-indices/IncompatibleIndicesTable';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import ForceStartConfirmDialog from './ForceStartConfirmDialog';
 import StartUpgradeConfirmDialog from './StartUpgradeConfirmDialog';
@@ -74,13 +75,18 @@ const TELEMETRY_DEFAULTS = { app_pathname: 'datanode' } as const;
 
 const IncompatibleIndicesInfo = () => (
   <HelpText>
-    <HelpTextHeading>Before upgrading</HelpTextHeading>
+    <HelpTextHeading>{translate('Before upgrading')}</HelpTextHeading>
     <HelpTextList>
       <li>
-        OpenSearch 3 cannot read indices created with versions earlier than OpenSearch 2. If these indices remain during
-        the upgrade, their data will become unavailable.
+        {translate(
+          'OpenSearch 3 cannot read indices created with versions earlier than OpenSearch 2. If these indices remain during the upgrade, their data will become unavailable.',
+        )}
       </li>
-      <li>Use the table below to reindex system indices and archive or delete data indices before continuing.</li>
+      <li>
+        {translate(
+          'Use the table below to reindex system indices and archive or delete data indices before continuing.',
+        )}
+      </li>
     </HelpTextList>
   </HelpText>
 );
@@ -89,21 +95,25 @@ const UpgradeProcessInfo = ({ isRollingUpgrade }: { isRollingUpgrade: boolean })
   <Row>
     <Col xs={12}>
       <HelpText>
-        <HelpTextHeading>Upgrade process</HelpTextHeading>
+        <HelpTextHeading>{translate('Upgrade process')}</HelpTextHeading>
         <HelpTextList>
-          <li>Each Data Node automatically upgrades its embedded OpenSearch to the target version.</li>
+          <li>{translate('Each Data Node automatically upgrades its embedded OpenSearch to the target version.')}</li>
           {isRollingUpgrade ? (
             <>
-              <li>Data Nodes restart one at a time to minimize the impact.</li>
-              <li>Search functionality may be impaired while Data Nodes restart.</li>
+              <li>{translate('Data Nodes restart one at a time to minimize the impact.')}</li>
+              <li>{translate('Search functionality may be impaired while Data Nodes restart.')}</li>
             </>
           ) : (
             <>
-              <li>All Data Nodes must restart for the upgrade to take effect.</li>
-              <li>Search and indexing are unavailable while Data Nodes restart.</li>
+              <li>{translate('All Data Nodes must restart for the upgrade to take effect.')}</li>
+              <li>{translate('Search and indexing are unavailable while Data Nodes restart.')}</li>
             </>
           )}
-          <li>Back up MongoDB, Data Node, and Data Lake storage before upgrading to ensure a smooth rollback path.</li>
+          <li>
+            {translate(
+              'Back up MongoDB, Data Node, and Data Lake storage before upgrading to ensure a smooth rollback path.',
+            )}
+          </li>
         </HelpTextList>
       </HelpText>
     </Col>
@@ -195,7 +205,7 @@ const OpenSearchUpgradeSection = () => {
   if (openSearchStatus === 'unconfirmed') {
     return (
       <Section>
-        <Title order={1}>Upgrade Data Nodes&apos; embedded OpenSearch</Title>
+        <Title order={1}>{translate("Upgrade Data Nodes' embedded OpenSearch")}</Title>
         <OpenSearchUpgradeInfo
           currentVersion={currentVersion}
           targetVersion={targetVersion}
@@ -204,9 +214,10 @@ const OpenSearchUpgradeSection = () => {
           unavailableDataNodes={unavailableDataNodeCount}
         />
         <Alert bsStyle="warning">
-          Incompatible indices and upgrade status cannot be checked while {unavailableDataNodeCount} Data{' '}
-          {unavailableDataNodeCount === 1 ? 'Node is' : 'Nodes are'} unavailable — they will show again once all Data
-          Nodes are available.
+          {translate(
+            'Incompatible indices and upgrade status cannot be checked while {count, plural, one{# Data Node is} other{# Data Nodes are}} unavailable — they will show again once all Data Nodes are available.',
+            { count: unavailableDataNodeCount },
+          )}
         </Alert>
       </Section>
     );
@@ -214,7 +225,7 @@ const OpenSearchUpgradeSection = () => {
 
   return (
     <Section>
-      <Title order={1}>Upgrade Data Nodes&apos; embedded OpenSearch</Title>
+      <Title order={1}>{translate("Upgrade Data Nodes' embedded OpenSearch")}</Title>
       <OpenSearchUpgradeInfo
         currentVersion={currentVersion}
         targetVersion={targetVersion}
@@ -226,7 +237,7 @@ const OpenSearchUpgradeSection = () => {
       {showIncompatibleIndices && (
         <Row>
           <Col xs={12}>
-            <Heading>Incompatible indices</Heading>
+            <Heading>{translate('Incompatible indices')}</Heading>
             {hasIncompatibleIndices && <IncompatibleIndicesInfo />}
             <TableContainer>
               <IncompatibleIndicesTable />
@@ -256,13 +267,13 @@ const OpenSearchUpgradeSection = () => {
             )}
           </ButtonToolbar>
           {showIncompatibleIndices && hasIncompatibleIndices && (
-            <DisabledHint>Resolve all incompatible indices first.</DisabledHint>
+            <DisabledHint>{translate('Resolve all incompatible indices first.')}</DisabledHint>
           )}
           {openSearchStatus === 'error' && (
-            <DisabledHint>Could not check OpenSearch upgrade availability.</DisabledHint>
+            <DisabledHint>{translate('Could not check OpenSearch upgrade availability.')}</DisabledHint>
           )}
           {openSearchStatus === 'up-to-date' && (
-            <DisabledHint>Data Nodes&apos; embedded OpenSearch is already up to date.</DisabledHint>
+            <DisabledHint>{translate("Data Nodes' embedded OpenSearch is already up to date.")}</DisabledHint>
           )}
         </Col>
       </ActionsRow>

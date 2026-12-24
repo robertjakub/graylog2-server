@@ -24,6 +24,7 @@ import { Button, ButtonToolbar, Checkbox, Modal } from 'components/bootstrap';
 import type { ClientCertFormValues } from 'components/datanode/hooks/useCreateDataNodeClientCert';
 import useCreateDataNodeClientCert from 'components/datanode/hooks/useCreateDataNodeClientCert';
 import ClientCertificateView from 'components/datanode/client-certificate/ClientCertificateView';
+import useTranslation from 'i18n/useTranslation';
 
 import { TIME_UNITS_UPPER } from '../Constants';
 import ModalSubmit from '../../common/ModalSubmit';
@@ -33,6 +34,7 @@ type Props = {
 };
 
 const ClientCertForm = ({ onCancel }: Props) => {
+  const { t } = useTranslation();
   const [clientCerts, setClientCerts] = useState(null);
   const [isUnencrypted, setIsUnencrypted] = useState(false);
   const { onCreateClientCert } = useCreateDataNodeClientCert();
@@ -59,7 +61,7 @@ const ClientCertForm = ({ onCancel }: Props) => {
   return (
     <>
       <Modal.Header>
-        <Modal.Title>Create client certificate</Modal.Title>
+        <Modal.Title>{t('Create client certificate')}</Modal.Title>
       </Modal.Header>
       {!clientCerts && (
         <Formik
@@ -76,13 +78,19 @@ const ClientCertForm = ({ onCancel }: Props) => {
           {({ isSubmitting, values, setFieldValue }) => (
             <Form>
               <Modal.Body>
-                <FormikInput id="principal" placeholder="principal" name="principal" label="Principal" required />
+                <FormikInput
+                  id="principal"
+                  placeholder={t('principal')}
+                  name="principal"
+                  label={t('Principal')}
+                  required
+                />
                 <FormikInput
                   id="role"
-                  placeholder="role"
+                  placeholder={t('role')}
                   name="role"
-                  help="Represent OpenSearch roles mapping."
-                  label="Role"
+                  help={t('Represent OpenSearch roles mapping.')}
+                  label={t('Role')}
                   required
                 />
                 <Checkbox
@@ -97,12 +105,12 @@ const ClientCertForm = ({ onCancel }: Props) => {
                   placeholder="*******"
                   name="password"
                   type="password"
-                  label="Password"
+                  label={t('Password')}
                   disabled={isUnencrypted}
                   required={!isUnencrypted}
                 />
                 <TimeUnitInput
-                  label="Certificate Lifetime"
+                  label={t('Certificate Lifetime')}
                   update={(value, unit) => {
                     setFieldValue('lifetimeValue', value);
                     setFieldValue('lifetimeUnit', unit);
@@ -119,8 +127,8 @@ const ClientCertForm = ({ onCancel }: Props) => {
                   onCancel={() => onCancel()}
                   isSubmitting={isSubmitting}
                   isAsyncSubmit
-                  submitButtonText="Create Certificate"
-                  submitLoadingText="Creating certificate..."
+                  submitButtonText={t('Create Certificate')}
+                  submitLoadingText={t('Creating certificate...')}
                 />
               </Modal.Footer>
             </Form>

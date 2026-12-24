@@ -19,6 +19,7 @@ import React from 'react';
 import { Label } from 'components/bootstrap';
 import type { ColumnRenderers, ColumnSchema } from 'components/common/EntityDataTable';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 
 import type { ClusterGraylogNode as GraylogNode } from './fetchClusterGraylogNodes';
 import BuffersMetricsCell from './cells/BuffersMetricsCell';
@@ -76,7 +77,7 @@ export const createColumnRenderers = (): ColumnRenderers<GraylogNode> => ({
     },
     is_leader: {
       renderCell: (isLeader: boolean) => (
-        <SecondaryText>{isLeader ? <Label bsSize="xs">Leader</Label> : <span>-</span>}</SecondaryText>
+        <SecondaryText>{isLeader ? <Label bsSize="xs">{translate('Leader')}</Label> : <span>-</span>}</SecondaryText>
       ),
       staticWidth: 'matchHeader',
     },

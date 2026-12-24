@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { DataTable, ExternalLink, Spinner } from 'components/common';
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const StyledExternalLink = styled(ExternalLink)`
   margin-left: 10px;
@@ -34,7 +35,7 @@ const pluginInfoFormatter = (plugin) => (
     <td className="limited" style={{ width: '50%' }}>
       {plugin.description}
       &nbsp;&nbsp;
-      <StyledExternalLink href={plugin.url}>Website</StyledExternalLink>
+      <StyledExternalLink href={plugin.url}>{translate('Website')}</StyledExternalLink>
     </td>
   </tr>
 );
@@ -45,11 +46,11 @@ type Props = {
 
 const PluginsDataTable = ({ plugins = undefined }: Props) => {
   if (!plugins) {
-    return <Spinner text="Loading plugins on this node..." />;
+    return <Spinner text={translate('Loading plugins on this node...')} />;
   }
 
   if (plugins.length === 0) {
-    return <Alert bsStyle="info">This node has not any installed plugins.</Alert>;
+    return <Alert bsStyle="info">{translate('This node has not any installed plugins.')}</Alert>;
   }
 
   const headers = ['Name', 'Version', 'Author', 'Description'];
@@ -64,7 +65,7 @@ const PluginsDataTable = ({ plugins = undefined }: Props) => {
       sortByKey="name"
       rows={plugins}
       dataRowFormatter={pluginInfoFormatter}
-      filterLabel="Filter"
+      filterLabel={translate('Filter')}
       filterKeys={[]}
     />
   );

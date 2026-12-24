@@ -23,6 +23,7 @@ import NodeThroughput from 'components/throughput/NodeThroughput';
 import DocsHelper from 'util/DocsHelper';
 import StringUtils from 'util/StringUtils';
 import { pauseProcessing, resumeProcessing } from 'api/system-processing';
+import { translate } from 'i18n/translate';
 
 type SystemOverviewDetailsProps = {
   node: any;
@@ -76,18 +77,19 @@ class SystemOverviewDetails extends React.Component<
           <Alert bsStyle="info">
             <span className="pull-right">
               {' '}
-              <DocumentationLink page={DocsHelper.PAGES.LOAD_BALANCERS} text="What does this mean?" />
+              <DocumentationLink page={DocsHelper.PAGES.LOAD_BALANCERS} text={translate('What does this mean?')} />
             </span>
-            Lifecycle state: <strong>{StringUtils.capitalizeFirstLetter(this.props.information.lifecycle)}</strong>
+            {translate('Lifecycle state:')}{' '}
+            <strong>{StringUtils.capitalizeFirstLetter(this.props.information.lifecycle)}</strong>
           </Alert>
         </Col>
         <Col md={4}>
           <Alert bsStyle={lbStatus === 'ALIVE' ? 'success' : 'danger'}>
             <span className="pull-right">
               {' '}
-              <DocumentationLink page={DocsHelper.PAGES.LOAD_BALANCERS} text="What does this mean?" />
+              <DocumentationLink page={DocsHelper.PAGES.LOAD_BALANCERS} text={translate('What does this mean?')} />
             </span>
-            Marked as <strong>{lbStatus}</strong> for load balancers
+            {translate('Marked as')} <strong>{lbStatus}</strong> {translate('for load balancers')}
           </Alert>
         </Col>
         <Col md={4}>

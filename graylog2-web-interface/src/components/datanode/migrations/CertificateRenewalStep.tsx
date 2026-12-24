@@ -21,13 +21,16 @@ import { Space } from 'preflight/components/common';
 import type { MigrationStepComponentProps } from 'components/datanode/Types';
 import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/common/MigrationStepTriggerButtonToolbar';
 import MigrationError from 'components/datanode/migrations/common/MigrationError';
+import { translate } from 'i18n/translate';
 
 const CertificateRenewalStep = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => (
   <>
     <MigrationError errorMessage={currentStep.error_message} />
     <CertificateRenewalPolicyConfig />
     <Space h="xs" />
-    {currentStep.next_steps.length <= 0 && <p>Please create a certificate renewal policy before proceeding.</p>}
+    {currentStep.next_steps.length <= 0 && (
+      <p>{translate('Please create a certificate renewal policy before proceeding.')}</p>
+    )}
     <MigrationStepTriggerButtonToolbar
       hidden={hideActions}
       nextSteps={currentStep.next_steps}

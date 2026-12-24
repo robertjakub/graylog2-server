@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import { DataTable, ExternalLink, Spinner } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const headerCellFormatter = (header: React.ReactNode) => <th>{header}</th>;
 const inputTypeFormatter = (inputType: { name: string; type: string; link_to_docs?: string }) => (
@@ -25,7 +26,9 @@ const inputTypeFormatter = (inputType: { name: string; type: string; link_to_doc
     <td className="limited">{inputType.name}</td>
     <td className="limited">{inputType.type}</td>
     <td className="limited" style={{ width: 150 }}>
-      {inputType.link_to_docs && <ExternalLink href={inputType.link_to_docs}>Documentation</ExternalLink>}
+      {inputType.link_to_docs && (
+        <ExternalLink href={inputType.link_to_docs}>{translate('Documentation')}</ExternalLink>
+      )}
     </td>
   </tr>
 );
@@ -36,11 +39,11 @@ type Props = {
 
 const InputTypesDataTable = ({ inputDescriptions = undefined }: Props) => {
   if (!inputDescriptions) {
-    return <Spinner text="Loading input types..." />;
+    return <Spinner text={translate('Loading input types...')} />;
   }
 
   if (Object.keys(inputDescriptions).length === 0) {
-    return <Alert bsStyle="warning">Input types are unavailable.</Alert>;
+    return <Alert bsStyle="warning">{translate('Input types are unavailable.')}</Alert>;
   }
 
   const headers = ['Name', 'Type', 'Documentation'];
@@ -57,7 +60,7 @@ const InputTypesDataTable = ({ inputDescriptions = undefined }: Props) => {
       sortByKey="name"
       rows={rows}
       dataRowFormatter={inputTypeFormatter}
-      filterLabel="Filter"
+      filterLabel={translate('Filter')}
       filterKeys={[]}
     />
   );

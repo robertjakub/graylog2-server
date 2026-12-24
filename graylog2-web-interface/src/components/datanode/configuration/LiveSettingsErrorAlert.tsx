@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Alert } from 'components/bootstrap';
 import { Link } from 'components/common';
 import RoutePaths from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const ErrorList = styled.ul`
   display: flex;
@@ -44,19 +45,22 @@ const groupByMessage = (errors: Record<string, string>) =>
   );
 
 const LiveSettingsErrorAlert = ({ nodeId, errors }: Props) => {
+  const { t } = useTranslation();
   if (!errors || Object.keys(errors).length === 0) return null;
 
   const messages = [...groupByMessage(errors).entries()];
   const showCounts = nodeId === null && Object.keys(errors).length > 1;
 
   return (
-    <Alert bsStyle="danger" title="OpenSearch did not accept some saved settings">
-      Settings shared by all Data Nodes take effect without a restart, but OpenSearch refused to apply the following:
+    <Alert bsStyle="danger" title={t('OpenSearch did not accept some saved settings')}>
+      {t(
+        'Settings shared by all Data Nodes take effect without a restart, but OpenSearch refused to apply the following:',
+      )}
       <ErrorList>
         {messages.map(([message, count]) => (
           <li key={message}>
             {message}
-            {showCounts && ` (reported by ${count} Data Node${count === 1 ? '' : 's'})`}
+            {showCounts && t(' (reported by {count, plural, one{# Data Node} other{# Data Nodes}})', { count })}
           </li>
         ))}
       </ErrorList>
@@ -66,7 +70,7 @@ const LiveSettingsErrorAlert = ({ nodeId, errors }: Props) => {
       ) : (
         <>
           {' '}
-          in <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION}>Data Node Configuration</Link>
+          in <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION}>{t('Data Node Configuration')}</Link>
         </>
       )}
       . The Data Nodes keep trying, and this message disappears once they succeed.

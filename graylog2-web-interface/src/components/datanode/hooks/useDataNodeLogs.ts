@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qualifyUrl } from 'util/URLUtils';
 import fetch from 'logic/rest/FetchProvider';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchDataNodeLogsStdout = async (hostname: string) =>
   fetch('GET', qualifyUrl(`/datanodes/${hostname}/rest/logs/stdout`));
@@ -38,8 +39,8 @@ const useDataNodeLogs = (
     queryFn: () =>
       defaultOnError(
         fetchDataNodeLogsStdout(hostname),
-        'Loading Data Node stdout logs failed with status',
-        'Could not load Data Node stdout logs',
+        translate('Loading Data Node stdout logs failed with status'),
+        translate('Could not load Data Node stdout logs'),
       ),
 
     enabled,
@@ -51,8 +52,8 @@ const useDataNodeLogs = (
     queryFn: () =>
       defaultOnError(
         fetchDataNodeLogsStderr(hostname),
-        'Loading Data Node stderr logs failed with status',
-        'Could not load Data Node stderr logs',
+        translate('Loading Data Node stderr logs failed with status'),
+        translate('Could not load Data Node stderr logs'),
       ),
 
     enabled,

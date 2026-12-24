@@ -20,6 +20,7 @@ import moment from 'moment';
 import { Migration } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchJournalDowntimeSize = async () => Migration.getJournalEstimate();
 
@@ -40,8 +41,8 @@ const useJournalDowntimeSize = (): {
     queryFn: () =>
       defaultOnError(
         fetchJournalDowntimeSize(),
-        'Loading Data Node migration journal estimate',
-        'Could not load Data Node journal size estimate',
+        translate('Loading Data Node migration journal estimate'),
+        translate('Could not load Data Node journal size estimate'),
       ),
 
     notifyOnChangeProps: ['data', 'error'],

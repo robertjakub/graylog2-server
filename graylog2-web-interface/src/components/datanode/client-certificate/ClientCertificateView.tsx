@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import type { ClientCertCreateResponse } from 'components/datanode/hooks/useCreateDataNodeClientCert';
 import copyToClipboard from 'util/copyToClipboard';
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   clientCerts: ClientCertCreateResponse;
@@ -45,14 +46,14 @@ const Textarea = styled.textarea(
 
 const ClientCertificateView = ({ clientCerts }: Props) => (
   <>
-    <dt>Principal:</dt>
+    <dt>{translate('Principal:')}</dt>
     <dd>{clientCerts.principal}</dd>
-    <dt>Role:</dt>
+    <dt>{translate('Role:')}</dt>
     <dd>{clientCerts.role}</dd>
     <dt>
-      CA certificate{' '}
+      {translate('CA certificate')}{' '}
       <Button bsStyle="info" bsSize="xs" onClick={() => copyToClipboard(clientCerts.ca_certificate)}>
-        Copy to clipboard
+        {translate('Copy to clipboard')}
       </Button>
     </dt>
     <dd>
@@ -61,7 +62,7 @@ const ClientCertificateView = ({ clientCerts }: Props) => (
     <dt>
       Private key{' '}
       <Button bsStyle="info" bsSize="xs" onClick={() => copyToClipboard(clientCerts.private_key)}>
-        Copy to clipboard
+        {translate('Copy to clipboard')}
       </Button>
     </dt>
     <dd>
@@ -70,7 +71,7 @@ const ClientCertificateView = ({ clientCerts }: Props) => (
     <dt>
       Certificate{' '}
       <Button bsStyle="info" bsSize="xs" onClick={() => copyToClipboard(clientCerts.certificate)}>
-        Copy to clipboard
+        {translate('Copy to clipboard')}
       </Button>
     </dt>
     <dd>

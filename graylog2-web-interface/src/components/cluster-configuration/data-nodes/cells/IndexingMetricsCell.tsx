@@ -17,6 +17,7 @@
 import React from 'react';
 
 import NumberUtils from 'util/NumberUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import { MetricPlaceholder, MetricsColumn, MetricsRow, SecondaryText } from '../../shared-components/NodeMetricsLayout';
 
@@ -39,6 +40,7 @@ const formatIndexLatency = (total: number | undefined | null, timeInMillis: numb
 };
 
 const IndexingMetricsCell = ({ totalIndexed, indexTimeInMillis }: Props) => {
+  const { t } = useTranslation();
   const totalIndexedLabel = formatNumberValue(totalIndexed);
   const indexingLatencyLabel = formatIndexLatency(totalIndexed, indexTimeInMillis);
   const hasContent = totalIndexedLabel || indexingLatencyLabel;
@@ -51,7 +53,7 @@ const IndexingMetricsCell = ({ totalIndexed, indexTimeInMillis }: Props) => {
     <MetricsColumn>
       {totalIndexedLabel && (
         <MetricsRow>
-          <span>Docs</span>
+          <span>{t('Docs')}</span>
           <SecondaryText>
             <span>{totalIndexedLabel}</span>
           </SecondaryText>
@@ -59,7 +61,7 @@ const IndexingMetricsCell = ({ totalIndexed, indexTimeInMillis }: Props) => {
       )}
       {indexingLatencyLabel && (
         <MetricsRow>
-          <span>Latency</span>
+          <span>{t('Latency')}</span>
           <SecondaryText>
             <span>{indexingLatencyLabel}</span>
           </SecondaryText>

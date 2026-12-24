@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Link, Spinner } from 'components/common';
 import RoutePaths from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const Progress = styled.span`
   display: inline-flex;
@@ -29,13 +30,15 @@ const Progress = styled.span`
 type Props = { progress: string | undefined; paused?: boolean };
 
 const DataNodeRestartProgress = ({ progress, paused = false }: Props) => {
+  const { t } = useTranslation();
   if (paused) {
     return (
       <>
         <p role="status">{progress}</p>
         <p>
-          Once the cluster is green again,{' '}
-          <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_UPGRADE}>resume the restart</Link> on the Data Node Upgrade page.
+          {t('Once the cluster is green again, {link} on the Data Node Upgrade page.', {
+            link: <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_UPGRADE}>{t('resume the restart')}</Link>,
+          })}
         </p>
       </>
     );

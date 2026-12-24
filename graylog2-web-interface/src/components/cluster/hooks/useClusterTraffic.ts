@@ -20,6 +20,7 @@ import { SystemClusterTraffic } from '@graylog/server-api';
 
 import type { Traffic } from 'components/cluster/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const useClusterTraffic = (days: number) => {
   const { data: traffic, isLoading } = useQuery<Traffic>({
@@ -27,8 +28,8 @@ const useClusterTraffic = (days: number) => {
     queryFn: () =>
       defaultOnError(
         SystemClusterTraffic.get(days, false),
-        'Loading cluster traffic failed with status',
-        'Could not load cluster traffic',
+        translate('Loading cluster traffic failed with status'),
+        translate('Could not load cluster traffic'),
       ),
     enabled: !!days,
     placeholderData: keepPreviousData,

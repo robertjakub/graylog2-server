@@ -23,6 +23,7 @@ import { Spinner } from 'components/common';
 import CompatibilityStatus from 'components/datanode/migrations/CompatibilityStatus';
 import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/common/MigrationStepTriggerButtonToolbar';
 import type { MigrationStepComponentProps } from 'components/datanode/Types';
+import useTranslation from 'i18n/useTranslation';
 
 const CompatibilityAlert = styled(Alert)`
   margin-top: 10px;
@@ -30,10 +31,11 @@ const CompatibilityAlert = styled(Alert)`
 `;
 
 const CompatibilityCheckStep = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const { error: requestError, data, isInitialLoading, isError } = useCompatibilityCheck();
 
   if (isInitialLoading) {
-    return <Spinner text="Loading compatibility check results..." />;
+    return <Spinner text={t('Loading compatibility check results...')} />;
   }
 
   const errors = Object.values(data || {}).flatMap((value) => value?.compatibility_errors || []);
@@ -42,17 +44,17 @@ const CompatibilityCheckStep = ({ currentStep, onTriggerStep, hideActions }: Mig
 
   return (
     <>
-      <h3>Directory compatibility check</h3>
+      <h3>{t('Directory compatibility check')}</h3>
       {isCompatible && !warnings.length && (
         <CompatibilityAlert bsStyle="success">
-          <h4>Your existing OpenSearch data can be migrated to Data Node.</h4>
+          <h4>{t('Your existing OpenSearch data can be migrated to Data Node.')}</h4>
         </CompatibilityAlert>
       )}
       {(!isCompatible || isError) && (
         <CompatibilityAlert bsStyle="danger">
           {!isError && !isCompatible && (
             <>
-              <h4>Your existing OpenSearch data cannot be migrated to Data Node.</h4>
+              <h4>{t('Your existing OpenSearch data cannot be migrated to Data Node.')}</h4>
               <br />
               {errors.map((error) => (
                 <dd key={error}>{error}</dd>
@@ -61,7 +63,7 @@ const CompatibilityCheckStep = ({ currentStep, onTriggerStep, hideActions }: Mig
           )}
           {isError && (
             <>
-              <h4>There was an error checking the compatibility</h4>
+              <h4>{t('There was an error checking the compatibility')}</h4>
               <p>{requestError.message}</p>
             </>
           )}
@@ -76,7 +78,7 @@ const CompatibilityCheckStep = ({ currentStep, onTriggerStep, hideActions }: Mig
       )}
       <br />
       {!isCompatible && (
-        <p>Your OpenSearch cluster cannot be migrated to this Data Node version because it&apos;s not compatible.</p>
+        <p>{t("Your OpenSearch cluster cannot be migrated to this Data Node version because it's not compatible.")}</p>
       )}
       {isCompatible &&
         data &&

@@ -22,6 +22,7 @@ import FetchError from 'logic/errors/FetchError';
 import { defaultOnError } from 'util/conditional/onError';
 import extractErrorMessage from 'util/extractErrorMessage';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import type { RollingRestartJob } from '../rollingRestartTypes';
 import { isRollingRestartTerminalState } from '../rollingRestartTypes';
@@ -75,8 +76,8 @@ export const useCurrentRollingRestart = (enabled = true) => {
     queryFn: () =>
       defaultOnError(
         fetchCurrentRollingRestart(),
-        'Loading OpenSearch rolling upgrade status failed',
-        'Could not load OpenSearch rolling upgrade status',
+        translate('Loading OpenSearch rolling upgrade status failed'),
+        translate('Could not load OpenSearch rolling upgrade status'),
       ),
     refetchInterval: (query) => {
       const rollingRestart = query.state.data;
@@ -104,7 +105,7 @@ const useOpenSearchRollingRestart = () => {
 
       // Overridable failures surface as the caller's force-confirm dialog instead of a toast.
       if (force || !startError.canRetryWithForce) {
-        UserNotification.error(startError.message, 'Could not start OpenSearch rolling upgrade');
+        UserNotification.error(startError.message, translate('Could not start OpenSearch rolling upgrade'));
       }
     },
   });
@@ -114,10 +115,10 @@ const useOpenSearchRollingRestart = () => {
     mutationFn: () => DataNodeRollingRestart.resume(),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ROLLING_RESTART_QUERY_KEY });
-      UserNotification.success('OpenSearch rolling upgrade was resumed.');
+      UserNotification.success(translate('OpenSearch rolling upgrade was resumed.'));
     },
     onError: (error) => {
-      UserNotification.error(extractErrorMessage(error), 'Could not resume OpenSearch rolling upgrade');
+      UserNotification.error(extractErrorMessage(error), translate('Could not resume OpenSearch rolling upgrade'));
     },
   });
 

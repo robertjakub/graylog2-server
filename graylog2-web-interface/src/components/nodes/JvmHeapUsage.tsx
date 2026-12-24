@@ -23,6 +23,7 @@ import { Spinner } from 'components/common';
 import NumberUtils from 'util/NumberUtils';
 import MetricsExtractor from 'logic/metrics/MetricsExtractor';
 import { useNodeMetrics } from 'hooks/useMetrics';
+import useTranslation from 'i18n/useTranslation';
 
 const NodeHeap = styled.div`
   margin-top: 10px;
@@ -74,6 +75,7 @@ const metricNames = {
 const metricValues = Object.values(metricNames);
 
 const JvmHeapUsage = ({ nodeId }: Props) => {
+  const { t } = useTranslation();
   const { data: nodeMetrics } = useNodeMetrics(nodeId, metricValues);
 
   const extractedMetrics = useMemo(() => {
@@ -101,13 +103,13 @@ const JvmHeapUsage = ({ nodeId }: Props) => {
   let progressBarConfig: Array<{ value: number; bsStyle?: 'primary' | 'warning' }> = [{ value: 0 }];
   let detail = (
     <p>
-      <Spinner text="Loading heap usage information..." />
+      <Spinner text={t('Loading heap usage information...')} />
     </p>
   );
 
   if (usedPercentage || committedPercentage) {
     if (Object.keys(extractedMetrics).length === 0) {
-      detail = <p>Heap information unavailable.</p>;
+      detail = <p>{t('Heap information unavailable.')}</p>;
     } else {
       progressBarConfig = [
         { value: usedPercentage, bsStyle: 'primary' },

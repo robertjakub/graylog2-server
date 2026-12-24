@@ -25,6 +25,7 @@ import type { MigrationStepComponentProps } from 'components/datanode/Types';
 import MigrationError from 'components/datanode/migrations/common/MigrationError';
 import useProductName from 'brand-customization/useProductName';
 import useDataNodes from 'components/datanode/hooks/useDataNodes';
+import useTranslation from 'i18n/useTranslation';
 
 import useIsElasticsearch from '../hooks/useIsElasticsearch';
 
@@ -34,6 +35,7 @@ const Headline = styled.h2`
 `;
 
 const MigrationWelcomeStep = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const isElasticsearch = useIsElasticsearch();
   const productName = useProductName();
   const { data: dataNodes } = useDataNodes();
@@ -43,31 +45,37 @@ const MigrationWelcomeStep = ({ currentStep, onTriggerStep, hideActions }: Migra
       <Col md={12}>
         {isElasticsearch && (
           <Alert bsStyle="warning">
-            Incompatible search backend. Please upgrade to OpenSearch to be able to use the migration wizard.
+            {t('Incompatible search backend. Please upgrade to OpenSearch to be able to use the migration wizard.')}
           </Alert>
         )}
         <MigrationError errorMessage={currentStep.error_message} />
-        <Headline>Data Nodes Migration</Headline>
+        <Headline>{t('Data Nodes Migration')}</Headline>
         <p>
-          The {productName} Data Node is a management component designed to configure and optimize OpenSearch for use
-          with {productName}, reducing administrative overhead and simplifying future updates.
+          {t(
+            'The {product} Data Node is a management component designed to configure and optimize OpenSearch for use with {product}, reducing administrative overhead and simplifying future updates.',
+            { product: productName },
+          )}
         </p>
         <p>
-          Deployments earlier than v5.2 or that opted to not install with a Data Node will need to migrate the message
-          databases to Data Nodes.
+          {t(
+            'Deployments earlier than v5.2 or that opted to not install with a Data Node will need to migrate the message databases to Data Nodes.',
+          )}
         </p>
         <p>
-          This migration tool will check the compatibility of your components and guide you through to migrate your
-          existing OpenSearch data to a Data Node.
+          {t(
+            'This migration tool will check the compatibility of your components and guide you through to migrate your existing OpenSearch data to a Data Node.',
+          )}
           <br />
         </p>
         <p>
-          Migrating to Data Node will require some steps to be performed on the OS, within your current OS/ES cluster,
-          and in your configuration files.
+          {t(
+            'Migrating to Data Node will require some steps to be performed on the OS, within your current OS/ES cluster, and in your configuration files.',
+          )}
         </p>
         <p>
-          You can get more information on the Data Node migration{' '}
-          <DocumentationLink page="graylog-data-node" text="documentation" />.
+          {t('You can get more information on the Data Node migration {link}.', {
+            link: <DocumentationLink page="graylog-data-node" text={t('documentation')} />,
+          })}
         </p>
         <br />
         <MigrationDatanodeList />

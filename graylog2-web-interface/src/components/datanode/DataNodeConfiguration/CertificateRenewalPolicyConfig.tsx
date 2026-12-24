@@ -33,6 +33,8 @@ import Select from 'components/common/Select';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { MIGRATION_STATE_QUERY_KEY } from 'components/datanode/hooks/useMigrationState';
 import type { RenewalPolicy } from 'components/datanode/Types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { TIME_UNITS_UPPER } from '../Constants';
 import type { TIME_UNITS } from '../Constants';
@@ -82,7 +84,7 @@ const smallestUnit = (duration: string) => {
 
 const NoExistingPolicy = ({ createPolicy }: { createPolicy: () => void }) => (
   <Button onClick={createPolicy} bsSize="small" bsStyle="primary">
-    Configure Certificate Renewal Policy
+    {translate('Configure Certificate Renewal Policy')}
   </Button>
 );
 
@@ -106,6 +108,7 @@ type Props = {
 };
 
 const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const {
     data: currentConfig,
@@ -166,19 +169,21 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
 
   return (
     <div className={className}>
-      <h2>Certificate Renewal Policy Configuration</h2>
-      <p>These settings will be used when detecting expiration of certificates and/or when renewing them.</p>
-      {loadError && <FetchErrorAlert message="Could not load the certificate renewal policy" error={loadError} />}
+      <h2>{t('Certificate Renewal Policy Configuration')}</h2>
+      <p>{t('These settings will be used when detecting expiration of certificates and/or when renewing them.')}</p>
+      {loadError && (
+        <FetchErrorAlert message={translate('Could not load the certificate renewal policy')} error={loadError} />
+      )}
       {!currentConfig && !loadError && <NoExistingPolicy createPolicy={() => setShowModal(true)} />}
       {currentConfig && (
         <>
           <StyledDefList>
-            <dt>Renewal Mode:</dt>
+            <dt>{t('Renewal Mode:')}</dt>
             <dd>{capitalize(currentConfig.mode)}</dd>
             <dd>
               <i>{renewalModeExplanation}</i>
             </dd>
-            <dt>Certificate Lifetime:</dt>
+            <dt>{t('Certificate Lifetime:')}</dt>
             <dd>
               {formConfig.lifetimeValue} {formConfig.lifetimeUnit}
             </dd>
@@ -199,7 +204,7 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
 
                   setShowModal(true);
                 }}>
-                Edit configuration
+                {t('Edit configuration')}
               </Button>
             </IfPermitted>
           </p>
@@ -220,13 +225,13 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
                     <Col md={12}>
                       <Field name="mode">
                         {({ field: { name, value, onChange } }) => (
-                          <Input id={name} label="Certificate Renewal Mode" help={renewalModeExplanation}>
+                          <Input id={name} label={t('Certificate Renewal Mode')} help={renewalModeExplanation}>
                             <Select
                               options={certicateRenewalModes}
                               clearable={false}
                               name={name}
                               value={value ?? 'AUTOMATIC'}
-                              aria-label="Select certificate renewal mode"
+                              aria-label={t('Select certificate renewal mode')}
                               size="small"
                               onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                             />
@@ -234,7 +239,7 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
                         )}
                       </Field>
                       <TimeUnitInput
-                        label="Certificate Lifetime"
+                        label={t('Certificate Lifetime')}
                         help={lifetimeExplanation}
                         update={(value, unit) => {
                           setFieldValue('lifetimeValue', value);
@@ -257,8 +262,8 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
                   disabledSubmit={isValidating || !isValid}
                   isSubmitting={isSubmitting}
                   isAsyncSubmit
-                  submitLoadingText="Updating configuration"
-                  submitButtonText="Update configuration"
+                  submitLoadingText={t('Updating configuration')}
+                  submitButtonText={t('Update configuration')}
                 />
               </Modal.Footer>
             </Form>

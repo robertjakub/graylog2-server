@@ -17,15 +17,21 @@
 import React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const InPlaceMigrationInfo = () => (
-  <Alert bsStyle="info" title="In-Place migration">
-    For In-Place migrations, please ensure the configuration of your Data Nodes in <code>datanode.conf</code>,
-    specifically the <code>opensearch_data_location</code> configuration option, points to the correct existing
-    OpenSearch data directory on every node.
+  <Alert bsStyle="info" title={translate('In-Place migration')}>
+    {translate(
+      'For In-Place migrations, please ensure the configuration of your Data Nodes in {conf}, specifically the {option} configuration option, points to the correct existing OpenSearch data directory on every node.',
+      {
+        conf: <code>{translate('datanode.conf')}</code>,
+        option: <code>{translate('opensearch_data_location')}</code>,
+      },
+    )}
     <br />
-    During the time of the migration, both the Data Node&apos;s and the OpenSearch&apos;s system user will need to be
-    able to access and write to the data directory. To ensure this, you can run for example
+    {translate(
+      "During the time of the migration, both the Data Node's and the OpenSearch's system user will need to be able to access and write to the data directory. To ensure this, you can run for example",
+    )}
     <br />
     <code>sudo chmod -R 757 &lt;your_data_directory&gt;</code>
   </Alert>

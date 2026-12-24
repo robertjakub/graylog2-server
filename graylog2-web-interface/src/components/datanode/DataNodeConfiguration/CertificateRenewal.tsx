@@ -24,6 +24,7 @@ import UserNotification from 'util/UserNotification';
 import { Button } from 'components/bootstrap';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const renewalWording = {
   buttonTitle: 'Renew certificate',
@@ -45,8 +46,10 @@ const provisioningWording = {
 
 export const CertRenewalButton = ({ nodeId, status }: { nodeId: string; status: DataNode['status'] }) => {
   const sendTelemetry = useSendTelemetry('data-node');
+  const { t } = useTranslation();
   const [isRenewing, setIsRenewing] = useState(false);
-  const { buttonTitle, buttonLoadingTitle, successActionTitle, errorActionTitle, telemetryAppSection, buttonStyle } =
+  const isProvisioning = status === 'UNCONFIGURED';
+  const { buttonTitle, buttonLoadingTitle, telemetryAppSection, buttonStyle } =
     status === 'UNCONFIGURED' ? provisioningWording : renewalWording;
 
   const onCertificateRenewal = () => {
@@ -58,10 +61,19 @@ export const CertRenewalButton = ({ nodeId, status }: { nodeId: string; status: 
 
     CertificateRenewal.initiateCertRenewalForNode(nodeId)
       .then(() => {
-        UserNotification.success(`Certificate ${successActionTitle} successfully`);
+        UserNotification.success(
+          isProvisioning ? t('Certificate provisioned successfully') : t('Certificate renewed successfully'),
+        );
       })
       .catch((error) => {
-        UserNotification.error(`Certificate ${errorActionTitle} failed with error: ${error}`);
+        UserNotification.error(
+          t(
+            isProvisioning
+              ? 'Certificate provisioning failed with error: {error}'
+              : 'Certificate renewal failed with error: {error}',
+            { error },
+          ),
+        );
       })
       .finally(() => {
         setIsRenewing(false);

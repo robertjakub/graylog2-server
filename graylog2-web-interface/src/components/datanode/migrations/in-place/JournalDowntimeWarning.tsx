@@ -21,6 +21,7 @@ import { Alert } from 'components/bootstrap';
 import type { MigrationStepComponentProps } from 'components/datanode/Types';
 import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/common/MigrationStepTriggerButtonToolbar';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 import useJournalDowntimeSize from '../../hooks/useJournalDowntimeSize';
 import MigrationError from '../common/MigrationError';
@@ -31,24 +32,31 @@ const DownsizeWarning = styled(Alert)`
 `;
 
 const JournalDowntimeWarning = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { data, error, isError } = useJournalDowntimeSize();
 
   return (
     <>
-      <h3>Journal downtime size warning</h3>
+      <h3>{t('Journal downtime size warning')}</h3>
       <p>
-        Please note that during migration data processing will stop on your {productName} node, this will result in the
-        journal growing in size.
+        {t(
+          'Please note that during migration data processing will stop on your {product} node, this will result in the journal growing in size.',
+          { product: productName },
+        )}
       </p>
-      <p>Therefore you might need to increase your journal volume size.</p>
+      <p>{t('Therefore you might need to increase your journal volume size.')}</p>
       <p>
-        Your current journal size is: <b>{data.journal_size_MB} MB</b> and your current journal throughput is:{' '}
-        <b>{data.KBs_per_minute} KB/min</b>
+        {t('Your current journal size is: {size} and your current journal throughput is: {throughput}', {
+          size: <b>{data.journal_size_MB} MB</b>,
+          throughput: <b>{data.KBs_per_minute} KB/min</b>,
+        })}
       </p>
       <p>
-        Your current maximum downtime for reconfiguring {productName} to point to the data node is:{' '}
-        <b>{data.max_downtime_duration}</b>
+        {t('Your current maximum downtime for reconfiguring {product} to point to the data node is: {downtime}', {
+          product: productName,
+          downtime: <b>{data.max_downtime_duration}</b>,
+        })}
       </p>
       {isError && (
         <MigrationError
@@ -56,7 +64,7 @@ const JournalDowntimeWarning = ({ currentStep, onTriggerStep, hideActions }: Mig
         />
       )}
       <DownsizeWarning bsStyle="warning">
-        Please make sure your journal volume size is sufficient before proceeding.
+        {t('Please make sure your journal volume size is sufficient before proceeding.')}
       </DownsizeWarning>
       <MigrationStepTriggerButtonToolbar
         hidden={hideActions}

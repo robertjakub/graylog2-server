@@ -20,6 +20,8 @@ import { Alert } from 'components/bootstrap';
 import { Icon, Spinner } from 'components/common';
 import type { OpenSearchUpgradeStatus } from 'components/datanode/opensearch-upgrade/hooks/useOpenSearchUpgradeStatus';
 import assertUnreachable from 'logic/assertUnreachable';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   currentOpenSearchVersion: string | undefined;
@@ -37,43 +39,49 @@ const ALERT_STYLE: Record<OpenSearchUpgradeStatus, 'info' | 'success' | 'warning
 };
 
 const OpenSearchStatusLine = ({ currentOpenSearchVersion, status, unavailableDataNodeCount }: Props) => {
+  const { t } = useTranslation();
   switch (status) {
     case 'checking':
       return (
         <p>
-          <Spinner text="Checking OpenSearch status..." />
+          <Spinner text={t('Checking OpenSearch status...')} />
         </p>
       );
     case 'upgrading':
       return (
         <p>
-          <Icon name="info" /> OpenSearch rolling upgrade is in progress.
+          <Icon name="info" /> {t('OpenSearch rolling upgrade is in progress.')}
         </p>
       );
     case 'error':
       return (
         <p>
-          <Icon name="warning" bsStyle="warning" /> Could not check Data Nodes&apos; embedded OpenSearch version.
+          <Icon name="warning" bsStyle="warning" /> {t("Could not check Data Nodes' embedded OpenSearch version.")}
         </p>
       );
     case 'unconfirmed':
       return (
         <p>
-          <Icon name="warning" bsStyle="warning" /> Data Nodes&apos; embedded OpenSearch state cannot be confirmed while{' '}
-          {unavailableDataNodeCount} Data {unavailableDataNodeCount === 1 ? 'Node is' : 'Nodes are'} unavailable.
+          <Icon name="warning" bsStyle="warning" />{' '}
+          {t(
+            "Data Nodes' embedded OpenSearch state cannot be confirmed while {count, plural, one{# Data Node is} other{# Data Nodes are}} unavailable.",
+            { count: unavailableDataNodeCount },
+          )}
         </p>
       );
     case 'up-to-date':
       return (
         <p>
-          <Icon name="check_circle" bsStyle="success" /> Data Nodes&apos; embedded OpenSearch is up to date
-          {currentOpenSearchVersion ? <b>{` (${currentOpenSearchVersion}).`}</b> : '.'}
+          <Icon name="check_circle" bsStyle="success" />{' '}
+          {t("Data Nodes' embedded OpenSearch is up to date{version}", {
+            version: currentOpenSearchVersion ? <b>{` (${currentOpenSearchVersion}).`}</b> : '.',
+          })}
         </p>
       );
     case 'outdated':
       return (
         <p>
-          <Icon name="warning" bsStyle="warning" /> Data Nodes&apos; embedded OpenSearch is not up to date.
+          <Icon name="warning" bsStyle="warning" /> {t("Data Nodes' embedded OpenSearch is not up to date.")}
         </p>
       );
     default:
@@ -84,7 +92,7 @@ const OpenSearchStatusLine = ({ currentOpenSearchVersion, status, unavailableDat
 const UpgradeStatusAlert = ({ currentOpenSearchVersion, status, unavailableDataNodeCount }: Props) => (
   <Alert bsStyle={ALERT_STYLE[status]} noIcon>
     <p>
-      <Icon name="check_circle" bsStyle="success" /> All your Data Nodes are up to date.
+      <Icon name="check_circle" bsStyle="success" /> {translate('All your Data Nodes are up to date.')}
     </p>
     <OpenSearchStatusLine
       currentOpenSearchVersion={currentOpenSearchVersion}

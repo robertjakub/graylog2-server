@@ -31,6 +31,8 @@ import NumberUtils from 'util/NumberUtils';
 import Routes from 'routing/Routes';
 import { defaultOnError } from 'util/conditional/onError';
 import { useNodeMetrics } from 'hooks/useMetrics';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const JournalUsageProgressBar = styled(ProgressBar)`
   margin-bottom: 5px;
@@ -56,9 +58,10 @@ const metricNames = {
 const metricValues = Object.values(metricNames);
 
 const fetchJournalInfo = (nodeId: string) =>
-  defaultOnError(ClusterJournal.get(nodeId), 'Could not get journal information');
+  defaultOnError(ClusterJournal.get(nodeId), translate('Could not get journal information'));
 
 const JournalDetails = ({ nodeId }: Props) => {
+  const { t } = useTranslation();
   const { data: journalInformation } = useQuery({
     queryKey: ['journal', 'info', nodeId],
     queryFn: () => fetchJournalInfo(nodeId),
@@ -69,17 +72,17 @@ const JournalDetails = ({ nodeId }: Props) => {
   const _isLoading = metricsLoading || !journalInformation;
 
   if (_isLoading) {
-    return <Spinner text="Loading journal metrics..." />;
+    return <Spinner text={t('Loading journal metrics...')} />;
   }
 
   if (!journalInformation.enabled) {
-    return <Alert bsStyle="warning">The disk journal is disabled on this node.</Alert>;
+    return <Alert bsStyle="warning">{t('The disk journal is disabled on this node.')}</Alert>;
   }
 
   const metrics = journalInformation.enabled ? MetricsExtractor.getValuesForNode(nodeMetrics, metricNames) : {};
 
   if (Object.keys(metrics).length === 0) {
-    return <Alert bsStyle="warning">Journal metrics unavailable.</Alert>;
+    return <Alert bsStyle="warning">{t('Journal metrics unavailable.')}</Alert>;
   }
 
   const oldestSegment = moment(metrics.oldestSegment);
@@ -88,8 +91,10 @@ const JournalDetails = ({ nodeId }: Props) => {
   if (metrics.utilizationRatio >= 1) {
     overcommittedWarning = (
       <span>
-        <strong>Warning!</strong> The journal utilization is exceeding the maximum size defined.{' '}
-        <Link to={Routes.SYSTEM.OVERVIEW}>Click here</Link> for more information.
+        <strong>{t('Warning!')}</strong>{' '}
+        {t('The journal utilization is exceeding the maximum size defined. {link} for more information.', {
+          link: <Link to={Routes.SYSTEM.OVERVIEW}>{t('Click here')}</Link>,
+        })}
         <br />
       </span>
     );
@@ -98,19 +103,19 @@ const JournalDetails = ({ nodeId }: Props) => {
   return (
     <Row className="row-sm">
       <Col md={6}>
-        <h3>Configuration</h3>
+        <h3>{t('Configuration')}</h3>
         <dl className="system-journal">
-          <dt>Path:</dt>
+          <dt>{t('Path:')}</dt>
           <dd>{journalInformation.journal_config.directory}</dd>
-          <dt>Earliest entry:</dt>
+          <dt>{t('Earliest entry:')}</dt>
           <dd>
             <RelativeTime dateTime={oldestSegment} />
           </dd>
-          <dt>Maximum size:</dt>
+          <dt>{t('Maximum size:')}</dt>
           <dd>{NumberUtils.formatBytes(journalInformation.journal_config.max_size)}</dd>
-          <dt>Maximum age:</dt>
+          <dt>{t('Maximum age:')}</dt>
           <dd>{moment.duration(journalInformation.journal_config.max_age).format('d [days] h [hours] m [minutes]')}</dd>
-          <dt>Flush policy:</dt>
+          <dt>{t('Flush policy:')}</dt>
           <dd>
             Every {numeral(journalInformation.journal_config.flush_interval).format('0,0')} messages or{' '}
             {moment.duration(journalInformation.journal_config.flush_age).format('h [hours] m [minutes] s [seconds]')}
@@ -118,7 +123,7 @@ const JournalDetails = ({ nodeId }: Props) => {
         </dl>
       </Col>
       <Col md={6}>
-        <h3>Utilization</h3>
+        <h3>{t('Utilization')}</h3>
         <JournalUsageProgressBar
           bars={[
             {

@@ -16,5 +16,7 @@
  */
 import * as React from 'react';
 
-const MigrationFinishedStep = () => <p>The migration is finished !</p>;
+import { translate } from 'i18n/translate';
+
+const MigrationFinishedStep = () => <p>{translate('The migration is finished !')}</p>;
 export default MigrationFinishedStep;

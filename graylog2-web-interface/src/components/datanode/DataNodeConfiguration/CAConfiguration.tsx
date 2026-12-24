@@ -24,6 +24,7 @@ import DocumentationLink from 'components/support/DocumentationLink';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledAlert = styled(Alert)`
   margin-top: 10px;
@@ -35,6 +36,7 @@ const TAB_KEYS = ['create', 'upload'];
 const UploadCA = 'Upload CA';
 
 const CAConfiguration = () => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry('migration');
   const productName = useProductName();
 
@@ -51,22 +53,24 @@ const CAConfiguration = () => {
 
   return (
     <>
-      <h2>Configure Certificate Authority</h2>
+      <h2>{t('Configure Certificate Authority')}</h2>
       <p>
-        In this step you can either upload or create a new certificate authority.
+        {t('In this step you can either upload or create a new certificate authority.')}
         <br />
-        The certificate authority will provision and manage certificates for your Data Nodes more easily.
+        {t('The certificate authority will provision and manage certificates for your Data Nodes more easily.')}
       </p>
-      <StyledAlert bsStyle="info" title="Reusing certificates">
-        If your existing cluster uses certificates, by default these will get replaced with the {productName} CA and
-        automatically generated certificates during provisioning of the data nodes in the next step. If you want to
-        include your own CA, you can upload an existing certificate. Please see{' '}
-        <DocumentationLink page="graylog-data-node" text={`${productName} Data Node - Getting Started`} /> for more
-        information.
+      <StyledAlert bsStyle="info" title={t('Reusing certificates')}>
+        {t(
+          'If your existing cluster uses certificates, by default these will get replaced with the {product} CA and automatically generated certificates during provisioning of the data nodes in the next step. If you want to include your own CA, you can upload an existing certificate. Please see {link} for more information.',
+          {
+            product: productName,
+            link: <DocumentationLink page="graylog-data-node" text={`${productName} Data Node - Getting Started`} />,
+          },
+        )}
       </StyledAlert>
       <Tabs defaultValue={TAB_KEYS[0]} onChange={handleTabSwitch}>
         <Tabs.List>
-          <Tabs.Tab value={TAB_KEYS[0]}>Create new CA</Tabs.Tab>
+          <Tabs.Tab value={TAB_KEYS[0]}>{t('Create new CA')}</Tabs.Tab>
           <Tabs.Tab value={TAB_KEYS[1]}>{UploadCA}</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value={TAB_KEYS[0]}>

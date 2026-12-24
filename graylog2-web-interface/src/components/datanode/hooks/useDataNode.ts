@@ -20,6 +20,7 @@ import { Datanode } from '@graylog/server-api';
 
 import type { DataNode } from 'components/datanode/Types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchDataNode = async (datanodeId: string) =>
   Datanode.getDataNode(datanodeId, { requestShouldExtendSession: false });
@@ -35,7 +36,11 @@ const useDataNode = (
   const { data, refetch, isInitialLoading, error } = useQuery({
     queryKey: ['datanode', datanodeId],
     queryFn: () =>
-      defaultOnError(fetchDataNode(datanodeId), 'Loading Data Node failed with status', 'Could not load Data Node'),
+      defaultOnError(
+        fetchDataNode(datanodeId),
+        translate('Loading Data Node failed with status'),
+        translate('Could not load Data Node'),
+      ),
     refetchInterval: 5000,
   });
 

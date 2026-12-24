@@ -18,20 +18,23 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const JwtAuthenticationInfo = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
-    <Alert bsStyle="info" title="JWT authentication">
+    <Alert bsStyle="info" title={t('JWT authentication')}>
       <p>
-        Depending on how you secured your existing cluster, some preliminary changes are needed to the security
-        configuration. We use JWT authentication to access OpenSearch from ${productName}. In the next step, you have to
-        manually enable JWT authentication in your existing OpenSearch cluster to make sure the data can be accessed in
-        the data node.
+        {t(
+          'Depending on how you secured your existing cluster, some preliminary changes are needed to the security configuration. We use JWT authentication to access OpenSearch from {product}. In the next step, you have to manually enable JWT authentication in your existing OpenSearch cluster to make sure the data can be accessed in the data node.',
+          { product: productName },
+        )}
       </p>
       <p>
-        To do this, you should add the following snippet to your <code>opensearch-security/config.yml</code>
+        {t('To do this, you should add the following snippet to your')}{' '}
+        <code>{t('opensearch-security/config.yml')}</code>
       </p>
       <pre>
         {`jwt_auth_domain:
@@ -52,10 +55,11 @@ const JwtAuthenticationInfo = () => {
             type: noop`}
       </pre>
       <p>
-        Please replace the signing key with your <code>GRAYLOG_PASSWORD_SECRET</code> in base64 encoding. To encode it,
-        you can run
+        {t('Please replace the signing key with your {secret} in base64 encoding. To encode it, you can run', {
+          secret: <code>{t('GRAYLOG_PASSWORD_SECRET')}</code>,
+        })}
       </p>
-      <pre>echo &quot;YOUR SECRET&quot; | base64</pre>
+      <pre>{t('echo "YOUR SECRET" | base64')}</pre>
     </Alert>
   );
 };

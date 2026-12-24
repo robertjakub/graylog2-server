@@ -26,13 +26,15 @@ import useMigrationWizardStep from 'components/datanode/hooks/useMigrationWizard
 import MigrationWelcomeStep from 'components/datanode/migrations/MigrationWelcomeStep';
 import CertificateRenewalStep from 'components/datanode/migrations/CertificateRenewalStep';
 import MigrationFinishedStep from 'components/datanode/migrations/MigrationFinishedStep';
+import useTranslation from 'i18n/useTranslation';
 
 const MigrationWizard = () => {
+  const { t } = useTranslation();
   const { step: currentStep, isLoading } = useMigrationWizardStep();
   const { onTriggerNextState } = useTriggerMigrationState();
 
   if (isLoading) {
-    return <Spinner text="Loading ..." />;
+    return <Spinner text={t('Loading ...')} />;
   }
 
   const onTriggerStep = async (step: MigrationActions, args: StepArgs = {}) => onTriggerNextState({ step, args });
@@ -42,27 +44,27 @@ const MigrationWizard = () => {
   const steps = [
     {
       key: MIGRATION_STATE.MIGRATION_WELCOME_PAGE.key,
-      title: MIGRATION_STATE.MIGRATION_WELCOME_PAGE.description,
+      title: t(MIGRATION_STATE.MIGRATION_WELCOME_PAGE.description),
       component: <MigrationWelcomeStep currentStep={currentStep} onTriggerStep={onTriggerStep} />,
     },
     {
       key: MIGRATION_STATE.CA_CREATION_PAGE.key,
-      title: MIGRATION_STATE.CA_CREATION_PAGE.description,
+      title: t(MIGRATION_STATE.CA_CREATION_PAGE.description),
       component: <CAStep currentStep={currentStep} onTriggerStep={onTriggerStep} />,
     },
     {
       key: MIGRATION_STATE.RENEWAL_POLICY_CREATION_PAGE.key,
-      title: MIGRATION_STATE.RENEWAL_POLICY_CREATION_PAGE.description,
+      title: t(MIGRATION_STATE.RENEWAL_POLICY_CREATION_PAGE.description),
       component: <CertificateRenewalStep currentStep={currentStep} onTriggerStep={onTriggerStep} />,
     },
     {
       key: MIGRATION_STATE.MIGRATION_SELECTION_PAGE.key,
-      title: MIGRATION_STATE.MIGRATION_SELECTION_PAGE.description,
+      title: t(MIGRATION_STATE.MIGRATION_SELECTION_PAGE.description),
       component: <ManualMigrationStep />,
     },
     {
       key: MIGRATION_STATE.FINISHED.key,
-      title: MIGRATION_STATE.FINISHED.description,
+      title: t(MIGRATION_STATE.FINISHED.description),
       component: <MigrationFinishedStep />,
     },
   ];

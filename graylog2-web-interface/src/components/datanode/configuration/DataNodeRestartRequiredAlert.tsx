@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Alert } from 'components/bootstrap';
 import { Link } from 'components/common';
 import RoutePaths from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ConfigurationParameter } from './types';
 import { categoryId } from './configurationFields';
@@ -55,6 +56,7 @@ const DataNodeRestartRequiredAlert = ({
   pendingSharedRestart,
   canRestart,
 }: Props) => {
+  const { t } = useTranslation();
   const restartTarget = restartTargetOf(nodeId);
 
   return (
@@ -63,9 +65,10 @@ const DataNodeRestartRequiredAlert = ({
       title={hasUnsavedRestartChanges ? 'Restart required after saving' : 'Saved changes require a restart'}>
       {pendingSharedRestart ? (
         <>
-          Settings shared by all Data Nodes have been saved, but this Data Node does not use them yet. Restart this Data
-          Node for them to take effect. See{' '}
-          <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION}>Data Node Configuration</Link> for these settings.
+          {t(
+            'Settings shared by all Data Nodes have been saved, but this Data Node does not use them yet. Restart this Data Node for them to take effect. See {link} for these settings.',
+            { link: <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION}>{t('Data Node Configuration')}</Link> },
+          )}
         </>
       ) : (
         <>
@@ -83,7 +86,9 @@ const DataNodeRestartRequiredAlert = ({
       )}
       {!canRestart && (
         <Paragraph>
-          You are not allowed to restart Data Nodes. Ask someone who is allowed to restart {restartTarget}.
+          {t('You are not allowed to restart Data Nodes. Ask someone who is allowed to restart {target}.', {
+            target: restartTarget,
+          })}
         </Paragraph>
       )}
     </Alert>

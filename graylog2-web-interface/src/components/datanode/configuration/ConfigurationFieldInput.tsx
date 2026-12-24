@@ -20,6 +20,7 @@ import styled from 'styled-components';
 
 import { Badge, Button, Input } from 'components/bootstrap';
 import { Icon, RelativeTime, Select, Tooltip } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import type { ConfigurationValues, ConfigurationParameter, ConfigurationSource } from './types';
 import ConfigurationQuantityInput from './ConfigurationQuantityInput';
@@ -130,7 +131,7 @@ const ConfigurationFieldInput = ({ parameter, canEdit, canDelete, selectedUnit, 
         aria-label={`Reset value for ${label}`}
         disabled={disabled || !canDelete || isResetPending}
         onClick={resetValue}>
-        Reset value
+        {translate('Reset value')}
       </Button>
     ) : undefined;
 

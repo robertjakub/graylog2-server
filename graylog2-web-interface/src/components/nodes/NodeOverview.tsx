@@ -36,6 +36,7 @@ import type { Input } from 'components/messageloaders/Types';
 import type { InputDescription } from 'hooks/useInputType';
 import type { SystemOverview } from 'stores/cluster/types';
 import type { StubResponse } from 'util/UtilityTypes';
+import useTranslation from 'i18n/useTranslation';
 
 type Plugin = {
   unique_id: string;
@@ -74,6 +75,7 @@ const NodeOverview = ({
   jvmInformation = null,
   systemOverview,
 }: Props) => {
+  const { t } = useTranslation();
   const DataLakeJournal = PluginStore.exports('dataLake')?.[0]?.DataLakeJournal;
   const pluginCount = `${plugins?.length || 0} plugins installed`;
 
@@ -91,27 +93,28 @@ const NodeOverview = ({
 
       <Row className="content">
         <Col md={12}>
-          <h2 style={{ marginBottom: 5 }}>Memory/Heap usage</h2>
+          <h2 style={{ marginBottom: 5 }}>{t('Memory/Heap usage')}</h2>
           <JvmHeapUsage nodeId={node.node_id} />
         </Col>
       </Row>
 
       <Row className="content">
         <Col md={12}>
-          <h2>Buffers</h2>
+          <h2>{t('Buffers')}</h2>
           <p className="description">
-            Buffers are built to cache small amounts of messages for a very short time (usually milliseconds) on their
-            way through the different processors.
+            {t(
+              'Buffers are built to cache small amounts of messages for a very short time (usually milliseconds) on their way through the different processors.',
+            )}
           </p>
           <Row>
             <Col md={4}>
-              <BufferUsage nodeId={node.node_id} title="Input buffer" bufferType="input" />
+              <BufferUsage nodeId={node.node_id} title={t('Input buffer')} bufferType="input" />
             </Col>
             <Col md={4}>
-              <BufferUsage nodeId={node.node_id} title="Process buffer" bufferType="process" />
+              <BufferUsage nodeId={node.node_id} title={t('Process buffer')} bufferType="process" />
             </Col>
             <Col md={4}>
-              <BufferUsage nodeId={node.node_id} title="Output buffer" bufferType="output" />
+              <BufferUsage nodeId={node.node_id} title={t('Output buffer')} bufferType="output" />
             </Col>
           </Row>
         </Col>
@@ -119,12 +122,11 @@ const NodeOverview = ({
 
       <Row className="content">
         <Col md={12}>
-          <h2>Disk Journal</h2>
+          <h2>{t('Disk Journal')}</h2>
           <p className="description">
-            Incoming messages are written to the disk journal to ensure they are kept safe in case of a server failure.
-            The journal also helps maintain functionality if any of the outputs is too slow to keep up with the message
-            rate or whenever there is a peak in incoming messages. It makes sure that memory is not overloaded and
-            avoids overly long garbage collection pauses that way.
+            {t(
+              'Incoming messages are written to the disk journal to ensure they are kept safe in case of a server failure. The journal also helps maintain functionality if any of the outputs is too slow to keep up with the message rate or whenever there is a peak in incoming messages. It makes sure that memory is not overloaded and avoids overly long garbage collection pauses that way.',
+            )}
           </p>
           <JournalDetails nodeId={node.node_id} />
         </Col>
@@ -132,11 +134,11 @@ const NodeOverview = ({
       {DataLakeJournal && <DataLakeJournal nodeId={node.node_id} />}
       <Row className="content">
         <Col md={6}>
-          <h2>System</h2>
+          <h2>{t('System')}</h2>
           <SystemInformation node={node} systemInformation={systemOverview} jvmInformation={jvmInformation} />
         </Col>
         <Col md={6}>
-          <h2>REST API</h2>
+          <h2>{t('REST API')}</h2>
           <RestApiOverview node={node} />
         </Col>
       </Row>
@@ -144,7 +146,7 @@ const NodeOverview = ({
       <Row className="content">
         <Col md={12}>
           <h2>
-            Installed plugins <small>{pluginCount}</small>
+            {t('Installed plugins')} <small>{pluginCount}</small>
           </h2>
           <PluginsDataTable plugins={plugins} />
         </Col>
@@ -156,13 +158,13 @@ const NodeOverview = ({
             <span className="pull-right">
               <LinkContainer to={Routes.node_inputs(node.node_id)}>
                 <Button bsStyle="primary" bsSize="small">
-                  Manage inputs
+                  {t('Manage inputs')}
                 </Button>
               </LinkContainer>
             </span>
           </HideOnCloud>
           <h2 style={{ marginBottom: 15 }}>
-            Available input types <small>{inputCount}</small>
+            {t('Available input types')} <small>{inputCount}</small>
           </h2>
           <InputTypesDataTable inputDescriptions={inputDescriptions} />
         </Col>

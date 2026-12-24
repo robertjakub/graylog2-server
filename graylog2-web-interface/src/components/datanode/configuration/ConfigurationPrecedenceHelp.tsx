@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import HelpText from 'components/datanode/HelpText';
+import { translate } from 'i18n/translate';
 
 const Container = styled(HelpText)(
   ({ theme }) => css`
@@ -43,14 +44,15 @@ const PrecedenceList = styled.ol(
 
 const ConfigurationPrecedenceHelp = () => (
   <Container>
-    Data Node configuration can be set in a number of locations. To prevent conflicts, this order of precedence decides
-    which value is used:
+    {translate(
+      'Data Node configuration can be set in a number of locations. To prevent conflicts, this order of precedence decides which value is used:',
+    )}
     <PrecedenceList>
-      <li>Values saved here</li>
-      <li>Environment variables</li>
-      <li>System properties</li>
-      <li>Configuration files</li>
-      <li>Built-in defaults</li>
+      <li>{translate('Values saved here')}</li>
+      <li>{translate('Environment variables')}</li>
+      <li>{translate('System properties')}</li>
+      <li>{translate('Configuration files')}</li>
+      <li>{translate('Built-in defaults')}</li>
     </PrecedenceList>
   </Container>
 );

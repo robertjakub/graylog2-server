@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Alert, Button } from 'components/bootstrap';
 import { Spinner } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import DataNodeConfigurationForm from './DataNodeConfigurationForm';
 import { getConfigurationCategories } from './configurationFields';
@@ -26,9 +27,10 @@ import useManagedConfiguration from './useManagedConfiguration';
 type Props = React.PropsWithChildren<{ basePath: string; nodeId?: string | null }>;
 
 const DataNodeConfigurationEditor = ({ basePath, nodeId = null, children = undefined }: Props) => {
+  const { t } = useTranslation();
   const { data, isLoading, isFetching, error, refetch } = useManagedConfiguration(nodeId);
 
-  if (isLoading) return <Spinner text="Loading Data Node configuration..." />;
+  if (isLoading) return <Spinner text={t('Loading Data Node configuration...')} />;
 
   const loadError = error && (
     <Alert bsStyle="danger">
@@ -51,7 +53,7 @@ const DataNodeConfigurationEditor = ({ basePath, nodeId = null, children = undef
     <>
       {loadError}
       {categories.length === 0 ? (
-        <Alert bsStyle="info">No Data Node configuration parameters are available here.</Alert>
+        <Alert bsStyle="info">{t('No Data Node configuration parameters are available here.')}</Alert>
       ) : (
         <DataNodeConfigurationForm
           key={nodeId ?? 'cluster'}

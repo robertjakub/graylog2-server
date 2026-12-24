@@ -17,6 +17,7 @@
 import React from 'react';
 
 import ProductName from 'brand-customization/ProductName';
+import { translate } from 'i18n/translate';
 
 export const TIME_UNITS = ['hours', 'days', 'months', 'years'] as const;
 export const TIME_UNITS_UPPER = TIME_UNITS.map((unit) => unit.toLocaleUpperCase());
@@ -89,7 +90,7 @@ export const MIGRATION_STATE = {
     key: 'RESTART_GRAYLOG',
     description: (
       <>
-        Update configuration file and restart <ProductName />
+        {translate('Update configuration file and restart')} <ProductName />
       </>
     ),
   },

@@ -17,12 +17,13 @@
 import React from 'react';
 
 import { ConfirmDialog } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const ForceStartConfirmDialog = ({
-  title = 'Start OpenSearch upgrade anyway?',
-  intro = 'The backend reported that the normal preflight checks did not pass.',
-  confirmText = 'Start anyway',
-  submittingText = 'Starting...',
+  title,
+  intro,
+  confirmText,
+  submittingText,
   failedChecks,
   isSubmitting,
   onCancel,
@@ -39,14 +40,14 @@ const ForceStartConfirmDialog = ({
 }) => (
   <ConfirmDialog
     show
-    title={title}
-    btnConfirmText={confirmText}
+    title={title ?? translate('Start OpenSearch upgrade anyway?')}
+    btnConfirmText={confirmText ?? translate('Start anyway')}
     isAsyncSubmit
     isSubmitting={isSubmitting}
     onCancel={onCancel}
     onConfirm={onConfirm}
-    submitLoadingText={submittingText}>
-    <p>{intro}</p>
+    submitLoadingText={submittingText ?? translate('Starting...')}>
+    <p>{intro ?? translate('The backend reported that the normal preflight checks did not pass.')}</p>
     <ul>
       {failedChecks.map((failedCheck) => (
         <li key={failedCheck}>{failedCheck}</li>

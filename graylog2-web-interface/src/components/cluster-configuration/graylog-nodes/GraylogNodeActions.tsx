@@ -23,6 +23,7 @@ import Routes from 'routing/Routes';
 import HideOnCloud from 'util/conditional/HideOnCloud';
 import { overrideLoadBalancerStatus } from 'api/system-load-balancer';
 import { pauseProcessing, resumeProcessing } from 'api/system-processing';
+import useTranslation from 'i18n/useTranslation';
 
 import { LOAD_BALANCER_STATUS } from './fetchClusterGraylogNodes';
 import type { ClusterGraylogNode as GraylogNode, LoadBalancerStatus } from './fetchClusterGraylogNodes';
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const GraylogNodeActions = ({ node }: Props) => {
+  const { t } = useTranslation();
   const [showMessageProcessingModal, setShowMessageProcessingModal] = useState<boolean>(false);
   const [loadBalancerStatusToConfirm, setLoadBalancerStatusToConfirm] = useState<LoadBalancerStatus | undefined>(
     undefined,
@@ -58,17 +60,17 @@ const GraylogNodeActions = ({ node }: Props) => {
       <MoreActions>
         <IfPermitted permissions="processing:changestate">
           <MenuItem onSelect={() => setShowMessageProcessingModal(true)}>
-            {node.is_processing ? 'Pause' : 'Resume'} message processing
+            {t(node.is_processing ? 'Pause message processing' : 'Resume message processing')}
           </MenuItem>
         </IfPermitted>
         <IfPermitted permissions="lbstatus:change">
           {node.lb_status === LOAD_BALANCER_STATUS.ALIVE ? (
             <MenuItem onSelect={() => setLoadBalancerStatusToConfirm(LOAD_BALANCER_STATUS.DEAD)}>
-              Override load balancer status to DEAD
+              {t('Override load balancer status to DEAD')}
             </MenuItem>
           ) : (
             <MenuItem onSelect={() => setLoadBalancerStatusToConfirm(LOAD_BALANCER_STATUS.ALIVE)}>
-              Override load balancer status to ALIVE
+              {t('Override load balancer status to ALIVE')}
             </MenuItem>
           )}
         </IfPermitted>
@@ -78,28 +80,28 @@ const GraylogNodeActions = ({ node }: Props) => {
           </IfPermitted>
         </IfPermitted>
         <LinkContainer to={Routes.SYSTEM.METRICS(node.node_id)}>
-          <MenuItem>Metrics</MenuItem>
+          <MenuItem>{t('Metrics')}</MenuItem>
         </LinkContainer>
         <HideOnCloud>
           <IfPermitted permissions="inputs:read">
             <LinkContainer to={Routes.node_inputs(node.node_id)}>
-              <MenuItem>Local message inputs</MenuItem>
+              <MenuItem>{t('Local message inputs')}</MenuItem>
             </LinkContainer>
           </IfPermitted>
         </HideOnCloud>
         <IfPermitted permissions="threads:dump">
           <LinkContainer to={Routes.SYSTEM.THREADDUMP(node.node_id)}>
-            <MenuItem>Get thread dump</MenuItem>
+            <MenuItem>{t('Get thread dump')}</MenuItem>
           </LinkContainer>
         </IfPermitted>
         <IfPermitted permissions="processbuffer:dump">
           <LinkContainer to={Routes.SYSTEM.PROCESSBUFFERDUMP(node.node_id)}>
-            <MenuItem>Get process-buffer dump</MenuItem>
+            <MenuItem>{t('Get process-buffer dump')}</MenuItem>
           </LinkContainer>
         </IfPermitted>
         <IfPermitted permissions="loggersmessages:read">
           <LinkContainer to={Routes.SYSTEM.SYSTEMLOGS(node.node_id)}>
-            <MenuItem>Get recent system log messages</MenuItem>
+            <MenuItem>{t('Get recent system log messages')}</MenuItem>
           </LinkContainer>
         </IfPermitted>
       </MoreActions>
@@ -108,10 +110,12 @@ const GraylogNodeActions = ({ node }: Props) => {
           show
           onConfirm={toggleMessageProcessing}
           onCancel={() => setShowMessageProcessingModal(false)}
-          title="Message Processing">
+          title={t('Message Processing')}>
           <>
-            You are about to <b>{node.is_processing ? 'pause' : 'resume'}</b> message processing in <b>{nodeName}</b>{' '}
-            node. Are you sure?
+            {t('You are about to {action} message processing in {node} node. Are you sure?', {
+              action: node.is_processing ? t('pause') : t('resume'),
+              node: nodeName,
+            })}
           </>
         </ConfirmDialog>
       )}
@@ -120,10 +124,12 @@ const GraylogNodeActions = ({ node }: Props) => {
           show
           onConfirm={() => updateLoadBalancerStatus(loadBalancerStatusToConfirm)}
           onCancel={() => setLoadBalancerStatusToConfirm(undefined)}
-          title="Load Balancer">
+          title={t('Load Balancer')}>
           <>
-            You are about to change the load balancer status for <b>{nodeName}</b> node to{' '}
-            <b>{loadBalancerStatusToConfirm}</b>. Are you sure?
+            {t('You are about to change the load balancer status for {node} node to {status}. Are you sure?', {
+              node: nodeName,
+              status: loadBalancerStatusToConfirm,
+            })}
           </>
         </ConfirmDialog>
       )}

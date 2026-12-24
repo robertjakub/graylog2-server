@@ -24,6 +24,7 @@ import DataNodeStatusCell from 'components/datanode/DataNodeList/DataNodeStatusC
 import type { DataNode } from 'components/datanode/Types';
 import Routes from 'routing/Routes';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 
 import type { ClusterDataNode } from './fetchClusterDataNodes';
 import IndexingMetricsCell from './cells/IndexingMetricsCell';
@@ -113,7 +114,7 @@ export const createColumnRenderers = (
           <DataNodeStatusCell dataNode={entity} />
           {pendingRestartNodeIds.has(entity.node_id) && (
             <Badge color="warning" variant="light" size="sm" title={RESTART_REQUIRED_DESCRIPTION}>
-              Restart required
+              {translate('Restart required')}
             </Badge>
           )}
         </StatusCell>

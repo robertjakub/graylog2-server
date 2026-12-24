@@ -27,6 +27,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { Button } from 'components/bootstrap';
 import { INPUT_SETUP_MODE_FEATURE_FLAG } from 'components/inputs/InputSetupWizard';
 import type { InputStates } from 'hooks/useInputsStates';
+import { translate } from 'i18n/translate';
 
 type Props = {
   input: Input;
@@ -81,7 +82,7 @@ const InputStateControl = ({ input, openWizard, inputStates }: Props) => {
   if (inputSetupFeatureFlagIsEnabled && isInputInSetupMode(inputStates, input.id)) {
     return (
       <StateActionButton bsStyle="warning" bsSize="xsmall" onClick={setupInput}>
-        Set-up Input
+        {translate('Set-up Input')}
       </StateActionButton>
     );
   }
@@ -89,14 +90,14 @@ const InputStateControl = ({ input, openWizard, inputStates }: Props) => {
   if (isInputRunning(inputStates, input.id)) {
     return (
       <StateActionButton bsSize="xsmall" onClick={stopInput} disabled={isLoading}>
-        {isLoading ? 'Stopping...' : 'Stop input'}
+        {isLoading ? translate('Stopping...') : translate('Stop input')}
       </StateActionButton>
     );
   }
 
   return (
     <StateActionButton bsStyle="primary" bsSize="xsmall" onClick={startInput} disabled={isLoading}>
-      {isLoading ? 'Starting...' : 'Start input'}
+      {isLoading ? translate('Starting...') : translate('Start input')}
     </StateActionButton>
   );
 };

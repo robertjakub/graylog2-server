@@ -22,6 +22,7 @@ import HelpPopoverButton from 'components/common/HelpPopoverButton';
 import Title from 'components/common/Title';
 import { startShardReplication, stopShardReplication } from 'components/datanode/hooks/useDataNodeUpgradeStatus';
 import type { DatanodeUpgradeStatus } from 'components/datanode/hooks/useDataNodeUpgradeStatus';
+import { translate } from 'i18n/translate';
 
 const ServerVersion = styled.dl(
   ({ theme }) => css`
@@ -71,19 +72,22 @@ const getClusterHealthStyle = (status: string) => {
 
 const clusterStateHelp = (
   <>
-    <p>How does my cluster change state during the rolling upgrade?</p>
+    <p>{translate('How does my cluster change state during the rolling upgrade?')}</p>
     <p>
-      RED - if you are using indices with no replication and upgrade the node hosting the shards of these indices, the
-      cluster will go to a red state and no data will be ingested into or searchable from these indices.
+      {translate(
+        'RED - if you are using indices with no replication and upgrade the node hosting the shards of these indices, the cluster will go to a red state and no data will be ingested into or searchable from these indices.',
+      )}
     </p>
     <p>
-      YELLOW - after starting the upgrade of a node, shard allocation will be set to no replication to allow OpenSearch
-      to use only the available shards.
+      {translate(
+        'YELLOW - after starting the upgrade of a node, shard allocation will be set to no replication to allow OpenSearch to use only the available shards.',
+      )}
     </p>
     <p>
-      After a node has been upgraded and you click on <em>Confirm Upgrade</em>, shard replication will be re-enabled and
-      all shards that were unavailable due to the node being upgraded will be re-allocated and the cluster will return
-      to a GREEN state.
+      {translate(
+        'After a node has been upgraded and you click on {confirm}, shard replication will be re-enabled and all shards that were unavailable due to the node being upgraded will be re-allocated and the cluster will return to a GREEN state.',
+        { confirm: <em>{translate('Confirm Upgrade')}</em> },
+      )}
     </p>
   </>
 );
@@ -91,19 +95,28 @@ const clusterStateHelp = (
 const shardReplicationHelp = (shardReplicationEnabled: boolean) => (
   <>
     <p>
-      After you click on{' '}
-      <em>
-        <b>Start Upgrade Process</b>
-      </em>{' '}
-      of a node, shard allocation will be set to no replication to allow OpenSearch to use only the available shards.
+      {translate(
+        'After you click on {start} of a node, shard allocation will be set to no replication to allow OpenSearch to use only the available shards.',
+        {
+          start: (
+            <em>
+              <b>{translate('Start Upgrade Process')}</b>
+            </em>
+          ),
+        },
+      )}
     </p>
     <p>
-      After a node has been upgraded and you click on{' '}
-      <em>
-        <b>Confirm Upgrade</b>
-      </em>
-      , shard replication will be re-enabled and all shards that were unavailable due to the node being upgraded will be
-      re-allocated.
+      {translate(
+        'After a node has been upgraded and you click on {confirm}, shard replication will be re-enabled and all shards that were unavailable due to the node being upgraded will be re-allocated.',
+        {
+          confirm: (
+            <em>
+              <b>{translate('Confirm Upgrade')}</b>
+            </em>
+          ),
+        },
+      )}
     </p>
     <br />
     <Button
@@ -131,19 +144,19 @@ const ClusterHealthInfo = ({ data, numberOfNodes, showShardReplication }: Props)
       <HelpPopoverButton helpText={clusterStateHelp} />
     </Title>
     <StyledHorizontalDl>
-      <dt>Server Version:</dt>
+      <dt>{translate('Server Version:')}</dt>
       <ServerVersion>
         <b>{data?.server_version?.version || ''}</b>
       </ServerVersion>
       {showShardReplication && (
         <>
-          <dt>Shard Replication:</dt>
+          <dt>{translate('Shard Replication:')}</dt>
           <dd>
             <ShardReplicationContainer>
               {data?.shard_replication_enabled ? (
-                <Label bsStyle="success">Enabled</Label>
+                <Label bsStyle="success">{translate('Enabled')}</Label>
               ) : (
-                <Label bsStyle="warning">Disabled</Label>
+                <Label bsStyle="warning">{translate('Disabled')}</Label>
               )}
               &nbsp;
               <HelpPopoverButton helpText={shardReplicationHelp(!!data?.shard_replication_enabled)} />
@@ -151,13 +164,13 @@ const ClusterHealthInfo = ({ data, numberOfNodes, showShardReplication }: Props)
           </dd>
         </>
       )}
-      <dt>Cluster Manager:</dt>
+      <dt>{translate('Cluster Manager:')}</dt>
       <dd>{data?.cluster_state?.manager_node?.name}</dd>
-      <dt>Number of Nodes:</dt>
+      <dt>{translate('Number of Nodes:')}</dt>
       <dd>
         {numberOfNodes} ({data?.outdated_nodes?.length || 0} outdated, {data?.up_to_date_nodes?.length || 0} upgraded)
       </dd>
-      <dt>Number of Shards:</dt>
+      <dt>{translate('Number of Shards:')}</dt>
       <dd>
         {data?.cluster_state?.active_shards || 0} active,&nbsp;
         {data?.cluster_state?.initializing_shards || 0} initializing,&nbsp;

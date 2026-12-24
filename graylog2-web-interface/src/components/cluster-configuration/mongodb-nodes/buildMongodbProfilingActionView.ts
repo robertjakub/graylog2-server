@@ -19,6 +19,7 @@ import type {
   MongodbProfilingStatusByLevel,
   MongodbProfilingToggleAction,
 } from './useMongodbProfilingToggle';
+import { translate } from 'i18n/translate';
 
 type Props = {
   action: MongodbProfilingToggleAction | null;
@@ -42,22 +43,24 @@ export type MongodbProfilingActionView = {
 // enabling profiling (doing so requires elevated privileges as of MongoDB 8.0.29 / SERVER-130198), so it's
 // only known once the status call actually reports it.
 const getEnableThresholdLabel = (slowMs: number | undefined): string =>
-  slowMs === undefined ? 'level 1' : `level 1, ${slowMs}ms threshold`;
+  slowMs === undefined
+    ? translate('level 1')
+    : translate('level 1, {slowMs}ms threshold', { slowMs });
 
 const getActionLabel = (action: MongodbProfilingToggleAction | null): string =>
-  action === 'disable' ? 'Disable Profiling' : 'Enable Profiling';
+  action === 'disable' ? translate('Disable Profiling') : translate('Enable Profiling');
 
 const getActionLoadingLabel = (action: MongodbProfilingToggleAction | null): string =>
-  action === 'disable' ? 'Disabling...' : 'Enabling...';
+  action === 'disable' ? translate('Disabling...') : translate('Enabling...');
 
 const getActionTitle = (isStatusReady: boolean, enablingProfiling: boolean): string => {
   if (!isStatusReady) {
-    return 'Loading MongoDB profiling status';
+    return translate('Loading MongoDB profiling status');
   }
 
   return enablingProfiling
-    ? 'Set profiling to Slow Ops on all MongoDB nodes'
-    : 'Disable profiling on all MongoDB nodes';
+    ? translate('Set profiling to Slow Ops on all MongoDB nodes')
+    : translate('Disable profiling on all MongoDB nodes');
 };
 
 const getStatusSummary = ({
@@ -74,19 +77,31 @@ const getStatusSummary = ({
   totalNodeCount: number;
 }) => {
   if (!isStatusReady) {
-    return 'Loading current profiling status across MongoDB nodes...';
+    return translate('Loading current profiling status across MongoDB nodes...');
   }
 
   switch (state) {
     case 'off':
-      return `Profiling is off for all MongoDB nodes (${profiledNodesSummary}). Enable it to collect slow-query diagnostics.`;
+      return translate(
+        'Profiling is off for all MongoDB nodes ({summary}). Enable it to collect slow-query diagnostics.',
+        { summary: profiledNodesSummary },
+      );
     case 'mixed':
-      return `Profiling differs across MongoDB nodes (${distributionSummary}). Enable profiling to make diagnostics consistent.`;
+      return translate(
+        'Profiling differs across MongoDB nodes ({summary}). Enable profiling to make diagnostics consistent.',
+        { summary: distributionSummary },
+      );
     case 'enabled':
-      return `Profiling is on for all MongoDB nodes (${profiledNodesSummary}). Disable it after troubleshooting to reduce MongoDB overhead.`;
+      return translate(
+        'Profiling is on for all MongoDB nodes ({summary}). Disable it after troubleshooting to reduce MongoDB overhead.',
+        { summary: profiledNodesSummary },
+      );
     default:
       if (totalNodeCount > 0) {
-        return `Profiling state is unavailable (${distributionSummary}). You can still update it if needed.`;
+        return translate(
+          'Profiling state is unavailable ({summary}). You can still update it if needed.',
+          { summary: distributionSummary },
+        );
       }
 
       return 'Profiling state is unavailable. You can still update it if needed.';

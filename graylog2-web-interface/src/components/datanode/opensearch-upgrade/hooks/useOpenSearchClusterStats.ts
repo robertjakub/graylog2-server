@@ -20,6 +20,7 @@ import { DatanodeUpgrade } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 const CLUSTER_STATS_REFETCH_INTERVAL_MS = 5000;
 
@@ -37,8 +38,8 @@ const useOpenSearchClusterStats = () => {
     queryFn: () =>
       defaultOnError(
         DatanodeUpgrade.opensearchVersions({ requestShouldExtendSession: false }),
-        'Loading OpenSearch versions overview failed',
-        'Could not load OpenSearch versions overview',
+        translate('Loading OpenSearch versions overview failed'),
+        translate('Could not load OpenSearch versions overview'),
       ),
     refetchInterval: CLUSTER_STATS_REFETCH_INTERVAL_MS,
   });

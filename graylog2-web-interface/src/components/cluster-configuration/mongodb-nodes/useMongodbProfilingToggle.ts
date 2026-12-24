@@ -19,6 +19,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { SystemMongodb } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const MONGODB_NODES_QUERY_KEY_PREFIX = ['mongodbNodes'] as const;
 export const MONGODB_PROFILING_STATUS_QUERY_KEY = [...MONGODB_NODES_QUERY_KEY_PREFIX, 'profilingStatus'] as const;
@@ -82,11 +83,6 @@ export const getClusterProfilingState = (statusByLevel?: MongodbProfilingStatusB
 export const getProfilingActionForState = (state: MongodbProfilingState): MongodbProfilingToggleAction =>
   state === 'enabled' ? 'disable' : 'enable';
 
-const actionText = {
-  enable: 'enable',
-  disable: 'disable',
-} as const;
-
 const successMessage = {
   enable: 'MongoDB profiling enabled successfully.',
   disable: 'MongoDB profiling disabled successfully.',
@@ -110,13 +106,18 @@ const useMongodbProfilingToggle = (
     mutationFn: (toggleAction: MongodbProfilingToggleAction) =>
       toggleAction === 'enable' ? enableMongodbProfiling() : disableMongodbProfiling(),
     onSuccess: async (_response, toggleAction) => {
-      UserNotification.success(successMessage[toggleAction]);
+      UserNotification.success(translate(successMessage[toggleAction]));
       await queryClient.invalidateQueries({ queryKey: MONGODB_NODES_QUERY_KEY_PREFIX });
     },
     onError: (error, toggleAction) => {
       UserNotification.error(
-        `Failed to ${actionText[toggleAction]} MongoDB profiling: ${error}`,
-        'Could not update MongoDB profiling.',
+        translate(
+          toggleAction === 'enable'
+            ? 'Failed to enable MongoDB profiling: {error}'
+            : 'Failed to disable MongoDB profiling: {error}',
+          { error },
+        ),
+        translate('Could not update MongoDB profiling.'),
       );
     },
   });

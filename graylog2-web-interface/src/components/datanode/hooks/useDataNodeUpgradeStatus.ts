@@ -20,6 +20,7 @@ import { DatanodeUpgrade } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export interface DataNodeInformation {
   data_node_status: 'UNCONFIGURED' | 'PREPARED' | 'STARTING' | 'AVAILABLE' | 'UNAVAILABLE' | 'REMOVING' | 'REMOVED';
@@ -87,13 +88,13 @@ export const stopShardReplication = async (): Promise<FlushResponse> => {
   try {
     const response = await DatanodeUpgrade.stopReplication();
 
-    UserNotification.success(`Shard replication stopped successfully`);
+    UserNotification.success(translate('Shard replication stopped successfully'));
 
     return response;
   } catch (errorThrown) {
     UserNotification.error(
-      `Stopping shard replication failed with status: ${errorThrown}`,
-      'Could not stop shard replication.',
+      translate('Stopping shard replication failed with status: {error}', { error: errorThrown }),
+      translate('Could not stop shard replication.'),
     );
 
     return { total: 0, failed: 0, successful: 0 };
@@ -105,13 +106,13 @@ export const startShardReplication = async (): Promise<FlushResponse> => {
     const response = await DatanodeUpgrade.startReplication();
 
     removeSavedNodeToUpgrade();
-    UserNotification.success(`Shard replication started successfully`);
+    UserNotification.success(translate('Shard replication started successfully'));
 
     return response;
   } catch (errorThrown) {
     UserNotification.error(
-      `Starting shard replication failed with status: ${errorThrown}`,
-      'Could not start shard replication.',
+      translate('Starting shard replication failed with status: {error}', { error: errorThrown }),
+      translate('Could not start shard replication.'),
     );
 
     return { total: 0, failed: 0, successful: 0 };
@@ -141,8 +142,8 @@ const useDataNodeUpgradeStatus = (): {
     queryFn: () =>
       defaultOnError(
         fetchDataNodeUpgradeStatus(),
-        'Loading Data Node upgrade status failed',
-        'Could not load Data Node upgrade status',
+        translate('Loading Data Node upgrade status failed'),
+        translate('Could not load Data Node upgrade status'),
       ),
 
     notifyOnChangeProps: ['data', 'error'],

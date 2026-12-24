@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 
 import type { ColorVariant } from 'theme/sawmill';
 import { Label } from 'components/bootstrap';
@@ -33,7 +34,7 @@ type Badge = { text: string; style: ColorVariant };
 
 const primaryTypeBadge = (index: IncompatibleIndex): Badge => {
   if (index.system_index) {
-    return { text: 'System', style: 'info' };
+    return { text: translate('System'), style: 'info' };
   }
 
   return index.managed_index ? { text: 'Managed', style: 'success' } : { text: 'Foreign', style: 'warning' };

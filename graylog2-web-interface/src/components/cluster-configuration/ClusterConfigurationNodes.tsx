@@ -21,6 +21,7 @@ import { Col, Row, SegmentedControl } from 'components/bootstrap';
 import { SearchForm, Spinner } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
 import useRunsWithDataNode from 'components/datanode/hooks/useRunsWithDataNode';
+import useTranslation from 'i18n/useTranslation';
 
 import GraylogNodesExpandable from './graylog-nodes/GraylogNodesExpandable';
 import DataNodesExpandable from './data-nodes/DataNodesExpandable';
@@ -65,6 +66,7 @@ const getSearchNodesConfig = (runsWithDataNode: boolean | undefined): SearchNode
 };
 
 const ClusterConfigurationNodes = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const [activeNodeType, setActiveNodeType] = useState<NodeType>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -91,11 +93,11 @@ const ClusterConfigurationNodes = () => {
 
   const renderSearchNodes = () => {
     if (isLoadingSearchBackend) {
-      return <Spinner text="Loading search backend nodes..." />;
+      return <Spinner text={t('Loading search backend nodes...')} />;
     }
 
     if (!SearchNodesExpandable || !searchNodeType) {
-      return <p>Could not determine the configured search backend.</p>;
+      return <p>{t('Could not determine the configured search backend.')}</p>;
     }
 
     return (
@@ -115,7 +117,7 @@ const ClusterConfigurationNodes = () => {
         <ControlsWrapper>
           <SearchForm
             query={searchQuery}
-            placeholder="Search nodes…"
+            placeholder={t('Search nodes…')}
             wrapperClass=""
             queryWidth={400}
             topMargin={0}

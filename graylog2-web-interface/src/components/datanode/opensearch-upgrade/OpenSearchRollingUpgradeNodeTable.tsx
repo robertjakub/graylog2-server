@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Label, Table } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import type { OpenSearchVersionNode } from './hooks/useOpenSearchClusterStats';
 import type { RollingRestartNode, RollingRestartNodeStatus } from './rollingRestartTypes';
@@ -90,11 +91,11 @@ const NodeIdentityCell = ({
     <td>
       <div>
         {nodeName(node, versionNode)}&nbsp;
-        {isManagerNode && <Label bsStyle="default">manager</Label>}
+        {isManagerNode && <Label bsStyle="default">{translate('manager')}</Label>}
         {isCurrent && (
           <>
             &nbsp;
-            <Label bsStyle="primary">current</Label>
+            <Label bsStyle="primary">{translate('current')}</Label>
           </>
         )}
       </div>
@@ -155,9 +156,9 @@ const OpenSearchRollingUpgradeNodeTable = ({
   <Table>
     <thead>
       <tr>
-        <th>Data Node</th>
-        <th>OpenSearch version</th>
-        <th aria-label="Status" />
+        <th>{translate('Data Node')}</th>
+        <th>{translate('OpenSearch version')}</th>
+        <th aria-label={translate('Status')} />
       </tr>
     </thead>
     <tbody>

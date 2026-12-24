@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import TeaserSearch from 'components/security/teaser/TeaserSearch';
 import { Alert } from 'components/bootstrap';
 import type { SearchJson } from 'views/logic/search/Search';
+import { translate } from 'i18n/translate';
 
 import viewJson from './sample-dashboards/overview_view.json';
 import searchJson from './sample-dashboards/overview_search.json';
@@ -40,8 +41,9 @@ const hotspots = [
 const ClusterManagementTeaserSearch = () => (
   <>
     <StyledAlert bsStyle="warning">
-      Please make sure you have a valid license and Data Node configured to see the performance metrics of your Data
-      Node and your managed OpenSearch cluster.
+      {translate(
+        'Please make sure you have a valid license and Data Node configured to see the performance metrics of your Data Node and your managed OpenSearch cluster.',
+      )}
     </StyledAlert>
     <TeaserSearch
       viewJson={viewJson}

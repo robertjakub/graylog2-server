@@ -20,6 +20,7 @@ import { LinkContainer, IfPermitted } from 'components/common';
 import { ButtonGroup, DropdownButton, MenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import HideOnCloud from 'util/conditional/HideOnCloud';
+import { translate } from 'i18n/translate';
 
 type Props = {
   node: any;
@@ -27,27 +28,27 @@ type Props = {
 
 const NodeMaintenanceDropdown = ({ node }: Props) => (
   <ButtonGroup>
-    <DropdownButton bsStyle="info" bsSize="lg" title="Actions" id="node-maintenance-actions" pullRight>
+    <DropdownButton bsStyle="info" bsSize="lg" title={translate('Actions')} id="node-maintenance-actions" pullRight>
       <IfPermitted permissions="threads:dump">
         <LinkContainer to={Routes.SYSTEM.THREADDUMP(node.node_id)}>
-          <MenuItem>Get thread dump</MenuItem>
+          <MenuItem>{translate('Get thread dump')}</MenuItem>
         </LinkContainer>
       </IfPermitted>
 
       <IfPermitted permissions="processbuffer:dump">
         <LinkContainer to={Routes.SYSTEM.PROCESSBUFFERDUMP(node.node_id)}>
-          <MenuItem>Get process-buffer dump</MenuItem>
+          <MenuItem>{translate('Get process-buffer dump')}</MenuItem>
         </LinkContainer>
       </IfPermitted>
 
       <LinkContainer to={Routes.SYSTEM.METRICS(node.node_id)}>
-        <MenuItem>Metrics</MenuItem>
+        <MenuItem>{translate('Metrics')}</MenuItem>
       </LinkContainer>
 
       <HideOnCloud>
         <IfPermitted permissions="loggers:read">
           <LinkContainer to={Routes.SYSTEM.LOGGING}>
-            <MenuItem>Configure internal logging</MenuItem>
+            <MenuItem>{translate('Configure internal logging')}</MenuItem>
           </LinkContainer>
         </IfPermitted>
       </HideOnCloud>

@@ -25,20 +25,25 @@ import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/co
 import JournalSizeWarning from 'components/datanode/migrations/in-place/JournalSizeWarning';
 import InPlaceMigrationInfo from 'components/datanode/migrations/common/InPlaceMigrationInfo';
 import JwtAuthenticationInfo from 'components/datanode/migrations/common/JwtAuthenticationInfo';
+import useTranslation from 'i18n/useTranslation';
 
 const Welcome = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const { data: dataNodes } = useDataNodes();
 
   return (
     <>
       <Row>
         <Col md={6}>
-          <h3>Welcome</h3>
-          <p>An In-Place migration will migrate the data folder of your existing cluster to a Data Node cluster.</p>
+          <h3>{t('Welcome')}</h3>
           <p>
-            To start please install Data Node on every OS/ES node from your previous setup. You can find more
-            information on how to download and install the Data Node{' '}
-            <DocumentationLink page="graylog-data-node" text="here" />.
+            {t('An In-Place migration will migrate the data folder of your existing cluster to a Data Node cluster.')}
+          </p>
+          <p>
+            {t(
+              'To start please install Data Node on every OS/ES node from your previous setup. You can find more information on how to download and install the Data Node {link}.',
+              { link: <DocumentationLink page="graylog-data-node" text={t('here')} /> },
+            )}
           </p>
           <MigrationDatanodeList />
         </Col>

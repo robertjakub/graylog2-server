@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Alert, SegmentedControl } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 export type DataNodeUpgradeMethodType = 'cluster-restart' | 'rolling-upgrade';
 
@@ -37,31 +38,34 @@ const UpgradeMethodSelector = ({ upgradeMethod, onChange }: Props) => (
       {upgradeMethod === 'cluster-restart' && (
         <>
           <p>
-            When using the cluster restart method, you will upgrade all Data Nodes at once. During this time, messages
-            will be buffered in the journal and processed as the Data Node cluster comes back online, leading to no data
-            loss provided your journal size is configured for the message volume which is expected during the Data Node
-            downtime.
+            {translate(
+              'When using the cluster restart method, you will upgrade all Data Nodes at once. During this time, messages will be buffered in the journal and processed as the Data Node cluster comes back online, leading to no data loss provided your journal size is configured for the message volume which is expected during the Data Node downtime.',
+            )}
           </p>
           <p>
-            If you are running a Data Node cluster with less than three nodes, the cluster restart method is the only
-            method available.
+            {translate(
+              'If you are running a Data Node cluster with less than three nodes, the cluster restart method is the only method available.',
+            )}
           </p>
           <p>
-            If you are running a Data Node cluster with three or more nodes, you can choose to use the cluster restart
-            method after consideration of your journal size and your message throughput.
+            {translate(
+              'If you are running a Data Node cluster with three or more nodes, you can choose to use the cluster restart method after consideration of your journal size and your message throughput.',
+            )}
           </p>
         </>
       )}
       {upgradeMethod === 'rolling-upgrade' && (
         <>
           <p>
-            Rolling upgrades can be performed on a running Data Node cluster only with <b>three or more nodes</b>, with
-            virtually no downtime.
+            {translate(
+              'Rolling upgrades can be performed on a running Data Node cluster only with {nodes}, with virtually no downtime.',
+              { nodes: <b>{translate('three or more nodes')}</b> },
+            )}
           </p>
           <p>
-            Data Nodes are individually stopped and upgraded in place. Alternatively, Data Nodes can be stopped and
-            replaced, one at a time, by hosts running the new version. During this process you can continue to index and
-            query data in your cluster.
+            {translate(
+              'Data Nodes are individually stopped and upgraded in place. Alternatively, Data Nodes can be stopped and replaced, one at a time, by hosts running the new version. During this process you can continue to index and query data in your cluster.',
+            )}
           </p>
         </>
       )}

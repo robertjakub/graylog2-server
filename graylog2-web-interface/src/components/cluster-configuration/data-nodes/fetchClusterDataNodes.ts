@@ -22,6 +22,7 @@ import type { Metric, NodeMetric } from 'types/metrics';
 import type { SearchParams } from 'stores/PaginationTypes';
 import type { DataNode } from 'components/datanode/Types';
 import { fetchDataNodes, keyFn as dataNodesKeyFn, type DataNodeResponse } from 'components/datanode/hooks/useDataNodes';
+import { translate } from 'i18n/translate';
 
 export const DATANODE_METRIC_NAMES = {
   totalMemory: 'opensearch.os.mem.total_in_bytes',
@@ -83,8 +84,8 @@ const fetchMetrics = async (hostname: string) => {
   try {
     return await defaultOnError(
       fetch('POST', qualifyUrl(`/datanodes/${hostname}/rest/metrics/multiple`), { metrics: METRIC_NAMES_LIST }),
-      `Loading metrics for Data Node "${hostname}" failed`,
-      'Could not load Data Node metrics.',
+      translate('Loading metrics for Data Node "{hostname}" failed', { hostname }),
+      translate('Could not load Data Node metrics.'),
     );
   } catch (_error) {
     return undefined;

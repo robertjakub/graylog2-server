@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 
 import { PaginatedEntityTable } from 'components/common';
 import type { FetchOptions } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import useTranslation from 'i18n/useTranslation';
 
 import { createColumnRenderers, DEFAULT_VISIBLE_COLUMNS } from './OpensearchNodesColumnConfiguration';
 import type { OpensearchNode, OpensearchNodesResponse } from './fetchClusterOpensearchNodes';
@@ -40,6 +41,7 @@ const OpensearchNodesExpandable = ({
   pageSizeLimit = undefined,
   refetchInterval = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [totalOpensearchNodes, setTotalOpensearchNodes] = useState<number | undefined>(undefined);
   const handleDataLoaded = (data: OpensearchNodesResponse) => {
     setTotalOpensearchNodes(data.pagination?.total ?? data.list.length);
@@ -59,7 +61,7 @@ const OpensearchNodesExpandable = ({
 
   return (
     <ClusterNodesSectionWrapper
-      title="OpenSearch Nodes"
+      title={t('OpenSearch Nodes')}
       titleCount={totalOpensearchNodes}
       onTitleCountClick={onSelectNodeType ?? null}
       collapsible={collapsible}>

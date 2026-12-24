@@ -25,6 +25,7 @@ import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { Metric, NodeMetric } from 'types/metrics';
 import type { StubResponse } from 'util/UtilityTypes';
 import { DEFAULT_PRODUCT_NAME } from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 export const GRAYLOG_NODE_METRIC_NAMES = {
   journalSize: 'org.graylog2.journal.size',
@@ -143,8 +144,8 @@ const fetchGraylogNodeMetrics = async (nodeIds: Array<string>, productName: stri
       try {
         const response = await defaultOnError(
           fetch('POST', url, { metrics: METRIC_NAMES_LIST }),
-          `Loading ${productName} node metrics failed with status`,
-          `Could not load ${productName} node metrics.`,
+          translate('Loading {productName} node metrics failed with status', { productName }),
+          translate('Could not load {productName} node metrics.', { productName }),
         );
 
         return { nodeId, response };

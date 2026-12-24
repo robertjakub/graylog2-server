@@ -22,6 +22,7 @@ import useLocation from 'routing/useLocation';
 import useHistory from 'routing/useHistory';
 import UserNotification from 'util/UserNotification';
 import extractErrorMessage from 'util/extractErrorMessage';
+import { translate } from 'i18n/translate';
 
 import type { ConfigurationCategory, ConfigurationValues } from './types';
 import {
@@ -31,12 +32,7 @@ import {
 } from './configurationFields';
 import useManagedConfiguration, { useUpdateManagedConfiguration } from './useManagedConfiguration';
 import useConfigurationRestart from './useConfigurationRestart';
-import {
-  hasChangedLiveParameter,
-  hasPendingSharedRestart,
-  needsRestartAfterSave,
-  restartTargetOf,
-} from './configurationRestart';
+import { hasChangedLiveParameter, hasPendingSharedRestart, needsRestartAfterSave } from './configurationRestart';
 
 type Options = {
   categories: Array<ConfigurationCategory>;
@@ -63,7 +59,6 @@ const useDataNodeConfigurationForm = ({ categories, nodeId, basePath }: Options)
     onSubmit: async (draftValues, { resetForm }) => {
       const saveOnly = saveOnlyRequested.current;
       const changes = buildConfigurationValuesPatch(formik.initialValues, draftValues, parameters);
-      const restartTarget = restartTargetOf(nodeId);
 
       let saved;
       try {
@@ -73,8 +68,8 @@ const useDataNodeConfigurationForm = ({ categories, nodeId, basePath }: Options)
         const details =
           error instanceof Error || typeof error === 'string' ? extractErrorMessage(error).trim() : undefined;
         UserNotification.error(
-          [details, 'Please try again.'].filter(Boolean).join(' '),
-          'Could not save Data Node configuration',
+          [details, translate('Please try again.')].filter(Boolean).join(' '),
+          translate('Could not save Data Node configuration'),
         );
 
         return;
@@ -85,8 +80,8 @@ const useDataNodeConfigurationForm = ({ categories, nodeId, basePath }: Options)
       if (!needsRestart) {
         UserNotification.success(
           hasChangedLiveParameter(parameters, changes)
-            ? 'Configuration saved. These changes do not need a Data Node restart.'
-            : 'Configuration saved.',
+            ? translate('Configuration saved. These changes do not need a Data Node restart.')
+            : translate('Configuration saved.'),
         );
 
         return;
@@ -94,7 +89,9 @@ const useDataNodeConfigurationForm = ({ categories, nodeId, basePath }: Options)
 
       if (saveOnly || !canRestart) {
         UserNotification.success(
-          `Configuration saved. Some changes take effect once ${restartTarget} ${nodeId === null ? 'are' : 'is'} restarted.`,
+          nodeId === null
+            ? translate('Configuration saved. Some changes take effect once the Data Nodes are restarted.')
+            : translate('Configuration saved. Some changes take effect once this Data Node is restarted.'),
         );
 
         return;
@@ -103,7 +100,9 @@ const useDataNodeConfigurationForm = ({ categories, nodeId, basePath }: Options)
       if (isRestarting) {
         // Saved values are picked up by the restart which is running already or by the next one
         UserNotification.success(
-          `Configuration saved. ${nodeId === null ? 'The Data Nodes are' : 'This Data Node is'} restarting already.`,
+          nodeId === null
+            ? translate('Configuration saved. The Data Nodes are restarting already.')
+            : translate('Configuration saved. This Data Node is restarting already.'),
         );
 
         return;

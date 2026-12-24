@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Spinner } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const InfoList = styled.dl(
   ({ theme }) => css`
@@ -51,14 +52,14 @@ const OpenSearchUpgradeInfo = ({
   unavailableDataNodes: number;
 }) => (
   <InfoList>
-    <dt>Current OpenSearch version:</dt>
-    <dd>{isLoading ? <Spinner text="Loading..." /> : (currentVersion ?? 'Unknown')}</dd>
-    <dt>Target OpenSearch version:</dt>
-    <dd>{isLoading ? <Spinner text="Loading..." /> : (targetVersion ?? currentVersion ?? 'Unknown')}</dd>
-    <dt>Data Nodes:</dt>
+    <dt>{translate('Current OpenSearch version:')}</dt>
+    <dd>{isLoading ? <Spinner text={translate('Loading...')} /> : (currentVersion ?? 'Unknown')}</dd>
+    <dt>{translate('Target OpenSearch version:')}</dt>
+    <dd>{isLoading ? <Spinner text={translate('Loading...')} /> : (targetVersion ?? currentVersion ?? 'Unknown')}</dd>
+    <dt>{translate('Data Nodes:')}</dt>
     <dd>
       {isLoading ? (
-        <Spinner text="Loading..." />
+        <Spinner text={translate('Loading...')} />
       ) : (
         `${availableDataNodes + unavailableDataNodes} (${availableDataNodes} available)`
       )}

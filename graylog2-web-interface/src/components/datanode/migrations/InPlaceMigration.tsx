@@ -31,6 +31,7 @@ import JournalDowntimeWarning from 'components/datanode/migrations/in-place/Jour
 import StopMessageProcessing from 'components/datanode/migrations/in-place/StopMessageProcessing';
 import CompatibilityCheckStep from 'components/datanode/migrations/CompatibilityCheckStep';
 import RestartGraylog from 'components/datanode/migrations/in-place/RestartGraylog';
+import useTranslation from 'i18n/useTranslation';
 
 import MigrationStepsPanel from './common/MigrationStepsPanel';
 
@@ -43,6 +44,7 @@ const StyledTitle = styled.h3`
 `;
 
 const InPlaceMigration = ({ currentStep, onTriggerStep }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const onStepComplete = async (step: MigrationActions, args: StepArgs = {}) => onTriggerStep(step, args);
 
   const renderStepComponent = (step: MigrationStateItem, hideActions: boolean) => {
@@ -78,8 +80,8 @@ const InPlaceMigration = ({ currentStep, onTriggerStep }: MigrationStepComponent
 
   return (
     <Col>
-      <StyledTitle>In-Place migration</StyledTitle>
-      <p>Follow these steps to migrate your existing OpenSearch 2.x or 1.3.x cluster to Data Nodes.</p>
+      <StyledTitle>{t('In-Place migration')}</StyledTitle>
+      <p>{t('Follow these steps to migrate your existing OpenSearch 2.x or 1.3.x cluster to Data Nodes.')}</p>
       <MigrationStepsPanel
         currentStep={currentStep}
         sortedMigrationSteps={IN_PLACE_MIGRATION_STEPS}

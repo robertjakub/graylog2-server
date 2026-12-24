@@ -21,15 +21,17 @@ import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/co
 import { Space } from 'preflight/components/common';
 import MigrationDatanodeList from 'components/datanode/migrations/MigrationDatanodeList';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const RestartGraylog = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
     <>
-      <p>Almost there!</p>
+      <p>{t('Almost there!')}</p>
       <p>
-        Please remove the <code>elasticsearch_hosts</code> line from your <code>server.conf</code>
+        Please remove the <code>{t('elasticsearch_hosts')}</code> {t('line from your')} <code>{t('server.conf')}</code>
       </p>
       <p>
         E.g.,{' '}
@@ -41,11 +43,11 @@ const RestartGraylog = ({ currentStep, onTriggerStep, hideActions }: MigrationSt
       <Space h="md" />
       <MigrationDatanodeList showProvisioningState={false} />
       <p>
-        Please wait for all data nodes to become &apos;AVAILABLE&apos;. Please check the data node&apos;s log if they do
-        not become available within 1-2 minutes.
+        {t(
+          "Please wait for all data nodes to become 'AVAILABLE'. Please check the data node's log if they do not become available within 1-2 minutes.",
+        )}
       </p>
-      {/* eslint-disable-next-line react/no-unescaped-entities */}
-      <p>Once that's done, please restart {productName} to finish the migration.</p>
+      <p>{t("Once that's done, please restart {product} to finish the migration.", { product: productName })}</p>
       <MigrationStepTriggerButtonToolbar
         hidden={hideActions}
         nextSteps={currentStep.next_steps}

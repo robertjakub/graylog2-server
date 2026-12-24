@@ -20,6 +20,7 @@ import { Button, Col, Label, Row, Table } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import { isDataNodeAvailable } from 'components/datanode/hooks/useDataNodeUpgradeStatus';
 import type { DataNodeInformation } from 'components/datanode/hooks/useDataNodeUpgradeStatus';
+import { translate } from 'i18n/translate';
 
 type Props = {
   outdatedNodes: DataNodeInformation[];
@@ -53,7 +54,7 @@ const DataNodeUpgradeNodes = ({ outdatedNodes, upToDateNodes, upgradedListRef, o
     <br />
     <Row>
       <Col sm={6}>
-        <h3>Outdated Nodes</h3>
+        <h3>{translate('Outdated Nodes')}</h3>
         <br />
         <Table>
           <tbody>
@@ -69,21 +70,21 @@ const DataNodeUpgradeNodes = ({ outdatedNodes, upToDateNodes, upgradedListRef, o
                     disabled={!node?.upgrade_possible}
                     bsSize="sm"
                     bsStyle="primary">
-                    Start Upgrade Process
+                    {translate('Start Upgrade Process')}
                   </Button>
                 </td>
               </tr>
             ))}
             {!outdatedNodes?.length && (
               <tr>
-                <td>No outdated nodes found.</td>
+                <td>{translate('No outdated nodes found.')}</td>
               </tr>
             )}
           </tbody>
         </Table>
       </Col>
       <Col sm={6}>
-        <h3>Upgraded Nodes</h3>
+        <h3>{translate('Upgraded Nodes')}</h3>
         <br />
         <Table>
           <tbody ref={upgradedListRef}>
@@ -102,7 +103,7 @@ const DataNodeUpgradeNodes = ({ outdatedNodes, upToDateNodes, upgradedListRef, o
             ))}
             {!upToDateNodes?.length && (
               <tr>
-                <td>No upgraded nodes found.</td>
+                <td>{translate('No upgraded nodes found.')}</td>
               </tr>
             )}
           </tbody>

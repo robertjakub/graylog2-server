@@ -27,8 +27,10 @@ import { IN_PLACE_MIGRATION_STEPS, MIGRATION_STATE } from 'components/datanode/C
 import MigrationError from 'components/datanode/migrations/common/MigrationError';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const ManualMigrationStep = () => {
+  const { t } = useTranslation();
   const { currentStep } = useMigrationState();
   const { onTriggerNextState } = useTriggerMigrationState();
   const sendTelemetry = useSendTelemetry('migration');
@@ -59,14 +61,14 @@ const ManualMigrationStep = () => {
           <form className="form form-horizontal" onSubmit={() => {}}>
             <Input
               id="datanode-migration-type-select"
-              label="Migration type"
+              label={t('Migration type')}
               required
               autoFocus
-              help="The type of migration you want to do."
+              help={t('The type of migration you want to do.')}
               labelClassName="col-sm-3"
               wrapperClassName="col-sm-9">
               <Select
-                placeholder="Select migration type"
+                placeholder={t('Select migration type')}
                 clearable={false}
                 inputId="datanode-migration-type-select"
                 options={migrationTypeOptions}

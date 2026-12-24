@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 
 import { BootstrapModalWrapper, Button } from 'components/bootstrap';
 import ClientCertForm from 'components/datanode/client-certificate/ClientCertForm';
+import { translate } from 'i18n/translate';
 
 const CreateClientCertificateButton = () => {
   const [showCertificateForm, setShowCertificateForm] = useState(false);
@@ -26,7 +27,7 @@ const CreateClientCertificateButton = () => {
   return (
     <>
       <Button bsStyle="primary" bsSize="small" onClick={() => setShowCertificateForm(true)}>
-        Generate client certificate
+        {translate('Generate client certificate')}
       </Button>
       {showCertificateForm && (
         <BootstrapModalWrapper showModal={showCertificateForm} onHide={() => onCancel()} bsSize="lg">

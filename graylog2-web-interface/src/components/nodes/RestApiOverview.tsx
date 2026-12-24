@@ -18,6 +18,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import RelativeTime from 'components/common/RelativeTime';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDl = styled.dl`
   margin-top: 5px;
@@ -37,13 +38,14 @@ type RestApiOverviewProps = {
 };
 
 const RestApiOverview = ({ node }: RestApiOverviewProps) => {
+  const { t } = useTranslation();
   const { transport_address, last_seen } = node;
 
   return (
     <StyledDl>
-      <dt>Transport address:</dt>
+      <dt>{t('Transport address:')}</dt>
       <dd>{transport_address}</dd>
-      <dt>Last seen:</dt>
+      <dt>{t('Last seen:')}</dt>
       <dd>
         <RelativeTime dateTime={last_seen} />
       </dd>

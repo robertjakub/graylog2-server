@@ -19,6 +19,7 @@ import React from 'react';
 import { Label } from 'components/bootstrap';
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ClusterGraylogNode } from '../fetchClusterGraylogNodes';
 import { NodePrimary, SecondaryText } from '../../shared-components/NodeMetricsLayout';
@@ -38,6 +39,7 @@ const getNodeDisplayName = (node: ClusterGraylogNode) => {
 };
 
 const HostnameCell = ({ node }: Props) => {
+  const { t } = useTranslation();
   const nodeId = node.node_id;
   const nodeName = getNodeDisplayName(node);
 
@@ -46,7 +48,7 @@ const HostnameCell = ({ node }: Props) => {
       {nodeId ? <Link to={Routes.SYSTEM.CLUSTER.NODE_SHOW(nodeId)}>{nodeName}</Link> : nodeName}
       {node.is_leader && (
         <SecondaryText>
-          <Label bsSize="xs">Leader</Label>
+          <Label bsSize="xs">{t('Leader')}</Label>
         </SecondaryText>
       )}
     </NodePrimary>

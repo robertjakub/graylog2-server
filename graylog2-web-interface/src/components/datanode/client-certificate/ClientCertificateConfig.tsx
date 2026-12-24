@@ -17,11 +17,12 @@
 import React from 'react';
 
 import CreateClientCertificateButton from 'components/datanode/client-certificate/CreateClientCertificateButton';
+import { translate } from 'i18n/translate';
 
 const ClientCertificateConfig = () => (
   <div>
-    <h2>Client Certificate</h2>
-    <p>Generate client certificates for 3rd party tool</p>
+    <h2>{translate('Client Certificate')}</h2>
+    <p>{translate('Generate client certificates for 3rd party tool')}</p>
     <CreateClientCertificateButton />
   </div>
 );

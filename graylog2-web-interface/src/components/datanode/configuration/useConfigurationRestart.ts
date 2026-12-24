@@ -18,6 +18,7 @@ import { useState } from 'react';
 
 import usePermissions from 'hooks/usePermissions';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import { useRestartDataNodes } from './useManagedConfiguration';
 import useDataNodeRestartProgress from './useDataNodeRestartProgress';
@@ -37,7 +38,9 @@ const useConfigurationRestart = (nodeId: string | null) => {
     try {
       await restartDataNodes(force);
       markRestartRequested();
-      UserNotification.success(`Configuration saved. Restarting ${restartTarget}.`);
+      UserNotification.success(
+        translate('Configuration saved. Restarting {restartTarget}.', { restartTarget: restartTarget }),
+      );
     } catch (error) {
       const startError = rollingRestartStartError(error);
 
@@ -47,7 +50,10 @@ const useConfigurationRestart = (nodeId: string | null) => {
         return;
       }
 
-      UserNotification.error(startError.message, `Configuration saved, but ${restartTarget} could not be restarted`);
+      UserNotification.error(
+        startError.message,
+        translate('Configuration saved, but {restartTarget} could not be restarted', { restartTarget: restartTarget }),
+      );
     }
   };
 

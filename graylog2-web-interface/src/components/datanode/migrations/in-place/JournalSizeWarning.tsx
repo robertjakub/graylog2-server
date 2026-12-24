@@ -18,16 +18,19 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const JournalSizeWarning = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
-    <Alert bsStyle="warning" title="Journal size warning">
+    <Alert bsStyle="warning" title={t('Journal size warning')}>
       <p>
-        Please note that during migration you will have to stop processing on your {productName} node, this will result
-        in the journal growing in size. Therefore you will have to increase your journal volume size during the Journal
-        size downsize step or earlier.
+        {t(
+          'Please note that during migration you will have to stop processing on your {product} node, this will result in the journal growing in size. Therefore you will have to increase your journal volume size during the Journal size downsize step or earlier.',
+          { product: productName },
+        )}
       </p>
     </Alert>
   );

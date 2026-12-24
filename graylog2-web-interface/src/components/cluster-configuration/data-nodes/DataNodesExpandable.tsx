@@ -23,6 +23,7 @@ import type { FetchOptions } from 'components/common/PaginatedEntityTable/useFet
 import useProductName from 'brand-customization/useProductName';
 import usePermissions from 'hooks/usePermissions';
 import useManagedConfiguration from 'components/datanode/configuration/useManagedConfiguration';
+import useTranslation from 'i18n/useTranslation';
 
 import {
   createColumnDefinitions,
@@ -50,6 +51,7 @@ const DataNodesExpandable = ({
   pageSizeLimit = undefined,
   refetchInterval = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [totalDataNodes, setTotalDataNodes] = useState<number | undefined>(undefined);
   const productName = useProductName();
   const { isPermitted } = usePermissions();
@@ -80,7 +82,7 @@ const DataNodesExpandable = ({
 
   return (
     <ClusterNodesSectionWrapper
-      title="Data Nodes"
+      title={t('Data Nodes')}
       titleCount={totalDataNodes}
       onTitleCountClick={onSelectNodeType ?? null}
       collapsible={collapsible}>

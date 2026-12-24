@@ -25,6 +25,7 @@ import { Spinner } from 'components/common';
 import useClusterNodes, { NODES_REFETCH_INTERVAL } from 'hooks/useClusterNodes';
 import ClusterTrafficGraph from 'components/cluster/ClusterTrafficGraph';
 import GraphDaysContextProvider from 'components/common/Graph/contexts/GraphDaysContextProvider';
+import { translate } from 'i18n/translate';
 
 const StyledDl = styled.dl`
   margin-bottom: 0;
@@ -35,7 +36,7 @@ const StyledH2 = styled.h2(
   `,
 );
 
-const Header = () => <StyledH2>Cluster</StyledH2>;
+const Header = () => <StyledH2>{translate('Cluster')}</StyledH2>;
 
 const ClusterInfo = () => {
   const { nodes, clusterId, nodeCount, isError } = useClusterNodes({ refetchInterval: NODES_REFETCH_INTERVAL });
@@ -46,9 +47,9 @@ const ClusterInfo = () => {
 
   return (
     <StyledDl className="system-dl">
-      <dt>Cluster ID:</dt>
+      <dt>{translate('Cluster ID:')}</dt>
       <dd>{clusterId ?? 'Not available'}</dd>
-      <dt>Number of nodes:</dt>
+      <dt>{translate('Number of nodes:')}</dt>
       <dd>{nodes ? nodeCount : 'Not available'}</dd>
     </StyledDl>
   );

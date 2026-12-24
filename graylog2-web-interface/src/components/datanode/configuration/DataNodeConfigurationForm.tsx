@@ -23,6 +23,8 @@ import { ConfirmLeaveDialog, FormSubmit, LinkContainer } from 'components/common
 import { SectionNav, SectionNavItem } from 'components/configurations/SectionNav';
 import usePermissions from 'hooks/usePermissions';
 import RoutePaths from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { ConfigurationCategory } from './types';
 import useDataNodeConfigurationForm from './useDataNodeConfigurationForm';
@@ -44,7 +46,7 @@ const SectionLink = ({ category, basePath }: SectionLinkProps) => {
   return (
     <SectionNavItem className={isActive ? 'active' : undefined}>
       <LinkContainer to={path}>
-        <NavItem title={category.label} withMinHeight={false} aria-current={isActive ? 'page' : undefined}>
+        <NavItem title={translate(category.label)} withMinHeight={false} aria-current={isActive ? 'page' : undefined}>
           {category.label}
         </NavItem>
       </LinkContainer>
@@ -65,6 +67,7 @@ type Props = React.PropsWithChildren<{
 }>;
 
 const DataNodeConfigurationForm = ({ categories, nodeId, basePath, children = undefined }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const {
     formik,
@@ -96,7 +99,7 @@ const DataNodeConfigurationForm = ({ categories, nodeId, basePath, children = un
 
   return (
     <FormikProvider value={formik}>
-      <Form noValidate aria-label="Data Node configuration">
+      <Form noValidate aria-label={t('Data Node configuration')}>
         {hasUnsavedChanges && !isSubmitting && (
           <ConfirmLeaveDialog question="Discard your unsaved configuration changes?" ignoredRoutes={ignoredRoutes} />
         )}
@@ -107,7 +110,7 @@ const DataNodeConfigurationForm = ({ categories, nodeId, basePath, children = un
           </Col>
           {showNavigation && (
             <Col md={2}>
-              <nav aria-label="Data Node configuration sections">
+              <nav aria-label={t('Data Node configuration sections')}>
                 <SectionNav>
                   {categories.map((category) => (
                     <SectionLink key={category.id} category={category} basePath={basePath} />
@@ -170,13 +173,13 @@ const DataNodeConfigurationForm = ({ categories, nodeId, basePath, children = un
                           type="button"
                           disabled={!hasUnsavedChanges || isSubmitting}
                           onClick={saveChangesWithoutRestart}>
-                          Save changes
+                          {t('Save changes')}
                         </Button>
                       )
                     }
                     isAsyncSubmit
                     isSubmitting={isSubmitting}
-                    submitLoadingText="Saving changes..."
+                    submitLoadingText={t(translate('Saving changes...'))}
                     disabledSubmit={!hasUnsavedChanges && !offerRestart}
                     disabledCancel={!hasUnsavedChanges}
                     onCancel={() => resetForm()}
@@ -189,7 +192,7 @@ const DataNodeConfigurationForm = ({ categories, nodeId, basePath, children = un
       </Form>
       {forceRestart.failedChecks.length > 0 && (
         <ForceStartConfirmDialog
-          title="Restart the Data Nodes anyway?"
+          title={t('Restart the Data Nodes anyway?')}
           intro="The configuration has been saved, but the checks before a rolling restart did not pass."
           confirmText="Restart Data Nodes anyway"
           submittingText="Restarting..."

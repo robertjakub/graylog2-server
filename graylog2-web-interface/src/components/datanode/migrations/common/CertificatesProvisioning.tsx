@@ -23,12 +23,14 @@ import { Spinner } from 'components/common';
 import useMigrationState from 'components/datanode/hooks/useMigrationState';
 import MigrationDatanodeList from 'components/datanode/migrations/MigrationDatanodeList';
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const CertificatesProvisioning = ({ currentStep, onTriggerStep, hideActions }: MigrationStepComponentProps) => {
+  const { t } = useTranslation();
   const { currentStep: step, isLoading } = useMigrationState({ refetchInterval: 3000 });
 
   if (isLoading) {
-    return <Spinner text="Loading migration state." />;
+    return <Spinner text={t('Loading migration state.')} />;
   }
 
   const isProvisioningOverview = step.state === MIGRATION_STATE.PROVISION_ROLLING_UPGRADE_NODES_WITH_CERTIFICATES.key;
@@ -39,13 +41,15 @@ const CertificatesProvisioning = ({ currentStep, onTriggerStep, hideActions }: M
     <>
       {isProvisioningOverview && (
         <p>
-          Certificate authority has been configured successfully.
+          {t('Certificate authority has been configured successfully.')}
           <br />
-          You can now provision certificate for your Data Nodes.
+          {t('You can now provision certificate for your Data Nodes.')}
         </p>
       )}
-      {isProvisioningRunning && !haveNextStep && <Spinner text="Provisioning certificate" />}
-      {isProvisioningRunning && haveNextStep && <Alert bsStyle="success">Provisioning the Data Node finished.</Alert>}
+      {isProvisioningRunning && !haveNextStep && <Spinner text={t('Provisioning certificate')} />}
+      {isProvisioningRunning && haveNextStep && (
+        <Alert bsStyle="success">{t('Provisioning the Data Node finished.')}</Alert>
+      )}
       <MigrationDatanodeList />
       <br />
       <MigrationStepTriggerButtonToolbar

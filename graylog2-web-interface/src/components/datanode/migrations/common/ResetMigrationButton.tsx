@@ -27,10 +27,12 @@ import { QUERY_KEY as DATA_NODES_CA_QUERY_KEY } from 'preflight/hooks/useDataNod
 import { MIGRATION_STATE_QUERY_KEY } from 'components/datanode/hooks/useMigrationState';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const resetMigration = async () => Migration.resetState();
 
 const ResetMigrationButton = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showDialog, setShowDialog] = useState(false);
   const sendTelemetry = useSendTelemetry('migration');
@@ -72,15 +74,15 @@ const ResetMigrationButton = () => {
   return (
     <>
       <Button bsStyle="primary" bsSize="small" onClick={handleResetClick}>
-        Reset Migration
+        {t('Reset Migration')}
       </Button>
       {showDialog && (
         <ConfirmDialog
-          title="Reset Migration"
+          title={t('Reset Migration')}
           show
           onConfirm={handleConfirmClick}
           onCancel={() => setShowDialog(false)}>
-          Are you sure you want to reset the migration?
+          {t('Are you sure you want to reset the migration?')}
         </ConfirmDialog>
       )}
     </>

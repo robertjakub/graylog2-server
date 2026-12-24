@@ -23,6 +23,7 @@ import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { DataNodes } from 'components/datanode/Types';
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 export const bulkRemoveDataNode = async (
   entity_ids: string[],
@@ -41,18 +42,23 @@ export const bulkRemoveDataNode = async (
 
     if (failures?.length === entity_ids.length) {
       UserNotification.error(
-        `Removing Data Node failed with status: ${JSON.stringify(failures)}`,
-        'Could not remove Data Nodes.',
+        translate('Removing Data Node failed with status: {failures}', { failures: JSON.stringify(failures) }),
+        translate('Could not remove Data Nodes.'),
       );
     }
 
     if (successfully_performed) {
       UserNotification.success(
-        `${successfully_performed} Data Node${successfully_performed > 1 ? 's' : ''} removed successfully.`,
+        translate('{count, plural, one{# Data Node removed successfully.} other{# Data Nodes removed successfully.}}', {
+          count: successfully_performed,
+        }),
       );
     }
   } catch (errorThrown) {
-    UserNotification.error(`Removing Data Node failed with status: ${errorThrown}`, 'Could not remove Data Nodes.');
+    UserNotification.error(
+      translate('Removing Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not remove Data Nodes.'),
+    );
   }
 };
 
@@ -73,18 +79,23 @@ export const bulkStartDataNode = async (
 
     if (failures?.length === entity_ids.length) {
       UserNotification.error(
-        `Starting Data Node failed with status: ${JSON.stringify(failures)}`,
-        'Could not start Data Nodes.',
+        translate('Starting Data Node failed with status: {failures}', { failures: JSON.stringify(failures) }),
+        translate('Could not start Data Nodes.'),
       );
     }
 
     if (successfully_performed) {
       UserNotification.success(
-        `${successfully_performed} Data Node${successfully_performed > 1 ? 's' : ''} started successfully.`,
+        translate('{count, plural, one{# Data Node started successfully.} other{# Data Nodes started successfully.}}', {
+          count: successfully_performed,
+        }),
       );
     }
   } catch (errorThrown) {
-    UserNotification.error(`Starting Data Node failed with status: ${errorThrown}`, 'Could not start Data Nodes.');
+    UserNotification.error(
+      translate('Starting Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not start Data Nodes.'),
+    );
   }
 };
 
@@ -103,18 +114,23 @@ export const bulkStopDataNode = async (
 
     if (failures?.length === entity_ids.length) {
       UserNotification.error(
-        `Stopping Data Node failed with status: ${JSON.stringify(failures)}`,
-        'Could not stop Data Nodes.',
+        translate('Stopping Data Node failed with status: {failures}', { failures: JSON.stringify(failures) }),
+        translate('Could not stop Data Nodes.'),
       );
     }
 
     if (successfully_performed) {
       UserNotification.success(
-        `${successfully_performed} Data Node${successfully_performed > 1 ? 's' : ''} stopped successfully.`,
+        translate('{count, plural, one{# Data Node stopped successfully.} other{# Data Nodes stopped successfully.}}', {
+          count: successfully_performed,
+        }),
       );
     }
   } catch (errorThrown) {
-    UserNotification.error(`Stopping Data Node failed with status: ${errorThrown}`, 'Could not stop Data Nodes.');
+    UserNotification.error(
+      translate('Stopping Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not stop Data Nodes.'),
+    );
   }
 };
 
@@ -122,9 +138,12 @@ export const removeDataNode = async (datanodeId: string) => {
   try {
     await Datanode.removeNode(datanodeId);
 
-    UserNotification.success(`Data Node "${datanodeId}" removed successfully.`);
+    UserNotification.success(translate('Data Node "{datanodeId}" removed successfully.', { datanodeId: datanodeId }));
   } catch (errorThrown) {
-    UserNotification.error(`Removing Data Node failed with status: ${errorThrown}`, 'Could not remove the Data Node.');
+    UserNotification.error(
+      translate('Removing Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not remove the Data Node.'),
+    );
   }
 };
 
@@ -132,9 +151,12 @@ export const startDataNode = async (datanodeId: string) => {
   try {
     await Datanode.startNode(datanodeId);
 
-    UserNotification.success(`Data Node "${datanodeId}" started successfully.`);
+    UserNotification.success(translate('Data Node "{datanodeId}" started successfully.', { datanodeId: datanodeId }));
   } catch (errorThrown) {
-    UserNotification.error(`Starting Data Node failed with status: ${errorThrown}`, 'Could not start the Data Node.');
+    UserNotification.error(
+      translate('Starting Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not start the Data Node.'),
+    );
   }
 };
 
@@ -142,9 +164,12 @@ export const stopDataNode = async (datanodeId: string) => {
   try {
     await Datanode.stopNode(datanodeId);
 
-    UserNotification.success(`Data Node "${datanodeId}" stopped successfully.`);
+    UserNotification.success(translate('Data Node "{datanodeId}" stopped successfully.', { datanodeId: datanodeId }));
   } catch (errorThrown) {
-    UserNotification.error(`Stopping Data Node failed with status: ${errorThrown}`, 'Could not stop the Data Node.');
+    UserNotification.error(
+      translate('Stopping Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not stop the Data Node.'),
+    );
   }
 };
 
@@ -152,9 +177,12 @@ export const rejoinDataNode = async (datanodeId: string) => {
   try {
     await Datanode.resetNode(datanodeId);
 
-    UserNotification.success(`Data Node "${datanodeId}" rejoined successfully.`);
+    UserNotification.success(translate('Data Node "{datanodeId}" rejoined successfully.', { datanodeId: datanodeId }));
   } catch (errorThrown) {
-    UserNotification.error(`Rejoining Data Node failed with status: ${errorThrown}`, 'Could not rejoin the Data Node.');
+    UserNotification.error(
+      translate('Rejoining Data Node failed with status: {error}', { error: errorThrown }),
+      translate('Could not rejoin the Data Node.'),
+    );
   }
 };
 
@@ -165,10 +193,10 @@ export type UseDataNodesOptions = {
 export const renewDatanodeCertificate = (nodeId: string) =>
   CertificateRenewal.initiateCertRenewalForNode(nodeId)
     .then(() => {
-      UserNotification.success('Certificate renewed successfully.');
+      UserNotification.success(translate('Certificate renewed successfully.'));
     })
     .catch((error) => {
-      UserNotification.error(`Certificate renewal failed with error: ${error}`);
+      UserNotification.error(translate('Certificate renewal failed with error: {error}', { error: error }));
     });
 
 export const fetchDataNodes = async (params: SearchParams): Promise<DataNodeResponse> =>
@@ -208,8 +236,8 @@ const useDataNodes = (
     queryFn: () =>
       defaultOnError(
         fetchDataNodes(searchParams),
-        'Loading Data Nodes failed with status',
-        'Could not load Data Nodes.',
+        translate('Loading Data Nodes failed with status'),
+        translate('Could not load Data Nodes.'),
       ),
     notifyOnChangeProps: ['data', 'error'],
     refetchInterval,

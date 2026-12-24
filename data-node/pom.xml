@@ -51,6 +51,13 @@
             https://graylog-ci-cache.s3.eu-west-1.amazonaws.com/downloads/datanode-opensearch
         </opensearch.cache.url>
         <opensearch.distribution.platform>linux</opensearch.distribution.platform>
+        <!--
+          Assembly knobs: by default the tarball packs every unpacked distribution. The split-* profiles
+          (or -D overrides of the same properties) pack only a subset, e.g. for platform- or
+          version-specific tarballs.
+        -->
+        <opensearch.dist.include>*/**</opensearch.dist.include>
+        <datanode.package.suffix/>
 
         <!--
            We don't need to sign anything in this module. This fixes a release build error related to setting
@@ -630,6 +637,51 @@
                             <unpack>true</unpack>
                         </configuration>
                     </execution>
+                    <!--
+                      macOS aarch64 dists for running the Data Node locally on Apple Silicon. Always fetched from
+                      the macos cache URLs (independent of opensearch.distribution.platform) and unpacked into a
+                      staging directory: the bundles' internal top-level directory is mislabeled
+                      'opensearch-<version>-linux-aarch64' and would collide with the real Linux aarch64 dist.
+                      The 'stage-macos-distributions' execution renames them into place afterwards.
+                    -->
+                    <execution>
+                        <id>unpack-opensearch-compat-macos-aarch64</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>wget</goal>
+                        </goals>
+                        <configuration>
+                            <!--suppress UnresolvedMavenProperty, MavenModelInspection -->
+                            <skip>${opensearch.unpack.compat.macos.skip}</skip>
+                            <url>
+                                ${opensearch.cache.url}/opensearch-${opensearch.compat.version}-macos-aarch64-datanode.tar.gz
+                            </url>
+                            <outputFileName>
+                                opensearch-${opensearch.compat.version}-macos-aarch64-datanode.tar.gz
+                            </outputFileName>
+                            <outputDirectory>${project.build.directory}/opensearch-macos-staging</outputDirectory>
+                            <unpack>true</unpack>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>unpack-opensearch-latest-macos-aarch64</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>wget</goal>
+                        </goals>
+                        <configuration>
+                            <!--suppress UnresolvedMavenProperty, MavenModelInspection -->
+                            <skip>${opensearch.unpack.latest.macos.skip}</skip>
+                            <url>
+                                ${opensearch.cache.url}/opensearch-${opensearch.latest.version}-macos-aarch64-datanode.tar.gz
+                            </url>
+                            <outputFileName>
+                                opensearch-${opensearch.latest.version}-macos-aarch64-datanode.tar.gz
+                            </outputFileName>
+                            <outputDirectory>${project.build.directory}/opensearch-macos-staging</outputDirectory>
+                            <unpack>true</unpack>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 
@@ -755,7 +807,7 @@
                     </descriptors>
                     <!-- to make it easier to collect assemblies, we put them into the _parent's_ build directory -->
                     <outputDirectory>${project.basedir}/../target/assembly</outputDirectory>
-                    <finalName>datanode-${project.version}-${artifact.timestamp}</finalName>
+                    <finalName>datanode-${project.version}${datanode.package.suffix}-${artifact.timestamp}</finalName>
                 </configuration>
             </plugin>
 
@@ -807,9 +859,53 @@
                                 def latestX64 = platform == 'macos' || unpacked(latest, 'x64')
                                 props.setProperty('opensearch.unpack.compat.skip', String.valueOf(compatAarch64))
                                 props.setProperty('opensearch.unpack.latest.skip', String.valueOf(latestAarch64))
+                                def compatMacos = new File(dir, 'opensearch-' + compat + '-macos-aarch64').isDirectory()
+                                def latestMacos = new File(dir, 'opensearch-' + latest + '-macos-aarch64').isDirectory()
                                 props.setProperty('opensearch.unpack.compat.x64.skip', String.valueOf(compatX64))
                                 props.setProperty('opensearch.unpack.latest.x64.skip', String.valueOf(latestX64))
-                                log.info('OpenSearch unpack skip flags: compat(x64=' + compatX64 + ', aarch64=' + compatAarch64 + ') latest(x64=' + latestX64 + ', aarch64=' + latestAarch64 + ')')
+                                props.setProperty('opensearch.unpack.compat.macos.skip', String.valueOf(compatMacos))
+                                props.setProperty('opensearch.unpack.latest.macos.skip', String.valueOf(latestMacos))
+                                log.info('OpenSearch unpack skip flags: compat(x64=' + compatX64 + ', aarch64=' + compatAarch64 + ', macos=' + compatMacos + ') latest(x64=' + latestX64 + ', aarch64=' + latestAarch64 + ', macos=' + latestMacos + ')')
+                            ]]></script>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <!-- Rename the mislabeled macOS aarch64 unpack dirs into their final
+                             'opensearch-<version>-macos-aarch64' names and clean up the staging directory. -->
+                        <id>stage-macos-distributions</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>eval</goal>
+                        </goals>
+                        <configuration>
+                            <engineName>groovy</engineName>
+                            <script><![CDATA[
+                                def staging = new File(project.build.directory, 'opensearch-macos-staging')
+                                def targetDir = new File(project.build.directory, 'opensearch')
+                                def props = project.properties
+                                [props.getProperty('opensearch.compat.version'), props.getProperty('opensearch.latest.version')].each { v ->
+                                    def src = new File(staging, 'opensearch-' + v + '-linux-aarch64')
+                                    def dst = new File(targetDir, 'opensearch-' + v + '-macos-aarch64')
+                                    if (dst.isDirectory()) {
+                                        // already staged by a previous build
+                                    } else if (src.isDirectory()) {
+                                        if (!src.renameTo(dst)) {
+                                            throw new RuntimeException('Failed to rename ' + src + ' to ' + dst)
+                                        }
+                                        log.info('Staged macOS aarch64 distribution ' + dst.getName())
+                                    } else {
+                                        log.warn('No macOS aarch64 distribution found for version ' + v)
+                                    }
+                                }
+                                def deleteRecursively = { File f ->
+                                    if (f.isDirectory()) {
+                                        f.listFiles().each { deleteRecursively(it) }
+                                    }
+                                    if (f.exists() && !f.delete()) {
+                                        log.warn('Could not delete ' + f)
+                                    }
+                                }
+                                deleteRecursively(staging)
                             ]]></script>
                         </configuration>
                     </execution>
@@ -906,6 +1002,31 @@
             </activation>
             <properties>
                 <opensearch.distribution.platform>macos</opensearch.distribution.platform>
+            </properties>
+        </profile>
+
+        <!-- Split tarball profiles: pack only the distributions of one platform/architecture (both OpenSearch versions).
+             For a single OpenSearch version additionally override opensearch.dist.include, e.g.
+             -Dopensearch.dist.include=opensearch-3.7.0-linux-aarch64/** -Ddatanode.package.suffix=-linux-aarch64-3.7.0 -->
+        <profile>
+            <id>split-linux-x64</id>
+            <properties>
+                <opensearch.dist.include>opensearch-*-linux-x64/**</opensearch.dist.include>
+                <datanode.package.suffix>-linux-x64</datanode.package.suffix>
+            </properties>
+        </profile>
+        <profile>
+            <id>split-linux-aarch64</id>
+            <properties>
+                <opensearch.dist.include>opensearch-*-linux-aarch64/**</opensearch.dist.include>
+                <datanode.package.suffix>-linux-aarch64</datanode.package.suffix>
+            </properties>
+        </profile>
+        <profile>
+            <id>split-macos-aarch64</id>
+            <properties>
+                <opensearch.dist.include>opensearch-*-macos-aarch64/**</opensearch.dist.include>
+                <datanode.package.suffix>-macos-aarch64</datanode.package.suffix>
             </properties>
         </profile>
     </profiles>

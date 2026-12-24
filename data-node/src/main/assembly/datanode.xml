@@ -22,7 +22,7 @@
             <directory>${project.build.directory}/opensearch</directory>
             <outputDirectory>dist</outputDirectory>
             <includes>
-                <include>*/**</include>
+                <include>${opensearch.dist.include}</include>
             </includes>
             <!-- strip the bundled JDKs; Data Node falls back to an external JVM (see OpensearchDistribution) -->
             <excludes>

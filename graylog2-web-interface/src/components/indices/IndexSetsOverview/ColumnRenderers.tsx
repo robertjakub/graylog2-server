@@ -23,6 +23,7 @@ import { Timestamp } from 'components/common';
 import TextOverflowEllipsis from 'components/common/TextOverflowEllipsis';
 import NumberUtils from 'util/NumberUtils';
 import { formatReadableNumber } from 'util/NumberFormatting';
+import { translate } from 'i18n/translate';
 
 import { INDEX_SET_CATEGORY_TITLES } from './Constants';
 import type { IndexSetCategory, IndexSetEntity } from './types';
@@ -53,7 +54,7 @@ const customColumnRenderers = (
       staticWidth: 'matchHeader',
     },
     category: {
-      renderCell: (category: IndexSetCategory) => INDEX_SET_CATEGORY_TITLES[category] ?? category,
+      renderCell: (category: IndexSetCategory) => translate(INDEX_SET_CATEGORY_TITLES[category] ?? category),
       staticWidth: 'matchHeader',
     },
     stream_count: {

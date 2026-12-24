@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import ShardRouting from 'components/indices/ShardRouting';
+import { translate } from 'i18n/translate';
 
 const ShardRoutingWrap = styled.div(
   ({ theme }) => css`
@@ -69,7 +70,7 @@ type ShardRoutingOverviewProps = {
 
 const ShardRoutingOverview = ({ indexName, routing }: ShardRoutingOverviewProps) => (
   <ShardRoutingWrap>
-    <h3>Shard routing</h3>
+    <h3>{translate('Shard routing')}</h3>
 
     <ul className="shards">
       {routing
@@ -81,8 +82,9 @@ const ShardRoutingOverview = ({ indexName, routing }: ShardRoutingOverviewProps)
     <br style={{ clear: 'both' }} />
 
     <div className="description">
-      Bold shards are primaries, others are replicas. Replicas are elected to primaries automatically when primaries
-      leave the cluster. Size and document counts only reflect primary shards and no possible replica duplication.
+      {translate(
+        'Bold shards are primaries, others are replicas. Replicas are elected to primaries automatically when primaries leave the cluster. Size and document counts only reflect primary shards and no possible replica duplication.',
+      )}
     </div>
   </ShardRoutingWrap>
 );

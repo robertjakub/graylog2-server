@@ -18,7 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Badge, Table } from 'components/bootstrap';
-import StringUtils from 'util/StringUtils';
+import { translate } from 'i18n/translate';
 
 import ScrollContainer from './ScrollContainer';
 import type { ProfileTargetIndexSet, SkippedIndexSet } from './profileTargets';
@@ -45,7 +45,8 @@ const Note = styled.span(
   `,
 );
 
-const pluralizeIndexSets = (count: number) => `${count} ${StringUtils.pluralize(count, 'index set', 'index sets')}`;
+const appliesToSummary = (count: number) =>
+  translate('Applies to {count, plural, one{# index set} other{# index sets}}', { count });
 
 type Props = {
   affected: Array<ProfileTargetIndexSet>;
@@ -56,19 +57,19 @@ type Props = {
 const ProfileTargetsList = ({ affected, skipped, rotated }: Props) => (
   <Container>
     <h5>
-      <b>Index Sets</b>
+      <b>{translate('Index Sets')}</b>
     </h5>
     <Summary>
-      Applies to {pluralizeIndexSets(affected.length)}
-      {skipped.length > 0 && `, excludes ${skipped.length}`}.
+      {appliesToSummary(affected.length)}
+      {skipped.length > 0 && translate(', excludes {count}', { count: skipped.length })}.
     </Summary>
     <ScrollContainer $maxHeight={250}>
       <Table condensed>
         <thead>
           <tr>
-            <th>Index set</th>
-            <StatusHeader>Status</StatusHeader>
-            <th>Note</th>
+            <th>{translate('Index set')}</th>
+            <StatusHeader>{translate('Status')}</StatusHeader>
+            <th>{translate('Note')}</th>
           </tr>
         </thead>
         <tbody>

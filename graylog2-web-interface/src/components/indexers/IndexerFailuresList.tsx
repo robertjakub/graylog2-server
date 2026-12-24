@@ -19,16 +19,18 @@ import React from 'react';
 import { Alert, Table } from 'components/bootstrap';
 import { StatusIcon } from 'components/common';
 import { IndexerFailure } from 'components/indexers';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   failures: any[];
 };
 
 const IndexerFailuresList = ({ failures }: Props) => {
+  const { t } = useTranslation();
   if (failures.length === 0) {
     return (
       <Alert bsStyle="success">
-        <StatusIcon active /> Hurray! There are not any indexer failures.
+        <StatusIcon active /> {t('Hurray! There are not any indexer failures.')}
       </Alert>
     );
   }
@@ -38,10 +40,10 @@ const IndexerFailuresList = ({ failures }: Props) => {
       <Table className="indexer-failures" condensed>
         <thead>
           <tr>
-            <th style={{ width: 200 }}>Timestamp</th>
-            <th>Index</th>
-            <th>Letter ID</th>
-            <th>Error message</th>
+            <th style={{ width: 200 }}>{t('Timestamp')}</th>
+            <th>{t('Index')}</th>
+            <th>{t('Letter ID')}</th>
+            <th>{t('Error message')}</th>
           </tr>
         </thead>
         <tbody>

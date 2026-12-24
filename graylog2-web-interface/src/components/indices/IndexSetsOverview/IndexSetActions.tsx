@@ -29,6 +29,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import useTranslation from 'i18n/useTranslation';
 
 import useIndexSetMutations from './hooks/useIndexSetMutations';
 import type { IndexSetEntity } from './types';
@@ -38,6 +39,7 @@ type Props = {
 };
 
 const IndexSetActions = ({ indexSet }: Props) => {
+  const { t } = useTranslation();
   const history = useHistory();
   const sendTelemetry = useSendTelemetry('index-sets');
   const hasMappingPermission = useHasTypeMappingPermission();
@@ -70,24 +72,30 @@ const IndexSetActions = ({ indexSet }: Props) => {
       </IfPermitted>
       <MoreActions>
         <IfPermitted permissions={`indexsets:edit:${indexSet.id}`}>
-          <MenuItem onSelect={() => history.push(Routes.SYSTEM.INDEX_SETS.CONFIGURATION(indexSet.id))}>Edit</MenuItem>
+          <MenuItem onSelect={() => history.push(Routes.SYSTEM.INDEX_SETS.CONFIGURATION(indexSet.id))}>
+            {t('Edit')}
+          </MenuItem>
         </IfPermitted>
         {hasMappingPermission && (
           <MenuItem onSelect={() => history.push(Routes.SYSTEM.INDEX_SETS.FIELD_TYPES(indexSet.id))}>
-            Configure field types
+            {t('Configure field types')}
           </MenuItem>
         )}
         <IfPermitted permissions="indexranges:rebuild">
-          <MenuItem onSelect={() => setPendingAction('recalculateIndexRanges')}>Recalculate index ranges</MenuItem>
+          <MenuItem onSelect={() => setPendingAction('recalculateIndexRanges')}>
+            {t('Recalculate index ranges')}
+          </MenuItem>
         </IfPermitted>
         {indexSet.writable && (
           <IfPermitted permissions="deflector:cycle">
-            <MenuItem onSelect={() => setPendingAction('rotateActiveWriteIndex')}>Rotate active write index</MenuItem>
+            <MenuItem onSelect={() => setPendingAction('rotateActiveWriteIndex')}>
+              {t('Rotate active write index')}
+            </MenuItem>
           </IfPermitted>
         )}
         <IfPermitted permissions={`indexsets:edit:${indexSet.id}`}>
           <MenuItem onSelect={onSetDefault} disabled={!indexSet.can_be_default || indexSet.default}>
-            Set as default
+            {t('Set as default')}
           </MenuItem>
         </IfPermitted>
         <IfPermitted permissions={`indexsets:delete:${indexSet.id}`}>

@@ -24,6 +24,7 @@ import ClosedIndexDetails from 'components/indices/ClosedIndexDetails';
 import IndexDetails from 'components/indices/IndexDetails';
 import IndexSummary from 'components/indices/IndexSummary';
 import NumberUtils from 'util/NumberUtils';
+import useTranslation from 'i18n/useTranslation';
 
 const Index = ({
   index,
@@ -136,6 +137,7 @@ const StatList = styled.dl`
 `;
 
 const IndexSection = ({ headline, subheading, indices, indexDetails, indexSetId = undefined }: Props) => {
+  const { t } = useTranslation();
   const size = indices.map((index) => index.size?.bytes || 0).reduce((partialSum, a) => partialSum + a, 0) || 0;
   const shards = indices.map((index) => index.shard_count).reduce((partialSum, a) => partialSum + a, 0) || 0;
 
@@ -148,11 +150,11 @@ const IndexSection = ({ headline, subheading, indices, indexDetails, indexSetId 
         </Col>
         <Col md={6}>
           <StatList>
-            <dt>Indices:</dt>
+            <dt>{t('Indices:')}</dt>
             <dd>{indices.length}</dd>
-            <dt>Shards:</dt>
+            <dt>{t('Shards:')}</dt>
             <dd>{shards}</dd>
-            <dt>Total Size:</dt>
+            <dt>{t('Total Size:')}</dt>
             <dd>{NumberUtils.formatBytes(size)}</dd>
           </StatList>
         </Col>

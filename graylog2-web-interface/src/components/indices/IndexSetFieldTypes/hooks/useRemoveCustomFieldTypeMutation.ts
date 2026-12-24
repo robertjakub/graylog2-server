@@ -21,6 +21,7 @@ import { SystemFieldTypes } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { RemoveFieldTypeBody, IndexSetFieldType } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 const putFieldType = async ({ indexSets, fields, rotated }: RemoveFieldTypeBody) =>
   SystemFieldTypes.removeCustomMapping({
@@ -49,8 +50,8 @@ const useRemoveCustomFieldTypeMutation = (params: {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Removing custom field type failed with status: ${errorThrown}`,
-        'Could not remove custom field type',
+        translate('Removing custom field type failed with status: {error}', { error: errorThrown }),
+        translate('Could not remove custom field type'),
       );
     },
 
@@ -84,7 +85,7 @@ const useRemoveCustomFieldTypeMutation = (params: {
       queryClient.refetchQueries({ queryKey: ['indexSetFieldTypes'], type: 'active' });
 
       if (errorsQuantity === 0) {
-        UserNotification.success('Custom field type removed successfully', 'Success!');
+        UserNotification.success(translate('Custom field type removed successfully'), translate('Success!'));
 
         return params.onSuccessHandler(mappedResponse);
       }

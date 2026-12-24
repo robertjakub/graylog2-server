@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import SectionGrid from 'components/common/Section/SectionGrid';
 import IndicesConfiguration from 'components/indices/IndicesConfiguration';
 import HideOnCloud from 'util/conditional/HideOnCloud';
+import { translate } from 'i18n/translate';
 
 import FieldTypeProfileCell from '../cells/FieldTypeProfileCell';
 import type { IndexSetEntity } from '../types';
@@ -61,26 +62,26 @@ type Props = {
 const IndexSetDetailsSection = ({ indexSet }: Props) => (
   <Container $columns="minmax(0, 1fr) minmax(0, 2fr)">
     <div>
-      <GroupTitle>Index set</GroupTitle>
+      <GroupTitle>{translate('Index set')}</GroupTitle>
       <dl>
-        <dt>Index prefix:</dt>
+        <dt>{translate('Index prefix:')}</dt>
         <dd>{indexSet.index_prefix}</dd>
         <HideOnCloud>
-          <dt>Shards:</dt>
+          <dt>{translate('Shards:')}</dt>
           <dd>{indexSet.shards}</dd>
-          <dt>Replicas:</dt>
+          <dt>{translate('Replicas:')}</dt>
           <dd>{indexSet.replicas}</dd>
         </HideOnCloud>
-        <dt>Field type refresh interval:</dt>
+        <dt>{translate('Field type refresh interval:')}</dt>
         <dd>{indexSet.field_type_refresh_interval / 1000.0} seconds</dd>
-        <dt>Field type profile:</dt>
+        <dt>{translate('Field type profile:')}</dt>
         <dd>
           <FieldTypeProfileCell profileId={indexSet.field_type_profile} />
         </dd>
       </dl>
     </div>
     <div>
-      <GroupTitle>Rotation & retention</GroupTitle>
+      <GroupTitle>{translate('Rotation & retention')}</GroupTitle>
       <IndicesConfiguration indexSet={indexSet} />
     </div>
   </Container>

@@ -42,6 +42,7 @@ import {
 import { Alert, Col, Input, Row } from 'components/bootstrap';
 import { Select } from 'components/common';
 import { useIndexRetention } from 'components/indices/contexts/IndexRetentionContext';
+import { translate } from 'i18n/translate';
 
 type IndexMaintenanceStrategiesFormValues = {
   rotation_strategy?: RotationStrategy;
@@ -345,9 +346,15 @@ const IndexMaintenanceStrategiesConfiguration = ({
       {helpText && <StyledAlert>{helpText}</StyledAlert>}
       {shouldShowMaxRetentionWarning && (
         <StyledAlert bsStyle="warning">
-          The effective retention period value calculated from the
-          <b>Rotation period</b> and the <b>max number of indices</b> should not be greater than the
-          <b>Max retention period </b> of <b>{maxRetentionPeriod}</b> set by the Administrator.
+          {translate(
+            'The effective retention period value calculated from the {rotationPeriod} and the {maxIndices} should not be greater than the {maxRetention} of {maxRetentionPeriod} set by the Administrator.',
+            {
+              rotationPeriod: <b>{translate('Rotation period')}</b>,
+              maxIndices: <b>{translate('max number of indices')}</b>,
+              maxRetention: <b>{translate('Max retention period ')}</b>,
+              maxRetentionPeriod: <b>{maxRetentionPeriod}</b>,
+            },
+          )}
         </StyledAlert>
       )}
       {shouldShowInvalidRetentionWarning() && (

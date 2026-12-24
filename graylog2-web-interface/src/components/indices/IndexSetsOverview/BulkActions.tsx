@@ -23,6 +23,7 @@ import type { ProfileAction } from 'components/indices/IndexSetFieldTypes/profil
 import { failedIndexSetIds } from 'components/indices/IndexSetFieldTypes/profileChangeResult';
 import type { ProfileChangeResponse } from 'components/indices/IndexSetFieldTypes/types';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import type { IndexSetEntity } from './types';
 
@@ -38,6 +39,7 @@ type Props = {
 };
 
 const BulkActions = ({ indexSetsById, onProfileAction }: Props) => {
+  const { t } = useTranslation();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const { isAnyPermitted } = usePermissions();
   const selectedIndexSets = selectedEntities.map((id) => indexSetsById[id]).filter(Boolean);
@@ -56,8 +58,8 @@ const BulkActions = ({ indexSetsById, onProfileAction }: Props) => {
     <BulkActionsDropdown>
       {canEditSelection && (
         <>
-          <MenuItem onSelect={() => openProfileAction('set')}>Set field type profile</MenuItem>
-          <MenuItem onSelect={() => openProfileAction('remove')}>Remove field type profile</MenuItem>
+          <MenuItem onSelect={() => openProfileAction('set')}>{t('Set field type profile')}</MenuItem>
+          <MenuItem onSelect={() => openProfileAction('remove')}>{t('Remove field type profile')}</MenuItem>
         </>
       )}
     </BulkActionsDropdown>

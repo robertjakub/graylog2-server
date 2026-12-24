@@ -17,11 +17,16 @@
 import React from 'react';
 
 import type { ExpandedSectionProps } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 const IndexExpandedSection = ({ type }: ExpandedSectionProps) => (
   <p>
-    Field type <i>{type}</i> comes from the search engine index mapping. It could have been created dynamically, set by
-    the system or come from historical profiles and/or custom mappings.
+    {translate(
+      'Field type {type} comes from the search engine index mapping. It could have been created dynamically, set by the system or come from historical profiles and/or custom mappings.',
+      {
+        type: <i>{type}</i>,
+      },
+    )}
   </p>
 );
 

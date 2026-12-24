@@ -21,6 +21,7 @@ import Spinner from 'components/common/Spinner';
 import type { RotationStrategyConfig, RetentionStrategyConfig } from 'components/indices/Types';
 import type { IndexRotationConfig } from 'components/indices/rotation/types';
 import usePluginEntities from 'hooks/usePluginEntities';
+import { translate } from 'i18n/translate';
 
 type Props = {
   config: {
@@ -40,7 +41,11 @@ const IndexMaintenanceStrategiesSummary = ({ config, pluginExports, rotationStra
   const strategy = pluginExports.filter((exportedStrategy) => exportedStrategy.type === activeStrategy)[0];
 
   if (!strategy?.summaryComponent) {
-    return <Alert bsStyle="danger">Summary for strategy {activeStrategy} not found!</Alert>;
+    return (
+      <Alert bsStyle="danger">
+        {translate('Summary for strategy {strategy} not found!', { strategy: activeStrategy })}
+      </Alert>
+    );
   }
 
   const { summaryComponent: SummaryComponent } = strategy;

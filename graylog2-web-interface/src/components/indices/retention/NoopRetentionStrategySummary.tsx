@@ -16,11 +16,13 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 const NoopRetentionStrategySummary = () => (
   <div>
     <dl>
-      <dt>Index retention strategy:</dt>
-      <dd>Do nothing</dd>
+      <dt>{translate('Index retention strategy:')}</dt>
+      <dd>{translate('Do nothing')}</dd>
     </dl>
   </div>
 );

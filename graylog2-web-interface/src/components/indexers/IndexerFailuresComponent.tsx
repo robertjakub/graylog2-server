@@ -25,6 +25,8 @@ import DocsHelper from 'util/DocsHelper';
 import Routes from 'routing/Routes';
 import { DocumentationLink } from 'components/support';
 import useIndexerFailuresCount from 'components/indexers/hooks/useIndexerFailuresCount';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const Header = styled.div`
   display: flex;
@@ -33,13 +35,20 @@ const Header = styled.div`
 
 const formatTextForFailureCount = (count: number) => {
   if (count === 0) {
-    return 'No failed indexing attempts in the last 24 hours.';
+    return translate('No failed indexing attempts in the last 24 hours.');
   }
 
-  return <strong>There were {numeral(count).format('0,0')} failed indexing attempts in the last 24 hours.</strong>;
+  return (
+    <strong>
+      {translate('There were {count} failed indexing attempts in the last 24 hours.', {
+        count: numeral(count).format('0,0'),
+      })}
+    </strong>
+  );
 };
 
 const IndexerFailuresComponent = () => {
+  const { t } = useTranslation();
   const since = useMemo(() => moment().subtract(24, 'hours').format('YYYY-MM-DDTHH:mm:ss.SSS'), []);
   const { data: total, isLoading } = useIndexerFailuresCount(since);
 
@@ -50,7 +59,7 @@ const IndexerFailuresComponent = () => {
 
         <LinkContainer to={Routes.SYSTEM.INDICES.FAILURES}>
           <Button bsStyle="info" bsSize="xs" className="pull-right">
-            Show errors
+            {t('Show errors')}
           </Button>
         </LinkContainer>
       </Alert>
@@ -60,15 +69,15 @@ const IndexerFailuresComponent = () => {
     <Row className="content">
       <Col md={12}>
         <Header>
-          <h2>Indexer failures</h2>
+          <h2>{t('Indexer failures')}</h2>
           <DocumentationLink
             page={DocsHelper.PAGES.INDEXER_FAILURES}
-            text="Indexer failures documentation"
+            text={t('Indexer failures documentation')}
             displayIcon
           />
         </Header>
         <p className="description">
-          Every message that was not successfully indexed will be logged as an indexer failure.
+          {t('Every message that was not successfully indexed will be logged as an indexer failure.')}
         </p>
         {isLoading ? <Spinner /> : failuresSummary}
       </Col>

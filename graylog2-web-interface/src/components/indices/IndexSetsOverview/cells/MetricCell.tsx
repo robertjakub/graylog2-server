@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { IconButton, Spinner } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import metricCellState from './metricCellState';
 
@@ -32,6 +33,7 @@ type Props<F extends IndexSetMetricField> = {
 };
 
 const MetricCell = <F extends IndexSetMetricField>({ indexSet, field, renderValue }: Props<F>) => {
+  const { t } = useTranslation();
   const { metrics, isLoading, isError, refetch } = useIndexSetMetricsFor(indexSet.id);
   const value = metrics?.[field];
   const title = METRIC_COLUMN_TITLES[field];
@@ -51,7 +53,7 @@ const MetricCell = <F extends IndexSetMetricField>({ indexSet, field, renderValu
       return (
         <IconButton
           name="warning"
-          title="Could not load metrics. Click to retry"
+          title={t('Could not load metrics. Click to retry')}
           ariaLabel={`Retry loading ${title.toLowerCase()} for index set ${indexSet.title}`}
           size="xsmall"
           onClick={() => refetch()}

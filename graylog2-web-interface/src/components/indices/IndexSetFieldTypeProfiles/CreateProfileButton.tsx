@@ -20,10 +20,11 @@ import * as React from 'react';
 import { Button } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import { LinkContainer } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const CreateProfileButton = () => (
   <LinkContainer to={Routes.SYSTEM.INDICES.FIELD_TYPE_PROFILES.CREATE}>
-    <Button bsStyle="primary">Create profile</Button>
+    <Button bsStyle="primary">{translate('Create profile')}</Button>
   </LinkContainer>
 );
 

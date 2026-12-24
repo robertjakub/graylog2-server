@@ -30,6 +30,7 @@ import IndexSetsRemovalErrorAlert from 'components/indices/IndexSetFieldTypes/In
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import Routes from 'routing/Routes';
 import useIndexProfileWithMappingsByField from 'components/indices/IndexSetFieldTypes/hooks/useIndexProfileWithMappingsByField';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledLabel = styled.h5`
   font-weight: bold;
@@ -77,6 +78,7 @@ const IndexSetCustomFieldTypeRemoveContent = ({
   rotated,
   indexSetIds,
 }: ContentProps) => {
+  const { t } = useTranslation();
   const fieldsStr = fields.join(', ');
   const indexSetsStr = indexSetIds.map((id) => indexSets[id].title).join(', ');
   const { customFieldMappingsByField, name: profileName, id: profileId } = useIndexProfileWithMappingsByField();
@@ -95,10 +97,16 @@ const IndexSetCustomFieldTypeRemoveContent = ({
   return (
     <div>
       <Alert>
-        After removing the overridden field type for <b>{fieldsStr}</b> in <b>{indexSetsStr}</b>
+        {t('After removing the overridden field type for {fields} in {indexSets}', {
+          fields: <b>{fieldsStr}</b>,
+          indexSets: <b>{indexSetsStr}</b>,
+        })}
         {overriddenIndexFieldsStr && (
           <>
-            , the settings of your <i>search engine</i> will be applied for fields: <b>{overriddenIndexFieldsStr}</b>
+            {t(', the settings of your {engine} will be applied for fields: {fields}', {
+              engine: <i>search engine</i>,
+              fields: <b>{overriddenIndexFieldsStr}</b>,
+            })}
           </>
         )}
         {!!overriddenProfilesFieldsWithType.length && (
@@ -113,16 +121,18 @@ const IndexSetCustomFieldTypeRemoveContent = ({
           </>
         )}
       </Alert>
-      <StyledLabel>Select Rotation Strategy</StyledLabel>
+      <StyledLabel>{t('Select Rotation Strategy')}</StyledLabel>
       <p>
-        To see and use field type changes for <b>{fieldsStr}</b>, you have to rotate indices. You can automatically
-        rotate affected indices after submitting this form or do that manually later.
+        {t(
+          'To see and use field type changes for {fields}, you have to rotate indices. You can automatically rotate affected indices after submitting this form or do that manually later.',
+          { fields: <b>{fieldsStr}</b> },
+        )}
       </p>
       <Input
         type="checkbox"
         id="rotate"
         name="rotate"
-        label="Rotate affected indices after change"
+        label={t('Rotate affected indices after change')}
         onChange={() => setRotated((cur: boolean) => !cur)}
         checked={rotated}
       />
@@ -131,6 +141,7 @@ const IndexSetCustomFieldTypeRemoveContent = ({
 };
 
 const IndexSetCustomFieldTypeRemoveModal = ({ show, fields, onClose, indexSetIds }: Props) => {
+  const { t } = useTranslation();
   const { setSelectedEntities } = useSelectedEntities();
   const {
     data: { indexSets: indexSetsList },
@@ -203,8 +214,8 @@ const IndexSetCustomFieldTypeRemoveModal = ({ show, fields, onClose, indexSetIds
 
   return (
     <BootstrapModalForm
-      title="Remove Field Type Overrides"
-      submitButtonText="Remove field type overrides"
+      title={t('Remove Field Type Overrides')}
+      submitButtonText={t('Remove field type overrides')}
       onSubmitForm={onSubmit}
       onCancel={onCancel}
       show={show}

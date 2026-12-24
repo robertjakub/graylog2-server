@@ -17,11 +17,14 @@
 import React from 'react';
 
 import type { ExpandedSectionProps } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 const OverriddenProfileExpandedSection = ({ type }: ExpandedSectionProps) => (
   <span>
-    Field type <i>{type}</i> comes from the individual, custom field type mapping. It overrides possible mappings from
-    the search engine index mapping, either immediately (if index was rotated) or during the next rotation.
+    {translate(
+      'Field type {type} comes from the individual, custom field type mapping. It overrides possible mappings from the search engine index mapping, either immediately (if index was rotated) or during the next rotation.',
+      { type: <i>{type}</i> },
+    )}
   </span>
 );
 

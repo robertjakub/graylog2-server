@@ -20,8 +20,10 @@ import useHistory from 'routing/useHistory';
 import { ButtonGroup, DropdownButton, MenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import useHasTypeMappingPermission from 'hooks/useHasTypeMappingPermission';
+import useTranslation from 'i18n/useTranslation';
 
 const IndicesConfigurationDropdown = ({ indexSetId }: { indexSetId: string }) => {
+  const { t } = useTranslation();
   const hasMappingPermission = useHasTypeMappingPermission();
   const history = useHistory();
   const onShowFieldTypes = useCallback(() => {
@@ -32,8 +34,8 @@ const IndicesConfigurationDropdown = ({ indexSetId }: { indexSetId: string }) =>
 
   return (
     <ButtonGroup>
-      <DropdownButton bsStyle="info" title="Configuration" id="indices-configuration-actions" pullRight>
-        {hasMappingPermission && <MenuItem onClick={onShowFieldTypes}>Configure index field types</MenuItem>}
+      <DropdownButton bsStyle="info" title={t('Configuration')} id="indices-configuration-actions" pullRight>
+        {hasMappingPermission && <MenuItem onClick={onShowFieldTypes}>{t('Configure index field types')}</MenuItem>}
       </DropdownButton>
     </ButtonGroup>
   );

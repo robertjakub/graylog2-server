@@ -21,7 +21,7 @@ import { Spinner } from 'components/common';
 import { Table } from 'components/bootstrap';
 import useProfile from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfile';
 import useFieldTypesForMappings from 'views/logic/fieldactions/ChangeFieldType/hooks/useFieldTypesForMappings';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import ScrollContainer from './ScrollContainer';
 
@@ -36,6 +36,7 @@ type Props = {
 };
 
 const ProfileDetails = ({ profileId }: Props) => {
+  const { t } = useTranslation();
   const {
     data: { id, description, customFieldMappings, indexSetIds },
     isFetching,
@@ -51,7 +52,7 @@ const ProfileDetails = ({ profileId }: Props) => {
   if (id !== profileId) {
     return (
       <Container>
-        <i>Could not load the details of this profile.</i>
+        <i>{t('Could not load the details of this profile.')}</i>
       </Container>
     );
   }
@@ -61,15 +62,13 @@ const ProfileDetails = ({ profileId }: Props) => {
   return (
     <Container>
       {description && <p>{description}</p>}
-      <p>
-        Already used by {usageCount} {StringUtils.pluralize(usageCount, 'index set', 'index sets')}.
-      </p>
+      <p>{t('Already used by {count, plural, one{# index set} other{# index sets}}.', { count: usageCount })}</p>
       <ScrollContainer $maxHeight={200}>
         <Table condensed striped>
           <thead>
             <tr>
-              <th>Field</th>
-              <th>Type</th>
+              <th>{t('Field')}</th>
+              <th>{t('Type')}</th>
             </tr>
           </thead>
           <tbody>

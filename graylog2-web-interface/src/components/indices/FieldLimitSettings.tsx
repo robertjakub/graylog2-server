@@ -23,6 +23,7 @@ import DocsHelper from 'util/DocsHelper';
 import AppConfig from 'util/AppConfig';
 import useProfile from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfile';
 import { DEFAULT_FIELD_LIMIT, MAX_FIELD_LIMIT, type FieldLimitErrors } from 'components/indices/helpers/fieldLimit';
+import { translate } from 'i18n/translate';
 
 type Props = {
   namePrefix?: string;
@@ -32,11 +33,14 @@ type Props = {
 
 export const FieldLimitWarning = ({ showRotateHint = true }: { showRotateHint?: boolean }) => (
   <Alert bsStyle="warning">
-    More fields per index use more memory and slow down indexing and searches. Raise the limit only while you fix the
-    cause of the field growth, and lower it again afterwards.{' '}
+    {translate(
+      'More fields per index use more memory and slow down indexing and searches. Raise the limit only while you fix the cause of the field growth, and lower it again afterwards.',
+    )}{' '}
     {showRotateHint &&
-      'A change applies when the index set rotates next. Use the Rotate action to apply it right away. '}
-    <ExternalLink href={DocsHelper.toString(DocsHelper.PAGES.INDEX_MODEL)}>Read the documentation</ExternalLink>
+      translate('A change applies when the index set rotates next. Use the Rotate action to apply it right away.')}
+    <ExternalLink href={DocsHelper.toString(DocsHelper.PAGES.INDEX_MODEL)}>
+      {translate('Read the documentation')}
+    </ExternalLink>
   </Alert>
 );
 
@@ -50,8 +54,10 @@ const ProfileSizeWarning = ({ profileId, fieldLimit }: { profileId: string; fiel
 
   return (
     <Alert bsStyle="warning">
-      The assigned field type profile has {mappingCount} mappings, as many as or more than the limit of {fieldLimit}{' '}
-      fields. Indices created with it may reach the limit right away. You can still save.
+      {translate(
+        'The assigned field type profile has {mappingCount} mappings, as many as or more than the limit of {fieldLimit} fields. Indices created with it may reach the limit right away. You can still save.',
+        { mappingCount, fieldLimit },
+      )}
     </Alert>
   );
 };
@@ -64,7 +70,9 @@ const KeptFieldsInfo = ({ keptFieldsCount = undefined }: { keptFieldsCount?: num
     </Alert>
   ) : (
     <Alert bsStyle="warning">
-      No fields were kept from the write index. Only the fields the Illuminate package lists stay searchable.
+      {translate(
+        'No fields were kept from the write index. Only the fields the Illuminate package lists stay searchable.',
+      )}
     </Alert>
   );
 
@@ -97,7 +105,7 @@ const FieldLimitSettings = ({ namePrefix = '', errors = {}, profile = undefined 
             type="number"
             id={limitName}
             name={limitName}
-            label="Max field count"
+            label={translate('Max field count')}
             placeholder={`${DEFAULT_FIELD_LIMIT} (default)`}
             help={`Values from ${DEFAULT_FIELD_LIMIT} to ${MAX_FIELD_LIMIT} are allowed. Leave empty to use the default of ${DEFAULT_FIELD_LIMIT}.`}
             error={errors.field_limit}
@@ -110,13 +118,13 @@ const FieldLimitSettings = ({ namePrefix = '', errors = {}, profile = undefined 
         {({ field: { name, value } }) => (
           <Input
             id={name}
-            label="Disable dynamic index mapping"
+            label={translate('Disable dynamic index mapping')}
             help={dynamicMappingHelp(profile, !!value)}
             error={errors.dynamic_mapping_disabled}>
             <Switch
               id={name}
               name={name}
-              aria-label="Disable dynamic index mapping"
+              aria-label={translate('Disable dynamic index mapping')}
               checked={!!value}
               disabled={!!profile && !profile.isIlluminate && !profile.id && !value}
               onChange={(event) => (event.target.checked ? setShowDisableConfirm(true) : setFieldValue(name, false))}
@@ -126,7 +134,7 @@ const FieldLimitSettings = ({ namePrefix = '', errors = {}, profile = undefined 
       </Field>
       <ConfirmDialog
         show={showDisableConfirm}
-        title="Disable dynamic index mapping?"
+        title={translate('Disable dynamic index mapping?')}
         btnConfirmText="Disable dynamic mapping"
         onCancel={() => setShowDisableConfirm(false)}
         onConfirm={() => {

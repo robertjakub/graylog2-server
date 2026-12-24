@@ -30,12 +30,14 @@ import buildImportedMappings, {
   IMPORT_ORIGIN_LABELS,
 } from 'components/indices/IndexSetFieldTypeProfiles/helpers/importProfileMappings';
 import type { ImportOriginKey } from 'components/indices/IndexSetFieldTypeProfiles/helpers/importProfileMappings';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onClose: () => void;
 };
 
 const ImportProfileModal = ({ onClose }: Props) => {
+  const { t } = useTranslation();
   const [indexSetId, setIndexSetId] = useState<string | null>(null);
   const [selectedOrigins, setSelectedOrigins] = useState<Array<ImportOriginKey>>(IMPORT_ORIGIN_KEYS);
   const [nothingToImport, setNothingToImport] = useState(false);
@@ -102,20 +104,20 @@ const ImportProfileModal = ({ onClose }: Props) => {
     <Modal show onHide={onClose}>
       <form onSubmit={onSubmit}>
         <Modal.Header>
-          <Modal.Title>Import profile from index set</Modal.Title>
+          <Modal.Title>{t('Import profile from index set')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Input id="import_profile_index_set" label="Index set">
+          <Input id="import_profile_index_set" label={t('Index set')}>
             <Select
               inputId="import_profile_index_set"
               options={indexSetOptions}
               value={indexSetId}
               onChange={onIndexSetChange}
-              placeholder="Select index set"
+              placeholder={t('Select index set')}
               required
             />
           </Input>
-          <p>Include field types from:</p>
+          <p>{t('Include field types from:')}</p>
           {IMPORT_ORIGIN_KEYS.map((origin) => (
             <Input
               key={origin}
@@ -128,18 +130,18 @@ const ImportProfileModal = ({ onClose }: Props) => {
           ))}
           {isError && (
             <Alert bsStyle="danger">
-              Could not load the fields of this index set.{' '}
+              {t('Could not load the fields of this index set.')}{' '}
               <Button bsSize="xs" onClick={importProfile}>
-                Retry
+                {t('Retry')}
               </Button>
             </Alert>
           )}
-          {nothingToImport && <Alert bsStyle="info">No fields found for the selected origins</Alert>}
+          {nothingToImport && <Alert bsStyle="info">{t('No fields found for the selected origins')}</Alert>}
         </Modal.Body>
         <Modal.Footer>
           <ModalSubmit
-            submitButtonText="Import"
-            submitLoadingText="Importing..."
+            submitButtonText={t('Import')}
+            submitLoadingText={t('Importing...')}
             submitButtonType="submit"
             onCancel={onClose}
             disabledSubmit={!indexSetId || selectedOrigins.length === 0 || fieldTypesLoading}

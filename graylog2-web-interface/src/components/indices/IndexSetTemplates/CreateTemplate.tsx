@@ -24,8 +24,10 @@ import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/type
 import useTemplateMutation from 'components/indices/IndexSetTemplates/hooks/useTemplateMutation';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
 
 const CreateTemplate = () => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const { createTemplate } = useTemplateMutation();
   const history = useHistory();
@@ -57,8 +59,8 @@ const CreateTemplate = () => {
   return (
     <TemplateForm
       onCancel={onCancel}
-      submitButtonText="Create template"
-      submitLoadingText="Creating template..."
+      submitButtonText={t('Create template')}
+      submitLoadingText={t('Creating template...')}
       onSubmit={onSubmit}
     />
   );

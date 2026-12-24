@@ -20,6 +20,7 @@ import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import type { IndexSetsDefaultConfiguration } from 'components/indices/IndexSetTemplates/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchIndexSetTemplateDefaults: () => Promise<IndexSetsDefaultConfiguration> = () =>
   fetch('GET', qualifyUrl('/system/indices/index_sets/templates/default_config'));
@@ -27,7 +28,7 @@ const fetchIndexSetTemplateDefaults: () => Promise<IndexSetsDefaultConfiguration
 const useIndexSetTemplateDefaults = () => {
   const { data, isLoading } = useQuery({
     queryKey: ['index-templates-defaults'],
-    queryFn: () => defaultOnError(fetchIndexSetTemplateDefaults(), 'Error fetching index default template'),
+    queryFn: () => defaultOnError(fetchIndexSetTemplateDefaults(), translate('Error fetching index default template')),
     retry: 1,
   });
 

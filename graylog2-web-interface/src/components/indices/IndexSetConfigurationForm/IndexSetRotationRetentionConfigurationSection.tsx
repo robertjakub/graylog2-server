@@ -23,6 +23,7 @@ import type { RetentionStrategyContext, Strategies } from 'components/indices/Ty
 import type { IndexSetFormValues, IndexSet } from 'stores/indices/IndexSetsStore';
 import IndexSetRotationRetentionLegacyConfiguration from 'components/indices/IndexSetConfigurationForm/IndexSetRotationRetentionLegacyConfiguration';
 import IndexSetRotationRetentionDataTieringConfiguration from 'components/indices/IndexSetConfigurationForm/IndexSetRotationRetentionDataTieringConfiguration';
+import useTranslation from 'i18n/useTranslation';
 
 type RetentionConfigSegment = 'data_tiering' | 'legacy';
 
@@ -66,9 +67,10 @@ const IndexSetRotationRetentionConfigurationSection = ({
   selectedRetentionSegment,
   setSelectedRetentionSegment,
 }: Props) => {
+  const { t } = useTranslation();
   const retentionConfigSegments: Array<{ value: RetentionConfigSegment; label: string }> = [
-    { value: 'data_tiering', label: 'Data Tiering' },
-    { value: 'legacy', label: 'Legacy (Deprecated)' },
+    { value: 'data_tiering', label: t('Data Tiering') },
+    { value: 'legacy', label: t('Legacy (Deprecated)') },
   ];
 
   const legacyRenderable = (): boolean => {
@@ -92,7 +94,7 @@ const IndexSetRotationRetentionConfigurationSection = ({
 
   if (!dataTieringFieldsRenderable())
     return (
-      <Section title="Rotation & Retention">
+      <Section title={t('Rotation & Retention')}>
         <IndexSetRotationRetentionLegacyConfiguration
           indexSet={indexSet}
           values={values}
@@ -108,7 +110,7 @@ const IndexSetRotationRetentionConfigurationSection = ({
 
   if (!legacyRenderable())
     return (
-      <Section title="Rotation & Retention">
+      <Section title={t('Rotation & Retention')}>
         <IndexSetRotationRetentionDataTieringConfiguration
           values={values}
           hiddenFields={hiddenFields}
@@ -119,7 +121,7 @@ const IndexSetRotationRetentionConfigurationSection = ({
     );
 
   return (
-    <Section title="Rotation & Retention">
+    <Section title={t('Rotation & Retention')}>
       <SegmentedControlContainer>
         <SegmentedControl<RetentionConfigSegment>
           data={retentionConfigSegments}

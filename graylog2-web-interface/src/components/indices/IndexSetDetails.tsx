@@ -23,6 +23,7 @@ import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import useProfile from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfile';
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import StyledIndexSetDetailsRow from './StyledIndexSetDetailsRow';
 
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const IndexSetDetails = ({ indexSet }: Props) => {
+  const { t } = useTranslation();
   const {
     data: { name: profileName },
     isFetching,
@@ -40,17 +42,17 @@ const IndexSetDetails = ({ indexSet }: Props) => {
     <StyledIndexSetDetailsRow>
       <Col lg={3}>
         <dl>
-          <dt>Index prefix:</dt>
+          <dt>{t('Index prefix:')}</dt>
           <dd>{indexSet.index_prefix}</dd>
           <HideOnCloud>
-            <dt>Shards:</dt>
+            <dt>{t('Shards:')}</dt>
             <dd>{indexSet.shards}</dd>
-            <dt>Replicas:</dt>
+            <dt>{t('Replicas:')}</dt>
             <dd>{indexSet.replicas}</dd>
           </HideOnCloud>
-          <dt>Field type refresh interval:</dt>
+          <dt>{t('Field type refresh interval:')}</dt>
           <dd>{indexSet.field_type_refresh_interval / 1000.0} seconds</dd>
-          <dt>Field type profile:</dt>
+          <dt>{t('Field type profile:')}</dt>
           {!isFetching && (
             <dd>
               {indexSet.field_type_profile ? (
@@ -58,7 +60,7 @@ const IndexSetDetails = ({ indexSet }: Props) => {
                   {profileName}
                 </Link>
               ) : (
-                <i>Not set</i>
+                <i>{t('Not set')}</i>
               )}
             </dd>
           )}

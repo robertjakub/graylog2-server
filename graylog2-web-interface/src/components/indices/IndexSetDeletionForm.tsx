@@ -21,6 +21,7 @@ import { Spinner } from 'components/common';
 import { Alert, Row, Col, Input } from 'components/bootstrap';
 import BootstrapModalForm from 'components/bootstrap/BootstrapModalForm';
 import { fetchStreams } from 'api/streams';
+import { translate } from 'i18n/translate';
 
 type IndexSetDeletionFormProps = {
   indexSet: any;
@@ -76,14 +77,16 @@ class IndexSetDeletionForm extends React.Component<
 
   _modalContent = () => {
     if (this._isLoading()) {
-      return <Spinner text="Loading assigned streams..." />;
+      return <Spinner text={translate('Loading assigned streams...')} />;
     }
 
     if (this.props.indexSet.default) {
       return (
         <Row>
           <Col md={12}>
-            <Alert bsStyle="danger">Unable to delete the index set because it is the default index set!</Alert>
+            <Alert bsStyle="danger">
+              {translate('Unable to delete the index set because it is the default index set!')}
+            </Alert>
           </Col>
         </Row>
       );
@@ -99,14 +102,15 @@ class IndexSetDeletionForm extends React.Component<
           <Row>
             <Col md={12}>
               <Alert bsStyle="danger">
-                Unable to delete the index set because it has assigned streams. Remove stream assignments to be able to
-                delete this index set.
+                {translate(
+                  'Unable to delete the index set because it has assigned streams. Remove stream assignments to be able to delete this index set.',
+                )}
               </Alert>
             </Col>
           </Row>
           <Row>
             <Col md={12}>
-              <h4>Assigned streams:</h4>
+              <h4>{translate('Assigned streams:')}</h4>
               <ul>{assignedStreams}</ul>
             </Col>
           </Row>
@@ -120,8 +124,8 @@ class IndexSetDeletionForm extends React.Component<
           <Input
             id="remove-data-checkbox"
             type="checkbox"
-            label="Remove all data for this index set?"
-            help={<span>All indices related to this index set will be deleted.</span>}
+            label={translate('Remove all data for this index set?')}
+            help={<span>{translate('All indices related to this index set will be deleted.')}</span>}
             checked={this.state.deleteIndices}
             onChange={this._onRemoveClick}
           />
@@ -144,10 +148,10 @@ class IndexSetDeletionForm extends React.Component<
       <BootstrapModalForm
         show={this.state.showModal}
         title={`Delete index set "${this.props.indexSet.title}"?`}
-        data-telemetry-title="Delete index set"
+        data-telemetry-title={translate('Delete index set')}
         onCancel={this.close}
         onSubmitForm={this._onDelete}
-        submitButtonText="Delete"
+        submitButtonText={translate('Delete')}
         submitButtonDisabled={!this._isDeletable()}>
         {this._modalContent()}
       </BootstrapModalForm>

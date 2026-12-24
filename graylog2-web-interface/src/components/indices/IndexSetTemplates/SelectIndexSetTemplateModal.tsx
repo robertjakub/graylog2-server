@@ -29,6 +29,7 @@ import TemplateDetails from 'components/indices/IndexSetTemplates/TemplateDetail
 import IndexSetTemplateCard from 'components/indices/IndexSetTemplates/IndexSetTemplateCard';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
 import { DATA_TIERING_TYPE } from 'components/indices/data-tiering';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   show: boolean;
@@ -46,6 +47,7 @@ const FlexWrapper = styled.div(
 );
 
 const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
+  const { t } = useTranslation();
   const { selectedIndexSetTemplate, setSelectedIndexSetTemplate } = useSelectedIndexSetTemplate();
   const [tempSelectedTemplate, setTempSelectedTemplate] = useState<IndexSetTemplate | undefined>(
     selectedIndexSetTemplate,
@@ -129,13 +131,13 @@ const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
   return (
     <Modal show={show} bsSize="large" onHide={handleClose}>
       <Modal.Header>
-        <Modal.Title>Index Set Templates</Modal.Title>
+        <Modal.Title>{t('Index Set Templates')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <FlexWrapper>
           <Row>
             <Col md={12}>
-              Select a template appropriate to the requirements for this data (and available storage).
+              {t('Select a template appropriate to the requirements for this data (and available storage).')}
               {tempSelectedTemplate?.index_set_config.data_tiering?.warm_tier_enabled && dataTieringPlugin && (
                 <dataTieringPlugin.WarmTierReadinessInfo />
               )}
@@ -157,7 +159,7 @@ const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
                   <Input
                     id="built-in-data-tiering"
                     type="checkbox"
-                    label="Warm Tier (Enterprise)"
+                    label={t('Warm Tier (Enterprise)')}
                     checked={showBuiltInWarmTier}
                     onChange={() => setShowBuiltInWarmTier(!showBuiltInWarmTier)}
                   />
@@ -188,7 +190,7 @@ const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
                           clearable={false}
                           onChange={handleCustomSelect}
                           options={customList.map((template) => ({ label: template.title, value: template.id }))}
-                          placeholder="Select a template"
+                          placeholder={t('Select a template')}
                           value={selectedCustomTemplate?.id}
                         />
                       </Col>
@@ -206,7 +208,7 @@ const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
           onSubmit={handleSubmit}
           submitButtonType="button"
           disabledSubmit={!tempSelectedTemplate}
-          submitButtonText="Apply template"
+          submitButtonText={t('Apply template')}
           displayCancel={false}
         />
       </Modal.Footer>

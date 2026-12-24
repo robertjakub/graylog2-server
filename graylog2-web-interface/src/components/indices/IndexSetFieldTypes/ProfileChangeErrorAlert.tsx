@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import type { IndexSetProfileChangeResult } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   results: Array<IndexSetProfileChangeResult>;
@@ -25,7 +26,7 @@ type Props = {
 };
 
 const ProfileChangeErrorAlert = ({ results, titles }: Props) => (
-  <Alert bsStyle="danger" title="Changing the field type profile failed for some index sets">
+  <Alert bsStyle="danger" title={translate('Changing the field type profile failed for some index sets')}>
     <ul>
       {results.map(({ indexSetId, failures, errors }) => (
         <li key={indexSetId}>

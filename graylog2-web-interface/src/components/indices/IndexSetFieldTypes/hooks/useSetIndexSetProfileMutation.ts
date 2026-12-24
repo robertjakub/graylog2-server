@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SystemFieldTypes } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 import type {
   ProfileChangeResponse,
   SetIndexSetFieldTypeProfileBody,
@@ -51,14 +52,14 @@ const useSetIndexSetProfileMutation = (): {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Setting index set profile failed with status: ${errorThrown}`,
-        'Could not set index set profile',
+        translate('Setting index set profile failed with status: {error}', { error: errorThrown }),
+        translate('Could not set index set profile'),
       );
     },
 
     onSuccess: (response) => {
       if (resultsWithProblems(response).length === 0) {
-        UserNotification.success('Set index set profile successfully', 'Success!');
+        UserNotification.success(translate('Set index set profile successfully'), translate('Success!'));
       }
 
       return refetchAfterProfileChange(queryClient);

@@ -21,8 +21,10 @@ import { Icon } from 'components/common';
 import useFieldTypesForMappings from 'views/logic/fieldactions/ChangeFieldType/hooks/useFieldTypesForMappings';
 import OriginCell from 'components/indices/IndexSetFieldTypes/originBadges/OriginCell';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const useCustomColumnRenderers = () => {
+  const { t } = useTranslation();
   const {
     data: { fieldTypes },
   } = useFieldTypesForMappings();
@@ -42,12 +44,12 @@ const useCustomColumnRenderers = () => {
         },
         is_reserved: {
           renderCell: (isReserved: boolean) =>
-            isReserved ? <Icon title="Field has reserved field type" name="check" /> : null,
+            isReserved ? <Icon title={t('Field has reserved field type')} name="check" /> : null,
           staticWidth: 'matchHeader' as const,
         },
       },
     }),
-    [fieldTypes],
+    [fieldTypes, t],
   );
 };
 

@@ -20,6 +20,7 @@ import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchBuiltInIndexSetTemplates = async (warmTierEnabled: boolean) => {
   const url = qualifyUrl(`/system/indices/index_sets/templates/built-in?warm_tier_enabled=${warmTierEnabled}`);
@@ -41,8 +42,8 @@ const useBuiltInTemplates = (
     queryFn: () =>
       defaultOnError(
         fetchBuiltInIndexSetTemplates(warmTierEnabled),
-        'Loading built in index set templates failed with status',
-        'Could not load built in index set templates',
+        translate('Loading built in index set templates failed with status'),
+        translate('Could not load built in index set templates'),
       ),
 
     placeholderData: keepPreviousData,

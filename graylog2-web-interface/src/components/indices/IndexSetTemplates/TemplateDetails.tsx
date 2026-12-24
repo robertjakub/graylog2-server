@@ -34,6 +34,7 @@ import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/type
 import usePluginEntities from 'hooks/usePluginEntities';
 import AppConfig from 'util/AppConfig';
 import { DEFAULT_FIELD_LIMIT } from 'components/indices/helpers/fieldLimit';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   template: IndexSetTemplate;
@@ -99,6 +100,7 @@ const formatRefreshInterval = (intervalInMs: number) => {
 };
 
 const TemplateDetails = ({ template, showDescription = false }: Props) => {
+  const { t } = useTranslation();
   const dataTieringPlugins = usePluginEntities('dataTiering');
   const dataTieringPlugin = dataTieringPlugins.find((plugin) => plugin.type === DATA_TIERING_TYPE.HOT_WARM);
   const dataTieringConfig = prepareDataTieringInitialValues(template.index_set_config.data_tiering, PluginStore, false);
@@ -123,7 +125,7 @@ const TemplateDetails = ({ template, showDescription = false }: Props) => {
         {template.description && showDescription && (
           <Row>
             <Col md={12}>
-              <Section title="Description">
+              <Section title={t('Description')}>
                 <p>{template.description}</p>
               </Section>
             </Col>
@@ -132,33 +134,33 @@ const TemplateDetails = ({ template, showDescription = false }: Props) => {
         <Row>
           <Col md={12}>
             <Grid>
-              <Section title="Details">
+              <Section title={t('Details')}>
                 <dl>
-                  <dt>Index Analyzer:</dt>
+                  <dt>{t('Index Analyzer:')}</dt>
                   <dd>{template.index_set_config.index_analyzer}</dd>
-                  <dt>Index Shards:</dt>
+                  <dt>{t('Index Shards:')}</dt>
                   <dd>{template.index_set_config.shards}</dd>
-                  <dt>Index Replica:</dt>
+                  <dt>{t('Index Replica:')}</dt>
                   <dd>{template.index_set_config.replicas}</dd>
-                  <dt>Maximum Number of Segments:</dt>
+                  <dt>{t('Maximum Number of Segments:')}</dt>
                   <dd>{template.index_set_config.index_optimization_max_num_segments}</dd>
-                  <dt>Index Optimization after Rotation:</dt>
+                  <dt>{t('Index Optimization after Rotation:')}</dt>
                   <dd>
                     <StatusIcon active={!template.index_set_config.index_optimization_disabled} />
                   </dd>
-                  <dt>Field Type Refresh Interval:</dt>
+                  <dt>{t('Field Type Refresh Interval:')}</dt>
                   <dd>{formatRefreshInterval(template.index_set_config.field_type_refresh_interval)}</dd>
                   {!AppConfig.isCloud() && (
                     <>
-                      <dt>Max field count:</dt>
+                      <dt>{t('Max field count:')}</dt>
                       <dd>{template.index_set_config.field_limit ?? `${DEFAULT_FIELD_LIMIT} (default)`}</dd>
                     </>
                   )}
-                  <dt>Dynamic index mapping:</dt>
-                  <dd>{template.index_set_config.dynamic_mapping_disabled ? 'Disabled' : 'Enabled'}</dd>
+                  <dt>{t('Dynamic index mapping:')}</dt>
+                  <dd>{template.index_set_config.dynamic_mapping_disabled ? t('Disabled') : t('Enabled')}</dd>
                 </dl>
               </Section>
-              <Section title="Rotation & Retention">
+              <Section title={t('Rotation & Retention')}>
                 {template.index_set_config.use_legacy_rotation ? (
                   <>
                     <RotationSummaryWrapper>

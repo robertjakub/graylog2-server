@@ -22,7 +22,7 @@ import { FieldArray, Field, useFormikContext } from 'formik';
 import type { IndexSetFieldTypeProfileForm } from 'components/indices/IndexSetFieldTypeProfiles/types';
 import { IconButton, Select, Spinner, Pagination } from 'components/common';
 import { Alert, Button, HelpBlock, Input } from 'components/bootstrap';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 import {
   MAPPINGS_PAGE_SIZE,
   getLastPage,
@@ -108,6 +108,7 @@ type Props = {
 };
 
 const ProfileMappings = ({ fields, fieldTypeOptions, isLoading }: Props) => {
+  const { t } = useTranslation();
   const [mappingsPage, setMappingsPage] = useState(1);
   const [mappingsSearch, setMappingsSearch] = useState('');
   const {
@@ -128,16 +129,16 @@ const ProfileMappings = ({ fields, fieldTypeOptions, isLoading }: Props) => {
       name="customFieldMappings"
       render={({ remove, unshift }) => (
         <>
-          <StyledLabel>Set up mappings</StyledLabel>
-          <HelpBlock>Here you can set up type mapping to any field.</HelpBlock>
+          <StyledLabel>{t('Set up mappings')}</StyledLabel>
+          <HelpBlock>{t('Here you can set up type mapping to any field.')}</HelpBlock>
           <MappingsToolbar>
             {isPaginated && (
               <SearchContainer>
                 <Input
                   id="index-set-field-type-profile-mappings-search"
                   type="text"
-                  placeholder="Search mappings by field name"
-                  aria-label="Search mappings"
+                  placeholder={t('Search mappings by field name')}
+                  aria-label={t('Search mappings')}
                   value={mappingsSearch}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     setMappingsSearch(e.target.value);
@@ -157,28 +158,33 @@ const ProfileMappings = ({ fields, fieldTypeOptions, isLoading }: Props) => {
                 setMappingsPage(1);
               }}
               name="plus"
-              title="Add mapping">
-              Add mapping
+              title={t('Add mapping')}>
+              {t('Add mapping')}
             </Button>
           </MappingsToolbar>
           {isPaginated && (
             <HelpBlock>
               {pageRows.length === 0
-                ? 'No mappings match your search'
-                : `Showing ${firstRowPosition + 1}-${firstRowPosition + pageRows.length} of ${matchingRows.length} mappings`}
+                ? t('No mappings match your search')
+                : t('Showing {firstRow}-{lastRow} of {count} mappings', {
+                    firstRow: firstRowPosition + 1,
+                    lastRow: firstRowPosition + pageRows.length,
+                    count: matchingRows.length,
+                  })}
             </HelpBlock>
           )}
           {isPaginated && rowsWithErrors.length > 0 && (
             <Alert bsStyle="danger">
-              {rowsWithErrors.length} {StringUtils.pluralize(rowsWithErrors.length, 'mapping has', 'mappings have')}{' '}
-              errors.{' '}
+              {t('{count, plural, one{# mapping has an error.} other{# mappings have errors.}}', {
+                count: rowsWithErrors.length,
+              })}{' '}
               <Button
                 bsSize="xs"
                 onClick={() => {
                   setMappingsSearch('');
                   setMappingsPage(getPageOfRow(rowsWithErrors[0]));
                 }}>
-                Show first error
+                {t('Show first error')}
               </Button>
             </Alert>
           )}
@@ -197,7 +203,7 @@ const ProfileMappings = ({ fields, fieldTypeOptions, isLoading }: Props) => {
                           options={fields}
                           name={name}
                           error={error}
-                          placeholder="Select or type field name"
+                          placeholder={t('Select or type field name')}
                           allowCreate
                         />
                       )}
@@ -210,14 +216,14 @@ const ProfileMappings = ({ fields, fieldTypeOptions, isLoading }: Props) => {
                           options={fieldTypeOptions}
                           name={name}
                           error={error}
-                          placeholder="Select field type"
+                          placeholder={t('Select field type')}
                           allowCreate={false}
                         />
                       )}
                     </Field>
                   </SelectGroup>
                   {customFieldMappings.length > 1 && (
-                    <IconButton name="delete" onClick={() => remove(index)} title="Remove mapping" />
+                    <IconButton name="delete" onClick={() => remove(index)} title={t('Remove mapping')} />
                   )}
                 </Item>
               ))

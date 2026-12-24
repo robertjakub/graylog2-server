@@ -20,6 +20,7 @@ import { ClusterJobs } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 import { ARCHIVE_POLL_INTERVAL_MS } from '../constants';
 
@@ -42,8 +43,8 @@ const useClusterJobs = ({ enabled, poll }: Options): ClusterJobsResult => {
     queryFn: () =>
       defaultOnError(
         ClusterJobs.list({ requestShouldExtendSession: false }),
-        'Loading cluster jobs failed',
-        'Could not load cluster jobs',
+        translate('Loading cluster jobs failed'),
+        translate('Could not load cluster jobs'),
       ),
     enabled,
     refetchInterval: poll ? ARCHIVE_POLL_INTERVAL_MS : false,

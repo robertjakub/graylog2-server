@@ -20,6 +20,7 @@ import { SystemIndexSetsFieldTypeProfiles } from '@graylog/server-api';
 
 import type { ProfileOptions } from 'components/indices/IndexSetFieldTypeProfiles/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = [];
 
@@ -39,8 +40,8 @@ const useProfileOptions = (): {
     queryFn: () =>
       defaultOnError(
         fetchProfileOptions(),
-        'Loading index field type profile options failed with status',
-        'Could not load index field type profile options',
+        translate('Loading index field type profile options failed with status'),
+        translate('Could not load index field type profile options'),
       ),
 
     placeholderData: keepPreviousData,

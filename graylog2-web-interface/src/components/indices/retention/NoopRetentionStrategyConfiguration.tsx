@@ -18,13 +18,14 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const StyledAlert = styled(Alert)`
   overflow: auto;
 `;
 
 const NoopRetentionStrategyConfiguration = () => (
-  <StyledAlert>This retention strategy is not configurable because it does not do anything.</StyledAlert>
+  <StyledAlert>{translate('This retention strategy is not configurable because it does not do anything.')}</StyledAlert>
 );
 
 export default NoopRetentionStrategyConfiguration;

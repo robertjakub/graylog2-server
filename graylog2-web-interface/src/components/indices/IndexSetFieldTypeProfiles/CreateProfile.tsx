@@ -26,9 +26,10 @@ import type { IndexSetFieldTypeProfileForm } from 'components/indices/IndexSetFi
 import useProfileMutations from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfileMutations';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 const CreateProfile = () => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const { createProfile } = useProfileMutations();
   const location = useLocation<{
@@ -82,15 +83,17 @@ const CreateProfile = () => {
     <>
       {skippedFieldsCount > 0 && (
         <Alert bsStyle="info">
-          {skippedFieldsCount} {StringUtils.pluralize(skippedFieldsCount, 'field was', 'fields were')} left out because
-          a profile cannot map reserved fields or fields of this type.
+          {t(
+            '{count, plural, one{# field was left out because a profile cannot map reserved fields or fields of this type.} other{# fields were left out because a profile cannot map reserved fields or fields of this type.}}',
+            { count: skippedFieldsCount },
+          )}
         </Alert>
       )}
       <ProfileForm
         initialValues={initialValues}
         onCancel={onCancel}
-        submitButtonText="Create profile"
-        submitLoadingText="Creating profile..."
+        submitButtonText={t('Create profile')}
+        submitLoadingText={t('Creating profile...')}
         onSubmit={onSubmit}
       />
     </>

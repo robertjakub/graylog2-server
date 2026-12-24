@@ -23,6 +23,7 @@ import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSele
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import extractErrorMessage from 'util/extractErrorMessage';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 
 import { TELEMETRY_DEFAULTS } from './telemetry';
 import type { IncompatibleIndexRow } from './fetchIncompatibleIndices';
@@ -58,6 +59,7 @@ type Props = {
 };
 
 const IncompatibleIndexTableActions = ({ index }: Props) => {
+  const { t } = useTranslation();
   const {
     archiveActionsAvailable,
     reindexActionsAvailable,
@@ -93,7 +95,7 @@ const IncompatibleIndexTableActions = ({ index }: Props) => {
             ]}
           />
         ) : (
-          <Label bsStyle="warning">Archiving...</Label>
+          <Label bsStyle="warning">{t('Archiving...')}</Label>
         )}
       </PendingIndicator>
     );
@@ -102,7 +104,7 @@ const IncompatibleIndexTableActions = ({ index }: Props) => {
   if (pendingStatus?.state === 'reindexing') {
     return (
       <PendingIndicator>
-        <Label bsStyle="primary">Reindexing...</Label>
+        <Label bsStyle="primary">{t('Reindexing...')}</Label>
       </PendingIndicator>
     );
   }
@@ -180,20 +182,20 @@ const IncompatibleIndexTableActions = ({ index }: Props) => {
             bsSize="xs"
             bsStyle={actionDefinition.buttonStyle}
             onClick={() => setConfirmedAction(action)}>
-            {actionDefinition.buttonLabel}
+            {t(actionDefinition.buttonLabel)}
           </Button>
         );
       })}
       {confirmDefinition && (
         <ConfirmDialog
           show
-          title={confirmDefinition.confirmTitle}
-          btnConfirmText={confirmDefinition.confirmText}
+          title={t(confirmDefinition.confirmTitle)}
+          btnConfirmText={t(confirmDefinition.confirmText)}
           isAsyncSubmit
           isSubmitting={isSubmitting}
           onCancel={() => setConfirmedAction(undefined)}
           onConfirm={handleConfirm}
-          submitLoadingText="Working...">
+          submitLoadingText={t('Working...')}>
           {confirmDefinition.confirmationBody(index)}
         </ConfirmDialog>
       )}

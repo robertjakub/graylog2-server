@@ -19,6 +19,7 @@ import { useState } from 'react';
 
 import { getValueFromInput } from 'util/FormsUtils';
 import { Input } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type MessageCountRotationStrategyConfigurationProps = {
   config: any;
@@ -31,6 +32,7 @@ const MessageCountRotationStrategyConfiguration = ({
   updateConfig,
   disabled = false,
 }: MessageCountRotationStrategyConfigurationProps) => {
+  const { t } = useTranslation();
   const { max_docs_per_index } = config;
   const [maxDocsPerIndex, setMaxDocsPerIndex] = useState(max_docs_per_index);
 
@@ -49,10 +51,10 @@ const MessageCountRotationStrategyConfiguration = ({
         disabled={disabled}
         type="number"
         id="max-docs-per-index"
-        label="Max documents per index"
+        label={t('Max documents per index')}
         onChange={_onInputUpdate('max_docs_per_index')}
         value={maxDocsPerIndex}
-        help="Maximum number of documents in an index before it gets rotated"
+        help={t('Maximum number of documents in an index before it gets rotated')}
         required
       />
     </div>

@@ -19,6 +19,7 @@ import React from 'react';
 import ProductName from 'brand-customization/ProductName';
 import { Alert } from 'components/bootstrap';
 import { PaginatedEntityTable } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import DataNodeMigrationLink from './DataNodeMigrationLink';
 import { fetchIncompatibleIndices, incompatibleIndicesKeyFn } from './fetchIncompatibleIndices';
@@ -43,6 +44,7 @@ type Props = {
 };
 
 const IncompatibleIndicesTable = ({ withoutURLParams = false }: Props) => {
+  const { t } = useTranslation();
   const { selectedIndices, trackedIndices, hasLoaded, onDataLoaded, onChangeSelection } =
     useTrackedIncompatibleIndices();
   const contextValue = useIncompatibleIndexActionState({ trackedIndices, isLoading: !hasLoaded });
@@ -53,9 +55,13 @@ const IncompatibleIndicesTable = ({ withoutURLParams = false }: Props) => {
     <IncompatibleIndicesContext.Provider value={contextValue}>
       {!contextValue.reindexActionsAvailable && (
         <Alert bsStyle="info">
-          System indices can only be reindexed when <ProductName /> runs against a Data Node search backend.{' '}
-          <DataNodeMigrationLink text="Migrate to Data Nodes" /> to reindex them before upgrading to the next OpenSearch
-          major version.
+          {t(
+            'System indices can only be reindexed when {product} runs against a Data Node search backend. {migrateLink} to reindex them before upgrading to the next OpenSearch major version.',
+            {
+              product: <ProductName />,
+              migrateLink: <DataNodeMigrationLink text={t('Migrate to Data Nodes')} />,
+            },
+          )}
         </Alert>
       )}
       <PaginatedEntityTable<IncompatibleIndexRow>

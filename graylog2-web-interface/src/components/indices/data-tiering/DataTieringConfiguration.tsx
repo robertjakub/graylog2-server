@@ -22,6 +22,7 @@ import { PluginStore } from 'graylog-web-plugin/plugin';
 import { FormikInput } from 'components/common';
 import { DATA_TIERING_TYPE } from 'components/indices/data-tiering';
 import type { DataTieringConfig, DataTieringFormValues } from 'components/indices/data-tiering';
+import useTranslation from 'i18n/useTranslation';
 
 const dayFields = ['index_lifetime_max', 'index_lifetime_min', 'index_hot_lifetime_min'];
 const hotWarmOnlyFormFields = [
@@ -144,6 +145,7 @@ const DataTieringConfiguration = <ValuesPrefix extends string | undefined>({
   immutableFields?: string[];
   ignoreFieldRestrictions: boolean;
 }) => {
+  const { t } = useTranslation();
   const dataTieringPlugin = PluginStore.exports('dataTiering').find((plugin) => plugin.type === 'hot_warm');
 
   const { values } = useFormikContext<FormValues<ValuesPrefix>>();
@@ -201,10 +203,10 @@ const DataTieringConfiguration = <ValuesPrefix extends string | undefined>({
         <FormikInput
           type="number"
           id="data-tiering-index-lifetime-max"
-          label="Max. days in storage"
+          label={t('Max. days in storage')}
           name={fieldName('index_lifetime_max')}
           min={0}
-          help="After how many days your data should be deleted."
+          help={t('After how many days your data should be deleted.')}
           validate={validateMaxDaysInStorage}
           required
           disabled={
@@ -216,12 +218,12 @@ const DataTieringConfiguration = <ValuesPrefix extends string | undefined>({
         <FormikInput
           type="number"
           id="data-tiering-index-lifetime-min"
-          label="Min. days in storage"
+          label={t('Min. days in storage')}
           name={fieldName('index_lifetime_min')}
           min={0}
           max={formValue('index_lifetime_max')}
           validate={validateMinDaysInStorage}
-          help="How many days at minimum your data should be stored."
+          help={t('How many days at minimum your data should be stored.')}
           required
           disabled={
             (immutableFields.includes('data_tiering.index_lifetime_min') || sectionDisabled) && !ignoreFieldRestrictions
@@ -235,9 +237,9 @@ const DataTieringConfiguration = <ValuesPrefix extends string | undefined>({
             <FormikInput
               type="checkbox"
               id="data_tiering-archive-before-deletion"
-              label="Archive before deletion"
+              label={t('Archive before deletion')}
               name={fieldName('archive_before_deletion')}
-              help="Archive this index before it is deleted?"
+              help={t('Archive this index before it is deleted?')}
               disabled={
                 (immutableFields.includes('data_tiering.archive_before_deletion') || sectionDisabled) &&
                 !ignoreFieldRestrictions

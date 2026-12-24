@@ -21,10 +21,15 @@ import { SystemIndexRanges } from '@graylog/server-api';
 
 import { ButtonGroup, DropdownButton, MenuItem } from 'components/bootstrap';
 import IncompatibleIndicesModal from 'components/indices/IncompatibleIndicesModal';
+import { translate } from 'i18n/translate';
 
 const _onRecalculateAllIndexRange = () => {
-  // eslint-disable-next-line no-alert
-  if (window.confirm('This will cleanup & recalculate all index ranges existing. Do you want to proceed?')) {
+   
+  if (
+    window.confirm(
+      translate('This will cleanup & recalculate all index ranges existing. Do you want to proceed?'),
+    )
+  ) {
     SystemIndexRanges.rebuild();
   }
 };
@@ -34,12 +39,12 @@ const AllIndicesMaintenanceDropdown = () => {
 
   return (
     <ButtonGroup>
-      <DropdownButton bsStyle="info" title="Maintenance" id="indices-maintenance-actions" pullRight>
+      <DropdownButton bsStyle="info" title={translate('Maintenance')} id="indices-maintenance-actions" pullRight>
         <MenuItem eventKey="1" onClick={_onRecalculateAllIndexRange}>
-          Cleanup & recalculate all index ranges
+          {translate('Cleanup & recalculate all index ranges')}
         </MenuItem>
         <MenuItem eventKey="4" onClick={() => setShowIncompatibleModal(true)}>
-          Check index versions
+          {translate('Check index versions')}
         </MenuItem>
       </DropdownButton>
       {showIncompatibleModal && <IncompatibleIndicesModal show onClose={() => setShowIncompatibleModal(false)} />}

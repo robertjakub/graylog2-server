@@ -20,12 +20,14 @@ import Routes from 'routing/Routes';
 import { Link } from 'components/common';
 import useProfile from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfile';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   profileId: string | null | undefined;
 };
 
 const FieldTypeProfileCell = ({ profileId }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const canReadProfile = !!profileId && isPermitted(`mappingprofiles:read:${profileId}`);
   const {
@@ -34,7 +36,7 @@ const FieldTypeProfileCell = ({ profileId }: Props) => {
   } = useProfile(canReadProfile ? profileId : undefined);
 
   if (!profileId) {
-    return <i>Not set</i>;
+    return <i>{t('Not set')}</i>;
   }
 
   if (!canReadProfile) {

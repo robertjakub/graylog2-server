@@ -21,6 +21,7 @@ import moment from 'moment';
 import useMaxIndexRotationLimit from 'hooks/useMaxIndexRotationLimit';
 import RangeInput from 'components/common/RangeInput';
 import useTimeSizeOptimizingFixedLeeway from 'hooks/useTimeSizeOptimizingFixedLeeway';
+import useTranslation from 'i18n/useTranslation';
 
 export type TimeBasedSizeOptimizingStrategyConfig = {
   index_lifetime_max: string;
@@ -61,6 +62,7 @@ const TimeBasedSizeOptimizingStrategyConfiguration = ({
   updateConfig,
   disabled = false,
 }: Props) => {
+  const { t } = useTranslation();
   const timeSizeOptimizingFixedLeeway = useTimeSizeOptimizingFixedLeeway();
   const [indexLifetimeRange, setIndexLifetimeRange] = useState(
     getInitialRangeInDays(index_lifetime_min, index_lifetime_max, timeSizeOptimizingFixedLeeway),
@@ -119,7 +121,7 @@ const TimeBasedSizeOptimizingStrategyConfiguration = ({
     <div>
       <RangeInput
         disabled={disabled}
-        label="Lifetime in days"
+        label={t('Lifetime in days')}
         id="lifetime-range"
         value={timeSizeOptimizingFixedLeeway ? indexLifetimeRange[0] : indexLifetimeRange}
         help={

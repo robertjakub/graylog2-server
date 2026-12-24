@@ -59,6 +59,8 @@ import IndexSetReadOnlyConfiguration from 'components/indices/IndexSetConfigurat
 import IndexSetRotationRetentionConfigurationSection from 'components/indices/IndexSetConfigurationForm/IndexSetRotationRetentionConfigurationSection';
 import usePermissions from 'hooks/usePermissions';
 import { parseFieldRestrictions } from 'components/indices/helpers/fieldRestrictions';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   cancelLink: string;
@@ -116,6 +118,7 @@ const IndexSetConfigurationForm = ({
   submitLoadingText = undefined,
   titleInputRef = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const history = useHistory();
   const productName = useProductName();
   const { isPermitted } = usePermissions();
@@ -318,7 +321,7 @@ const IndexSetConfigurationForm = ({
           <ConfirmDialog
             show
             title={confirmation.title}
-            btnConfirmText="Save"
+            btnConfirmText={translate('Save')}
             onCancel={cancelConfirmation}
             onConfirm={acceptConfirmation}>
             {confirmation.message}
@@ -329,29 +332,29 @@ const IndexSetConfigurationForm = ({
             <IndexRetentionProvider>
               <Form>
                 <FlexWrapper>
-                  <Section title="Configuration Information">
+                  <Section title={t('Configuration Information')}>
                     <FormikInput
                       type="text"
-                      label="Title"
+                      label={t('Title')}
                       id="title"
                       name="title"
                       autoFocus
                       inputRef={titleInputRef}
-                      help="Descriptive name of the index set."
+                      help={t('Descriptive name of the index set.')}
                       onChange={(event) => handleTitleChange(event, setFieldValue)}
                       required
                     />
                     <FormikInput
                       type="text"
                       id="description"
-                      label="Description"
+                      label={t('Description')}
                       name="description"
-                      help="Add a description of this index set."
+                      help={t('Add a description of this index set.')}
                       required
                     />
                   </Section>
                   {detailsSectionRenderable() && (
-                    <Section title="Details">
+                    <Section title={t('Details')}>
                       {create && (
                         <IndexSetReadOnlyConfiguration
                           hiddenFields={hiddenFields}
@@ -367,7 +370,7 @@ const IndexSetConfigurationForm = ({
                           <FormikInput
                             type="number"
                             id="shards"
-                            label="Index Shards"
+                            label={t('Index Shards')}
                             name="shards"
                             help="Number of search cluster Shards used per index in this Index Set. Increasing the Index Shards improves the search cluster write speed of data stored to this Index Set by distributing the active write Index over multiple search nodes. Increasing the Index Shards can degrade search performance and increases the memory footprint of the Index. This value should not be set higher than the number of search nodes."
                             required
@@ -376,7 +379,7 @@ const IndexSetConfigurationForm = ({
                           <FormikInput
                             type="number"
                             id="replicas"
-                            label="Index Replica"
+                            label={t('Index Replica')}
                             name="replicas"
                             help="Number of search cluster Replica Shards used per Index in this Index Set. Adding Replica Shards improves search performance during parallel reads of the index, such as occurs on dashboards, and is a component of HA and backup strategy. Each Replica Shard set multiplies the storage requirement and memory footprint of the index. This value should not be set higher than the number of search nodes, and typically not higher than 1.                                   "
                             required
@@ -385,14 +388,15 @@ const IndexSetConfigurationForm = ({
                           <FormikInput
                             type="number"
                             id="max-number-segments"
-                            label="Maximum Number of Segments"
+                            label={t('Maximum Number of Segments')}
                             name="index_optimization_max_num_segments"
                             minLength={1}
                             help={
                               <>
-                                <em>Advanced Option.</em> Maximum number of segments per Search Cluster Index after
-                                optimization (force merge). Setting higher values decreases the compression ratio of
-                                Index Optimization.
+                                <em>{t('Advanced Option.')}</em>{' '}
+                                {t(
+                                  'Maximum number of segments per Search Cluster Index after optimization (force merge). Setting higher values decreases the compression ratio of Index Optimization.',
+                                )}
                               </>
                             }
                             required
@@ -404,15 +408,14 @@ const IndexSetConfigurationForm = ({
                           <FormikInput
                             type="checkbox"
                             id="index-optimization-disabled"
-                            label="Disable Index Optimization after Rotation"
+                            label={t('Disable Index Optimization after Rotation')}
                             name="index_optimization_disabled"
                             help={
                               <>
-                                <em>Advanced Option.</em> Index Optimization is a compression process that occurs after
-                                an active Index has been rotated and reduces the size of an Index on disk. It manifests
-                                as a CPU intensive maintenance task performed by the search cluster after Index
-                                rotation. Compressing Indexes improves search performance and decreases the storage
-                                footprint of Index Sets.
+                                <em>{t('Advanced Option.')}</em>{' '}
+                                {t(
+                                  'Index Optimization is a compression process that occurs after an active Index has been rotated and reduces the size of an Index on disk. It manifests as a CPU intensive maintenance task performed by the search cluster after Index rotation. Compressing Indexes improves search performance and decreases the storage footprint of Index Sets.',
+                                )}
                               </>
                             }
                             disabled={
@@ -422,13 +425,14 @@ const IndexSetConfigurationForm = ({
                           <Field name="field_type_refresh_interval">
                             {({ field: { name, value, onChange } }) => (
                               <TimeUnitInput
-                                label="Field Type Refresh Interval"
+                                label={t('Field Type Refresh Interval')}
                                 help={
                                   <>
-                                    <em>Advanced Option.</em> How often the Field Type Information for the active write
-                                    Index will be updated. Setting this value higher can marginally reduce search
-                                    cluster overhead and improve performance, but will result in new data messages
-                                    longer to be searchable in {productName}.
+                                    <em>{t('Advanced Option.')}</em>{' '}
+                                    {t(
+                                      'How often the Field Type Information for the active write Index will be updated. Setting this value higher can marginally reduce search cluster overhead and improve performance, but will result in new data messages longer to be searchable in {product}.',
+                                      { product: productName },
+                                    )}
                                   </>
                                 }
                                 value={moment.duration(value, 'milliseconds').as(fieldTypeRefreshIntervalUnit)}
@@ -469,7 +473,7 @@ const IndexSetConfigurationForm = ({
                     setSelectedRetentionSegment={setSelectedRetentionSegment}
                   />
                   {isIndexFieldTypeChangeAllowed(indexSet) && (
-                    <Section title="Field Type Profile">
+                    <Section title={t('Field Type Profile')}>
                       <Field name="field_type_profile">
                         {({ field: { name, value } }) => (
                           <IndexSetProfileConfiguration
@@ -484,7 +488,7 @@ const IndexSetConfigurationForm = ({
                     </Section>
                   )}
                   {isFieldLimitAllowed(indexSet.index_template_type) && (
-                    <Section title="Field Limit">
+                    <Section title={t('Field Limit')}>
                       <FieldLimitSettings
                         errors={fieldLimitErrors}
                         profile={{
@@ -495,10 +499,11 @@ const IndexSetConfigurationForm = ({
                       />
                     </Section>
                   )}
-                  <Section title="Important Note">
+                  <Section title={t('Important Note')}>
                     <Alert bsStyle="info">
-                      These changes do not apply to any existing indices. They only apply to newly created indices. To
-                      apply this to the current index set immediately, rotate the index.
+                      {t(
+                        'These changes do not apply to any existing indices. They only apply to newly created indices. To apply this to the current index set immediately, rotate the index.',
+                      )}
                     </Alert>
                   </Section>
                   <SubmitWrapper>

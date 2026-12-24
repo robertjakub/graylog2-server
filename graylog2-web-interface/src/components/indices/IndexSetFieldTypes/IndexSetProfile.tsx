@@ -23,6 +23,7 @@ import SetProfileModal from 'components/indices/IndexSetFieldTypes/SetProfileMod
 import isIndexFieldTypeChangeAllowed from 'components/indices/helpers/isIndexFieldTypeChangeAllowed';
 import Routes from 'routing/Routes';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const IndexSetProfile = ({ indexSet }: Props) => {
+  const { t } = useTranslation();
   const { name, id, description } = useIndexProfileWithMappingsByField();
   const [showSetModal, setShowSetModal] = useState(false);
   const toggleModal = () => setShowSetModal((cur) => !cur);
@@ -42,15 +44,15 @@ const IndexSetProfile = ({ indexSet }: Props) => {
 
   return (
     <Container title={title}>
-      <b>Field type mapping profile:</b>
+      <b>{t('Field type mapping profile:')}</b>
       {id ? (
         <Link target="_blank" to={Routes.SYSTEM.INDICES.FIELD_TYPE_PROFILES.edit(id)}>
           {name}
         </Link>
       ) : (
-        <i>Not set</i>
+        <i>{t('Not set')}</i>
       )}
-      <IconButton name="edit_square" onClick={toggleModal} title="Set field type profile" />
+      <IconButton name="edit_square" onClick={toggleModal} title={t('Set field type profile')} />
       {showSetModal && (
         <SetProfileModal
           show={showSetModal}

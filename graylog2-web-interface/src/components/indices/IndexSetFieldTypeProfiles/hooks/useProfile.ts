@@ -23,6 +23,7 @@ import type {
   IndexSetFieldTypeProfile,
 } from 'components/indices/IndexSetFieldTypeProfiles/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA: IndexSetFieldTypeProfile = {
   customFieldMappings: [],
@@ -55,8 +56,8 @@ const useProfile = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetFieldTypeProfile(id),
-        'Loading index field type profile failed with status',
-        'Could not load index field type profile',
+        translate('Loading index field type profile failed with status'),
+        translate('Could not load index field type profile'),
       ),
 
     placeholderData: keepPreviousData,

@@ -20,6 +20,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Alert, Button } from 'components/bootstrap';
 import IndexRangeSummary from 'components/indices/IndexRangeSummary';
 import { INDICES_QUERY_KEY, reopenIndex, deleteIndex } from 'hooks/useIndices';
+import { translate } from 'i18n/translate';
 
 type ClosedIndexDetailsProps = {
   indexName: string;
@@ -36,7 +37,7 @@ const ClosedIndexDetails = ({ indexName, indexRange = undefined }: ClosedIndexDe
   };
 
   const _onDeleteIndex = () => {
-    if (window.confirm(`Really delete index ${indexName}?`)) {
+    if (window.confirm(translate('Really delete index {indexName}?', { indexName }))) {
       deleteIndex(indexName).then(_invalidate);
     }
   };
@@ -45,14 +46,16 @@ const ClosedIndexDetails = ({ indexName, indexRange = undefined }: ClosedIndexDe
     <div className="index-info">
       <IndexRangeSummary indexRange={indexRange} />
       <Alert bsStyle="info">
-        This index is closed. Index information is not available at the moment, please reopen the index and try again.
+        {translate(
+          'This index is closed. Index information is not available at the moment, please reopen the index and try again.',
+        )}
       </Alert>
       <hr style={{ marginBottom: '5', marginTop: '10' }} />
       <Button bsStyle="warning" bsSize="xs" onClick={_onReopen}>
-        Reopen index
+        {translate('Reopen index')}
       </Button>{' '}
       <Button bsStyle="danger" bsSize="xs" onClick={_onDeleteIndex}>
-        Delete index
+        {translate('Delete index')}
       </Button>
     </div>
   );

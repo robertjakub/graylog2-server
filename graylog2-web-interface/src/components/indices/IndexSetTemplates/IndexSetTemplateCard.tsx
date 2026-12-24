@@ -24,6 +24,7 @@ import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/type
 import { prepareDataTieringInitialValues, DataTieringVisualisation } from 'components/indices/data-tiering';
 import { DEFAULT_FIELD_LIMIT } from 'components/indices/helpers/fieldLimit';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   template: IndexSetTemplate;
@@ -67,6 +68,7 @@ const Settings = styled.dl`
 `;
 
 const IndexSetTemplateCard = ({ template, handleCardClick, isSelected }: Props) => {
+  const { t } = useTranslation();
   const { field_limit: fieldLimit, dynamic_mapping_disabled: dynamicMappingDisabled } = template.index_set_config;
   const dataTieringConfig = prepareDataTieringInitialValues(template.index_set_config.data_tiering, PluginStore, false);
 
@@ -93,12 +95,12 @@ const IndexSetTemplateCard = ({ template, handleCardClick, isSelected }: Props) 
       <Settings>
         {!AppConfig.isCloud() && (
           <>
-            <dt>Max field count:</dt>
+            <dt>{t('Max field count:')}</dt>
             <dd>{fieldLimit ?? `${DEFAULT_FIELD_LIMIT} (default)`}</dd>
           </>
         )}
-        <dt>Dynamic index mapping:</dt>
-        <dd>{dynamicMappingDisabled ? 'Disabled' : 'Enabled'}</dd>
+        <dt>{t('Dynamic index mapping:')}</dt>
+        <dd>{dynamicMappingDisabled ? t('Disabled') : t('Enabled')}</dd>
       </Settings>
       {template.enabled && (
         <ButtonWrapper>

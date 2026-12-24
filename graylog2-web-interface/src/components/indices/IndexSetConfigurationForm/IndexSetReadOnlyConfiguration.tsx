@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { FormikInput } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const _validateIndexPrefix = (value: string) => {
   let error: string;
@@ -45,10 +46,13 @@ const IndexSetReadOnlyConfiguration = ({
   ignoreFieldRestrictions: boolean;
   onPrefixChange: () => void;
 }) => {
+  const { t } = useTranslation();
   const indexPrefixHelp = (
     <span>
-      A <strong>unique</strong> prefix used for indices belonging to this index set. The prefix must start with a letter
-      or number, and can only contain letters, numbers, &apos;_&apos;, &apos;-&apos; and &apos;+&apos;.
+      {t(
+        "A {unique} prefix used for indices belonging to this index set. The prefix must start with a letter or number, and can only contain letters, numbers, '_', '-' and '+'.",
+        { unique: <strong>{t('unique')}</strong> },
+      )}
     </span>
   );
 
@@ -57,7 +61,7 @@ const IndexSetReadOnlyConfiguration = ({
       <FormikInput
         type="text"
         id="index-prefix"
-        label="Index prefix"
+        label={t('Index prefix')}
         name="index_prefix"
         help={indexPrefixHelp}
         validate={_validateIndexPrefix}
@@ -68,9 +72,9 @@ const IndexSetReadOnlyConfiguration = ({
         <FormikInput
           type="text"
           id="index-analyzer"
-          label="Analyzer"
+          label={t('Analyzer')}
           name="index_analyzer"
-          help="Analyzer for this index set."
+          help={t('Analyzer for this index set.')}
           required
           disabled={immutableFields.includes('index_analyzer') && !ignoreFieldRestrictions}
         />

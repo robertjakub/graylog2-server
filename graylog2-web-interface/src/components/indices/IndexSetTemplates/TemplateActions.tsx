@@ -22,6 +22,7 @@ import { ConfirmDialog, LinkContainer } from 'components/common';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import MoreActions from 'components/common/EntityDataTable/MoreActions';
 import useTemplateMutation from 'components/indices/IndexSetTemplates/hooks/useTemplateMutation';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   id: string;
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const TemplateActions = ({ id, title, built_in, isDefault, isEnabled }: Props) => {
+  const { t } = useTranslation();
   const { deselectEntity } = useSelectedEntities();
   const { deleteTemplate, setAsDefault } = useTemplateMutation();
   const [showDeleteDialog, setShowDeleteDialog] = useState<boolean>(false);
@@ -69,17 +71,17 @@ const TemplateActions = ({ id, title, built_in, isDefault, isEnabled }: Props) =
           title={`Deleting "${title}"`}
           onCancel={cancelDelete}
           onConfirm={handleDelete}>
-          <p>You are about to delete the template: &quot;{title}&quot;. Are you sure?</p>
+          <p>{t('You are about to delete the template: "{title}". Are you sure?', { title })}</p>
         </ConfirmDialog>
       )}
 
       <ButtonToolbar>
         <LinkContainer to={Routes.SYSTEM.INDICES.TEMPLATES.edit(id)}>
-          <Button bsSize="xs">Edit</Button>
+          <Button bsSize="xs">{t('Edit')}</Button>
         </LinkContainer>
         {!isDefault && (
           <MoreActions>
-            <MenuItem onSelect={onSetAsDefault}>Set as default</MenuItem>
+            <MenuItem onSelect={onSetAsDefault}>{t('Set as default')}</MenuItem>
             <DeleteMenuItem onSelect={onDelete} />
           </MoreActions>
         )}

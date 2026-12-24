@@ -31,6 +31,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import usePermissions from 'hooks/usePermissions';
 import useIndicesConfiguration from 'hooks/useIndicesConfiguration';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   showSelectTemplateModal: boolean;
@@ -38,6 +39,7 @@ type Props = {
 };
 
 const CreateIndexSet = ({ showSelectTemplateModal, setShowSelectTemplateModal }: Props) => {
+  const { t } = useTranslation();
   const isCloud = AppConfig.isCloud();
   const history = useHistory();
   const sendTelemetry = useSendTelemetry();
@@ -77,8 +79,8 @@ const CreateIndexSet = ({ showSelectTemplateModal, setShowSelectTemplateModal }:
         retentionStrategiesContext={retentionStrategiesContext}
         rotationStrategies={rotationStrategies}
         retentionStrategies={retentionStrategies}
-        submitButtonText="Create index set"
-        submitLoadingText="Creating index set..."
+        submitButtonText={t('Create index set')}
+        submitLoadingText={t('Creating index set...')}
         create
         cancelLink={Routes.SYSTEM.INDICES.LIST}
         onUpdate={_saveConfiguration}

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { OrderedMap } from 'immutable';
 import styled, { css } from 'styled-components';
 
@@ -90,7 +91,7 @@ const IndexSetCategoryButtons = () => {
     <Container $columns={visibleOptions.length}>
       {visibleOptions.map(({ value, title }) => (
         <CategoryCard key={value} isActive={active === value} onClick={() => onSelect(value)}>
-          <h3>{title}</h3>
+          <h3>{translate(title)}</h3>
           <h2>
             <b>{counts?.[value] ?? '–'}</b>
           </h2>

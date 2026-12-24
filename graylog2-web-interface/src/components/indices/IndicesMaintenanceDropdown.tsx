@@ -27,6 +27,7 @@ import { isFieldLimitAllowed } from 'components/indices/helpers/fieldLimit';
 import usePermissions from 'hooks/usePermissions';
 import AppConfig from 'util/AppConfig';
 import type { IndexSetMaintenanceAction } from 'components/indices/IndexSetMaintenanceDialog';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   indexSet: IndexSet;
@@ -34,6 +35,7 @@ type Props = {
 };
 
 const IndicesMaintenanceDropdown = ({ indexSet, indexSetId }: Props) => {
+  const { t } = useTranslation();
   const dataTieringPlugin = PluginStore.exports('dataTiering').find(
     (plugin) => plugin.type === DATA_TIERING_TYPE.HOT_WARM,
   );
@@ -51,18 +53,18 @@ const IndicesMaintenanceDropdown = ({ indexSet, indexSetId }: Props) => {
   return (
     <>
       <ButtonGroup>
-        <DropdownButton bsStyle="info" title="Maintenance" id="indices-maintenance-actions" pullRight>
+        <DropdownButton bsStyle="info" title={t('Maintenance')} id="indices-maintenance-actions" pullRight>
           <MenuItem eventKey="1" onClick={() => setPendingAction('recalculateIndexRanges')}>
-            Recalculate index ranges
+            {t('Recalculate index ranges')}
           </MenuItem>
           {indexSet?.writable && (
             <MenuItem eventKey="2" onClick={() => setPendingAction('rotateActiveWriteIndex')}>
-              Rotate active write index
+              {t('Rotate active write index')}
             </MenuItem>
           )}
           {canRaiseFieldLimit && (
             <MenuItem eventKey="4" onClick={() => setShowFieldLimitDialog(true)}>
-              Raise max field count and rotate
+              {t('Raise max field count and rotate')}
             </MenuItem>
           )}
           {indexSet?.data_tiering_status?.has_failed_snapshot && dataTieringPlugin && (

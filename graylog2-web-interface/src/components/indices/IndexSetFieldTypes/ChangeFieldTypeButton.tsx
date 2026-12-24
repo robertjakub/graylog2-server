@@ -20,6 +20,7 @@ import { useState } from 'react';
 
 import { Button } from 'components/bootstrap';
 import ChangeFieldTypeModal from 'views/logic/fieldactions/ChangeFieldType/ChangeFieldTypeModal';
+import { translate } from 'i18n/translate';
 
 type Props = {
   indexSetId: string;
@@ -32,7 +33,7 @@ const ChangeFieldTypeButton = ({ indexSetId }: Props) => {
   return (
     <>
       <Button bsStyle="primary" onClick={toggleModal}>
-        Change field type
+        {translate('Change field type')}
       </Button>
       {showModal && (
         <ChangeFieldTypeModal

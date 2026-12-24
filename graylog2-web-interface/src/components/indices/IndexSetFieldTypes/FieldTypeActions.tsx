@@ -26,6 +26,7 @@ import type { IndexSetFieldType } from 'components/indices/IndexSetFieldTypes/ty
 import type { FieldTypePutResponse } from 'views/logic/fieldactions/ChangeFieldType/types';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   fieldType: IndexSetFieldType;
@@ -34,6 +35,7 @@ type Props = {
 };
 
 const FieldTypeActions = ({ onSubmitCallback, fieldType, indexSetId }: Props) => {
+  const { t } = useTranslation();
   const { refetch: refetchFieldTypes } = useTableFetchContext();
   const [showResetModal, setShowResetModal] = useState<boolean>(false);
   const [showEditModal, setShowEditModal] = useState<boolean>(false);
@@ -53,14 +55,16 @@ const FieldTypeActions = ({ onSubmitCallback, fieldType, indexSetId }: Props) =>
         tabIndex={0}>
         Edit{' '}
         {fieldType.isReserved && (
-          <HoverForHelp displayLeftMargin title="Reserved field is not editable" pullRight={false}>
-            We use reserved fields internally and expect a certain structure from them. Changing the field type for
-            reserved fields might impact the stability of {productName}
+          <HoverForHelp displayLeftMargin title={t('Reserved field is not editable')} pullRight={false}>
+            {t(
+              'We use reserved fields internally and expect a certain structure from them. Changing the field type for reserved fields might impact the stability of {product}',
+              { product: productName },
+            )}
           </HoverForHelp>
         )}
       </Button>
       {showResetButton && (
-        <Button onClick={toggleResetModal} role="button" bsSize="xsmall" title="Reset custom type" tabIndex={0}>
+        <Button onClick={toggleResetModal} role="button" bsSize="xsmall" title={t('Reset custom type')} tabIndex={0}>
           Reset
         </Button>
       )}

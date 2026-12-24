@@ -15,7 +15,10 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React from 'react';
+import { translate } from 'i18n/translate';
 import moment from 'moment';
+
+import useTranslation from 'i18n/useTranslation';
 import 'moment-duration-format';
 
 type Props = {
@@ -23,6 +26,7 @@ type Props = {
 };
 
 const TimeBasedRotationStrategySummary = ({ config }: Props) => {
+  const { t } = useTranslation();
   const humanizedPeriod = () => {
     const duration = moment.duration(config.rotation_period);
 
@@ -32,14 +36,14 @@ const TimeBasedRotationStrategySummary = ({ config }: Props) => {
   return (
     <div>
       <dl>
-        <dt>Index rotation strategy:</dt>
-        <dd>Index Time</dd>
-        <dt>Rotation period:</dt>
+        <dt>{t('Index rotation strategy:')}</dt>
+        <dd>{t('Index Time')}</dd>
+        <dt>{t('Rotation period:')}</dt>
         <dd>
           {config.rotation_period} ({humanizedPeriod()})
         </dd>
-        <dt>Rotate empty index set:</dt>
-        <dd>{config.rotate_empty_index_set ? 'Yes' : 'No'}</dd>
+        <dt>{t('Rotate empty index set:')}</dt>
+        <dd>{config.rotate_empty_index_set ? translate('Yes') : translate('No')}</dd>
       </dl>
     </div>
   );

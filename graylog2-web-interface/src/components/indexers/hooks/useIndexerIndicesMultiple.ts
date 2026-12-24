@@ -20,6 +20,7 @@ import { IndexerIndices } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { IndexInfo } from 'hooks/useIndices';
+import { translate } from 'i18n/translate';
 
 type MultipleIndices = Array<IndexInfo>;
 
@@ -41,8 +42,8 @@ const useIndexerIndicesMultiple = (
     queryFn: () =>
       defaultOnError(
         getMultiple(indices),
-        `Loading Indexer multiple indices failed with status`,
-        `Could not load Indexer multiple indices `,
+        translate('Loading Indexer multiple indices failed with status'),
+        translate('Could not load Indexer multiple indices'),
       ),
     enabled,
   });

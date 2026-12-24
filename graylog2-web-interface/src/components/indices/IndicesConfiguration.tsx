@@ -24,6 +24,7 @@ import {
 } from 'components/indices/IndexMaintenanceStrategiesSummary';
 import { DataTieringSummary, DATA_TIERING_TYPE } from 'components/indices/data-tiering';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import { translate } from 'i18n/translate';
 
 type Props = {
   indexSet: IndexSet;
@@ -34,8 +35,9 @@ const IndicesConfiguration = ({ indexSet }: Props) => {
     return (
       <Row>
         <Col md={12}>
-          Index set is not writable and will not be included in index rotation and retention. It is also not possible to
-          assign it to a stream.
+          {translate(
+            'Index set is not writable and will not be included in index rotation and retention. It is also not possible to assign it to a stream.',
+          )}
         </Col>
       </Row>
     );

@@ -162,7 +162,7 @@ describe('IndexSetFieldTypesList', () => {
 
     await userEvent.type(await screen.findByLabelText(/profile name/i), 'x');
 
-    expect(await screen.findByText(/1 mapping has errors/)).toBeInTheDocument();
+    expect(await screen.findByText(/1 mapping has an error\./)).toBeInTheDocument();
     expect(await screen.findByLabelText('Submit')).toBeDisabled();
 
     await userEvent.click(await screen.findByRole('button', { name: /show first error/i }));

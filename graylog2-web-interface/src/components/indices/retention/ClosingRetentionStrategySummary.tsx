@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { TIME_BASED_SIZE_OPTIMIZING_ROTATION_STRATEGY } from 'hooks/useIndices';
+import { translate } from 'i18n/translate';
 
 type ClosingRetentionStrategySummaryProps = {
   config: any;
@@ -29,11 +30,11 @@ const ClosingRetentionStrategySummary = ({
 }: ClosingRetentionStrategySummaryProps) => (
   <div>
     <dl>
-      <dt>Index retention strategy:</dt>
+      <dt>{translate('Index retention strategy:')}</dt>
       <dd>Close</dd>
       {rotationStrategyClass !== TIME_BASED_SIZE_OPTIMIZING_ROTATION_STRATEGY && (
         <>
-          <dt>Max number of indices:</dt>
+          <dt>{translate('Max number of indices:')}</dt>
           <dd>{config.max_number_of_indices}</dd>
         </>
       )}

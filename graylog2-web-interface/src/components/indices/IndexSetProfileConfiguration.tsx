@@ -21,6 +21,7 @@ import { Alert, Col, Input, Row } from 'components/bootstrap';
 import { Select, Link } from 'components/common';
 import Routes from 'routing/Routes';
 import useProfileOptions from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfileOptions';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledAlert = styled(Alert)`
   overflow: auto;
@@ -41,24 +42,29 @@ const IndexSetProfileConfiguration = ({
   onChange: (value: string | null) => void;
   disabled?: boolean;
 }) => {
+  const { t } = useTranslation();
   const { isLoading, options } = useProfileOptions();
   const _onChange = (val: string) => onChange(val || null);
 
   return (
     <div>
       <StyledAlert>
-        With index set field type{' '}
-        <Link target="_blank" to={Routes.SYSTEM.INDICES.FIELD_TYPE_PROFILES.OVERVIEW}>
-          profiles
-        </Link>{' '}
-        you can bundle up custom field types into profiles. You can assign any profile to this index set. To see and use
-        profile setting for index set, you have to rotate indices.
+        {t(
+          'With index set field type {profiles} you can bundle up custom field types into profiles. You can assign any profile to this index set. To see and use profile setting for index set, you have to rotate indices.',
+          {
+            profiles: (
+              <Link target="_blank" to={Routes.SYSTEM.INDICES.FIELD_TYPE_PROFILES.OVERVIEW}>
+                {t('profiles')}
+              </Link>
+            ),
+          },
+        )}
       </StyledAlert>
       <Row>
         <Col md={12}>
-          <Input id={name} label="Index field type mapping profile (optional)">
+          <Input id={name} label={t('Index field type mapping profile (optional)')}>
             <StyledSelect
-              placeholder="Select index field type profile"
+              placeholder={t('Select index field type profile')}
               inputId={name}
               options={options}
               value={value}

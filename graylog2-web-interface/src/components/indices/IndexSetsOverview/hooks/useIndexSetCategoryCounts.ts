@@ -20,6 +20,7 @@ import { SystemIndexSets } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 import { KEY_PREFIX } from '../fetchIndexSets';
 
@@ -33,8 +34,8 @@ const useIndexSetCategoryCounts = (): { data: IndexSetCategoryCounts | undefined
     queryFn: () =>
       defaultOnError(
         SystemIndexSets.getCategoryCounts(),
-        'Loading index set counts failed with status',
-        'Could not load index set counts',
+        translate('Loading index set counts failed with status'),
+        translate('Could not load index set counts'),
       ),
   });
 

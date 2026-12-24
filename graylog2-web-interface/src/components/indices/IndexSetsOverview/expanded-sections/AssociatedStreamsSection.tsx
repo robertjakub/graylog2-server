@@ -22,6 +22,7 @@ import { Table } from 'components/bootstrap';
 import { DefaultLabel, Link, PaginatedList, Spinner } from 'components/common';
 import useStreams from 'components/streams/hooks/useStreams';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import type { IndexSetEntity } from '../types';
 
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const AssociatedStreamsSection = ({ indexSet }: Props) => {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const {
     data: { list: streams, pagination },
@@ -59,7 +61,7 @@ const AssociatedStreamsSection = ({ indexSet }: Props) => {
   if (pagination.total === 0) {
     return (
       <>
-        <p>No streams you can view are routed to this index set.</p>
+        <p>{t('No streams you can view are routed to this index set.')}</p>
         {hiddenNote}
       </>
     );
@@ -77,8 +79,8 @@ const AssociatedStreamsSection = ({ indexSet }: Props) => {
         <Table bordered condensed>
           <thead>
             <tr>
-              <th>Title</th>
-              <th>Status</th>
+              <th>{t('Title')}</th>
+              <th>{t('Status')}</th>
             </tr>
           </thead>
           <tbody>

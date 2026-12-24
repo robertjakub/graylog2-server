@@ -27,6 +27,7 @@ import DocsHelper from 'util/DocsHelper';
 import { IndexerClusterHealthSummary } from 'components/indexers';
 import type FetchError from 'logic/errors/FetchError';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import IndexerClusterHealthError from './IndexerClusterHealthError';
 
@@ -87,6 +88,7 @@ type Props = {
 };
 
 const IndexerClusterHealth = ({ minimal = false }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const userHasRequiredPermissions = isPermitted('indexercluster:read');
   const { health, name, loading, error, isSuccess } = useLoadHealthAndName(userHasRequiredPermissions);
@@ -104,13 +106,13 @@ const IndexerClusterHealth = ({ minimal = false }: Props) => {
             {name?.distribution === 'OpenSearch' ? (
               <DocumentationLink
                 page={DocsHelper.PAGES.OPEN_SEARCH_SETUP}
-                text="OpenSearch setup documentation"
+                text={t('OpenSearch setup documentation')}
                 displayIcon
               />
             ) : (
               <DocumentationLink
                 page={DocsHelper.PAGES.CONFIGURING_ES}
-                text="Elasticsearch setup documentation"
+                text={t('Elasticsearch setup documentation')}
                 displayIcon
               />
             )}

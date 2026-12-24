@@ -19,6 +19,7 @@ import React from 'react';
 import { Label, Button } from 'components/bootstrap';
 import { RelativeTime, Icon } from 'components/common';
 import IndexSizeSummary from 'components/indices/IndexSizeSummary';
+import { translate } from 'i18n/translate';
 
 type Props = {
   children: React.ReactNode;
@@ -46,7 +47,7 @@ class IndexSummary extends React.Component<Props, { showDetails: boolean }> {
     if (index.is_deflector) {
       labels.push(
         <Label key={`${this.props.name}-deflector-label`} bsStyle="primary">
-          active write index
+          {translate('active write index')}
         </Label>,
       );
     }
@@ -104,8 +105,10 @@ class IndexSummary extends React.Component<Props, { showDetails: boolean }> {
 
     return (
       <span>
-        Contains messages from <RelativeTime dateTime={this.props.indexRange.begin} /> up to{' '}
-        <RelativeTime dateTime={this.props.indexRange.end} />
+        {translate('Contains messages from {begin} up to {end}', {
+          begin: <RelativeTime dateTime={this.props.indexRange.begin} />,
+          end: <RelativeTime dateTime={this.props.indexRange.end} />,
+        })}
       </span>
     );
   };

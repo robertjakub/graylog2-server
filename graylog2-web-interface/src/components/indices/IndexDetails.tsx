@@ -30,6 +30,8 @@ import ShardRoutingOverview from 'components/indices/ShardRoutingOverview';
 import type { IndexInfo } from 'hooks/useIndices';
 import type { IndexRange } from 'hooks/useIndexerOverview';
 import { INDICES_QUERY_KEY, deleteIndex } from 'hooks/useIndices';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   index: IndexInfo;
@@ -40,17 +42,18 @@ type Props = {
 };
 
 const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = undefined, isDeflector }: Props) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
 
   const _invalidate = useCallback(() => queryClient.invalidateQueries({ queryKey: INDICES_QUERY_KEY }), [queryClient]);
 
   const _onRecalculateIndex = useCallback(() => {
     // eslint-disable-next-line no-alert
-    if (window.confirm(`Really recalculate the index ranges for index ${indexName}?`)) {
+    if (window.confirm(t('Really recalculate the index ranges for index {indexName}?', { indexName }))) {
       defaultOnError(
         SystemIndexRanges.rebuildIndex(indexName),
-        `Could not create a job to start index ranges recalculation for ${indexName}`,
-        `Error starting index ranges recalculation for ${indexName}`,
+        translate('Could not create a job to start index ranges recalculation for {indexName}', { indexName }),
+        translate('Error starting index ranges recalculation for {indexName}', { indexName }),
       ).then(() => {
         if (indexSetId) {
           _invalidate();
@@ -61,7 +64,7 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
 
   const _onDeleteIndex = useCallback(() => {
     // eslint-disable-next-line no-alert
-    if (window.confirm(`Really delete index ${indexName}?`)) {
+    if (window.confirm(t('Really delete index {indexName}?', { indexName }))) {
       deleteIndex(indexName).then(() => {
         if (indexSetId) {
           _invalidate();
@@ -75,7 +78,7 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
       return (
         <span>
           <Button bsStyle="danger" bsSize="xs" disabled>
-            Active write index cannot be deleted
+            {t('Active write index cannot be deleted')}
           </Button>
         </span>
       );
@@ -84,14 +87,14 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
     return (
       <span>
         <Button bsStyle="warning" bsSize="xs" onClick={_onRecalculateIndex}>
-          Recalculate index ranges
+          {t('Recalculate index ranges')}
         </Button>{' '}
         <Button bsStyle="danger" bsSize="xs" onClick={_onDeleteIndex}>
-          Delete index
+          {t('Delete index')}
         </Button>
       </span>
     );
-  }, [isDeflector, _onDeleteIndex, _onRecalculateIndex]);
+  }, [isDeflector, _onDeleteIndex, _onRecalculateIndex, t]);
 
   if (!index || !index.all_shards) {
     return <Spinner />;
@@ -106,10 +109,10 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
         {NumberUtils.formatNumber(index.all_shards.documents.deleted)} deleted messages
         <Row style={{ marginBottom: '10' }}>
           <Col md={4} className="shard-meters">
-            <ShardMeter title="Primary shard operations" shardMeter={index.primary_shards} />
+            <ShardMeter title={t('Primary shard operations')} shardMeter={index.primary_shards} />
           </Col>
           <Col md={4} className="shard-meters">
-            <ShardMeter title="Total shard operations" shardMeter={index.all_shards} />
+            <ShardMeter title={t('Total shard operations')} shardMeter={index.all_shards} />
           </Col>
         </Row>
         <ShardRoutingOverview routing={index.routing} indexName={indexName} />

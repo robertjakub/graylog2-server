@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
 import type FetchError from 'logic/errors/FetchError';
+import { translate } from 'i18n/translate';
 
 const ESClusterError = styled(Alert)`
   margin-top: 10px;
@@ -33,8 +34,13 @@ const IndexerClusterHealthError = ({
   name?: { name: string; distribution: string };
 }) => (
   <ESClusterError bsStyle="danger">
-    Could not retrieve {name?.distribution || 'Elasticsearch'} cluster health. Fetching{' '}
-    {name?.distribution || 'Elasticsearch'} cluster health failed: {error.message}
+    {translate(
+      'Could not retrieve {distribution} cluster health. Fetching {distribution} cluster health failed: {error}',
+      {
+        distribution: name?.distribution || 'Elasticsearch',
+        error: error.message,
+      },
+    )}
   </ESClusterError>
 );
 

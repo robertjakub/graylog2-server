@@ -21,6 +21,7 @@ import { qualifyUrl } from 'util/URLUtils';
 import ApiRoutes from 'routing/ApiRoutes';
 import type { IndexSet, IndexSetsResponseType, IndexSetsStats } from 'stores/indices/IndexSetsStore';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 type State = {
   indexSetsCount: number;
@@ -54,8 +55,8 @@ const useIndexSetsList = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetsList(stats, only_open),
-        'Loading index sets with list failed with status',
-        'Could not load index sets list',
+        translate('Loading index sets with list failed with status'),
+        translate('Could not load index sets list'),
       ),
 
     placeholderData: keepPreviousData,

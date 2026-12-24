@@ -18,6 +18,8 @@ import React from 'react';
 import numeral from 'numeral';
 import moment from 'moment';
 
+import { translate } from 'i18n/translate';
+
 const Meter = ({ meter }) => {
   const value = <span>{numeral(meter.total).format('0,0')} ops</span>;
 
@@ -42,37 +44,37 @@ const ShardMeter = ({ shardMeter, title }: Props) => (
   <span>
     <h3 style={{ display: 'inline' }}>{title}</h3>
     <dl>
-      <dt>Index:</dt>
+      <dt>{translate('Index:')}</dt>
       <dd>
         <Meter meter={shardMeter.index} />
       </dd>
 
-      <dt>Flush:</dt>
+      <dt>{translate('Flush:')}</dt>
       <dd>
         <Meter meter={shardMeter.flush} />
       </dd>
 
-      <dt>Merge:</dt>
+      <dt>{translate('Merge:')}</dt>
       <dd>
         <Meter meter={shardMeter.merge} />
       </dd>
 
-      <dt>Query:</dt>
+      <dt>{translate('Query:')}</dt>
       <dd>
         <Meter meter={shardMeter.search_query} />
       </dd>
 
-      <dt>Fetch:</dt>
+      <dt>{translate('Fetch:')}</dt>
       <dd>
         <Meter meter={shardMeter.search_fetch} />
       </dd>
 
-      <dt>Get:</dt>
+      <dt>{translate('Get:')}</dt>
       <dd>
         <Meter meter={shardMeter.get} />
       </dd>
 
-      <dt>Refresh:</dt>
+      <dt>{translate('Refresh:')}</dt>
       <dd>
         <Meter meter={shardMeter.refresh} />
       </dd>

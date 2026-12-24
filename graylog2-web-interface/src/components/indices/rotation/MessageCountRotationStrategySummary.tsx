@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 type MessageCountRotationStrategySummaryProps = {
   config: any;
 };
@@ -23,9 +25,9 @@ type MessageCountRotationStrategySummaryProps = {
 const MessageCountRotationStrategySummary = ({ config }: MessageCountRotationStrategySummaryProps) => (
   <div>
     <dl>
-      <dt>Index rotation strategy:</dt>
-      <dd>Message Count</dd>
-      <dt>Max docs per index:</dt>
+      <dt>{translate('Index rotation strategy:')}</dt>
+      <dd>{translate('Message Count')}</dd>
+      <dt>{translate('Max docs per index:')}</dt>
       <dd>{config.max_docs_per_index}</dd>
     </dl>
   </div>

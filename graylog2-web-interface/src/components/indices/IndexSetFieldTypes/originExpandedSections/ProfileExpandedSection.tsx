@@ -18,14 +18,17 @@ import React from 'react';
 
 import useIndexProfileWithMappingsByField from 'components/indices/IndexSetFieldTypes/hooks/useIndexProfileWithMappingsByField';
 import type { ExpandedSectionProps } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 const IndexExpandedSection = ({ type }: ExpandedSectionProps) => {
   const { name: profileName } = useIndexProfileWithMappingsByField();
 
   return (
     <p>
-      Field type <i>{type}</i> comes from profile {profileName}. It overrides possible mappings from the search engine
-      index mapping, either immediately (if index was rotated) or during the next rotation.
+      {translate(
+        'Field type {type} comes from profile {profileName}. It overrides possible mappings from the search engine index mapping, either immediately (if index was rotated) or during the next rotation.',
+        { type: <i>{type}</i>, profileName },
+      )}
     </p>
   );
 };

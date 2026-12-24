@@ -19,6 +19,7 @@ import * as React from 'react';
 import { getValueFromInput } from 'util/FormsUtils';
 import { Input } from 'components/bootstrap';
 import { useIndexRetention } from 'components/indices/contexts/IndexRetentionContext';
+import useTranslation from 'i18n/useTranslation';
 
 type ClosingRetentionStrategyConfigurationProps = {
   updateConfig: (...args: any[]) => void;
@@ -29,6 +30,7 @@ const ClosingRetentionStrategyConfiguration = ({
   updateConfig,
   disabled = false,
 }: ClosingRetentionStrategyConfigurationProps) => {
+  const { t } = useTranslation();
   const [maxNumberOfIndices, setMaxNumberOfIndices] = useIndexRetention().useMaxNumberOfIndices;
 
   const _onInputUpdate = (field) => (e) => {
@@ -46,13 +48,15 @@ const ClosingRetentionStrategyConfiguration = ({
         disabled={disabled}
         type="number"
         id="max-number-of-indices"
-        label="Max number of indices"
+        label={t('Max number of indices')}
         onChange={_onInputUpdate('max_number_of_indices')}
         value={maxNumberOfIndices}
         min={1}
         help={
           <span>
-            Maximum number of indices to keep before <strong>closing</strong> the oldest ones
+            {t('Maximum number of indices to keep before {action} the oldest ones', {
+              action: <strong>{t('closing')}</strong>,
+            })}
           </span>
         }
         required

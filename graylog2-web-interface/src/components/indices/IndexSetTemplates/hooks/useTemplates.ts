@@ -23,6 +23,7 @@ import PaginationURL from 'util/PaginationURL';
 import FiltersForQueryParams from 'components/common/EntityFilters/FiltersForQueryParams';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -65,8 +66,8 @@ const useTemplates = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetTemplates(searchParams),
-        'Loading index set templates failed with status',
-        'Could not load index set templates',
+        translate('Loading index set templates failed with status'),
+        translate('Could not load index set templates'),
       ),
     placeholderData: keepPreviousData,
     enabled,

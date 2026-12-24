@@ -17,20 +17,22 @@
 import React from 'react';
 
 import NumberUtils from 'util/NumberUtils';
+import useTranslation from 'i18n/useTranslation';
 
 type SizeBasedRotationStrategySummaryProps = {
   config: any;
 };
 
 const SizeBasedRotationStrategySummary = ({ config }: SizeBasedRotationStrategySummaryProps) => {
+  const { t } = useTranslation();
   const { max_size: maxSize } = config;
 
   return (
     <div>
       <dl>
-        <dt>Index rotation strategy:</dt>
-        <dd>Index Size</dd>
-        <dt>Max index size:</dt>
+        <dt>{t('Index rotation strategy:')}</dt>
+        <dd>{t('Index Size')}</dd>
+        <dt>{t('Max index size:')}</dt>
         <dd>
           {maxSize} bytes ({NumberUtils.formatBytes(maxSize)})
         </dd>

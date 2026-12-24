@@ -26,6 +26,7 @@ import type {
 } from 'components/indices/Types';
 import { Spinner } from 'components/common';
 import IndexMaintenanceStrategiesConfiguration from 'components/indices/IndexMaintenanceStrategiesConfiguration';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   indexSet: IndexSet;
@@ -72,15 +73,18 @@ const RotationStrategies = ({
   indexSetRotationStrategyClass,
   disabled = false,
 }: RotationStrategiesProps) => {
+  const { t } = useTranslation();
   if (!rotationStrategies) return <Spinner />;
 
   return (
     <IndexMaintenanceStrategiesConfiguration
-      title="Index Rotation Configuration"
+      title={t('Index Rotation Configuration')}
       name="rotation"
-      description="Multiple indices are used to store documents, and you can configure the strategy to determine when to rotate the currently active write index."
+      description={t(
+        'Multiple indices are used to store documents, and you can configure the strategy to determine when to rotate the currently active write index.',
+      )}
       selectPlaceholder="Select rotation strategy"
-      label="Rotation strategy"
+      label={t('Rotation strategy')}
       pluginExports={PluginStore.exports('indexRotationConfig')}
       strategies={rotationStrategies}
       activeConfig={{
@@ -103,15 +107,16 @@ const RetentionConfig = ({
   immutableFields = [],
   ignoreFieldRestrictions = false,
 }: RetentionConfigProps) => {
+  const { t } = useTranslation();
   if (!retentionStrategies) return <Spinner />;
 
   return (
     <IndexMaintenanceStrategiesConfiguration
-      title="Index Retention Configuration"
+      title={t('Index Retention Configuration')}
       name="retention"
-      description="A retention strategy is used to clean up old indices"
+      description={t('A retention strategy is used to clean up old indices')}
       selectPlaceholder="Select retention strategy"
-      label="Retention strategy"
+      label={t('Retention strategy')}
       pluginExports={PluginStore.exports('indexRetentionConfig')}
       strategies={retentionStrategies}
       retentionStrategiesContext={retentionStrategiesContext}

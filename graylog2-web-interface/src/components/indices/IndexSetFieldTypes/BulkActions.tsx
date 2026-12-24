@@ -29,6 +29,7 @@ import hasOverride from 'components/indices/helpers/hasOverride';
 import type { IndexSetFieldType } from 'components/indices/IndexSetFieldTypes/types';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   indexSetId: string;
@@ -40,6 +41,7 @@ const StyledMenuItem = styled(MenuItem)`
 `;
 
 const BulkActions = ({ indexSetId, selectedEntitiesData }: Props) => {
+  const { t } = useTranslation();
   const { pushWithState } = useHistory();
   const sendTelemetry = useSendTelemetry();
   const [showResetModal, setShowResetModal] = useState<boolean>(false);
@@ -81,7 +83,7 @@ const BulkActions = ({ indexSetId, selectedEntitiesData }: Props) => {
             Reset
             {!removableFields.length && '(overridden only)'}
           </StyledMenuItem>
-          <MenuItem onSelect={createNewProfile}>Create new profile</MenuItem>
+          <MenuItem onSelect={createNewProfile}>{t('Create new profile')}</MenuItem>
         </>
       </BulkActionsDropdown>
       {showResetModal && (

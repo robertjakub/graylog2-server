@@ -27,6 +27,7 @@ import useProfileOptions from 'components/indices/IndexSetFieldTypeProfiles/hook
 import useRemoveProfileFromIndexMutation from 'components/indices/IndexSetFieldTypes/hooks/useRemoveProfileFromIndexMutation';
 import type { ProfileChangeResponse } from 'components/indices/IndexSetFieldTypes/types';
 import { resultsWithProblems } from 'components/indices/IndexSetFieldTypes/profileChangeResult';
+import useTranslation from 'i18n/useTranslation';
 
 import ProfileDetails from './ProfileDetails';
 import ProfileTargetsList from './ProfileTargetsList';
@@ -61,6 +62,7 @@ const SetProfileModal = ({
   currentProfile = null,
   onChangeApplied = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [rotated, setRotated] = useState(true);
   const [profile, setProfile] = useState<string | null>(currentProfile);
   const [lastResult, setLastResult] = useState<{
@@ -149,13 +151,13 @@ const SetProfileModal = ({
             {problems.length > 0 && <ProfileChangeErrorAlert results={problems} titles={lastResult.titles} />}
             {isSetAction && (
               <>
-                <Input id="index_set_profile" label="Select profile">
+                <Input id="index_set_profile" label={t('Select profile')}>
                   <StyledSelect
                     inputId="index_set_profile"
                     options={options}
                     value={profile}
                     onChange={(newProfile: string) => setProfile(newProfile)}
-                    placeholder="Select index set profile"
+                    placeholder={t('Select index set profile')}
                     disabled={profileOptionsIsLoading}
                     required
                   />
@@ -164,16 +166,17 @@ const SetProfileModal = ({
               </>
             )}
             <ProfileTargetsList affected={affected} skipped={skipped} rotated={rotated} />
-            <StyledLabel>Select Rotation Strategy</StyledLabel>
+            <StyledLabel>{t('Select Rotation Strategy')}</StyledLabel>
             <p>
-              To see and use new profile setting (changing or removal) for index set, you have to rotate indices. You
-              can automatically rotate affected indices after submitting this form or do that manually later.
+              {t(
+                'To see and use new profile setting (changing or removal) for index set, you have to rotate indices. You can automatically rotate affected indices after submitting this form or do that manually later.',
+              )}
             </p>
             <Input
               type="checkbox"
               id="rotate"
               name="rotate"
-              label="Rotate affected indices after change"
+              label={t('Rotate affected indices after change')}
               onChange={() => setRotated((cur: boolean) => !cur)}
               checked={rotated}
             />
@@ -192,7 +195,7 @@ const SetProfileModal = ({
               isSetAction &&
               currentProfile && (
                 <Button onClick={() => removeProfile(removalTargets)} disabled={isSubmitting} bsStyle="danger">
-                  Remove profile
+                  {t('Remove profile')}
                 </Button>
               )
             }

@@ -23,6 +23,7 @@ import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDr
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import useIndexArchive from 'components/indices/archive/useIndexArchive';
 import type { IndexArchiveBinding } from 'components/indices/archive/types';
+import { translate } from 'i18n/translate';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { TelemetryEventType } from 'logic/telemetry/TelemetryContext';
@@ -231,8 +232,8 @@ const IncompatibleIndicesBulkActions = ({ indices }: Props) => {
 
       if (confirmedBulkAction.action === 'archive-delete' && archive?.isArchiveJobConflict(errorMessage)) {
         UserNotification.warning(
-          'Another archive job is already running. New archive jobs can be started after it finishes.',
-          'Archive job already running',
+          translate('Another archive job is already running. New archive jobs can be started after it finishes.'),
+          translate('Archive job already running'),
         );
         refetchClusterJobs?.();
         setConfirmedBulkAction(undefined);
@@ -249,7 +250,7 @@ const IncompatibleIndicesBulkActions = ({ indices }: Props) => {
       <BulkActionsDropdown>
         {candidates.map((candidate) => (
           <MenuItem key={candidate.action} onSelect={() => setConfirmedBulkAction(candidate)}>
-            {candidate.buttonLabel}
+            {translate(candidate.buttonLabel)}
           </MenuItem>
         ))}
       </BulkActionsDropdown>

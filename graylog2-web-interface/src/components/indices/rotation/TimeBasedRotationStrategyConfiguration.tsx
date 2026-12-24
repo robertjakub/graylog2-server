@@ -19,6 +19,7 @@ import moment from 'moment/moment';
 
 import type { IndexRotationConfigComponentProps } from 'components/indices/rotation/types';
 import { Input } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Config = {
   rotation_period: string;
@@ -31,6 +32,7 @@ const TimeBasedRotationStrategyConfiguration: React.FC<IndexRotationConfigCompon
   updateConfig,
   disabled = false,
 }) => {
+  const { t } = useTranslation();
   const { max_rotation_period } = config;
 
   const [rotationPeriod, setRotationPeriod] = useState<string>(config.rotation_period);
@@ -94,7 +96,7 @@ const TimeBasedRotationStrategyConfiguration: React.FC<IndexRotationConfigCompon
         disabled={disabled}
         id="rotation-period"
         type="text"
-        label="Rotation period (ISO8601 Duration)"
+        label={t('Rotation period (ISO8601 Duration)')}
         value={rotationPeriod}
         onChange={handlePeriodUpdate}
         help={`How long an index gets written to before it is rotated. (i.e. "P1D" for 1 day, "PT6H" for 6 hours).${
@@ -110,10 +112,10 @@ const TimeBasedRotationStrategyConfiguration: React.FC<IndexRotationConfigCompon
         disabled={disabled}
         id="rotate-empty-index-sets-checkbox"
         type="checkbox"
-        label="Rotate empty index set"
+        label={t('Rotate empty index set')}
         onChange={handleRotateEmptyIndexSetUpdate}
         checked={rotateEmptyIndexSet}
-        help="Apply the rotation strategy even when the index set is empty (not recommended)."
+        help={t('Apply the rotation strategy even when the index set is empty (not recommended).')}
       />
     </div>
   );

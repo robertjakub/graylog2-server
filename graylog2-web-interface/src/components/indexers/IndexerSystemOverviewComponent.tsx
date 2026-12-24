@@ -22,12 +22,15 @@ import { Enterprise } from '@graylog/server-api';
 import { Spinner } from 'components/common';
 import usePluginEntities from 'hooks/usePluginEntities';
 import { defaultOnError } from 'util/conditional/onError';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import IndexerFailuresComponent from './IndexerFailuresComponent';
 
 const IndexerSystemOverviewComponent = () => {
+  const { t } = useTranslation();
   const [loadIndexerFailuresComponent, setLoadIndexerFailuresComponent] = useState(
-    <Spinner text="Looking for Index Failures..." />,
+    <Spinner text={t('Looking for Index Failures...')} />,
   );
 
   const pluginSystemOverview = usePluginEntities('systemOverview');
@@ -35,15 +38,17 @@ const IndexerSystemOverviewComponent = () => {
 
   useEffect(() => {
     if (EnterpriseIndexerFailures) {
-      defaultOnError(Enterprise.licenseInfo(), "Couldn't load license information", 'Error').then((response: any) => {
-        setLoadIndexerFailuresComponent(
-          response.license_info.license_status === 'installed' ? (
-            <EnterpriseIndexerFailures />
-          ) : (
-            <IndexerFailuresComponent />
-          ),
-        );
-      });
+      defaultOnError(Enterprise.licenseInfo(), translate("Couldn't load license information"), translate('Error')).then(
+        (response: any) => {
+          setLoadIndexerFailuresComponent(
+            response.license_info.license_status === 'installed' ? (
+              <EnterpriseIndexerFailures />
+            ) : (
+              <IndexerFailuresComponent />
+            ),
+          );
+        },
+      );
     } else {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoadIndexerFailuresComponent(<IndexerFailuresComponent />);

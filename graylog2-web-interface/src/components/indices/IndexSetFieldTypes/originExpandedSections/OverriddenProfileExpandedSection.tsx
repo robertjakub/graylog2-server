@@ -18,6 +18,7 @@ import React from 'react';
 
 import useIndexProfileWithMappingsByField from 'components/indices/IndexSetFieldTypes/hooks/useIndexProfileWithMappingsByField';
 import type { ExpandedSectionProps } from 'components/indices/IndexSetFieldTypes/types';
+import { translate } from 'i18n/translate';
 
 const OverriddenProfileExpandedSection = ({ type, fieldName }: ExpandedSectionProps) => {
   const { customFieldMappingsByField, name: profileName } = useIndexProfileWithMappingsByField();
@@ -25,9 +26,15 @@ const OverriddenProfileExpandedSection = ({ type, fieldName }: ExpandedSectionPr
 
   return (
     <div>
-      Field type <i>{type}</i> comes from the individual, custom field type mapping. It overrides not only possible
-      mappings from the search engine index mapping, but also mapping <b>{fieldName}: </b>
-      <i>{profileFieldType}</i> present in profile {profileName}
+      {translate(
+        'Field type {type} comes from the individual, custom field type mapping. It overrides not only possible mappings from the search engine index mapping, but also mapping {fieldName} {profileFieldType} present in profile {profileName}',
+        {
+          type: <i>{type}</i>,
+          fieldName: <b>{fieldName}: </b>,
+          profileFieldType: <i>{profileFieldType}</i>,
+          profileName,
+        },
+      )}
     </div>
   );
 };

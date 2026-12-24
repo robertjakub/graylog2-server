@@ -24,6 +24,7 @@ import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { saveFieldLimitAndRotate } from 'components/indices/helpers/indexSetMaintenanceActions';
 import { FieldLimitWarning } from 'components/indices/FieldLimitSettings';
 import { DEFAULT_FIELD_LIMIT, MAX_FIELD_LIMIT, extractFieldLimitErrors } from 'components/indices/helpers/fieldLimit';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   indexSet: IndexSet;
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const IncreaseFieldLimitDialog = ({ indexSet, onClose }: Props) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [fieldLimit, setFieldLimit] = useState<string>(String(indexSet.field_limit ?? DEFAULT_FIELD_LIMIT));
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -63,15 +65,15 @@ const IncreaseFieldLimitDialog = ({ indexSet, onClose }: Props) => {
   return (
     <BootstrapModalForm
       show
-      title="Raise max field count and rotate"
-      submitButtonText="Save and rotate"
+      title={t('Raise max field count and rotate')}
+      submitButtonText={t('Save and rotate')}
       submitButtonDisabled={isSubmitting || !!fieldError}
       onCancel={onClose}
       onSubmitForm={onSubmit}>
       <Input
         id="increase-field-limit"
         type="number"
-        label="Max field count"
+        label={t('Max field count')}
         value={fieldLimit}
         onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
           setFieldLimit(event.target.value);
@@ -84,12 +86,13 @@ const IncreaseFieldLimitDialog = ({ indexSet, onClose }: Props) => {
       />
       <FieldLimitWarning showRotateHint={false} />
       <Alert bsStyle="info">
-        Confirming saves the new max field count and rotates the active write index of this index set right away. Lower
-        the limit again once the cause of the field growth is fixed.
+        {t(
+          'Confirming saves the new max field count and rotates the active write index of this index set right away. Lower the limit again once the cause of the field growth is fixed.',
+        )}
       </Alert>
       {requestFailed && (
         <Alert bsStyle="danger">
-          The max field count could not be saved, or the index set could not be rotated. Try again.
+          {t('The max field count could not be saved, or the index set could not be rotated. Try again.')}
         </Alert>
       )}
     </BootstrapModalForm>

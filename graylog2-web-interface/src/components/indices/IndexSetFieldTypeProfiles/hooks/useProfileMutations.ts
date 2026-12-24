@@ -20,6 +20,7 @@ import { SystemIndexSetsFieldTypeProfiles } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { IndexSetFieldTypeProfileForm } from 'components/indices/IndexSetFieldTypeProfiles/types';
+import { translate } from 'i18n/translate';
 
 const putProfile = async ({ profile, id }: { profile: IndexSetFieldTypeProfileForm; id: string }) =>
   SystemIndexSetsFieldTypeProfiles.update({
@@ -46,13 +47,16 @@ const useProfileMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Creating index set field type profile failed with status: ${errorThrown}`,
-        'Could not create index set field type profile',
+        translate('Creating index set field type profile failed with status: {error}', { error: errorThrown }),
+        translate('Could not create index set field type profile'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set field type profile has been successfully created.', 'Success!');
+      UserNotification.success(
+        translate('Index set field type profile has been successfully created.'),
+        translate('Success!'),
+      );
 
       return queryClient.refetchQueries({ queryKey: ['indexSetFieldTypeProfiles'], type: 'active' });
     },
@@ -62,13 +66,16 @@ const useProfileMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Updating index set field type profile failed with status: ${errorThrown}`,
-        'Could not update index set field type profile',
+        translate('Updating index set field type profile failed with status: {error}', { error: errorThrown }),
+        translate('Could not update index set field type profile'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set field type profile has been successfully updated.', 'Success!');
+      UserNotification.success(
+        translate('Index set field type profile has been successfully updated.'),
+        translate('Success!'),
+      );
 
       return queryClient.refetchQueries({ queryKey: ['indexSetFieldTypeProfiles'], type: 'active' });
     },
@@ -78,13 +85,16 @@ const useProfileMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Deleting index set field type profile failed with status: ${errorThrown}`,
-        'Could not delete index set field type profile',
+        translate('Deleting index set field type profile failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete index set field type profile'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set field type profile has been successfully deleted.', 'Success!');
+      UserNotification.success(
+        translate('Index set field type profile has been successfully deleted.'),
+        translate('Success!'),
+      );
 
       return queryClient.refetchQueries({ queryKey: ['indexSetFieldTypeProfiles'], type: 'active' });
     },

@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css, useTheme } from 'styled-components';
 
 import Tooltip from 'components/common/Tooltip';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   minDays?: number;
@@ -114,6 +115,7 @@ const DataTieringVisualisation = ({
   minDaysInHot = 0,
   warmTierEnabled = false,
 }: Props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
 
   const percentageFor = (days: number) => {
@@ -139,7 +141,7 @@ const DataTieringVisualisation = ({
 
         <LifeCycleBar>
           <Tooltip
-            label="Min. # of days in storage"
+            label={t('Min. # of days in storage')}
             position={minDaysPercentage <= PERCENTAGE_SPACING_THRESHOLD ? 'bottom-start' : 'bottom-end'}
             withArrow>
             <Bar value={minDaysPercentage} color={theme.colors.variant.info} />

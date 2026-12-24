@@ -17,16 +17,18 @@
 import React from 'react';
 
 import RelativeTime from 'components/common/RelativeTime';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   indexRange: { calculated_at?: string; took_ms: number } | undefined;
 };
 
 const IndexRangeSummary = ({ indexRange }: Props) => {
+  const { t } = useTranslation();
   if (!indexRange) {
     return (
       <span>
-        <i>No index range available.</i>
+        <i>{t('No index range available.')}</i>
       </span>
     );
   }

@@ -20,6 +20,7 @@ import { useState } from 'react';
 import { getValueFromInput } from 'util/FormsUtils';
 import { Input } from 'components/bootstrap';
 import NumberUtils from 'util/NumberUtils';
+import useTranslation from 'i18n/useTranslation';
 
 type SizeBasedRotationStrategyConfigurationProps = {
   config: any;
@@ -32,6 +33,7 @@ const SizeBasedRotationStrategyConfiguration = ({
   updateConfig,
   disabled = false,
 }: SizeBasedRotationStrategyConfigurationProps) => {
+  const { t } = useTranslation();
   const { max_size } = config;
   const [maxSize, setMaxSize] = useState(max_size);
 
@@ -52,10 +54,10 @@ const SizeBasedRotationStrategyConfiguration = ({
         disabled={disabled}
         type="number"
         id="max-size"
-        label="Max size per index (in bytes)"
+        label={t('Max size per index (in bytes)')}
         onChange={_onInputUpdate('max_size')}
         value={maxSize}
-        help="Maximum size of an index before it gets rotated"
+        help={t('Maximum size of an index before it gets rotated')}
         addonAfter={_formatSize()}
         required
       />

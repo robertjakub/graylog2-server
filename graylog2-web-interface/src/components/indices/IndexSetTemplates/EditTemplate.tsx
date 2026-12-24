@@ -24,12 +24,14 @@ import TemplateForm from 'components/indices/IndexSetTemplates/TemplateForm';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
 import useTemplateMutation from 'components/indices/IndexSetTemplates/hooks/useTemplateMutation';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   template: IndexSetTemplate;
 };
 
 const EditTemplate = ({ template }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const { push } = useHistory();
   const { updateTemplate } = useTemplateMutation();
@@ -60,8 +62,8 @@ const EditTemplate = ({ template }: Props) => {
   return (
     <TemplateForm
       onCancel={onCancel}
-      submitButtonText="Update template"
-      submitLoadingText="Updating template..."
+      submitButtonText={t('Update template')}
+      submitLoadingText={t('Updating template...')}
       onSubmit={onSubmit}
       initialValues={template}
     />

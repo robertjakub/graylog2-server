@@ -20,6 +20,7 @@ import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA: IndexSetTemplate = {
   title: null,
@@ -54,8 +55,8 @@ const useTemplate = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetTemplate(id),
-        'Loading index set template failed with status',
-        'Could not load index set template',
+        translate('Loading index set template failed with status'),
+        translate('Could not load index set template'),
       ),
 
     placeholderData: keepPreviousData,

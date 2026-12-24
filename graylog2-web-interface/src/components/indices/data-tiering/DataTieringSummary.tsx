@@ -18,6 +18,7 @@ import React from 'react';
 
 import type { DataTieringConfig } from 'components/indices/data-tiering';
 import { durationToRoundedDays } from 'components/indices/data-tiering';
+import { translate } from 'i18n/translate';
 
 type Props = {
   config: DataTieringConfig;
@@ -26,11 +27,11 @@ type Props = {
 const DataTieringSummary = ({ config }: Props) => (
   <div>
     <dl>
-      <dt>Rotation strategy:</dt>
-      <dd>Data Tiering</dd>
-      <dt>Max. in storage:</dt>
+      <dt>{translate('Rotation strategy:')}</dt>
+      <dd>{translate('Data Tiering')}</dd>
+      <dt>{translate('Max. in storage:')}</dt>
       <dd>{durationToRoundedDays(config.index_lifetime_max)} days</dd>
-      <dt>Min. in storage:</dt>
+      <dt>{translate('Min. in storage:')}</dt>
       <dd>{durationToRoundedDays(config.index_lifetime_min)} days</dd>
     </dl>
   </div>

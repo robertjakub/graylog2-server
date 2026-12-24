@@ -25,6 +25,7 @@ import DataNodeMigrationLink from 'components/indices/incompatible-indices/DataN
 import IncompatibleIndicesTable from 'components/indices/incompatible-indices/IncompatibleIndicesTable';
 import useSearchVersionCheck from 'hooks/useSearchVersionCheck';
 import DocsHelper from 'util/DocsHelper';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   show: boolean;
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const IncompatibleIndicesModal = ({ show, onClose }: Props) => {
+  const { t } = useTranslation();
   const { data: runsWithDataNode } = useRunsWithDataNode();
   const { data: incompatibleIndices } = useIncompatibleIndices();
   const { data: openSearchVersionCheck } = useSearchVersionCheck('opensearch', '^2.0.0');
@@ -41,36 +43,43 @@ const IncompatibleIndicesModal = ({ show, onClose }: Props) => {
   return (
     <Modal show={show} onHide={onClose} bsSize="xl">
       <Modal.Header>
-        <Modal.Title>Index Versions</Modal.Title>
+        <Modal.Title>{t('Index Versions')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {showUnsupportedUpgradeWarning && (
           <Alert bsStyle="warning">
             <p>
-              The presence of incompatible indices prevents this cluster from upgrading to OpenSearch 3.x at this time -
-              doing so would be a destructive action.
+              {t(
+                'The presence of incompatible indices prevents this cluster from upgrading to OpenSearch 3.x at this time - doing so would be a destructive action.',
+              )}
             </p>
             <p>
-              The recommended upgrade path is to <DataNodeMigrationLink text="migrate from OpenSearch to Data Node" />{' '}
-              using the provided wizard (
-              <ExternalLink href={DocsHelper.toString(DocsHelper.PAGES.DATA_NODE_MIGRATION)}>
-                documentation
-                <span className="sr-only"> (opens in a new tab)</span>
-              </ExternalLink>
-              ), and then use the built-in Data Node upgrade automation to proceed.
+              {t(
+                'The recommended upgrade path is to {migrateLink} using the provided wizard ({docs}), and then use the built-in Data Node upgrade automation to proceed.',
+                {
+                  migrateLink: <DataNodeMigrationLink text={t('migrate from OpenSearch to Data Node')} />,
+                  docs: (
+                    <ExternalLink href={DocsHelper.toString(DocsHelper.PAGES.DATA_NODE_MIGRATION)}>
+                      {t('documentation')}
+                      <span className="sr-only"> {t('(opens in a new tab)')}</span>
+                    </ExternalLink>
+                  ),
+                },
+              )}
             </p>
             <p>
-              <ProductName /> does not currently support the direct OpenSearch 2.x to 3.x upgrade process where
-              incompatible indices are present, due to the risks involved. A subsequent release will add support for
-              this path, or if it is urgent, please reach out to <ProductName /> to discuss a Professional Services
-              engagement.
+              {t(
+                '{product} does not currently support the direct OpenSearch 2.x to 3.x upgrade process where incompatible indices are present, due to the risks involved. A subsequent release will add support for this path, or if it is urgent, please reach out to {product} to discuss a Professional Services engagement.',
+                { product: <ProductName /> },
+              )}
             </p>
-            <p>OpenSearch 2.x remains in support until November 2027.</p>
+            <p>{t('OpenSearch 2.x remains in support until November 2027.')}</p>
           </Alert>
         )}
         <Alert bsStyle="info">
-          Any indices created with an incompatible, previous major version of OpenSearch need to be archived, deleted or
-          reindexed before the search backend can be upgraded to the next major version.
+          {t(
+            'Any indices created with an incompatible, previous major version of OpenSearch need to be archived, deleted or reindexed before the search backend can be upgraded to the next major version.',
+          )}
         </Alert>
         <IncompatibleIndicesTable withoutURLParams />
       </Modal.Body>

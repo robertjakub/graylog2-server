@@ -22,6 +22,7 @@ import type {
 } from 'components/indices/IndexSetFieldTypes/hooks/useRemoveCustomFieldTypeMutation';
 import { Alert } from 'components/bootstrap';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import { translate } from 'i18n/translate';
 
 const IndexSetRemovalErrors = ({
   errors,
@@ -40,7 +41,7 @@ const IndexSetRemovalErrors = ({
       {!!errors.length && (
         <li>
           <h5>
-            <b>General errors:</b>
+            <b>{translate('General errors:')}</b>
           </h5>
           <ul>
             {errors.map((error) => (
@@ -54,7 +55,7 @@ const IndexSetRemovalErrors = ({
       {!!failures.length && (
         <li>
           <h4>
-            <b>Field errors:</b>
+            <b>{translate('Field errors:')}</b>
           </h4>
           <ul>
             {failures.map(({ entityId, failureExplanation }) => (
@@ -76,7 +77,7 @@ const IndexSetsRemovalErrorAlert = ({
   removalResponse: RemovalResponse;
   indexSets: Record<string, IndexSet>;
 }) => (
-  <Alert bsStyle="danger" title="Removing some of field type overrides failed">
+  <Alert bsStyle="danger" title={translate('Removing some of field type overrides failed')}>
     {Object.values(removalResponse).map(({ indexSetId, failures, errors }) => (
       <IndexSetRemovalErrors key={indexSetId} failures={failures} errors={errors} title={indexSets[indexSetId].title} />
     ))}

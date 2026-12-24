@@ -22,6 +22,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { Button } from 'components/bootstrap';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 const CreateIndexSetTemplateButton = () => {
   const sendTelemetry = useSendTelemetry();
@@ -37,7 +38,7 @@ const CreateIndexSetTemplateButton = () => {
 
   return (
     <Button bsStyle="primary" onClick={handleClick}>
-      Create template
+      {translate('Create template')}
     </Button>
   );
 };

@@ -19,13 +19,15 @@ import { useState } from 'react';
 
 import { Button } from 'components/bootstrap';
 import ImportProfileModal from 'components/indices/IndexSetFieldTypeProfiles/ImportProfileModal';
+import useTranslation from 'i18n/useTranslation';
 
 const ImportProfileButton = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setShowModal(true)}>Import profile</Button>
+      <Button onClick={() => setShowModal(true)}>{t('Import profile')}</Button>
       {showModal && <ImportProfileModal onClose={() => setShowModal(false)} />}
     </>
   );

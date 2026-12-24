@@ -21,18 +21,19 @@ import { ClusterDeflector, SystemDeflector, SystemIndexRanges } from '@graylog/s
 import { defaultOnError } from 'util/conditional/onError';
 import { updateIndexSet } from 'stores/indices/IndexSetsStore';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import { translate } from 'i18n/translate';
 
 export const recalculateIndexRanges = (indexSetId: string) =>
   defaultOnError(
     SystemIndexRanges.rebuildIndexSet(indexSetId),
-    'Could not create a job to start index ranges recalculation',
-    'Error starting index ranges recalculation',
+    translate('Could not create a job to start index ranges recalculation'),
+    translate('Error starting index ranges recalculation'),
   );
 
 export const cycleActiveWriteIndex = (indexSetId: string) =>
   defaultOnError(
     ClusterDeflector.cycleByindexSetId(indexSetId).then(() => SystemDeflector.deflector(indexSetId)),
-    'Cycling deflector failed',
+    translate('Cycling deflector failed'),
   );
 
 export const saveFieldLimitAndRotate = (indexSet: IndexSet, fieldLimit: number) =>

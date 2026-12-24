@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { ConfirmDialog } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import type { BulkIndexActionCandidate } from './bulkIndexActions';
 
@@ -31,22 +32,27 @@ const BulkIndexActionConfirmDialog = ({
   onCancel: () => void;
   onConfirm: () => void;
 }) => {
+  const { t } = useTranslation();
   const indicesLabel = bulkAction.targetIndices.length === 1 ? 'index' : 'indices';
 
   return (
     <ConfirmDialog
       show
-      title={bulkAction.confirmTitle}
-      btnConfirmText={bulkAction.confirmText}
+      title={t(bulkAction.confirmTitle)}
+      btnConfirmText={t(bulkAction.confirmText)}
       isAsyncSubmit
       isSubmitting={isSubmitting}
       onCancel={onCancel}
       onConfirm={onConfirm}
-      submitLoadingText="Working...">
+      submitLoadingText={t('Working...')}>
       <p>
-        This will {bulkAction.targetVerb} {bulkAction.targetIndices.length} incompatible {indicesLabel}.
+        {t('This will {verb} {count} incompatible {label}.', {
+          verb: bulkAction.targetVerb,
+          count: bulkAction.targetIndices.length,
+          label: indicesLabel,
+        })}
       </p>
-      <p>If an individual index fails, the remaining indices will still be processed.</p>
+      <p>{t('If an individual index fails, the remaining indices will still be processed.')}</p>
     </ConfirmDialog>
   );
 };

@@ -24,6 +24,7 @@ import useIndexArchive from 'components/indices/archive/useIndexArchive';
 import type { IncompatibleIndex } from 'components/indices/hooks/useIncompatibleIndices';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { TelemetryEventType } from 'logic/telemetry/TelemetryContext';
+import { translate } from 'i18n/translate';
 
 import type { PendingIndexStatus } from './hooks/usePendingIncompatibleIndexActions';
 
@@ -66,12 +67,10 @@ export const CORE_ACTION_DEFINITIONS: Record<Exclude<IndexAction, 'archive-delet
     confirmTitle: 'Delete index',
     confirmText: 'Delete',
     confirmationBody: (index) => (
-      <p>
-        This will permanently delete <strong>{index.index_name}</strong>.
-      </p>
+      <p>{translate('This will permanently delete {index}.', { index: <strong>{index.index_name}</strong> })}</p>
     ),
     run: deleteIncompatibleIndex,
-    successMessage: (index) => `Index "${index.index_name}" was deleted.`,
+    successMessage: (index) => translate('Index "{index}" was deleted.', { index: index.index_name }),
     telemetryEventType: TELEMETRY_EVENT_TYPE.DATANODE_OPENSEARCH_UPGRADE.INDEX_DELETE_CONFIRMED,
   },
   'reindex-system-index': {
@@ -81,11 +80,13 @@ export const CORE_ACTION_DEFINITIONS: Record<Exclude<IndexAction, 'archive-delet
     confirmText: 'Reindex system index',
     confirmationBody: (index) => (
       <p>
-        This will reindex <strong>{index.index_name}</strong> so it can be used with OpenSearch 3.
+        {translate('This will reindex {index} so it can be used with OpenSearch 3.', {
+          index: <strong>{index.index_name}</strong>,
+        })}
       </p>
     ),
     run: reindexSystemIndex,
-    successMessage: (index) => `Index "${index.index_name}" was reindexed.`,
+    successMessage: (index) => translate('Index "{index}" was reindexed.', { index: index.index_name }),
     telemetryEventType: TELEMETRY_EVENT_TYPE.DATANODE_OPENSEARCH_UPGRADE.SYSTEM_INDEX_REINDEX_CONFIRMED,
   },
   rotate: {
@@ -96,17 +97,22 @@ export const CORE_ACTION_DEFINITIONS: Record<Exclude<IndexAction, 'archive-delet
     confirmationBody: (index) => (
       <div>
         <p>
-          <strong>{index.index_name}</strong> is the active write index of its index set and still receives new
-          messages. Rotating starts a new write index on the current OpenSearch version.
+          <strong>{index.index_name}</strong>{' '}
+          {translate(
+            'is the active write index of its index set and still receives new messages. Rotating starts a new write index on the current OpenSearch version.',
+          )}
         </p>
         <p>
-          Afterwards, <strong>{index.index_name}</strong> can be archived or deleted.
+          {translate('Afterwards, {index} can be archived or deleted.', { index: <strong>{index.index_name}</strong> })}
         </p>
       </div>
     ),
     run: rotateWriteIndex,
     successMessage: (index) =>
-      `The index set of "${index.index_name}" was rotated. The index no longer receives messages and can now be archived or deleted.`,
+      translate(
+        'The index set of "{index}" was rotated. The index no longer receives messages and can now be archived or deleted.',
+        { index: index.index_name },
+      ),
     telemetryEventType: TELEMETRY_EVENT_TYPE.DATANODE_OPENSEARCH_UPGRADE.WRITE_INDEX_ROTATE_CONFIRMED,
   },
 };
@@ -118,14 +124,17 @@ const archiveDeleteDefinition = (archive: IndexArchiveBinding | undefined): Acti
   confirmText: 'Archive and delete',
   confirmationBody: (index) => (
     <p>
-      This will create an archive for <strong>{index.index_name}</strong> and delete the index afterwards.
+      {translate('This will create an archive for {index} and delete the index afterwards.', {
+        index: <strong>{index.index_name}</strong>,
+      })}
     </p>
   ),
   run: (index) =>
     archive
       ? archive.archiveAndDeleteIndex(index.index_name)
-      : Promise.reject(new Error('Archiving is not available.')),
-  successMessage: (index) => `Archive and delete job for "${index.index_name}" was started.`,
+      : Promise.reject(new Error(translate('Archiving is not available.'))),
+  successMessage: (index) =>
+    translate('Archive and delete job for "{index}" was started.', { index: index.index_name }),
   telemetryEventType: TELEMETRY_EVENT_TYPE.DATANODE_OPENSEARCH_UPGRADE.INDEX_ARCHIVE_AND_DELETE_CONFIRMED,
   getPendingArchiveTracking: (index, response) => ({
     indexName: index.index_name,

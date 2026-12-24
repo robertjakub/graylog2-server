@@ -22,6 +22,7 @@ import { qualifyUrl } from 'util/URLUtils';
 import fetch from 'logic/rest/FetchProvider';
 import UserNotification from 'util/UserNotification';
 import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/types';
+import { translate } from 'i18n/translate';
 
 export const urlPrefix = '/system/indices/index_sets/templates';
 
@@ -65,13 +66,13 @@ const useTemplate = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Creating index set template failed with status: ${errorThrown}`,
-        'Could not create index set template',
+        translate('Creating index set template failed with status: {error}', { error: errorThrown }),
+        translate('Could not create index set template'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set template has been successfully created.', 'Success!');
+      UserNotification.success(translate('Index set template has been successfully created.'), translate('Success!'));
 
       return queryClient.refetchQueries({ queryKey: ['indexSetTemplates'], type: 'active' });
     },
@@ -82,13 +83,13 @@ const useTemplate = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Updating index set template failed with status: ${errorThrown}`,
-        'Could not update index set template',
+        translate('Updating index set template failed with status: {error}', { error: errorThrown }),
+        translate('Could not update index set template'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set template has been successfully updated.', 'Success!');
+      UserNotification.success(translate('Index set template has been successfully updated.'), translate('Success!'));
       queryClient.invalidateQueries({
         queryKey: ['indexSetTemplate'],
       });
@@ -102,13 +103,13 @@ const useTemplate = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Setting template as default failed with status: ${errorThrown}`,
-        'Could set template as default',
+        translate('Setting template as default failed with status: {error}', { error: errorThrown }),
+        translate('Could set template as default'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Template has successfully been set as default.', 'Success!');
+      UserNotification.success(translate('Template has successfully been set as default.'), translate('Success!'));
 
       return queryClient.refetchQueries({ queryKey: ['indexSetTemplates'], type: 'active' });
     },
@@ -119,13 +120,13 @@ const useTemplate = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Deleting index set template failed with status: ${errorThrown}`,
-        'Could not delete index set template',
+        translate('Deleting index set template failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete index set template'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Index set template has been successfully deleted.', 'Success!');
+      UserNotification.success(translate('Index set template has been successfully deleted.'), translate('Success!'));
 
       return queryClient.refetchQueries({ queryKey: ['indexSetTemplates'], type: 'active' });
     },

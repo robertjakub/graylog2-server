@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SystemIndexSets } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import { KEY_PREFIX } from '../fetchIndexSets';
 import type { IndexSetEntity } from '../types';
@@ -38,14 +39,20 @@ const useIndexSetMutations = (): {
   const setDefaultMutation = useMutation({
     mutationFn: (indexSet: IndexSetEntity) => SystemIndexSets.setDefault(indexSet.id),
     onSuccess: (_response, indexSet) => {
-      UserNotification.success(`Successfully set index set '${indexSet.title}' as default`, 'Success');
+      UserNotification.success(
+        translate('Successfully set index set ‘{title}’ as default', { title: indexSet.title }),
+        translate('Success'),
+      );
 
       return invalidateIndexSets();
     },
     onError: (error, indexSet) => {
       UserNotification.error(
-        `Setting index set '${indexSet.title}' as default failed with status: ${error}`,
-        'Could not set default index set.',
+        translate('Setting index set ‘{title}’ as default failed with status: {error}', {
+          title: indexSet.title,
+          error: error,
+        }),
+        translate('Could not set default index set.'),
       );
     },
   });
@@ -54,14 +61,17 @@ const useIndexSetMutations = (): {
     mutationFn: ({ indexSet, deleteIndices }: DeleteIndexSetParams) =>
       SystemIndexSets.remove(indexSet.id, deleteIndices),
     onSuccess: (_response, { indexSet }) => {
-      UserNotification.success(`Successfully deleted index set '${indexSet.title}'`, 'Success');
+      UserNotification.success(
+        translate('Successfully deleted index set ‘{title}’', { title: indexSet.title }),
+        translate('Success'),
+      );
 
       return invalidateIndexSets();
     },
     onError: (error, { indexSet }) => {
       UserNotification.error(
-        `Deleting index set '${indexSet.title}' failed with status: ${error}`,
-        'Could not delete index set.',
+        translate('Deleting index set ‘{title}’ failed with status: {error}', { title: indexSet.title, error: error }),
+        translate('Could not delete index set.'),
       );
     },
   });

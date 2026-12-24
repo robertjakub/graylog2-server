@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { IndexerFailures } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INDEXER_FAILURES_LIST_QUERY_KEY = 'indexer_failures_list';
 
@@ -34,8 +35,8 @@ const useIndexerFailuresList = (
     queryFn: () =>
       defaultOnError(
         IndexerFailures.single(limit, offset),
-        'Loading indexer failures list failed with status',
-        'Could not load indexer failures list',
+        translate('Loading indexer failures list failed with status'),
+        translate('Could not load indexer failures list'),
       ),
   });
 

@@ -28,12 +28,14 @@ import type {
 } from 'components/indices/IndexSetFieldTypeProfiles/types';
 import useProfileMutations from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfileMutations';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   profile: IndexSetFieldTypeProfile;
 };
 
 const EditProfile = ({ profile }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const { push } = useHistory();
   const { editProfile } = useProfileMutations();
@@ -67,8 +69,8 @@ const EditProfile = ({ profile }: Props) => {
   return (
     <ProfileForm
       onCancel={onCancel}
-      submitButtonText="Update profile"
-      submitLoadingText="Updating profile..."
+      submitButtonText={t('Update profile')}
+      submitLoadingText={t('Updating profile...')}
       onSubmit={onSubmit}
       initialValues={initialValues}
     />

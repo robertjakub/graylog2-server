@@ -21,6 +21,7 @@ import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { qualifyUrl } from 'util/URLUtils';
 import ApiRoutes from 'routing/ApiRoutes';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchIndexSet = (indexSetId: string) =>
   fetch('GET', qualifyUrl(ApiRoutes.IndexSetsApiController.get(indexSetId).url));
@@ -39,8 +40,8 @@ const useSingleIndexSet = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSet(indexSetId),
-        `Loading index set with id: ${indexSetId} failed with status`,
-        'Could not load index set',
+        translate('Loading index set with id: {indexSetId} failed with status', { indexSetId }),
+        translate('Could not load index set'),
       ),
 
     placeholderData: keepPreviousData,

@@ -29,6 +29,7 @@ import { defaultCompare } from 'logic/DefaultCompare';
 import isReservedField from 'views/logic/IsReservedField';
 import { sortMappingsByField } from 'components/indices/IndexSetFieldTypeProfiles/helpers/mappingsPaging';
 import ProfileMappings from 'components/indices/IndexSetFieldTypeProfiles/ProfileMappings';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledFormSubmit = styled(FormSubmit)`
   margin-top: 30px;
@@ -83,6 +84,7 @@ const ProfileForm = ({
   onCancel,
   onSubmit,
 }: Props) => {
+  const { t } = useTranslation();
   const { data, isLoading } = useFieldTypes(undefined, undefined);
   const {
     data: { fieldTypes },
@@ -124,23 +126,23 @@ const ProfileForm = ({
           <Form>
             <FormikInput
               name="name"
-              label="Profile name"
+              label={t('Profile name')}
               id="index-set-field-type-profile-name"
-              placeholder="Type a profile name"
-              help="A descriptive name of the new profile"
+              placeholder={t('Type a profile name')}
+              help={t('A descriptive name of the new profile')}
               required
             />
             <FormikInput
               name="description"
               id="index-set-field-type-profile-description"
-              placeholder="Type a profile description"
+              placeholder={t('Type a profile description')}
               label={
                 <>
                   Description <InputOptionalInfo />
                 </>
               }
               type="textarea"
-              help="Longer description for profile"
+              help={t('Longer description for profile')}
               rows={6}
             />
             <ProfileMappings

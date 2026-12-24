@@ -44,6 +44,7 @@ import useIndicesConfiguration from 'hooks/useIndicesConfiguration';
 import FieldLimitSettings from 'components/indices/FieldLimitSettings';
 import { extractFieldLimitErrors, prepareFieldLimitValues } from 'components/indices/helpers/fieldLimit';
 import type { FieldLimitErrors } from 'components/indices/helpers/fieldLimit';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   initialValues?: IndexSetTemplate;
@@ -108,14 +109,17 @@ const RotationConfig = ({
   indexSetRotationStrategy = undefined,
   indexSetRotationStrategyClass = undefined,
 }: RotationStrategiesProps) => {
+  const { t } = useTranslation();
   if (!rotationStrategies) return <Spinner />;
 
   return (
     <IndexMaintenanceStrategiesConfiguration
-      title="Index Rotation Configuration"
+      title={t('Index Rotation Configuration')}
       name="rotation"
-      label="Rotation strategy"
-      description="Multiple indices are used to store documents. You can configure the strategy it uses to determine when to rotate the currently active write index."
+      label={t('Rotation strategy')}
+      description={t(
+        'Multiple indices are used to store documents. You can configure the strategy it uses to determine when to rotate the currently active write index.',
+      )}
       selectPlaceholder="Select rotation strategy"
       pluginExports={PluginStore.exports('indexRotationConfig')}
       strategies={rotationStrategies}
@@ -134,14 +138,15 @@ const RetentionConfig = ({
   indexSetRetentionStrategy = undefined,
   indexSetRetentionStrategyClass = undefined,
 }: RetentionConfigProps) => {
+  const { t } = useTranslation();
   if (!retentionStrategies) return <Spinner />;
 
   return (
     <IndexMaintenanceStrategiesConfiguration
-      title="Index Retention Configuration"
+      title={t('Index Retention Configuration')}
       name="retention"
-      label="Retention strategy"
-      description="A retention strategy is used to clean up old indices"
+      label={t('Retention strategy')}
+      description={t('A retention strategy is used to clean up old indices')}
       selectPlaceholder="Select retention strategy"
       pluginExports={PluginStore.exports('indexRetentionConfig')}
       strategies={retentionStrategies}
@@ -213,10 +218,11 @@ const TemplateForm = ({
   onCancel,
   onSubmit,
 }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const retentionConfigSegments: Array<{ value: RetentionConfigSegment; label: string }> = [
-    { value: 'data_tiering', label: 'Data Tiering' },
-    { value: 'legacy', label: 'Legacy (Deprecated)' },
+    { value: 'data_tiering', label: t('Data Tiering') },
+    { value: 'legacy', label: t('Legacy (Deprecated)') },
   ];
 
   const { loadingIndexSetTemplateDefaults, indexSetTemplateDefaults } = useIndexSetTemplateDefaults();
@@ -325,12 +331,12 @@ const TemplateForm = ({
             <IndexRetentionProvider>
               <Form>
                 <FlexWrapper>
-                  <Section title="Configuration Information">
+                  <Section title={t('Configuration Information')}>
                     <FormikInput
                       name="title"
-                      label="Template title"
+                      label={t('Template title')}
                       id="index-set-template-title"
-                      help="A descriptive title of the template"
+                      help={t('A descriptive title of the template')}
                       required
                     />
                     <FormikInput
@@ -342,41 +348,42 @@ const TemplateForm = ({
                         </>
                       }
                       type="textarea"
-                      help="Longer description for template"
+                      help={t('Longer description for template')}
                       rows={6}
                     />
                   </Section>
-                  <Section title="Details">
+                  <Section title={t('Details')}>
                     <FormikInput
                       name="index_set_config.index_analyzer"
-                      label="Index Analyzer"
+                      label={t('Index Analyzer')}
                       id="index-set-template-index-analyzer"
-                      help="Index Analyzer"
+                      help={t('Index Analyzer')}
                     />
                     <FormikInput
                       name="index_set_config.shards"
-                      label="Index Shards"
+                      label={t('Index Shards')}
                       type="number"
                       id="index-set-template-shards"
                       help="Number of search cluster Shards used per index in this Index Set. Increasing the Index Shards improves the search cluster write speed of data stored to this Index Set by distributing the active write Index over multiple search nodes. Increasing the Index Shards can degrade search performance and increases the memory footprint of the Index. This value should not be set higher than the number of search nodes."
                     />
                     <FormikInput
                       name="index_set_config.replicas"
-                      label="Index Replica"
+                      label={t('Index Replica')}
                       type="number"
                       id="index-set-template-replicas"
                       help="Number of search cluster Replica Shards used per Index in this Index Set. Adding Replica Shards improves search performance during parallel reads of the index, such as occurs on dashboards, and is a component of HA and backup strategy. Each Replica Shard set multiplies the storage requirement and memory footprint of the index. This value should not be set higher than the number of search nodes, and typically not higher than 1."
                     />
                     <FormikInput
                       name="index_set_config.index_optimization_max_num_segments"
-                      label="Maximum Number of Segments"
+                      label={t('Maximum Number of Segments')}
                       type="number"
                       id="index-set-template-index-optimization-max-num-segments"
                       help={
                         <>
-                          <em>Advanced Option.</em> Maximum number of segments per Search Cluster Index after
-                          optimization (force merge). Setting higher values decreases the compression ratio of Index
-                          Optimization.
+                          <em>{t('Advanced Option.')}</em>{' '}
+                          {t(
+                            'Maximum number of segments per Search Cluster Index after optimization (force merge). Setting higher values decreases the compression ratio of Index Optimization.',
+                          )}
                         </>
                       }
                     />
@@ -384,26 +391,27 @@ const TemplateForm = ({
                       type="checkbox"
                       name="index_set_config.index_optimization_disabled"
                       id="index-set-template-index-optimization-disabled"
-                      label="Disable Index Optimization after Rotation"
+                      label={t('Disable Index Optimization after Rotation')}
                       help={
                         <>
-                          <em>Advanced Option.</em> Index Optimization is a compression process that occurs after an
-                          active Index has been rotated and reduces the size of an Index on disk. It manifests as a CPU
-                          intensive maintenance task performed by the search cluster after Index rotation. Compressing
-                          Indexes improves search performance and decreases the storage footprint of Index Sets.
+                          <em>{t('Advanced Option.')}</em>{' '}
+                          {t(
+                            'Index Optimization is a compression process that occurs after an active Index has been rotated and reduces the size of an Index on disk. It manifests as a CPU intensive maintenance task performed by the search cluster after Index rotation. Compressing Indexes improves search performance and decreases the storage footprint of Index Sets.',
+                          )}
                         </>
                       }
                     />
                     <Field name="index_set_config.field_type_refresh_interval">
                       {({ field: { name, value, onChange } }) => (
                         <TimeUnitInput
-                          label="Field Type Refresh Interval"
+                          label={t('Field Type Refresh Interval')}
                           help={
                             <>
-                              <em>Advanced Option.</em> How often the Field Type Information for the active write Index
-                              will be updated. Setting this value higher can marginally reduce search cluster overhead
-                              and improve performance, but will result in new data messages longer to be searchable in
-                              {productName}.
+                              <em>{t('Advanced Option.')}</em>{' '}
+                              {t(
+                                'How often the Field Type Information for the active write Index will be updated. Setting this value higher can marginally reduce search cluster overhead and improve performance, but will result in new data messages longer to be searchable in {product}.',
+                                { product: productName },
+                              )}
                             </>
                           }
                           value={moment.duration(value, 'milliseconds').as(fieldTypeRefreshIntervalUnit)}
@@ -419,7 +427,7 @@ const TemplateForm = ({
                     <FieldLimitSettings namePrefix="index_set_config." errors={fieldLimitErrors} />
                   </Section>
 
-                  <Section title="Rotation & Retention">
+                  <Section title={t('Rotation & Retention')}>
                     <SegmentedControl<RetentionConfigSegment>
                       data={retentionConfigSegments}
                       value={selectedRetentionSegment}

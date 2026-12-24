@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Row, Col, Input } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 type CSVConverterConfigurationProps = {
   type: string;
@@ -62,7 +63,11 @@ class CSVConverterConfiguration extends React.Component<
   render() {
     const separatorHelpMessage = (
       <span>
-        For example <code>,</code>, <code>\n</code>, and <code>\t</code> will be translated to a single character.
+        {translate('For example {a}, {b}, and {c} will be translated to a single character.', {
+          a: <code>,</code>,
+          b: <code>\n</code>,
+          c: <code>\t</code>,
+        })}
       </span>
     );
 
@@ -74,7 +79,7 @@ class CSVConverterConfiguration extends React.Component<
             this.converterEnabled = converterEnabled;
           }}
           id={`enable-${this.props.type}-converter`}
-          label="Add CSV columns as fields"
+          label={translate('Add CSV columns as fields')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}
@@ -86,7 +91,7 @@ class CSVConverterConfiguration extends React.Component<
               <Input
                 type="text"
                 id={`${this.props.type}_converter_column_header`}
-                label="Field names"
+                label={translate('Field names')}
                 defaultValue={this.props.configuration.column_header}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
@@ -98,7 +103,7 @@ class CSVConverterConfiguration extends React.Component<
               <Input
                 type="text"
                 id={`${this.props.type}_converter_separator`}
-                label="Separator character"
+                label={translate('Separator character')}
                 defaultValue={this.props.configuration.separator || ','}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
@@ -110,7 +115,7 @@ class CSVConverterConfiguration extends React.Component<
               <Input
                 type="text"
                 id={`${this.props.type}_converter_quote_char`}
-                label="Quote character"
+                label={translate('Quote character')}
                 defaultValue={this.props.configuration.quote_char || '"'}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
@@ -121,29 +126,29 @@ class CSVConverterConfiguration extends React.Component<
               <Input
                 type="text"
                 id={`${this.props.type}_converter_escape_char`}
-                label="Escape character"
+                label={translate('Escape character')}
                 defaultValue={this.props.configuration.escape_char || '\\'}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
                 maxLength={1}
                 onChange={this._onChange('escape_char')}
-                help="Character used to escape the separator and quote characters."
+                help={translate('Character used to escape the separator and quote characters.')}
               />
 
               <Input
                 type="checkbox"
                 id={`${this.props.type}_converter_strict_quotes`}
-                label="Use strict quotes"
+                label={translate('Use strict quotes')}
                 wrapperClassName="col-md-offset-3 col-md-9"
                 defaultChecked={this.props.configuration.strict_quotes}
                 onChange={this._onChange('strict_quotes')}
-                help="Ignore content outside of quotes."
+                help={translate('Ignore content outside of quotes.')}
               />
 
               <Input
                 type="checkbox"
                 id={`${this.props.type}_converter_trim_leading_whitespace`}
-                label="Trim leading whitespace"
+                label={translate('Trim leading whitespace')}
                 wrapperClassName="col-md-offset-3 col-md-9"
                 defaultChecked={this.props.configuration.trim_leading_whitespace}
                 onChange={this._onChange('trim_leading_whitespace')}

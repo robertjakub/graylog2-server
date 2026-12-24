@@ -64,6 +64,7 @@ import UserNotification from 'util/UserNotification';
 import { getView } from 'views/api/views';
 import ViewTypeLabel from 'views/components/ViewTypeLabel';
 import OutdatedViewNotice from 'views/components/OutdatedViewNotice';
+import { translate } from 'i18n/translate';
 
 const initialState: SearchExecution = {
   searchTypesToSearch: undefined,
@@ -225,7 +226,7 @@ export const executeSearchJob =
   };
 
 export const notifyStartJobFailed = (error: unknown) =>
-  UserNotification.error(`Starting search job failed: ${error}`, 'Error!');
+  UserNotification.error(translate('Starting search job failed: {error}', { error: error }), translate('Error!'));
 
 export const isSearchNotAccessibleError = (error: unknown): error is FetchError =>
   error instanceof FetchError && (error.status === 403 || error.status === 404);
@@ -306,7 +307,7 @@ const replaceInaccessibleSearch = async (
   if (savedSearchId !== search.id && (error.status === 403 || !selectIsDirty(getState()))) {
     UserNotification.warning(
       createElement(OutdatedViewNotice, { viewTypeLabel: ViewTypeLabel({ type: view.type }) }),
-      'Outdated version',
+      translate('Outdated version'),
       { autoClose: false },
     );
   }

@@ -32,6 +32,7 @@ import { defaultCompare } from 'logic/DefaultCompare';
 import SaveOrCancelButtons from 'views/components/widgets/SaveOrCancelButtons';
 import StickyBottomActions from 'views/components/widgets/StickyBottomActions';
 import FieldsConfiguration from 'views/components/widgets/FieldsConfiguration';
+import useTranslation from 'i18n/useTranslation';
 
 const FullHeightRow = styled(Row)`
   height: 100%;
@@ -82,6 +83,7 @@ const EditMessageList = ({
   onChange,
   onCancel,
 }: EditWidgetComponentProps<MessagesWidgetConfig>) => {
+  const { t } = useTranslation();
   const { sort } = config;
   const [sortDirection] = (sort || []).map((s) => s.direction);
   const onDecoratorsChange = (newDecorators) => onChange(config.toBuilder().decorators(newDecorators).build());
@@ -92,13 +94,13 @@ const EditMessageList = ({
     <FullHeightRow>
       <FullHeightCol md={3}>
         <StickyBottomActions actions={<SaveOrCancelButtons onCancel={onCancel} />} alignActionsAtBottom>
-          <DescriptionBox description="Fields">
+          <DescriptionBox description={t('Fields')}>
             <FieldsConfiguration
               onChange={(newFields) => _onFieldSelectionChanged(newFields, config, onChange)}
               selectedFields={config.fields}
             />
           </DescriptionBox>
-          <DescriptionBox description="Message Preview">
+          <DescriptionBox description={t('Message Preview')}>
             {sortedMessagePreviewOptions.map((option) => (
               <PreviewOptionCheckbox
                 key={option.title}
@@ -110,17 +112,17 @@ const EditMessageList = ({
               </PreviewOptionCheckbox>
             ))}
           </DescriptionBox>
-          <DescriptionBox description="Sorting">
+          <DescriptionBox description={t('Sorting')}>
             <FieldSortSelect fields={fields} sort={sort} onChange={(data) => _onSortChange(data, config, onChange)} />
           </DescriptionBox>
-          <DescriptionBox description="Direction">
+          <DescriptionBox description={t('Direction')}>
             <SortDirectionSelect
               disabled={!sort || sort.length === 0}
               direction={sortDirection && sortDirection.direction}
               onChange={(data) => _onSortDirectionChange(data, config, onChange)}
             />
           </DescriptionBox>
-          <DescriptionBox description="Decorators">
+          <DescriptionBox description={t('Decorators')}>
             <DecoratorSidebar decorators={config.decorators} onChange={onDecoratorsChange} />
           </DescriptionBox>
         </StickyBottomActions>

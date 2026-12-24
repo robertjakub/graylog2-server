@@ -29,6 +29,7 @@ import type { FieldTypeMappingsList } from 'views/logic/fieldtypes/types';
 import type FieldType from 'views/logic/fieldtypes/FieldType';
 import fieldTypeFor from 'views/logic/fieldtypes/FieldTypeFor';
 import type { QueryValue } from 'views/logic/valueactions/ValueActionQueryHelper';
+import useTranslation from 'i18n/useTranslation';
 
 import { selectedFieldValues } from './rowSelection';
 
@@ -66,6 +67,7 @@ type Props = {
 };
 
 const SelectedRowsActions = ({ selectableFields, rowFieldNames, types }: Props) => {
+  const { t } = useTranslation();
   const dispatch = useViewsDispatch();
   const queryId = useActiveQueryId();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
@@ -85,8 +87,8 @@ const SelectedRowsActions = ({ selectableFields, rowFieldNames, types }: Props) 
     <StyledBulkActionsRow
       bulkActions={
         <BulkActionsDropdown bsSize="xs">
-          <FieldsSubmenu title="Add to query" fieldValues={fieldValues} onSelect={onAddToQuery} />
-          <FieldsSubmenu title="Exclude from results" fieldValues={fieldValues} onSelect={onExclude} />
+          <FieldsSubmenu title={t('Add to query')} fieldValues={fieldValues} onSelect={onAddToQuery} />
+          <FieldsSubmenu title={t('Exclude from results')} fieldValues={fieldValues} onSelect={onExclude} />
         </BulkActionsDropdown>
       }
     />

@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { DropdownButton, MenuItem } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import type { AggregationElement } from './AggregationElementType';
 import type { WidgetConfigFormValues } from './WidgetConfigForm';
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const AggregationElementSelect = ({ aggregationElements, onSelect, formValues }: Props) => {
+  const { t } = useTranslation();
   const menuItems = aggregationElements
     .filter(({ allowCreate }) => allowCreate(formValues))
     .map(({ key, title }) => (
@@ -37,7 +39,7 @@ const AggregationElementSelect = ({ aggregationElements, onSelect, formValues }:
     ));
 
   return (
-    <DropdownButton id="add-aggregation-element" title="Add" buttonTitle="Add an element">
+    <DropdownButton id="add-aggregation-element" title={t('Add')} buttonTitle="Add an element">
       {menuItems}
     </DropdownButton>
   );

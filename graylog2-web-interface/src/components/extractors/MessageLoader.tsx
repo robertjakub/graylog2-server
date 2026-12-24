@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { FormSubmit } from 'components/common';
 import useHistory from 'routing/useHistory';
 import { fetchMessage } from 'views/hooks/useMessage';
+import useTranslation from 'i18n/useTranslation';
 
 import { Button } from '../bootstrap';
 
@@ -35,6 +36,7 @@ type LoadMessageFormProps = {
 };
 
 const LoadMessageForm = ({ loadMessage, children, loading }: LoadMessageFormProps) => {
+  const { t } = useTranslation();
   const history = useHistory();
 
   return (
@@ -42,9 +44,9 @@ const LoadMessageForm = ({ loadMessage, children, loading }: LoadMessageFormProp
       <form className="form-inline message-loader-form" onSubmit={loadMessage}>
         {children}
         <StyledFormSubmit
-          submitButtonText="Load message"
+          submitButtonText={t('Load message')}
           isSubmitting={loading}
-          submitLoadingText="Loading message..."
+          submitLoadingText={t('Loading message...')}
           isAsyncSubmit
           displayCancel
           onCancel={() => history.goBack()}
@@ -69,6 +71,7 @@ const MessageLoader = ({
   messageId: defaultMessageId = '',
   index: defaultIndex = '',
 }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [isHidden, setIsHidden] = useState(hidden);
 
@@ -107,7 +110,7 @@ const MessageLoader = ({
         <p>
           Wrong example?{' '}
           <Button bsSize="sm" onClick={toggleMessageForm}>
-            Load another message
+            {t('Load another message')}
           </Button>
         </p>
       )}
@@ -117,7 +120,7 @@ const MessageLoader = ({
             ref={messageIdRef}
             type="text"
             className="form-control message-id-input"
-            placeholder="Message ID"
+            placeholder={t('Message ID')}
             required
             value={messageId}
             onChange={onChangeMessageId}
@@ -125,7 +128,7 @@ const MessageLoader = ({
           <input
             type="text"
             className="form-control"
-            placeholder="Index"
+            placeholder={t('Index')}
             required
             value={index}
             onChange={onChangeIndex}

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 
+import { translate } from 'i18n/translate';
 import StringUtils from 'util/StringUtils';
 import type { ViewType } from 'views/logic/views/View';
 
@@ -28,7 +29,7 @@ const ViewTypeLabel = ({ type, capitalize = false }: Props) => {
     return '';
   }
 
-  const typeLabel = type.toLowerCase();
+  const typeLabel = translate(type === 'DASHBOARD' ? 'dashboard' : 'search');
 
   return capitalize ? StringUtils.capitalizeFirstLetter(typeLabel) : typeLabel;
 };

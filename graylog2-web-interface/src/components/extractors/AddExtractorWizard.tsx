@@ -19,6 +19,7 @@ import React from 'react';
 import { Row, Col, Button } from 'components/bootstrap';
 import LoaderTabs from 'components/messageloaders/LoaderTabs';
 import MessageFieldExtractorActions from 'components/search/MessageFieldExtractorActions';
+import { translate } from 'i18n/translate';
 
 type AddExtractorWizardProps = {
   inputId?: string;
@@ -63,11 +64,12 @@ class AddExtractorWizard extends React.Component<
     return (
       <Row className="content">
         <Col md={12}>
-          <h2 style={{ marginBottom: 5 }}>Add extractor</h2>
+          <h2 style={{ marginBottom: 5 }}>{translate('Add extractor')}</h2>
 
           <p>
-            Start by loading a message to have an example to work on. You can decide whether to load a recent message
-            received by this input, or manually select a message giving its ID.
+            {translate(
+              'Start by loading a message to have an example to work on. You can decide whether to load a recent message received by this input, or manually select a message giving its ID.',
+            )}
           </p>
           <p>
             <Button
@@ -75,7 +77,7 @@ class AddExtractorWizard extends React.Component<
               bsSize="small"
               onClick={this._showAddExtractorForm}
               disabled={this.state.showExtractorForm}>
-              Create extractor
+              {translate('Create extractor')}
             </Button>
           </p>
 

@@ -22,6 +22,7 @@ import { ButtonToolbar, Modal, Menu, MenuItem } from 'components/bootstrap';
 import usePluginEntities from 'hooks/usePluginEntities';
 import Routes from 'routing/Routes';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import EventDetails from './EventDetails';
 
@@ -55,6 +56,7 @@ type Props = {
 };
 
 const RowActions = ({ eventId, hasReplayInfo, eventDefinitionId }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const toggleDetailsModal = () => setShowDetailsModal((cur) => !cur);
@@ -63,7 +65,7 @@ const RowActions = ({ eventId, hasReplayInfo, eventDefinitionId }: Props) => {
   const moreActions = [
     hasReplayInfo && isPermitted(`eventdefinitions:read:${eventDefinitionId}`) ? (
       <LinkContainer to={Routes.ALERTS.replay_search(eventId)} key="replay-search">
-        <MenuItem>Replay search</MenuItem>
+        <MenuItem>{t('Replay search')}</MenuItem>
       </LinkContainer>
     ) : null,
     pluggableActions.length ? pluggableActions : null,
@@ -72,11 +74,11 @@ const RowActions = ({ eventId, hasReplayInfo, eventDefinitionId }: Props) => {
   return (
     <>
       <ButtonToolbar>
-        <IconButton name="open_in_full" title="View event details" onClick={toggleDetailsModal} />
+        <IconButton name="open_in_full" title={t('View event details')} onClick={toggleDetailsModal} />
         {!!moreActions.length && (
           <Menu position="bottom-end">
             <Menu.Target>
-              <IconButton name="more_vert" title="Toggle event actions" showTooltip={false} />
+              <IconButton name="more_vert" title={t('Toggle event actions')} showTooltip={false} />
             </Menu.Target>
             <Menu.Dropdown>{moreActions}</Menu.Dropdown>
           </Menu>
@@ -85,7 +87,7 @@ const RowActions = ({ eventId, hasReplayInfo, eventDefinitionId }: Props) => {
       {showDetailsModal && (
         <Modal show={showDetailsModal} bsSize="large" onHide={toggleDetailsModal}>
           <Modal.Header>
-            <Modal.Title>Event details</Modal.Title>
+            <Modal.Title>{t('Event details')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <EventDetails eventId={eventId} />

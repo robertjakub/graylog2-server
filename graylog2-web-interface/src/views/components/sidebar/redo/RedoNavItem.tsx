@@ -26,10 +26,12 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import useHotkey from 'hooks/useHotkey';
 import useViewType from 'views/hooks/useViewType';
 import type { ViewType } from 'views/logic/views/View';
-
-const TITLE = 'Redo';
-
+import useTranslation from 'i18n/useTranslation';
 const RedoNavItem = ({ sidebarIsPinned }: { sidebarIsPinned: boolean }) => {
+  // `TITLE` was a module-level constant, so `translate()` there would freeze to
+  // English at load time. Resolved inside the component instead.
+  const { t } = useTranslation();
+  const TITLE = 'Redo';
   const viewType = useViewType();
   const dispatch = useViewsDispatch();
   const { isRedoAvailable } = useViewsSelector(selectUndoRedoAvailability);
@@ -54,8 +56,8 @@ const RedoNavItem = ({ sidebarIsPinned }: { sidebarIsPinned: boolean }) => {
       disabled={!isRedoAvailable}
       onClick={onClick}
       icon="redo"
-      title={TITLE}
-      ariaLabel={TITLE}
+      title={t(TITLE)}
+      ariaLabel={t(TITLE)}
       sidebarIsPinned={sidebarIsPinned}
     />
   );

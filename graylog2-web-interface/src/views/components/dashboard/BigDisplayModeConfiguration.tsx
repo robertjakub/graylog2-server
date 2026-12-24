@@ -28,6 +28,8 @@ import type { HistoryFunction } from 'routing/useHistory';
 import useHistory from 'routing/useHistory';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 export type UntypedBigDisplayModeQuery = {
   interval?: string;
@@ -55,6 +57,7 @@ interface CheckboxTarget {
 }
 
 const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalProps) => {
+  const { t } = useTranslation();
   const availableTabs = view.search.queries
     .keySeq()
     .map((query, idx) => [idx, queryTitle(view, query.id)])
@@ -82,8 +85,8 @@ const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalP
       bsSize="large"
       onCancel={onClose}
       onSubmitForm={_onSave}
-      submitButtonText="Start full screen view"
-      title="Configuring Full Screen"
+      submitButtonText={t('Start full screen view')}
+      title={t('Configuring Full Screen')}
       show={show}>
       <Input
         autoFocus
@@ -91,8 +94,8 @@ const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalP
         type="number"
         min="1"
         name="refresh-interval"
-        label="Refresh Interval"
-        help="After how many seconds should the dashboard refresh?"
+        label={t('Refresh Interval')}
+        help={t('After how many seconds should the dashboard refresh?')}
         onChange={({ target: { value } }) => setRefreshInterval(Number.parseInt(value, 10))}
         required
         step={1}
@@ -100,7 +103,7 @@ const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalP
       />
 
       <FormGroup>
-        <ControlLabel>Tabs</ControlLabel>
+        <ControlLabel>{t('Tabs')}</ControlLabel>
         <ul>
           {availableTabs.map(([idx, title]) => (
             <li key={`${idx}-${title}`}>
@@ -115,7 +118,7 @@ const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalP
             </li>
           ))}
         </ul>
-        <HelpBlock>Select the query tabs to include in rotation.</HelpBlock>
+        <HelpBlock>{t('Select the query tabs to include in rotation.')}</HelpBlock>
       </FormGroup>
 
       <Input
@@ -123,8 +126,8 @@ const ConfigurationModal = ({ onSave, view, show, onClose }: ConfigurationModalP
         type="number"
         min="1"
         name="query-cycle-interval"
-        label="Tab cycle interval"
-        help="After how many seconds should the next tab be shown?"
+        label={t('Tab cycle interval')}
+        help={t('After how many seconds should the next tab be shown?')}
         onChange={({ target: { value } }) => setQueryCycleInterval(Number.parseInt(value, 10))}
         required
         step="1"
@@ -189,7 +192,7 @@ const BigDisplayModeConfiguration = ({ disabled = false, show = false, view }: P
         <ConfigurationModal onClose={() => setShowConfigurationModal(false)} onSave={onSave} show view={view} />
       )}
       <MenuItem disabled={disabled} onSelect={() => setShowConfigurationModal(true)} icon="live_tv">
-        Full Screen
+        {translate('Full Screen')}
       </MenuItem>
     </>
   );

@@ -38,6 +38,8 @@ import Routes from 'routing/Routes';
 import type { Stream } from 'logic/streams/types';
 import usePermissions from 'hooks/usePermissions';
 import ModalSubmit from 'components/common/ModalSubmit';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledSelect = styled(Select)`
   width: 400px;
@@ -64,6 +66,7 @@ type Props = {
 };
 
 const FailureStreamLink = () => {
+  const { t } = useTranslation();
   const {
     data: failureStream,
     isFetching: isFetchingFailureStream,
@@ -82,7 +85,7 @@ const FailureStreamLink = () => {
       />
       <i>
         {' '}
-        (<Link to={Routes.SYSTEM.ENTERPRISE}>Enterprise Plugin</Link> required)
+        (<Link to={Routes.SYSTEM.ENTERPRISE}>{t('Enterprise Plugin')}</Link> required)
       </i>
     </span>
   );
@@ -98,6 +101,7 @@ const ChangeFieldTypeModal = ({
   showFieldSelect = false,
   initialData = { fieldName: undefined, type: undefined },
 }: Props) => {
+  const { t } = useTranslation();
   const {
     data: { fieldTypes },
     isLoading: isLoadingFieldTypes,
@@ -195,14 +199,22 @@ const ChangeFieldTypeModal = ({
               </Field>
             )}
             <Alert bsStyle="warning">
-              Changing the type of the field <b>{fieldName}</b> can have a significant impact on the ingestion of future
-              log messages. If you declare a field to have a type which is incompatible with the logs you are ingesting,
-              it can lead to ingestion errors.
+              {t(
+                'Changing the type of the field {field} can have a significant impact on the ingestion of future log messages. If you declare a field to have a type which is incompatible with the logs you are ingesting, it can lead to ingestion errors.',
+                { field: <b>{fieldName}</b> },
+              )}
               {hasFailureStreamAccess && (
                 <>
-                  It is recommended to enable{' '}
-                  <DocumentationLink page={DocsHelper.PAGES.INDEXER_FAILURES} displayIcon text="Failure Processing" />{' '}
-                  and watch the <FailureStreamLink /> stream closely afterwards.
+                  {t('It is recommended to enable {link} and watch the {stream} stream closely afterwards.', {
+                    link: (
+                      <DocumentationLink
+                        page={DocsHelper.PAGES.INDEXER_FAILURES}
+                        displayIcon
+                        text={t('Failure Processing')}
+                      />
+                    ),
+                    stream: <FailureStreamLink />,
+                  })}
                 </>
               )}
             </Alert>
@@ -216,9 +228,9 @@ const ChangeFieldTypeModal = ({
                     name={name}
                     onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                     value={value}
-                    placeholder="Select field type"
+                    placeholder={t('Select field type')}
                     disabled={isLoadingFieldTypes}
-                    aria-label="Select Field Type For Field"
+                    aria-label={t('Select Field Type For Field')}
                     required
                   />
                 </Input>
@@ -226,11 +238,12 @@ const ChangeFieldTypeModal = ({
             </Field>
             {showSelectionTable && (
               <>
-                <StyledLabel>Select Targeted Index Sets</StyledLabel>
+                <StyledLabel>{t('Select Targeted Index Sets')}</StyledLabel>
                 <p>
-                  By default the {type ? <b>{type}</b> : 'selected'} field type will be set for the <b>{fieldName}</b>{' '}
-                  field in all index sets of the current message/search. You can select for which index sets you would
-                  like to make the change.
+                  {t(
+                    'By default the {type} field type will be set for the {field} field in all index sets of the current message/search. You can select for which index sets you would like to make the change.',
+                    { type: type ? <b>{type}</b> : t('selected'), field: <b>{fieldName}</b> },
+                  )}
                 </p>
                 <IndexSetsTable
                   field={fieldName}
@@ -240,7 +253,7 @@ const ChangeFieldTypeModal = ({
                 />
               </>
             )}
-            <StyledLabel>Select Rotation Strategy</StyledLabel>
+            <StyledLabel>{t('Select Rotation Strategy')}</StyledLabel>
             <p>
               To see and use the {type ? <b>{type}</b> : 'selected field type'} as a field type
               {fieldName ? (
@@ -258,7 +271,7 @@ const ChangeFieldTypeModal = ({
               {({ field: { name, onChange } }) => (
                 <FormikInput
                   type="checkbox"
-                  label="Rotate affected indices after change"
+                  label={t('Rotate affected indices after change')}
                   id={name}
                   name={name}
                   onChange={onChange}
@@ -270,7 +283,7 @@ const ChangeFieldTypeModal = ({
             <ModalSubmit
               disabledSubmit={fieldTypeMutationIsLoading || !indexSetSelection?.length}
               onCancel={onCancel}
-              submitButtonText={fieldTypeMutationIsLoading ? 'Changing field type...' : 'Change field type'}
+              submitButtonText={fieldTypeMutationIsLoading ? translate('Changing field type...') : translate('Change field type')}
             />
           </Modal.Footer>
         </Form>

@@ -17,6 +17,8 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
+
 const Wrapper = styled.div`
   padding: 12px 6px;
 
@@ -28,8 +30,8 @@ const Wrapper = styled.div`
 
 const TabDisabledTimeRange = () => (
   <Wrapper>
-    <h5>No Date/Time Override chosen.</h5>
-    <p>Use the tabs above to choose a Date & Time Range to Search.</p>
+    <h5>{translate('No Date/Time Override chosen.')}</h5>
+    <p>{translate('Use the tabs above to choose a Date & Time Range to Search.')}</p>
   </Wrapper>
 );
 

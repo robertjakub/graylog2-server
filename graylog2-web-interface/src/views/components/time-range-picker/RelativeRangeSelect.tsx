@@ -22,6 +22,7 @@ import moment from 'moment';
 
 import { RELATIVE_RANGE_TYPES } from 'views/Constants';
 import { Select } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import { isTypeRelativeClassified, RELATIVE_CLASSIFIED_ALL_TIME_RANGE } from './RelativeTimeRangeClassifiedHelper';
 import RelativeRangeValueInput from './RelativeRangeValueInput';
@@ -58,10 +59,6 @@ const Ago = styled.span(
   ({ theme }) => css`
     grid-area: 2 / 7 / 3 / 8;
     font-size: ${theme.fonts.size.large};
-
-    &::after {
-      content: 'ago';
-    }
   `,
 );
 
@@ -216,12 +213,12 @@ const RelativeRangeSelectInner = ({
         id={`relative-timerange-${fieldName}-unit`}
         name={`relative-timerange-${fieldName}-unit`}
         onChange={_onChangeUnit}
-        options={availableRangeTypes}
-        placeholder="Select a range length"
+        options={availableRangeTypes.map((option) => ({ ...option, label: translate(option.label) }))}
+        placeholder={translate('Select a range length')}
         value={unit}
       />
 
-      <Ago />
+      <Ago>{translate('ago')}</Ago>
 
       {error && <ErrorMessage>{error}</ErrorMessage>}
     </RangeWrapper>

@@ -23,6 +23,7 @@ import DocsHelper from 'util/DocsHelper';
 import UserNotification from 'util/UserNotification';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testRegexReplace } from 'api/tools';
+import { translate } from 'i18n/translate';
 
 type Props = {
   configuration: any;
@@ -92,21 +93,27 @@ class RegexReplaceExtractorConfiguration extends React.Component<Props, { trying
   render() {
     const regexHelpMessage = (
       <span>
-        The regular expression used for extraction. Learn more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.EXTRACTORS} text="documentation" />.
+        {translate('The regular expression used for extraction. Learn more in the {link}.', {
+          link: <DocumentationLink page={DocsHelper.PAGES.EXTRACTORS} text={translate('documentation')} />,
+        })}
       </span>
     );
 
     const replacementHelpMessage = (
       <span>
-        The replacement used for the matching text. Please refer to the{' '}
-        <a
-          target="_blank"
-          href="https://docs.oracle.com/javase/7/docs/api/java/util/regex/Matcher.html#replaceAll(java.lang.String)"
-          rel="noreferrer">
-          Matcher
-        </a>{' '}
-        API documentation for the possible options.
+        {translate(
+          'The replacement used for the matching text. Please refer to the {link} API documentation for the possible options.',
+          {
+            link: (
+              <a
+                target="_blank"
+                href="https://docs.oracle.com/javase/7/docs/api/java/util/regex/Matcher.html#replaceAll(java.lang.String)"
+                rel="noreferrer">
+                {translate('Matcher')}
+              </a>
+            ),
+          },
+        )}
       </span>
     );
 
@@ -115,7 +122,7 @@ class RegexReplaceExtractorConfiguration extends React.Component<Props, { trying
         <Input
           type="text"
           id="regex"
-          label="Regular expression"
+          label={translate('Regular expression')}
           labelClassName="col-md-2"
           placeholder="^.*string(.+)$"
           onChange={this._onChange('regex')}
@@ -128,7 +135,7 @@ class RegexReplaceExtractorConfiguration extends React.Component<Props, { trying
         <Input
           type="text"
           id="replacement"
-          label="Replacement"
+          label={translate('Replacement')}
           labelClassName="col-md-2"
           placeholder="$1"
           onChange={this._onChange('replacement')}
@@ -141,11 +148,11 @@ class RegexReplaceExtractorConfiguration extends React.Component<Props, { trying
         <Input
           type="checkbox"
           id="replace_all"
-          label="Replace all occurrences of the pattern"
+          label={translate('Replace all occurrences of the pattern')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked={this.props.configuration.replace_all}
           onChange={this._onChange('replace_all')}
-          help="Whether to replace all occurrences of the given pattern or only the first occurrence."
+          help={translate('Whether to replace all occurrences of the given pattern or only the first occurrence.')}
         />
 
         <Row>

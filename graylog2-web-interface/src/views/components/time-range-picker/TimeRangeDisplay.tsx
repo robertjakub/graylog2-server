@@ -25,6 +25,7 @@ import type {
 } from 'views/logic/queries/Query';
 import { isTypeRelativeWithStartOnly, isTypeRelativeWithEnd, isNoTimeRangeOverride } from 'views/typeGuards/timeRange';
 import { readableRange } from 'views/logic/queries/TimeRangeToString';
+import { translate } from 'i18n/translate';
 import assertUnreachable from 'logic/assertUnreachable';
 
 export const EMPTY_RANGE = '----/--/-- --:--:--.---';
@@ -102,7 +103,7 @@ export const range = (timerange: AbsoluteTimeRange | RelativeTimeRange | null | 
         from = readableRange(timerange, 'from');
       }
 
-      to = readableRange(timerange, 'to', 'Now');
+      to = readableRange(timerange, 'to', translate('Now'));
 
       return {
         from,
@@ -136,11 +137,11 @@ const TimeRange = ({
   return (
     <>
       <TimeRangeCell data-testid="from" $centerTimestamps={centerTimestamps} $gridColumn="1">
-        From: <b>{from}</b>
+        {translate('From')}: <b>{from}</b>
       </TimeRangeCell>
       <TimeRangeGap aria-hidden $centerTimestamps={centerTimestamps} />
       <TimeRangeCell data-testid="to" $centerTimestamps={centerTimestamps} $gridColumn="3">
-        Until: <b>{until}</b>
+        {translate('Until')}: <b>{until}</b>
       </TimeRangeCell>
     </>
   );
@@ -155,12 +156,12 @@ type Props = {
 const TimeRangeDisplay = ({ timerange, toggleDropdownShow = undefined, centerTimestamps = false }: Props) => (
   <TimeRangeWrapper
     $centerTimestamps={centerTimestamps}
-    aria-label="Search Time Range, Opens Time Range Selector On Click"
+    aria-label={translate('Search Time Range, Opens Time Range Selector On Click')}
     role="button"
     onClick={toggleDropdownShow}>
     {isNoTimeRangeOverride(timerange) ? (
       <TimeRangeCell $centerTimestamps={centerTimestamps} $fullWidth={centerTimestamps}>
-        No Override
+        {translate('No Override')}
       </TimeRangeCell>
     ) : (
       <TimeRange centerTimestamps={centerTimestamps} timerange={timerange} />

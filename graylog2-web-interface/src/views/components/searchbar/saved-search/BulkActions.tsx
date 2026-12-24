@@ -21,11 +21,11 @@ import { useCallback } from 'react';
 import { Views } from '@graylog/server-api';
 
 import { DeleteMenuItem } from 'components/bootstrap';
-import StringUtils from 'util/StringUtils';
 import UserNotification from 'util/UserNotification';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import usePluggableBulkActions from 'hooks/usePluggableBulkActions';
+import useTranslation from 'i18n/useTranslation';
 
 const BulkActions = () => {
   const queryClient = useQueryClient();
@@ -34,29 +34,41 @@ const BulkActions = () => {
     'views.components.savedSearchBulkActions',
   );
   const selectedItemsAmount = selectedEntities?.length;
-  const descriptor = StringUtils.pluralize(selectedItemsAmount, 'saved search', 'saved searches');
+  const { t } = useTranslation();
 
   const onDelete = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to remove ${selectedItemsAmount} ${descriptor}?`)) {
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(
+        t('Do you really want to remove {count, plural, one{# saved search} other{# saved searches}}?', {
+          count: selectedItemsAmount ?? 0,
+        }),
+      )
+    ) {
       Views.bulkDelete({ entity_ids: selectedEntities })
         .then(({ failures }) => {
           if (failures?.length) {
             const notDeletedSavedSearchIds = failures.map(({ entity_id }) => entity_id);
             setSelectedEntities(notDeletedSavedSearchIds);
             UserNotification.error(
-              `${notDeletedSavedSearchIds.length} out of ${selectedItemsAmount} selected ${descriptor} could not be deleted.`,
+              t(
+                '{failed} out of {total} selected {total, plural, one{saved search} other{saved searches}} could not be deleted.',
+                { failed: notDeletedSavedSearchIds.length, total: selectedItemsAmount ?? 0 },
+              ),
             );
           } else {
             setSelectedEntities([]);
             UserNotification.success(
-              `${selectedItemsAmount} ${descriptor} ${StringUtils.pluralize(selectedItemsAmount, 'was', 'were')} deleted successfully.`,
-              'Success',
+              t(
+                '{total} {total, plural, one{saved search} other{saved searches}} {total, plural, one{was} other{were}} deleted successfully.',
+                { total: selectedItemsAmount ?? 0 },
+              ),
+              t('Success'),
             );
           }
         })
         .catch((error) => {
-          UserNotification.error(`An error occurred while deleting saved searches. ${error}`);
+          UserNotification.error(t('An error occurred while deleting saved searches. {error}', { error: `${error}` }));
         })
         .finally(() => {
           queryClient.invalidateQueries({
@@ -64,13 +76,13 @@ const BulkActions = () => {
           });
         });
     }
-  }, [descriptor, queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities]);
+  }, [queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities, t]);
 
   return (
     <>
       <BulkActionsDropdown>
         {pluggableBulkActions}
-        <DeleteMenuItem onSelect={onDelete}>Delete</DeleteMenuItem>
+        <DeleteMenuItem onSelect={onDelete}>{t('Delete')}</DeleteMenuItem>
       </BulkActionsDropdown>
       {pluggableBulkActionModals}
     </>

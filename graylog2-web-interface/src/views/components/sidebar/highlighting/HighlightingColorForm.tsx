@@ -28,6 +28,7 @@ import { StaticColor } from 'views/logic/views/formatting/highlighting/Highlight
 import { COLORSCALES } from 'views/logic/aggregationbuilder/visualizations/HeatmapVisualizationConfig';
 import { defaultCompare } from 'logic/DefaultCompare';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
+import { translate } from 'i18n/translate';
 
 type Props = {
   field: FieldTypeMapping;
@@ -54,7 +55,7 @@ export type ColorType = StaticColorObject['type'] | GradientColorObject['type'];
 const StaticColorPicker = () => (
   <Field name="color.color">
     {({ field: { name, value, onChange }, meta }) => (
-      <Input id={name} error={meta?.error} label="Color">
+      <Input id={name} error={meta?.error} label={translate('Color')}>
         <ColorPickerPopover
           id="formatting-rule-color"
           placement="right"
@@ -124,10 +125,10 @@ const GradientColorPicker = () => (
       <>
         <Field name="color.gradient">
           {({ field: { name, value, onChange }, meta }) => (
-            <Input id={`${name}-name`} error={meta?.error} label="Gradient Name">
+            <Input id={`${name}-name`} error={meta?.error} label={translate('Gradient Name')}>
               <Select
                 options={GRADIENTS}
-                placeholder="Select gradient colors"
+                placeholder={translate('Select gradient colors')}
                 value={value}
                 onChange={(newGradient) => onChange({ target: { name, value: newGradient } })}
               />
@@ -138,13 +139,13 @@ const GradientColorPicker = () => (
           {({ field: { name, value, onChange }, meta }) => (
             <Input
               id={name}
-              placeholder="Specify lowest value"
-              label="Lowest Value"
+              placeholder={translate('Specify lowest value')}
+              label={translate('Lowest Value')}
               type="number"
               value={value}
               error={meta?.error}
               onChange={onChange}
-              help="The lowest value expected in the field/series."
+              help={translate('The lowest value expected in the field/series.')}
               required
             />
           )}
@@ -153,13 +154,13 @@ const GradientColorPicker = () => (
           {({ field: { name, value, onChange }, meta }) => (
             <Input
               id={name}
-              aria-label="Specify highest value"
-              label="Highest Value"
+              aria-label={translate('Specify highest value')}
+              label={translate('Highest Value')}
               type="number"
               value={value}
               error={meta?.error}
               onChange={onChange}
-              help="The highest value expected in the field/series."
+              help={translate('The highest value expected in the field/series.')}
               required
             />
           )}
@@ -238,13 +239,13 @@ const HighlightingColorForm = ({ field }: Props) => {
     <Field name="color.type" validate={(value) => validateColoringType(value, isNumeric)}>
       {({ field: { name, value }, meta }) => (
         <>
-          <Input id={`${name}-coloring`} label="Coloring" error={meta?.error}>
+          <Input id={`${name}-coloring`} label={translate('Coloring')} error={meta?.error}>
             <Container>
               <Input
                 checked={value === 'static'}
                 formGroupClassName=""
                 id={name}
-                label="Static Color"
+                label={translate('Static Color')}
                 onChange={onChangeType}
                 type="radio"
                 value="static"
@@ -254,7 +255,7 @@ const HighlightingColorForm = ({ field }: Props) => {
                 formGroupClassName=""
                 id={name}
                 disabled={!isNumeric}
-                label="Gradient"
+                label={translate('Gradient')}
                 onChange={onChangeType}
                 type="radio"
                 value="gradient"

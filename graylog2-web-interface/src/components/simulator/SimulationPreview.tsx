@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import MessageShow from 'components/search/MessageShow';
+import useTranslation from 'i18n/useTranslation';
 
 type SimulationPreviewProps = {
   simulationResults: any;
@@ -25,14 +26,17 @@ type SimulationPreviewProps = {
 };
 
 const SimulationPreview = ({ simulationResults, streams }: SimulationPreviewProps) => {
+  const { t } = useTranslation();
   const { messages } = simulationResults;
 
   if (messages.length === 0) {
     return (
-      <Alert bsStyle="info" title="Message would be dropped">
+      <Alert bsStyle="info" title={t('Message would be dropped')}>
         <p>
-          The pipeline processor would drop such a message. That means that the message
-          <strong>would not be stored</strong>, and would not be available for searches, alerts, outputs, or dashboards.
+          {t(
+            'The pipeline processor would drop such a message. That means that the message {stored}, and would not be available for searches, alerts, outputs, or dashboards.',
+            { stored: <strong>{t('would not be stored')}</strong> },
+          )}
         </p>
       </Alert>
     );

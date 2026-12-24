@@ -19,6 +19,7 @@ import { forwardRef } from 'react';
 import styled, { css } from 'styled-components';
 
 import { IconButton } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div(
   ({ theme }) => css`
@@ -74,14 +75,25 @@ type Props = {
 const ElementConfigurationContainer = (
   { children, onRemove = undefined, dragHandle = undefined, className = undefined, elementTitle }: Props,
   ref: React.ForwardedRef<HTMLDivElement>,
-) => (
-  <Container className={className} ref={ref}>
-    <ElementActions>
-      {dragHandle}
-      {onRemove && <StyledIconButton size="xs" onClick={onRemove} name="delete" title={`Remove ${elementTitle}`} />}
-    </ElementActions>
-    <ElementConfiguration>{children}</ElementConfiguration>
-  </Container>
-);
+) => {
+  const { t } = useTranslation();
+
+  return (
+    <Container className={className} ref={ref}>
+      <ElementActions>
+        {dragHandle}
+        {onRemove && (
+          <StyledIconButton
+            size="xs"
+            onClick={onRemove}
+            name="delete"
+            title={t('Remove {elementTitle}', { elementTitle })}
+          />
+        )}
+      </ElementActions>
+      <ElementConfiguration>{children}</ElementConfiguration>
+    </Container>
+  );
+};
 
 export default forwardRef(ElementConfigurationContainer);

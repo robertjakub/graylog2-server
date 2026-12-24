@@ -22,6 +22,7 @@ import styled from 'styled-components';
 import { Field, Formik, Form } from 'formik';
 
 import ModalSubmit from 'components/common/ModalSubmit';
+import { translate } from 'i18n/translate';
 import type View from 'views/logic/views/View';
 import type Widget from 'views/logic/widgets/Widget';
 import { Modal, Button } from 'components/bootstrap';
@@ -34,6 +35,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import useCurrentUser from 'hooks/useCurrentUser';
 import useCurrentQuery from 'views/logic/queries/useCurrentQuery';
+import useTranslation from 'i18n/useTranslation';
 
 import ExportSettings from './ExportSettings';
 import ExportStrategy from './ExportStrategy';
@@ -75,6 +77,7 @@ type FormState = {
 };
 
 const ExportModal = ({ closeModal = () => {}, view, directExportWidgetId = null }: Props) => {
+  const { t } = useTranslation();
   const executionState = useSearchExecutionState();
   const sendTelemetry = useSendTelemetry('widget');
   const { state: viewStates } = view;
@@ -145,7 +148,7 @@ const ExportModal = ({ closeModal = () => {}, view, directExportWidgetId = null 
           <BootstrapModalWrapper showModal onHide={closeModal}>
             <Form>
               <Modal.Header>
-                <Modal.Title>{title}</Modal.Title>
+                <Modal.Title>{translate(title)}</Modal.Title>
               </Modal.Header>
               <Modal.Body>
                 <Content>
@@ -176,7 +179,7 @@ const ExportModal = ({ closeModal = () => {}, view, directExportWidgetId = null 
                   leftCol={
                     allowWidgetSelection && (
                       <Button bsStyle="link" onClick={resetSelectedWidget} className="pull-left">
-                        Select different message table
+                        {t('Select different message table')}
                       </Button>
                     )
                   }
@@ -184,9 +187,9 @@ const ExportModal = ({ closeModal = () => {}, view, directExportWidgetId = null 
                   disabledSubmit={!enableDownload}
                   isSubmitting={loading}
                   isAsyncSubmit
-                  submitLoadingText="Downloading..."
+                  submitLoadingText={t('Downloading...')}
                   submitIcon="download"
-                  submitButtonText="Start Download"
+                  submitButtonText={t('Start Download')}
                 />
               </Modal.Footer>
             </Form>

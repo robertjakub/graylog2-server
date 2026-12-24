@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Col, Row } from 'components/bootstrap';
 import useUserDateTime from 'hooks/useUserDateTime';
+import { translate } from 'i18n/translate';
 
 import TimeRangeTabs, { timeRangePickerTabs } from './TimeRangePickerTabs';
 import TimeRangePresetRow from './TimeRangePresetRow';
@@ -57,7 +58,7 @@ const TimeRangePickerFormContent = ({ children = undefined, validTypes = allTime
       <Row className="row-sm">
         <Col md={6}>
           <Timezone>
-            All timezones using: <b>{userTimezone}</b>
+            {translate('All timezones using:')} <b>{userTimezone}</b>
           </Timezone>
         </Col>
         <Col md={6}>{children}</Col>

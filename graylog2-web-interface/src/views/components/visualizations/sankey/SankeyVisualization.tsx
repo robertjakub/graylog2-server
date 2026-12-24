@@ -28,6 +28,7 @@ import extractLeafPaths from 'views/components/visualizations/utils/extractLeafP
 import usePlotOnClickPopover from 'views/components/visualizations/hooks/usePlotOnClickPopover';
 import sankeyOnClickPopover from 'views/components/visualizations/sankey/sankeyOnClickPopover';
 import { defaultChartColors } from 'views/components/visualizations/Colors';
+import useTranslation from 'i18n/useTranslation';
 
 import { SANKEY_VISUALIZATION_TYPE } from './Constants';
 
@@ -169,6 +170,7 @@ const buildSankeyTrace = (
 const layout = { margin: { t: 20, b: 20, l: 20, r: 20 } };
 
 const SankeyVisualization = makeVisualization(({ config, data }: VisualizationComponentProps) => {
+  const { t } = useTranslation();
   const rows = retrieveChartData(data);
   const mapKeys = useMapKeys();
   const { onChartClick, initializeGraphDivRef, popover } = usePlotOnClickPopover({ ...sankeyOnClickPopover, config });
@@ -204,7 +206,7 @@ const SankeyVisualization = makeVisualization(({ config, data }: VisualizationCo
           onInitialized={initializeGraphDivRef}
         />
       ) : (
-        <EmptyState>No flows to display. Adjust your search or grouping to see results.</EmptyState>
+        <EmptyState>{t('No flows to display. Adjust your search or grouping to see results.')}</EmptyState>
       )}
       {popover}
     </Container>

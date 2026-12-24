@@ -22,6 +22,7 @@ import last from 'lodash/last';
 import type { ColumnRenderers } from 'components/common/EntityDataTable';
 import ExpandableCellList from 'components/common/cell-list/ExpandableCellList';
 import type { FieldTypes, FieldTypeUsage, TypeHistoryItem } from 'views/logic/fieldactions/ChangeFieldType/types';
+import useTranslation from 'i18n/useTranslation';
 
 const RestTypesContainer = styled.i(
   ({ theme }) => css`
@@ -32,6 +33,7 @@ const RestTypesContainer = styled.i(
 );
 
 export const useColumnRenderers = (fieldTypes: FieldTypes) => {
+  const { t } = useTranslation();
   const customColumnRenderers: ColumnRenderers<FieldTypeUsage> = useMemo(
     () => ({
       attributes: {
@@ -50,7 +52,7 @@ export const useColumnRenderers = (fieldTypes: FieldTypes) => {
           renderCell: (items: Array<TypeHistoryItem>) => {
             const latest = fieldTypes[last(items)] || last(items);
             const rest = take(items, items.length - 1).map((item) => fieldTypes[item] || item);
-            if (!latest) return <i>type is not defined</i>;
+            if (!latest) return <i>{t('type is not defined')}</i>;
 
             return (
               <div>
@@ -65,7 +67,7 @@ export const useColumnRenderers = (fieldTypes: FieldTypes) => {
         },
       },
     }),
-    [fieldTypes],
+    [fieldTypes, t],
   );
 
   return customColumnRenderers;

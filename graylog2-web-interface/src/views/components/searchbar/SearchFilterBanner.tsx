@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Button, ButtonGroup } from 'components/bootstrap';
 import { Icon, HoverForHelp } from 'components/common';
 import type { SearchBarControl } from 'views/types';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -39,17 +40,23 @@ const SearchFilterHelp = styled((props: any) => <HoverForHelp {...props} />)`
   margin-left: 5px;
 `;
 
-export const SearchFilterExplanation = () => (
-  <>
-    <p>
-      <i>Search filters</i> contain their own query and extend the main query using the <b>AND</b> operator.
-    </p>
-    <p>
-      Filters can be saved separately and reused in saved searches and dashboards. Updating a saved filter will
-      automatically affect the search results of searches which include the filter.
-    </p>
-  </>
-);
+export const SearchFilterExplanation = () => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <p>
+        <i>{t('Search filters')}</i> {t('contain their own query and extend the main query using the')}{' '}
+        <b>{t('AND')}</b> {t('operator.')}
+      </p>
+      <p>
+        {t(
+          'Filters can be saved separately and reused in saved searches and dashboards. Updating a saved filter will automatically affect the search results of searches which include the filter.',
+        )}
+      </p>
+    </>
+  );
+};
 
 type Props = {
   onHide: () => void;
@@ -57,6 +64,7 @@ type Props = {
 };
 
 const SearchFilterBanner = ({ onHide, pluggableControls }: Props) => {
+  const { t } = useTranslation();
   const hasSearchFiltersPlugin = !!pluggableControls.find((control) => control.id === 'search-filters');
 
   if (hasSearchFiltersPlugin) {
@@ -65,13 +73,13 @@ const SearchFilterBanner = ({ onHide, pluggableControls }: Props) => {
 
   return (
     <Container>
-      Filters
-      <SearchFilterHelp title="Search Filters" trigger={['click']}>
+      {t('Filters')}
+      <SearchFilterHelp title={t('Search Filters')} trigger={['click']}>
         <SearchFilterExplanation />
-        <p>Search filters and parameters are available for the enterprise version.</p>
+        <p>{t('Search filters and parameters are available for the enterprise version.')}</p>
         <StyledButtonBar>
           <Button onClick={onHide} bsSize="xs">
-            Hide controls
+            {t('Hide controls')}
           </Button>
         </StyledButtonBar>
       </SearchFilterHelp>

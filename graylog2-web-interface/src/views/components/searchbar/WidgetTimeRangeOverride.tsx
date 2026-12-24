@@ -23,6 +23,7 @@ import timerangeToString from 'views/logic/queries/TimeRangeToString';
 import type { DateTime } from 'util/DateTime';
 import useUserDateTime from 'hooks/useUserDateTime';
 import TimeRangePickerButton from 'views/components/time-range-picker/TimeRangePickerButton';
+import { translate } from 'i18n/translate';
 
 const Wrapper = styled.div`
   display: flex;
@@ -78,7 +79,7 @@ const WidgetTimeRangeOverride = ({ value, onReset }: Props) => {
       <TimeRangeInfo>
         <TimeRangeString title={internalTime}>{localTimeWithMS}</TimeRangeString>
         <ResetButton bsSize="xs" bsStyle="primary" onClick={onReset} data-testid="reset-global-time-range">
-          Reset Global Override
+          {translate('Reset Global Override')}
         </ResetButton>
       </TimeRangeInfo>
     </Wrapper>

@@ -23,6 +23,7 @@ import type { SearchParams, Attribute } from 'stores/PaginationTypes';
 import { defaultOnError } from 'util/conditional/onError';
 import FiltersForQueryParams from 'components/common/EntityFilters/FiltersForQueryParams';
 import type { SearchParamsForDashboards } from 'views/components/dashboard/SearchParamsForDashboards';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -70,8 +71,8 @@ const useDashboards = (
     queryFn: () =>
       defaultOnError(
         fetchDashboards(searchParams),
-        'Loading dashboards failed with status',
-        'Could not load dashboards',
+        translate('Loading dashboards failed with status'),
+        translate('Could not load dashboards'),
       ),
     placeholderData: keepPreviousData,
     enabled,

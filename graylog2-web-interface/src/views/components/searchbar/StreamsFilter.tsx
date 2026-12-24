@@ -21,6 +21,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { StreamsAndCategoriesSelection } from 'views/components/common/StreamsAndCategoriesFilter';
 import StreamsAndCategoriesFilter from 'views/components/common/StreamsAndCategoriesFilter';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   flex: 1;
@@ -47,8 +48,10 @@ const StreamsFilter = ({
   clearable = true,
 }: Props) => {
   const sendTelemetry = useSendTelemetry('search-bar');
-  const placeholder =
-    'Select streams the search should include. Searches in all streams except system streams if empty.';
+  const { t } = useTranslation();
+  const placeholder = t(
+    'Select streams the search should include. Searches in all streams except system streams if empty.',
+  );
 
   const handleChange = (selected: StreamsAndCategoriesSelection) => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.SEARCH_STREAM_INPUT_CHANGED, {

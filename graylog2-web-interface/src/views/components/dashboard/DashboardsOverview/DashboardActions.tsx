@@ -18,11 +18,11 @@ import React, { useState, useCallback, useRef } from 'react';
 import { PluginStore } from 'graylog-web-plugin/plugin';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 import { ShareButton } from 'components/common';
 import { MenuItem, DeleteMenuItem } from 'components/bootstrap';
 import type View from 'views/logic/views/View';
 import EntityShareModal from 'components/permissions/EntityShareModal';
-import ViewTypeLabel from 'views/components/ViewTypeLabel';
 import iterateConfirmationHooks from 'views/hooks/IterateConfirmationHooks';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
 import usePluginEntities from 'hooks/usePluginEntities';
@@ -100,13 +100,19 @@ const DashboardDeleteAction = ({
     if (result) {
       deleteView(dashboard)
         .then(() => {
-          UserNotification.success(`Deleting dashboard "${dashboard.title}" was successful!`, 'Success!');
+          UserNotification.success(
+            translate('Deleting dashboard "{title}" was successful!', { title: dashboard.title }),
+            translate('Success!'),
+          );
           deselectEntity(dashboard.id);
           refetchDashboards();
           paginationQueryParameter.resetPage();
         })
         .catch((error) => {
-          UserNotification.error(`Deleting dashboard failed: ${_extractErrorMessage(error)}`, 'Error!');
+          UserNotification.error(
+            translate('Deleting dashboard failed: {error}', { error: _extractErrorMessage(error) }),
+            translate('Error!'),
+          );
         });
     }
   }, [dashboard, deselectEntity, refetchDashboards, paginationQueryParameter]);
@@ -151,7 +157,11 @@ const DashboardActions = ({ dashboard, hideDelete = false, hideShare = false }: 
         <EntityShareModal
           entityId={dashboard.id}
           entityType="dashboard"
-          description={`Search for a User or Team to add as collaborator on this ${ViewTypeLabel({ type: dashboard.type })}.`}
+          description={
+            dashboard.type === 'DASHBOARD'
+              ? translate('Search for a User or Team to add as collaborator on this dashboard.')
+              : translate('Search for a User or Team to add as collaborator on this search.')
+          }
           entityTitle={dashboard.title}
           onClose={() => setShowShareModal(false)}
         />

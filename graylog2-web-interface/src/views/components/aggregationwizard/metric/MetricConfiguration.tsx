@@ -37,6 +37,7 @@ import useFeature from 'hooks/useFeature';
 import { UNIT_FEATURE_FLAG } from 'views/components/visualizations/Constants';
 import ThresholdFormItem from 'views/components/aggregationwizard/metric/ThresholdFormItem';
 import { colors } from 'views/components/visualizations/Colors';
+import useTranslation from 'i18n/useTranslation';
 
 import FieldSelect from '../FieldSelect';
 
@@ -72,6 +73,7 @@ const hasProperty = (fieldType: FieldTypeMapping, properties: Array<Property>) =
 };
 
 const Metric = ({ index }: Props) => {
+  const { t } = useTranslation();
   const unitFeatureEnabled = useFeature(UNIT_FEATURE_FLAG);
   const metricFieldSelectRef = useRef(null);
   const { data: functions, isLoading } = useAggregationFunctions();
@@ -166,7 +168,7 @@ const Metric = ({ index }: Props) => {
           {({ field: { name, value }, meta: { error } }) => (
             <Input
               id="metric-function-select"
-              label="Function"
+              label={t('Function')}
               error={error}
               labelClassName="col-sm-3"
               wrapperClassName="col-sm-9">
@@ -175,7 +177,7 @@ const Metric = ({ index }: Props) => {
                 clearable={false}
                 name={name}
                 value={value}
-                placeholder="Select a function"
+                placeholder={t('Select a function')}
                 size="small"
                 onChange={onFunctionChange}
               />
@@ -190,7 +192,7 @@ const Metric = ({ index }: Props) => {
               {({ field: { name, value, onChange }, meta: { error } }) => (
                 <Input
                   id="metric-field"
-                  label="Field"
+                  label={t('Field')}
                   error={error}
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9">
@@ -224,7 +226,7 @@ const Metric = ({ index }: Props) => {
             {({ field: { name, value, onChange }, meta: { error } }) => (
               <Input
                 id="metric-percentile-select"
-                label="Percentile"
+                label={t('Percentile')}
                 error={error}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9">
@@ -233,7 +235,7 @@ const Metric = ({ index }: Props) => {
                   clearable={false}
                   name={name}
                   value={value}
-                  aria-label="Select percentile"
+                  aria-label={t('Select percentile')}
                   size="small"
                   onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                 />
@@ -249,7 +251,7 @@ const Metric = ({ index }: Props) => {
               {({ field: { name, value, onChange }, meta: { error } }) => (
                 <Input
                   id="metric-percentage-strategy-select"
-                  label="Strategy"
+                  label={t('Strategy')}
                   error={error}
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9">
@@ -258,7 +260,7 @@ const Metric = ({ index }: Props) => {
                     clearable={false}
                     name={name}
                     value={value ?? 'COUNT'}
-                    aria-label="Select strategy"
+                    aria-label={t('Select strategy')}
                     size="small"
                     onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                   />
@@ -271,7 +273,7 @@ const Metric = ({ index }: Props) => {
               {({ field: { name, value, onChange }, meta: { error } }) => (
                 <Input
                   id="metric-field"
-                  label="Field"
+                  label={t('Field')}
                   error={error}
                   labelClassName="col-sm-3"
                   wrapperClassName="col-sm-9">
@@ -300,7 +302,7 @@ const Metric = ({ index }: Props) => {
             </>
           }
           bsSize="small"
-          placeholder="Specify display name"
+          placeholder={t('Specify display name')}
           name={`metrics.${index}.name`}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9"
@@ -314,7 +316,7 @@ const Metric = ({ index }: Props) => {
                 <FormikInput
                   type="checkbox"
                   wrapperClassName="col-sm-12"
-                  label="Show line thresholds"
+                  label={t('Show line thresholds')}
                   id={`${name}-input`}
                   name={name}
                   onChange={() => {
@@ -330,7 +332,7 @@ const Metric = ({ index }: Props) => {
           </Col>
           {currentMetric.showThresholds && (
             <Col sm={1}>
-              <IconButton onClick={addThresholds} size="sm" name="add" title="Add a threshold" />
+              <IconButton onClick={addThresholds} size="sm" name="add" title={t('Add a threshold')} />
             </Col>
           )}
           {currentMetric.showThresholds && (

@@ -22,6 +22,7 @@ import { Col, Row, Button } from 'components/bootstrap';
 import fixup from 'views/pages/StyleFixups.css';
 import type View from 'views/logic/views/View';
 import useHistory from 'routing/useHistory';
+import { translate } from 'i18n/translate';
 
 type Props = {
   view: View;
@@ -38,8 +39,10 @@ const MissingRequirements = ({ view, missingRequirements }: Props) => {
           {capitalize(view.type)}: <em>{view.title}</em>
         </h1>
         <p>
-          Unfortunately executing this {view.type?.toLowerCase()} is not possible. It uses the following capabilities
-          which are not available:
+          {translate(
+            'Unfortunately executing this {type} is not possible. It uses the following capabilities which are not available:',
+            { type: view.type?.toLowerCase() ?? '' },
+          )}
         </p>
 
         <ul>

@@ -20,6 +20,7 @@ import { Row, Col, Modal, BootstrapModalWrapper } from 'components/bootstrap';
 import SortableList from 'components/common/SortableList';
 import { orderExtractors } from 'hooks/useExtractors';
 import { ModalSubmit } from 'components/common/index';
+import { translate } from 'i18n/translate';
 
 type ExtractorSortModalProps = {
   input: any;
@@ -86,7 +87,9 @@ class ExtractorSortModal extends React.Component<
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p>Drag and drop the extractors on the list to change the order in which they will be applied.</p>
+          <p>
+            {translate('Drag and drop the extractors on the list to change the order in which they will be applied.')}
+          </p>
           <Row className="row-sm">
             <Col md={12}>
               <SortableList items={sortedExtractors} onMoveItem={this._updateSorting} displayOverlayInPortal />
@@ -94,7 +97,11 @@ class ExtractorSortModal extends React.Component<
           </Row>
         </Modal.Body>
         <Modal.Footer>
-          <ModalSubmit onCancel={this._cancel} onSubmit={this._saveSorting} submitButtonText="Update sort" />
+          <ModalSubmit
+            onCancel={this._cancel}
+            onSubmit={this._saveSorting}
+            submitButtonText={translate('Update sort')}
+          />
         </Modal.Footer>
       </BootstrapModalWrapper>
     );

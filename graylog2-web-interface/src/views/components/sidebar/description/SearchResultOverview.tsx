@@ -24,6 +24,8 @@ import useGlobalOverride from 'views/hooks/useGlobalOverride';
 import useViewType from 'views/hooks/useViewType';
 import View from 'views/logic/views/View';
 import type QueryResult from 'views/logic/QueryResult';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const EffectiveTimeRange = styled.div`
   margin-bottom: 10px;
@@ -42,11 +44,12 @@ type Props = {
 };
 
 const SearchResultOverview = ({ results }: Props) => {
+  const { t } = useTranslation();
   const { timerange: globalOverrideTimeRange } = useGlobalOverride() ?? {};
   const viewType = useViewType();
 
   if (isEmpty(results)) {
-    return <i>No query executed yet.</i>;
+    return <i>{t('No query executed yet.')}</i>;
   }
 
   const { timestamp, duration, effectiveTimerange, searchTypes } = results;
@@ -56,26 +59,26 @@ const SearchResultOverview = ({ results }: Props) => {
   return (
     <>
       <p>
-        Query executed in <br />
-        {numeral(duration).format('0,0')}ms at <Timestamp dateTime={timestamp} />
+        {translate('Query executed in')} <br />
+        {numeral(duration).format('0,0')} {translate('ms at')} <Timestamp dateTime={timestamp} />
       </p>
       <EffectiveTimeRange>
-        Effective time range
+        {translate('Effective time range')}
         <br />
         {isVariesPerWidget ? (
-          <i>Varies per widget</i>
+          <i>{t('Varies per widget')}</i>
         ) : (
           <EffectiveTimeRangeTable>
             <tbody>
               <tr>
-                <td>From</td>
-                <td aria-label="Effective time range from">
+                <td>{t('From')}</td>
+                <td aria-label={t('Effective time range from')}>
                   <Timestamp dateTime={effectiveTimerange.from} format="complete" />
                 </td>
               </tr>
               <tr>
-                <td>To</td>
-                <td aria-label="Effective time range to">
+                <td>{t('To')}</td>
+                <td aria-label={t('Effective time range to')}>
                   <Timestamp dateTime={effectiveTimerange.to} format="complete" />
                 </td>
               </tr>
@@ -84,9 +87,9 @@ const SearchResultOverview = ({ results }: Props) => {
         )}
       </EffectiveTimeRange>
       <p>
-        Total results
+        {translate('Total results')}
         <br />
-        {isVariesPerWidget ? <i>Varies per widget</i> : numeral(total).format('0,0')}
+        {isVariesPerWidget ? <i>{t('Varies per widget')}</i> : numeral(total).format('0,0')}
       </p>
     </>
   );

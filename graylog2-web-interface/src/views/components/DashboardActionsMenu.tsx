@@ -45,6 +45,7 @@ import SaveDashboardButton from 'views/components/searchbar/SaveDashboardButton'
 import SaveAsDashboardButton from 'views/components/searchbar/SaveAsDashboardButton';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import useTranslation from 'i18n/useTranslation';
 
 import DashboardPropertiesModal from './dashboard/DashboardPropertiesModal';
 import BigDisplayModeConfiguration from './dashboard/BigDisplayModeConfiguration';
@@ -57,6 +58,7 @@ const immutableDashboardInfo = (productName: string) =>
   `This dashboard is read-only because it is managed by ${productName}. Use "Save as" to create an editable copy.`;
 
 const DashboardActionsMenu = () => {
+  const { t } = useTranslation();
   const view = useView();
   const isNewView = useIsNew();
   const { isPermitted } = usePermissions();
@@ -207,7 +209,7 @@ const DashboardActionsMenu = () => {
             </>
           )}
           <MenuItem onSelect={() => setEditDashboardOpen(true)} disabled={isNewView || !allowedToEdit} icon="edit">
-            Edit metadata
+            {t('Edit metadata')}
           </MenuItem>
           <MenuItem onSelect={() => setExportOpen(true)} icon="download">
             Export
@@ -223,8 +225,8 @@ const DashboardActionsMenu = () => {
           show
           view={view.toBuilder().newId().build()}
           dashboardId={view.id}
-          title="Save new dashboard"
-          submitButtonText="Create dashboard"
+          title={t('Save new dashboard')}
+          submitButtonText={t('Create dashboard')}
           onClose={() => setSaveNewDashboardOpen(false)}
           onSave={(newDashboard, entityShare) => _onSaveNewDashboard(newDashboard, entityShare)}
         />
@@ -234,8 +236,8 @@ const DashboardActionsMenu = () => {
           show
           view={view}
           dashboardId={view.id}
-          title="Editing dashboard"
-          submitButtonText="Update dashboard"
+          title={t('Editing dashboard')}
+          submitButtonText={t('Update dashboard')}
           onClose={() => setEditDashboardOpen(false)}
           onSave={_onUpdateView}
         />
@@ -246,7 +248,7 @@ const DashboardActionsMenu = () => {
           entityId={view.id}
           entityType="dashboard"
           entityTitle={view.title}
-          description="Search for a User or Team to add as collaborator on this dashboard."
+          description={t('Search for a User or Team to add as collaborator on this dashboard.')}
           onClose={() => setShareViewOpen(false)}
         />
       )}

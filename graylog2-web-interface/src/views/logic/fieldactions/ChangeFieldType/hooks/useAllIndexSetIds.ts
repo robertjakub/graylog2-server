@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { SystemIndexSetsTypes } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type SimpleIndexSet = { id: string; type: string };
 type IndexSetsState = Array<SimpleIndexSet>;
@@ -47,8 +48,8 @@ const useAllIndexSetIds = (
     queryFn: () =>
       defaultOnError(
         fetchAllIndexSetIds(streams),
-        'Loading index sets with field type change support failed with status',
-        'Could not load index sets with field type change support',
+        translate('Loading index sets with field type change support failed with status'),
+        translate('Could not load index sets with field type change support'),
       ),
   });
 

@@ -28,6 +28,7 @@ import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/u
 import CurrentUser from 'logic/users/CurrentUser';
 import type { SearchParamsForDashboards } from 'views/components/dashboard/SearchParamsForDashboards';
 import useSharedWithOthersSection from 'components/permissions/SharedWithOthers/useSharedWithOthersSection';
+import useTranslation from 'i18n/useTranslation';
 
 import BulkActions from './BulkActions';
 
@@ -38,6 +39,7 @@ type Props = {
 };
 
 const DashboardsOverview = ({ hideAdditionalColumns = false, hideShare = false, hideDelete = false }: Props) => {
+  const { t } = useTranslation();
   const { pluggableColumnRenderers, pluggableAttributes, pluggableExpandedSections } =
     usePluggableEntityTableElements<View>(null, 'dashboard');
   const { getDefaultLayout, additionalAttributes } = getDashboardTableElements(pluggableAttributes);
@@ -59,7 +61,7 @@ const DashboardsOverview = ({ hideAdditionalColumns = false, hideShare = false, 
     <PaginatedEntityTable<View>
       humanName="dashboards"
       queryHelpComponent={
-        <QueryHelper entityName="dashboard" commonFields={['id', 'title', 'description', 'summary']} />
+        <QueryHelper entityName={t('dashboard')} commonFields={['id', 'title', 'description', 'summary']} />
       }
       entityActions={renderDashboardActions}
       tableLayout={getDefaultLayout(hideAdditionalColumns)}

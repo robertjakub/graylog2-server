@@ -34,6 +34,7 @@ import {
   LookupTableConverterConfiguration,
 } from 'components/extractors/converters_configuration';
 import ExtractorUtils from 'util/ExtractorUtils';
+import { translate } from 'i18n/translate';
 
 type EditExtractorConvertersProps = {
   extractorType: string;
@@ -263,7 +264,9 @@ class EditExtractorConverters extends React.Component<
         <div className="form-group">
           <div className="col-md-offset-2 col-md-10">
             <Alert bsStyle="info" style={{ marginBottom: 0 }}>
-              Cannot add converters to <em>{ExtractorUtils.getReadableExtractorTypeName(extractorType)}</em> extractors.
+              {translate('Cannot add converters to {type} extractors.', {
+                type: <em>{ExtractorUtils.getReadableExtractorTypeName(extractorType)}</em>,
+              })}
             </Alert>
           </div>
         </div>
@@ -274,15 +277,15 @@ class EditExtractorConverters extends React.Component<
       <div>
         <Input
           id="add-converter"
-          label="Add converter"
+          label={translate('Add converter')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
-          help="Add converters to transform the extracted value.">
+          help={translate('Add converters to transform the extracted value.')}>
           <Row className="row-sm">
             <Col md={11}>
               <Select
                 id="add-converter"
-                placeholder="Select a converter"
+                placeholder={translate('Select a converter')}
                 options={this._getConverterOptions()}
                 value={selectedConverter}
                 onChange={this._onConverterSelect}

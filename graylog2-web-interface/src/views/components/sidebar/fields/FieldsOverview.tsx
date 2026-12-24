@@ -22,6 +22,7 @@ import type { List as ImmutableList } from 'immutable';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import FieldTypesContext from 'views/components/contexts/FieldTypesContext';
 import { Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import List from './List';
 import FieldGroup from './FieldGroup';
@@ -67,6 +68,7 @@ const FieldGroups = styled.div`
 `;
 
 const FieldsOverview = ({ allFields, activeQueryFields }: Props) => {
+  const { t } = useTranslation();
   const [currentGroup, setCurrentGroup] = useState('current');
   const [filter, setFilter] = useState(undefined);
   const handleSearch = (e) => setFilter(e.target.value);
@@ -82,7 +84,7 @@ const FieldsOverview = ({ allFields, activeQueryFields }: Props) => {
               className="query form-control"
               onChange={handleSearch}
               value={filter || ''}
-              placeholder="Filter fields"
+              placeholder={t('Filter fields')}
               type="text"
               autoComplete="off"
               spellCheck="false"
@@ -95,29 +97,29 @@ const FieldsOverview = ({ allFields, activeQueryFields }: Props) => {
           </div>
         </FilterForm>
         <FieldGroups>
-          List fields of{' '}
+          {t('List fields of')}{' '}
           <FieldGroup
             selected={currentGroup === 'current'}
             group="current"
-            text="current query"
-            title="This shows fields which occur in your current query."
+            text={t('current query')}
+            title={t('This shows fields which occur in your current query.')}
             onSelect={setCurrentGroup}
           />
           {', '}
           <FieldGroup
             selected={currentGroup === 'all'}
             group="all"
-            text="all"
-            title="This shows all fields, but no reserved (gl2_*) fields."
+            text={t('all')}
+            title={t('This shows all fields, but no reserved (gl2_*) fields.')}
             onSelect={setCurrentGroup}
-          />
-          {' or '}
+          />{' '}
+          {t('or')}{' '}
           <FieldGroup
             onSelect={setCurrentGroup}
             selected={currentGroup === 'allreserved'}
             group="allreserved"
-            text="all including reserved"
-            title="This shows all fields, including reserved (gl2_*) fields."
+            text={t('all including reserved')}
+            title={t('This shows all fields, including reserved (gl2_*) fields.')}
           />
           {' fields.'}
         </FieldGroups>

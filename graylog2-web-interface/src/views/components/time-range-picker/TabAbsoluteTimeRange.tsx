@@ -21,6 +21,7 @@ import moment from 'moment';
 import { useFormikContext } from 'formik';
 
 import { Icon, Accordion, AccordionItem } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import AbsoluteCalendar from './AbsoluteCalendar';
 import AbsoluteTimestamp from './AbsoluteTimestamp';
@@ -68,6 +69,7 @@ const FlexWrap = styled.div`
 `;
 
 const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
+  const { t } = useTranslation();
   const {
     values: { timeRangeTabs },
   } = useFormikContext<TimeRangePickerFormValues>();
@@ -107,7 +109,9 @@ const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
         <AccordionItem name="Timestamp">
           <TimestampContent>
             <p>
-              Date should be formatted as <code>YYYY-MM-DD [HH:mm:ss[.SSS]]</code>.
+              {t('Date should be formatted as {format}.', {
+                format: <code>{t('YYYY-MM-DD [HH:mm:ss[.SSS]]')}</code>,
+              })}
             </p>
             <FlexWrap>
               <RangeWrapper>
@@ -115,7 +119,7 @@ const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
                   disabled={disabled}
                   timeRange={activeTabTimeRange}
                   range="from"
-                  label="From timestamp"
+                  label={t('From timestamp')}
                 />
               </RangeWrapper>
 
@@ -124,7 +128,12 @@ const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
               </IconWrap>
 
               <RangeWrapper>
-                <AbsoluteTimestamp disabled={disabled} timeRange={activeTabTimeRange} range="to" label="To timestamp" />
+                <AbsoluteTimestamp
+                  disabled={disabled}
+                  timeRange={activeTabTimeRange}
+                  range="to"
+                  label={t('To timestamp')}
+                />
               </RangeWrapper>
             </FlexWrap>
           </TimestampContent>

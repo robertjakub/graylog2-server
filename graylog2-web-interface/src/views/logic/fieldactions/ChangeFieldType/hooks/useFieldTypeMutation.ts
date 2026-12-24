@@ -21,6 +21,7 @@ import { SystemFieldTypes } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { ChangeFieldTypeBody } from 'views/logic/fieldactions/ChangeFieldType/types';
+import { translate } from 'i18n/translate';
 
 const putFieldType = async ({ indexSetSelection, newFieldType, rotated, field }: ChangeFieldTypeBody) =>
   SystemFieldTypes.changeFieldType({
@@ -36,13 +37,13 @@ const usePutFieldTypeMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Changing the field type failed with status: ${errorThrown}`,
-        'Could not change the field type',
+        translate('Changing the field type failed with status: {error}', { error: errorThrown }),
+        translate('Could not change the field type'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('The field type changed successfully', 'Success!');
+      UserNotification.success(translate('The field type changed successfully'), translate('Success!'));
     },
   });
 

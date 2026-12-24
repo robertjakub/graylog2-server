@@ -14,6 +14,8 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
+import { translate } from 'i18n/translate';
+
 import type Widget from './Widget';
 
 export const DEFAULT_EMPTY_STATE_MARKDOWN = `**No data found**
@@ -25,5 +27,8 @@ export const EMPTY_STATE_EDITOR_FEATURE = 'widget_empty_state_editor';
 // Must match `WidgetDTO.MAX_EMPTY_STATE_LENGTH` in the backend, both count UTF-16 code units.
 export const EMPTY_STATE_MAX_LENGTH = 4000;
 
+export const defaultEmptyStateMarkdown = (): string =>
+  `**${translate('No data found')}**\n\n${translate('This widget returned no results for the query and selected time range.')}`;
+
 export const resolveEmptyState = (widget: Pick<Widget, 'emptyState'>): string =>
-  widget.emptyState?.trim() ? widget.emptyState : DEFAULT_EMPTY_STATE_MARKDOWN;
+  widget.emptyState?.trim() ? widget.emptyState : defaultEmptyStateMarkdown();

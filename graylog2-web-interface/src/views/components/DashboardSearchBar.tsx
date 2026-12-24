@@ -67,6 +67,7 @@ import { executeActiveQuery } from 'views/logic/slices/viewSlice';
 import useViewsSelector from 'views/stores/useViewsSelector';
 import { selectCurrentQueryResults } from 'views/logic/slices/viewSelectors';
 import { NO_TIMERANGE_OVERRIDE } from 'views/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import TimeRangeFilter from './searchbar/time-range-filter';
 import type { DashboardFormValues } from './DashboardSearchBarForm';
@@ -128,6 +129,7 @@ type Props = {
 };
 
 const DashboardSearchBar = ({ scrollContainer }: Props) => {
+  const { t } = useTranslation();
   const editorRef = useRef<Editor>(null);
   const view = useView();
   const { userTimezone } = useUserDateTime();
@@ -189,7 +191,7 @@ const DashboardSearchBar = ({ scrollContainer }: Props) => {
                   <ScrollToHint
                     ifValueChanges={queryString}
                     scrollContainer={scrollContainer}
-                    title="Scroll to search bar"
+                    title={t('Scroll to search bar')}
                   />
                   <SearchBarContainer>
                     <ValidateOnParameterChange parameters={parameters} />
@@ -228,7 +230,7 @@ const DashboardSearchBar = ({ scrollContainer }: Props) => {
                                         value={value}
                                         view={view}
                                         timeRange={values?.timerange}
-                                        placeholder="Apply filter to all widgets"
+                                        placeholder={t('Apply filter to all widgets')}
                                         name={name}
                                         onChange={onChange}
                                         disableExecution={disableSearchSubmit}

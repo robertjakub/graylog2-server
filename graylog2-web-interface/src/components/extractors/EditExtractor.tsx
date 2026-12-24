@@ -24,6 +24,7 @@ import ExtractorUtils from 'util/ExtractorUtils';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testContainsString, testRegex } from 'api/tools';
 import { saveExtractor } from 'hooks/useExtractors';
+import { translate } from 'i18n/translate';
 
 import EditExtractorConverters from './EditExtractorConverters';
 import EditExtractorConfiguration from './EditExtractorConfiguration';
@@ -95,7 +96,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
     this.setState({ exampleMessage: nextExample });
   };
 
-  // Ensures the target field only contains alphanumeric characters and underscores
+  // Ensures the target field only contains {translate('alphanumeric characters and underscores')}
   _onTargetFieldChange = (event) => {
     const { value } = event.target;
     const newValue = value.replace(/[^\w\d_]/g, '');
@@ -237,15 +238,25 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
 
     const cursorStrategyHelpMessage = (
       <span>
-        Do you want to copy or cut from source? You cannot use the cutting feature on standard fields like{' '}
-        <em>message</em> and <em>source</em>.
+        {translate(
+          'Do you want to copy or cut from source? You cannot use the cutting feature on standard fields like {message} and {source}.',
+          {
+            message: <em>message</em>,
+            source: <em>source</em>,
+          },
+        )}
       </span>
     );
 
     const targetFieldHelpMessage = (
       <span>
-        Choose a field name to store the extracted value. It can only contain{' '}
-        <b>alphanumeric characters and underscores</b>. Example: <em>http_response_code</em>.
+        {translate(
+          'Choose a field name to store the extracted value. It can only contain {rule}. Example: {example}.',
+          {
+            rule: <b>{translate('alphanumeric characters and underscores')}</b>,
+            example: <em>http_response_code</em>,
+          },
+        )}
       </span>
     );
 
@@ -263,7 +274,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
             this.targetField = targetField;
           }}
           id="target_field"
-          label="Store as field"
+          label={translate('Store as field')}
           defaultValue={updatedExtractor.target_field}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
@@ -278,7 +289,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
       <div>
         <Row className="content extractor-list">
           <Col md={12}>
-            <h2>Example message</h2>
+            <h2>{translate('Example message')}</h2>
             <Row style={{ marginTop: 5 }}>
               <Col md={12}>
                 <ExtractorExampleMessage
@@ -288,15 +299,15 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                 />
               </Col>
             </Row>
-            <h2>Extractor configuration</h2>
+            <h2>{translate('Extractor configuration')}</h2>
             <Row>
               <Col md={8}>
                 <form className="extractor-form form-horizontal" method="POST" onSubmit={this._saveExtractor}>
                   <StaticField
-                    label="Extractor type"
+                    label={translate('Extractor type')}
                     text={ExtractorUtils.getReadableExtractorTypeName(updatedExtractor.type)}
                   />
-                  <StaticField label="Source field" text={updatedExtractor.source_field} />
+                  <StaticField label={translate('Source field')} text={updatedExtractor.source_field} />
 
                   <EditExtractorConfiguration
                     extractorType={updatedExtractor.type}
@@ -307,7 +318,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
 
                   <Input
                     id="condition-type"
-                    label="Condition"
+                    label={translate('Condition')}
                     labelClassName="col-md-2"
                     wrapperClassName="col-md-10"
                     help={conditionTypeHelpMessage}>
@@ -318,7 +329,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                         value="none"
                         onChange={this._onFieldChange('condition_type')}
                         defaultChecked={!updatedExtractor.condition_type || updatedExtractor.condition_type === 'none'}>
-                        Always try to extract
+                        {translate('Always try to extract')}
                       </Radio>
                       <Radio
                         name="condition_type"
@@ -326,7 +337,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                         value="string"
                         onChange={this._onFieldChange('condition_type')}
                         defaultChecked={updatedExtractor.condition_type === 'string'}>
-                        Only attempt extraction if field contains string
+                        {translate('Only attempt extraction if field contains string')}
                       </Radio>
                       <Radio
                         name="condition_type"
@@ -334,7 +345,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                         value="regex"
                         onChange={this._onFieldChange('condition_type')}
                         defaultChecked={updatedExtractor.condition_type === 'regex'}>
-                        Only attempt extraction if field matches regular expression
+                        {translate('Only attempt extraction if field matches regular expression')}
                       </Radio>
                     </span>
                   </Input>
@@ -344,7 +355,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
 
                   <Input
                     id="extraction-strategy"
-                    label="Extraction strategy"
+                    label={translate('Extraction strategy')}
                     labelClassName="col-md-2"
                     wrapperClassName="col-md-10"
                     help={cursorStrategyHelpMessage}>
@@ -373,13 +384,13 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                   <Input
                     type="text"
                     id="title"
-                    label="Extractor title"
+                    label={translate('Extractor title')}
                     defaultValue={updatedExtractor.title}
                     labelClassName="col-md-2"
                     wrapperClassName="col-md-10"
                     onChange={this._onFieldChange('title')}
                     required
-                    help="A descriptive name for this extractor."
+                    help={translate('A descriptive name for this extractor.')}
                   />
 
                   <div style={{ marginBottom: 20 }}>
@@ -393,7 +404,7 @@ class EditExtractor extends React.Component<EditExtractorProps, EditExtractorSta
                   <Row>
                     <Col mdOffset={2} md={10}>
                       <Button type="submit" bsStyle="primary">
-                        {action === 'create' ? 'Create extractor' : 'Update extractor'}
+                        {action === 'create' ? translate('Create extractor') : translate('Update extractor')}
                       </Button>
                     </Col>
                   </Row>

@@ -29,6 +29,7 @@ import { TIMESTAMP_FIELD } from 'views/Constants';
 import { DateType } from 'views/logic/aggregationbuilder/Pivot';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import VisualizationConfigurationOptions from './VisualizationConfigurationOptions';
 import VisualizationElement from './VisualizationElement';
@@ -53,6 +54,7 @@ const isTimeline = (values: WidgetConfigFormValues) => {
 };
 
 const VisualizationConfiguration = () => {
+  const { t } = useTranslation();
   const visualizationTypes = usePluginEntities('visualizationTypes');
   const findVisualizationType = useCallback(
     (type: string) => visualizationTypes.find((visualizationType) => visualizationType.type === type),
@@ -110,13 +112,13 @@ const VisualizationConfiguration = () => {
         {({ field: { name, value }, meta: { error } }) => (
           <Input
             id="visualization-type-select"
-            label="Type"
+            label={t('Type')}
             error={error}
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9">
             <Select
               options={visualizationTypeOptions}
-              aria-label="Select visualization type"
+              aria-label={t('Select visualization type')}
               clearable={false}
               name={name}
               value={value}
@@ -135,7 +137,7 @@ const VisualizationConfiguration = () => {
           {({ field: { name, value = false }, meta: { error } }) => (
             <Input
               id={`${name}-input`}
-              label="Show Event annotations"
+              label={t('Show Event annotations')}
               error={error}
               labelClassName="col-sm-11"
               wrapperClassName="col-sm-1">

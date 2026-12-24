@@ -21,6 +21,7 @@ import { useFormikContext } from 'formik';
 import { isTypeRelativeWithEnd } from 'views/typeGuards/timeRange';
 import { RELATIVE_ALL_TIME, DEFAULT_RELATIVE_FROM, DEFAULT_RELATIVE_TO } from 'views/Constants';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import {
   classifyToRange,
@@ -47,6 +48,7 @@ const StyledIcon = styled(Icon)`
 `;
 
 const TabRelativeTimeRange = ({ disabled = false, limitDuration = 0 }: Props) => {
+  const { t } = useTranslation();
   const {
     values: { timeRangeTabs },
     setFieldValue,
@@ -68,8 +70,8 @@ const TabRelativeTimeRange = ({ disabled = false, limitDuration = 0 }: Props) =>
             onUnsetRange={() => {
               setFieldValue('timeRangeTabs.relative.to', RELATIVE_CLASSIFIED_ALL_TIME_RANGE);
             }}
-            title="From:"
-            unsetRangeLabel="All Time"
+            title={t('From:')}
+            unsetRangeLabel={t('All Time')}
           />
           <StyledIcon name="arrow_right_alt" />
 
@@ -79,8 +81,8 @@ const TabRelativeTimeRange = ({ disabled = false, limitDuration = 0 }: Props) =>
             disabled={disableUntil}
             fieldName="to"
             limitDuration={limitDuration}
-            title="Until:"
-            unsetRangeLabel="Now"
+            title={t('Until:')}
+            unsetRangeLabel={t('Now')}
           />
         </>
       </RelativeWrapper>

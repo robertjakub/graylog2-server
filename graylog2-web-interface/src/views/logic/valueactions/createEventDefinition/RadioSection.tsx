@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Radio } from 'components/common';
 import { strategiesLabels } from 'views/logic/valueactions/createEventDefinition/Constants';
 import type { StrategyId } from 'views/logic/valueactions/createEventDefinition/types';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -34,11 +35,12 @@ type Props = {
 };
 
 const RadioSection = ({ strategy, onChange, strategyAvailabilities }: Props) => {
+  const { t } = useTranslation();
   const { description } = strategiesLabels[strategy];
 
   return (
     <>
-      <b>Strategy by:</b>
+      <b>{t('Strategy by:')}</b>
       <Container>
         {Object.entries(strategiesLabels).map(([curStrategy, { label }]) => {
           if (!strategyAvailabilities[curStrategy]) return null;
@@ -57,7 +59,7 @@ const RadioSection = ({ strategy, onChange, strategyAvailabilities }: Props) => 
         })}
       </Container>
       <p>
-        <b>Description: </b>
+        <b>{t('Description:')} </b>
         <i>{description}</i>
       </p>
     </>

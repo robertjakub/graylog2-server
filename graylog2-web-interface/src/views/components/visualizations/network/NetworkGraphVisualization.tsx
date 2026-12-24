@@ -26,6 +26,7 @@ import extractLeafPaths from 'views/components/visualizations/utils/extractLeafP
 import type { NodeCustomData } from 'views/components/visualizations/sankey/SankeyVisualization';
 import usePlotOnClickPopover from 'views/components/visualizations/hooks/usePlotOnClickPopover';
 import NetworkVisualizationConfig from 'views/logic/aggregationbuilder/visualizations/NetworkVisualizationConfig';
+import { translate } from 'i18n/translate';
 
 import buildGraph from './buildGraph';
 import edgeColorScale from './edgeColorScale';
@@ -393,7 +394,9 @@ const NetworkGraphVisualization = makeVisualization(({ config, data, height, wid
           onInitialized={initializeGraphDivRef}
         />
       ) : (
-        <EmptyState>No connections to display. Adjust your search or grouping to see results.</EmptyState>
+        <EmptyState>
+          {translate('No connections to display. Adjust your search or grouping to see results.')}
+        </EmptyState>
       )}
       {popover}
     </Container>

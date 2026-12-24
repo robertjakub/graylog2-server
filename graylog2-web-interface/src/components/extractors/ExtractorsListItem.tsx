@@ -24,6 +24,7 @@ import EntityListItem from 'components/common/EntityListItem';
 import ExtractorUtils from 'util/ExtractorUtils';
 import Routes from 'routing/Routes';
 import { EXTRACTORS_QUERY_KEY, deleteExtractor } from 'hooks/useExtractors';
+import { translate } from 'i18n/translate';
 
 type TimingMetricsProps = {
   timing: any;
@@ -31,25 +32,25 @@ type TimingMetricsProps = {
 
 const TimingMetrics = ({ timing }: TimingMetricsProps) => (
   <dl className="metric-def metric-timer">
-    <dt>95th percentile:</dt>
+    <dt>{translate('95th percentile:')}</dt>
     <dd>{numeral(timing['95th_percentile']).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>98th percentile:</dt>
+    <dt>{translate('98th percentile:')}</dt>
     <dd>{numeral(timing['98th_percentile']).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>99th percentile:</dt>
+    <dt>{translate('99th percentile:')}</dt>
     <dd>{numeral(timing['99th_percentile']).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>Standard deviation:</dt>
+    <dt>{translate('Standard deviation:')}</dt>
     <dd>{numeral(timing.std_dev).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>Mean:</dt>
+    <dt>{translate('Mean:')}</dt>
     <dd>{numeral(timing.mean).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>Minimum:</dt>
+    <dt>{translate('Minimum:')}</dt>
     <dd>{numeral(timing.min).format('0,0.[00]')}&#956;s</dd>
 
-    <dt>Maximum:</dt>
+    <dt>{translate('Maximum:')}</dt>
     <dd>{numeral(timing.max).format('0,0.[00]')}&#956;s</dd>
   </dl>
 );
@@ -116,22 +117,22 @@ const Metrics = ({ metrics }: MetricsProps) => {
       {conditionCounts}
       <Row>
         <Col md={6}>
-          <h4 style={{ display: 'inline' }}>Total time</h4>
+          <h4 style={{ display: 'inline' }}>{translate('Total time')}</h4>
           <br />
           {totalTime}
         </Col>
         <Col md={6}>
-          <h4 style={{ display: 'inline' }}>Condition time</h4>
+          <h4 style={{ display: 'inline' }}>{translate('Condition time')}</h4>
           <br />
           {conditionTime}
         </Col>
         <Col md={6}>
-          <h4 style={{ display: 'inline' }}>Execution time</h4>
+          <h4 style={{ display: 'inline' }}>{translate('Execution time')}</h4>
           <br />
           {executionTime}
         </Col>
         <Col md={6}>
-          <h4 style={{ display: 'inline' }}>Converter time</h4>
+          <h4 style={{ display: 'inline' }}>{translate('Converter time')}</h4>
           <br />
           {convertersTime}
         </Col>
@@ -161,8 +162,12 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
 
   const _formatExtractorSubtitle = () => (
     <span>
-      Trying to extract data from <em>{extractor.source_field}</em> into <em>{extractor.target_field}</em>,{' '}
-      {extractor.cursor_strategy === 'cut' && 'not'} leaving the original intact.
+      {translate(
+        extractor.cursor_strategy === 'cut'
+          ? 'Trying to extract data from {source} into {target}, not leaving the original intact.'
+          : 'Trying to extract data from {source} into {target}, leaving the original intact.',
+        { source: <em>{extractor.source_field}</em>, target: <em>{extractor.target_field}</em> },
+      )}
     </span>
   );
 
@@ -173,12 +178,16 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
 
     return (
       <div className="configuration-section">
-        <h4>Condition</h4>
+        <h4>{translate('Condition')}</h4>
         <ul>
           <li>
-            Will only attempt to run if the message{' '}
-            {extractor.condition_type === 'string' ? 'includes the string' : 'matches the regular expression'}{' '}
-            <em>{extractor.condition_value}</em>
+            {translate('Will only attempt to run if the message {condition} {value}.', {
+              condition:
+                extractor.condition_type === 'string'
+                  ? translate('includes the string')
+                  : translate('matches the regular expression'),
+              value: <em>{extractor.condition_value}</em>,
+            })}
           </li>
         </ul>
       </div>
@@ -192,7 +201,7 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
     <LinkContainer
       key={`edit-extractor-${extractor.id}`}
       to={Routes.edit_input_extractor(nodeId, inputId, extractor.id)}>
-      <Button>Edit</Button>
+      <Button>{translate('Edit')}</Button>
     </LinkContainer>,
     <Button key="delete-extractor-" bsStyle="danger" onClick={_deleteExtractor}>
       Delete
@@ -213,12 +222,12 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
     let formattedOptions: React.ReactElement | Array<React.ReactElement> = _formatOptions(extractorConfig);
 
     if ((formattedOptions as Array<React.ReactElement>).length === 0) {
-      formattedOptions = <li>No configuration options</li>;
+      formattedOptions = <li>{translate('No configuration options')}</li>;
     }
 
     return (
       <div className="configuration-section">
-        <h4>Configuration</h4>
+        <h4>{translate('Configuration')}</h4>
         <ul>{formattedOptions}</ul>
       </div>
     );
@@ -243,7 +252,7 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
 
     return (
       <div className="configuration-section">
-        <h4>Converters</h4>
+        <h4>{translate('Converters')}</h4>
         <ul>{formattedConverters}</ul>
       </div>
     );
@@ -260,7 +269,7 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
       </Col>
       <Col md={4}>
         <div className="graylog-input-metrics">
-          <h3>Metrics</h3>
+          <h3>{translate('Metrics')}</h3>
           <Metrics metrics={extractor.metrics} />
         </div>
       </Col>

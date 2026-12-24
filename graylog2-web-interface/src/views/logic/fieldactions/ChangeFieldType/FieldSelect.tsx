@@ -22,6 +22,7 @@ import { Input } from 'components/bootstrap';
 import { Select } from 'components/common';
 import useIndexSetFieldTypesAll from 'views/logic/fieldactions/ChangeFieldType/hooks/useIndexSetFieldTypesAll';
 import type { FormValues } from 'views/logic/fieldactions/ChangeFieldType/ChangeFieldTypeModal';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledLabel = styled.h5`
   font-weight: bold;
@@ -39,6 +40,7 @@ type Props = {
 };
 
 const FieldSelect = ({ indexSetId, field, name }: Props) => {
+  const { t } = useTranslation();
   const { setFieldValue } = useFormikContext<FormValues>();
 
   const {
@@ -56,7 +58,7 @@ const FieldSelect = ({ indexSetId, field, name }: Props) => {
 
   return (
     <>
-      <StyledLabel>Select Field</StyledLabel>
+      <StyledLabel>{t('Select Field')}</StyledLabel>
       <Input id={name}>
         <StyledSelect
           inputId={name}
@@ -64,9 +66,9 @@ const FieldSelect = ({ indexSetId, field, name }: Props) => {
           options={options}
           value={field}
           onChange={_onFieldChange}
-          placeholder="Select or type the field"
+          placeholder={t('Select or type the field')}
           disabled={isLoading}
-          aria-label="Select Field"
+          aria-label={t('Select Field')}
           required
           allowCreate
         />

@@ -27,6 +27,7 @@ import DocsHelper from 'util/DocsHelper';
 import QueryValidationErrors from 'views/components/searchbar/queryvalidation/QueryValidationErrors';
 import FormWarningsContext from 'contexts/FormWarningsContext';
 import type { QueryValidationState, ValidationExplanations } from 'views/components/searchbar/queryvalidation/types';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   margin-left: 5px;
@@ -193,6 +194,7 @@ type Props = {
 };
 
 const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExplanations = [] }: Props) => {
+  const { t } = useTranslation();
   const [shakingPopover, shake] = useShakeTemporarily();
   const [showExplanation, toggleShow] = useTriggerIfErrorsPersist(shake);
 
@@ -234,7 +236,7 @@ const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExpla
           ) : (
             <DocumentationLink
               page={DocsHelper.PAGES.SEARCH_QUERY_LANGUAGE}
-              title="Search query syntax documentation"
+              title={t('Search query syntax documentation')}
               text={<Icon name="lightbulb_circle" />}
             />
           )}
@@ -254,7 +256,7 @@ const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExpla
                 {errorType && (
                   <DocumentationLink
                     page={DocsHelper.PAGES.SEARCH_QUERY_ERRORS}
-                    title="Query error documentation"
+                    title={t('Query error documentation')}
                     text={<DocumentationIcon name="lightbulb_circle" />}
                   />
                 )}

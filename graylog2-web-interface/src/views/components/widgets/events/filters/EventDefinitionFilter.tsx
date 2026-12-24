@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Select, Spinner } from 'components/common';
 import useEventDefinitions from 'components/event-definitions/hooks/useEventDefinitions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   value: string | undefined;
@@ -26,6 +27,7 @@ type Props = {
 };
 
 const EventDefinitionFilter = ({ value, onSelect, selectedValues }: Props) => {
+  const { t } = useTranslation();
   const { data: eventDefinitions, isInitialLoading: isLoadingEventDefinitions } = useEventDefinitions({
     query: '',
     page: 1,
@@ -45,7 +47,7 @@ const EventDefinitionFilter = ({ value, onSelect, selectedValues }: Props) => {
 
   return (
     <Select
-      placeholder="Select event definition"
+      placeholder={t('Select event definition')}
       clearable={false}
       menuIsOpen
       options={eventDefinitionOptions}

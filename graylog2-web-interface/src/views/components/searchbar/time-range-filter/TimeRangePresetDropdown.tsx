@@ -28,9 +28,11 @@ import type { TimeRange } from 'views/logic/queries/Query';
 import { testNaturalDate } from 'api/tools';
 import type { SearchesConfig } from 'components/search/SearchConfig';
 import { isTypeRelativeWithEnd } from 'views/typeGuards/timeRange';
+import useTranslation from 'i18n/useTranslation';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { BsSize } from 'components/bootstrap/types';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 type PresetOption = {
   eventKey?: TimeRange;
@@ -141,6 +143,7 @@ const TimeRangePresetDropdown = ({
   header = undefined,
 }: Props) => {
   const sendTelemetry = useSendTelemetry('search-bar');
+  const { t } = useTranslation();
   const { formatTime } = useUserDateTime();
   const { options, setOptions: setDropdownOptions } = usePresetOptions(disabled, limitDuration);
 
@@ -173,9 +176,9 @@ const TimeRangePresetDropdown = ({
 
   return (
     <DropdownButton
-      title={displayTitle && 'Load Preset'}
+      title={displayTitle && t('Load Preset')}
       id="relative-timerange-selector"
-      aria-label="Open time range preset select"
+      aria-label={t('Open time range preset select')}
       bsSize={bsSize}
       className={className}
       onToggle={onToggle}
@@ -184,18 +187,18 @@ const TimeRangePresetDropdown = ({
       {options ? (
         options.map(({ eventKey, key, disabled: isDisabled, label }) => (
           <MenuItem key={key} disabled={isDisabled} onClick={() => _onChange(eventKey)}>
-            {label}
+            {t(label)}
           </MenuItem>
         ))
       ) : (
         <MenuItem eventKey="loading" key="loading" disabled>
-          Loading...
+          {t('Loading...')}
         </MenuItem>
       )}
       <IfPermitted permissions="clusterconfigentry:edit">
         <MenuItem divider />
         <AdminMenuItem href={Routes.SYSTEM.CONFIGURATIONS} target="_blank">
-          Configure presets <ExternalIcon name="open_in_new" />
+          {translate('Configure presets')} <ExternalIcon name="open_in_new" />
         </AdminMenuItem>
       </IfPermitted>
     </DropdownButton>

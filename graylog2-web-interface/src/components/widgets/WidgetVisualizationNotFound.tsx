@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Alert } from 'components/bootstrap';
 import useReportRenderComplete from 'views/components/widgets/useReportRenderComplete';
+import { translate } from 'i18n/translate';
 
 type Props = {
   widgetClassName: string;
@@ -28,8 +29,8 @@ const WidgetVisualizationNotFound = ({ widgetClassName }: Props) => {
 
   return (
     <Alert bsStyle="danger">
-      Widget Visualization (<i>{widgetClassName}</i>) not found. It looks like the plugin supplying this widget is not
-      loaded.
+      {translate('Widget Visualization (')}
+      <i>{widgetClassName}</i>) {translate('not found. It looks like the plugin supplying this widget is not loaded.')}
     </Alert>
   );
 };

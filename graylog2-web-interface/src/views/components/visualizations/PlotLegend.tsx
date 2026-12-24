@@ -36,6 +36,7 @@ import { splitCompositeKey } from 'views/logic/compositeKey';
 import useMapKeys from 'views/components/visualizations/useMapKeys';
 import { useIsInteractiveMode } from 'views/components/contexts/InteractiveContext';
 import WidgetRenderingContext from 'views/components/widgets/WidgetRenderingContext';
+import { translate } from 'i18n/translate';
 
 const FixedContainer = styled.div<{ $height: number; $width: number }>`
   display: grid;
@@ -88,7 +89,9 @@ type Props = {
 };
 
 const defaultLabelMapper = (data: Array<Pick<ChartDefinition, 'name' | 'originalName'>>) =>
-  data.map(({ name, originalName }) => originalName ?? name);
+  // translate() falls back to the message id when a key is missing, so arbitrary
+  // group-by values pass through untouched while known labels (e.g. "Alerts") localize.
+  data.map(({ name, originalName }) => translate(originalName ?? name));
 
 const stringLenSort = (s1: string, s2: string) => {
   if (s1.length < s2.length) {

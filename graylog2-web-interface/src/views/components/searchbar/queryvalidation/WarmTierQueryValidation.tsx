@@ -20,12 +20,14 @@ import type { QueryValidationState } from 'views/components/searchbar/queryvalid
 import { indicesInWarmTier, isSearchingWarmTier } from 'views/components/searchbar/queryvalidation/warmTierValidation';
 import { Explanation } from 'views/components/searchbar/queryvalidation/QueryValidation';
 import WarmTierErrorMessage from 'views/components/searchbar/queryvalidation/WarmTierErrorMessage';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   validationState: QueryValidationState;
 };
 
 const WarmTierQueryValidation = ({ validationState }: Props) => {
+  const { t } = useTranslation();
   const warmTierIndices = indicesInWarmTier(validationState);
 
   if (!isSearchingWarmTier(warmTierIndices)) return null;
@@ -33,7 +35,7 @@ const WarmTierQueryValidation = ({ validationState }: Props) => {
   return (
     <Explanation>
       <span>
-        <b>Warm Tier Search</b>: <WarmTierErrorMessage warmTierIndices={warmTierIndices} />
+        <b>{t('Warm Tier Search')}</b>: <WarmTierErrorMessage warmTierIndices={warmTierIndices} />
       </span>
     </Explanation>
   );

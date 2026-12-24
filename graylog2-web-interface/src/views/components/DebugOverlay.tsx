@@ -19,6 +19,7 @@ import React from 'react';
 import { Modal, Button } from 'components/bootstrap';
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
 import useViewsSelector from 'views/stores/useViewsSelector';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onClose: () => void;
@@ -26,12 +27,13 @@ type Props = {
 };
 
 const DebugOverlay = ({ show, onClose }: Props) => {
+  const { t } = useTranslation();
   const fullState = useViewsSelector((state) => state);
 
   return (
     <BootstrapModalWrapper showModal={show} onHide={onClose}>
       <Modal.Header>
-        <Modal.Title>Debug information</Modal.Title>
+        <Modal.Title>{t('Debug information')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <textarea disabled style={{ height: '80vh', width: '100%' }} value={JSON.stringify(fullState, null, 2)} />

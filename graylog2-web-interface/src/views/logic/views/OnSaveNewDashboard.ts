@@ -23,6 +23,7 @@ import type { ViewsDispatch } from 'views/stores/useViewsDispatch';
 import { setIsDirty, setIsNew } from 'views/logic/slices/viewSlice';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { createView } from 'views/api/views';
+import { translate } from 'i18n/translate';
 
 import type View from './View';
 
@@ -43,8 +44,11 @@ export default (
       });
 
       loadDashboardWithSearch(history, savedView.id, search);
-      UserNotification.success(`Saving view "${view.title}" was successful!`, 'Success!');
+      UserNotification.success(
+        translate('Saving view "{title}" was successful!', { title: view.title }),
+        translate('Success!'),
+      );
     } catch (error) {
-      UserNotification.error(`Saving view failed: ${error}`, 'Error!');
+      UserNotification.error(translate('Saving view failed: {error}', { error: error }), translate('Error!'));
     }
   };

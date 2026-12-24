@@ -42,7 +42,7 @@ describe('useXAxisTicksAndType', () => {
     });
   });
 
-  it('uses a date axis for timelines', () => {
+  it('uses a date axis with a localized tick even for a single-bucket timeline', () => {
     const chartData = [
       { type: 'bar', name: 'count()', originalName: 'count()', x: ['2026-11-27T09:00:00.000Z'], y: [5] },
     ];
@@ -50,6 +50,39 @@ describe('useXAxisTicksAndType', () => {
       useXAxisTicksAndType(configFor(Pivot.create(['timestamp'], 'time')), chartData),
     );
 
-    expect(result.current).toEqual({ type: 'date' });
+    // A bare { type: 'date' } would leave Plotly's English-only auto-formatting in
+    // charge; even one value gets a tick computed with moment.
+    expect(result.current).toEqual({
+      type: 'date',
+      tickvals: ['2026-11-27T09:00:00.000Z'],
+      ticktext: ['Nov 27, 2026 9:00 AM'],
+    });
+  });
+
+  it('localises ticks when the x values are epoch milliseconds, as ES pivot keys arrive', () => {
+    // The backend sends date_histogram keys as epoch milliseconds (JSON numbers),
+    // so chart x values can be numeric strings like "1798058700000". moment cannot
+    // parse that form as a string, which used to empty the ticks and fall back to
+    // Plotly's English auto-formatting.
+    const chartData = [
+      {
+        type: 'bar',
+        name: 'count()',
+        originalName: 'count()',
+        x: ['1798058700000', '1798058760000', '1798058820000'],
+        y: [1, 2, 1],
+      },
+    ];
+    const { result } = renderHook(() =>
+      useXAxisTicksAndType(configFor(Pivot.create(['timestamp'], 'time')), chartData),
+    );
+
+    const { tickvals } = result.current as { tickvals: Array<string>; ticktext: Array<string> };
+
+    expect(result.current.type).toBe('date');
+    // The epoch strings parsed to real times -- empty tickvals would mean moment
+    // choked and Plotly fell back to its English auto-formatting.
+    expect(tickvals).toContain('2026-12-23T20:45:00.000Z');
+    expect(tickvals.length).toBeGreaterThanOrEqual(3);
   });
 });

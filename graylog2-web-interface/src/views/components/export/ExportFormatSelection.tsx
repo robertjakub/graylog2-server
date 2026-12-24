@@ -21,8 +21,10 @@ import sortBy from 'lodash/sortBy';
 import usePluginEntities from 'hooks/usePluginEntities';
 import Select from 'components/common/Select';
 import { defaultCompare } from 'logic/DefaultCompare';
+import useTranslation from 'i18n/useTranslation';
 
 const ExportFormatSelection = () => {
+  const { t } = useTranslation();
   const exportFormats = usePluginEntities('views.export.formats');
 
   const exportFormatOptions = sortBy(
@@ -39,7 +41,7 @@ const ExportFormatSelection = () => {
     <Field name="format">
       {({ field: { name, value, onChange } }) => (
         <>
-          <label htmlFor={name}>Output Format</label>
+          <label htmlFor={name}>{t('Output Format')}</label>
           <Select
             name={name}
             value={value}

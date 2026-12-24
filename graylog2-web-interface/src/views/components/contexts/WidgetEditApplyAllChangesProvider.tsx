@@ -19,6 +19,7 @@ import { useContext, useRef, useCallback, useMemo } from 'react';
 
 import type Widget from 'views/logic/widgets/Widget';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 import DisableSubmissionStateContext from 'views/components/contexts/DisableSubmissionStateContext';
 import type WidgetConfig from 'views/logic/widgets/WidgetConfig';
 
@@ -72,7 +73,7 @@ const useApplyAllWidgetChanges = (
 
     return onSubmit(newWidget, hasChanges)
       .catch((error) => {
-        UserNotification.error(`Applying widget changes failed with status: ${error}`);
+        UserNotification.error(translate('Applying widget changes failed with status: {error}', { error }));
 
         return error;
       })

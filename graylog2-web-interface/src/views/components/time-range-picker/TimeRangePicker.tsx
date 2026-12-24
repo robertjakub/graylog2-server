@@ -29,6 +29,7 @@ import { isTimeRange, isTypeRelative } from 'views/typeGuards/timeRange';
 import { normalizeFromPickerForSearchBar } from 'views/logic/queries/NormalizeTimeRange';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import type { SupportedTimeRangeType, TimeRangePickerFormValues } from './types';
 import { classifyRelativeTimeRange } from './RelativeTimeRangeClassifiedHelper';
@@ -101,6 +102,7 @@ const TimeRangePicker = ({
   limitDuration,
   withinPortal = true,
 }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry('search-bar');
   const validateTimeRange = useTimeRangeValidation(limitDuration);
 
@@ -137,11 +139,15 @@ const TimeRangePicker = ({
 
   const title = (
     <PopoverTitle>
-      <span>Search Time Range</span>
+      <span>{t('Search Time Range')}</span>
       {limitDuration > 0 && (
         <LimitLabel>
           <Icon name="warning" />
-          <span>Admin has limited the search time range to {moment.duration(limitDuration, 'seconds').humanize()}</span>
+          <span>
+            {t('Admin has limited the search time range to {limit}', {
+              limit: moment.duration(limitDuration, 'seconds').humanize(),
+            })}
+          </span>
         </LimitLabel>
       )}
     </PopoverTitle>
@@ -189,13 +195,13 @@ const TimeRangePicker = ({
                     leftCol={
                       noOverride && (
                         <Button bsStyle="link" onClick={handleNoOverride}>
-                          No Override
+                          {t('No Override')}
                         </Button>
                       )
                     }
                     onCancel={handleCancel}
                     disabledSubmit={!isValid || isValidating}
-                    submitButtonText="Update time range"
+                    submitButtonText={t('Update time range')}
                   />
                 </TimeRangePickerFormContent>
               </NestedForm>

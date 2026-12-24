@@ -35,6 +35,7 @@ import SortConfiguration from 'views/components/widgets/overview-configuration/S
 import usePluginEntities from 'hooks/usePluginEntities';
 import FiltersConfiguration from 'views/components/widgets/overview-configuration/filters/FiltersConfiguration';
 import useEventAttributes from 'views/components/widgets/events/hooks/useEventAttributes';
+import useTranslation from 'i18n/useTranslation';
 
 import { SORT_DIRECTION_OPTIONS } from './Constants';
 
@@ -103,6 +104,7 @@ const SubmitOnChange = () => {
 };
 
 const EventsWidgetEdit = ({ children, onCancel, config, onChange }: EditWidgetComponentProps<EventsWidgetConfig>) => {
+  const { t } = useTranslation();
   const filterComponents = usePluginEntities('views.components.widgets.events.filterComponents');
   const eventAttributes = useEventAttributes();
 
@@ -165,11 +167,11 @@ const EventsWidgetEdit = ({ children, onCancel, config, onChange }: EditWidgetCo
               <FullHeightCol md={4} lg={3}>
                 <Container>
                   <StickyBottomActions actions={<SaveOrCancelButtons onCancel={onCancel} />} alignActionsAtBottom>
-                    <DescriptionBox description="Visualization">
+                    <DescriptionBox description={t('Visualization')}>
                       <WidgetModeConfiguration name="mode" onChange={onChangeType} options={WIDGET_MODE_OPTIONS} />
                     </DescriptionBox>
                     {values.mode === LIST_MODE && (
-                      <DescriptionBox description="Columns">
+                      <DescriptionBox description={t('Columns')}>
                         <ColumnsConfiguration
                           columns={columns}
                           createSelectPlaceholder="Select a new column"
@@ -178,7 +180,7 @@ const EventsWidgetEdit = ({ children, onCancel, config, onChange }: EditWidgetCo
                         />
                       </DescriptionBox>
                     )}
-                    <DescriptionBox description="Filter">
+                    <DescriptionBox description={t('Filter')}>
                       <FiltersConfiguration
                         columnTitle={columnTitle}
                         name="filters"
@@ -187,7 +189,7 @@ const EventsWidgetEdit = ({ children, onCancel, config, onChange }: EditWidgetCo
                     </DescriptionBox>
 
                     {values.mode === LIST_MODE && (
-                      <DescriptionBox description="Sorting">
+                      <DescriptionBox description={t('Sorting')}>
                         <SortConfiguration
                           columns={sortableColumns}
                           name="sort"

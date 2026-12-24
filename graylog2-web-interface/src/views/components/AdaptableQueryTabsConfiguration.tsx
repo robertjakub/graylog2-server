@@ -33,6 +33,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import ConfirmDeletingDashboardPage from 'views/logic/views/ConfirmDeletingDashboardPage';
 import useWidgetIds from 'views/components/useWidgetIds';
+import useTranslation from 'i18n/useTranslation';
 
 type PageListItem = {
   id: string;
@@ -79,6 +80,7 @@ type Props = {
 };
 
 const AdaptableQueryTabsConfiguration = ({ show, setShow, queriesList, activeQueryId, dashboardId }: Props) => {
+  const { t } = useTranslation();
   const { setDashboardPage } = useContext(DashboardPageContext);
   const widgetIds = useWidgetIds();
   const [nextQueriesList, setNextQueriesList] = useState<Immutable.OrderedSet<PageListItem>>(queriesList);
@@ -175,14 +177,16 @@ const AdaptableQueryTabsConfiguration = ({ show, setShow, queriesList, activeQue
   return (
     <BootstrapModalConfirm
       showModal={show}
-      title="Update Dashboard Pages Configuration"
+      title={t('Update Dashboard Pages Configuration')}
       onConfirm={onConfirmPagesConfiguration}
       onCancel={onPagesConfigurationModalClose}
-      confirmButtonText="Update configuration">
+      confirmButtonText={t('Update configuration')}>
       <>
-        <h3>Order</h3>
+        <h3>{t('Order')}</h3>
         <p>
-          Use drag and drop to change the order of the dashboard pages. Double-click on a dashboard title to change it.
+          {t(
+            'Use drag and drop to change the order of the dashboard pages. Double-click on a dashboard title to change it.',
+          )}
         </p>
         <SortableList<PageListItem>
           items={nextQueriesList.toArray()}

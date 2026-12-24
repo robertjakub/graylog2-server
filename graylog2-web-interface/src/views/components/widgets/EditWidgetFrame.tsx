@@ -24,6 +24,7 @@ import QueryEditModeContext from 'views/components/contexts/QueryEditModeContext
 import SaveOrCancelButtons from 'views/components/widgets/SaveOrCancelButtons';
 import WidgetEditApplyAllChangesProvider from 'views/components/contexts/WidgetEditApplyAllChangesProvider';
 import type Widget from 'views/logic/widgets/Widget';
+import useTranslation from 'i18n/useTranslation';
 
 import WidgetQueryControls from '../WidgetQueryControls';
 import WidgetOverrideElements from '../WidgetOverrideElements';
@@ -64,10 +65,11 @@ const EditWidgetFrame = ({
   showQueryControls = true,
   containerComponent: ContainerComponent = WidgetOverrideElements,
 }: Props) => {
+  const { t } = useTranslation();
   const widget = useContext(WidgetContext);
 
   if (!widget) {
-    return <Spinner text="Loading widget ..." />;
+    return <Spinner text={t('Loading widget ...')} />;
   }
 
   return (

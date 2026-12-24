@@ -22,6 +22,7 @@ import type { ValueGroupItem, ValueGroups, FieldData } from 'views/components/vi
 import ValueRenderer from 'views/components/visualizations/OnClickPopover/ValueRenderer';
 import { humanSeparator, multipleValuesActionsSupportedVisualizations } from 'views/Constants';
 import type AggregationWidgetConfig from 'views/logic/aggregationbuilder/AggregationWidgetConfig';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = ValueGroups & {
   setFieldData: (data: FieldData) => void;
@@ -107,6 +108,7 @@ const GroupingActions = ({
 };
 
 const OnClickPopoverValueGroups = ({ metricValue, rowPivotValues, columnPivotValues, setFieldData, config }: Props) => {
+  const { t } = useTranslation();
   const showMultipleAction =
     (rowPivotValues.length ?? 0) + (columnPivotValues.length ?? 0) > 1 &&
     multipleValuesActionsSupportedVisualizations.includes(config.visualization);
@@ -115,11 +117,11 @@ const OnClickPopoverValueGroups = ({ metricValue, rowPivotValues, columnPivotVal
     <StyledListGroup>
       {metricValue && (
         <>
-          <Label>Metric</Label>
+          <Label>{t('Metric')}</Label>
           <Group group={[metricValue]} keyPrefix="metricValue" setFieldData={setFieldData} />
         </>
       )}
-      {!!(showMultipleAction || rowPivotValues?.length || columnPivotValues?.length) && <Label>Groupings</Label>}
+      {!!(showMultipleAction || rowPivotValues?.length || columnPivotValues?.length) && <Label>{t('Groupings')}</Label>}
       {showMultipleAction && (
         <GroupingActions
           columnPivotValues={columnPivotValues}

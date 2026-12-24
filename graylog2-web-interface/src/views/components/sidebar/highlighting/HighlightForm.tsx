@@ -41,6 +41,7 @@ import { GradientColor, StaticColor } from 'views/logic/views/formatting/highlig
 import { ModalSubmit } from 'components/common';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onClose: () => void;
@@ -105,6 +106,7 @@ const colorFromObject = (color: StaticColorObject | GradientColorObject) => {
 };
 
 const HighlightForm = ({ onClose, rule = undefined, onSubmit: onSubmitProp }: Props) => {
+  const { t } = useTranslation();
   const fieldTypes = useContext(FieldTypesContext);
   const sendTelemetry = useSendTelemetry();
   const fields = fieldTypes?.all ? fieldTypes.all : Immutable.List<FieldTypeMapping>();
@@ -156,27 +158,27 @@ const HighlightForm = ({ onClose, rule = undefined, onSubmit: onSubmitProp }: Pr
               <Modal.Body>
                 <Field name="field" validate={_isRequired('Field')}>
                   {({ field: { name, value, onChange }, meta }) => (
-                    <Input id="field_type_controls" error={meta?.error} label="Field">
+                    <Input id="field_type_controls" error={meta?.error} label={t('Field')}>
                       <Select
                         inputId="field-select"
                         onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                         options={fieldOptions}
                         allowCreate
                         value={value}
-                        placeholder="Select or type field name"
+                        placeholder={t('Select or type field name')}
                       />
                     </Input>
                   )}
                 </Field>
                 <Field name="condition" validate={_isRequired('Condition')}>
                   {({ field: { name, value, onChange }, meta }) => (
-                    <Input id="condition-controls" error={meta?.error} label="Condition">
+                    <Input id="condition-controls" error={meta?.error} label={t('Condition')}>
                       <Select
                         inputId="condition-select"
                         onChange={(newValue) => onChange({ target: { name, value: newValue } })}
                         options={isNumeric ? numberConditionOptions : otherConditionOptions}
                         value={value}
-                        placeholder="Choose a condition"
+                        placeholder={t('Choose a condition')}
                       />
                     </Input>
                   )}
@@ -189,7 +191,7 @@ const HighlightForm = ({ onClose, rule = undefined, onSubmit: onSubmitProp }: Pr
                       error={meta?.error}
                       onChange={onChange}
                       value={value ?? ''}
-                      label="Value"
+                      label={t('Value')}
                     />
                   )}
                 </Field>

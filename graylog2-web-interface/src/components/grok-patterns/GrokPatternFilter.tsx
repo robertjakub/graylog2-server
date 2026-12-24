@@ -18,6 +18,7 @@ import React from 'react';
 import isEqual from 'lodash/isEqual';
 
 import { ListGroup, ListGroupItem, Button, Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import GrokPatternFilterStyle from './GrokPatternFilter.css';
 
@@ -165,7 +166,7 @@ class GrokPatternFilter extends React.Component<
         <Input
           type="text"
           id="pattern-selector"
-          label="Filter pattern"
+          label={translate('Filter pattern')}
           onChange={this._onPatternFilterChange}
           autoComplete="off"
           formGroupClassName={GrokPatternFilterStyle.filterFormGroup}

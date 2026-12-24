@@ -21,6 +21,7 @@ import Button from 'components/bootstrap/Button';
 import { Icon } from 'components/common';
 import useHasUndeclaredParameters from 'views/logic/parameters/useHasUndeclaredParameters';
 import useHotkey from 'hooks/useHotkey';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onClick: () => void;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const SaveAsDashboardButton = ({ onClick, openSaveAsModal }: Props) => {
+  const { t } = useTranslation();
   const hasUndeclaredParameters = useHasUndeclaredParameters();
 
   useHotkey({
@@ -38,8 +40,8 @@ const SaveAsDashboardButton = ({ onClick, openSaveAsModal }: Props) => {
   });
 
   return (
-    <Button onClick={onClick} disabled={hasUndeclaredParameters} title="Save as new dashboard">
-      <Icon name="content_copy" /> Save as
+    <Button onClick={onClick} disabled={hasUndeclaredParameters} title={t('Save as new dashboard')}>
+      <Icon name="content_copy" /> {t('Save as')}
     </Button>
   );
 };

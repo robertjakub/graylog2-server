@@ -20,6 +20,7 @@ import { Field, useFormikContext } from 'formik';
 import Select from 'components/common/Select';
 import { Input } from 'components/bootstrap';
 import { formatSeriesFunction } from 'views/logic/aggregationbuilder/Series';
+import useTranslation from 'i18n/useTranslation';
 
 import type { GroupByFormValues, MetricFormValues, WidgetConfigFormValues } from '../WidgetConfigForm';
 
@@ -56,6 +57,7 @@ type Option = {
 };
 
 const Sort = React.memo(({ index }: Props) => {
+  const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext<WidgetConfigFormValues>();
   const { metrics = [], groupBy: { groupings = [] } = {} } = values;
   const otherSorts = values?.sort?.filter((_, idx) => index !== idx) ?? [];
@@ -98,7 +100,12 @@ const Sort = React.memo(({ index }: Props) => {
     <div data-testid={`sort-element-${index}`}>
       <Field name={`sort.${index}.field`}>
         {({ field: { name, onChange }, meta: { error } }) => (
-          <Input id="field-select" label="Field" error={error} labelClassName="col-sm-3" wrapperClassName="col-sm-9">
+          <Input
+            id="field-select"
+            label={t('Field')}
+            error={error}
+            labelClassName="col-sm-3"
+            wrapperClassName="col-sm-9">
             <Select
               options={invalidSort ? [{ label: currentSort.field, value: 0 }] : numberIndexedOptions}
               disabled={invalidSort}
@@ -106,8 +113,8 @@ const Sort = React.memo(({ index }: Props) => {
               clearable={false}
               name={name}
               value={invalidSort ? 0 : selectedOption}
-              placeholder="Specify field/metric to be sorted on"
-              aria-label="Select field for sorting"
+              placeholder={t('Specify field/metric to be sorted on')}
+              aria-label={t('Select field for sorting')}
               size="small"
               onChange={(newValue: Option['value']) => {
                 const option = options[newValue];
@@ -123,7 +130,7 @@ const Sort = React.memo(({ index }: Props) => {
         {({ field: { name, value, onChange }, meta: { error } }) => (
           <Input
             id="direction-select"
-            label="Direction"
+            label={t('Direction')}
             error={error}
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9">
@@ -132,7 +139,7 @@ const Sort = React.memo(({ index }: Props) => {
               disabled={invalidSort}
               clearable={false}
               name={name}
-              aria-label="Select direction for sorting"
+              aria-label={t('Select direction for sorting')}
               value={value}
               size="small"
               onChange={(newValue) => {

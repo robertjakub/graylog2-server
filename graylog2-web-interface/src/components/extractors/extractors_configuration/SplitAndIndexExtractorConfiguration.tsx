@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import ExtractorUtils from 'util/ExtractorUtils';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testSplitAndIndex } from 'api/tools';
+import useTranslation from 'i18n/useTranslation';
 
 const DEFAULT_CONFIGURATION = { index: 1 };
 
@@ -43,6 +44,7 @@ const SplitAndIndexExtractorConfiguration = ({
   onChange,
   onExtractorPreviewLoad,
 }: Props) => {
+  const { t } = useTranslation();
   const [configuration, setConfiguration] = useState(_getEffectiveConfiguration(initialConfiguration));
   useEffect(() => {
     setConfiguration(_getEffectiveConfiguration(initialConfiguration));
@@ -66,7 +68,7 @@ const SplitAndIndexExtractorConfiguration = ({
     promise.then((result) => {
       if (!result.successful) {
         UserNotification.warning(
-          'We were not able to run the split and index extraction. Please check your parameters.',
+          t('We were not able to run the split and index extraction. Please check your parameters.'),
         );
 
         return;
@@ -78,19 +80,26 @@ const SplitAndIndexExtractorConfiguration = ({
     });
 
     promise.finally(() => setTrying(false));
-  }, [configuration.index, configuration.split_by, exampleMessage, onExtractorPreviewLoad]);
+  }, [configuration.index, configuration.split_by, exampleMessage, onExtractorPreviewLoad, t]);
 
   const splitByHelpMessage = (
     <span>
-      What character to split on. <strong>Example:</strong> A whitespace character will split <em>foo bar baz</em> to{' '}
-      <em>[foo,bar,baz]</em>.
+      {t('What character to split on.')} <strong>{t('Example:')}</strong>{' '}
+      {t('A whitespace character will split {input} to {output}.', {
+        input: <em>foo bar baz</em>,
+        output: <em>[foo,bar,baz]</em>,
+      })}
     </span>
   );
 
   const indexHelpMessage = (
     <span>
-      What part of the split string to you want to use? <strong>Example:</strong> <em>2</em> selects <em>bar</em> from{' '}
-      <em>foo bar baz</em> when split by whitespace.
+      {t('What part of the split string to you want to use?')} <strong>{t('Example:')}</strong>{' '}
+      {t('{index} selects {part} from {input} when split by whitespace.', {
+        index: <em>2</em>,
+        part: <em>bar</em>,
+        input: <em>foo bar baz</em>,
+      })}
     </span>
   );
 
@@ -106,7 +115,7 @@ const SplitAndIndexExtractorConfiguration = ({
       <Input
         type="text"
         id="split_by"
-        label="Split by"
+        label={t('Split by')}
         labelClassName="col-md-2"
         wrapperClassName="col-md-10"
         defaultValue={configuration.split_by}
@@ -118,7 +127,7 @@ const SplitAndIndexExtractorConfiguration = ({
       <Input
         type="number"
         id="index"
-        label="Target index"
+        label={t('Target index')}
         labelClassName="col-md-2"
         wrapperClassName="col-md-10"
         defaultValue={configuration.index}

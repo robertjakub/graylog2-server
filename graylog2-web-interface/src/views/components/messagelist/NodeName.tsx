@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { Icon, Link, Spinner } from 'components/common';
 import useClusterNodes from 'hooks/useClusterNodes';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 
 type NodeId = string;
 
@@ -47,6 +48,7 @@ type Props = {
 };
 
 const NodeName = ({ nodeId }: Props) => {
+  const { t } = useTranslation();
   const { nodes, isError } = useClusterNodes();
   const node = nodes?.[nodeId];
 
@@ -55,7 +57,7 @@ const NodeName = ({ nodeId }: Props) => {
   }
 
   if (!node) {
-    return <BreakWord>stopped node</BreakWord>;
+    return <BreakWord>{t('stopped node')}</BreakWord>;
   }
 
   if (AppConfig.isCloud()) {

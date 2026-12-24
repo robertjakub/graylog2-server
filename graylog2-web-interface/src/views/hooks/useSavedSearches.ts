@@ -22,6 +22,7 @@ import View from 'views/logic/views/View';
 import type { SearchParams, Attribute } from 'stores/PaginationTypes';
 import { defaultOnError } from 'util/conditional/onError';
 import FiltersForQueryParams from 'components/common/EntityFilters/FiltersForQueryParams';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -66,8 +67,8 @@ const useSavedSearches = (
     queryFn: () =>
       defaultOnError(
         fetchSavedSearches(searchParams),
-        'Loading saved searches failed with status',
-        'Could not load saved searches',
+        translate('Loading saved searches failed with status'),
+        translate('Could not load saved searches'),
       ),
     placeholderData: keepPreviousData,
     enabled,

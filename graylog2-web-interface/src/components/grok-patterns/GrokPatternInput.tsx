@@ -17,6 +17,7 @@
 import React, { useRef } from 'react';
 
 import { Row, Col, Input } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import GrokPatternFilter from './GrokPatternFilter';
 
@@ -33,6 +34,7 @@ const GrokPatternInput = ({
   onPatternChange = () => {},
   className = '',
 }: GrokPatternInputProps) => {
+  const { t } = useTranslation();
   const patternInput = useRef<Input | null>(null);
 
   const addToPattern = (name) => {
@@ -56,7 +58,7 @@ const GrokPatternInput = ({
           }}
           type="textarea"
           id="pattern-input"
-          label="Pattern"
+          label={t('Pattern')}
           help="The pattern which will match the log line e.g: '%{IP:client}' or '.*?'"
           rows={9}
           onChange={handlePatternChange}

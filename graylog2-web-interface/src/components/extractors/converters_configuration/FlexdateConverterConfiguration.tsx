@@ -21,6 +21,7 @@ import { TimezoneSelect } from 'components/common';
 import { Row, Col, Input } from 'components/bootstrap';
 import DocumentationLink from 'components/support/DocumentationLink';
 import DocsHelper from 'util/DocsHelper';
+import { translate } from 'i18n/translate';
 
 type FlexdateConverterConfigurationProps = {
   type: string;
@@ -64,8 +65,11 @@ class FlexdateConverterConfiguration extends React.Component<
   render() {
     const timezoneHelpMessage = (
       <span>
-        Time zone to apply to date. Read more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.PAGE_FLEXIBLE_DATE_CONVERTER} text="documentation" />.
+        {translate('Time zone to apply to date. Read more in the {link}.', {
+          link: (
+            <DocumentationLink page={DocsHelper.PAGES.PAGE_FLEXIBLE_DATE_CONVERTER} text={translate('documentation')} />
+          ),
+        })}
       </span>
     );
 
@@ -74,7 +78,7 @@ class FlexdateConverterConfiguration extends React.Component<
         <Input
           type="checkbox"
           id={`enable-${this.props.type}-converter`}
-          label="Flexibly parse date"
+          label={translate('Flexibly parse date')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}
@@ -83,7 +87,7 @@ class FlexdateConverterConfiguration extends React.Component<
           <Col md={9} mdOffset={2}>
             <div className="xtrc-converter-subfields">
               <Input
-                label="Time Zone"
+                label={translate('Time Zone')}
                 id={`${this.props.type}_converter_timezone`}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9"

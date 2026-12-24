@@ -28,6 +28,7 @@ import { mappedUnitsFromJSONForAggregation as units } from 'views/components/vis
 import type { FieldUnitsFormValues } from 'views/types';
 import type FieldUnit from 'views/logic/aggregationbuilder/FieldUnit';
 import getUnitTextLabel from 'views/components/visualizations/utils/getUnitTextLabel';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -65,6 +66,7 @@ const StyledButton = styled(Button)(
 );
 
 const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefinedUnit: FieldUnit }) => {
+  const { t } = useTranslation();
   const [show, setShow] = useState(false);
   const { setFieldValue, values } = useFormikContext<{ units: FieldUnitsFormValues }>();
   const currentUnitType = useMemo<string>(() => values?.units?.[field]?.unitType, [values, field]);
@@ -97,11 +99,13 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
 
     return (
       <>
-        Unit <b>{unitName}</b> was configured for field <b>{field}</b>. Changing this unit might represent data
-        incorrectly on the charts.
+        {t(
+          'Unit {unit} was configured for field {field}. Changing this unit might represent data incorrectly on the charts.',
+          { unit: <b>{unitName}</b>, field: <b>{field}</b> },
+        )}
       </>
     );
-  }, [field, predefinedUnit?.abbrev, predefinedUnit?.isDefined, predefinedUnit?.unitType]);
+  }, [field, predefinedUnit?.abbrev, predefinedUnit?.isDefined, predefinedUnit?.unitType, t]);
 
   const onClear = useCallback(() => {
     setFieldValue(`units.${field}`, undefined);
@@ -123,7 +127,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
             {({ field: { name, value }, meta: { error } }) => (
               <Input
                 id="metric-unit-type-field"
-                label="Type"
+                label={t('Type')}
                 error={error}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9">
@@ -132,7 +136,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
                   onChange={onUnitTypeChange}
                   name={name}
                   value={value}
-                  aria-label="Select a unit type"
+                  aria-label={t('Select a unit type')}
                   options={unitTypesOptions}
                   size="small"
                 />
@@ -148,7 +152,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
                     <span>
                       Unit{' '}
                       <HoverForHelp displayLeftMargin>
-                        Unit used to calculate the displayed value on charts.
+                        {t('Unit used to calculate the displayed value on charts.')}
                       </HoverForHelp>
                     </span>
                   }
@@ -160,7 +164,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
                     onChange={(fieldName) => onChange({ target: { name, value: fieldName } })}
                     name={name}
                     value={value}
-                    aria-label="Select a unit"
+                    aria-label={t('Select a unit')}
                     options={unitOptions}
                     size="small"
                   />

@@ -19,6 +19,7 @@ import { useState } from 'react';
 
 import { IconButton } from 'components/common';
 import type Widget from 'views/logic/widgets/Widget';
+import useTranslation from 'i18n/useTranslation';
 
 import EmptyStateModal from './EmptyStateModal';
 import useCanEditEmptyState from './useCanEditEmptyState';
@@ -33,6 +34,7 @@ type Props = {
  * Only available for administrators, when the empty state editor feature is enabled.
  */
 const EditEmptyStateButton = ({ widget, onSave }: Props) => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
   const canEdit = useCanEditEmptyState(widget);
 
@@ -42,7 +44,7 @@ const EditEmptyStateButton = ({ widget, onSave }: Props) => {
 
   return (
     <>
-      <IconButton name="edit_note" title="Edit empty state" onClick={() => setShowModal(true)} />
+      <IconButton name="edit_note" title={t('Edit empty state')} onClick={() => setShowModal(true)} />
       {showModal && <EmptyStateModal widget={widget} onSave={onSave} onClose={() => setShowModal(false)} />}
     </>
   );

@@ -21,6 +21,7 @@ import { Col, Row, Button, Input } from 'components/bootstrap';
 import ExtractorUtils from 'util/ExtractorUtils';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testJSON } from 'api/tools';
+import { translate } from 'i18n/translate';
 
 type Configuration = {
   flatten: boolean;
@@ -135,7 +136,7 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
         <Input
           type="checkbox"
           id="flatten"
-          label="Flatten structures"
+          label={translate('Flatten structures')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked={this.state.configuration.flatten}
           onChange={this._onChange('flatten')}
@@ -145,19 +146,19 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
         <Input
           type="text"
           id="list_separator"
-          label="List item separator"
+          label={translate('List item separator')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           defaultValue={this.state.configuration.list_separator}
           required
           onChange={this._onChange('list_separator')}
-          help="What string to use to concatenate items of a JSON list."
+          help={translate('What string to use to concatenate items of a JSON list.')}
         />
 
         <Input
           type="text"
           id="key_separator"
-          label="Key separator"
+          label={translate('Key separator')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           defaultValue={this.state.configuration.key_separator}
@@ -165,8 +166,12 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
           onChange={this._onChange('key_separator')}
           help={
             <span>
-              What string to use to concatenate different keys of a nested JSON object (only used if <em>not</em>{' '}
-              flattened).
+              {translate(
+                'What string to use to concatenate different keys of a nested JSON object (only used if {not} flattened).',
+                {
+                  not: <em>{translate('not')}</em>,
+                },
+              )}
             </span>
           }
         />
@@ -174,7 +179,7 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
         <Input
           type="text"
           id="kv_separator"
-          label="Key/value separator"
+          label={translate('Key/value separator')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           defaultValue={this.state.configuration.kv_separator}
@@ -186,18 +191,18 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
         <Input
           type="text"
           id="key_prefix"
-          label="Key prefix"
+          label={translate('Key prefix')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           defaultValue={this.state.configuration.key_prefix}
           onChange={this._onChange('key_prefix')}
-          help="Text to prepend to each key extracted from the JSON object."
+          help={translate('Text to prepend to each key extracted from the JSON object.')}
         />
 
         <Input
           type="checkbox"
           id="replace_key_whitespace"
-          label="Replace whitespaces in keys"
+          label={translate('Replace whitespaces in keys')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked={this.state.configuration.replace_key_whitespace}
           onChange={this._onChange('replace_key_whitespace')}
@@ -207,7 +212,7 @@ class JSONExtractorConfiguration extends React.Component<Props, State> {
         <Input
           type="text"
           id="key_whitespace_replacement"
-          label="Key whitespace replacement"
+          label={translate('Key whitespace replacement')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           defaultValue={this.state.configuration.key_whitespace_replacement}

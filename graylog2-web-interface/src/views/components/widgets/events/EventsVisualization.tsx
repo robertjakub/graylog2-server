@@ -21,6 +21,7 @@ import type EventsWidgetConfig from 'views/logic/widgets/events/EventsWidgetConf
 import { LIST_MODE, NUMBER_MODE } from 'views/logic/widgets/events/EventsWidgetConfig';
 import type { EventsListResult } from 'views/components/widgets/events/types';
 import EventsList from 'views/components/widgets/events/EventsList';
+import { translate } from 'i18n/translate';
 
 import EventsNumber from './EventsNumber';
 
@@ -35,7 +36,7 @@ const EventsVisualization = (props: WidgetComponentProps<EventsWidgetConfig, Eve
     return <EventsNumber {...props} />;
   }
 
-  return <div>Unknown widget visualization type {config.mode ?? 'undefined'}</div>;
+  return <div>{translate('Unknown widget visualization type {mode}', { mode: config.mode ?? 'undefined' })}</div>;
 };
 
 export default EventsVisualization;

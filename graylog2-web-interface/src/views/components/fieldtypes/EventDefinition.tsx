@@ -21,6 +21,7 @@ import { useQuery } from '@tanstack/react-query';
 import { EventsDefinitions } from '@graylog/server-api';
 
 import Spinner from 'components/common/Spinner';
+import { translate } from 'i18n/translate';
 
 const fetchEventDefinition = create({
   fetcher: async (ids: Array<string>) => EventsDefinitions.getById({ event_definition_ids: ids }),
@@ -39,7 +40,11 @@ const EventDefinition = ({ value }: { value: string }) => {
     return <Spinner />;
   }
 
-  return eventDefinition?.title ? <span>{eventDefinition.title}</span> : <i>Missing Event Definition: {value}</i>;
+  return eventDefinition?.title ? (
+    <span>{eventDefinition.title}</span>
+  ) : (
+    <i>{translate('Missing Event Definition: {value}', { value })}</i>
+  );
 };
 
 export default EventDefinition;

@@ -40,6 +40,7 @@ import useViewsDispatch from 'views/stores/useViewsDispatch';
 import { updateViewState, executeActiveQuery } from 'views/logic/slices/viewSlice';
 import type { WidgetPositions, GetState } from 'views/types';
 import { selectActiveViewState, selectActiveQuery } from 'views/logic/slices/viewSelectors';
+import useTranslation from 'i18n/useTranslation';
 
 // localStorage keys
 const FIELD_CHARTS_KEY = 'pinned-field-charts';
@@ -218,6 +219,7 @@ const _onCancel = (setMigrationFinished: (finished: boolean) => void) => {
 };
 
 const MigrateFieldCharts = () => {
+  const { t } = useTranslation();
   const [migrating, setMigrating] = useState(false);
   const [migrationFinished, setMigrationFinished] = useState(!!Store.get(FIELD_CHARTS_MIGRATED_KEY));
   const legacyCharts: Array<LegacyFieldChart> = values(Store.get(FIELD_CHARTS_KEY));
@@ -235,7 +237,7 @@ const MigrateFieldCharts = () => {
   return (
     <Row>
       <Col>
-        <Alert bsStyle="warning" title="Migrate existing search page charts">
+        <Alert bsStyle="warning" title={t('Migrate existing search page charts')}>
           {/* Should we inform the user here about the backend migrations? */}
           <br />
           We found {chartAmount} chart(s), created for an older version of the search. Do you want to migrate these
@@ -249,7 +251,7 @@ const MigrateFieldCharts = () => {
               Migrate {migrating && <Spinner text="" />}
             </Button>
             <Button onClick={() => _onCancel(setMigrationFinished)} disabled={migrating}>
-              Discard charts
+              {t('Discard charts')}
             </Button>
           </Actions>
         </Alert>

@@ -21,32 +21,47 @@ import 'moment-precise-range-plugin';
 
 import type { AbsoluteTimeRange, KeywordTimeRange, RelativeTimeRange, TimeRange } from 'views/logic/queries/Query';
 import { isTypeRelativeWithStartOnly } from 'views/typeGuards/timeRange';
+import { translate } from 'i18n/translate';
 import type { EffectiveTimeRange } from 'components/events/EventsHistogram';
 
-export const readableRange = (timerange: TimeRange, fieldName: 'range' | 'from' | 'to', placeholder = 'All Time') => {
+const SPAN_UNIT_KEYS = [
+  ['years', '{count, plural, one{# year} other{# years}}'],
+  ['months', '{count, plural, one{# month} other{# months}}'],
+  ['days', '{count, plural, one{# day} other{# days}}'],
+  ['hours', '{count, plural, one{# hour} other{# hours}}'],
+  ['minutes', '{count, plural, one{# minute} other{# minutes}}'],
+  ['seconds', '{count, plural, one{# second} other{# seconds}}'],
+] as const;
+
+export const readableRange = (
+  timerange: TimeRange,
+  fieldName: 'range' | 'from' | 'to',
+  placeholder = translate('All Time'),
+) => {
   const rangeAsSeconds = timerange?.[fieldName];
 
   if (!rangeAsSeconds) {
     return placeholder;
   }
 
-  const reference = moment();
-  const dateAgo = moment(reference).subtract(rangeAsSeconds, 'seconds');
-  const rangeTimespan = moment.preciseDiff(reference, dateAgo);
+  const span = moment.preciseDiff(moment(), moment().subtract(rangeAsSeconds, 'seconds'), true);
+  const parts = SPAN_UNIT_KEYS.filter(([unit]) => span[unit])
+    .slice(0, 2)
+    .map(([unit, key]) => translate(key, { count: span[unit] }));
 
-  return `${rangeTimespan} ago`;
+  return translate('{span} ago', { span: parts.join(' ') });
 };
 
 const relativeTimeRangeToString = (timerange: RelativeTimeRange): string => {
   if (isTypeRelativeWithStartOnly(timerange)) {
     if (timerange.range === 0) {
-      return 'All Time';
+      return translate('All Time');
     }
 
-    return `${readableRange(timerange, 'range')} - Now`;
+    return `${readableRange(timerange, 'range')} - ${translate('Now')}`;
   }
 
-  return `${readableRange(timerange, 'from')} - ${readableRange(timerange, 'to', 'Now')}`;
+  return `${readableRange(timerange, 'from')} - ${readableRange(timerange, 'to', translate('Now'))}`;
 };
 
 const absoluteTimeRangeToString = (

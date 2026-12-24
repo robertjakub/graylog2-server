@@ -24,6 +24,7 @@ import type View from 'views/logic/views/View';
 import useSaveViewFormControls from 'views/hooks/useSaveViewFormControls';
 import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShareFormGroup';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onClose: () => void;
@@ -44,6 +45,7 @@ const DashboardPropertiesModal = ({
   submitButtonText,
   dashboardId = null,
 }: Props) => {
+  const { t } = useTranslation();
   const [updatedDashboard, setUpdatedDashboard] = useState(view);
   const [sharePayload, setSharePayload] = useState(null);
   const pluggableFormComponents = useSaveViewFormControls();
@@ -81,7 +83,7 @@ const DashboardPropertiesModal = ({
     <BootstrapModalForm
       show={show}
       title={modalTitle}
-      data-telemetry-title="Dashboard Properties"
+      data-telemetry-title={t('Dashboard Properties')}
       onCancel={onClose}
       onSubmitForm={_onSave}
       submitButtonText={submitButtonText}
@@ -91,8 +93,8 @@ const DashboardPropertiesModal = ({
           id="title"
           type="text"
           name="title"
-          label="Title"
-          help="The title of the dashboard."
+          label={t('Title')}
+          help={t('The title of the dashboard.')}
           required
           onChange={_onChange}
           value={updatedDashboard.title}
@@ -101,8 +103,8 @@ const DashboardPropertiesModal = ({
           id="summary"
           type="text"
           name="summary"
-          label="Summary"
-          help="A helpful summary of the dashboard."
+          label={t('Summary')}
+          help={t('A helpful summary of the dashboard.')}
           onChange={_onChange}
           value={updatedDashboard.summary}
         />
@@ -110,14 +112,14 @@ const DashboardPropertiesModal = ({
           id="description"
           type="textarea"
           name="description"
-          label="Description"
-          help="A longer, helpful description of the dashboard and its functionality."
+          label={t('Description')}
+          help={t('A longer, helpful description of the dashboard and its functionality.')}
           onChange={_onChange}
           value={updatedDashboard.description}
         />
         {dashboardId !== view.id && (
           <EntityCreateShareFormGroup
-            description="Search for a User or Team to add as collaborator on this dashboard."
+            description={t('Search for a User or Team to add as collaborator on this dashboard.')}
             entityType="dashboard"
             entityTitle=""
             onSetEntityShare={(payload) => setSharePayload(payload)}

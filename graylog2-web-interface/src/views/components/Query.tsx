@@ -24,49 +24,62 @@ import IfSearch from 'views/components/search/IfSearch';
 import WidgetGrid from 'views/components/WidgetGrid';
 import useWidgets from 'views/hooks/useWidgets';
 import usePluggableUpsellWrapper from 'hooks/usePluggableUpsellWrapper';
+import useTranslation from 'i18n/useTranslation';
 
 const NoWidgetsInfo = () => {
+  const { t } = useTranslation();
   const UpsellWrapper = usePluggableUpsellWrapper();
 
   return (
     <Jumbotron>
       <h2>
-        <IfDashboard>This dashboard has no widgets yet</IfDashboard>
-        <IfSearch>There are no widgets defined to visualize the search result</IfSearch>
+        <IfDashboard>{t('This dashboard has no widgets yet')}</IfDashboard>
+        <IfSearch>{t('There are no widgets defined to visualize the search result')}</IfSearch>
       </h2>
       <br />
       <p>
-        Create a new widget by selecting a widget type in the left sidebar section &quot;Create&quot;.
+        {t('Create a new widget by selecting a widget type in the left sidebar section "Create".')}
         <br />
       </p>
-      <p>A few tips for creating searches and dashboards</p>
+      <p>{t('A few tips for creating searches and dashboards')}</p>
       <ul>
         <li>
           <p>
-            1. Start with a <b>question</b> you want to answer. Define the problem you want to solve.
+            {t('1. Start with a {question} you want to answer. Define the problem you want to solve.', {
+              question: <b>{t('question')}</b>,
+            })}
           </p>
         </li>
         <li>
-          <p>
-            2. <b>Limit</b> the data to only the data points you want to see.
-          </p>
+          <p>{t('2. {limit} the data to only the data points you want to see.', { limit: <b>{t('Limit')}</b> })}</p>
         </li>
         <li>
           <p>
-            3. <b>Visualize</b> the data. Does it answer your question?
+            {t('3. {visualize} the data. Does it answer your question?', {
+              visualize: <b>{t('Visualize')}</b>,
+            })}
           </p>
         </li>
         <IfDashboard>
           <li>
             <p>
-              4. <b>Share</b> the dashboard with your colleagues. Prepare it for <b>reuse</b> by using parameters
+              {t('4. {share} {shareText} {reuse} by using parameters', {
+                share: <b>{t('Share')}</b>,
+                shareText: t('the dashboard with your colleagues. Prepare it for'),
+                reuse: <b>{t('reuse')}</b>,
+              })}
               <UpsellWrapper>
                 {' '}
-                (contained in{' '}
-                <a href="https://www.graylog.org/graylog-enterprise-edition" target="_blank" rel="noopener noreferrer">
-                  Graylog Enterprise
-                </a>
-                )
+                {t('(contained in {link})', {
+                  link: (
+                    <a
+                      href="https://www.graylog.org/graylog-enterprise-edition"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      {t('Graylog Enterprise')}
+                    </a>
+                  ),
+                })}
               </UpsellWrapper>
               .
             </p>
@@ -74,8 +87,9 @@ const NoWidgetsInfo = () => {
         </IfDashboard>
       </ul>
       <p>
-        You can also have a look at the <DocumentationLink page={DocsHelper.PAGES.DASHBOARDS} text="documentation" />,
-        to learn more about the widget creation.
+        {t('You can also have a look at the {link}, to learn more about the widget creation.', {
+          link: <DocumentationLink page={DocsHelper.PAGES.DASHBOARDS} text={t('documentation')} />,
+        })}
       </p>
     </Jumbotron>
   );

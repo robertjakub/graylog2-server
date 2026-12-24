@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import type WidgetPosition from 'views/logic/widgets/WidgetPosition';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const PlaceholderBox = styled.div(
   ({ theme }) => css`
@@ -83,7 +84,7 @@ const NewWidgetPlaceholder = (
     <div style={containerStyle} ref={ref}>
       <PlaceholderBox onClick={onClick}>
         <HugeIcon name="add_circle" />
-        Create a new widget here
+        {translate('Create a new widget here')}
       </PlaceholderBox>
       {show && <Component onCancel={onCancel} position={position} />}
     </div>

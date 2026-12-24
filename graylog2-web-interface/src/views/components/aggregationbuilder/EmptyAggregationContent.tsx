@@ -21,6 +21,7 @@ import { Button } from 'components/bootstrap';
 import useReportRenderComplete from 'views/components/widgets/useReportRenderComplete';
 import { UPDATE_WIDGET_BTN_TEXT } from 'views/components/widgets/SaveOrCancelButtons';
 import { UPDATE_WIDGET_PREVIEW_BTN_TEXT } from 'views/components/aggregationwizard/ElementsConfigurationActions';
+import useTranslation from 'i18n/useTranslation';
 
 import { useIsInteractiveMode } from '../contexts/InteractiveContext';
 
@@ -44,37 +45,40 @@ const SpacedHeading = styled.h2(
 );
 
 const EmptyAggregationContent = ({ toggleEdit, editing = false }: Props) => {
+  const { t } = useTranslation();
   useReportRenderComplete();
 
   const interactive = useIsInteractiveMode();
   const text = editing ? (
     <p>
-      You are now editing the widget.
+      {t('You are now editing the widget.')}
       <br />
-      To see results, add at least one metric. You can group data by adding rows/columns.
+      {t('To see results, add at least one metric. You can group data by adding rows/columns.')}
       <br />
-      You can preview widget search results by clicking on &quot;{UPDATE_WIDGET_PREVIEW_BTN_TEXT}&quot;.
+      {t('You can preview widget search results by clicking on "{button}".', {
+        button: UPDATE_WIDGET_PREVIEW_BTN_TEXT,
+      })}
       <br />
       To finish, click &quot;{UPDATE_WIDGET_BTN_TEXT}&quot; to save, &quot;Cancel&quot; to abandon changes.
     </p>
   ) : (
     <p>
-      Please{' '}
-      {interactive ? (
-        <Button bsStyle="info" onClick={toggleEdit}>
-          Edit
-        </Button>
-      ) : (
-        'edit'
-      )}{' '}
-      the widget to see results here.
+      {t('Please {action} the widget to see results here.', {
+        action: interactive ? (
+          <Button bsStyle="info" onClick={toggleEdit}>
+            {t('Edit')}
+          </Button>
+        ) : (
+          t('edit')
+        ),
+      })}
     </p>
   );
 
   return (
     <Container>
       <div>
-        <SpacedHeading>Empty Aggregation</SpacedHeading>
+        <SpacedHeading>{t('Empty Aggregation')}</SpacedHeading>
 
         {text}
       </div>

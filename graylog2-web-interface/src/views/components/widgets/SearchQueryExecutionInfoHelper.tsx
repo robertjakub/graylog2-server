@@ -30,6 +30,7 @@ import type { SearchTypeResult, MessageResult, GenericResult } from 'views/types
 import type { SearchTypeIds } from 'views/logic/views/types';
 import Popover from 'components/common/Popover';
 import { useIsInteractiveMode } from 'views/components/contexts/InteractiveContext';
+import { translate } from 'i18n/translate';
 
 type Props = PropsWithChildren & {
   currentWidgetMapping: SearchTypeIds;
@@ -72,38 +73,38 @@ const HelpPopover = ({ widgetExecutionData }: { widgetExecutionData: WidgetExecu
     <tbody>
       <tr>
         <td>
-          <i>Executed at:</i>
+          <i>{translate('Executed at:')}</i>
         </td>
-        <td aria-label="Executed at">
+        <td aria-label={translate('Executed at')}>
           <Timestamp dateTime={widgetExecutionData?.timestamp} />
         </td>
       </tr>
       <tr>
         <td>
-          <i>Executed in:</i>{' '}
+          <i>{translate('Executed in:')}</i>{' '}
         </td>
         <td>{numeral(widgetExecutionData?.duration).format('0,0')}ms</td>
       </tr>
       <tr>
         <td colSpan={2}>
-          <i>Effective time range:</i>
+          <i>{translate('Effective time range:')}</i>
         </td>
       </tr>
       <tr>
-        <td>From</td>
-        <td aria-label="Effective time range from">
+        <td>{translate('From')}</td>
+        <td aria-label={translate('Effective time range from')}>
           <Timestamp dateTime={widgetExecutionData?.effectiveTimerange?.from} format="complete" />
         </td>
       </tr>
       <tr>
         <td>To</td>
-        <td aria-label="Effective time range to">
+        <td aria-label={translate('Effective time range to')}>
           <Timestamp dateTime={widgetExecutionData?.effectiveTimerange?.to} format="complete" />
         </td>
       </tr>
       <tr>
         <td>
-          <i>Total results:</i>
+          <i>{translate('Total results:')}</i>
         </td>
         <td>{numeral(widgetExecutionData?.total).format('0,0')}</td>
       </tr>
@@ -147,8 +148,12 @@ const SearchQueryExecutionInfoHelper = ({ currentWidgetMapping, children }: Prop
           </>
         </TargetContainer>
       </Popover.Target>
-      <Popover.Dropdown title="Execution Info">
-        {isEmpty(result) ? <i>No query executed yet.</i> : <HelpPopover widgetExecutionData={widgetExecutionData} />}
+      <Popover.Dropdown title={translate('Execution Info')}>
+        {isEmpty(result) ? (
+          <i>{translate('No query executed yet.')}</i>
+        ) : (
+          <HelpPopover widgetExecutionData={widgetExecutionData} />
+        )}
       </Popover.Dropdown>
     </Popover>
   ) : (

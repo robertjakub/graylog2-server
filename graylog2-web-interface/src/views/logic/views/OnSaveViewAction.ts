@@ -21,6 +21,7 @@ import { setIsNew, setIsDirty } from 'views/logic/slices/viewSlice';
 import FetchError from 'logic/errors/FetchError';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { updateView } from 'views/api/views';
+import { translate } from 'i18n/translate';
 
 const _extractErrorMessage = (error: unknown) =>
   error instanceof FetchError && error.additional?.body?.message ? error.additional.body.message : error;
@@ -30,8 +31,14 @@ export default (view: View, entityShare?: EntitySharePayload) => async (dispatch
     await updateView(view, entityShare);
     dispatch(setIsNew(false));
     dispatch(setIsDirty(false));
-    UserNotification.success(`Saving view "${view.title}" was successful!`, 'Success!');
+    UserNotification.success(
+      translate('Saving view "{title}" was successful!', { title: view.title }),
+      translate('Success!'),
+    );
   } catch (error) {
-    UserNotification.error(`Saving view failed: ${_extractErrorMessage(error)}`, 'Error!');
+    UserNotification.error(
+      translate('Saving view failed: {error}', { error: _extractErrorMessage(error) }),
+      translate('Error!'),
+    );
   }
 };

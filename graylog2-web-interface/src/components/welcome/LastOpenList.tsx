@@ -23,8 +23,10 @@ import EntityItem from 'components/welcome/EntityListItem';
 import { NoSearchResult, Spinner, Link } from 'components/common';
 import Routes from 'routing/Routes';
 import useLastOpened from 'components/welcome/hooks/useLastOpened';
+import useTranslation from 'i18n/useTranslation';
 
 const LastOpenList = () => {
+  const { t } = useTranslation();
   const {
     data: { lastOpened },
     isFetching,
@@ -35,10 +37,15 @@ const LastOpenList = () => {
   if (lastOpened.length === 0) {
     return (
       <NoSearchResult>
-        You have not opened any searches/dashboards yet.
+        {t('You have not opened any searches/dashboards yet.')}
         <br />
-        From now on, whenever you open a saved search/dashboard, it will show up here. In the meantime, you can start a
-        new <Link to={Routes.SEARCH}>Search</Link> or <Link to={Routes.DASHBOARD.NEW}>Dashboard</Link>.
+        {t(
+          'From now on, whenever you open a saved search/dashboard, it will show up here. In the meantime, you can start a new {search} or {dashboard}.',
+          {
+            search: <Link to={Routes.SEARCH}>{t('search')}</Link>,
+            dashboard: <Link to={Routes.DASHBOARD.NEW}>{t('dashboard')}</Link>,
+          },
+        )}
       </NoSearchResult>
     );
   }

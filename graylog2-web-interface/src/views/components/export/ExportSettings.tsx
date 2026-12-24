@@ -24,6 +24,7 @@ import IfDashboard from 'views/components/dashboard/IfDashboard';
 import IfSearch from 'views/components/search/IfSearch';
 import ExportFormatSelection from 'views/components/export/ExportFormatSelection';
 import FieldsConfiguration from 'views/components/widgets/FieldsConfiguration';
+import { translate } from 'i18n/translate';
 
 import CustomExportSettings from './CustomExportSettings';
 
@@ -39,12 +40,15 @@ const SelectedWidgetInfo = ({ selectedWidget, view }: { selectedWidget: Widget; 
     <Row>
       <i>
         <IfSearch>
-          {selectedWidget && `The following settings are based on the message table: ${selectedWidgetTitle}`}
+          {selectedWidget &&
+            translate('The following settings are based on the message table: {table}', { table: selectedWidgetTitle })}
           <br />
         </IfSearch>
         <IfDashboard>
           {selectedWidget &&
-            `You are currently exporting the search results for the message table: ${selectedWidgetTitle}`}
+            translate('You are currently exporting the search results for the message table: {table}', {
+              table: selectedWidgetTitle,
+            })}
           <br />
         </IfDashboard>
       </i>
@@ -61,24 +65,27 @@ const ExportSettings = ({ selectedWidget, view }: ExportSettingsType) => (
     {selectedWidget && <SelectedWidgetInfo selectedWidget={selectedWidget} view={view} />}
     <Row>
       <p>
-        Define the fields for your file.
+        {translate('Define the fields for your file.')}
         <br />
       </p>
       {selectedWidget && (
         <p>
-          The export supports fields created by decorators which are part of the message table, but they currently do
-          not appear in the field list. If you want to export a decorated field, just enter its name.
+          {translate(
+            'The export supports fields created by decorators which are part of the message table, but they currently do not appear in the field list. If you want to export a decorated field, just enter its name.',
+          )}
         </p>
       )}
       <p>
-        When you&apos;ve finished the configuration, click on <q>Start Download</q>.
+        {translate("When you've finished the configuration, click on {button}.", {
+          button: <q>{translate('Start Download')}</q>,
+        })}
       </p>
     </Row>
     <Row>
       <Field name="selectedFields">
         {({ field: { name, value, onChange } }) => (
           <>
-            <label htmlFor={name}>Fields to export</label>
+            <label htmlFor={name}>{translate('Fields to export')}</label>
             <FieldsConfiguration
               onChange={(newFields) =>
                 onChange({
@@ -100,12 +107,12 @@ const ExportSettings = ({ selectedWidget, view }: ExportSettingsType) => (
       <Field name="limit">
         {({ field: { name, value, onChange } }) => (
           <>
-            <label htmlFor={name}>Messages limit</label>
+            <label htmlFor={name}>{translate('Messages limit')}</label>
             <Input type="number" id={name} name={name} onChange={onChange} min={1} step={1} value={value} />
             <HelpBlock>
-              Messages are loaded in chunks. If a limit is defined, all chunks up to the one where the limit is reached
-              will be retrieved. Which means the total number of delivered messages can be higher than the defined
-              limit.
+              {translate(
+                'Messages are loaded in chunks. If a limit is defined, all chunks up to the one where the limit is reached will be retrieved. Which means the total number of delivered messages can be higher than the defined limit.',
+              )}
             </HelpBlock>
           </>
         )}

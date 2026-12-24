@@ -23,6 +23,7 @@ import { qualifyUrl } from 'util/URLUtils';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import CurrentUser from 'logic/users/CurrentUser';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 const viewsUrl = qualifyUrl('/views');
 const viewsIdUrl = (id) => qualifyUrl(`/views/${id}`);
@@ -30,7 +31,10 @@ const viewsIdUrl = (id) => qualifyUrl(`/views/${id}`);
 export const getView = (viewId: string): Promise<ViewJson> => fetch('GET', viewsIdUrl(viewId));
 export const deleteView = (view: View) =>
   Views.remove(view.id).catch((error) => {
-    UserNotification.error(`Deleting view ${view.title} failed with status: ${error}`, 'Could not delete view');
+    UserNotification.error(
+      translate('Deleting view {title} failed with status: {error}', { title: view.title, error: error }),
+      translate('Could not delete view'),
+    );
   });
 export const createView = (view: View, entityShare?: EntitySharePayload, clonedFrom?: string): Promise<View> => {
   const url = clonedFrom ? viewsIdUrl(clonedFrom) : viewsUrl;

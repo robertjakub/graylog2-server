@@ -37,6 +37,7 @@ import {
   normalizeFromSearchBarForBackend,
 } from 'views/logic/queries/NormalizeTimeRange';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type FormValues = {
   description: string;
@@ -69,6 +70,7 @@ type Props = React.PropsWithChildren<{
 }>;
 
 const TimeRangeAddToQuickListForm = ({ children = undefined, addTimerange, toggleModal, show }: Props) => {
+  const { t } = useTranslation();
   const { userTimezone } = useUserDateTime();
   const { config } = useSearchConfiguration();
   const {
@@ -96,7 +98,10 @@ const TimeRangeAddToQuickListForm = ({ children = undefined, addTimerange, toggl
   return (
     <Popover position="left" withArrow opened={show} withinPortal={false}>
       <Popover.Target>{children}</Popover.Target>
-      <Popover.Dropdown title="Save as preset" id="time-range-preset-popover" data-testid="time-range-preset-popover">
+      <Popover.Dropdown
+        title={t('Save as preset')}
+        id="time-range-preset-popover"
+        data-testid="time-range-preset-popover">
         <Formik<FormValues> onSubmit={onSubmit} initialValues={{ description: '' }} validate={validate}>
           {({ isValid, submitForm }) => (
             <Form>
@@ -104,17 +109,20 @@ const TimeRangeAddToQuickListForm = ({ children = undefined, addTimerange, toggl
                 type="text"
                 name="description"
                 id="time-range-preset-description"
-                placeholder="Add description..."
-                aria-label="Time range description"
+                placeholder={t('Add description...')}
+                aria-label={t('Time range description')}
                 formGroupClassName=""
               />
               {!!equalTimerange && (
                 <p>
                   <Icon name="warning" />
-                  You already have similar time range in{' '}
-                  <Link to={Routes.SYSTEM.CONFIGURATIONS} target="_blank">
-                    Range configuration
-                  </Link>
+                  {t('You already have similar time range in {link}', {
+                    link: (
+                      <Link to={Routes.SYSTEM.CONFIGURATIONS} target="_blank">
+                        {t('Range configuration')}
+                      </Link>
+                    ),
+                  })}
                   <br />
                   <i>({equalTimerange.description})</i>
                 </p>
@@ -123,7 +131,7 @@ const TimeRangeAddToQuickListForm = ({ children = undefined, addTimerange, toggl
                 disabledSubmit={!isValid}
                 submitButtonType="button"
                 onSubmit={submitForm}
-                submitButtonText="Save preset"
+                submitButtonText={t('Save preset')}
                 isAsyncSubmit={false}
                 displayCancel
                 onCancel={toggleModal}
@@ -138,6 +146,7 @@ const TimeRangeAddToQuickListForm = ({ children = undefined, addTimerange, toggl
 };
 
 const SaveTimeRangeAsPresetButton = () => {
+  const { t } = useTranslation();
   const { userTimezone } = useUserDateTime();
   const {
     values: { timeRangeTabs, activeTab },
@@ -196,11 +205,11 @@ const SaveTimeRangeAsPresetButton = () => {
     <TimeRangeAddToQuickListForm show={showForm} addTimerange={addTimerange} toggleModal={toggleModal}>
       <Button
         disabled={!canSave}
-        title="Save current time range as preset"
+        title={t('Save current time range as preset')}
         ref={formTarget}
         bsSize="small"
         onClick={toggleModal}>
-        Save as preset
+        {t('Save as preset')}
       </Button>
     </TimeRangeAddToQuickListForm>
   );

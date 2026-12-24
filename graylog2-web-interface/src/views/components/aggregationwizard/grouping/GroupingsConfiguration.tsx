@@ -23,6 +23,7 @@ import isString from 'lodash/isString';
 import { HoverForHelp, SortableList } from 'components/common';
 import { Checkbox } from 'components/bootstrap';
 import FormErrors from 'components/common/FormErrors';
+import useTranslation from 'i18n/useTranslation';
 
 import GroupingConfiguration from './GroupingConfiguration';
 import GroupingElement from './GroupingElement';
@@ -70,6 +71,7 @@ const SettingsSeparator = styled.hr(
 );
 
 const GroupingsConfiguration = () => {
+  const { t } = useTranslation();
   const {
     values: { groupBy },
     values,
@@ -129,9 +131,11 @@ const GroupingsConfiguration = () => {
                   checked={value ?? false}
                   disabled={disableColumnRollup}>
                   <RollupColumnsLabel>
-                    Rollup Columns
-                    <RollupHoverForHelp title="Rollup Columns">
-                      When rollup is enabled, an additional trace totalling individual subtraces will be included.
+                    {t('Rollup Columns')}
+                    <RollupHoverForHelp title={t('Rollup Columns')}>
+                      {t(
+                        'When rollup is enabled, an additional trace totalling individual subtraces will be included.',
+                      )}
                     </RollupHoverForHelp>
                   </RollupColumnsLabel>
                 </RollupColumnsCheckbox>

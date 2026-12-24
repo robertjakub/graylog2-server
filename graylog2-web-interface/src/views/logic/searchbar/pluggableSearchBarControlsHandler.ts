@@ -22,6 +22,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import type Widget from 'views/logic/widgets/Widget';
 import type Query from 'views/logic/queries/Query';
 import type { ViewsDispatch } from 'views/stores/useViewsDispatch';
+import { translate } from 'i18n/translate';
 
 const executeSafely = <T extends () => ReturnType<T>>(
   fn: T,
@@ -33,7 +34,7 @@ const executeSafely = <T extends () => ReturnType<T>>(
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error(`${errorMessage}: ${e}`);
-    UserNotification.error(`${errorMessage}: ${e}`);
+    UserNotification.error(translate('{errorMessage}: {e}', { errorMessage: errorMessage, e: e }));
   }
 
   return fallbackResult;
@@ -86,7 +87,9 @@ const executeSubmitHandler = async <T>(
   for (const submitHandler of submitHandlers) {
     // eslint-disable-next-line no-await-in-loop,no-loop-func
     const entityWithPluginData = await submitHandler(values, dispatch, updatedEntity).catch((e) => {
-      const errorMessage = `An error occurred when executing a submit handler from a plugin: ${e}`;
+      const errorMessage = translate('An error occurred when executing a submit handler from a plugin: {error}', {
+        error: e,
+      });
       // eslint-disable-next-line no-console
       console.error(errorMessage);
       UserNotification.error(errorMessage);

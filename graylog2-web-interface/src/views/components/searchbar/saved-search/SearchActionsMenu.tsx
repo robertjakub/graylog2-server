@@ -55,6 +55,7 @@ import { createGRN } from 'logic/permissions/GRN';
 import useSelectedStreamsGRN from 'views/hooks/useSelectedStreamsGRN';
 import { createView, deleteView } from 'views/api/views';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import { translate } from 'i18n/translate';
 
 import SavedSearchForm from './SavedSearchForm';
 
@@ -129,8 +130,8 @@ const SearchActionsMenu = () => {
 
   const loaded = isNew === false;
   const disableReset = !(dirty || loaded);
-  const savedViewTitle = loaded ? 'Saved search' : 'Save search';
-  const title = dirty ? 'Unsaved changes' : savedViewTitle;
+  const savedViewTitle = loaded ? translate('Saved search') : translate('Save search');
+  const title = dirty ? translate('Unsaved changes') : savedViewTitle;
   const pluggableSaveViewControls = useSaveViewFormControls();
   const history = useHistory();
 
@@ -180,8 +181,18 @@ const SearchActionsMenu = () => {
         .then((createdView) => {
           viewLoaderFunc(createdView.id);
         })
-        .then(() => UserNotification.success(`Saving view "${newView.title}" was successful!`, 'Success!'))
-        .catch((error) => UserNotification.error(`Saving view failed: ${_extractErrorMessage(error)}`, 'Error!'));
+        .then(() =>
+          UserNotification.success(
+            translate('Saving view "{title}" was successful!', { title: newView.title }),
+            translate('Success!'),
+          ),
+        )
+        .catch((error) =>
+          UserNotification.error(
+            translate('Saving view failed: {error}', { error: _extractErrorMessage(error) }),
+            translate('Error!'),
+          ),
+        );
     },
     [isPermitted, pluggableSaveViewControls, toggleFormModal, view, viewLoaderFunc],
   );
@@ -190,7 +201,10 @@ const SearchActionsMenu = () => {
     (deletedView: View) =>
       deleteView(deletedView)
         .then(() =>
-          UserNotification.success(`Deleting saved search "${deletedView.title}" was successful!`, 'Success!'),
+          UserNotification.success(
+            translate('Deleting saved search "{title}" was successful!', { title: deletedView.title }),
+            translate('Success!'),
+          ),
         )
         .then(() => {
           if (deletedView.id === view.id) {
@@ -200,7 +214,10 @@ const SearchActionsMenu = () => {
           return Promise.resolve();
         })
         .catch((error) =>
-          UserNotification.error(`Deleting saved search failed: ${_extractErrorMessage(error)}`, 'Error!'),
+          UserNotification.error(
+            translate('Deleting saved search failed: {error}', { error: _extractErrorMessage(error) }),
+            translate('Error!'),
+          ),
         ),
     [history, view.id],
   );
@@ -223,7 +240,7 @@ const SearchActionsMenu = () => {
   });
 
   return (
-    <Container aria-label="Search Meta Buttons">
+    <Container aria-label={translate('Search Meta Buttons')}>
       <SavedSearchForm
         key={currentTitle}
         show={showForm}
@@ -236,8 +253,8 @@ const SearchActionsMenu = () => {
         viewId={!isNew && view.id}>
         <SaveViewButton title={title} ref={formTarget} onClick={toggleFormModal} />
       </SavedSearchForm>
-      <Button title="Load a previously saved search" onClick={toggleListModal}>
-        <Icon name="folder" type="regular" /> Load
+      <Button title={translate('Load a previously saved search')} onClick={toggleListModal}>
+        <Icon name="folder" type="regular" /> {translate('Load')}
       </Button>
       {showList && (
         <SavedSearchesModal
@@ -251,22 +268,26 @@ const SearchActionsMenu = () => {
         entityId={view.id}
         bsSize="md"
         onClick={toggleShareSearch}
-        disabledInfo={isNew && 'Only saved searches can be shared.'}
+        disabledInfo={isNew && translate('Only saved searches can be shared.')}
       />
-      <MoreActionsMenu aria-label="Open search actions dropdown" id="search-actions-dropdown" pullRight solid>
+      <MoreActionsMenu
+        aria-label={translate('Open search actions dropdown')}
+        id="search-actions-dropdown"
+        pullRight
+        solid>
         <MenuItem onSelect={toggleMetadataEdit} disabled={!isAllowedToEdit} icon="edit">
-          Edit metadata
+          {translate('Edit metadata')}
         </MenuItem>
         <IfPermitted permissions="dashboards:create">
           <MenuItem onSelect={_loadAsDashboard} icon="dashboard">
-            Export to dashboard
+            {translate('Export to dashboard')}
           </MenuItem>
         </IfPermitted>
         <MenuItem onSelect={toggleExport} icon="download">
-          Export
+          {translate('Export')}
         </MenuItem>
         <MenuItem disabled={disableReset} onSelect={loadNewView} icon="restart_alt">
-          Reset search
+          {translate('Reset search')}
         </MenuItem>
         {pluggableActions.length ? (
           <>
@@ -280,8 +301,8 @@ const SearchActionsMenu = () => {
         <ViewPropertiesModal
           show
           view={view}
-          title="Editing saved search"
-          submitButtonText="Update search"
+          title={translate('Editing saved search')}
+          submitButtonText={translate('Update search')}
           onClose={toggleMetadataEdit}
           onSave={onUpdateView}
         />
@@ -291,7 +312,7 @@ const SearchActionsMenu = () => {
           entityId={view.id}
           entityType="search"
           entityTitle={view.title}
-          description="Search for a User or Team to add as collaborator on this saved search."
+          description={translate('Search for a User or Team to add as collaborator on this saved search.')}
           onClose={toggleShareSearch}
         />
       )}

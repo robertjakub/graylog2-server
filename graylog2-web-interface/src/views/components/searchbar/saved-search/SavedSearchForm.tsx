@@ -27,6 +27,7 @@ import useSaveViewFormControls from 'views/hooks/useSaveViewFormControls';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import type { GRN } from 'logic/permissions/types';
 import Alert from 'components/bootstrap/Alert';
+import useTranslation from 'i18n/useTranslation';
 
 import styles from './SavedSearchForm.css';
 
@@ -59,6 +60,7 @@ const SavedSearchForm = ({
   selectedStreamGRN = null,
 }: Props) => {
   const { dirty: formDirty } = useFormikContext();
+  const { t } = useTranslation();
 
   const [title, setTitle] = useState(value);
   const [sharePayload, setSharePayload] = useState(null);
@@ -69,8 +71,8 @@ const SavedSearchForm = ({
 
   const trimmedTitle = (title ?? '').trim();
   const disableSaveAs = trimmedTitle === '' || (!isCreateNew && trimmedTitle === value);
-  const createNewTitle = isCreateNew ? 'Create new' : 'Save as';
-  const createNewButtonTitle = isCreateNew ? 'Create new search' : 'Save as new search';
+  const createNewTitle = isCreateNew ? t('Create new') : t('Save as');
+  const createNewButtonTitle = isCreateNew ? t('Create new search') : t('Save as new search');
   const pluggableSaveViewControls = useSaveViewFormControls();
   const _saveSearch = useCallback(() => saveSearch(title, sharePayload), [saveSearch, title, sharePayload]);
   const _saveAsSearch = useCallback(() => saveAsSearch(title, sharePayload), [saveAsSearch, title, sharePayload]);
@@ -78,24 +80,25 @@ const SavedSearchForm = ({
   return (
     <Popover position="left" width={500} opened={show} withArrow withinPortal>
       <Popover.Target>{children}</Popover.Target>
-      <StyledPopoverDropdown title="Name of search" id="saved-search-popover">
+      <StyledPopoverDropdown title={t('Name of search')} id="saved-search-popover">
         <form onSubmit={stopEvent}>
           {formDirty && (
             <Alert compact noIcon bsStyle="warning">
-              There are unconfirmed changes to the search parameters (time range, streams, or query). Saving now will
-              discard them. If this is not intentional, execute the search to apply your changes before saving.{' '}
+              {t(
+                'There are unconfirmed changes to the search parameters (time range, streams, or query). Saving now will discard them. If this is not intentional, execute the search to apply your changes before saving.',
+              )}{' '}
             </Alert>
           )}
           <FormGroup>
-            <ControlLabel htmlFor="title">Title</ControlLabel>
-            <TextInput value={title} id="title" placeholder="Enter title" onChange={onChangeTitle} />
+            <ControlLabel htmlFor="title">{t('Title')}</ControlLabel>
+            <TextInput value={title} id="title" placeholder={t('Enter title')} onChange={onChangeTitle} />
           </FormGroup>
           {pluggableSaveViewControls?.map(
             ({ component: Component, id }) => Component && <Component key={id} disabledViewCreation={disableSaveAs} />,
           )}
           {!disableSaveAs && (
             <EntityCreateShareFormGroup
-              description="Search for a User or Team to add as collaborator on this search."
+              description={t('Search for a User or Team to add as collaborator on this search.')}
               entityType="search"
               entityTitle=""
               entityId={isCreateNew ? null : viewId}
@@ -110,9 +113,9 @@ const SavedSearchForm = ({
                 className={styles.button}
                 type="submit"
                 bsSize="sm"
-                title="Save search"
+                title={t('Save search')}
                 onClick={_saveSearch}>
-                Save
+                {t('Save')}
               </Button>
             )}
             <Button
@@ -126,7 +129,7 @@ const SavedSearchForm = ({
               {createNewTitle}
             </Button>
             <Button className={styles.button} onClick={toggleModal} bsSize="sm">
-              Cancel
+              {t('Cancel')}
             </Button>
           </ButtonToolbar>
         </form>

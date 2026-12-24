@@ -21,6 +21,7 @@ import { cancelJob, executeJobResult, startJob } from 'views/logic/slices/execut
 import parseSearch from 'views/logic/slices/parseSearch';
 import { onError, wrapWithOnError } from 'util/conditional/onError';
 import { isSearchNotAccessibleError, notifyStartJobFailed } from 'views/logic/slices/searchExecutionSlice';
+import { translate } from 'i18n/translate';
 
 const defaultStartJob: typeof startJob = (search, searchTypesToSearch, executionState, keepQueries, options) =>
   onError(startJob(search, searchTypesToSearch, executionState, keepQueries, options), (error) => {
@@ -29,7 +30,11 @@ const defaultStartJob: typeof startJob = (search, searchTypesToSearch, execution
     }
   });
 
-const defaultExecuteJobResult = wrapWithOnError(executeJobResult, 'Executing search failed', 'Error!');
+const defaultExecuteJobResult = wrapWithOnError(
+  executeJobResult,
+  translate('Executing search failed'),
+  translate('Error!'),
+);
 
 const defaultSearchExecutors: SearchExecutors = {
   resultMapper: (r) => r,

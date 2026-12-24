@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const StyledButton = styled(Button)`
   padding: 6px 10px;
@@ -35,7 +36,7 @@ const TimeRangePickerButton = ({ hasError = false, disabled = false, onClick = u
     bsStyle={hasError ? 'danger' : 'info'}
     disabled={disabled}
     onClick={onClick}
-    aria-label="Open Time Range Selector">
+    aria-label={translate('Open Time Range Selector')}>
     <Icon name={hasError ? 'warning' : 'schedule'} />
   </StyledButton>
 );

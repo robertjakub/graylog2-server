@@ -25,6 +25,7 @@ import getHoverSwatchColor from 'views/components/visualizations/utils/getHoverS
 import useUserDateTime from 'hooks/useUserDateTime';
 import { adjustFormat, toUTCFromTz, isValidDate } from 'util/DateTime';
 import PopoverTitle from 'views/components/visualizations/OnClickPopover/PopoverTitle';
+import useTranslation from 'i18n/useTranslation';
 
 const DivContainer = styled.div(
   ({ theme }) => css`
@@ -41,6 +42,7 @@ const CartesianOnClickPopoverDropdown = ({
   setStep,
   showBackButton = false,
 }: OnClickPopoverDropdownProps) => {
+  const { t } = useTranslation();
   const traceColor = getHoverSwatchColor(clickPoint);
   const { userTimezone } = useUserDateTime();
   const convertToOriginalValue = useCallback(
@@ -96,7 +98,7 @@ const CartesianOnClickPopoverDropdown = ({
 
   return (
     <Popover.Dropdown
-      title={<PopoverTitle onBackClick={showBackButton && onBackToTraces}>Related values</PopoverTitle>}>
+      title={<PopoverTitle onBackClick={showBackButton && onBackToTraces}>{t('Related values')}</PopoverTitle>}>
       <DivContainer>
         <OnClickPopoverValueGroups
           columnPivotValues={columnPivotValues}

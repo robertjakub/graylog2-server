@@ -18,6 +18,8 @@ import React from 'react';
 import numeral from 'numeral';
 
 import { Timestamp } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   duration: number | undefined;
@@ -28,14 +30,20 @@ type Props = {
 };
 
 const ExecutionInfo = ({ duration, executedAt, total = undefined, showTotal = true, executionFinished }: Props) => {
+  const { t } = useTranslation();
   if (!executionFinished) {
-    return <i>No query executed yet.</i>;
+    return <i>{t('No query executed yet.')}</i>;
   }
 
   return (
     <i>
-      Query executed in {numeral(duration).format('0,0')}ms at <Timestamp dateTime={executedAt} />{' '}
-      {showTotal && <>Total results: {numeral(total).format('0,0')}</>}
+      {translate('Query executed in')} {numeral(duration).format('0,0')} {translate('ms at')}{' '}
+      <Timestamp dateTime={executedAt} />{' '}
+      {showTotal && (
+        <>
+          {translate('Total results:')} {numeral(total).format('0,0')}
+        </>
+      )}
     </i>
   );
 };

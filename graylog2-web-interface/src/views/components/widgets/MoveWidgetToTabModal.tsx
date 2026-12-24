@@ -23,6 +23,7 @@ import QueryTitle from 'views/logic/queries/QueryTitle';
 import type View from 'views/logic/views/View';
 import useQueryIds from 'views/hooks/useQueryIds';
 import useActiveQueryId from 'views/hooks/useActiveQueryId';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   view: View;
@@ -41,6 +42,7 @@ const _tabList = (view: View, queryIds): Array<TabEntry> =>
   });
 
 const MoveWidgetToTabModal = ({ view, onCancel, onSubmit, widgetId }: Props) => {
+  const { t } = useTranslation();
   const [selectedTab, setSelectedTab] = useState(null);
   const [keepCopy, setKeepCopy] = useState(false);
   const activeQuery = useActiveQueryId();
@@ -58,7 +60,7 @@ const MoveWidgetToTabModal = ({ view, onCancel, onSubmit, widgetId }: Props) => 
       {name}
     </ListGroupItem>
   ));
-  const renderResult = list && list.length > 0 ? <ListGroup>{tabList}</ListGroup> : <span>No pages found</span>;
+  const renderResult = list && list.length > 0 ? <ListGroup>{tabList}</ListGroup> : <span>{t('No pages found')}</span>;
 
   return (
     <BootstrapModalForm
@@ -67,15 +69,15 @@ const MoveWidgetToTabModal = ({ view, onCancel, onSubmit, widgetId }: Props) => 
       submitButtonDisabled={!selectedTab}
       submitButtonText={`${keepCopy ? 'Copy' : 'Move'} widget`}
       onSubmitForm={submit}
-      title="Choose Target Page">
+      title={t('Choose Target Page')}>
       {renderResult}
       <Input
         type="checkbox"
         id="keepCopy"
         name="keepCopy"
-        label="Keep Copy on this Page"
+        label={t('Keep Copy on this Page')}
         onChange={onKeepCopy}
-        help="When 'Keep Copy on the Page' is enabled, the widget will be copied and not moved to another page"
+        help={t("When 'Keep Copy on the Page' is enabled, the widget will be copied and not moved to another page")}
         checked={keepCopy}
       />
     </BootstrapModalForm>

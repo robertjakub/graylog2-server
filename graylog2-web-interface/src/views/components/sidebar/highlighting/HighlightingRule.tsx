@@ -28,6 +28,7 @@ import type HighlightingColor from 'views/logic/views/formatting/highlighting/Hi
 import { StaticColor } from 'views/logic/views/formatting/highlighting/HighlightingColor';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import ColorPreview from './ColorPreview';
 
@@ -108,6 +109,7 @@ const HighlightingRule = (
   { rule, className = undefined, dragHandle = undefined, onUpdate, onDelete }: Props,
   ref: React.ForwardedRef<HTMLDivElement>,
 ) => {
+  const { t } = useTranslation();
   const { field, value, color, condition } = rule;
   const [showForm, setShowForm] = useState(false);
   const sendTelemetry = useSendTelemetry();
@@ -144,8 +146,8 @@ const HighlightingRule = (
           <strong>{field}</strong> {ConditionLabelMap[condition]} <i>&quot;{String(value)}&quot;</i>.
         </RuleContainer>
         <ButtonContainer>
-          <IconButton title="Edit this Highlighting Rule" name="edit_square" onClick={() => setShowForm(true)} />
-          <IconButton title="Remove this Highlighting Rule" name="delete" onClick={_onDelete} />
+          <IconButton title={t('Edit this Highlighting Rule')} name="edit_square" onClick={() => setShowForm(true)} />
+          <IconButton title={t('Remove this Highlighting Rule')} name="delete" onClick={_onDelete} />
           {dragHandle}
         </ButtonContainer>
       </RightCol>

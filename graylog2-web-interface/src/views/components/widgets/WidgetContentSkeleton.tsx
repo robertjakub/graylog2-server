@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 import type { DefaultTheme } from 'styled-components';
 
 import { Skeleton } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const BAR_HEIGHTS = [34, 48, 42, 60, 54, 70, 50, 64, 40, 56, 74, 58, 46, 66, 80, 62];
 const HEATMAP_ROWS = 4;
@@ -160,7 +161,7 @@ type Props = {
  * Placeholder for a widget's content while it is loading, roughly shaped like the given visualization.
  */
 const WidgetContentSkeleton = ({ visualization = undefined }: Props) => (
-  <Container aria-busy="true" aria-label="Loading widget content" role="status">
+  <Container aria-busy="true" aria-label={translate('Loading widget content')} role="status">
     {skeletonForVisualization(visualization)}
   </Container>
 );

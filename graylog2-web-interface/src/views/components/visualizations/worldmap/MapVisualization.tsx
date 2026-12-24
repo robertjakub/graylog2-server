@@ -22,6 +22,7 @@ import flatten from 'lodash/flatten';
 import leafletStyles from 'leaflet/dist/leaflet.css';
 
 import Viewport from 'views/logic/aggregationbuilder/visualizations/Viewport';
+import { translate } from 'i18n/translate';
 
 import style from './MapVisualization.css';
 
@@ -96,14 +97,14 @@ const Marker = ({ coordinates, value, min, max, radiusSize, increment, color, na
       opacity={0.8}>
       <Popup>
         <dl>
-          <dt>Name</dt>
+          <dt>{translate('Name')}</dt>
           <dd>{name}</dd>
           {markerKeys}
-          <dt>Coordinates:</dt>
+          <dt>{translate('Coordinates:')}</dt>
           <dd>{coordinates}</dd>
           {value && (
             <>
-              <dt>Value:</dt>
+              <dt>{translate('Value:')}</dt>
               <dd>{value}</dd>
             </>
           )}

@@ -22,10 +22,12 @@ import { FormikInput, IconButton } from 'components/common';
 import type { WidgetConfigFormValues } from 'views/components/aggregationwizard';
 import { mappedUnitsFromJSON } from 'views/components/visualizations/utils/unitConverters';
 import ColorConfigurationPopover from 'views/components/aggregationwizard/ColorConfigurationPopover';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = { metricIndex: number; thresholdIndex: number; onRemove: () => void };
 
 const ThresholdFormItem = ({ metricIndex, thresholdIndex, onRemove }: Props) => {
+  const { t } = useTranslation();
   const {
     values: { metrics, units },
     setFieldValue,
@@ -53,25 +55,25 @@ const ThresholdFormItem = ({ metricIndex, thresholdIndex, onRemove }: Props) => 
         <FormikInput
           key={`metrics-${metricIndex}-thresholds-${thresholdIndex}-name`}
           id="thresholdName"
-          label="Title"
+          label={t('Title')}
           bsSize="small"
-          placeholder="Specify threshold name"
+          placeholder={t('Specify threshold name')}
           name={`metrics.${metricIndex}.thresholds.${thresholdIndex}.name`}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9"
         />
       </Col>
       <Col sm={1}>
-        <IconButton size="sm" onClick={onRemove} name="delete" title="Remove threshold" />
+        <IconButton size="sm" onClick={onRemove} name="delete" title={t('Remove threshold')} />
       </Col>
       <Col sm={11}>
         <FormikInput
           key={`metrics-${metricIndex}-thresholds-${thresholdIndex}-value`}
           id="thresholdValue"
-          label="Value"
+          label={t('Value')}
           bsSize="small"
           type="number"
-          placeholder="Specify threshold value"
+          placeholder={t('Specify threshold value')}
           name={`metrics.${metricIndex}.thresholds.${thresholdIndex}.value`}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9"
@@ -82,7 +84,7 @@ const ThresholdFormItem = ({ metricIndex, thresholdIndex, onRemove }: Props) => 
         <ColorConfigurationPopover
           onColorSelect={onColorSelect}
           curColor={curColor}
-          title="Color configuration for threshold"
+          title={t('Color configuration for threshold')}
         />
       </Col>
     </>

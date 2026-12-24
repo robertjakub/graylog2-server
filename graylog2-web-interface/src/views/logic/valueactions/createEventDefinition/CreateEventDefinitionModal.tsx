@@ -37,6 +37,7 @@ import useLocalStorageConfigData from 'views/logic/valueactions/createEventDefin
 import Routes from 'routing/Routes';
 import useModalReducer from 'views/logic/valueactions/createEventDefinition/hooks/useModalReducer';
 import generateId from 'logic/generateId';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   margin-top: 10px;
@@ -73,6 +74,7 @@ const CreateEventDefinitionModal = ({
   show: boolean;
   onClose: () => void;
 }) => {
+  const { t } = useTranslation();
   const [expandedSections, setExpandedSections] = useState<Array<string>>(Object.values(SECTION_LABELS));
   const [{ strategy, checked, showDetails }, dispatchWithData] = useModalReducer(modalData);
   const localStorageConfig = useLocalStorageConfigData({ mappedData, checked });
@@ -133,7 +135,7 @@ const CreateEventDefinitionModal = ({
   return (
     <Modal onHide={onClose} show={show}>
       <Modal.Header>
-        <Modal.Title>Configure new event definition</Modal.Title>
+        <Modal.Title>{t('Configure new event definition')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <RadioSection strategyAvailabilities={strategyAvailabilities} strategy={strategy} onChange={onStrategyChange} />
@@ -183,7 +185,7 @@ const CreateEventDefinitionModal = ({
           onClick={onContinueConfigurationClick}
           href={eventDefinitionCreationUrl}
           target="_blank">
-          Continue configuration
+          {t('Continue configuration')}
         </Button>
       </Modal.Footer>
     </Modal>

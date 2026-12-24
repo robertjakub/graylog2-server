@@ -23,6 +23,7 @@ import ValueRenderer from 'views/components/visualizations/OnClickPopover/ValueR
 import getHoverSwatchColor from 'views/components/visualizations/utils/getHoverSwatchColor';
 import Popover from 'components/common/Popover';
 import PopoverTitle from 'views/components/visualizations/OnClickPopover/PopoverTitle';
+import { translate } from 'i18n/translate';
 
 const StyledListGroup = styled(ListGroup)`
   max-height: 300px;
@@ -37,7 +38,7 @@ type Props = {
 };
 
 const ClickPointSelector = ({ clickPointsInRadius, onSelect, metricMapper }: Props) => (
-  <Popover.Dropdown title={<PopoverTitle>Data Points</PopoverTitle>}>
+  <Popover.Dropdown title={<PopoverTitle>{translate('Data Points')}</PopoverTitle>}>
     <StyledListGroup>
       {clickPointsInRadius.map((clickPoint: ClickPoint) => {
         const { value, metric } = metricMapper(clickPoint);

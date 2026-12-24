@@ -14,7 +14,12 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
+import { translate } from 'i18n/translate';
 import type { ViewType } from 'views/logic/views/View';
-import ViewTypeLabel from 'views/components/ViewTypeLabel';
 
-export default (title: string, type: ViewType) => title ?? `Unsaved ${ViewTypeLabel({ type, capitalize: true })}`;
+const UNSAVED_VIEW_MESSAGES: Record<ViewType, string> = {
+  SEARCH: 'Unsaved Search',
+  DASHBOARD: 'Unsaved Dashboard',
+};
+
+export default (title: string, type: ViewType) => title ?? translate(UNSAVED_VIEW_MESSAGES[type]);

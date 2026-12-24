@@ -64,6 +64,7 @@ import { defaultCompare } from 'logic/DefaultCompare';
 import { executeActiveQuery } from 'views/logic/slices/viewSlice';
 import useSearchResultTimeRangeErrorCheck from 'views/hooks/useSearchResultTimeRangeErrorCheck';
 import type { StreamsAndCategoriesSelection } from 'views/components/common/StreamsAndCategoriesFilter';
+import { translate } from 'i18n/translate';
 
 import TimeRangeOverrideInfo from './searchbar/WidgetTimeRangeOverride';
 import TimeRangeFilter from './searchbar/time-range-filter';
@@ -316,7 +317,9 @@ const WidgetQueryControls = () => {
                                   !isEmpty(globalOverride?.timerange) ? globalOverride.timerange : values?.timerange
                                 }
                                 streams={values?.streamsAndCategories?.streams}
-                                placeholder='Type your search query here and press enter. E.g.: ("not found" AND http) OR http_response_code:[400 TO 404]'
+                                placeholder={translate(
+                                  'Type your search query here and press enter. E.g.: ("not found" AND http) OR http_response_code:[400 TO 404]',
+                                )}
                                 error={error}
                                 ref={editorRef}
                                 disableExecution={disableSearchSubmit}

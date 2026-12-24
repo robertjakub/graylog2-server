@@ -28,6 +28,7 @@ import { Spinner } from 'components/common';
 import useExternalValueActions from 'views/hooks/useExternalValueActions';
 import { type EvaluateActionCondition } from 'views/components/actions/FieldActionsContext';
 import useFieldActions from 'views/components/actions/useFieldActions';
+import useTranslation from 'i18n/useTranslation';
 
 const DropdownHeader = styled.span`
   padding-left: 10px;
@@ -99,6 +100,7 @@ const ActionDropdown = ({
   overflowingComponents,
   onMenuToggle,
 }: Props) => {
+  const { t } = useTranslation();
   const internalActions = useInternalActions(type, handlerArgs);
   const { externalActions, isLoading } = useExternalActions(type, handlerArgs);
 
@@ -112,7 +114,7 @@ const ActionDropdown = ({
           <MenuItem divider />
         </>
       )}
-      <MenuItem header>Actions</MenuItem>
+      <MenuItem header>{t('Actions')}</MenuItem>
       {internalActions.map((action) => (
         <ActionMenuItem
           action={action}
@@ -128,7 +130,7 @@ const ActionDropdown = ({
         <>
           <MenuItem divider />
           <MenuItem disabled>
-            <Spinner text="Loading" />
+            <Spinner text={t('Loading')} />
           </MenuItem>
         </>
       )}

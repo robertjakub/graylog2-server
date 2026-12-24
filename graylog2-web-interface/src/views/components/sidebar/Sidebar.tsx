@@ -26,6 +26,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import zIndices from 'theme/z-indices';
 import type { LayoutSidebarTitle } from 'views/components/contexts/SearchPageLayoutContext';
+import { translate } from 'i18n/translate';
 
 import SidebarNavigation from './SidebarNavigation';
 import ContentColumn from './ContentColumn';
@@ -132,10 +133,10 @@ const Sidebar = ({
       {activeSection && !!SectionContent && (
         <ContentColumn
           closeSidebar={toggleSidebar}
-          title={title}
+          title={typeof title === 'string' ? translate(title) : title}
           enableSidebarPinning={enableSidebarPinning}
           searchPreferencesLayout={searchPreferencesLayout}
-          sectionTitle={activeSection.title}
+          sectionTitle={translate(activeSection.title)}
           forceSideBarPinned={forceSideBarPinned}
           width={contentColumnWidth}>
           <SectionContent

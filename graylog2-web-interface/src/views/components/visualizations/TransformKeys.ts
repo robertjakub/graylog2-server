@@ -22,6 +22,24 @@ import { isValidDate } from 'util/DateTime';
 type TimeFormatter = (time: DateTime, format?: DateTimeFormats) => string;
 export type KeyMapper = (key: Key, field: string) => Key;
 
+// OpenSearch/ES can return `key_as_string` as "<format><epoch millis>" when it
+// cannot apply the requested date format -- observed on the dev OpenSearch 2.19
+// with Graylog's custom "date_time" format, where even known formats fall back
+// to this shape. Neither the backend nor Plotly nor moment can parse such a
+// string, so timeline widgets receive unusable x values. Recognise Graylog's
+// own format name in the fallback and read the epoch out of it.
+const DATE_TIME_FALLBACK_KEY = /^date_time(\d{10,})$/;
+
+const asEpochMillis = (value: Key): number | undefined => {
+  if (typeof value !== 'string') {
+    return undefined;
+  }
+
+  const fallback = DATE_TIME_FALLBACK_KEY.exec(value);
+
+  return fallback ? Number(fallback[1]) : undefined;
+};
+
 const transformKey = (key: Key, indices: Array<number>, formatTimestamp: TimeFormatter) => {
   if (indices.length === 0) {
     return key;
@@ -32,7 +50,13 @@ const transformKey = (key: Key, indices: Array<number>, formatTimestamp: TimeFor
   indices.forEach((idx) => {
     if (newKey[idx]) {
       const value = newKey[idx];
-      newKey[idx] = isValidDate(value) ? formatTimestamp(newKey[idx], 'internal') : value;
+      const epoch = asEpochMillis(value);
+
+      if (epoch !== undefined) {
+        newKey[idx] = formatTimestamp(epoch, 'internal');
+      } else if (isValidDate(value)) {
+        newKey[idx] = formatTimestamp(newKey[idx], 'internal');
+      }
     }
   });
 

@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import ExtractorUtils from 'util/ExtractorUtils';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testSubstring } from 'api/tools';
+import useTranslation from 'i18n/useTranslation';
 
 type Config = {
   begin_index: number;
@@ -44,6 +45,7 @@ const SubstringExtractorConfiguration = ({
   onChange,
   onExtractorPreviewLoad,
 }: Props) => {
+  const { t } = useTranslation();
   const [configuration, setConfig] = useState(_getEffectiveConfiguration(initialConfig));
   const [trying, setTrying] = useState(false);
   const [beginIndex, setBeginIndex] = useState<Input>();
@@ -97,7 +99,9 @@ const SubstringExtractorConfiguration = ({
 
       promise.then((result) => {
         if (!result.successful) {
-          UserNotification.warning('We were not able to run the substring extraction. Please check index boundaries.');
+          UserNotification.warning(
+            t('We were not able to run the substring extraction. Please check index boundaries.'),
+          );
 
           return;
         }
@@ -119,8 +123,12 @@ const SubstringExtractorConfiguration = ({
 
   const endIndexHelpMessage = (
     <span>
-      Where to end extracting. (Exclusive) <strong>Example:</strong> <em>1,5</em> cuts <em>love</em> from the string{' '}
-      <em>ilovelogs</em>.
+      {t('Where to end extracting. (Exclusive)')} <strong>{t('Example:')}</strong>{' '}
+      {t('{range} cuts {part} from the string {input}.', {
+        range: <em>1,5</em>,
+        part: <em>love</em>,
+        input: <em>ilovelogs</em>,
+      })}
     </span>
   );
 
@@ -132,14 +140,14 @@ const SubstringExtractorConfiguration = ({
           setBeginIndex(_beginIndex);
         }}
         id="begin_index"
-        label="Begin index"
+        label={t('Begin index')}
         labelClassName="col-md-2"
         wrapperClassName="col-md-10"
         defaultValue={configuration.begin_index}
         onChange={_onChange('begin_index')}
         min="0"
         required
-        help="Character position from where to start extracting. (Inclusive)"
+        help={t('Character position from where to start extracting. (Inclusive)')}
       />
 
       <Input
@@ -148,7 +156,7 @@ const SubstringExtractorConfiguration = ({
           setEndIndex(_endIndex);
         }}
         id="end_index"
-        label="End index"
+        label={t('End index')}
         labelClassName="col-md-2"
         wrapperClassName="col-md-10"
         defaultValue={configuration.end_index}

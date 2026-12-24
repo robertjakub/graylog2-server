@@ -19,6 +19,7 @@ import React from 'react';
 import { LinkContainer } from 'components/common';
 import { DropdownButton, MenuItem } from 'components/bootstrap';
 import ExtractorUtils from 'util/ExtractorUtils';
+import { translate } from 'i18n/translate';
 
 type MessageFieldExtractorActionsProps = {
   fieldName: string;
@@ -85,7 +86,7 @@ class MessageFieldExtractorActions extends React.Component<
           key={1}
           id={`select-extractor-type-dropdown-field-${fieldName}`}>
           <MenuItem key="select-extractor-type-disabled" disabled>
-            Extractors can only be used with string fields.
+            {translate('Extractors can only be used with string fields.')}
           </MenuItem>
         </DropdownButton>
       </div>

@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   viewTypeLabel: string;
@@ -27,11 +28,14 @@ const defaultReload = () => window.location.reload();
 
 const OutdatedViewNotice = ({ viewTypeLabel, reload = defaultReload }: Props) => (
   <>
-    A newer version of this {viewTypeLabel} was saved.{' '}
-    <Button bsStyle="link" bsSize="xsmall" onClick={() => reload()}>
-      Reload the page
-    </Button>{' '}
-    to see it.
+    {translate('A newer version of this {view} was saved. {reload} to see it.', {
+      view: viewTypeLabel,
+      reload: (
+        <Button bsStyle="link" bsSize="xsmall" onClick={() => reload()}>
+          {translate('Reload the page')}
+        </Button>
+      ),
+    })}
   </>
 );
 

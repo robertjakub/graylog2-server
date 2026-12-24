@@ -26,6 +26,7 @@ import useHotkey from 'hooks/useHotkey';
 import useView from 'views/hooks/useView';
 import useIsNew from 'views/hooks/useIsNew';
 import useHasUndeclaredParameters from 'views/logic/parameters/useHasUndeclaredParameters';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   userIsAllowedToEdit: boolean;
@@ -39,6 +40,7 @@ const SaveDashboardButton = ({ userIsAllowedToEdit, openSaveAsModal, disabledInf
   const sendTelemetry = useSendTelemetry('dashboard');
   const dispatch = useViewsDispatch();
   const hasUndeclaredParameters = useHasUndeclaredParameters();
+  const { t } = useTranslation();
   const _onSaveView = useCallback(() => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.DASHBOARD_ACTION.DASHBOARD_SAVED, {
       app_pathname: 'dashboard',
@@ -57,7 +59,7 @@ const SaveDashboardButton = ({ userIsAllowedToEdit, openSaveAsModal, disabledInf
 
   return (
     <SaveViewButton
-      title="Save dashboard"
+      title={t('Save dashboard')}
       onClick={_onSaveView}
       disabled={hasUndeclaredParameters || isNewView || !userIsAllowedToEdit}
       disabledInfo={disabledInfo}

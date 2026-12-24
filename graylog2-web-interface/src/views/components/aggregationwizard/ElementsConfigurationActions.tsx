@@ -22,6 +22,7 @@ import Button from 'components/bootstrap/Button';
 import { Spinner } from 'components/common';
 import { ButtonToolbar } from 'components/bootstrap';
 import AggregationElementSelect from 'views/components/aggregationwizard/AggregationElementSelect';
+import useTranslation from 'i18n/useTranslation';
 
 import aggregationElements from './aggregationElementDefinitions';
 import type { WidgetConfigFormValues } from './WidgetConfigForm';
@@ -57,6 +58,7 @@ const SelectContainer = styled.div`
 `;
 
 const ElementsConfigurationActions = () => {
+  const { t } = useTranslation();
   const {
     dirty,
     isSubmitting: isUpdatingPreview,
@@ -76,7 +78,7 @@ const ElementsConfigurationActions = () => {
       </SelectContainer>
 
       <Button bsStyle="info" className="pull-right" type="submit" disabled={!isValid || isUpdatingPreview || !dirty}>
-        {isUpdatingPreview ? <Spinner text="Updating preview..." delay={0} /> : UPDATE_WIDGET_PREVIEW_BTN_TEXT}
+        {isUpdatingPreview ? <Spinner text={t('Updating preview...')} delay={0} /> : t(UPDATE_WIDGET_PREVIEW_BTN_TEXT)}
       </Button>
     </StyledButtonToolbar>
   );

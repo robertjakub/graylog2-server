@@ -28,6 +28,8 @@ import { DEFAULT_AXIS_TYPE } from 'views/logic/aggregationbuilder/visualizations
 import assertUnreachable from 'logic/assertUnreachable';
 import useViewsDispatch from 'views/stores/useViewsDispatch';
 import { TIMESTAMP_FIELD } from 'views/Constants';
+import useTranslation from 'i18n/useTranslation';
+import { getXTicks } from 'components/common/Graph/trafficGraphLayout';
 
 import GenericPlot from './GenericPlot';
 import type { ChartConfig, PlotLayout } from './GenericPlot';
@@ -95,6 +97,7 @@ const XYPlot = ({
   onInitialized = undefined,
 }: Props) => {
   const { formatTime, userTimezone } = useUserDateTime();
+  const { intl } = useTranslation();
   const yaxis = { fixedrange: true, rangemode: 'tozero', tickformat: ',~r', type: mapAxisType(axisType) } as const;
   const defaultLayout: Partial<PlotLayout> = {
     yaxis,
@@ -121,6 +124,14 @@ const XYPlot = ({
       type: 'date',
       fixedrange: !isTimestampChart(config),
     });
+
+    // A widget that returned no rows leaves the tick hook without x values, and an
+    // axis without tickvals falls back to Plotly's English-only auto-formatting --
+    // even for the "no data" state. The visible range is enough to build localized
+    // ticks, so the empty chart still reads e.g. "21:05:00 / 23 gru 2026".
+    if (!(layout.xaxis?.tickvals as Array<unknown> | undefined)?.length) {
+      layout.xaxis = merge(layout.xaxis, getXTicks([], { from: normalizedFrom, to: normalizedTo }, intl.locale));
+    }
   } else {
     layout.xaxis = merge(layout.xaxis, { fixedrange: true });
   }

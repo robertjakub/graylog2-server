@@ -17,12 +17,14 @@
 import React from 'react';
 
 import { IconButton, OverlayTrigger } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const title = 'Export widget';
 const Explanation = () => (
   <span>
-    Export aggregation widget feature is available for the enterprise version. This feature provides options to export
-    your data into popular file formats such as CSV, JSON, YAML, XML, etc.
+    {translate(
+      'Export aggregation widget feature is available for the enterprise version. This feature provides options to export your data into popular file formats such as CSV, JSON, YAML, XML, etc.',
+    )}
   </span>
 );
 

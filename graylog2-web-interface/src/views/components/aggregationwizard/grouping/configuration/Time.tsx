@@ -22,6 +22,7 @@ import { Icon, HoverForHelp, TextInput } from 'components/common';
 import { TimeUnits } from 'views/Constants';
 import { Checkbox, MenuItem, InputGroup, Input } from 'components/bootstrap';
 import DropdownButton from 'components/bootstrap/DropdownButton';
+import { translate } from 'i18n/translate';
 
 const RangeSelect = styled.div`
   display: flex;
@@ -54,17 +55,19 @@ type Props = {
 const IntervalCheckboxDesc = () => (
   <IntervalCheckboxDescWithHelp>
     Auto
-    <IntervalHoverForHelp title="Interval Types">
+    <IntervalHoverForHelp title={translate('Interval Types')}>
       <ul>
         <li>
-          <h4>Auto bucket size</h4>
-          For example, 1.5x. A smaller granularity leads to <strong>less</strong>; conversely, a larger one shows{' '}
-          <strong>more</strong> values.
+          <h4>{translate('Auto bucket size')}</h4>
+          {translate(
+            'For example, 1.5x. A smaller granularity leads to {less}; conversely, a larger one shows {more} values.',
+            { less: <strong>{translate('less')}</strong>, more: <strong>{translate('more')}</strong> },
+          )}
         </li>
 
         <li>
-          <h4>Fixed bucket size</h4>
-          For example, 2 minutes. The time defines the size of the buckets for this timestamp type.
+          <h4>{translate('Fixed bucket size')}</h4>
+          {translate('For example, 2 minutes. The time defines the size of the buckets for this timestamp type.')}
         </li>
       </ul>
     </IntervalHoverForHelp>
@@ -84,7 +87,7 @@ const Time = ({ index }: Props) => (
     {({ field: { name, value, onChange }, meta: { error } }) => (
       <Input
         id="group-by-interval"
-        label="Interval"
+        label={translate('Interval')}
         error={error}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9">
@@ -99,7 +102,7 @@ const Time = ({ index }: Props) => (
             <Icon name="zoom_out" size="lg" style={{ paddingRight: '0.5rem' }} />
             <input
               type="range"
-              aria-label="Interval scaling"
+              aria-label={translate('Interval scaling')}
               min={0.5}
               max={10}
               step={0.5}

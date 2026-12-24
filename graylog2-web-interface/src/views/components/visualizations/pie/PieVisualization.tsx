@@ -33,6 +33,7 @@ import usePieChartDataSettingsWithCustomUnits from 'views/components/visualizati
 import usePlotOnClickPopover from 'views/components/visualizations/hooks/usePlotOnClickPopover';
 import pieOnClickPopover from 'views/components/visualizations/pie/pieOnClickPopover';
 import OverflowingComponentsContextProvider from 'views/components/contexts/OverflowingComponentsContextProvider';
+import { translate } from 'i18n/translate';
 
 import GenericPlot from '../GenericPlot';
 import type { ChartConfig } from '../GenericPlot';
@@ -95,7 +96,10 @@ const setChartColor = (chart: ChartConfig, colorMap: ColorMapper) => {
 };
 
 const labelMapper = (data: Array<{ labels: Array<string>; originalLabels?: Array<string> }>) => [
-  ...new Set(data.flatMap(({ labels, originalLabels }) => originalLabels ?? labels)),
+  // translate() falls back to the message id, so arbitrary group-by values pass
+  // through untouched while known labels localise. This mapper overrides
+  // PlotLegend's default, so it has to translate for itself.
+  ...new Set(data.flatMap(({ labels, originalLabels }) => originalLabels ?? labels).map((label) => translate(label))),
 ];
 
 const rowPivotsToFields = (config: AggregationWidgetConfig) => config?.rowPivots?.flatMap((pivot) => pivot.fields);

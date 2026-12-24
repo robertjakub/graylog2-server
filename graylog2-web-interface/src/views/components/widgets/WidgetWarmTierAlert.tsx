@@ -21,6 +21,7 @@ import Popover from 'components/common/Popover';
 import useView from 'views/hooks/useView';
 import SearchExplainContext from 'views/components/contexts/SearchExplainContext';
 import { IconButton } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   activeQuery: string;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const WidgetWarmTierAlert = ({ activeQuery, widgetId }: Props) => {
+  const { t } = useTranslation();
   const { getExplainForWidget } = useContext(SearchExplainContext);
   const view = useView();
   const explainedWidget = getExplainForWidget(activeQuery, widgetId, view.widgetMapping);
@@ -42,10 +44,10 @@ const WidgetWarmTierAlert = ({ activeQuery, widgetId }: Props) => {
   return (
     <Popover position="bottom">
       <Popover.Target>
-        <IconButton title="Info" name="info" />
+        <IconButton title={t('Info')} name="info" />
       </Popover.Target>
-      <Popover.Dropdown title="Info">
-        This widget is retrieving data from the Warm Tier and may take longer to load.
+      <Popover.Dropdown title={t('Info')}>
+        {t('This widget is retrieving data from the Warm Tier and may take longer to load.')}
       </Popover.Dropdown>
     </Popover>
   );

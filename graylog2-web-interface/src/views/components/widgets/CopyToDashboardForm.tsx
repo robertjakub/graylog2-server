@@ -20,6 +20,7 @@ import { Modal, ListGroup, ListGroupItem, Input } from 'components/bootstrap';
 import { PaginatedList, SearchForm, ModalSubmit, Spinner, NoSearchResult } from 'components/common';
 import useDashboards from 'views/components/dashboard/hooks/useDashboards';
 import type { SearchParams } from 'stores/PaginationTypes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   activeDashboardId?: string;
@@ -38,6 +39,7 @@ const CopyToDashboardForm = ({
   activeDashboardId = undefined,
   onCreateNewDashboard = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedDashboard, setSelectedDashboard] = useState<string | null>(null);
   const isMounted = useRef<boolean>();
@@ -111,7 +113,7 @@ const CopyToDashboardForm = ({
   return (
     <Modal show onHide={onCancel}>
       <Modal.Header>
-        <Modal.Title>Copy widget to dashboard</Modal.Title>
+        <Modal.Title>{t('Copy widget to dashboard')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {isLoadingDashboards && <Spinner />}
@@ -145,7 +147,7 @@ const CopyToDashboardForm = ({
                   })}
                 </ListGroup>
               ) : (
-                <NoSearchResult>No dashboards found.</NoSearchResult>
+                <NoSearchResult>{t('No dashboards found.')}</NoSearchResult>
               )}
             </PaginatedList>
             {showCreateNewDashboardCheckbox && (
@@ -153,7 +155,7 @@ const CopyToDashboardForm = ({
                 type="checkbox"
                 id="create-new-dashboard"
                 name="createNewDashboard"
-                label="Create a new dashboard"
+                label={t('Create a new dashboard')}
                 onChange={toggleCreateNewDashboard}
                 checked={createNewDashboard}
               />

@@ -21,6 +21,7 @@ import { SystemIndexSetsTypes } from '@graylog/server-api';
 import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { FieldTypeUsage } from 'views/logic/fieldactions/ChangeFieldType/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -91,7 +92,7 @@ const useFieldTypeUsages = (
       defaultOnError(
         fetchFieldTypeUsages({ streams, field }, searchParams),
         `Loading ${field} types failed with status`,
-        'Could not load field types',
+        translate('Could not load field types'),
       ),
 
     placeholderData: keepPreviousData,

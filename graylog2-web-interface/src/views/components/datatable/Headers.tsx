@@ -34,6 +34,7 @@ import SortConfig from 'views/logic/aggregationbuilder/SortConfig';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import { Icon } from 'components/common';
 import { useIsInteractiveMode } from 'views/components/contexts/InteractiveContext';
+import { translate } from 'i18n/translate';
 
 import FieldSortIcon from './FieldSortIcon';
 import TableHeaderCell from './TableHeaderCell';
@@ -164,7 +165,7 @@ const HeaderFieldForValue = ({
   </CenteredTh>
 );
 
-const Spacer = ({ span }: { span: number }) => <th aria-label="spacer" colSpan={span} />;
+const Spacer = ({ span }: { span: number }) => <th aria-label={translate('spacer')} colSpan={span} />;
 
 const RowNumberHeader = styled(TableHeaderCell)(
   ({ theme }) => css`

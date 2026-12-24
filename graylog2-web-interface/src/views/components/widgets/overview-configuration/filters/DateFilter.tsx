@@ -19,6 +19,7 @@ import { useState } from 'react';
 import styled, { css } from 'styled-components';
 
 import { Icon, DatePicker, Switch } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const Column = styled.div`
   display: flex;
@@ -60,6 +61,7 @@ type Props = {
 };
 
 const DateFilter = ({ values: valuesProps, onChange }: Props) => {
+  const { t } = useTranslation();
   const [currentDate, setCurrentDate] = useState<string>(null);
   const [dateRange, setDateRange] = useState<boolean>(false);
 
@@ -105,13 +107,13 @@ const DateFilter = ({ values: valuesProps, onChange }: Props) => {
   return (
     <Column>
       <Row>
-        <span>Single Date</span>
+        <span>{t('Single Date')}</span>
         <Switch
           checked={dateRange}
           aria-label={`Select type ${dateRange ? 'single date' : 'range'}`}
           onChange={toggleDateRange}
         />
-        <span>Range</span>
+        <span>{t('Range')}</span>
       </Row>
       {values.length > 0 && (
         <DateRow>

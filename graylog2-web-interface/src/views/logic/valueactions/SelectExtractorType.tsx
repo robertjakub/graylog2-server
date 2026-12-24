@@ -21,6 +21,7 @@ import ExtractorUtils from 'util/ExtractorUtils';
 import Select from 'components/common/Select';
 import { BootstrapModalForm } from 'components/bootstrap';
 import type { ActionContexts, AdditionalViewsActionHandlerArguments } from 'views/types';
+import { translate } from 'i18n/translate';
 
 import type { ActionComponentProps } from '../../components/actions/ActionHandler';
 
@@ -89,13 +90,13 @@ class SelectExtractorType extends React.Component<ActionComponentProps<Additiona
 
     return (
       <BootstrapModalForm
-        title="Select extractor type"
+        title={translate('Select extractor type')}
         submitButtonDisabled={!selectedExtractor}
         show
         onCancel={this.props.onClose}
         onSubmitForm={this._onSubmit}>
         <Select
-          placeholder="Select extractor type"
+          placeholder={translate('Select extractor type')}
           optionRenderer={_renderOption}
           clearable
           onChange={this._onChange}

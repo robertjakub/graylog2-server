@@ -31,6 +31,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import WidgetFocusContext from 'views/components/contexts/WidgetFocusContext';
+import useTranslation from 'i18n/useTranslation';
 
 import SectionInfo from '../SectionInfo';
 import SectionSubheadline from '../SectionSubheadline';
@@ -186,6 +187,7 @@ type Props = {
 };
 
 const AddWidgetButton = ({ onClick }: Props) => {
+  const { t } = useTranslation();
   const [overflowingComponents, setOverflowingComponents] = useState<OverflowingComponents>({});
   const creators = usePluginEntities('creators');
   const {
@@ -199,11 +201,12 @@ const AddWidgetButton = ({ onClick }: Props) => {
   return (
     <>
       <SectionInfo>
-        Use the following options to add an aggregation, log view (enterprise feature) or parameters (enterprise
-        feature) to your search.
+        {t(
+          'Use the following options to add an aggregation, log view (enterprise feature) or parameters (enterprise feature) to your search.',
+        )}
       </SectionInfo>
       <Group>
-        <SectionSubheadline>Generic</SectionSubheadline>
+        <SectionSubheadline>{t('Generic')}</SectionSubheadline>
         <GroupCreateMenuItems
           creators={generic}
           onClick={onClick}
@@ -211,7 +214,7 @@ const AddWidgetButton = ({ onClick }: Props) => {
         />
       </Group>
       <Group>
-        <SectionSubheadline>Predefined Aggregation</SectionSubheadline>
+        <SectionSubheadline>{t('Predefined Aggregation')}</SectionSubheadline>
         <GroupCreateMenuItems
           creators={presets}
           onClick={onClick}
@@ -220,7 +223,7 @@ const AddWidgetButton = ({ onClick }: Props) => {
       </Group>
       {!!investigationsCreator?.length && (
         <Group>
-          <SectionSubheadline>Investigations</SectionSubheadline>
+          <SectionSubheadline>{t('Investigations')}</SectionSubheadline>
           <GroupCreateMenuItems
             creators={investigationsCreator}
             onClick={onClick}
@@ -230,7 +233,7 @@ const AddWidgetButton = ({ onClick }: Props) => {
       )}
       {!!eventsCreator?.length && (
         <Group>
-          <SectionSubheadline>Events</SectionSubheadline>
+          <SectionSubheadline>{t('Events')}</SectionSubheadline>
           <GroupCreateMenuItems
             creators={eventsCreator}
             onClick={onClick}

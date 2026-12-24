@@ -27,6 +27,7 @@ import type { Value, Condition, Color } from 'views/logic/views/formatting/highl
 import type HighlightingRule from 'views/logic/views/formatting/highlighting/HighlightingRule';
 import useViewsDispatch from 'views/stores/useViewsDispatch';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 const ViewsHighlightingRules = () => {
   const dispatch = useViewsDispatch();
@@ -52,10 +53,13 @@ const ViewsHighlightingRules = () => {
     [dispatch],
   );
 
-  const description =
-    `Search terms and field values can be highlighted. Highlighting your search query in the results can be enabled/disabled in the ${productName} server config.` +
-    'Any field value can be highlighted by clicking on the value and selecting "Highlight this value".\n' +
-    'If a term or a value has more than one rule, the first matching rule is used.';
+  // Was a three-part concatenation, which is why no grep for a single sentence
+  // found it -- and it dropped the separator between the first two parts, so the
+  // UI rendered "…server config.Any field value…". One message, explicit breaks.
+  const description = translate(
+    'Search terms and field values can be highlighted. Highlighting your search query in the results can be enabled/disabled in the {product} server config.\nAny field value can be highlighted by clicking on the value and selecting "Highlight this value".\nIf a term or a value has more than one rule, the first matching rule is used.',
+    { product: productName },
+  );
 
   return (
     <HighlightingRules

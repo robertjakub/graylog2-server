@@ -19,6 +19,7 @@ import { useCallback, useState } from 'react';
 import styled, { css } from 'styled-components';
 
 import useDisclosure from 'util/hooks/useDisclosure';
+import useTranslation from 'i18n/useTranslation';
 
 import styles from './EditableTitle.css';
 
@@ -55,6 +56,7 @@ type Props = {
 };
 
 const EditableTitle = ({ disabled = false, value: propsValue, onChange }: Props) => {
+  const { t } = useTranslation();
   const [value, setValue] = useState(propsValue);
   const [editing, { toggle }] = useDisclosure(false);
 
@@ -95,11 +97,18 @@ const EditableTitle = ({ disabled = false, value: propsValue, onChange }: Props)
   return editing ? (
     <span>
       <form onSubmit={_onSubmit} className={styles.inlineForm}>
-        <StyledInput autoFocus type="text" value={value} onBlur={_onBlur} title="Edit title" onChange={_onChange} />
+        <StyledInput
+          autoFocus
+          type="text"
+          value={value}
+          onBlur={_onBlur}
+          title={t('Edit title')}
+          onChange={_onChange}
+        />
       </form>
     </span>
   ) : (
-    <Title onDoubleClick={_toggleEditing} title={`${value} - Double click the title to edit it.`}>
+    <Title onDoubleClick={_toggleEditing} title={t('{value} - Double click the title to edit it.', { value })}>
       {value}
     </Title>
   );

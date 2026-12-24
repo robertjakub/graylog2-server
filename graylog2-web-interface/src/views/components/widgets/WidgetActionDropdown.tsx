@@ -18,10 +18,12 @@ import * as React from 'react';
 
 import ActionDropdown from 'views/components/common/ActionDropdown';
 import { IconButton } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const WidgetActionDropdown = ({ children }: React.PropsWithChildren) => {
+  const { t } = useTranslation();
   const widgetActionDropdownCaret = (
-    <IconButton name="keyboard_arrow_down" title="Open actions dropdown" showTooltip={false} />
+    <IconButton name="keyboard_arrow_down" title={t('Open actions dropdown')} showTooltip={false} />
   );
 
   return <ActionDropdown element={widgetActionDropdownCaret}>{children}</ActionDropdown>;

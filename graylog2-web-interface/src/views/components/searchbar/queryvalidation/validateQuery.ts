@@ -22,6 +22,7 @@ import type { QueryValidationState } from 'views/components/searchbar/queryvalid
 import generateId from 'logic/generateId';
 import { normalizeFromSearchBarForBackend } from 'views/logic/queries/NormalizeTimeRange';
 import type { QueryString } from 'views/logic/queries/types';
+import { translate } from 'i18n/translate';
 
 export type ValidationQuery = {
   queryString: QueryString | string;
@@ -88,7 +89,7 @@ export const validateQuery = (
       return undefined;
     })
     .catch((error) => {
-      UserNotification.error(`Validating search query failed with status: ${error}`);
+      UserNotification.error(translate('Validating search query failed with status: {error}', { error: error }));
 
       return {
         status: 'OK',

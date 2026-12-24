@@ -27,6 +27,7 @@ import BarVisualizationConfig, {
 } from 'views/logic/aggregationbuilder/visualizations/BarVisualizationConfig';
 import { DEFAULT_AXIS_TYPE } from 'views/logic/aggregationbuilder/visualizations/XYVisualization';
 import { DEFAULT_AXIS_KEY } from 'views/components/visualizations/Constants';
+import { translate } from 'i18n/translate';
 
 import pivotForField from './searchtypes/aggregation/PivotGenerator';
 import AggregationWidget from './aggregationbuilder/AggregationWidget';
@@ -109,8 +110,11 @@ export const resultHistogram = (id: string = generateId()) =>
         .visualization('bar')
         .visualizationConfig(
           BarVisualizationConfig.create(DEFAULT_BARMODE, DEFAULT_AXIS_TYPE, {
-            [DEFAULT_AXIS_KEY]: { title: 'Count' },
-            xaxis: { title: 'Time Range' },
+            // Widget config literals; translated at generation time so a fresh
+            // search view follows the UI language. Saved views keep the title
+            // they were saved with, which is fine -- users can edit it anyway.
+            [DEFAULT_AXIS_KEY]: { title: translate('Count') },
+            xaxis: { title: translate('Time Range') },
           }),
         )
         .rollup(true)

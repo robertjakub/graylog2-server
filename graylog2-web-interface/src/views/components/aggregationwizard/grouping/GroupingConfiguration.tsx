@@ -22,6 +22,7 @@ import { Checkbox } from 'components/bootstrap';
 import type { WidgetConfigFormValues } from 'views/components/aggregationwizard';
 import { FormikFormGroup, HoverForHelp } from 'components/common';
 import { DateType, ValuesType } from 'views/logic/aggregationbuilder/Pivot';
+import { translate } from 'i18n/translate';
 
 import Direction from './configuration/Direction';
 import FieldComponent from './configuration/FieldComponent';
@@ -60,11 +61,11 @@ const SkipEmptyValues = ({ index }: SkipEmptyValuesPropes) => (
     {({ field: { name, value, onChange } }) => (
       <SkipEmptyValuesCheckbox onChange={() => onChange({ target: { name, value: !value } })} checked={value ?? false}>
         <SkipEmptyValuesLabel>
-          Skip Empty Values
-          <SkipEmptyValuesHoverForHelp title="Skip Empty Values">
-            When this is enabled, messages which do not contain the configured fields will be skipped.
+          {translate('Skip Empty Values')}
+          <SkipEmptyValuesHoverForHelp title={translate('Skip Empty Values')}>
+            {translate('When this is enabled, messages which do not contain the configured fields will be skipped.')}
             <p />
-            Otherwise an &quot;(Empty Value)&quot; bucket will be created.
+            {translate('Otherwise an "(Empty Value)" bucket will be created.')}
           </SkipEmptyValuesHoverForHelp>
         </SkipEmptyValuesLabel>
       </SkipEmptyValuesCheckbox>
@@ -85,7 +86,12 @@ const GroupingConfiguration = React.memo(({ index }: Props) => {
       {fieldType === DateType && <Time index={index} />}
       {fieldType === ValuesType && (
         <>
-          <FormikFormGroup label="Limit" name={`groupBy.groupings.${index}.limit`} type="number" bsSize="small" />
+          <FormikFormGroup
+            label={translate('Limit')}
+            name={`groupBy.groupings.${index}.limit`}
+            type="number"
+            bsSize="small"
+          />
           <SkipEmptyValues index={index} />
         </>
       )}

@@ -20,6 +20,7 @@ import { SystemFieldTypes } from '@graylog/server-api';
 
 import type { FieldTypes } from 'views/logic/fieldactions/ChangeFieldType/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   fieldTypes: {},
@@ -41,8 +42,8 @@ const useFieldTypesForMappings = (): {
     queryFn: () =>
       defaultOnError(
         fetchFieldTypes(),
-        'Loading field type options failed with status',
-        'Could not load field type options',
+        translate('Loading field type options failed with status'),
+        translate('Could not load field type options'),
       ),
 
     placeholderData: keepPreviousData,

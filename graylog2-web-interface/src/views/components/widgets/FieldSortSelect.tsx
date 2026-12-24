@@ -23,6 +23,7 @@ import Direction from 'views/logic/aggregationbuilder/Direction';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import SortConfig from 'views/logic/aggregationbuilder/SortConfig';
 import Select from 'components/common/Select';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   fields: Immutable.List<FieldTypeMapping>;
@@ -61,15 +62,16 @@ const onOptionChange = (options: Array<Option>, onChange, value) => {
 };
 
 const FieldSortSelect = ({ fields, onChange, sort }: Props) => {
+  const { t } = useTranslation();
   const options = useMemo(() => sortedOptions(fields), [fields]);
 
   return (
     <Select
-      placeholder="None: click to add fields"
+      placeholder={t('None: click to add fields')}
       onChange={(newValue) => onOptionChange(options, onChange, newValue)}
       options={options}
       clearable={false}
-      aria-label="Select field for sorting"
+      aria-label={t('Select field for sorting')}
       value={currentValue(sort, options)}
     />
   );

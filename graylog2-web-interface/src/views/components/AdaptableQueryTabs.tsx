@@ -48,6 +48,7 @@ import useView from 'views/hooks/useView';
 import useIsNew from 'views/hooks/useIsNew';
 import { updateView, getView } from 'views/api/views';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import { translate } from 'i18n/translate';
 
 import type { QueryTabsProps } from './QueryTabs';
 
@@ -200,7 +201,7 @@ const QueryTab = ({ active, className = undefined, onClick, children, ...rest }:
 
 const NewTabLi = ({ onClick }: { onClick: () => void }) => (
   <li className={NEW_TAB_BUTTON_CLASS}>
-    <Button bsStyle="transparent" title="Create New Page" onClick={onClick}>
+    <Button bsStyle="transparent" title={translate('Create New Page')} onClick={onClick}>
       <Icon name="add" />
     </Button>
   </li>
@@ -211,7 +212,7 @@ const MoreTabsLi = ({ menuItems }: { menuItems: OrderedSet<React.ReactNode> }) =
     <MoreActionsMenu
       className={MORE_TABS_BUTTON_CLASS}
       id="query-tabs-more"
-      aria-label="More Dashboard Pages"
+      aria-label={translate('More Dashboard Pages')}
       keepMounted
       pullRight>
       {menuItems.toArray()}
@@ -367,7 +368,7 @@ const AdaptableQueryTabs = ({
       dispatch(_onCopyToDashboard(selectedDashboardId))
         .then(([newDashboard, newQueryId]) => loadDashboard(history, newDashboard.id, newQueryId))
         .catch((error) => {
-          UserNotification.error(`Copying dashboard page failed with error ${error}`);
+          UserNotification.error(translate('Copying dashboard page failed with error {error}', { error }));
         }),
     [dispatch, history],
   );
@@ -482,7 +483,7 @@ const AdaptableQueryTabs = ({
       </StyledQueryNav>
       <Button
         bsStyle="transparent"
-        title="Open pages configuration"
+        title={translate('Open pages configuration')}
         ref={queriesConfigBtn}
         className="query-config-btn"
         onClick={() => {
@@ -510,8 +511,8 @@ const AdaptableQueryTabs = ({
           onCreateNewDashboard={isNew ? undefined : onCreateNewDashboard}
           onCancel={toggleCopyToDashboardModal}
           activeDashboardId={dashboardId}
-          submitButtonText="Copy page"
-          submitLoadingText="Copying page..."
+          submitButtonText={translate('Copy page')}
+          submitLoadingText={translate('Copying page...')}
         />
       )}
     </Container>

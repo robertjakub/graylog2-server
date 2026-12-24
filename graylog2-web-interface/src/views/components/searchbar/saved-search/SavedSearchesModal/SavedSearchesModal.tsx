@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Modal, Button } from 'components/bootstrap';
 import type View from 'views/logic/views/View';
+import useTranslation from 'i18n/useTranslation';
 
 import SavedSearchesOverview from './SavedSearchesOverview';
 
@@ -27,22 +28,26 @@ type Props = {
   activeSavedSearchId: string;
 };
 
-const SavedSearchesModal = ({ toggleModal, deleteSavedSearch, activeSavedSearchId }: Props) => (
-  <Modal show bsSize="large" onHide={toggleModal}>
-    <Modal.Header>
-      <Modal.Title>Saved Searches</Modal.Title>
-    </Modal.Header>
-    <Modal.Body>
-      <SavedSearchesOverview
-        deleteSavedSearch={deleteSavedSearch}
-        activeSavedSearchId={activeSavedSearchId}
-        onLoadSavedSearch={toggleModal}
-      />
-    </Modal.Body>
-    <Modal.Footer>
-      <Button onClick={toggleModal}>Cancel</Button>
-    </Modal.Footer>
-  </Modal>
-);
+const SavedSearchesModal = ({ toggleModal, deleteSavedSearch, activeSavedSearchId }: Props) => {
+  const { t } = useTranslation();
+
+  return (
+    <Modal show bsSize="large" onHide={toggleModal}>
+      <Modal.Header>
+        <Modal.Title>{t('Saved Searches')}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <SavedSearchesOverview
+          deleteSavedSearch={deleteSavedSearch}
+          activeSavedSearchId={activeSavedSearchId}
+          onLoadSavedSearch={toggleModal}
+        />
+      </Modal.Body>
+      <Modal.Footer>
+        <Button onClick={toggleModal}>{t('Cancel')}</Button>
+      </Modal.Footer>
+    </Modal>
+  );
+};
 
 export default SavedSearchesModal;

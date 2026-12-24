@@ -22,6 +22,7 @@ import { Field, useFormikContext } from 'formik';
 import { Select } from 'components/common';
 import { Input } from 'components/bootstrap';
 import { defaultCompare } from 'logic/DefaultCompare';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -43,6 +44,7 @@ const SortConfiguration = ({
   columnTitle = (column: string) => column,
   directionTitle = (direction: string) => direction,
 }: Props) => {
+  const { t } = useTranslation();
   const { values } = useFormikContext();
   const columnOptions = useMemo(
     () =>
@@ -66,10 +68,14 @@ const SortConfiguration = ({
     <Container>
       <Field name={`${attributeName}.field`}>
         {({ field: { value, onChange, name } }) => (
-          <Input id="sort-configuration-column" label="Column" labelClassName="col-sm-3" wrapperClassName="col-sm-9">
+          <Input
+            id="sort-configuration-column"
+            label={t('Column')}
+            labelClassName="col-sm-3"
+            wrapperClassName="col-sm-9">
             <Select
               id="sort-configuration-column-select"
-              placeholder="Select a column"
+              placeholder={t('Select a column')}
               options={columnOptions}
               clearable={false}
               size="small"
@@ -84,12 +90,12 @@ const SortConfiguration = ({
         {({ field: { value, onChange, name } }) => (
           <Input
             id="sort-configuration-direction"
-            label="Direction"
+            label={t('Direction')}
             labelClassName="col-sm-3"
             wrapperClassName="col-sm-9">
             <Select
               id="sort-configuration-direction-select"
-              placeholder="Select a direction"
+              placeholder={t('Select a direction')}
               options={directionOptions}
               clearable={false}
               size="small"

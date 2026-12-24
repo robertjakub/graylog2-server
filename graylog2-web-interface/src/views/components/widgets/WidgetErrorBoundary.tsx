@@ -16,6 +16,8 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
+
 import ErrorWidget from './ErrorWidget';
 
 type State = {
@@ -43,7 +45,7 @@ export default class WidgetErrorBoundary extends React.Component<Props, State> {
 
     return error ? (
       <ErrorWidget
-        title="While rendering this widget, the following error occurred:"
+        title={translate('While rendering this widget, the following error occurred:')}
         errors={[{ description: error.toString() }]}
       />
     ) : (

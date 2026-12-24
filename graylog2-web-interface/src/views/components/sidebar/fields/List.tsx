@@ -22,6 +22,7 @@ import styled from 'styled-components';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import ElementDimensions from 'components/common/ElementDimensions';
 import isFilteredField from 'views/logic/IsFilteredField';
+import useTranslation from 'i18n/useTranslation';
 
 import ListItem from './ListItem';
 
@@ -66,8 +67,9 @@ const RowComponent = ({ index, style, fieldList, activeQueryFields }: RowCompone
 );
 
 const List = ({ filter, activeQueryFields, allFields, currentGroup }: Props) => {
+  const { t } = useTranslation();
   if (!activeQueryFields) {
-    return <span>No field information available.</span>;
+    return <span>{t('No field information available.')}</span>;
   }
 
   const fieldFilter = filter
@@ -80,7 +82,7 @@ const List = ({ filter, activeQueryFields, allFields, currentGroup }: Props) => 
     .toList();
 
   if (fieldList.isEmpty()) {
-    return <i>No fields to show. Try changing your filter term or select a different field set above.</i>;
+    return <i>{t('No fields to show. Try changing your filter term or select a different field set above.')}</i>;
   }
 
   return (

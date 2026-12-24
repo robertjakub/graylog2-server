@@ -25,6 +25,7 @@ import { Button, FormGroup, InputGroup } from 'components/bootstrap';
 import type { IconName } from 'components/common/Icon';
 import { DATE_TIME_FORMATS } from 'util/DateTime';
 import useUserDateTime from 'hooks/useUserDateTime';
+import useTranslation from 'i18n/useTranslation';
 
 const TIME_ICON_BOD = 'hourglass_top';
 const TIME_ICON_MID = 'hourglass';
@@ -206,6 +207,7 @@ const AbsoluteTimeInput = ({
   disableMinute = false,
   disableSecond = false,
 }: AbsoluteTimeInputProps) => {
+  const { t } = useTranslation();
   const [hourIcon, setHourIcon] = useState<IconName>(TIME_ICON_MID);
   const { toUserTimezone } = useUserDateTime();
 
@@ -262,7 +264,7 @@ const AbsoluteTimeInput = ({
               bsStyle="link"
               bsSize="small"
               onClick={onClickHourToggle}
-              title="Toggle between beginning and end of day">
+              title={t('Toggle between beginning and end of day')}>
               <Icon name={hourIcon} />
             </StyledButton>
           </StyledInputAddon>
@@ -295,7 +297,7 @@ const AbsoluteTimeInput = ({
             onFocus={onFocusSelect}
           />
           <StyledInputAddon>
-            <StyledButton bsStyle="link" bsSize="small" onClick={onClickTimeNow} title="Set to current local time">
+            <StyledButton bsStyle="link" bsSize="small" onClick={onClickTimeNow} title={t('Set to current local time')}>
               <Icon name="calendar_clock" />
             </StyledButton>
           </StyledInputAddon>

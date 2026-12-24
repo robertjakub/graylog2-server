@@ -20,8 +20,10 @@ import ExportModal from 'views/components/export/ExportModal';
 import type { WidgetMenuActionComponentProps } from 'views/components/widgets/Types';
 import useView from 'views/hooks/useView';
 import { IconButton } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const ExportMessageWidgetActionComponent = ({ widget, disabled }: WidgetMenuActionComponentProps) => {
+  const { t } = useTranslation();
   const [showExport, setShowExport] = useState(false);
   const view = useView();
   const showMessageExportModal = () => setShowExport(true);
@@ -32,7 +34,7 @@ const ExportMessageWidgetActionComponent = ({ widget, disabled }: WidgetMenuActi
         disabled={disabled}
         onClick={showMessageExportModal}
         name="download"
-        title="Export all search results"
+        title={t('Export all search results')}
       />
       {showExport && (
         <ExportModal view={view} directExportWidgetId={widget.id} closeModal={() => setShowExport(false)} />

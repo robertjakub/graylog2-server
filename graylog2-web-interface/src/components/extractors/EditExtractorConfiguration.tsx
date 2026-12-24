@@ -29,6 +29,7 @@ import {
   LookupTableExtractorConfiguration,
 } from 'components/extractors/extractors_configuration';
 import ExtractorUtils from 'util/ExtractorUtils';
+import { translate } from 'i18n/translate';
 
 type Props = {
   extractorType: string;
@@ -153,8 +154,12 @@ class EditExtractorConfiguration extends React.Component<
       extractorPreview = (
         <div className="form-group">
           <Col md={10} mdOffset={2}>
-            <Section title="Extractor preview" titleAs="h3">
-              {this.state.extractorPreview === '' ? <em>Nothing will be extracted</em> : this.state.extractorPreview}
+            <Section title={translate('Extractor preview')} titleAs="h3">
+              {this.state.extractorPreview === '' ? (
+                <em>{translate('Nothing will be extracted')}</em>
+              ) : (
+                this.state.extractorPreview
+              )}
             </Section>
           </Col>
         </div>

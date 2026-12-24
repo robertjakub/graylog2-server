@@ -19,6 +19,7 @@ import React from 'react';
 import { Row, Col, Button, Input } from 'components/bootstrap';
 import UserNotification from 'util/UserNotification';
 import { importExtractors } from 'hooks/useExtractors';
+import { translate } from 'i18n/translate';
 
 type ImportExtractorsProps = {
   input: any;
@@ -54,7 +55,7 @@ class ImportExtractors extends React.Component<
         <Col md={12}>
           <Row>
             <Col md={12}>
-              <h2>Extractors JSON</h2>
+              <h2>{translate('Extractors JSON')}</h2>
             </Col>
           </Row>
           <Row>
@@ -69,7 +70,7 @@ class ImportExtractors extends React.Component<
                   rows={30}
                 />
                 <Button type="submit" bsStyle="primary">
-                  Add extractors to input
+                  {translate('Add extractors to input')}
                 </Button>
               </form>
             </Col>

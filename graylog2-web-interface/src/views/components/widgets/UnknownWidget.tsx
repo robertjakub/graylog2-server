@@ -21,6 +21,7 @@ import type { WidgetComponentProps } from 'views/types';
 import { Icon } from 'components/common';
 import ClipboardButton from 'components/common/ClipboardButton';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   height: 100%;
@@ -52,6 +53,7 @@ const OrderedList = styled.ol`
 
 type Props = Pick<WidgetComponentProps, 'config' | 'type'>;
 const UnknownWidget = ({ config, type }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
@@ -64,23 +66,29 @@ const UnknownWidget = ({ config, type }: Props) => {
           <strong>Unknown Widget: {type}</strong>
         </Row>
         <Row>
-          Unfortunately we are not able to render this widget, because we do not know how to handle widgets of type{' '}
-          <strong>{type}</strong>. This might be caused by one of these situations:
+          {t(
+            'Unfortunately we are not able to render this widget, because we do not know how to handle widgets of type {type}. This might be caused by one of these situations:',
+            { type: <strong>{type}</strong> },
+          )}
         </Row>
 
         <Row>
           <OrderedList>
-            <li>You created this widget using a plugin that is now missing.</li>
-            <li>This widget was part of a legacy dashboard and created by a plugin that is not available anymore.</li>
+            <li>{t('You created this widget using a plugin that is now missing.')}</li>
+            <li>
+              {t('This widget was part of a legacy dashboard and created by a plugin that is not available anymore.')}
+            </li>
           </OrderedList>
         </Row>
 
         <Row>
-          What can you do about it? You can load the plugin again, contact the original plugin author for a plugin that
-          works with the current version of {productName}, or remove the widget if you do not need it anymore.
+          {t(
+            'What can you do about it? You can load the plugin again, contact the original plugin author for a plugin that works with the current version of {product}, or remove the widget if you do not need it anymore.',
+            { product: productName },
+          )}
         </Row>
         <Row>
-          Either way, you can copy the widget&rsquo;s config to the clipboard:{' '}
+          {t("Either way, you can copy the widget's config to the clipboard:")}{' '}
           <ClipboardButton
             title={<Icon name="content_copy" size="sm" />}
             text={JSON.stringify(config, null, 2)}

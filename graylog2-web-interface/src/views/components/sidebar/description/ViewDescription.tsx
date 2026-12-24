@@ -21,6 +21,7 @@ import ViewTypeLabel from 'views/components/ViewTypeLabel';
 import useViewType from 'views/hooks/useViewType';
 import useViewMetadata from 'views/hooks/useViewMetadata';
 import { MoreActionsIcon } from 'components/common/MoreActions';
+import useTranslation from 'i18n/useTranslation';
 
 import SearchResultOverview from './SearchResultOverview';
 
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const ViewDescription = ({ results }: Props) => {
+  const { t } = useTranslation();
   const viewMetadata = useViewMetadata();
   const isAdHocSearch = !viewMetadata.id;
   const viewType = useViewType();
@@ -39,7 +41,7 @@ const ViewDescription = ({ results }: Props) => {
 
   const resultsSection = (
     <>
-      <SectionSubheadline>Execution</SectionSubheadline>
+      <SectionSubheadline>{t('Execution')}</SectionSubheadline>
 
       <SearchResultOverview results={results} />
     </>
@@ -48,7 +50,9 @@ const ViewDescription = ({ results }: Props) => {
   if (isAdHocSearch) {
     return (
       <>
-        <SectionInfo>Save the search or export it to a dashboard to add a custom summary and description.</SectionInfo>
+        <SectionInfo>
+          {t('Save the search or export it to a dashboard to add a custom summary and description.')}
+        </SectionInfo>
         {resultsSection}
       </>
     );
@@ -58,14 +62,24 @@ const ViewDescription = ({ results }: Props) => {
     <>
       {(!viewMetadata.summary || !viewMetadata.description) && (
         <SectionInfo>
-          To add a description and summary for this {viewTypeLabel} click on the <MoreActionsIcon /> icon in the search
-          bar to open its action menu. The action menu includes the option &quot;Edit metadata&quot;.
+          {t(
+            'To add a description and summary for this {view} click on the {icon} icon in the search bar to open its action menu. The action menu includes the option "Edit metadata".',
+            { view: viewTypeLabel, icon: <MoreActionsIcon /> },
+          )}
         </SectionInfo>
       )}
       {resultsSection}
-      <SectionSubheadline>Search</SectionSubheadline>
-      <p>{viewMetadata.summary || <i>This {viewTypeLabel} has no summary.</i>}</p>
-      <p>{viewMetadata.description || <i>This {viewTypeLabel} has no description.</i>}</p>
+      <SectionSubheadline>{t('Search')}</SectionSubheadline>
+      <p>
+        {viewMetadata.summary || (
+          <i>{t('This {viewType} has no summary.', { viewType: viewTypeLabel })}</i>
+        )}
+      </p>
+      <p>
+        {viewMetadata.description || (
+          <i>{t('This {viewType} has no description.', { viewType: viewTypeLabel })}</i>
+        )}
+      </p>
     </>
   );
 };

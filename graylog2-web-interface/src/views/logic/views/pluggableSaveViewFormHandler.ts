@@ -17,6 +17,7 @@
 import type { IsPermitted } from 'hooks/usePermissions';
 import type View from 'views/logic/views/View';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 import type { SaveViewControls } from 'views/types';
 
 const executeDuplicationHandler = async (
@@ -29,7 +30,9 @@ const executeDuplicationHandler = async (
   for (const duplicationHandler of duplicationHandlers) {
     // eslint-disable-next-line no-await-in-loop,no-loop-func
     const viewWithPluginData = await duplicationHandler(updatedView, isPermitted).catch((e) => {
-      const errorMessage = `An error occurred when executing a submit handler from a plugin: ${e}`;
+      const errorMessage = translate('An error occurred when executing a submit handler from a plugin: {error}', {
+        error: e,
+      });
       // eslint-disable-next-line no-console
       console.error(errorMessage);
       UserNotification.error(errorMessage);

@@ -22,6 +22,7 @@ import { Spinner } from 'components/common';
 import MessageShow from 'components/search/MessageShow';
 import NumberUtils from 'util/NumberUtils';
 import type { Stream } from 'logic/streams/types';
+import { translate } from 'i18n/translate';
 
 import SimulationChanges from './SimulationChanges';
 import SimulationPreview from './SimulationPreview';
@@ -135,11 +136,15 @@ class SimulationResults extends React.Component<
     ) : null;
 
     const errorMessage = error ? (
-      <Alert bsStyle="danger" title="Error simulating message processing">
+      <Alert bsStyle="danger" title={translate('Error simulating message processing')}>
         <p>
-          Could not simulate processing of message <em>{originalMessage.id}</em> in stream <em>{stream.title}</em>.
+          {translate('Could not simulate processing of message {message} {inStream} {stream}.', {
+            message: <em>{originalMessage.id}</em>,
+            inStream: translate('in stream'),
+            stream: <em>{stream.title}</em>,
+          })}
           <br />
-          Please try loading the message again, or use another message for the simulation.
+          {translate('Please try loading the message again, or use another message for the simulation.')}
         </p>
       </Alert>
     ) : null;
@@ -150,21 +155,21 @@ class SimulationResults extends React.Component<
           <hr />
         </Col>
         <Col md={6}>
-          <h1>Original message</h1>
+          <h1>{translate('Original message')}</h1>
           <div className="message-preview-wrapper">{originalMessagePreview}</div>
         </Col>
         <Col md={6}>
           <div className="pull-right">
             <DropdownButton
               id="simulation-view-options"
-              title="More results"
+              title={translate('More results')}
               bsStyle="default"
               bsSize="small"
               pullRight>
               {this._getViewOptionsMenuItems()}
             </DropdownButton>
           </div>
-          <h1>Simulation results</h1>
+          <h1>{translate('Simulation results')}</h1>
           <p>
             {isLoading
               ? 'Simulating message processing, please wait a moment.'

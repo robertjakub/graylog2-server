@@ -28,6 +28,7 @@ import useGlobalOverride from 'views/hooks/useGlobalOverride';
 import useSearchResult from 'views/hooks/useSearchResult';
 import SearchQueryExecutionInfoHelper from 'views/components/widgets/SearchQueryExecutionInfoHelper';
 import useView from 'views/hooks/useView';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   className?: string;
@@ -65,6 +66,7 @@ const TimerangeInfo = ({
   widgetId = undefined,
   returnsAllRecords = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const { formatTime } = useUserDateTime();
   const { result } = useSearchResult() ?? {};
   const { widgetMapping, search } = useView();
@@ -94,8 +96,8 @@ const TimerangeInfo = ({
   if (returnsAllRecords) {
     return (
       <Wrapper className={className}>
-        <StyledIcon name="warning" title="The result of this widget is independent of the current search." />
-        <TextOverflowEllipsis titleOverride={effectiveTimerangeString}>All Time</TextOverflowEllipsis>
+        <StyledIcon name="warning" title={t('The result of this widget is independent of the current search.')} />
+        <TextOverflowEllipsis titleOverride={effectiveTimerangeString}>{t('All Time')}</TextOverflowEllipsis>
       </Wrapper>
     );
   }

@@ -24,6 +24,7 @@ import { Select } from 'components/common';
 import { Alert } from 'components/bootstrap';
 import type { DecoratorType, Decorator } from 'views/components/messagelist/decorators/Types';
 import generateObjectId from 'logic/generateObjectId';
+import useTranslation from 'i18n/useTranslation';
 
 import InlineForm from './InlineForm';
 import PopoverHelp from './PopoverHelp';
@@ -67,6 +68,7 @@ const AddDecoratorButton = ({
   nextOrder,
   onCreate,
 }: Props) => {
+  const { t } = useTranslation();
   const [typeName, setTypeName] = useState<string | undefined>(undefined);
   const [typeDefinition, setTypeDefinition] = useState<DecoratorType | undefined>(undefined);
   const [validationError, setValidationError] = useState<string | undefined>(undefined);
@@ -131,7 +133,7 @@ const AddDecoratorButton = ({
       <div className={`${DecoratorStyles.decoratorBox} ${DecoratorStyles.addDecoratorButtonContainer}`}>
         <div className={DecoratorStyles.addDecoratorSelect}>
           <Select
-            placeholder="Select decorator"
+            placeholder={t('Select decorator')}
             onChange={_onTypeChange}
             options={decoratorTypeOptions}
             disabled={disabled}

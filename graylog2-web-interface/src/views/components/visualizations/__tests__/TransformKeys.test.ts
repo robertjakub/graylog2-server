@@ -57,6 +57,24 @@ describe('TransformKeys', () => {
     expect(result).toEqual(rows);
   });
 
+  it('normalises the "<format><epoch>" key_as_string fallback into an internal date', () => {
+    // The dev OpenSearch 2.19 answers every date_histogram format with
+    // "<format><epoch millis>" as key_as_string; without this the timeline
+    // widgets receive x values nobody can parse.
+    const rows: Rows = [
+      {
+        source: 'leaf',
+        key: ['date_time1797982200000'],
+        values: [{ source: 'col-leaf', key: [], rollup: false, value: 17 }],
+      },
+    ];
+    const formatTimestamp = (timestamp: DateTime) => moment.utc(timestamp).toISOString();
+
+    const result = transformKeys([Pivot.create(['timestamp'], 'time')], [], formatTimestamp)(rows);
+
+    expect(result[0]).toMatchObject({ key: ['2026-12-22T23:30:00.000Z'] });
+  });
+
   it("transforms row keys using current user's timezone", () => {
     const input: Rows = [
       {

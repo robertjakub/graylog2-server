@@ -21,6 +21,7 @@ import { Icon } from 'components/common';
 import { Button, Input } from 'components/bootstrap';
 import { DATE_TIME_FORMATS } from 'util/DateTime';
 import useUserDateTime from 'hooks/useUserDateTime';
+import useTranslation from 'i18n/useTranslation';
 
 const Wrapper = styled.div`
   width: 100%;
@@ -49,6 +50,7 @@ const AbsoluteDateInput = ({
   className = undefined,
   label = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const { formatTime } = useUserDateTime();
   const _onSetTimeToNow = () => onChange(formatTime(new Date(), 'complete'));
   const _onChange = (event) => onChange(event.target.value);
@@ -66,7 +68,7 @@ const AbsoluteDateInput = ({
         placeholder={DATE_TIME_FORMATS.default}
         value={value}
         buttonAfter={
-          <Button disabled={disabled} onClick={_onSetTimeToNow} title="Insert current date">
+          <Button disabled={disabled} onClick={_onSetTimeToNow} title={t('Insert current date')}>
             <Icon name="calendar_clock" />
           </Button>
         }

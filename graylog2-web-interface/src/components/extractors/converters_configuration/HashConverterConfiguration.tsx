@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Input } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 type HashConverterConfigurationProps = {
   type: string;
@@ -53,7 +54,7 @@ class HashConverterConfiguration extends React.Component<
         <Input
           type="checkbox"
           id={`enable-${this.props.type}-converter`}
-          label="Build MD5 hash from value"
+          label={translate('Build MD5 hash from value')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}

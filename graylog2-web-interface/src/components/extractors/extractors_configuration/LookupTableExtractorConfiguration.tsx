@@ -22,6 +22,7 @@ import Routes from 'routing/Routes';
 import UserNotification from 'util/UserNotification';
 import { testLookupTable } from 'api/tools';
 import { fetchAllLookupTables } from 'components/lookup-tables/hooks/api/lookupTablesAPI';
+import { translate } from 'i18n/translate';
 
 type Props = {
   configuration: any;
@@ -73,7 +74,9 @@ class LookupTableExtractorConfiguration extends React.Component<
 
     promise.then((result) => {
       if (result.error) {
-        UserNotification.warning(`We were not able to run the lookup: ${result.error_message}`);
+        UserNotification.warning(
+          translate('We were not able to run the lookup: {error}', { error: result.error_message }),
+        );
 
         return;
       }
@@ -100,7 +103,9 @@ class LookupTableExtractorConfiguration extends React.Component<
 
     const helpMessage = (
       <span>
-        Lookup tables can be created <Link to={Routes.SYSTEM.LOOKUPTABLES.OVERVIEW}>here</Link>.
+        {translate('Lookup tables can be created {link}.', {
+          link: <Link to={Routes.SYSTEM.LOOKUPTABLES.OVERVIEW}>{translate('here')}</Link>,
+        })}
       </span>
     );
 
@@ -108,14 +113,14 @@ class LookupTableExtractorConfiguration extends React.Component<
       <div>
         <Input
           id="lookup_table_name"
-          label="Lookup Table"
+          label={translate('Lookup Table')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           help={helpMessage}>
           <Row className="row-sm">
             <Col md={11}>
               <Select
-                placeholder="Select a lookup table"
+                placeholder={translate('Select a lookup table')}
                 clearable={false}
                 options={lookupTables}
                 onChange={this._onSelect('lookup_table_name')}

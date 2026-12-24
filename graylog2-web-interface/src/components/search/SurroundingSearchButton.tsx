@@ -25,6 +25,7 @@ import SearchLink from 'views/logic/search/SearchLink';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import useSearchConfiguration from 'hooks/useSearchConfiguration';
+import { translate } from 'i18n/translate';
 
 import type { SearchesConfig } from './SearchConfig';
 
@@ -114,7 +115,7 @@ const SurroundingSearchButton = ({ timestamp, id, messageFields }: Props) => {
         href={searchLink(range, timestamp, id, messageFields, searchConfig, streams, streamCategories)}
         target="_blank"
         rel="noopener noreferrer">
-        {timeRangeOptions[range]}
+        {translate(timeRangeOptions[range])}
       </MenuItem>
     ));
 

@@ -25,6 +25,7 @@ import { useExtractors } from 'hooks/useExtractors';
 import type { ExtractorType } from 'hooks/useExtractors';
 import type { NodeInfo } from 'hooks/useClusterNodes';
 import type { Input } from 'components/messageloaders/Types';
+import useTranslation from 'i18n/useTranslation';
 
 import ExtractorsListItem from './ExtractorsListItem';
 import ExtractorsSortModal from './ExtractorSortModal';
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const ExtractorsList = ({ input, node }: Props) => {
+  const { t } = useTranslation();
   const [showSortModal, setShowSortModal] = useState(false);
   const { data: extractors, refetch } = useExtractors(input.id);
 
@@ -51,7 +53,7 @@ const ExtractorsList = ({ input, node }: Props) => {
   if (extractors?.length > 1) {
     sortExtractorsButton = (
       <Button bsSize="xsmall" bsStyle="primary" className="pull-right" onClick={_openSortModal}>
-        Sort extractors
+        {t('Sort extractors')}
       </Button>
     );
   }
@@ -72,7 +74,7 @@ const ExtractorsList = ({ input, node }: Props) => {
         <Col md={12}>
           <Row className="row-sm">
             <Col md={8}>
-              <h2>Configured extractors</h2>
+              <h2>{t('Configured extractors')}</h2>
             </Col>
             <Col md={4}>{sortExtractorsButton}</Col>
           </Row>

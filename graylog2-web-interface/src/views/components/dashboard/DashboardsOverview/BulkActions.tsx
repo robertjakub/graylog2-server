@@ -21,42 +21,62 @@ import { useCallback } from 'react';
 import { Views } from '@graylog/server-api';
 
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
-import StringUtils from 'util/StringUtils';
 import UserNotification from 'util/UserNotification';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import usePluggableBulkActions from 'hooks/usePluggableBulkActions';
 import { DeleteMenuItem } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const BulkActions = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const { pluggableBulkActions, pluggableBulkActionModals } = usePluggableBulkActions(
     'views.components.dashboardBulkActions',
   );
   const selectedItemsAmount = selectedEntities?.length;
-  const descriptor = StringUtils.pluralize(selectedItemsAmount, 'dashboard', 'dashboards');
 
   const onDelete = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to remove ${selectedItemsAmount} ${descriptor}?`)) {
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(
+        t(
+          '{count, plural, one{Do you really want to remove # dashboard?} other{Do you really want to remove # dashboards?}}',
+          {
+            count: selectedItemsAmount,
+          },
+        ),
+      )
+    ) {
       Views.bulkDelete({ entity_ids: selectedEntities })
         .then(({ failures }) => {
           if (failures?.length) {
             const notDeletedDashboardIds = failures.map(({ entity_id }) => entity_id);
             setSelectedEntities(notDeletedDashboardIds);
             UserNotification.error(
-              `${notDeletedDashboardIds.length} out of ${selectedItemsAmount} selected ${descriptor} could not be deleted.`,
+              t(
+                '{failedCount} out of {count, plural, one{# selected dashboard} other{# selected dashboards}} could not be deleted.',
+                {
+                  failedCount: notDeletedDashboardIds.length,
+                  count: selectedItemsAmount,
+                },
+              ),
             );
           } else {
             setSelectedEntities([]);
             UserNotification.success(
-              `${selectedItemsAmount} ${descriptor} ${StringUtils.pluralize(selectedItemsAmount, 'was', 'were')} deleted successfully.`,
-              'Success',
+              t(
+                '{count, plural, one{# dashboard was deleted successfully.} other{# dashboards were deleted successfully.}}',
+                {
+                  count: selectedItemsAmount,
+                },
+              ),
+              t('Success'),
             );
           }
         })
         .catch((error) => {
-          UserNotification.error(`An error occurred while deleting dashboards. ${error}`);
+          UserNotification.error(t('An error occurred while deleting dashboards. {error}', { error }));
         })
         .finally(() => {
           queryClient.invalidateQueries({
@@ -64,7 +84,7 @@ const BulkActions = () => {
           });
         });
     }
-  }, [descriptor, queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities]);
+  }, [queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities, t]);
 
   return (
     <>

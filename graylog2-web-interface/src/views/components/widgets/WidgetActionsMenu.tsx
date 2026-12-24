@@ -50,6 +50,7 @@ import ExtraMenuWidgetActions from 'views/components/widgets/ExtraMenuWidgetActi
 import { widgetActionsMenuClass } from 'views/components/widgets/Constants';
 import type { ActionComponents } from 'views/components/actions/ActionHandler';
 import { getView, updateView as _updateView } from 'views/api/views';
+import useTranslation from 'i18n/useTranslation';
 
 import ReplaySearchButton from './ReplaySearchButton';
 import ExtraDropdownWidgetActions from './ExtraDropdownWidgetActions';
@@ -157,6 +158,7 @@ type Props = {
 };
 
 const WidgetActionsMenu = ({ isFocused, onPositionsChange, position, title, toggleEdit }: Props) => {
+  const { t } = useTranslation();
   const widget = useContext(WidgetContext);
   const view = useView();
   const { query, timerange, streams, streamCategories } = useContext(DrilldownContext);
@@ -239,7 +241,9 @@ const WidgetActionsMenu = ({ isFocused, onPositionsChange, position, title, togg
               newTab
             />
           </IfDashboard>
-          {isFocused && <IconButton name="fullscreen_exit" title="Un-focus widget" onClick={unsetWidgetFocusing} />}
+          {isFocused && (
+            <IconButton name="fullscreen_exit" title={t('Un-focus widget')} onClick={unsetWidgetFocusing} />
+          )}
         </IfInteractive>
         <ExtraMenuWidgetActions widget={widget} />
         <IfInteractive>
@@ -251,19 +255,19 @@ const WidgetActionsMenu = ({ isFocused, onPositionsChange, position, title, togg
                 onStretch={onPositionsChange}
                 position={position}
               />
-              <IconButton name="fullscreen" title="Focus this widget" onClick={focusWidget} />
+              <IconButton name="fullscreen" title={t('Focus this widget')} onClick={focusWidget} />
             </>
           )}
 
-          <IconButton name="edit_square" title="Edit" iconType="regular" onClick={toggleEdit} />
+          <IconButton name="edit_square" title={t('Edit')} iconType="regular" onClick={toggleEdit} />
 
           <WidgetActionDropdown>
-            <MenuItem onSelect={onDuplicate}>Duplicate</MenuItem>
+            <MenuItem onSelect={onDuplicate}>{t('Duplicate')}</MenuItem>
             <IfSearch>
-              <MenuItem onSelect={() => setShowCopyToDashboard(true)}>Copy to Dashboard</MenuItem>
+              <MenuItem onSelect={() => setShowCopyToDashboard(true)}>{t('Copy to Dashboard')}</MenuItem>
             </IfSearch>
             <IfDashboard>
-              <MenuItem onSelect={() => setShowMoveWidgetToTab(true)}>Move to Page</MenuItem>
+              <MenuItem onSelect={() => setShowMoveWidgetToTab(true)}>{t('Move to Page')}</MenuItem>
             </IfDashboard>
             <ExtraDropdownWidgetActions widget={widget} setComponents={setOverflowingComponents} />
             <MenuItem divider />
@@ -274,8 +278,8 @@ const WidgetActionsMenu = ({ isFocused, onPositionsChange, position, title, togg
             <CopyToDashboard
               onCopyToDashboard={(dashboardId) => onCopyToDashboard(widget.id, dashboardId)}
               onCancel={() => setShowCopyToDashboard(false)}
-              submitLoadingText="Copying widget..."
-              submitButtonText="Copy widget"
+              submitLoadingText={t('Copying widget...')}
+              submitButtonText={t('Copy widget')}
               onCreateNewDashboard={onCreateNewDashboard}
             />
           )}

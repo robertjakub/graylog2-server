@@ -23,6 +23,7 @@ import IconButton from 'components/common/IconButton';
 import { SortableList } from 'components/common';
 import type { Value, Condition, Color } from 'views/logic/views/formatting/highlighting/HighlightingRule';
 import HighlightingRuleClass from 'views/logic/views/formatting/highlighting/HighlightingRule';
+import useTranslation from 'i18n/useTranslation';
 
 import HighlightingRule, { Container, RuleContainer } from './HighlightingRule';
 import ColorPreview from './ColorPreview';
@@ -85,6 +86,7 @@ const HighlightingRules = ({
   onDeleteRule,
   showSearchHighlightInfo = true,
 }: Props) => {
+  const { t } = useTranslation();
   const [showForm, setShowForm] = useState(false);
   const rules = useContext(HighlightingRulesContext) ?? [];
   const rulesWithId = rules.map((rule) => ({
@@ -118,12 +120,12 @@ const HighlightingRules = ({
     <>
       <SectionInfo>{description}</SectionInfo>
       <SectionSubheadline>
-        Active highlights{' '}
+        {t('Active highlights')}{' '}
         <IconButton
           className="pull-right"
           name="add"
           onClick={() => setShowForm(!showForm)}
-          title="Add highlighting rule"
+          title={t('Add highlighting rule')}
         />
       </SectionSubheadline>
       {showForm && <HighlightForm onClose={() => setShowForm(false)} onSubmit={onCreateRule} />}
@@ -131,7 +133,7 @@ const HighlightingRules = ({
       {showSearchHighlightInfo && (
         <Container $displayBorder={!!rulesWithId?.length}>
           <ColorPreview color={DEFAULT_HIGHLIGHT_COLOR} />
-          <RuleContainer>Search terms</RuleContainer>
+          <RuleContainer>{t('Search terms')}</RuleContainer>
         </Container>
       )}
       <SortableList items={rulesWithId} onMoveItem={updateRules} customListItemRender={listItemRender} />

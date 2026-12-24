@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import QueryHelper from 'components/common/QueryHelper';
+import { translate } from 'i18n/translate';
 
 const fieldMap = {
   pattern: 'The pattern of the grok pattern',
@@ -24,7 +25,7 @@ const fieldMap = {
 
 const queryExample = (
   <p>
-    Find grok patterns containing COMMON in the pattern:
+    {translate('Find grok patterns containing COMMON in the pattern:')}
     <br />
     <kbd>pattern:COMMON</kbd>
     <br />

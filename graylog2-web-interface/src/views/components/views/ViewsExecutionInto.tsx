@@ -20,12 +20,14 @@ import isEmpty from 'lodash/isEmpty';
 import useViewsSelector from 'views/stores/useViewsSelector';
 import { selectCurrentQueryResults } from 'views/logic/slices/viewSelectors';
 import ExecutionInfo from 'views/components/views/ExecutionInfo';
+import useTranslation from 'i18n/useTranslation';
 
 const ViewsExecutionInfo = () => {
+  const { t } = useTranslation();
   const result = useViewsSelector(selectCurrentQueryResults);
 
   if (isEmpty(result)) {
-    return <i>No query executed yet.</i>;
+    return <i>{t('No query executed yet.')}</i>;
   }
 
   const total = result?.searchTypes && Object.values(result?.searchTypes)?.find((e) => e.total)?.total;

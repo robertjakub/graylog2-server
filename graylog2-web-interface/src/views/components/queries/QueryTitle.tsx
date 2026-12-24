@@ -24,6 +24,7 @@ import DashboardPageContext from 'views/components/contexts/DashboardPageContext
 import type ViewState from 'views/logic/views/ViewState';
 import useViewsDispatch from 'views/stores/useViewsDispatch';
 import { duplicateQuery } from 'views/logic/slices/viewSlice';
+import useTranslation from 'i18n/useTranslation';
 
 import QueryActionDropdown from './QueryActionDropdown';
 
@@ -57,6 +58,7 @@ const QueryTitle = ({
   openCopyToDashboardModal,
   title,
 }: Props) => {
+  const { t } = useTranslation();
   const [titleValue, setTitleValue] = useState(title);
   const { setDashboardPage } = useContext(DashboardPageContext);
   const dispatch = useViewsDispatch();
@@ -78,9 +80,9 @@ const QueryTitle = ({
 
       {active && (
         <QueryActionDropdown>
-          <MenuItem onSelect={() => openEditModal(titleValue)}>Edit Title</MenuItem>
-          <MenuItem onSelect={_onDuplicate}>Duplicate</MenuItem>
-          <MenuItem onSelect={() => openCopyToDashboardModal(true)}>Copy to Dashboard</MenuItem>
+          <MenuItem onSelect={() => openEditModal(titleValue)}>{t('Edit Title')}</MenuItem>
+          <MenuItem onSelect={_onDuplicate}>{t('Duplicate')}</MenuItem>
+          <MenuItem onSelect={() => openCopyToDashboardModal(true)}>{t('Copy to Dashboard')}</MenuItem>
           <MenuItem divider />
           <MenuItem onSelect={onRemove} disabled={!allowsClosing}>
             Delete

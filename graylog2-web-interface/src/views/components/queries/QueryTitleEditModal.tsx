@@ -18,6 +18,7 @@ import React from 'react';
 
 import BootstrapModalForm from 'components/bootstrap/BootstrapModalForm';
 import Input from 'components/bootstrap/Input';
+import { translate } from 'i18n/translate';
 
 /**
  * Component that allows the user to update a QueryTab title.
@@ -74,16 +75,16 @@ class QueryTitleEditModal extends React.Component<Props, State> {
     return (
       <BootstrapModalForm
         show={showModal}
-        title="Editing dashboard page title"
+        title={translate('Editing dashboard page title')}
         onSubmitForm={this._onDraftSave}
         onCancel={this.close}
-        submitButtonText="Update title"
+        submitButtonText={translate('Update title')}
         bsSize="large">
         <Input
           autoFocus
-          help="Enter a helpful dashboard page title. It has a maximum length of 40 characters."
+          help={translate('Enter a helpful dashboard page title. It has a maximum length of 40 characters.')}
           id="title"
-          label="Title"
+          label={translate('Title')}
           name="title"
           onChange={this._onDraftChange}
           maxLength={40}

@@ -20,6 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const useMinimumRefreshInterval = () => {
   const { data, isInitialLoading } = useQuery({
@@ -28,8 +29,8 @@ const useMinimumRefreshInterval = () => {
     queryFn: () =>
       defaultOnError(
         fetch('GET', qualifyUrl('/system/configuration/minimum_auto_refresh_interval')),
-        'Loading system configuration "minimum_auto_refresh_interval" failed with status',
-        'Could not load configuration option',
+        translate('Loading system configuration "minimum_auto_refresh_interval" failed with status'),
+        translate('Could not load configuration option'),
       ),
   });
 

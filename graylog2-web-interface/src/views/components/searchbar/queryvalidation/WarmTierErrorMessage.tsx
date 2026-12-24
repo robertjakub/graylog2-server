@@ -19,6 +19,7 @@ import * as React from 'react';
 import { adjustFormat } from 'util/DateTime';
 import type { IndexRange } from 'views/components/searchbar/queryvalidation/types';
 import { isSearchingWarmTier } from 'views/components/searchbar/queryvalidation/warmTierValidation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   warmTierIndices: IndexRange[];
@@ -56,8 +57,9 @@ const WarmTierErrorMessage = ({ warmTierIndices }: Props) => {
 
   return (
     <span>
-      The selected time range includes data stored in the Warm Tier, which can be slow to retrieve. Data older than the
-      listed timestamp falls within the Warm Tier for that stream:
+      {translate(
+        'The selected time range includes data stored in the Warm Tier, which can be slow to retrieve. Data older than the listed timestamp falls within the Warm Tier for that stream:',
+      )}
       <br />
       {streamsWithTimestampMap.map((streamWithTimestamp) => (
         <>

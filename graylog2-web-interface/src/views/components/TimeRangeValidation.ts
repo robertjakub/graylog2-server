@@ -29,10 +29,11 @@ import type { DateTime } from 'util/DateTime';
 import { isValidDate } from 'util/DateTime';
 import debounceWithPromise from 'views/logic/debounceWithPromise';
 import { testNaturalDate } from 'api/tools';
+import { translate } from 'i18n/translate';
 
-const invalidDateFormatError = 'Format must be: YYYY-MM-DD [HH:mm:ss[.SSS]].';
-const rangeLimitError = 'Range is outside limit duration.';
-const timeRangeError = 'The "Until" date must come after the "From" date.';
+const invalidDateFormatError = () => translate('Format must be: YYYY-MM-DD [HH:mm:ss[.SSS]].');
+const rangeLimitError = () => translate('Range is outside limit duration.');
+const timeRangeError = () => translate('The "Until" date must come after the "From" date.');
 
 const exceedsDuration = (from: DateTime, to: DateTime, limitDuration: number) =>
   limitDuration > 0 && moment(to).diff(moment(from), 'seconds') > limitDuration;
@@ -44,19 +45,19 @@ const validateAbsoluteTimeRange = (timeRange: AbsoluteTimeRange, limitDuration: 
   } = {};
 
   if (!isValidDate(timeRange.from)) {
-    errors = { ...errors, from: invalidDateFormatError };
+    errors = { ...errors, from: invalidDateFormatError() };
   }
 
   if (!isValidDate(timeRange.to)) {
-    errors = { ...errors, to: invalidDateFormatError };
+    errors = { ...errors, to: invalidDateFormatError() };
   }
 
   if (timeRange.from >= timeRange.to) {
-    errors = { ...errors, to: timeRangeError };
+    errors = { ...errors, to: timeRangeError() };
   }
 
   if (exceedsDuration(timeRange.from, timeRange.to, limitDuration)) {
-    errors = { ...errors, from: rangeLimitError };
+    errors = { ...errors, from: rangeLimitError() };
   }
 
   return errors;
@@ -67,20 +68,20 @@ const validateRelativeTimeRangeWithEnd = (timeRange: RelativeTimeRangeWithEnd, l
 
   if (limitDuration > 0) {
     if (!timeRange.from || timeRange.from - (timeRange.to ?? 0) > limitDuration) {
-      errors = { ...errors, from: rangeLimitError };
+      errors = { ...errors, from: rangeLimitError() };
     }
   }
 
   if (timeRange.from === null) {
-    errors = { ...errors, from: 'Cannot be empty.' };
+    errors = { ...errors, from: translate('Cannot be empty.') };
   }
 
   if (timeRange.from && timeRange.to === null) {
-    errors = { ...errors, to: 'Cannot be empty.' };
+    errors = { ...errors, to: translate('Cannot be empty.') };
   }
 
   if (timeRange.from && timeRange.from <= timeRange.to) {
-    errors = { ...errors, to: timeRangeError };
+    errors = { ...errors, to: timeRangeError() };
   }
 
   return errors;
@@ -97,7 +98,7 @@ const validateKeywordTimeRange = async (
   let errors: { keyword?: string } = {};
 
   if (trim(timeRange.keyword) === '') {
-    errors = { keyword: 'Keyword must not be empty!' };
+    errors = { keyword: translate('Keyword must not be empty!') };
 
     return errors;
   }
@@ -106,13 +107,13 @@ const validateKeywordTimeRange = async (
     const actualTimeRange = await debouncedTestNaturalDate(timeRange.keyword, userTimezone).catch(() => undefined);
 
     if (!actualTimeRange) {
-      errors = { keyword: 'Unable to parse keyword' };
+      errors = { keyword: translate('Unable to parse keyword') };
 
       return errors;
     }
 
     if (exceedsDuration(actualTimeRange.from, actualTimeRange.to, limitDuration)) {
-      errors = { keyword: rangeLimitError };
+      errors = { keyword: rangeLimitError() };
 
       return errors;
     }

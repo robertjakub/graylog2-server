@@ -19,6 +19,7 @@ import styled from 'styled-components';
 import { Field } from 'formik';
 
 import { Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const DirectionOptions = styled.div`
   display: flex;
@@ -37,7 +38,7 @@ const Direction = ({ groupingIndex }: Props) => (
     {({ field: { name, value, onChange, onBlur }, meta: { error } }) => (
       <Input
         id="group-by-direction"
-        label="Direction"
+        label={translate('Direction')}
         error={error}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-7">
@@ -46,7 +47,7 @@ const Direction = ({ groupingIndex }: Props) => (
             checked={value === 'row'}
             formGroupClassName=""
             id={name}
-            label="Row"
+            label={translate('Row')}
             onBlur={onBlur}
             onChange={onChange}
             type="radio"
@@ -56,7 +57,7 @@ const Direction = ({ groupingIndex }: Props) => (
             checked={value === 'column'}
             formGroupClassName=""
             id={name}
-            label="Column"
+            label={translate('Column')}
             onBlur={onBlur}
             onChange={onChange}
             type="radio"

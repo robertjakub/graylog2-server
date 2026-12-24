@@ -31,6 +31,7 @@ import {
 } from 'hooks/useGrokPatterns';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import GrokPatternQueryHelper from './GrokPatternQueryHelper';
 
@@ -232,7 +233,7 @@ class GrokPatterns extends React.Component<
     return (
       <div>
         <PageHeader
-          title="Grok patterns"
+          title={translate('Grok patterns')}
           actions={
             <IfPermitted permissions="inputs:edit">
               <ButtonToolbar>
@@ -279,7 +280,7 @@ class GrokPatterns extends React.Component<
                       headerCellFormatter={_headerCellFormatter}
                       sortByKey="name"
                       rows={patterns}
-                      noDataText="No grok patterns have been found."
+                      noDataText={translate('No grok patterns have been found.')}
                       dataRowFormatter={this._patternFormatter}
                     />
                   </PaginatedList>

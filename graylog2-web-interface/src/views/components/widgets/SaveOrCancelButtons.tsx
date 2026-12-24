@@ -20,6 +20,7 @@ import { useContext, useState } from 'react';
 import WidgetEditApplyAllChangesContext from 'views/components/contexts/WidgetEditApplyAllChangesContext';
 import { ModalSubmit } from 'components/common';
 import DisableSubmissionStateContext from 'views/components/contexts/DisableSubmissionStateContext';
+import useTranslation from 'i18n/useTranslation';
 
 export const UPDATE_WIDGET_BTN_TEXT = 'Update widget';
 
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const SaveOrCancelButtons = ({ onCancel }: Props) => {
+  const { t } = useTranslation();
   const { applyAllWidgetChanges } = useContext(WidgetEditApplyAllChangesContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { disabled: disabledSubmit } = useContext(DisableSubmissionStateContext);
@@ -47,8 +49,8 @@ const SaveOrCancelButtons = ({ onCancel }: Props) => {
   return (
     <ModalSubmit
       isAsyncSubmit
-      submitButtonText={UPDATE_WIDGET_BTN_TEXT}
-      submitLoadingText="Updating widget..."
+      submitButtonText={t(UPDATE_WIDGET_BTN_TEXT)}
+      submitLoadingText={t('Updating widget...')}
       onSubmit={_onSubmit}
       submitButtonType="button"
       disabledSubmit={disabledSubmit}

@@ -24,6 +24,7 @@ import { fetchSavedSearches, queryKey } from 'views/hooks/useSavedSearches';
 import useColumnRenderers from 'views/components/searchbar/saved-search/useColumnRenderes';
 import usePluggableEntityTableElements from 'hooks/usePluggableEntityTableElements';
 import { DEFAULT_LAYOUT } from 'views/components/searchbar/saved-search/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import SearchActions from './SearchActions';
 
@@ -36,6 +37,7 @@ type Props = {
 };
 
 const SavedSearchesOverview = ({ activeSavedSearchId, deleteSavedSearch, onLoadSavedSearch }: Props) => {
+  const { t } = useTranslation();
   const { pluggableAttributes, pluggableExpandedSections } = usePluggableEntityTableElements<View>(null, 'search');
 
   const renderSavedSearchActions = useCallback(
@@ -63,7 +65,7 @@ const SavedSearchesOverview = ({ activeSavedSearchId, deleteSavedSearch, onLoadS
       focusSearchAfterMount
       humanName="Saved Searches"
       keyFn={queryKey}
-      queryHelpComponent={<QueryHelper entityName="search" commonFields={['id', 'title']} />}
+      queryHelpComponent={<QueryHelper entityName={t('search')} commonFields={['id', 'title']} />}
       tableLayout={DEFAULT_LAYOUT}
       withoutURLParams
     />

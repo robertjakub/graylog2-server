@@ -23,6 +23,8 @@ import ModalSubmit from 'components/common/ModalSubmit';
 import MDBaseEditor from 'components/common/MarkdownEditor/BaseEditor';
 import type Widget from 'views/logic/widgets/Widget';
 import { EMPTY_STATE_MAX_LENGTH } from 'views/logic/widgets/emptyState';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import EmptyStatePreview from './EmptyStatePreview';
 
@@ -64,6 +66,7 @@ type Props = {
  * so it shows the skeleton of its visualization with the text which is currently being edited on top.
  */
 const EmptyStateModal = ({ widget, onSave, onClose }: Props) => {
+  const { t } = useTranslation();
   const [text, setText] = useState(widget.emptyState ?? '');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -88,11 +91,11 @@ const EmptyStateModal = ({ widget, onSave, onClose }: Props) => {
     // Form modals must not close on outside click, so that unsaved text is not lost by accident. Escape still closes it.
     <Modal show onHide={onClose} bsSize="large" rootProps={{ closeOnClickOutside: false }}>
       <Modal.Header>
-        <Modal.Title>Edit Empty State</Modal.Title>
+        <Modal.Title>{t('Edit Empty State')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Help>
-          Markdown shown on top of the widget when it has no results. Leave it empty to show the default message.
+          {t('Markdown shown on top of the widget when it has no results. Leave it empty to show the default message.')}
         </Help>
         <Preview data-testid="empty-state-preview">
           <EmptyStatePreview widget={previewWidget} />
@@ -100,14 +103,18 @@ const EmptyStateModal = ({ widget, onSave, onClose }: Props) => {
         <MDBaseEditor id="widget-empty-state" autoFocus value={text} height={180} onChange={setText} />
         <Counter $exceedsLimit={exceedsLimit}>{`${text.length} / ${EMPTY_STATE_MAX_LENGTH}`}</Counter>
         {exceedsLimit && (
-          <div role="alert">The empty state text must not be longer than {EMPTY_STATE_MAX_LENGTH} characters.</div>
+          <div role="alert">
+            {t('The empty state text must not be longer than {maxLength} characters.', {
+              maxLength: EMPTY_STATE_MAX_LENGTH,
+            })}
+          </div>
         )}
         {error && <div role="alert">{error}</div>}
       </Modal.Body>
       <Modal.Footer>
         <ModalSubmit
-          submitButtonText="Save"
-          submitLoadingText="Saving..."
+          submitButtonText={translate('Save')}
+          submitLoadingText={t('Saving...')}
           submitButtonType="button"
           isAsyncSubmit
           isSubmitting={isSubmitting}

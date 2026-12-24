@@ -21,6 +21,7 @@ import { Row, Col, Input } from 'components/bootstrap';
 import DocumentationLink from 'components/support/DocumentationLink';
 import DocsHelper from 'util/DocsHelper';
 import { getValueFromInput } from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 type DateConverterConfigurationProps = {
   type: string;
@@ -66,22 +67,31 @@ class DateConverterConfiguration extends React.Component<
   render() {
     const dateFormatHelpMessage = (
       <span>
-        String format the date uses. Read more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text="documentation" />.
+        {translate('String format the date uses. Read more in the {link}.', {
+          link: (
+            <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text={translate('documentation')} />
+          ),
+        })}
       </span>
     );
 
     const timezoneHelpMessage = (
       <span>
-        Time zone to apply to date. Read more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text="documentation" />.
+        {translate('Time zone to apply to date. Read more in the {link}.', {
+          link: (
+            <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text={translate('documentation')} />
+          ),
+        })}
       </span>
     );
 
     const localeHelpMessage = (
       <span>
-        Locale to use when parsing the date. Read more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text="documentation" />.
+        {translate('Locale to use when parsing the date. Read more in the {link}.', {
+          link: (
+            <DocumentationLink page={DocsHelper.PAGES.PAGE_STANDARD_DATE_CONVERTER} text={translate('documentation')} />
+          ),
+        })}
       </span>
     );
 
@@ -93,7 +103,7 @@ class DateConverterConfiguration extends React.Component<
             this.converterEnabled = converterEnabled;
           }}
           id={`enable-${this.props.type}-converter`}
-          label="Convert to date type"
+          label={translate('Convert to date type')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}
@@ -104,7 +114,7 @@ class DateConverterConfiguration extends React.Component<
               <Input
                 type="text"
                 id={`${this.props.type}_converter_date_format`}
-                label="Format string"
+                label={translate('Format string')}
                 defaultValue={this.props.configuration.date_format}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
@@ -115,7 +125,7 @@ class DateConverterConfiguration extends React.Component<
               />
 
               <Input
-                label="Time Zone"
+                label={translate('Time Zone')}
                 id={`${this.props.type}_converter_timezone`}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9"
@@ -128,7 +138,7 @@ class DateConverterConfiguration extends React.Component<
                 />
               </Input>
               <Input
-                label="Locale"
+                label={translate('Locale')}
                 id={`${this.props.type}_converter_locale`}
                 labelClassName="col-sm-3"
                 wrapperClassName="col-sm-9"

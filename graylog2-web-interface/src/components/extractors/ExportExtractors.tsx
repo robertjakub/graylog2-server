@@ -23,6 +23,7 @@ import * as JSON from 'util/json';
 import { ClipboardButton, Spinner } from 'components/common';
 import { Row, Col, Input } from 'components/bootstrap';
 import Version from 'util/Version';
+import useTranslation from 'i18n/useTranslation';
 
 const useExtractors = (inputId: string) =>
   useQuery({
@@ -37,6 +38,7 @@ type Props = {
 const skippedAttributes = ['id', 'metrics', 'creator_user_id', 'exceptions', 'converter_exceptions'];
 
 const ExportExtractors = ({ id }: Props) => {
+  const { t } = useTranslation();
   const { data: extractors, isLoading } = useExtractors(id);
 
   if (isLoading) {
@@ -63,10 +65,10 @@ const ExportExtractors = ({ id }: Props) => {
       <Col md={12}>
         <Row>
           <Col md={8}>
-            <h2>Extractors JSON</h2>
+            <h2>{t('Extractors JSON')}</h2>
           </Col>
           <Col md={4}>
-            <ClipboardButton title="Copy extractors" className="pull-right" text={formattedJSON} />
+            <ClipboardButton title={t('Copy extractors')} className="pull-right" text={formattedJSON} />
           </Col>
         </Row>
         <Row>

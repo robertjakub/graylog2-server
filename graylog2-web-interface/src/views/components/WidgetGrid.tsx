@@ -43,6 +43,7 @@ import { setIsDirty } from 'views/logic/slices/viewSlice';
 import { widgetDragHandleClass } from 'views/components/widgets/Constants';
 import { selectNewWidget, clearNewWidget } from 'views/logic/slices/widgetsSlice';
 import ScrollToHint from 'views/components/common/ScrollToHint';
+import useTranslation from 'i18n/useTranslation';
 
 import WidgetContainer from './WidgetContainer';
 import WidgetComponent from './WidgetComponent';
@@ -91,6 +92,7 @@ type WidgetsProps = {
 };
 
 const WidgetGridItem = ({ onPositionsChange, positions, widgetId, focusedWidget, isNewWidget }: WidgetsProps) => {
+  const { t } = useTranslation();
   const dispatch = useViewsDispatch();
   const editing = focusedWidget?.id === widgetId && focusedWidget?.editing;
   const widgetPosition = positions[widgetId];
@@ -101,7 +103,7 @@ const WidgetGridItem = ({ onPositionsChange, positions, widgetId, focusedWidget,
       <ScrollToHint
         autoScroll
         scrollContainer={{ current: document.body }}
-        title="Scroll to new widget"
+        title={t('Scroll to new widget')}
         ifTrue={isNewWidget}
         onSettled={onSettled}
       />

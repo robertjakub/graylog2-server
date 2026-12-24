@@ -30,6 +30,7 @@ import type {
 import { Button } from 'components/bootstrap';
 import FieldTypesContext from 'views/components/contexts/FieldTypesContext';
 import AddToQueryHandler from 'views/logic/valueactions/AddToQueryHandler';
+import { translate } from 'i18n/translate';
 
 const AssetDetailsActions = ({ assetId }: { assetId: string }) => {
   const { all } = useContext(FieldTypesContext);
@@ -41,7 +42,7 @@ const AssetDetailsActions = ({ assetId }: { assetId: string }) => {
 
   return (
     <Button bsSize="xs" bsStyle="primary" onClick={() => handleAddToQuery()}>
-      Add to query
+      {translate('Add to query')}
     </Button>
   );
 };

@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Input } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 type UppercaseConverterConfigurationProps = {
   type: string;
@@ -53,7 +54,7 @@ class UppercaseConverterConfiguration extends React.Component<
         <Input
           type="checkbox"
           id={`enable-${this.props.type}-converter`}
-          label="Transform value to uppercase"
+          label={translate('Transform value to uppercase')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}

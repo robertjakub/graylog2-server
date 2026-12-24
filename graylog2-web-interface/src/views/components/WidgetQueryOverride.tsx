@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import type { QueryString } from 'views/logic/queries/types';
+import { translate } from 'i18n/translate';
 
 import BasicQueryInput from './searchbar/queryinput/AsyncBasicQueryInput';
 
@@ -73,7 +74,7 @@ const WidgetQueryOverride = ({ value, onReset }: Props) => (
     <QueryInfo>
       <StyledBasicQueryInput disabled value={value.query_string} height={34} wrapEnabled={false} maxLines={1} />
       <ResetButton bsSize="xs" bsStyle="primary" onClick={onReset} data-testid="reset-global-query">
-        Reset Global Filter
+        {translate('Reset Global Filter')}
       </ResetButton>
     </QueryInfo>
   </Wrapper>

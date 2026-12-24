@@ -21,6 +21,7 @@ import { Row, Col, Input } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import { getValueFromInput } from 'util/FormsUtils';
 import { fetchAllLookupTables } from 'components/lookup-tables/hooks/api/lookupTablesAPI';
+import { translate } from 'i18n/translate';
 
 type Props = {
   type: string;
@@ -80,7 +81,9 @@ class LookupTableConverterConfiguration extends React.Component<Props, { lookupT
 
     const helpMessage = (
       <span>
-        Lookup tables can be created <Link to={Routes.SYSTEM.LOOKUPTABLES.OVERVIEW}>here</Link>.
+        {translate('Lookup tables can be created {link}.', {
+          link: <Link to={Routes.SYSTEM.LOOKUPTABLES.OVERVIEW}>{translate('here')}</Link>,
+        })}
       </span>
     );
 
@@ -92,7 +95,7 @@ class LookupTableConverterConfiguration extends React.Component<Props, { lookupT
             this.converterEnabled = converterEnabled;
           }}
           id={`enable-${this.props.type}-converter`}
-          label="Convert value by using lookup table"
+          label={translate('Convert value by using lookup table')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked
           onChange={this._toggleConverter}
@@ -103,13 +106,13 @@ class LookupTableConverterConfiguration extends React.Component<Props, { lookupT
             <div className="xtrc-converter-subfields">
               <Input
                 id="lookup_table_name"
-                label="Lookup Table"
+                label={translate('Lookup Table')}
                 labelClassName="col-md-3"
                 wrapperClassName="col-md-9"
                 required={this.converterEnabled && this.converterEnabled.getChecked()}
                 help={helpMessage}>
                 <Select
-                  placeholder="Select a lookup table"
+                  placeholder={translate('Select a lookup table')}
                   clearable={false}
                   options={lookupTables}
                   onChange={this._onSelect('lookup_table_name')}

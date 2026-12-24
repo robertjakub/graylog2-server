@@ -22,6 +22,7 @@ import { SearchSuggestions } from '@graylog/server-api';
 import IconButton from 'components/common/IconButton';
 import type { Editor } from 'views/components/searchbar/queryinput/ace-types';
 import { startAutocomplete } from 'views/components/searchbar/queryinput/commands';
+import useTranslation from 'i18n/useTranslation';
 
 const QUERY_HISTORY_LIMIT = 100;
 
@@ -67,6 +68,8 @@ type Props = {
 };
 
 const QueryHistoryButton = ({ editorRef }: Props) => {
+  const { t } = useTranslation();
+
   const showQueryHistory = async () => {
     if (editorRef.current) {
       editorRef.current.focus();
@@ -77,7 +80,7 @@ const QueryHistoryButton = ({ editorRef }: Props) => {
 
   return (
     <ButtonContainer>
-      <IconButton name="history" onClick={showQueryHistory} title="Open query history" />
+      <IconButton name="history" onClick={showQueryHistory} title={t('Open query history')} />
     </ButtonContainer>
   );
 };

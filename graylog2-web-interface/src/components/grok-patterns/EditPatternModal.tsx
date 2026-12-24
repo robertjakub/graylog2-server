@@ -19,6 +19,7 @@ import React from 'react';
 import { Alert, BootstrapModalForm, Input, Button } from 'components/bootstrap';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import GrokPatternInput from './GrokPatternInput';
 
@@ -172,7 +173,7 @@ class EditPatternModal extends React.Component<
     if (create) {
       triggerButtonContent = 'Create pattern';
     } else {
-      triggerButtonContent = <span>Edit</span>;
+      triggerButtonContent = <span>{translate('Edit')}</span>;
     }
 
     return (
@@ -192,7 +193,7 @@ class EditPatternModal extends React.Component<
             <Input
               type="text"
               id={this._getId('pattern-name')}
-              label="Name"
+              label={translate('Name')}
               onChange={this._onNameChange}
               value={name}
               bsStyle={error ? 'error' : null}
@@ -206,20 +207,20 @@ class EditPatternModal extends React.Component<
             />
             <GrokPatternInput onPatternChange={this._onPatternChange} pattern={pattern} patterns={patterns} />
             {testError && (
-              <Alert bsStyle="danger" title="Grok Error">
+              <Alert bsStyle="danger" title={translate('Grok Error')}>
                 <code style={{ display: 'block', whiteSpace: 'pre-wrap' }}>{testError}</code>
               </Alert>
             )}
             <Input
               type="textarea"
               id={this._getId('sampleData')}
-              label="Sample Data"
-              help="Here you can add sample data to test your pattern"
+              label={translate('Sample Data')}
+              help={translate('Here you can add sample data to test your pattern')}
               onChange={this._onSampleDataChange}
               value={sampleData}
             />
             <Button bsStyle="info" onClick={this._testPattern}>
-              Test with Sample Data
+              {translate('Test with Sample Data')}
             </Button>
             <br />
             <br />
@@ -228,8 +229,8 @@ class EditPatternModal extends React.Component<
               id={this._getId('test_result')}
               readOnly
               rows={8}
-              help="Will contain the result of your test in a JSON format"
-              label="Test Result"
+              help={translate('Will contain the result of your test in a JSON format')}
+              label={translate('Test Result')}
               value={testResult}
             />
           </fieldset>

@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import IconButton from 'components/common/IconButton';
+import useTranslation from 'i18n/useTranslation';
 
 const Wrapper = styled.div`
   border-radius: 6px;
@@ -118,14 +119,17 @@ const ElementConfigurationSection = ({
   onCreate,
   sectionTitle = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const title = sectionTitle ?? elementTitle;
 
   return (
     <Wrapper data-testid={`${title}-section`}>
       <Header $isEmpty={isEmpty}>
-        <ElementTitle $isEmpty={isEmpty}>{title}</ElementTitle>
+        <ElementTitle $isEmpty={isEmpty}>{t(title)}</ElementTitle>
         <ElementActions>
-          {allowCreate && <StyledIconButton title={`Add a ${elementTitle}`} name="add" onClick={onCreate} />}
+          {allowCreate && (
+            <StyledIconButton title={t('Add a {elementTitle}', { elementTitle })} name="add" onClick={onCreate} />
+          )}
         </ElementActions>
       </Header>
       <div>{children}</div>

@@ -28,6 +28,7 @@ import useUserDateTime from 'hooks/useUserDateTime';
 import { InputDescription, TextInput, Timestamp } from 'components/common';
 import debounceWithPromise from 'views/logic/debounceWithPromise';
 import { EMPTY_RANGE } from 'views/components/time-range-picker/TimeRangeDisplay';
+import { translate } from 'i18n/translate';
 
 const Headline = styled.h3`
   margin-bottom: 5px;
@@ -78,7 +79,7 @@ const KeywordTimeRangePreview = () => {
     <EffectiveTimeRangeTable>
       <tbody>
         <tr>
-          <td>From</td>
+          <td>{translate('From')}</td>
           <td>
             <TimePreview dateTime={data?.from} isLoading={isFetching} />
           </td>
@@ -101,7 +102,7 @@ type Props = {
 const TabKeywordTimeRange = ({ disabled = false }: Props) => (
   <Row className="no-bm">
     <Col sm={5}>
-      <Headline>Time range:</Headline>
+      <Headline>{translate('Time range:')}</Headline>
       <Field name="timeRangeTabs.keyword.keyword">
         {({ field: { name, value, onChange }, meta: { error } }) => (
           <FormGroup
@@ -113,49 +114,56 @@ const TabKeywordTimeRange = ({ disabled = false }: Props) => (
               size="lg"
               name={name}
               disabled={disabled}
-              placeholder="Last week"
-              title="Keyword input"
-              aria-label="Keyword input"
+              placeholder={translate('Last week')}
+              title={translate('Keyword input')}
+              aria-label={translate('Keyword input')}
               onChange={onChange}
               required
               value={value}
             />
-            <InputDescription error={error} help="Specify the time frame for the search in natural language." />
+            <InputDescription
+              error={error}
+              help={translate('Specify the time frame for the search in natural language (English only).')}
+            />
           </FormGroup>
         )}
       </Field>
 
-      <b>Preview</b>
+      <b>{translate('Preview')}</b>
       <KeywordTimeRangePreview />
     </Col>
 
     <Col sm={7}>
-      <b>Examples</b>
+      <b>{translate('Examples')}</b>
       <p>
-        <code>last month</code> searches the previous calendar month, e.g. from 1st of November to 1st of December
+        <code>{translate('last month')}</code>{' '}
+        {translate('searches the previous calendar month, e.g. from 1st of November to 1st of December')}
       </p>
 
       <p>
-        <code>4 hours ago</code> searches between four hours ago and now
+        <code>{translate('4 hours ago')}</code> {translate('searches between four hours ago and now')}
       </p>
 
       <p>
-        <code>1st of april to 2 days ago</code> searches between 1st of April and 2 days ago
+        <code>{translate('1st of april to 2 days ago')}</code>{' '}
+        {translate('searches between 1st of April and 2 days ago')}
       </p>
 
       <p>
-        <code>yesterday midnight +0200 to today midnight +0200</code> searches between yesterday midnight and today
-        midnight in timezone +0200 - will be 22:00 in UTC
+        <code>{translate('yesterday midnight +0200 to today midnight +0200')}</code>{' '}
+        {translate('searches between yesterday midnight and today midnight in timezone +0200 - will be 22:00 in UTC')}
       </p>
 
       <p>
-        Please consult the{' '}
-        <DocumentationLink
-          page={DocsHelper.PAGES.TIME_FRAME_SELECTOR}
-          title="Keyword Time Range Documentation"
-          text="documentation"
-        />{' '}
-        for more details.
+        {translate('Please consult the {link} for more details.', {
+          link: (
+            <DocumentationLink
+              page={DocsHelper.PAGES.TIME_FRAME_SELECTOR}
+              title={translate('Keyword Time Range Documentation')}
+              text={translate('documentation')}
+            />
+          ),
+        })}
       </p>
     </Col>
   </Row>

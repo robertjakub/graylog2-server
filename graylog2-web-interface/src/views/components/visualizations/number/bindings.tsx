@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import type { VisualizationType } from 'views/types';
 import NumberVisualization from 'views/components/visualizations/number/NumberVisualization';
+import { translate } from 'i18n/translate';
 import NumberVisualizationConfig, {
   DEFAULT_COLOR_PREFERENCE,
 } from 'views/logic/aggregationbuilder/visualizations/NumberVisualizationConfig';
@@ -58,16 +59,15 @@ const singleNumber: VisualizationType<
         helpComponent: () => (
           <>
             <p>
-              If the user enables trending, a separate box is shown below the current value, indicating the direction of
-              the change by an icon as well as the absolute and the relative differences between the current value and
-              the previous one.
+              {translate(
+                'If the user enables trending, a separate box is shown below the current value, indicating the direction of the change by an icon as well as the absolute and the relative differences between the current value and the previous one.',
+              )}
             </p>
 
             <p>
-              The previous value is calculated by performing two searches in the background, which are completely
-              identical besides the timerange. The timerange of the first search is identical to the one configured for
-              this query/this widget, the second one is the same timerange, but with an offset of the timerange length
-              shifted to the past.
+              {translate(
+                'The previous value is calculated by performing two searches in the background, which are completely identical besides the timerange. The timerange of the first search is identical to the one configured for this query/this widget, the second one is the same timerange, but with an offset of the timerange length shifted to the past.',
+              )}
             </p>
           </>
         ),

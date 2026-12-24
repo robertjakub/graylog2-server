@@ -22,23 +22,25 @@ import DocsHelper from 'util/DocsHelper';
 import DashboardsOverview from 'views/components/dashboard/DashboardsOverview';
 import CreateButton from 'components/common/CreateButton';
 import IfPermitted from 'components/common/IfPermitted';
+import { translate } from 'i18n/translate';
 
 const DashboardsPage = () => (
-  <DocumentTitle title="Dashboards">
+  <DocumentTitle title={translate('Dashboards')}>
     <PageHeader
-      title="Dashboards"
+      title={translate('Dashboards')}
       actions={
         <IfPermitted permissions={['dashboards:create']}>
           <CreateButton entityKey="Dashboard" />
         </IfPermitted>
       }
       documentationLink={{
-        title: 'Dashboard documentation',
+        title: translate('Dashboard documentation'),
         path: DocsHelper.PAGES.DASHBOARDS,
       }}>
       <span>
-        Use dashboards to create specific views on your messages. Create a new dashboard here and add any graph or chart
-        you create in other parts of the application with one click.
+        {translate(
+          'Use dashboards to create specific views on your messages. Create a new dashboard here and add any graph or chart you create in other parts of the application with one click.',
+        )}
       </span>
     </PageHeader>
 

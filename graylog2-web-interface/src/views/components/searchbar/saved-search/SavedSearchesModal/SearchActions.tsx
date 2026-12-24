@@ -25,6 +25,7 @@ import EntityShareModal from 'components/permissions/EntityShareModal';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 const onDelete = (
   e: React.MouseEvent<HTMLButtonElement>,
@@ -55,6 +56,7 @@ type Props = {
 };
 
 const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Props) => {
+  const { t } = useTranslation();
   const { deselectEntity } = useSelectedEntities();
   const { refetch } = useTableFetchContext();
   const [showShareModal, setShowShareModal] = useState(false);
@@ -85,7 +87,7 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
           entityId={search.id}
           entityType="search"
           entityTitle={search.title}
-          description="Search for a User or Team to add as collaborator on this search."
+          description={t('Search for a User or Team to add as collaborator on this search.')}
           onClose={toggleEntityShareModal}
         />
       )}

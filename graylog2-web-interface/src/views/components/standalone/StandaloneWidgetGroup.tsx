@@ -33,6 +33,7 @@ import ErrorWidget from 'views/components/widgets/ErrorWidget';
 import type { SearchExecutors } from 'views/logic/slices/searchExecutionSlice';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import useIntersectionObserver from 'hooks/useIntersectionObserver';
+import { translate } from 'i18n/translate';
 
 import createStandaloneView, { STANDALONE_QUERY_ID } from './createStandaloneView';
 import StandaloneFieldTypesContext from './StandaloneFieldTypesContext';
@@ -104,7 +105,7 @@ const Group = ({ widgets, titles, loadingPlaceholder, children = undefined }: Gr
   if (error) {
     return (
       <ErrorWidget
-        title="While preparing the search for these widgets, the following error occurred:"
+        title={translate('While preparing the search for these widgets, the following error occurred:')}
         errors={[{ description: error.message }]}
       />
     );
@@ -162,7 +163,7 @@ const StandaloneWidgetGroup = ({
   titles = {},
   searchExecutors = undefined,
   fieldTypes = undefined,
-  loadingPlaceholder = <Spinner text="Loading widgets..." />,
+  loadingPlaceholder = <Spinner text={translate('Loading widgets...')} />,
   interactionMode = 'read-only',
   lazy = false,
   children = undefined,

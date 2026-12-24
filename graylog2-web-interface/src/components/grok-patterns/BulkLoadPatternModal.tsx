@@ -22,6 +22,7 @@ import BootstrapModalForm from 'components/bootstrap/BootstrapModalForm';
 import { bulkImportGrokPatterns } from 'hooks/useGrokPatterns';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 type BulkLoadPatternModalProps = {
   onSuccess: (...args: any[]) => void;
@@ -88,13 +89,13 @@ class BulkLoadPatternModal extends React.Component<
     return (
       <span>
         <Button bsStyle="info" style={{ marginRight: 5 }} onClick={this._openModal}>
-          Import pattern file
+          {translate('Import pattern file')}
         </Button>
 
         <BootstrapModalForm
           show={this.state.showModal}
-          title="Import Grok patterns from file"
-          submitButtonText="Upload"
+          title={translate('Import Grok patterns from file')}
+          submitButtonText={translate('Upload')}
           onCancel={this._closeModal}
           onSubmitForm={this._onSubmit}>
           <Input
@@ -104,7 +105,7 @@ class BulkLoadPatternModal extends React.Component<
               this.patternFile = patternFile;
             }}
             name="patterns"
-            label="Pattern file"
+            label={translate('Pattern file')}
             help="A file containing Grok patterns, one per line. Name and patterns should be separated by whitespace."
             required
           />
@@ -113,7 +114,7 @@ class BulkLoadPatternModal extends React.Component<
             type="radio"
             name="import-strategy"
             value="ABORT_ON_CONFLICT"
-            label="Abort import if a pattern with the same name already exists"
+            label={translate('Abort import if a pattern with the same name already exists')}
             defaultChecked
             onChange={(e) => this._onImportStrategyChange(e)}
           />
@@ -122,7 +123,7 @@ class BulkLoadPatternModal extends React.Component<
             type="radio"
             name="import-strategy"
             value="REPLACE_ON_CONFLICT"
-            label="Replace existing patterns with the same name"
+            label={translate('Replace existing patterns with the same name')}
             onChange={(e) => this._onImportStrategyChange(e)}
           />
           <Input
@@ -130,7 +131,7 @@ class BulkLoadPatternModal extends React.Component<
             type="radio"
             name="import-strategy"
             value="DROP_ALL_EXISTING"
-            label="Drop all existing patterns before import"
+            label={translate('Drop all existing patterns before import')}
             onChange={(e) => this._onImportStrategyChange(e)}
           />
         </BootstrapModalForm>

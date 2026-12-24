@@ -25,6 +25,7 @@ import type { ViewType } from './View';
 import ViewState from './ViewState';
 
 import { resultHistogram, allMessagesTable } from '../Widgets';
+import { translate } from 'i18n/translate';
 import WidgetPosition from '../widgets/WidgetPosition';
 import type Widget from '../widgets/Widget';
 
@@ -88,7 +89,7 @@ const _defaultWidgets: DefaultWidgets = {
     const titles = {
       widget: {
         [histogram.id]: 'Message Count',
-        [messageTable.id]: 'All Messages',
+        [messageTable.id]: translate('All Messages'),
       },
     };
 

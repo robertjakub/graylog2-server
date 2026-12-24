@@ -29,6 +29,7 @@ import type { Message } from 'views/components/messagelist/Types';
 import type { Stream } from 'logic/streams/types';
 import type { Input } from 'components/messageloaders/Types';
 import NodeName from 'views/components/messagelist/NodeName';
+import { translate } from 'i18n/translate';
 
 const Span = styled.span`
   word-break: break-word;
@@ -45,7 +46,7 @@ const MessageActions = ({ messageIndex, messageId }: { messageIndex: string | un
 const InputName = ({ inputs, inputId }: { inputs: Immutable.Map<string, Input> | undefined; inputId: string }) => {
   const input = inputs?.get(inputId);
 
-  return input ? <Span>{input.title}</Span> : <>deleted input</>;
+  return input ? <Span>{input.title}</Span> : <>{translate('deleted input')}</>;
 };
 
 const StreamLinks = ({

@@ -20,6 +20,7 @@ import type View from 'views/logic/views/View';
 import type { Requirements } from 'views/logic/views/View';
 import { HoverForHelp, Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const missingRequirements = (requires: Requirements, requirementsProvided: Array<string>) =>
   Object.fromEntries(Object.entries(requires).filter(([require]) => !requirementsProvided.includes(require)));
@@ -40,6 +41,7 @@ type Props = {
 };
 
 const TitleCell = ({ dashboard: { id, requires, title }, requirementsProvided }: Props) => {
+  const { t } = useTranslation();
   const _missingRequirements = missingRequirements(requires, requirementsProvided);
   const isMissingRequirements = Object.keys(_missingRequirements).length > 0;
 
@@ -47,7 +49,7 @@ const TitleCell = ({ dashboard: { id, requires, title }, requirementsProvided }:
     return (
       <>
         {title}
-        <HoverForHelp title="Missing Requirements">
+        <HoverForHelp title={t('Missing Requirements')}>
           <RequirementsList requirements={_missingRequirements} />
         </HoverForHelp>
       </>

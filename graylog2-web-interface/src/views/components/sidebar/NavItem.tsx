@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import Icon from 'components/common/Icon';
 import type { IconName } from 'components/common/Icon';
 import { Link } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type ContainerProps = {
   $isSelected: boolean;
@@ -187,7 +188,7 @@ const NavItem = ({
       aria-label={ariaLabel}
       $isSelected={isSelected}
       onClick={!disabled ? onClick : undefined}
-      title={title}
+      title={translate(title)}
       $sidebarIsPinned={sidebarIsPinned}
       $disabled={disabled}>
       <IconWrap $isLink={isLink} $isSelected={isSelected} $sidebarIsPinned={sidebarIsPinned} $disabled={disabled}>
@@ -195,7 +196,7 @@ const NavItem = ({
       </IconWrap>
       {(isLink ? true : !isSelected) && (
         <Title>
-          <span>{title}</span>
+          <span>{translate(title)}</span>
         </Title>
       )}
     </Container>

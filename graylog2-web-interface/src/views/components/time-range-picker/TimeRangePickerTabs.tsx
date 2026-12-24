@@ -31,6 +31,7 @@ import type { DateTime, DateTimeFormats } from 'util/DateTime';
 import { toDateObject } from 'util/DateTime';
 import { RELATIVE_CLASSIFIED_ALL_TIME_RANGE } from 'views/components/time-range-picker/RelativeTimeRangeClassifiedHelper';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import TabAbsoluteTimeRange from './TabAbsoluteTimeRange';
 import TabKeywordTimeRange from './TabKeywordTimeRange';
@@ -69,7 +70,7 @@ const timeRangeTypeTabs = ({ activeTab, limitDuration, tabs }: TimeRangeTabsArgu
 
       return {
         type,
-        name,
+        name: translate(name),
         content: type === activeTab ? <TimeRangeTypeTab disabled={false} limitDuration={limitDuration} /> : null,
       };
     });

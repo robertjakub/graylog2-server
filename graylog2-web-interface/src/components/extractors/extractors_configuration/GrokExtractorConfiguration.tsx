@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testGrok } from 'api/tools';
 import { loadGrokPatterns } from 'hooks/useGrokPatterns';
+import { translate } from 'i18n/translate';
 
 import Style from './GrokExtractorConfiguration.css';
 
@@ -111,7 +112,9 @@ class GrokExtractorConfiguration extends React.Component<
       }
 
       if (!result.matched) {
-        UserNotification.warning('We were not able to run the grok extraction. Please check your parameters.');
+        UserNotification.warning(
+          translate('We were not able to run the grok extraction. Please check your parameters.'),
+        );
 
         return;
       }
@@ -151,16 +154,16 @@ class GrokExtractorConfiguration extends React.Component<
         <Input
           type="checkbox"
           id="named_captures_only"
-          label="Named captures only"
+          label={translate('Named captures only')}
           wrapperClassName="col-md-offset-2 col-md-10"
           defaultChecked={configuration.named_captures_only}
           onChange={this._onChange('named_captures_only')}
-          help="Only put the explicitly named captures into the message."
+          help={translate('Only put the explicitly named captures into the message.')}
         />
 
         <Row>
           <Col mdOffset={1} md={1}>
-            <ControlLabel className="col-md-offset-2">Grok pattern</ControlLabel>
+            <ControlLabel className="col-md-offset-2">{translate('Grok pattern')}</ControlLabel>
           </Col>
           <Col md={10}>
             <GrokPatternInput

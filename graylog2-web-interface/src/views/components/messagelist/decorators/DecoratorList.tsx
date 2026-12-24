@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
 import { SortableList } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import DecoratorStyles from './decoratorStyles.css';
 
@@ -57,7 +58,7 @@ class DecoratorList extends React.Component<Props> {
       return (
         <AlertContainer>
           <Alert bsStyle="info" className={DecoratorStyles.noDecoratorsAlert}>
-            No decorators configured.
+            {translate('No decorators configured.')}
           </Alert>
         </AlertContainer>
       );

@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import ActionDropdown from 'views/components/common/ActionDropdown';
 import IconButton from 'components/common/IconButton';
+import { translate } from 'i18n/translate';
 
 type Props = {
   children: React.ReactElement | React.ReactElement[];
@@ -26,7 +27,12 @@ type Props = {
 const QueryActionDropdown = ({ children }: Props) => (
   <ActionDropdown
     element={
-      <IconButton name="arrow_drop_down" data-testid="query-action-dropdown" title="Page Actions" showTooltip={false} />
+      <IconButton
+        name="arrow_drop_down"
+        data-testid="query-action-dropdown"
+        title={translate('Page Actions')}
+        showTooltip={false}
+      />
     }>
     {children}
   </ActionDropdown>

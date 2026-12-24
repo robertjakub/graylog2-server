@@ -78,6 +78,7 @@ import { selectCurrentQueryResults } from 'views/logic/slices/viewSelectors';
 import useSearchResultTimeRangeErrorCheck from 'views/hooks/useSearchResultTimeRangeErrorCheck';
 import StreamsFilter from 'views/components/searchbar/StreamsFilter';
 import type { StreamsAndCategoriesSelection } from 'views/components/common/StreamsAndCategoriesFilter';
+import useTranslation from 'i18n/useTranslation';
 
 import SearchBarForm from './searchbar/SearchBarForm';
 
@@ -178,6 +179,7 @@ type Props = {
 };
 
 const SearchBar = ({ onSubmit = defaultProps.onSubmit, scrollContainer }: Props) => {
+  const { t } = useTranslation();
   const editorRef = useRef<Editor>(null);
   const view = useView();
   const streams = useContext(StreamsContext);
@@ -262,7 +264,7 @@ const SearchBar = ({ onSubmit = defaultProps.onSubmit, scrollContainer }: Props)
                   <ScrollToHint
                     scrollContainer={scrollContainer}
                     ifValueChanges={query.query_string}
-                    title="Scroll to search bar"
+                    title={t('Scroll to search bar')}
                   />
                   <SearchBarContainer>
                     <TimeRangeRow>
@@ -320,7 +322,9 @@ const SearchBar = ({ onSubmit = defaultProps.onSubmit, scrollContainer }: Props)
                                         streams={values.streamsAndCategories?.streams}
                                         name={name}
                                         onChange={onChange}
-                                        placeholder='Type your search query here and press enter. E.g.: ("not found" AND http) OR http_response_code:[400 TO 404]'
+                                        placeholder={t(
+                                          'Type your search query here and press enter. E.g.: ("not found" AND http) OR http_response_code:[400 TO 404]',
+                                        )}
                                         error={error}
                                         isValidating={isValidating}
                                         warning={warnings.queryString}

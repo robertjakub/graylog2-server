@@ -29,6 +29,7 @@ import { matchesDecoratorStream, matchesDecoratorStreamCategories } from 'views/
 import UpdateSearchForWidgets from 'views/logic/views/UpdateSearchForWidgets';
 import ViewState from 'views/logic/views/ViewState';
 import { allMessagesTable, resultHistogram } from 'views/logic/Widgets';
+import { translate } from 'i18n/translate';
 import type Widget from 'views/logic/widgets/Widget';
 import WidgetPosition from 'views/logic/widgets/WidgetPosition';
 import generateId from 'logic/generateId';
@@ -183,7 +184,7 @@ export const WidgetsGenerator = async ({
     widget: {
       ...aggregationTitles,
       [histogram.id]: 'Message Count',
-      [messageTable.id]: 'All Messages',
+      [messageTable.id]: translate('All Messages'),
     },
   };
 

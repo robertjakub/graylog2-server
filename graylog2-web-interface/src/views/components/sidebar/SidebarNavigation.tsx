@@ -22,6 +22,7 @@ import type { IconName } from 'components/common/Icon';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useLocation from 'routing/useLocation';
 import zIndices from 'theme/z-indices';
+import { translate } from 'i18n/translate';
 
 import NavItem from './NavItem';
 import type { SidebarSection } from './sidebarSections';
@@ -98,7 +99,7 @@ const SidebarNavigation = ({ sections, activeSection, selectSidebarSection, side
             {accessibleLinks.map(({ icon, title, link, key }) => (
               <NavItem
                 isSelected={link === pathname}
-                ariaLabel={`Open ${title}`}
+                ariaLabel={translate('Open {section}', { section: title })}
                 icon={icon}
                 key={key}
                 linkTarget={link}
@@ -114,12 +115,18 @@ const SidebarNavigation = ({ sections, activeSection, selectSidebarSection, side
       <Section>
         {sections.map(({ key, icon, title: sectionTitle, hoverTitle }) => {
           const isSelected = activeSectionKey === key;
-          const title = hoverTitle ?? sectionTitle;
+          // `key` is the section identity, `title` is display text, so translating
+          // here is safe -- the same rule as table column headers.
+          const title = translate(hoverTitle ?? sectionTitle);
 
           return (
             <NavItem
               isSelected={isSelected}
-              ariaLabel={isSelected ? `Close ${title} section` : `Open ${title} section`}
+              ariaLabel={
+                isSelected
+                  ? translate('Close {section} section', { section: title })
+                  : translate('Open {section} section', { section: title })
+              }
               icon={icon}
               onClick={() => selectSidebarSection(key)}
               key={key}

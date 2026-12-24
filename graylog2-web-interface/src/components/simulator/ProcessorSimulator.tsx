@@ -26,6 +26,7 @@ import Routes from 'routing/Routes';
 import MessageFormatter from 'logic/message/MessageFormatter';
 import type { Stream } from 'logic/streams/types';
 import type { Message } from 'views/components/messagelist/Types';
+import useTranslation from 'i18n/useTranslation';
 
 import SimulationResults from './SimulationResults';
 
@@ -56,6 +57,7 @@ const simulateMessage = (streamId: string, messageFields: Record<string, unknown
   }));
 
 const ProcessorSimulator = ({ streams }: ProcessorSimulatorProps) => {
+  const { t } = useTranslation();
   const defaultStream = useMemo(() => streams.find((s) => s.id === DEFAULT_STREAM_ID) ?? streams[0], [streams]);
 
   const [stream, setStream] = useState<Stream>(defaultStream);
@@ -96,10 +98,11 @@ const ProcessorSimulator = ({ streams }: ProcessorSimulatorProps) => {
       <div>
         <Row className="row-sm">
           <Col md={8} mdOffset={2}>
-            <Alert bsStyle="danger" title="No streams found">
-              Pipelines operate on streams, but your system currently has no streams. Please{' '}
-              <Link to={Routes.STREAMS}>create a stream</Link> and come back here later to test pipelines processing
-              messages in your new stream.
+            <Alert bsStyle="danger" title={t('No streams found')}>
+              {t(
+                'Pipelines operate on streams, but your system currently has no streams. Please {createLink} and come back here later to test pipelines processing messages in your new stream.',
+                { createLink: <Link to={Routes.STREAMS}>{t('create a stream')}</Link> },
+              )}
             </Alert>
           </Col>
         </Row>
@@ -109,7 +112,9 @@ const ProcessorSimulator = ({ streams }: ProcessorSimulatorProps) => {
 
   const streamHelp = (
     <span>
-      Select a stream to use during simulation, the <em>{defaultStream.title}</em> stream is used by default.
+      {t('Select a stream to use during simulation, the {stream} stream is used by default.', {
+        stream: <em>{defaultStream.title}</em>,
+      })}
     </span>
   );
 
@@ -117,18 +122,19 @@ const ProcessorSimulator = ({ streams }: ProcessorSimulatorProps) => {
     <div>
       <Row>
         <Col md={12}>
-          <h1>Load a message</h1>
+          <h1>{t('Load a message')}</h1>
           <p>
-            Build an example message that will be used in the simulation.{' '}
+            {t('Build an example message that will be used in the simulation.')}{' '}
             <strong>
-              No real messages will be altered. All actions are purely simulated on the temporary input you provide
-              below.
+              {t(
+                'No real messages will be altered. All actions are purely simulated on the temporary input you provide below.',
+              )}
             </strong>
           </p>
           <Row className="row-sm">
             <Col md={7}>
               <FormGroup id="streamSelectorSimulation">
-                <ControlLabel>Stream</ControlLabel>
+                <ControlLabel>{t('Stream')}</ControlLabel>
                 <Select
                   options={getFormattedStreams(streams)}
                   onChange={onStreamSelect}

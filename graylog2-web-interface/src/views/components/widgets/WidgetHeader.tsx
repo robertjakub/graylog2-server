@@ -23,6 +23,7 @@ import { Input } from 'components/bootstrap';
 import IconButton from 'components/common/IconButton';
 import { widgetDragHandleClass } from 'views/components/widgets/Constants';
 import { useIsInteractiveMode } from 'views/components/contexts/InteractiveContext';
+import { translate } from 'i18n/translate';
 
 const LoadingSpinner = styled(Spinner)`
   margin-left: 10px;
@@ -102,13 +103,13 @@ const WidgetTitle = ({ onChange = undefined, editing, title, titleIcon = undefin
         bsSize="large"
         id="widget-title"
         onChange={(e) => onChange(e.target.value)}
-        defaultValue={title}
+        defaultValue={translate(title)}
         required
       />
     </TitleInputWrapper>
   ) : (
     <>
-      <EditableTitle key={title} disabled={!onChange} value={title} onChange={onChange} />
+      <EditableTitle key={title} disabled={!onChange} value={translate(title)} onChange={onChange} />
       {titleIcon}
     </>
   );
@@ -139,8 +140,8 @@ const DescriptionPopover = ({ description }: { description: string }) => (
     trigger="click"
     rootClose
     placement="bottom"
-    overlay={description ?? <i>No widget description provided</i>}>
-    <IconButton title="Show description for widget" name="help" />
+    overlay={description ?? <i>{translate('No widget description provided')}</i>}>
+    <IconButton title={translate('Show description for widget')} name="help" />
   </OverlayTrigger>
 );
 
@@ -158,7 +159,7 @@ const WidgetDescription = ({ onChange = undefined, editing, description }: Widge
         type="text"
         bsSize="large"
         id="widget-description"
-        placeholder="Please add a helpful description to the widget"
+        placeholder={translate('Please add a helpful description to the widget')}
         onChange={(e) => onChange(e.target.value)}
         defaultValue={description}
         required

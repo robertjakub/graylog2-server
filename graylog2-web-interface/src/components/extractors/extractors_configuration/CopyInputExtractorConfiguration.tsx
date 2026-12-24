@@ -17,12 +17,13 @@
 import React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const CopyInputExtractorConfiguration = () => (
   <div className="form-group">
     <div className="col-md-offset-2 col-md-10">
       <Alert bsStyle="info" style={{ marginBottom: 0 }}>
-        The entire input will be copied verbatim.
+        {translate('The entire input will be copied verbatim.')}
       </Alert>
     </div>
   </div>

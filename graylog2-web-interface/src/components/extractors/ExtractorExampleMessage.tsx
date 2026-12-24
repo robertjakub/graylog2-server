@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Well } from 'components/bootstrap';
 import FieldValue from 'components/common/message/details/fields/FieldValue';
+import { translate } from 'i18n/translate';
 
 import MessageLoader from './MessageLoader';
 
@@ -82,8 +83,10 @@ class ExtractorExampleMessage extends React.Component<
     } else {
       messagePreview = (
         <NoExample className="alert alert-warning">
-          Could not load an example of field &lsquo;{field}&rsquo;. It is not possible to test the extractor before
-          updating it.
+          {translate(
+            'Could not load an example of field ‘{field}’. It is not possible to test the extractor before updating it.',
+            { field },
+          )}
         </NoExample>
       );
     }

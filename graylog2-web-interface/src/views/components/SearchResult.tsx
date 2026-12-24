@@ -25,6 +25,7 @@ import LoadingIndicator from 'components/common/LoadingIndicator';
 import { Row, Col } from 'components/bootstrap';
 import WidgetFocusContext from 'views/components/contexts/WidgetFocusContext';
 import useIsLoading from 'views/hooks/useIsLoading';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledRow = styled(Row)<{ $hasFocusedWidget: boolean }>(
   ({ $hasFocusedWidget }) => css`
@@ -39,9 +40,10 @@ const StyledCol = styled(Col)`
 `;
 
 const SearchLoadingIndicator = () => {
+  const { t } = useTranslation();
   const isLoading = useIsLoading();
 
-  return isLoading && <LoadingIndicator text="Updating search results..." />;
+  return isLoading && <LoadingIndicator text={t('Updating search results...')} />;
 };
 
 type Props = {

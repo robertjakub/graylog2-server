@@ -33,6 +33,7 @@ import type {
 import { createHandlerFor, isExternalLinkAction } from 'views/components/actions/ActionHandler';
 import HoverForHelp from 'components/common/HoverForHelp';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
+import useTranslation from 'i18n/useTranslation';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useFieldActions from 'views/components/actions/useFieldActions';
 
@@ -64,24 +65,30 @@ const StyledHoverForHelp = styled((props) => <HoverForHelp {...props} />)`
 `;
 
 const ActionTitle = ({ action, handlerArgs }: { action: ActionDefinition; handlerArgs: ActionHandlerArguments }) => {
+  const { t } = useTranslation();
+  // Titles may be arbitrary React nodes (e.g. from plugins), only translate plain strings.
+  const title = typeof action.title === 'string' ? t(action.title) : action.title;
+
   if (action.help) {
     const help = action.help(handlerArgs);
 
     if (help) {
-      const { title, description } = help;
+      const { title: helpTitle, description } = help;
+      const translatedHelpTitle = typeof helpTitle === 'string' ? t(helpTitle) : helpTitle;
+      const translatedDescription = typeof description === 'string' ? t(description) : description;
 
       return (
         <>
-          {action.title}
-          <StyledHoverForHelp title={title} testId="menu-item-help">
-            {description}
+          {title}
+          <StyledHoverForHelp title={translatedHelpTitle} testId="menu-item-help">
+            {translatedDescription}
           </StyledHoverForHelp>
         </>
       );
     }
   }
 
-  return <>{action.title}</>;
+  return <>{title}</>;
 };
 
 type ExternalLinkItemProps = Pick<Props, 'handlerArgs' | 'onMenuToggle' | 'type'> & {

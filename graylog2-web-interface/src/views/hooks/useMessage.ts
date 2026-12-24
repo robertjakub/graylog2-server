@@ -22,6 +22,7 @@ import type { Message } from 'views/components/messagelist/Types';
 import MessageFormatter from 'logic/message/MessageFormatter';
 import { defaultOnError } from 'util/conditional/onError';
 import type FetchError from 'logic/errors/FetchError';
+import { translate } from 'i18n/translate';
 
 export const fetchMessage = async (index: string, id: string) => {
   const message = await Messages.search(index, id);
@@ -46,8 +47,8 @@ const useMessage = (
     queryFn: () =>
       defaultOnError(
         fetchMessage(index, id),
-        'Loading message information failed with status',
-        'Could not load message information',
+        translate('Loading message information failed with status'),
+        translate('Could not load message information'),
       ),
     enabled,
   });

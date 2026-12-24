@@ -23,6 +23,7 @@ import DocsHelper from 'util/DocsHelper';
 import UserNotification from 'util/UserNotification';
 import { getValueFromInput } from 'util/FormsUtils';
 import { testRegex } from 'api/tools';
+import { translate } from 'i18n/translate';
 
 type Props = {
   configuration: any;
@@ -82,8 +83,12 @@ class RegexExtractorConfiguration extends React.Component<Props, { trying: boole
   render() {
     const helpMessage = (
       <span>
-        The regular expression used for extraction. First matcher group is used. Learn more in the{' '}
-        <DocumentationLink page={DocsHelper.PAGES.EXTRACTORS} text="documentation" />.
+        {translate(
+          'The regular expression used for extraction. First matcher group is used. Learn more in the {link}.',
+          {
+            link: <DocumentationLink page={DocsHelper.PAGES.EXTRACTORS} text={translate('documentation')} />,
+          },
+        )}
       </span>
     );
 
@@ -91,7 +96,7 @@ class RegexExtractorConfiguration extends React.Component<Props, { trying: boole
       <div>
         <Input
           id="regex-value-input"
-          label="Regular expression"
+          label={translate('Regular expression')}
           labelClassName="col-md-2"
           wrapperClassName="col-md-10"
           help={helpMessage}>

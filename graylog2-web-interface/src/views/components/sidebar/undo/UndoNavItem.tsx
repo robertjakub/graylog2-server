@@ -26,10 +26,12 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useHotkey from 'hooks/useHotkey';
 import type { ViewType } from 'views/logic/views/View';
 import useViewType from 'views/hooks/useViewType';
-
-const TITLE = 'Undo';
-
+import useTranslation from 'i18n/useTranslation';
 const UndoNavItem = ({ sidebarIsPinned }: { sidebarIsPinned: boolean }) => {
+  // `TITLE` was a module-level constant, so `translate()` there would freeze to
+  // English at load time. Resolved inside the component instead.
+  const { t } = useTranslation();
+  const TITLE = 'Undo';
   const viewType = useViewType();
   const dispatch = useViewsDispatch();
   const { isUndoAvailable } = useViewsSelector(selectUndoRedoAvailability);
@@ -54,8 +56,8 @@ const UndoNavItem = ({ sidebarIsPinned }: { sidebarIsPinned: boolean }) => {
       disabled={!isUndoAvailable}
       onClick={onClick}
       icon="undo"
-      title={TITLE}
-      ariaLabel={TITLE}
+      title={t(TITLE)}
+      ariaLabel={t(TITLE)}
       sidebarIsPinned={sidebarIsPinned}
     />
   );

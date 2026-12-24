@@ -123,11 +123,15 @@ describe('XYPlot', () => {
     expect(GenericPlot).toHaveBeenCalledWith(
       expect.objectContaining({
         'layout': expect.objectContaining({
-          xaxis: {
+          xaxis: expect.objectContaining({
             range: ['2018-10-12T04:04:21.723+02:00', '2018-10-12T12:04:21.723+02:00'],
             type: 'date',
             fixedrange: false,
-          },
+            // The chart data carries no x values, so the ticks come from the
+            // visible range instead -- localized, not Plotly's English default.
+            tickvals: expect.arrayContaining(['2018-10-12T04:00:00.000Z']),
+            ticktext: expect.arrayContaining([expect.stringContaining('Oct 12, 2018')]),
+          }),
         }),
       }),
       {},
@@ -153,11 +157,12 @@ describe('XYPlot', () => {
     expect(GenericPlot).toHaveBeenCalledWith(
       expect.objectContaining({
         'layout': expect.objectContaining({
-          xaxis: {
+          xaxis: expect.objectContaining({
             range: ['2018-10-12T04:04:21.723+02:00', '2018-10-12T12:04:21.723+02:00'],
             type: 'date',
             fixedrange: false,
-          },
+            tickvals: expect.arrayContaining(['2018-10-12T04:00:00.000Z']),
+          }),
         }),
       }),
       {},

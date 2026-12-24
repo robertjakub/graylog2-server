@@ -26,6 +26,7 @@ import FieldTypeIcon from 'views/components/sidebar/fields/FieldTypeIcon';
 import type FieldType from 'views/logic/fieldtypes/FieldType';
 import type { SelectRef } from 'components/common/Select/Select';
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const FieldName = styled.span`
   display: inline-flex;
@@ -170,12 +171,12 @@ const FieldSelect = ({
         <ButtonRow>
           {_showSelectAllRest && (
             <Button bsSize="xs" onClick={_onSelectAllRest}>
-              Select all fields
+              {translate('Select all fields')}
             </Button>
           )}
           {_showDeSelectAll && (
             <Button bsSize="xs" onClick={onDeSelectAll}>
-              Deselect all fields
+              {translate('Deselect all fields')}
             </Button>
           )}
         </ButtonRow>

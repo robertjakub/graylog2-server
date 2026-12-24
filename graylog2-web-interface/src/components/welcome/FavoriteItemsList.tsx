@@ -23,8 +23,10 @@ import EntityItem from 'components/welcome/EntityListItem';
 import { NoSearchResult, PaginatedList, Spinner, Link } from 'components/common';
 import Routes from 'routing/Routes';
 import useFavoriteItems from 'components/welcome/hooks/useFavoriteItems';
+import useTranslation from 'i18n/useTranslation';
 
 const FavoriteItemsList = () => {
+  const { t } = useTranslation();
   const [pagination, setPagination] = useState(DEFAULT_PAGINATION);
   const {
     data: { favorites, total },
@@ -42,10 +44,12 @@ const FavoriteItemsList = () => {
   if (favorites.length === 0) {
     return (
       <NoSearchResult>
-        You do not have any favorite items yet.
+        {t('You do not have any favorite items yet.')}
         <br />
-        Make any <Link to={Routes.SEARCH}>Search</Link> or <Link to={Routes.DASHBOARD.NEW}>Dashboard</Link> favorite to
-        show up here.
+        {t('Make any {search} or {dashboard} a favorite to show up here.', {
+          search: <Link to={Routes.SEARCH}>{t('search')}</Link>,
+          dashboard: <Link to={Routes.DASHBOARD.NEW}>{t('dashboard')}</Link>,
+        })}
       </NoSearchResult>
     );
   }

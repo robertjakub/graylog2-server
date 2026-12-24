@@ -22,6 +22,7 @@ import { Button, Input, SegmentedControl } from 'components/bootstrap';
 import { RelativeTime } from 'components/common';
 import MutedText from 'components/collectors/common/MutedText';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { useCollectorsMutations, useCollectorPermissions } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -110,6 +111,7 @@ const SHORT_LIVED_EXPIRY = 'P1D';
 const SHORT_LIVED_NAME = 'deployment';
 
 const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props) => {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<'short-lived' | 'custom'>('short-lived');
   // null = the user has not touched the field; the displayed name then follows the selected
   // fleet ("<fleet> rollout"). Anything the user typed (even an emptied field) wins.
@@ -149,7 +151,7 @@ const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props)
 
             onChangeToken();
           }}>
-          Change token
+          {t('Change token')}
         </Button>
       </SummaryBox>
     );
@@ -203,7 +205,7 @@ const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props)
             type="radio"
             id="token-mode-short-lived"
             name="token-mode"
-            label="Short-lived token (expires in 1 day)"
+            label={t('Short-lived token (expires in 1 day)')}
             checked={mode === 'short-lived'}
             onChange={() => handleModeChange('short-lived')}
           />
@@ -211,7 +213,7 @@ const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props)
             type="radio"
             id="token-mode-custom"
             name="token-mode"
-            label="Custom token"
+            label={t('Custom token')}
             checked={mode === 'custom'}
             onChange={() => handleModeChange('custom')}
           />
@@ -240,14 +242,14 @@ const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props)
               type="text"
               id="custom-token-name"
               name="custom-token-name"
-              label="Name"
-              placeholder="e.g. web-servers rollout"
+              label={t('Name')}
+              placeholder={t('e.g. web-servers rollout')}
               value={effectiveName}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomName(e.target.value)}
             />
           </CustomFields>
         )}
-        <MutedText>Custom tokens appear on the Enrollment tokens tab and can be revoked any time.</MutedText>
+        <MutedText>{t('Custom tokens appear on the Enrollment tokens tab and can be revoked any time.')}</MutedText>
       </OptionsBox>
       <Button
         bsStyle="primary"
@@ -260,7 +262,7 @@ const TokenStep = ({ fleet, generatedToken, onGenerated, onChangeToken }: Props)
         }>
         {isCreatingEnrollmentToken ? 'Generating...' : 'Generate token'}
       </Button>
-      {!fleet && <MutedText>Select a fleet above first.</MutedText>}
+      {!fleet && <MutedText>{t('Select a fleet above first.')}</MutedText>}
     </div>
   );
 };

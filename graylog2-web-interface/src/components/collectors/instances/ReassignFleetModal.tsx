@@ -22,6 +22,7 @@ import { Modal } from 'components/bootstrap';
 import { Select, Spinner } from 'components/common';
 import ModalSubmit from 'components/common/ModalSubmit';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { useFleets, useCollectorsMutations, useCollectorPermissions } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -62,6 +63,7 @@ const ReassignFleetModal = ({
   onClose,
   onSuccess = () => {},
 }: Props) => {
+  const { t } = useTranslation();
   const { data: fleets, isLoading: fleetsLoading } = useFleets();
   const { reassignInstances } = useCollectorsMutations();
   const { canAssignToFleet } = useCollectorPermissions();
@@ -134,7 +136,7 @@ const ReassignFleetModal = ({
                     </p>
                   ) : (
                     <Select
-                      placeholder="Select a fleet..."
+                      placeholder={t('Select a fleet...')}
                       options={fleetOptions}
                       value={values.fleetId}
                       onChange={(value: string) => setFieldValue('fleetId', value)}
@@ -147,7 +149,7 @@ const ReassignFleetModal = ({
             <Modal.Footer>
               <ModalSubmit
                 submitButtonText={`Reassign ${descriptor}`}
-                submitLoadingText="Reassigning..."
+                submitLoadingText={t('Reassigning...')}
                 onCancel={onClose}
                 disabledSubmit={!values.fleetId || isValidating}
                 isSubmitting={isSubmitting}

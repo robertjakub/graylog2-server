@@ -21,6 +21,7 @@ import { Icon, Link, RelativeTime } from 'components/common';
 import type { IconName } from 'components/common/Icon/types';
 import Routes from 'routing/Routes';
 import { naturalSortIgnoreCase } from 'util/SortUtils';
+import { translate } from 'i18n/translate';
 
 import { DividedIconRow, IconRowList } from './IconRowList';
 
@@ -125,28 +126,40 @@ const renderDescription = (entry: ActivityEntry, compareTargets: (a: TargetInfo,
     case 'CONFIG_CHANGED':
       return (
         <span>
-          Configuration updated for {target.type} {targetLink(target)}
+          {translate('Configuration updated for {type} {target}', {
+            type: target.type,
+            target: targetLink(target),
+          })}
           {additionalTargetText(sortedTargets)}
         </span>
       );
     case 'INGEST_CONFIG_CHANGED':
       return (
         <span>
-          Ingest configuration updated for {target.type} {targetLink(target)}
+          {translate('Ingest configuration updated for {type} {target}', {
+            type: target.type,
+            target: targetLink(target),
+          })}
           {additionalTargetText(sortedTargets)}
         </span>
       );
     case 'RESTART':
       return (
         <span>
-          Restart requested for {target.type} {targetLink(target)}
+          {translate('Restart requested for {type} {target}', {
+            type: target.type,
+            target: targetLink(target),
+          })}
           {additionalTargetText(sortedTargets)}
         </span>
       );
     case 'DISCOVERY_RUN':
       return (
         <span>
-          Discovery run triggered for {target.type} {targetLink(target)}
+          {translate('Discovery run triggered for {type} {target}', {
+            type: target.type,
+            target: targetLink(target),
+          })}
           {additionalTargetText(sortedTargets)}
         </span>
       );

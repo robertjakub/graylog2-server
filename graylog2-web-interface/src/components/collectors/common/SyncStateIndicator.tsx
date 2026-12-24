@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const Wrapper = styled.span`
   white-space: nowrap;
@@ -52,14 +53,14 @@ type Props = {
  */
 const SyncStateIndicator = ({ pending, withLabel = false }: Props) =>
   pending ? (
-    <Wrapper title="Sync pending — changes will apply at the collector's next check-in">
+    <Wrapper title={translate("Sync pending — changes will apply at the collector's next check-in")}>
       <SyncPendingIcon name="update" />
-      {withLabel && <StatusLabel>Sync pending</StatusLabel>}
+      {withLabel && <StatusLabel>{translate('Sync pending')}</StatusLabel>}
     </Wrapper>
   ) : (
-    <Wrapper title="In sync — all changes applied">
+    <Wrapper title={translate('In sync — all changes applied')}>
       <InSyncIcon name="check_circle" />
-      {withLabel && <StatusLabel>In sync</StatusLabel>}
+      {withLabel && <StatusLabel>{translate('In sync')}</StatusLabel>}
     </Wrapper>
   );
 

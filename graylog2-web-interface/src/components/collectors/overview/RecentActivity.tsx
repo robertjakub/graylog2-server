@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Spinner, NoEntitiesExist } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import ActivityEntryList from '../common/ActivityEntryList';
 import { useRecentActivity } from '../hooks';
@@ -40,18 +41,19 @@ const SectionHeader = styled.div(
 );
 
 const RecentActivity = () => {
+  const { t } = useTranslation();
   const { data, isLoading } = useRecentActivity();
 
   return (
     <div>
       <SectionHeader>
-        <SectionTitle>Recent Activity</SectionTitle>
+        <SectionTitle>{t('Recent Activity')}</SectionTitle>
       </SectionHeader>
 
       {isLoading && <Spinner />}
 
       {!isLoading && (!data?.activities || data.activities.length === 0) && (
-        <NoEntitiesExist>No recent activity.</NoEntitiesExist>
+        <NoEntitiesExist>{t('No recent activity.')}</NoEntitiesExist>
       )}
 
       {!isLoading && data?.activities && data.activities.length > 0 && <ActivityEntryList entries={data.activities} />}

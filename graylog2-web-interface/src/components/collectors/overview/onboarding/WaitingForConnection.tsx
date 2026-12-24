@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import { useInstances } from 'components/collectors/hooks/useInstanceQueries';
 import type { CollectorInstanceView } from 'components/collectors/types';
+import useTranslation from 'i18n/useTranslation';
 
 import PulsingDot from './PulsingDot';
 
@@ -56,6 +57,7 @@ const StatusText = styled.span(
 );
 
 const WaitingForConnection = ({ fleetId, onConnected }: Props) => {
+  const { t } = useTranslation();
   const [elapsed, setElapsed] = useState(0);
   const { data: instances, error } = useInstances(fleetId, { refetchInterval: POLL_INTERVAL_MS, silent: true });
   // Instances that already existed when this step mounted. Anything beyond these is "ours".
@@ -96,10 +98,10 @@ const WaitingForConnection = ({ fleetId, onConnected }: Props) => {
     <Container>
       <StatusRow>
         <PulsingDot />
-        <StatusText>Waiting for connection... {elapsed}s</StatusText>
+        <StatusText>{t('Waiting for connection... {elapsed}s', { elapsed })}</StatusText>
       </StatusRow>
       {Boolean(error) && (
-        <StatusText role="status">Having trouble reaching the server &mdash; retrying automatically</StatusText>
+        <StatusText role="status">{t('Having trouble reaching the server — retrying automatically')}</StatusText>
       )}
     </Container>
   );

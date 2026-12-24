@@ -21,6 +21,7 @@ import { CollectorsFleets } from '@graylog/server-api';
 import type { SearchParams } from 'stores/PaginationTypes';
 import { defaultOnError } from 'util/conditional/onError';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import { translate } from 'i18n/translate';
 
 import type { BulkFleetStatsResponse, Fleet } from '../types';
 
@@ -33,8 +34,8 @@ export const useFleets = (): { data: Fleet[] | undefined; isLoading: boolean } =
     queryFn: () =>
       defaultOnError(
         CollectorsFleets.list(1, 0).then((response) => response.elements),
-        'Loading fleets failed with status',
-        'Could not load Fleets',
+        translate('Loading fleets failed with status'),
+        translate('Could not load Fleets'),
       ),
   });
 
@@ -42,7 +43,11 @@ export const useFleet = (fleetId: string) =>
   useQuery<Fleet>({
     queryKey: [...FLEETS_KEY_PREFIX, fleetId],
     queryFn: () =>
-      defaultOnError(CollectorsFleets.get(fleetId), 'Loading fleet failed with status', 'Could not load Fleet'),
+      defaultOnError(
+        CollectorsFleets.get(fleetId),
+        translate('Loading fleet failed with status'),
+        translate('Could not load Fleet'),
+      ),
     enabled: !!fleetId,
   });
 
@@ -52,8 +57,8 @@ export const useFleetStats = (fleetId: string) =>
     queryFn: () =>
       defaultOnError(
         CollectorsFleets.stats(fleetId),
-        'Loading fleet stats failed with status',
-        'Could not load Fleet Stats',
+        translate('Loading fleet stats failed with status'),
+        translate('Could not load Fleet Stats'),
       ),
     enabled: !!fleetId,
   });
@@ -66,7 +71,11 @@ export const useFleetsBulkStats = () =>
   useQuery<BulkFleetStatsResponse>({
     queryKey: FLEETS_BULK_STATS_KEY,
     queryFn: () =>
-      defaultOnError(fetchBulkFleetStats(), 'Loading fleet stats failed with status', 'Could not load Fleet Stats'),
+      defaultOnError(
+        fetchBulkFleetStats(),
+        translate('Loading fleet stats failed with status'),
+        translate('Could not load Fleet Stats'),
+      ),
   });
 
 export const fetchPaginatedFleets = async (searchParams: SearchParams): Promise<PaginatedResponse<Fleet>> =>
@@ -82,6 +91,6 @@ export const fetchPaginatedFleets = async (searchParams: SearchParams): Promise<
       pagination: response.pagination,
       attributes: response.attributes,
     })),
-    'Loading fleets failed with status',
-    'Could not load Fleets',
+    translate('Loading fleets failed with status'),
+    translate('Could not load Fleets'),
   );

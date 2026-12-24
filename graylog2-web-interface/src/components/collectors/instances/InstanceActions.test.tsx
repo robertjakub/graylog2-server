@@ -148,7 +148,7 @@ describe('InstanceActions', () => {
       await userEvent.click(await screen.findByRole('menuitem', { name: /delete/i }));
 
       await screen.findByText(/are you sure you want to delete/i);
-      await screen.findByText('prod-web-01');
+      await screen.findByText(/prod-web-01/);
     });
 
     it('shows re-enrollment warning in delete confirmation', async () => {
@@ -179,7 +179,7 @@ describe('InstanceActions', () => {
       await openMoreActions();
       await userEvent.click(await screen.findByRole('menuitem', { name: /delete/i }));
 
-      await screen.findByText('uid-1');
+      await screen.findByText(/uid-1/);
     });
 
     it('emits DELETED telemetry on confirmed delete', async () => {

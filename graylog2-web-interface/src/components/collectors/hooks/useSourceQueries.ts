@@ -21,6 +21,7 @@ import { CollectorsSources } from '@graylog/server-api';
 import type { SearchParams } from 'stores/PaginationTypes';
 import { defaultOnError } from 'util/conditional/onError';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import { translate } from 'i18n/translate';
 
 import type { Source } from '../types';
 
@@ -49,8 +50,8 @@ export const fetchPaginatedSources = async (
       pagination: response.pagination,
       attributes: response.attributes,
     })),
-    'Loading sources failed with status',
-    'Could not load sources',
+    translate('Loading sources failed with status'),
+    translate('Could not load sources'),
   );
 
 export const useSources = (fleetId?: string) =>
@@ -61,8 +62,8 @@ export const useSources = (fleetId?: string) =>
 
       return defaultOnError(
         CollectorsSources.list(fleetId, 1, 0).then((response) => toSources(response.elements)),
-        'Loading sources failed with status',
-        'Could not load sources',
+        translate('Loading sources failed with status'),
+        translate('Could not load sources'),
       );
     },
     enabled: !!fleetId,

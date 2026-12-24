@@ -23,6 +23,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { EmptyEntity, Link } from 'components/common';
 import useHistory from 'routing/useHistory';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import FleetCard, { getHealthStatus } from './FleetCard';
 
@@ -52,6 +53,7 @@ type Props = {
 };
 
 const FleetCardsGrid = ({ fleets, filter }: Props) => {
+  const { t } = useTranslation();
   const history = useHistory();
   const sendTelemetry = useSendCollectorsTelemetry();
   const { canCreateFleet } = useCollectorPermissions();
@@ -68,28 +70,30 @@ const FleetCardsGrid = ({ fleets, filter }: Props) => {
     // theirs to perform, and the Deployment link goes to a page they cannot use either.
     if (!canCreateFleet) {
       return (
-        <EmptyEntity title="No Fleets Yet">
-          <p>Contact an administrator to set up the first Collectors.</p>
+        <EmptyEntity title={t('No Fleets Yet')}>
+          <p>{t('Contact an administrator to set up the first Collectors.')}</p>
         </EmptyEntity>
       );
     }
 
     return (
-      <EmptyEntity title="No Fleets Yet">
+      <EmptyEntity title={t('No Fleets Yet')}>
         <p>
-          Fleets let you manage groups of Collectors with shared configuration. Create your first fleet, then add
-          sources to define what data its Collectors should collect. Once configured,{' '}
-          <Link to={Routes.SYSTEM.COLLECTORS.DEPLOYMENT}>deploy Collectors</Link> using an enrollment token.
+          {t(
+            'Fleets let you manage groups of Collectors with shared configuration. Create your first fleet, then add sources to define what data its Collectors should collect. Once configured,',
+          )}{' '}
+          <Link to={Routes.SYSTEM.COLLECTORS.DEPLOYMENT}>{t('deploy Collectors')}</Link>{' '}
+          {t('using an enrollment token.')}
         </p>
         <Button bsStyle="success" onClick={() => history.push(Routes.SYSTEM.COLLECTORS.FLEETS_NEW)}>
-          Create Fleet
+          {t('Create Fleet')}
         </Button>
       </EmptyEntity>
     );
   }
 
   if (filtered.length === 0) {
-    return <EmptyState>No fleets matching filter</EmptyState>;
+    return <EmptyState>{t('No fleets matching filter')}</EmptyState>;
   }
 
   return (

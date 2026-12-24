@@ -29,6 +29,7 @@ import useSendCollectorsTelemetry from 'components/collectors/hooks/useSendColle
 import type { CollectorInstanceView } from 'components/collectors/types';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import EnrollingHostSetup from './EnrollingHostSetup';
 
@@ -87,11 +88,12 @@ const Receiving = styled.span(
 );
 
 const FirstMessagesCell = ({ count }: { count: number | undefined }) => {
+  const { t } = useTranslation();
   if ((count ?? 0) > 0) {
-    return <Receiving>Receiving</Receiving>;
+    return <Receiving>{t('Receiving')}</Receiving>;
   }
 
-  return <MutedText as="span">Listening&hellip;</MutedText>;
+  return <MutedText as="span">{t('Listening…')}</MutedText>;
 };
 
 /**
@@ -101,6 +103,7 @@ const FirstMessagesCell = ({ count }: { count: number | undefined }) => {
  * browser time avoids clock-skew bugs (same approach as WaitingForConnection).
  */
 const EnrollingHostsList = ({ fleetId, fleetName }: Props) => {
+  const { t } = useTranslation();
   const { data: instances, error } = useInstances(fleetId, { refetchInterval: POLL_INTERVAL_MS, silent: true });
   // One aggregation for all hosts, not a query per row.
   const { counts: receivingCounts } = useFleetReceivingCounts(fleetId);
@@ -157,7 +160,7 @@ const EnrollingHostsList = ({ fleetId, fleetName }: Props) => {
       <Header>
         <TitleGroup>
           <PulsingDot />
-          <Title>Enrolling Hosts</Title>
+          <Title>{t('Enrolling Hosts')}</Title>
           <Subtitle>
             {enrolling.length > 0 ? `${connectedCount} connected · listening for more…` : 'listening…'}
           </Subtitle>
@@ -170,18 +173,18 @@ const EnrollingHostsList = ({ fleetId, fleetName }: Props) => {
               link: 'instances',
             })
           }>
-          View all in Instances
+          {t('View all in Instances')}
         </Link>
       </Header>
       {enrolling.length > 0 ? (
         <Table condensed>
           <thead>
             <tr>
-              <th>Host</th>
-              <th>Status</th>
-              <th>First messages</th>
-              <th>Enrolled</th>
-              <th aria-label="Actions" />
+              <th>{t('Host')}</th>
+              <th>{t('Status')}</th>
+              <th>{t('First messages')}</th>
+              <th>{t('Enrolled')}</th>
+              <th aria-label={t('Actions')} />
             </tr>
           </thead>
           <tbody>
@@ -220,10 +223,10 @@ const EnrollingHostsList = ({ fleetId, fleetName }: Props) => {
           </tbody>
         </Table>
       ) : (
-        <MutedText>Hosts running the command appear here as they check in.</MutedText>
+        <MutedText>{t('Hosts running the command appear here as they check in.')}</MutedText>
       )}
       {Boolean(error) && (
-        <MutedText role="status">Having trouble reaching the server &mdash; retrying automatically</MutedText>
+        <MutedText role="status">{t('Having trouble reaching the server — retrying automatically')}</MutedText>
       )}
     </Container>
   );

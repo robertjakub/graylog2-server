@@ -30,6 +30,7 @@ import Routes from 'routing/Routes';
 import type { SearchParams } from 'stores/PaginationTypes';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import StatCard from 'components/common/StatCard/StatCard';
+import { translate } from 'i18n/translate';
 
 import FleetSettings from './FleetSettings';
 
@@ -117,7 +118,7 @@ export const sourceActionsFactory =
       <LinkContainer to={collectorReceivedMessagesUrl(AGENT_SOURCE_ID_FIELD, source.id)}>
         <IconButton
           name="search"
-          title="Received messages"
+          title={translate('Received messages')}
           bsStyle="default"
           size="xsmall"
           onClick={() => onViewMessages(source)}
@@ -281,7 +282,7 @@ const FleetDetail = ({ fleetId }: Props) => {
   }
 
   if (!fleet) {
-    return <div>Fleet not found</div>;
+    return <div>{translate('Fleet not found')}</div>;
   }
 
   // Deep link into the deployment wizard with this fleet preselected.
@@ -304,7 +305,7 @@ const FleetDetail = ({ fleetId }: Props) => {
         <HeaderActions>
           {canCreateToken(fleet.id) && (
             <LinkContainer to={deployCollectorUrl}>
-              <Button bsStyle="primary">Deploy a new Collector</Button>
+              <Button bsStyle="primary">{translate('Deploy a new Collector')}</Button>
             </LinkContainer>
           )}
         </HeaderActions>
@@ -313,7 +314,7 @@ const FleetDetail = ({ fleetId }: Props) => {
       <StatsRow>
         <StatCard
           value={stats?.total_instances ?? 0}
-          label="Instances"
+          label={translate('Instances')}
           helpText="Collector processes enrolled in this fleet."
           onClick={() => {
             sendTelemetry(TELEMETRY_EVENT_TYPE.COLLECTORS.OVERVIEW.STAT_CARD_CLICKED, {
@@ -333,7 +334,7 @@ const FleetDetail = ({ fleetId }: Props) => {
         />
         <StatCard
           value={stats?.online_instances ?? 0}
-          label="Online"
+          label={translate('Online')}
           helpText="Instances that reported a heartbeat within the offline threshold."
           variant="success"
           onClick={() => {
@@ -354,7 +355,7 @@ const FleetDetail = ({ fleetId }: Props) => {
         />
         <StatCard
           value={stats?.offline_instances ?? 0}
-          label="Offline"
+          label={translate('Offline')}
           helpText="Instances that missed their heartbeat. Check host connectivity or Collector process status."
           variant="warning"
           onClick={() => {
@@ -375,7 +376,7 @@ const FleetDetail = ({ fleetId }: Props) => {
         />
         <StatCard
           value={stats?.total_sources ?? 0}
-          label="Sources"
+          label={translate('Sources')}
           helpText="Data collection configurations assigned to this fleet."
           onClick={() => {
             sendTelemetry(TELEMETRY_EVENT_TYPE.COLLECTORS.OVERVIEW.STAT_CARD_CLICKED, {
@@ -399,14 +400,18 @@ const FleetDetail = ({ fleetId }: Props) => {
 
       {activeTab === 'sources' && (
         <>
-          <p>Sources are automatically pushed to all Collectors in this fleet. Changes take effect within seconds.</p>
+          <p>
+            {translate(
+              'Sources are automatically pushed to all Collectors in this fleet. Changes take effect within seconds.',
+            )}
+          </p>
           <ActionsRow>
             <LinkContainer to={collectorReceivedMessagesUrl(AGENT_FLEET_ID_FIELD, fleet.id)}>
-              <Button>Received messages</Button>
+              <Button>{translate('Received messages')}</Button>
             </LinkContainer>
             {canCreateSource(fleetId) && (
               <Button bsStyle="primary" onClick={() => setShowSourceModal(true)}>
-                Add Source
+                {translate('Add Source')}
               </Button>
             )}
           </ActionsRow>
@@ -425,9 +430,11 @@ const FleetDetail = ({ fleetId }: Props) => {
       {activeTab === 'instances' && (
         <>
           <p>
-            Collector instances enrolled in this fleet. Each instance runs all enabled sources. To add more instances,{' '}
-            <Link to={Routes.SYSTEM.COLLECTORS.DEPLOYMENT}>deploy Collectors</Link> using an enrollment token for this
-            fleet.
+            {translate(
+              'Collector instances enrolled in this fleet. Each instance runs all enabled sources. To add more instances,',
+            )}{' '}
+            <Link to={Routes.SYSTEM.COLLECTORS.DEPLOYMENT}>{translate('deploy Collectors')}</Link>{' '}
+            {translate('using an enrollment token for this fleet.')}
           </p>
           <PaginatedEntityTable<CollectorInstanceView>
             humanName="instances"
@@ -477,12 +484,14 @@ const FleetDetail = ({ fleetId }: Props) => {
 
       {deletingSource && (
         <ConfirmDialog
-          title="Delete source"
+          title={translate('Delete source')}
           show
           onConfirm={handleConfirmDeleteSource}
           onCancel={() => setDeletingSource(null)}>
-          Are you sure you want to delete source <strong>{deletingSource.name}</strong>? Collectors in this fleet will
-          stop collecting data from this source within seconds.
+          {translate(
+            'Are you sure you want to delete source {name}? Collectors in this fleet will stop collecting data from this source within seconds.',
+            { name: deletingSource.name },
+          )}
         </ConfirmDialog>
       )}
     </div>

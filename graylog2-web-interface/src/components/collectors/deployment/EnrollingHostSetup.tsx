@@ -30,6 +30,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import collectorReceivedMessagesUrl from 'components/collectors/common/collectorReceivedMessagesUrl';
 import { AGENT_ID_FIELD } from 'components/collectors/common/fields';
 import type { CollectorInstanceView } from 'components/collectors/types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   instance: CollectorInstanceView;
@@ -95,7 +96,7 @@ const EnrollingHostSetup = ({ instance, fleetName }: Props) => {
                         instance_id: instance.instance_uid,
                       })
                     }>
-                    Open in search
+                    {translate('Open in search')}
                   </Button>
                 </LinkContainer>
               </div>

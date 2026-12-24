@@ -24,6 +24,7 @@ import type { CollectorInstanceView, Source, SourceType } from 'components/colle
 import { formatNumber } from 'util/NumberFormatting';
 import { Button } from 'components/bootstrap';
 import { PREVIEW_RANGE_SECONDS } from 'components/collectors/hooks/useCollectorLogPreview';
+import useTranslation from 'i18n/useTranslation';
 
 import QuietSection from './QuietSection';
 
@@ -156,10 +157,11 @@ const SourceStatus = ({
   receiving,
   count,
 }: { source: Source; count: number | undefined } & Omit<Props, 'sources' | 'sourceCounts'>) => {
+  const { t } = useTranslation();
   const requiredPlatform = SOURCE_PLATFORM[source.type];
 
   if (!source.enabled) {
-    return <RowStatus>Disabled</RowStatus>;
+    return <RowStatus>{t('Disabled')}</RowStatus>;
   }
 
   if (instance.os && requiredPlatform && requiredPlatform !== instance.os) {
@@ -169,11 +171,11 @@ const SourceStatus = ({
   // Deliberately not "Not applicable": that asserts a definite incompatibility, whereas an
   // unrecognised type may well be collecting perfectly well server-side. We only decline to guess.
   if (!isRecognised(source.type)) {
-    return <RowStatus>Unrecognised source type</RowStatus>;
+    return <RowStatus>{t('Unrecognised source type')}</RowStatus>;
   }
 
   if (instance.status !== 'online') {
-    return <RowStatus $variant="warning">Paused &mdash; collector offline</RowStatus>;
+    return <RowStatus $variant="warning">{t('Paused — collector offline')}</RowStatus>;
   }
 
   if (count === undefined ? receiving : count > 0) {
@@ -187,12 +189,12 @@ const SourceStatus = ({
   // Once the collector is proven to be delivering, a silent source is a steady state rather than a
   // pending one, so it gets no spinner.
   if (receiving) {
-    return <RowStatus>No messages yet</RowStatus>;
+    return <RowStatus>{t('No messages yet')}</RowStatus>;
   }
 
   return (
     <RowStatus>
-      <Spinner text="Waiting for first messages..." delay={0} />
+      <Spinner text={t('Waiting for first messages...')} delay={0} />
     </RowStatus>
   );
 };
@@ -208,21 +210,22 @@ const SourceStatusSection = ({
   sourceCounts = undefined,
   onConfigureSources = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const online = instance.status === 'online';
 
   return (
     <QuietSection
-      title="Log Sources"
+      title={t('Log Sources')}
       titleAs="h3"
       actions={
         <LinkContainer to={Routes.SYSTEM.COLLECTORS.FLEET(instance.fleet_id)}>
           <Button bsSize="xsmall" onClick={onConfigureSources}>
-            Configure sources
+            {t('Configure sources')}
           </Button>
         </LinkContainer>
       }>
       {!sources?.length ? (
-        <Footer>No sources configured for this fleet yet.</Footer>
+        <Footer>{t('No sources configured for this fleet yet.')}</Footer>
       ) : (
         <SourceList>
           {sources.map((source) => {
@@ -249,8 +252,10 @@ const SourceStatusSection = ({
       )}
       {online && (
         <Footer>
-          Showing messages received since {moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize()}
-          {!receiving && ' - checking every few seconds'}
+          {t('Showing messages received since {range}', {
+            range: moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize(),
+          })}
+          {!receiving && t(' - checking every few seconds')}
         </Footer>
       )}
     </QuietSection>

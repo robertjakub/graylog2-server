@@ -24,6 +24,7 @@ import { Icon, Link, RelativeTime, Spinner } from 'components/common';
 import type { IconName } from 'components/common/Icon/types';
 import { naturalSortIgnoreCase } from 'util/SortUtils';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import InstanceHealthSection from './InstanceHealthSection';
 
@@ -124,6 +125,7 @@ const pendingActions = (coalesced: CoalescedActions): PendingAction[] => {
 };
 
 const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Props) => {
+  const { t } = useTranslation();
   // The prop is a row snapshot frozen at drawer-open; poll the instance itself so
   // Status, Last Seen, and Health stay live (same pattern as the sync section below).
   // Errors here are non-fatal — we keep rendering the last known instance.
@@ -167,17 +169,17 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
     <Drawer title={instance.hostname || instance.instance_uid} onClose={onClose} size="md">
       <Section>
         <DetailRow>
-          <DetailLabel>Status:</DetailLabel>
+          <DetailLabel>{t('Status:')}</DetailLabel>
           <InstanceStatusLabel status={instance.status} />
         </DetailRow>
 
         <DetailRow>
-          <DetailLabel>Sync:</DetailLabel>
+          <DetailLabel>{t('Sync:')}</DetailLabel>
           <SyncStateIndicator pending={hasPendingChanges} withLabel />
         </DetailRow>
 
         <DetailRow>
-          <DetailLabel>Fleet:</DetailLabel>
+          <DetailLabel>{t('Fleet:')}</DetailLabel>
           <FleetReference
             fleetId={instance.fleet_id}
             pendingFleetId={instance.pending_fleet_id}
@@ -196,23 +198,23 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
         </DetailRow>
 
         <DetailRow>
-          <DetailLabel>Last Seen:</DetailLabel>
+          <DetailLabel>{t('Last Seen:')}</DetailLabel>
           <RelativeTime dateTime={instance.last_seen} />
         </DetailRow>
 
         <DetailRow>
-          <DetailLabel>Enrolled:</DetailLabel>
+          <DetailLabel>{t('Enrolled:')}</DetailLabel>
           <RelativeTime dateTime={instance.enrolled_at} />
         </DetailRow>
 
         <DetailRow>
-          <DetailLabel>Version:</DetailLabel>
+          <DetailLabel>{t('Version:')}</DetailLabel>
           <span>{instance.version || 'Unknown'}</span>
         </DetailRow>
 
         {canReadSystemLogs && (
           <DetailRow>
-            <DetailLabel>Logs:</DetailLabel>
+            <DetailLabel>{t('Logs:')}</DetailLabel>
             <Link
               to={collectorSystemLogsUrl(instance.instance_uid)}
               onClick={() =>
@@ -222,13 +224,13 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
                   origin: 'detail-drawer',
                 })
               }>
-              View System Logs
+              {t('View System Logs')}
             </Link>
           </DetailRow>
         )}
 
         <DetailRow>
-          <DetailLabel>Messages:</DetailLabel>
+          <DetailLabel>{t('Messages:')}</DetailLabel>
           <Link
             to={collectorReceivedMessagesUrl(AGENT_ID_FIELD, instance.instance_uid)}
             onClick={() =>
@@ -238,7 +240,7 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
                 origin: 'detail-drawer',
               })
             }>
-            Received messages
+            {t('Received messages')}
           </Link>
         </DetailRow>
       </Section>
@@ -246,7 +248,7 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
       <InstanceHealthSection health={instance.health} online={instance.status === 'online'} />
 
       <Section>
-        <SectionTitle>Attributes</SectionTitle>
+        <SectionTitle>{t('Attributes')}</SectionTitle>
         <Table>
           <tbody>
             {Object.entries(instance.identifying_attributes).map(([key, value]) => (
@@ -267,10 +269,10 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
 
       <Section>
         <SectionTitle>Active Sources ({sources.length})</SectionTitle>
-        <EmptyText>Sources are inherited from this instance&apos;s fleet configuration.</EmptyText>
+        <EmptyText>{t("Sources are inherited from this instance's fleet configuration.")}</EmptyText>
         {sources.length === 0 ? (
           <EmptyText>
-            No sources configured for this fleet. Add sources in the fleet detail page to start collecting data.
+            {t('No sources configured for this fleet. Add sources in the fleet detail page to start collecting data.')}
           </EmptyText>
         ) : (
           <SourceList>
@@ -285,15 +287,17 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
       </Section>
 
       <Section>
-        <SectionTitle>Synchronization</SectionTitle>
-        {syncStatus === 'error' && <EmptyText>Could not load pending changes. Please try again later.</EmptyText>}
+        <SectionTitle>{t('Synchronization')}</SectionTitle>
+        {syncStatus === 'error' && (
+          <EmptyText>{t('Could not load pending changes. Please try again later.')}</EmptyText>
+        )}
         {/* Spin until the detail loads regardless of the table-row flag, which can be stale and would
             otherwise flash a contradictory "In sync" before the fetched state arrives. */}
         {syncStatus === 'loading' && <Spinner />}
         {syncStatus === 'pending' &&
           (hasDescribableChanges ? (
             <>
-              <span>The following actions are queued until the collector synchronizes:</span>
+              <span>{t('The following actions are queued until the collector synchronizes:')}</span>
               <ActionList>
                 {actions.map((action) => (
                   <IconRow key={action.key}>
@@ -322,13 +326,13 @@ const InstanceDetailDrawer = ({ instance: instanceProp, sources, onClose }: Prop
             </>
           ) : (
             // Pending, but every queued marker is of a type this version can't describe (UNKNOWN).
-            <EmptyText>Changes are queued and will be applied at the collector&apos;s next check-in.</EmptyText>
+            <EmptyText>{t("Changes are queued and will be applied at the collector's next check-in.")}</EmptyText>
           ))}
         {syncStatus === 'inSync' && (
           <>
             <SyncStateIndicator pending={false} withLabel />
             <br />
-            <EmptyText>The collector has applied all queued actions.</EmptyText>
+            <EmptyText>{t('The collector has applied all queued actions.')}</EmptyText>
           </>
         )}
       </Section>

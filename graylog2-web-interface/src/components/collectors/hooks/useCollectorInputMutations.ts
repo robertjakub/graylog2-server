@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CollectorsConfig as CollectorsConfigApi, SystemInputs } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import { COLLECTOR_INPUT_IDS_KEY_PREFIX } from './useCollectorInputIds';
 
@@ -39,12 +40,12 @@ const useCollectorInputMutations = () => {
     mutationFn: () => CollectorsConfigApi.createInput(),
     onError: (errorThrown: unknown) => {
       UserNotification.error(
-        `Creating Collector ingest input failed: ${errorThrown}`,
-        'Could not create Collector ingest input',
+        translate('Creating Collector ingest input failed: {error}', { error: errorThrown }),
+        translate('Could not create Collector ingest input'),
       );
     },
     onSuccess: () => {
-      UserNotification.success('Collector ingest input created.', 'Success!');
+      UserNotification.success(translate('Collector ingest input created.'), translate('Success!'));
 
       return queryClient.invalidateQueries({ queryKey: COLLECTOR_INPUT_IDS_KEY_PREFIX });
     },
@@ -66,12 +67,12 @@ const useCollectorInputMutations = () => {
       ),
     onError: (errorThrown: unknown) => {
       UserNotification.error(
-        `Updating Collector ingest input failed: ${errorThrown}`,
-        'Could not update Collector ingest input',
+        translate('Updating Collector ingest input failed: {error}', { error: errorThrown }),
+        translate('Could not update Collector ingest input'),
       );
     },
     onSuccess: () => {
-      UserNotification.success('Collector ingest input moved to the new port.', 'Success!');
+      UserNotification.success(translate('Collector ingest input moved to the new port.'), translate('Success!'));
 
       return Promise.all([
         queryClient.invalidateQueries({ queryKey: ['inputs'] }),

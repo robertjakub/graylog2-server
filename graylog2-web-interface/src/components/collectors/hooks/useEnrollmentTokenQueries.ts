@@ -20,6 +20,7 @@ import type { SearchParams } from 'stores/PaginationTypes';
 import FiltersForQueryParams from 'components/common/EntityFilters/FiltersForQueryParams';
 import { defaultOnError } from 'util/conditional/onError';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import { translate } from 'i18n/translate';
 
 import type { EnrollmentTokenMetadata } from '../types';
 
@@ -52,6 +53,6 @@ export const fetchPaginatedEnrollmentTokens = async (
       pagination: response.pagination,
       attributes: response.attributes,
     })),
-    'Loading enrollment tokens failed with status',
-    'Could not load enrollment tokens',
+    translate('Loading enrollment tokens failed with status'),
+    translate('Could not load enrollment tokens'),
   );

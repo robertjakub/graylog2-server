@@ -23,6 +23,8 @@ import { Modal } from 'components/bootstrap';
 import { FormikInput } from 'components/common';
 import ModalSubmit from 'components/common/ModalSubmit';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
 import type { Fleet } from '../types';
@@ -49,6 +51,7 @@ const validate = (values: FormValues) => {
 };
 
 const FleetFormModal = ({ fleet = undefined, onClose, onSave }: Props) => {
+  const { t } = useTranslation();
   const isEdit = !!fleet;
   const sendTelemetry = useSendCollectorsTelemetry();
 
@@ -108,19 +111,25 @@ const FleetFormModal = ({ fleet = undefined, onClose, onSave }: Props) => {
                 <Modal.Title>{isEdit ? 'Edit Fleet' : 'New Fleet'}</Modal.Title>
               </Modal.Header>
               <Modal.Body>
-                <FormikInput id="fleet-name" label="Name" name="name" help="A unique name for this fleet" required />
+                <FormikInput
+                  id="fleet-name"
+                  label={t('Name')}
+                  name="name"
+                  help={t('A unique name for this fleet')}
+                  required
+                />
                 <FormikInput
                   id="fleet-description"
-                  label="Description"
+                  label={t('Description')}
                   name="description"
                   type="textarea"
-                  help="Optional description of this fleet's purpose"
+                  help={t("Optional description of this fleet's purpose")}
                 />
               </Modal.Body>
               <Modal.Footer>
                 <ModalSubmit
-                  submitButtonText={isEdit ? 'Update fleet' : 'Create fleet'}
-                  submitLoadingText={isEdit ? 'Updating...' : 'Creating...'}
+                  submitButtonText={isEdit ? translate('Update fleet') : translate('Create fleet')}
+                  submitLoadingText={isEdit ? translate('Updating...') : translate('Creating...')}
                   onCancel={handleClose}
                   disabledSubmit={isValidating || !isValid}
                   isSubmitting={isSubmitting}

@@ -24,6 +24,7 @@ import AppConfig from 'util/AppConfig';
 import { onError } from 'util/conditional/onError';
 import FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import { useCollectorInputIds } from './useCollectorInputIds';
 
@@ -44,8 +45,8 @@ export const useCollectorInputDetails = () => {
           if (error instanceof FetchError && error.status === 404) return;
 
           UserNotification.error(
-            `Loading Collector input details failed with status: ${error}`,
-            'Could not load Collector input details.',
+            translate('Loading Collector input details failed with status: {error}', { error: error }),
+            translate('Could not load Collector input details.'),
           );
         }),
       retry: false,

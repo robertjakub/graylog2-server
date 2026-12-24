@@ -26,6 +26,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useInputsStates from 'hooks/useInputsStates';
 import useClusterNodes, { NODES_REFETCH_INTERVAL } from 'hooks/useClusterNodes';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 
 import {
   useCollectorInputIds,
@@ -71,6 +72,7 @@ const buildRequest = (config: CollectorsConfig, values: FormValues, createInput:
  * while no input exists the address is edited inline in the warning and saving it creates the input.
  */
 const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
+  const { t } = useTranslation();
   const { updateConfig } = useCollectorsMutations();
   const { updateCollectorInputPort } = useCollectorInputMutations();
   const { canCreateIngestInput, canEditIngestInput } = useCollectorPermissions();
@@ -160,7 +162,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
   }, [isCloud, isConfigured, config, submit]);
 
   if (isCloud && !isConfigured) {
-    return <Spinner text="Setting up Collectors..." />;
+    return <Spinner text={t('Setting up Collectors...')} />;
   }
 
   // The label says what saving does: the first save bootstraps the config, a later one moves an existing input,
@@ -188,10 +190,10 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
           id="ingest-hostname"
           type="text"
           name="http_hostname"
-          label="External hostname"
+          label={t('External hostname')}
           labelClassName="sr-only"
           formGroupClassName="no-bm"
-          placeholder="e.g. otlp.example.com"
+          placeholder={t('e.g. otlp.example.com')}
           disabled={isSubmitting}
         />
       </div>
@@ -203,7 +205,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
           id="ingest-port"
           type="number"
           name="http_port"
-          label="External port"
+          label={t('External port')}
           labelClassName="sr-only"
           formGroupClassName="no-bm"
           disabled={isSubmitting}
@@ -222,8 +224,9 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
 
   const reachabilityHint = (
     <Text size="sm" c="dimmed">
-      Collectors send their logs to this address. It must be reachable from every Collector host: a load balancer, or
-      this server.
+      {t(
+        'Collectors send their logs to this address. It must be reachable from every Collector host: a load balancer, or this server.',
+      )}
     </Text>
   );
 
@@ -233,7 +236,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
         {({ isSubmitting }) => (
           <Form>
             <Section
-              title="Confirm how Collectors send data to this cluster"
+              title={t('Confirm how Collectors send data to this cluster')}
               titleAs="h4"
               actions={endpointFields(isSubmitting, editing ? () => setEditing(false) : undefined)}>
               <Stack gap="xs">{reachabilityHint}</Stack>
@@ -246,7 +249,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
 
   const changeButton = canChangeEndpoint ? (
     <Button bsStyle="link" onClick={() => setEditing(true)}>
-      Change endpoint
+      {t('Change endpoint')}
     </Button>
   ) : null;
 
@@ -265,7 +268,11 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
   );
 
   if (isCloud) {
-    return <Alert bsStyle="success">Collectors send data to this cluster at {endpointText}</Alert>;
+    return (
+      <Alert bsStyle="success">
+        {t('Collectors send data to this cluster at {endpoint}', { endpoint: endpointText })}
+      </Alert>
+    );
   }
 
   if (isLoadingInputIds || isLoadingInputDetails || (hasInputs && isLoadingInputStates)) {
@@ -277,12 +284,14 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
   // here and saving creates the input.
   if (!hasInputs) {
     return (
-      <Alert bsStyle="warning" title="No ingest input exists">
+      <Alert bsStyle="warning" title={t('No ingest input exists')}>
         <Formik<FormValues> {...formikProps}>
           {({ isSubmitting }) => (
             <Form>
               <Stack gap="xs" align="flex-start">
-                <Text>Collectors can enroll, but they will not be able to send data until an input is created.</Text>
+                <Text>
+                  {t('Collectors can enroll, but they will not be able to send data until an input is created.')}
+                </Text>
                 {endpointFields(isSubmitting)}
                 {reachabilityHint}
               </Stack>
@@ -295,9 +304,11 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
 
   if (!hasRunningInput) {
     return (
-      <Alert bsStyle="warning" title={headline(<>The ingest input on {endpointText} is not running</>)}>
+      <Alert
+        bsStyle="warning"
+        title={headline(<>{t('The ingest input on {endpoint} is not running', { endpoint: endpointText })}</>)}>
         <Stack gap="xs">
-          <Text>Collectors can enroll, but they will not be able to send data until an input is running.</Text>
+          <Text>{t('Collectors can enroll, but they will not be able to send data until an input is running.')}</Text>
           <Table condensed>
             <tbody>
               {loadedInputs.map((input) => (
@@ -315,7 +326,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
                     {String(input.attributes?.bind_address ?? '')}:{String(input.attributes?.port ?? '')}
                   </td>
                   <td>
-                    <Link to={`${Routes.SYSTEM.INPUTS}?query=id%3A${input.id}`}>Manage input</Link>
+                    <Link to={`${Routes.SYSTEM.INPUTS}?query=id%3A${input.id}`}>{t('Manage input')}</Link>
                   </td>
                 </tr>
               ))}
@@ -326,7 +337,11 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
     );
   }
 
-  return <Alert bsStyle="success">{headline(<>Collectors send data to this cluster at {endpointText}</>)}</Alert>;
+  return (
+    <Alert bsStyle="success">
+      {headline(<>{t('Collectors send data to this cluster at {endpoint}', { endpoint: endpointText })}</>)}
+    </Alert>
+  );
 };
 
 export default IngestEndpointStrip;

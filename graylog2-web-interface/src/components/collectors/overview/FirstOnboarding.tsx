@@ -27,6 +27,7 @@ import { getMajorAndMinorVersion } from 'util/Version';
 import useHistory from 'routing/useHistory';
 import Routes from 'routing/Routes';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 
 import PlatformPicker from './onboarding/PlatformPicker';
 import InstallCommand from './onboarding/InstallCommand';
@@ -71,6 +72,7 @@ const formatDate = () => {
 };
 
 const FirstOnboarding = () => {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<Phase>('setup');
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformId | null>(null);
   const [installCommand, setInstallCommand] = useState<string>('');
@@ -302,7 +304,7 @@ const FirstOnboarding = () => {
   if (!config) {
     return (
       <BodyContainer>
-        <Alert bsStyle="danger">Could not load Collectors config.</Alert>
+        <Alert bsStyle="danger">{t('Could not load Collectors config.')}</Alert>
       </BodyContainer>
     );
   }
@@ -317,10 +319,10 @@ const FirstOnboarding = () => {
   if (!canCompleteSetup) {
     return (
       <BodyContainer>
-        <Alert bsStyle="info" title="Collector ingest endpoint not set up">
-          Collectors enroll against an ingest endpoint that has not been set up yet. Setting it up requires permission
-          to edit the Collectors configuration and to create or change the Collector Ingest (HTTP) input, which your
-          account does not have. Ask an administrator to set up the endpoint first.
+        <Alert bsStyle="info" title={t('Collector ingest endpoint not set up')}>
+          {t(
+            'Collectors enroll against an ingest endpoint that has not been set up yet. Setting it up requires permission to edit the Collectors configuration and to create or change the Collector Ingest (HTTP) input, which your account does not have. Ask an administrator to set up the endpoint first.',
+          )}
         </Alert>
       </BodyContainer>
     );
@@ -373,7 +375,7 @@ const FirstOnboarding = () => {
             actions={
               <ClipboardButton
                 text={enrollmentToken ?? ''}
-                title="Copy token only"
+                title={t('Copy token only')}
                 bsSize="sm"
                 onSuccess={() =>
                   sendTelemetry(TELEMETRY_EVENT_TYPE.COLLECTORS.ENROLLMENT_TOKEN.TOKEN_COPIED, {

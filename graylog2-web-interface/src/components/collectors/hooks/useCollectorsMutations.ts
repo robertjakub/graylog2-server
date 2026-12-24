@@ -25,6 +25,7 @@ import {
 } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import type { CollectorsConfigRequest, Fleet, Source } from '../types';
 
@@ -41,11 +42,14 @@ type UpdateSourceInput = {
 };
 
 const onMutationError = (action: string) => (errorThrown: unknown) => {
-  UserNotification.error(`${action} failed: ${errorThrown}`, `Could not ${action.toLowerCase()}`);
+  UserNotification.error(
+    translate('{action} failed: {error}', { action, error: errorThrown }),
+    translate('Could not {action}', { action: action.toLowerCase() }),
+  );
 };
 
 const onMutationSuccess = (message: string, invalidate: () => Promise<void>) => () => {
-  UserNotification.success(message, 'Success!');
+  UserNotification.success(message, translate('Success!'));
 
   return invalidate();
 };
@@ -69,7 +73,10 @@ const useCollectorsMutations = () => {
       }),
     onError: onMutationError('Creating fleet'),
     onSuccess: (fleet) => {
-      UserNotification.success(`Fleet "${fleet.name}" has been created.`, 'Success!');
+      UserNotification.success(
+        translate('Fleet "{name}" has been created.', { name: fleet.name }),
+        translate('Success!'),
+      );
 
       return invalidateCollectorsQueries();
     },
@@ -83,7 +90,10 @@ const useCollectorsMutations = () => {
       }),
     onError: onMutationError('Updating fleet'),
     onSuccess: (fleet) => {
-      UserNotification.success(`Fleet "${fleet.name}" has been updated.`, 'Success!');
+      UserNotification.success(
+        translate('Fleet "{name}" has been updated.', { name: fleet.name }),
+        translate('Success!'),
+      );
 
       return invalidateCollectorsQueries();
     },
@@ -107,7 +117,10 @@ const useCollectorsMutations = () => {
     onError: onMutationError('Creating source'),
     onSuccess: (source, { silent }) => {
       if (!silent) {
-        UserNotification.success(`Source "${source.name}" has been created.`, 'Success!');
+        UserNotification.success(
+          translate('Source "{name}" has been created.', { name: source.name }),
+          translate('Success!'),
+        );
       }
 
       return invalidateCollectorsQueries();
@@ -124,7 +137,10 @@ const useCollectorsMutations = () => {
       }) as Promise<Source>,
     onError: onMutationError('Updating source'),
     onSuccess: (source) => {
-      UserNotification.success(`Source "${source.name}" has been updated.`, 'Success!');
+      UserNotification.success(
+        translate('Source "{name}" has been updated.', { name: source.name }),
+        translate('Success!'),
+      );
 
       return invalidateCollectorsQueries();
     },
@@ -189,7 +205,10 @@ const useCollectorsMutations = () => {
         return;
       }
 
-      UserNotification.error(`Saving collectors config failed: ${errorThrown}`, 'Could not save config');
+      UserNotification.error(
+        translate('Saving collectors config failed: {error}', { error: errorThrown }),
+        translate('Could not save config'),
+      );
     },
     onSuccess: onSuccess('Collectors config saved.'),
   });

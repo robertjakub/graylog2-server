@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { CollectorsConfig as CollectorsConfigApi } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import type { CollectorsConfig } from '../types';
 
@@ -30,7 +31,7 @@ export const useCollectorsConfig = (): { data: CollectorsConfig | undefined; isL
     queryFn: () =>
       defaultOnError(
         CollectorsConfigApi.get(),
-        'Loading collectors config failed with status',
-        'Could not load collectors config.',
+        translate('Loading collectors config failed with status'),
+        translate('Could not load collectors config.'),
       ),
   });

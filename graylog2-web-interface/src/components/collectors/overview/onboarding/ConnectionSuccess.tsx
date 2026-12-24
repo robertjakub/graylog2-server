@@ -32,6 +32,7 @@ import { useCollectorLogPreview, PREVIEW_RANGE_SECONDS } from 'components/collec
 import { instanceKeyFn } from 'components/collectors/hooks/useInstanceQueries';
 import useSendCollectorsTelemetry from 'components/collectors/hooks/useSendCollectorsTelemetry';
 import { instanceTelemetryProps } from 'components/collectors/hooks/telemetry-helpers';
+import useTranslation from 'i18n/useTranslation';
 
 import LogPreviewSection from './LogPreviewSection';
 import OnboardingTimeline from './OnboardingTimeline';
@@ -86,6 +87,7 @@ const ONBOARDING_STATE_EVENTS: Record<OnboardingOutcome, { eventType: TelemetryE
 };
 
 const ConnectionSuccess = ({ instance, fleetName }: Props) => {
+  const { t } = useTranslation();
   const { selfLogs, sourceLogs, sourceCounts, selfLogsError, sourceLogsError, isLoading } = useCollectorLogPreview(
     instance.instance_uid,
   );
@@ -153,12 +155,13 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
     if (!online)
       return (
         <>
-          The collector connected once but hasn&apos;t reported in since <RelativeTime dateTime={instance.last_seen} />.
+          {t("The collector connected once but hasn't reported in since")}{' '}
+          <RelativeTime dateTime={instance.last_seen} />.
         </>
       );
-    if (receiving) return <>The collector is connected and delivering messages.</>;
+    if (receiving) return <>{t('The collector is connected and delivering messages.')}</>;
 
-    return <>Almost there &mdash; the collector is connected and we&apos;re listening for its first messages.</>;
+    return <>{t("Almost there — the collector is connected and we're listening for its first messages.")}</>;
   };
 
   return (
@@ -166,7 +169,7 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
       <Group justify="space-between" align="flex-start">
         <div>
           <Group gap="sm">
-            <Title>Setting Up {instance.hostname ?? instance.instance_uid}</Title>
+            <Title>{t('Setting Up {name}', { name: instance.hostname ?? instance.instance_uid })}</Title>
             {!online && <InstanceStatusLabel status={instance.status} />}
           </Group>
           <Subtitle>{subtitle()}</Subtitle>
@@ -174,13 +177,15 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
         {online ? (
           <LinkContainer to={sourceLogsUrl}>
             <Button bsStyle="success" onClick={() => reportNextStep('onboarding-open-in-search', 'search')}>
-              Open in search
+              {t('Open in search')}
             </Button>
           </LinkContainer>
         ) : (
           <Group gap="xs">
             <LinkContainer to={Routes.SYSTEM.COLLECTORS.INSTANCES}>
-              <Button onClick={() => reportNextStep('onboarding-view-instances', 'instances')}>View instances</Button>
+              <Button onClick={() => reportNextStep('onboarding-view-instances', 'instances')}>
+                {t('View instances')}
+              </Button>
             </LinkContainer>
             <Button
               bsStyle="info"
@@ -192,7 +197,7 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
 
                 queryClient.invalidateQueries({ queryKey: instanceKeyFn(instance.instance_uid) });
               }}>
-              Check again
+              {t('Check again')}
             </Button>
           </Group>
         )}
@@ -238,7 +243,7 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
           collector's own logs usually hold the reason, so they take over. */}
       {online ? (
         <LogPreviewSection
-          title="Log Preview"
+          title={t('Log Preview')}
           searchUrl={sourceLogsUrl}
           preview={sourceLogs}
           isLoading={isLoading}
@@ -248,7 +253,7 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
         />
       ) : (
         <LogPreviewSection
-          title="Log Preview"
+          title={t('Log Preview')}
           searchUrl={canReadSystemLogs ? collectorSystemLogsUrl(instance.instance_uid) : undefined}
           preview={selfLogs}
           isLoading={isLoading}

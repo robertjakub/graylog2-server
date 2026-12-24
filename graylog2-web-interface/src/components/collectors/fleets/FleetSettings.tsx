@@ -22,6 +22,7 @@ import { Formik, Form } from 'formik';
 import { Card, FormikInput, RelativeTime } from 'components/common';
 import FormSubmit from 'components/common/FormSubmit';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { useCollectorPermissions } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -77,6 +78,7 @@ const validate = (values: FormValues) => {
 };
 
 const FleetSettings = ({ fleet, onSave }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendCollectorsTelemetry();
   const { canEditFleet } = useCollectorPermissions();
   const canEdit = canEditFleet(fleet.id);
@@ -105,21 +107,21 @@ const FleetSettings = ({ fleet, onSave }: Props) => {
       <Formik<FormValues> initialValues={initialValues} onSubmit={handleSubmit} validate={validate} enableReinitialize>
         {({ isSubmitting, isValidating, dirty, resetForm }) => (
           <Section>
-            <SectionTitle>General Settings</SectionTitle>
+            <SectionTitle>{t('General Settings')}</SectionTitle>
             <Form>
-              <FormikInput id="fleet-name" label="Fleet Name" name="name" required disabled={!canEdit} />
+              <FormikInput id="fleet-name" label={t('Fleet Name')} name="name" required disabled={!canEdit} />
               <FormikInput
                 id="fleet-description"
                 type="textarea"
-                label="Description"
+                label={t('Description')}
                 name="description"
                 disabled={!canEdit}
               />
               {canEdit && (
                 <FormSubmit
                   isAsyncSubmit
-                  submitButtonText="Save changes"
-                  submitLoadingText="Saving..."
+                  submitButtonText={t('Save changes')}
+                  submitLoadingText={t('Saving...')}
                   isSubmitting={isSubmitting}
                   disabledSubmit={!dirty || isValidating}
                   onCancel={resetForm}
@@ -132,18 +134,18 @@ const FleetSettings = ({ fleet, onSave }: Props) => {
       </Formik>
 
       <Section>
-        <SectionTitle>Fleet Information</SectionTitle>
+        <SectionTitle>{t('Fleet Information')}</SectionTitle>
         <div>
           <InfoRow>
-            <InfoLabel>Fleet ID:</InfoLabel>
+            <InfoLabel>{t('Fleet ID:')}</InfoLabel>
             <InfoValue>{fleet.id}</InfoValue>
           </InfoRow>
           <InfoRow>
-            <InfoLabel>Created:</InfoLabel>
+            <InfoLabel>{t('Created:')}</InfoLabel>
             <RelativeTime dateTime={fleet.created_at} />
           </InfoRow>
           <InfoRow>
-            <InfoLabel>Updated:</InfoLabel>
+            <InfoLabel>{t('Updated:')}</InfoLabel>
             <RelativeTime dateTime={fleet.updated_at} />
           </InfoRow>
         </div>

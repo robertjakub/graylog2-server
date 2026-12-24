@@ -24,6 +24,7 @@ import { defaultOnError } from 'util/conditional/onError';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
 import type { RequestOptions } from 'routing/request';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 import useCollectorRefetchInterval from './useCollectorRefetchInterval';
 
@@ -99,8 +100,8 @@ export const fetchPaginatedInstances = async (
       pagination: response.pagination,
       attributes: response.attributes,
     })),
-    'Loading instances failed with status',
-    'Could not load instances',
+    translate('Loading instances failed with status'),
+    translate('Could not load instances'),
   );
 
 export const useInstances = (fleetId?: string, options: { refetchInterval?: number; silent?: boolean } = {}) =>
@@ -117,8 +118,8 @@ export const useInstances = (fleetId?: string, options: { refetchInterval?: numb
         ? promise
         : defaultOnError(
             promise,
-            'Loading Collector instances failed with status',
-            'Could not load Collector instances',
+            translate('Loading Collector instances failed with status'),
+            translate('Could not load Collector instances'),
           );
     },
     refetchInterval: options.refetchInterval,

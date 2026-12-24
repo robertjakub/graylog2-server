@@ -27,6 +27,7 @@ import type { ColumnRenderers } from 'components/common/EntityDataTable';
 import type { Sort } from 'stores/PaginationTypes';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 
 import BulkActions, { useHasBulkActions } from './BulkActions';
 
@@ -62,13 +63,13 @@ const ExpiredText = styled.span`
 
 const ExpiresCell = ({ expiresAt }: { expiresAt: string | null }) => {
   if (!expiresAt) {
-    return <span>Never</span>;
+    return <span>{translate('Never')}</span>;
   }
 
   const expDate = new Date(expiresAt);
 
   if (expDate < new Date()) {
-    return <ExpiredText>Expired</ExpiredText>;
+    return <ExpiredText>{translate('Expired')}</ExpiredText>;
   }
 
   return <RelativeTime dateTime={expiresAt} />;
@@ -112,7 +113,7 @@ const customColumnRenderers = (fleetNames: Record<string, string>): ColumnRender
     },
     last_used_at: {
       renderCell: (_lastUsedAt: string | null, token: EnrollmentTokenMetadata) =>
-        token.last_used_at ? <RelativeTime dateTime={token.last_used_at} /> : <span>Never</span>,
+        token.last_used_at ? <RelativeTime dateTime={token.last_used_at} /> : <span>{translate('Never')}</span>,
       staticWidth: COLUMN_WIDTH.relativeTime,
     },
   },
@@ -180,12 +181,13 @@ const EnrollmentTokenList = () => {
       />
       {deletingToken && (
         <ConfirmDialog
-          title="Delete enrollment token"
+          title={translate('Delete enrollment token')}
           show
           onConfirm={handleConfirmDelete}
           onCancel={() => setDeletingToken(null)}>
-          Are you sure you want to delete this enrollment token? New Collectors will not be able to enroll using this
-          token. Already-enrolled Collectors will continue to operate normally.
+          {translate(
+            'Are you sure you want to delete this enrollment token? New Collectors will not be able to enroll using this token. Already-enrolled Collectors will continue to operate normally.',
+          )}
         </ConfirmDialog>
       )}
     </>

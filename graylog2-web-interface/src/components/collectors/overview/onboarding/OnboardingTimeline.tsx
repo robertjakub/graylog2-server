@@ -22,6 +22,7 @@ import { Icon, Link, RelativeTime, Spinner, Timeline } from 'components/common';
 import Routes from 'routing/Routes';
 import type { CollectorInstanceView } from 'components/collectors/types';
 import { PREVIEW_RANGE_SECONDS } from 'components/collectors/hooks/useCollectorLogPreview';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   instance: CollectorInstanceView;
@@ -54,6 +55,7 @@ const OnboardingTimeline = ({
   receivedTotal,
   onFleetLinkClick = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const offline = instance.status !== 'online';
   const receiving = (receivedTotal ?? 0) > 0;
   // Steps 0-2 are always in the past for an enrolled collector; step 3 joins them once messages
@@ -63,9 +65,9 @@ const OnboardingTimeline = ({
   const lastStep = () => {
     if (offline) {
       return (
-        <Timeline.Item title="Connection Lost" color="warning" bullet={<Icon name="priority_high" size="sm" />}>
+        <Timeline.Item title={t('Connection Lost')} color="warning" bullet={<Icon name="priority_high" size="sm" />}>
           <StepDetail>
-            Last heartbeat <RelativeTime dateTime={instance.last_seen} />
+            {t('Last heartbeat')} <RelativeTime dateTime={instance.last_seen} />
           </StepDetail>
         </Timeline.Item>
       );
@@ -73,7 +75,7 @@ const OnboardingTimeline = ({
 
     if (receiving) {
       return (
-        <Timeline.Item title="First Messages" bullet={<CheckBullet />}>
+        <Timeline.Item title={t('First Messages')} bullet={<CheckBullet />}>
           <StepDetail>
             Receiving - {receivedTotal} {receivedTotal === 1 ? 'message' : 'messages'} since{' '}
             {moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize()}
@@ -83,9 +85,9 @@ const OnboardingTimeline = ({
     }
 
     return (
-      <Timeline.Item title="First Messages">
+      <Timeline.Item title={t('First Messages')}>
         <StepDetail>
-          <Spinner text="Listening... usually under a minute" delay={0} />
+          <Spinner text={t('Listening... usually under a minute')} delay={0} />
         </StepDetail>
       </Timeline.Item>
     );
@@ -93,17 +95,17 @@ const OnboardingTimeline = ({
 
   return (
     <Timeline active={activeStep} bulletSize={26} color="success">
-      <Timeline.Item title="Enrolled" bullet={<CheckBullet />}>
+      <Timeline.Item title={t('Enrolled')} bullet={<CheckBullet />}>
         <StepDetail>
-          Registered with an enrollment token - <RelativeTime dateTime={instance.enrolled_at} />
+          {t('Registered with an enrollment token')} - <RelativeTime dateTime={instance.enrolled_at} />
         </StepDetail>
       </Timeline.Item>
-      <Timeline.Item title="Connected" bullet={<CheckBullet />}>
+      <Timeline.Item title={t('Connected')} bullet={<CheckBullet />}>
         <StepDetail>
-          Heartbeat received - <RelativeTime dateTime={instance.last_seen} />
+          {t('Heartbeat received')} - <RelativeTime dateTime={instance.last_seen} />
         </StepDetail>
       </Timeline.Item>
-      <Timeline.Item title="Sources Configured" bullet={<CheckBullet />}>
+      <Timeline.Item title={t('Sources Configured')} bullet={<CheckBullet />}>
         <StepDetail>
           {sourceCount} {sourceCount === 1 ? 'source' : 'sources'} from fleet{' '}
           <Link to={Routes.SYSTEM.COLLECTORS.FLEET(instance.fleet_id)} onClick={onFleetLinkClick}>

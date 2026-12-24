@@ -21,6 +21,7 @@ import { ButtonToolbar, DeleteMenuItem } from 'components/bootstrap';
 import { ConfirmDialog, HoverForHelp, IconButton, LinkContainer } from 'components/common';
 import { MoreActions } from 'components/common/EntityDataTable';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import collectorReceivedMessagesUrl from '../common/collectorReceivedMessagesUrl';
 import { AGENT_FLEET_ID_FIELD } from '../common/fields';
@@ -33,6 +34,7 @@ type Props = {
 };
 
 const FleetActions = ({ fleet }: Props) => {
+  const { t } = useTranslation();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const { deleteFleet } = useCollectorsMutations();
   const { canDeleteFleet } = useCollectorPermissions();
@@ -58,7 +60,7 @@ const FleetActions = ({ fleet }: Props) => {
         <LinkContainer to={collectorReceivedMessagesUrl(AGENT_FLEET_ID_FIELD, fleet.id)}>
           <IconButton
             name="search"
-            title="Received messages"
+            title={t('Received messages')}
             bsStyle="default"
             size="xsmall"
             onClick={() =>
@@ -75,8 +77,10 @@ const FleetActions = ({ fleet }: Props) => {
               Delete
               {assignedInstances > 0 && (
                 <HoverForHelp displayLeftMargin>
-                  This fleet has {assignedInstances} assigned instance{assignedInstances === 1 ? '' : 's'}. Reassign or
-                  delete them before deleting the fleet.
+                  {t(
+                    'This fleet has {count, plural, one{# assigned instance} other{# assigned instances}}. Reassign or delete them before deleting the fleet.',
+                    { count: assignedInstances },
+                  )}
                 </HoverForHelp>
               )}
             </DeleteMenuItem>
@@ -85,12 +89,14 @@ const FleetActions = ({ fleet }: Props) => {
       </ButtonToolbar>
       {showDeleteConfirm && (
         <ConfirmDialog
-          title="Delete fleet"
+          title={t('Delete fleet')}
           show
           onConfirm={handleConfirmDelete}
           onCancel={() => setShowDeleteConfirm(false)}>
-          Are you sure you want to delete fleet <strong>{fleet.name}</strong>? Its source configurations and enrollment
-          tokens will be removed.
+          {t(
+            'Are you sure you want to delete fleet {name}? Its source configurations and enrollment tokens will be removed.',
+            { name: fleet.name },
+          )}
         </ConfirmDialog>
       )}
     </>

@@ -25,6 +25,7 @@ import usePermissions from 'hooks/usePermissions';
 import useInputsStates from 'hooks/useInputsStates';
 import useClusterNodes, { NODES_REFETCH_INTERVAL } from 'hooks/useClusterNodes';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { useCollectorInputDetails, useCollectorInputMutations } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -41,6 +42,7 @@ type Props = {
 };
 
 const IngestEndpointStatus = ({ isInitialSetup }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const { createCollectorInput } = useCollectorInputMutations();
   const { collectorInputIds, loadedInputs, unreadableCount, isLoading } = useCollectorInputDetails();
@@ -79,15 +81,15 @@ const IngestEndpointStatus = ({ isInitialSetup }: Props) => {
   return (
     <Row className="content">
       <Col md={12}>
-        <SectionTitle>Ingest Inputs</SectionTitle>
+        <SectionTitle>{t('Ingest Inputs')}</SectionTitle>
         {!isInitialSetup && !hasInputs && (
           <Alert bsStyle="info">
-            No Collector ingest input exists. Collectors will not be able to send data until an input is created.
+            {t('No Collector ingest input exists. Collectors will not be able to send data until an input is created.')}
             {canCreateInputs && (
               <>
                 {' '}
                 <Button bsSize="xsmall" onClick={handleCreateInput}>
-                  Create input
+                  {t('Create input')}
                 </Button>
               </>
             )}
@@ -101,17 +103,19 @@ const IngestEndpointStatus = ({ isInitialSetup }: Props) => {
         )}
         {!isLoadingInputStates && !hasRunningInput && loadedInputs.length > 0 && (
           <Alert bsStyle="info">
-            Collector ingest inputs exist but none are currently running. Collectors will not be able to send data.
+            {t(
+              'Collector ingest inputs exist but none are currently running. Collectors will not be able to send data.',
+            )}
           </Alert>
         )}
         {loadedInputs.length > 0 && (
           <Table condensed>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Status</th>
-                <th>Bind Address</th>
-                <th>Port</th>
+                <th>{t('Name')}</th>
+                <th>{t('Status')}</th>
+                <th>{t('Bind Address')}</th>
+                <th>{t('Port')}</th>
                 <th />
               </tr>
             </thead>

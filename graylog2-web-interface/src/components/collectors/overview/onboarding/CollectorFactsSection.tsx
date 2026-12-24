@@ -21,6 +21,7 @@ import { Link, RelativeTime, SimpleGrid, Spoiler } from 'components/common';
 import Routes from 'routing/Routes';
 import { defaultCompare } from 'logic/DefaultCompare';
 import type { CollectorInstanceView } from 'components/collectors/types';
+import useTranslation from 'i18n/useTranslation';
 
 import QuietSection from './QuietSection';
 
@@ -81,26 +82,27 @@ const Fact = ({ label, children = undefined }: React.PropsWithChildren<{ label: 
  * stay scannable while everything the agent reported remains one click away.
  */
 const CollectorFactsSection = ({ instance, fleetName, onFleetLinkClick = undefined }: Props) => {
+  const { t } = useTranslation();
   const attributes = [
     ...Object.entries(instance.identifying_attributes ?? {}),
     ...Object.entries(instance.non_identifying_attributes ?? {}),
   ].sort((attr1, attr2) => defaultCompare(attr1[0], attr2[0]));
 
   return (
-    <QuietSection title="Collector" titleAs="h3">
+    <QuietSection title={t('Collector')} titleAs="h3">
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md" verticalSpacing="sm">
-        <Fact label="Host">{instance.hostname ?? instance.instance_uid}</Fact>
+        <Fact label={t('Host')}>{instance.hostname ?? instance.instance_uid}</Fact>
         <Fact label="OS">{collectorOsName(instance, true)}</Fact>
-        <Fact label="Version">{instance.version ?? 'Unknown'}</Fact>
-        <Fact label="Fleet">
+        <Fact label={t('Version')}>{instance.version ?? 'Unknown'}</Fact>
+        <Fact label={t('Fleet')}>
           <Link to={Routes.SYSTEM.COLLECTORS.FLEET(instance.fleet_id)} onClick={onFleetLinkClick}>
             {fleetName ?? 'Unknown'}
           </Link>
         </Fact>
-        <Fact label="Enrolled">
+        <Fact label={t('Enrolled')}>
           <RelativeTime dateTime={instance.enrolled_at} />
         </Fact>
-        <Fact label="Last seen">
+        <Fact label={t('Last seen')}>
           <StatusDot $online={instance.status === 'online'} />
           <RelativeTime dateTime={instance.last_seen} />
         </Fact>

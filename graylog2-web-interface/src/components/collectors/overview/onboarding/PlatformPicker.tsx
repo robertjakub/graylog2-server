@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import useProductName from 'brand-customization/useProductName';
 import { AccessibleCard, BrandIcon, Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import PLATFORMS from './platforms';
 import type { PlatformId, PlatformIcon } from './platforms';
@@ -122,12 +123,17 @@ const renderPlatformIcon = (icon: PlatformIcon) => {
 };
 
 const PlatformPicker = ({ onSelect, selectedPlatform, disabled }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
     <Container>
-      <Heading>Get Started with Collectors</Heading>
-      <Subtitle>Deploy lightweight collectors across your infrastructure to forward logs into {productName}.</Subtitle>
+      <Heading>{t('Get Started with Collectors')}</Heading>
+      <Subtitle>
+        {t('Deploy lightweight collectors across your infrastructure to forward logs into {productName}.', {
+          productName,
+        })}
+      </Subtitle>
       <Grid>
         {PLATFORMS.map((platform) => (
           <PlatformCard

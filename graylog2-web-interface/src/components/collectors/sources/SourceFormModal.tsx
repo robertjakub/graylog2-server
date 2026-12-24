@@ -28,6 +28,7 @@ import Select from 'components/common/Select';
 import TimeUnitInput, { extractDurationAndUnit } from 'components/common/TimeUnitInput';
 import ModalSubmit from 'components/common/ModalSubmit';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import { SOURCE_TYPE_LABELS } from './Constants';
 
@@ -161,8 +162,10 @@ const FileConfigFields = ({
       <Input
         id="file-paths"
         type="text"
-        label="File Path(s)"
-        help="Glob patterns supported (e.g., /var/log/*.log, /var/log/**/*.log). The Collector watches matched files for new lines."
+        label={translate('File Path(s)')}
+        help={translate(
+          'Glob patterns supported (e.g., /var/log/*.log, /var/log/**/*.log). The Collector watches matched files for new lines.',
+        )}
         value={pathsInput}
         onChange={(e) => {
           setPathsInput(e.target.value);
@@ -172,8 +175,10 @@ const FileConfigFields = ({
       />
       <Input
         id="file-read-mode"
-        label="Read Mode"
-        help="From end: only collect new lines after the Collector starts. From beginning: collect all existing lines first, then continue tailing.">
+        label={translate('Read Mode')}
+        help={translate(
+          'From end: only collect new lines after the Collector starts. From beginning: collect all existing lines first, then continue tailing.',
+        )}>
         <Select
           inputId="file-read-mode"
           options={READ_MODE_OPTIONS}
@@ -198,8 +203,10 @@ const JournaldConfigFields = ({
   <>
     <Input
       id="journald-read-mode"
-      label="Read Mode"
-      help="From end: only collect new entries after the Collector starts. From beginning: collect all existing entries first, then continue tailing.">
+      label={translate('Read Mode')}
+      help={translate(
+        'From end: only collect new entries after the Collector starts. From beginning: collect all existing entries first, then continue tailing.',
+      )}>
       <Select
         inputId="journald-read-mode"
         options={READ_MODE_OPTIONS}
@@ -212,8 +219,10 @@ const JournaldConfigFields = ({
     </Input>
     <Input
       id="journald-priority"
-      label="Priority"
-      help="Minimum severity level to collect. For example, selecting Error also collects Critical, Alert, and Emergency entries.">
+      label={translate('Priority')}
+      help={translate(
+        'Minimum severity level to collect. For example, selecting Error also collects Critical, Alert, and Emergency entries.',
+      )}>
       <Select
         inputId="journald-priority"
         options={PRIORITY_OPTIONS}
@@ -225,8 +234,10 @@ const JournaldConfigFields = ({
     <Input
       id="journald-match-pattern"
       type="text"
-      label="Match Pattern"
-      help="Optional journald match expression to filter entries by unit, process, etc. Example: _SYSTEMD_UNIT=nginx.service"
+      label={translate('Match Pattern')}
+      help={translate(
+        'Optional journald match expression to filter entries by unit, process, etc. Example: _SYSTEMD_UNIT=nginx.service',
+      )}
       value={config.match_pattern || ''}
       onChange={(e) => setFieldValue('config', { ...config, match_pattern: e.target.value || undefined })}
     />
@@ -247,8 +258,8 @@ const WindowsEventLogConfigFields = ({
       <Input
         id="win-channels"
         type="text"
-        label="Channels"
-        help="Comma-separated channel names (e.g., Application, Security, System)"
+        label={translate('Channels')}
+        help={translate('Comma-separated channel names (e.g., Application, Security, System)')}
         value={channelsInput}
         onChange={(e) => {
           setChannelsInput(e.target.value);
@@ -262,15 +273,17 @@ const WindowsEventLogConfigFields = ({
       <Input
         id="win-include-default-channels"
         type="checkbox"
-        label="Include default channels"
+        label={translate('Include default channels')}
         // if you update this, also update WindowsEventLogReceiverConfig.java
-        help="Defaults are: Application, System, Security, Setup, Microsoft-Windows-Windows Defender/Operational, Microsoft-Windows-PowerShell/Operational, Windows PowerShell"
+        help={translate(
+          'Defaults are: Application, System, Security, Setup, Microsoft-Windows-Windows Defender/Operational, Microsoft-Windows-PowerShell/Operational, Windows PowerShell',
+        )}
         checked={config.include_default_channels}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setFieldValue('config', { ...config, include_default_channels: e.target.checked })
         }
       />
-      <Input id="win-read-mode" label="Read Mode">
+      <Input id="win-read-mode" label={translate('Read Mode')}>
         <Select
           inputId="win-read-mode"
           options={READ_MODE_OPTIONS}
@@ -314,20 +327,25 @@ const MacOSUnifiedLoggingConfigFields = ({
       <Input
         id="macos-predicate"
         type="textarea"
-        label="Predicate"
+        label={translate('Predicate')}
         help={
           <span>
-            Optional macOS unified logging filter predicate passed to the <code>log</code> command. Leaving this empty
-            collects all logs from the system! <code>info</code> or <code>debug</code> levels are not currently
-            collected, as they are very noisy and carry very little valuable information. Example:{' '}
-            <code>subsystem == &#39;com.apple.securityd&#39;</code>
+            {translate(
+              'Optional macOS unified logging filter predicate passed to the {log} command. Leaving this empty collects all logs from the system! {info} or {debug} levels are not currently collected, as they are very noisy and carry very little valuable information. Example: {example}',
+              {
+                log: <code>{translate('log')}</code>,
+                info: <code>{translate('info')}</code>,
+                debug: <code>{translate('debug')}</code>,
+                example: <code>{translate("subsystem == 'com.apple.securityd'")}</code>,
+              },
+            )}
           </span>
         }
         value={config.predicate || ''}
         onChange={(e) => setFieldValue('config', { ...config, predicate: e.target.value || undefined })}
       />
       <TimeUnitInput
-        label="Max poll interval"
+        label={translate('Max poll interval')}
         update={updateDuration('max_poll_interval')}
         value={pollInterval.duration}
         unit={pollInterval.unit}
@@ -336,10 +354,10 @@ const MacOSUnifiedLoggingConfigFields = ({
       />
       <InputDescription
         error={errors?.max_poll_interval}
-        help="How often the Collector checks for new log entries. Must be at least 1 second."
+        help={translate('How often the Collector checks for new log entries. Must be at least 1 second.')}
       />
       <TimeUnitInput
-        label="Max log age"
+        label={translate('Max log age')}
         update={updateDuration('max_log_age')}
         value={logAge.duration}
         unit={logAge.unit}
@@ -348,7 +366,7 @@ const MacOSUnifiedLoggingConfigFields = ({
       />
       <InputDescription
         error={errors?.max_log_age}
-        help="On first start, how far back to backfill logs. Set to 0 to disable backfilling."
+        help={translate('On first start, how far back to backfill logs. Set to 0 to disable backfilling.')}
       />
     </>
   );
@@ -473,10 +491,11 @@ const SourceFormModal = ({ fleetId, source = undefined, onClose, onSave }: Props
               </Modal.Header>
               <Modal.Body>
                 <p>
-                  A source defines what data Collectors in this fleet should collect. Each source type corresponds to a
-                  different collection method.
+                  {translate(
+                    'A source defines what data Collectors in this fleet should collect. Each source type corresponds to a different collection method.',
+                  )}
                 </p>
-                <Input id="source-type" label="Source Type">
+                <Input id="source-type" label={translate('Source Type')}>
                   <Select
                     inputId="source-type"
                     options={SOURCE_TYPE_OPTIONS}
@@ -493,28 +512,39 @@ const SourceFormModal = ({ fleetId, source = undefined, onClose, onSave }: Props
                 </Input>
                 {values.source_type === 'file' && (
                   <HelpBlock>
-                    Collect log lines from files on the host. Supports glob patterns for matching multiple files.
+                    {translate(
+                      'Collect log lines from files on the host. Supports glob patterns for matching multiple files.',
+                    )}
                   </HelpBlock>
                 )}
                 {values.source_type === 'journald' && (
-                  <HelpBlock>Collect entries from the systemd journal (Linux only).</HelpBlock>
+                  <HelpBlock>{translate('Collect entries from the systemd journal (Linux only).')}</HelpBlock>
                 )}
                 {values.source_type === 'windows_event_log' && (
-                  <HelpBlock>Collect events from Windows Event Viewer channels.</HelpBlock>
+                  <HelpBlock>{translate('Collect events from Windows Event Viewer channels.')}</HelpBlock>
                 )}
                 {values.source_type === 'macos_unified_logging' && (
                   <HelpBlock>
-                    Collect from the macOS unified logging system via the <code>log</code> command (macOS only).
+                    {translate('Collect from the macOS unified logging system via the {log} command (macOS only).', {
+                      log: <code>{translate('log')}</code>,
+                    })}
                   </HelpBlock>
                 )}
-                <FormikInput id="source-name" label="Name" name="name" required />
-                <FormikInput id="source-description" label="Description" name="description" type="textarea" />
+                <FormikInput id="source-name" label={translate('Name')} name="name" required />
+                <FormikInput
+                  id="source-description"
+                  label={translate('Description')}
+                  name="description"
+                  type="textarea"
+                />
                 <FormikInput
                   id="source-enabled"
-                  label="Enabled"
+                  label={translate('Enabled')}
                   name="enabled"
                   type="checkbox"
-                  help="Disabled sources are not sent to Collectors. Use this to temporarily stop collection without removing the source."
+                  help={translate(
+                    'Disabled sources are not sent to Collectors. Use this to temporarily stop collection without removing the source.',
+                  )}
                 />
                 {values.source_type === 'file' && (
                   <FileConfigFields config={values.config as FileSourceConfig} setFieldValue={setFieldValue} />
@@ -538,8 +568,8 @@ const SourceFormModal = ({ fleetId, source = undefined, onClose, onSave }: Props
               </Modal.Body>
               <Modal.Footer>
                 <ModalSubmit
-                  submitButtonText={isEdit ? 'Update source' : 'Create source'}
-                  submitLoadingText={isEdit ? 'Updating...' : 'Creating...'}
+                  submitButtonText={isEdit ? translate('Update source') : translate('Create source')}
+                  submitLoadingText={isEdit ? translate('Updating...') : translate('Creating...')}
                   onCancel={handleClose}
                   disabledSubmit={isValidating || !isValid}
                   isSubmitting={isSubmitting}

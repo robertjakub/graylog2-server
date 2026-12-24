@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Label } from 'components/bootstrap';
 import { RelativeTime } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import type { CollectorHealth } from '../types';
 
@@ -73,13 +74,14 @@ const ErrorBlock = styled.pre(
 );
 
 const InstanceHealthSection = ({ health, online }: Props) => {
+  const { t } = useTranslation();
   let body: React.ReactNode;
 
   if (!health) {
     body = (
       <>
-        <Label bsStyle="default">Unknown</Label>{' '}
-        <EmptyText>This collector has not reported health information.</EmptyText>
+        <Label bsStyle="default">{t('Unknown')}</Label>{' '}
+        <EmptyText>{t('This collector has not reported health information.')}</EmptyText>
       </>
     );
   } else {
@@ -94,7 +96,7 @@ const InstanceHealthSection = ({ health, online }: Props) => {
           // Stale (offline) health must not read as a live signal: the muted default
           // label + "Last known:" wording carry the de-emphasis (theme-safe, unlike
           // opacity dimming, which has no precedent in the product).
-          <Label bsStyle="default">Last known: {stateText}</Label>
+          <Label bsStyle="default">{t('Last known: {state}', { state: stateText })}</Label>
         )}
         {online && (
           <>
@@ -116,7 +118,7 @@ const InstanceHealthSection = ({ health, online }: Props) => {
 
   return (
     <Section>
-      <SectionTitle>Health</SectionTitle>
+      <SectionTitle>{t('Health')}</SectionTitle>
       {body}
     </Section>
   );

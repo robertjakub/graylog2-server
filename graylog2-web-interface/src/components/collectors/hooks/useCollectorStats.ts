@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Collectors } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import type { CollectorStats } from '../types';
 
@@ -30,7 +31,7 @@ export const useCollectorStats = () =>
     queryFn: () =>
       defaultOnError(
         Collectors.stats(),
-        'Loading Collector stats failed with status',
-        'Could not load Collector stats.',
+        translate('Loading Collector stats failed with status'),
+        translate('Could not load Collector stats.'),
       ),
   });

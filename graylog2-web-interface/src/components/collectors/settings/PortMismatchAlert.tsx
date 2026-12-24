@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 
 import { Alert } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const DEBOUNCE_MS = 500;
 
@@ -54,9 +55,10 @@ const PortMismatchAlert = ({ formPort, collectorInputs, isLoading }: Props) => {
 
   return (
     <Alert bsStyle="info">
-      Collector ingest inputs exist on different {mismatchedPorts.length === 1 ? 'port' : 'ports'}:{' '}
-      {mismatchedPorts.join(', ')}. If the external port differs from an input port, ensure your network routes traffic
-      correctly.
+      {translate(
+        'Collector ingest inputs exist on different {count, plural, one{port} other{ports}}: {ports}. If the external port differs from an input port, ensure your network routes traffic correctly.',
+        { count: mismatchedPorts.length, ports: mismatchedPorts.join(', ') },
+      )}
     </Alert>
   );
 };

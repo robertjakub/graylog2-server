@@ -21,6 +21,8 @@ import { Alert, Label } from 'components/bootstrap';
 import { Link, Section, Spinner, Timestamp } from 'components/common';
 import StringUtils from 'util/StringUtils';
 import type { LogPreview } from 'components/collectors/hooks/useCollectorLogPreview';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import PulsingDot from './PulsingDot';
 
@@ -74,6 +76,7 @@ const Caption = styled.div(
 );
 
 const PreviewBody = ({ preview, isLoading, error }: Pick<Props, 'preview' | 'isLoading' | 'error'>) => {
+  const { t } = useTranslation();
   // Last good results win over transient refresh errors.
   if (preview && preview.messages.length > 0) {
     return (
@@ -94,20 +97,22 @@ const PreviewBody = ({ preview, isLoading, error }: Pick<Props, 'preview' | 'isL
     return (
       <div aria-live="polite">
         <Alert bsStyle="warning">
-          Log preview unavailable &mdash; {StringUtils.truncateWithEllipses(error.message, 120)}
+          {t('Log preview unavailable — {error}', {
+            error: StringUtils.truncateWithEllipses(error.message, 120),
+          })}
         </Alert>
       </div>
     );
   }
 
   if (isLoading) {
-    return <Spinner text="Loading log preview..." delay={0} />;
+    return <Spinner text={t('Loading log preview...')} delay={0} />;
   }
 
   return (
     <EmptyState aria-live="polite">
       <PulsingDot />
-      No messages yet &mdash; checking every few seconds
+      {t('No messages yet — checking every few seconds')}
     </EmptyState>
   );
 };
@@ -130,7 +135,7 @@ const LogPreviewSection = ({
     actions={
       searchUrl ? (
         <Link to={searchUrl} onClick={onOpenSearch}>
-          Open in search
+          {translate('Open in search')}
         </Link>
       ) : undefined
     }>

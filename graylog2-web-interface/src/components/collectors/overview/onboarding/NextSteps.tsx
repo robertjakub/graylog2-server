@@ -22,6 +22,7 @@ import { Icon, Link } from 'components/common';
 import type { IconName } from 'components/common/Icon/types';
 import Routes from 'routing/Routes';
 import type { CollectorInstanceView } from 'components/collectors/types';
+import useTranslation from 'i18n/useTranslation';
 
 import { IconRow, IconRowList } from '../../common/IconRowList';
 import collectorReceivedMessagesUrl from '../../common/collectorReceivedMessagesUrl';
@@ -96,15 +97,16 @@ const nextLinks = (instance: CollectorInstanceView): Array<NextLink> => [
  * healthy, or recovery steps when the collector has gone offline.
  */
 const NextSteps = ({ instance, onLinkClick = undefined }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   if (instance.status !== 'online') {
     return (
       <div>
-        <PanelTitle>Get It Back Online</PanelTitle>
+        <PanelTitle>{t('Get It Back Online')}</PanelTitle>
         <TroubleshootingList>
-          <li>Check that the collector service is running on the host.</li>
-          <li>Verify the host can reach this {productName} server.</li>
-          <li>Review the collector&apos;s own logs in the preview below for connection errors.</li>
+          <li>{t('Check that the collector service is running on the host.')}</li>
+          <li>{t('Verify the host can reach this {product} server.', { product: productName })}</li>
+          <li>{t("Review the collector's own logs in the preview below for connection errors.")}</li>
         </TroubleshootingList>
       </div>
     );
@@ -112,7 +114,7 @@ const NextSteps = ({ instance, onLinkClick = undefined }: Props) => {
 
   return (
     <div>
-      <PanelTitle>What&apos;s Next</PanelTitle>
+      <PanelTitle>{t("What's Next")}</PanelTitle>
       <IconRowList>
         {nextLinks(instance).map(({ key, icon, title, description, to }) => (
           <IconRow key={key}>

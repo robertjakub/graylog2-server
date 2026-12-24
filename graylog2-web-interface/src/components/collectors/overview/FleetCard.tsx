@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { HoverForHelp } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import type { FleetStatsSummary } from '../types';
 
@@ -139,6 +140,7 @@ const healthTooltips: Record<HealthStatus, string> = {
 };
 
 const FleetCard = ({ stats, onClick }: Props) => {
+  const { t } = useTranslation();
   const health = getHealthStatus(stats);
 
   return (
@@ -150,7 +152,7 @@ const FleetCard = ({ stats, onClick }: Props) => {
       </HelpCorner>
       <FleetName>{stats.fleet_name}</FleetName>
       <HeroNumber>{stats.total_instances}</HeroNumber>
-      <SubLabel>instances</SubLabel>
+      <SubLabel>{t('instances')}</SubLabel>
       <Breakdown>
         {stats.online_instances > 0 && <OnlineCount>● {stats.online_instances} online</OnlineCount>}
         {stats.offline_instances > 0 && <OfflineCount>● {stats.offline_instances} offline</OfflineCount>}

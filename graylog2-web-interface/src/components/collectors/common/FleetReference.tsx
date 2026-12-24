@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import { useFleets } from '../hooks';
 
@@ -44,6 +45,7 @@ type Props = {
  * has been deleted. A pending target may be a fleet the user cannot read, so it is never labelled as removed.
  */
 const FleetReference = ({ fleetId, pendingFleetId = null, onClick = undefined }: Props) => {
+  const { t } = useTranslation();
   const { data: fleets } = useFleets();
   const fleetNames = useMemo(() => new Map((fleets ?? []).map((fleet) => [fleet.id, fleet.name])), [fleets]);
   // Until the fleets have loaded, assume a fleet exists instead of flashing a "removed" placeholder.
@@ -61,13 +63,13 @@ const FleetReference = ({ fleetId, pendingFleetId = null, onClick = undefined }:
     return (
       <span>
         {isKnown(pendingFleetId) ? fleetLink(pendingFleetId) : pendingFleetId}{' '}
-        <Hint title="The collector moves to this fleet the next time it checks in.">(moving from {origin})</Hint>
+        <Hint title={t('The collector moves to this fleet the next time it checks in.')}>(moving from {origin})</Hint>
       </span>
     );
   }
 
   if (!isKnown(fleetId)) {
-    return <Hint title="This fleet has been deleted.">Fleet removed ({fleetId})</Hint>;
+    return <Hint title={t('This fleet has been deleted.')}>Fleet removed ({fleetId})</Hint>;
   }
 
   return fleetLink(fleetId);

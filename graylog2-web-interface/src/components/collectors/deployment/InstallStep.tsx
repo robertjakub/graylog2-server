@@ -24,6 +24,7 @@ import InstallCommand from 'components/collectors/overview/onboarding/InstallCom
 import PLATFORMS from 'components/collectors/overview/onboarding/platforms';
 import type { PlatformId } from 'components/collectors/overview/onboarding/platforms';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import type { GeneratedToken } from './TokenStep';
 
@@ -36,10 +37,11 @@ type Props = {
 };
 
 const InstallStep = ({ token, platformId, onPlatformChange }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendCollectorsTelemetry();
 
   if (!token) {
-    return <MutedText>Generate a token above to see the install command.</MutedText>;
+    return <MutedText>{t('Generate a token above to see the install command.')}</MutedText>;
   }
 
   const handlePlatformChange = (value: string | null) => {
@@ -77,7 +79,7 @@ const InstallStep = ({ token, platformId, onPlatformChange }: Props) => {
             actions={
               <ClipboardButton
                 text={token.token}
-                title="Copy token only"
+                title={t('Copy token only')}
                 bsSize="sm"
                 onSuccess={() =>
                   sendTelemetry(TELEMETRY_EVENT_TYPE.COLLECTORS.ENROLLMENT_TOKEN.TOKEN_COPIED, {

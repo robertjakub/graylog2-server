@@ -27,6 +27,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useHistory from 'routing/useHistory';
 import useQuery from 'routing/useQuery';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 import EnrollingHostsList from './EnrollingHostsList';
 import InstallStep from './InstallStep';
@@ -45,6 +46,7 @@ const StepBody = styled.div(
 const CheckBullet = () => <Icon name="check" size="sm" />;
 
 const DeployTab = () => {
+  const { t } = useTranslation();
   // The selected fleet lives in the URL (?fleet=<id>) so other pages can deep-link into the
   // wizard with a fleet preselected. Same state-seeded-from-URL pattern as FleetDetail's tabs.
   // `undefined` = no decision yet (a lone fleet auto-selects); `null` = the user explicitly
@@ -136,7 +138,7 @@ const DeployTab = () => {
       {/* Done steps get the filled check bullet; pending steps get Mantine's default hollow
           circle — same look as the first-run onboarding timeline. */}
       <Timeline active={activeStep} bulletSize={26} color="success">
-        <Timeline.Item title="Select Fleet" bullet={resolvedFleet ? <CheckBullet /> : undefined}>
+        <Timeline.Item title={t('Select Fleet')} bullet={resolvedFleet ? <CheckBullet /> : undefined}>
           <StepBody>
             <FleetChoice
               fleets={fleets ?? []}
@@ -147,7 +149,7 @@ const DeployTab = () => {
             />
           </StepBody>
         </Timeline.Item>
-        <Timeline.Item title="Generate Token" bullet={generatedToken ? <CheckBullet /> : undefined}>
+        <Timeline.Item title={t('Generate Token')} bullet={generatedToken ? <CheckBullet /> : undefined}>
           <StepBody>
             <TokenStep
               fleet={resolvedFleet}
@@ -157,7 +159,7 @@ const DeployTab = () => {
             />
           </StepBody>
         </Timeline.Item>
-        <Timeline.Item title="Install the Collector">
+        <Timeline.Item title={t('Install the Collector')}>
           <StepBody>
             <InstallStep token={generatedToken} platformId={platformId} onPlatformChange={setPlatformId} />
             {generatedToken && resolvedFleet && (

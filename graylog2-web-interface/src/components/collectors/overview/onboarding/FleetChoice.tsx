@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import { Select } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import { useCollectorPermissions } from '../../hooks';
 import type { Fleet } from '../../types';
@@ -115,19 +116,20 @@ const FleetDescription = styled.div(
 const FLEET_SELECT_ID = 'onboarding-fleet-select';
 
 const FleetChoice = ({ fleets, selectedFleet, onSelect, onChange, disabled = false, inline = false }: Props) => {
+  const { t } = useTranslation();
   const { canCreateFleet } = useCollectorPermissions();
 
   if (selectedFleet) {
     return (
       <Container $inline={inline}>
-        {!inline && <Heading>Fleet for This Collector</Heading>}
+        {!inline && <Heading>{t('Fleet for This Collector')}</Heading>}
         <SelectedBox>
           <div>
             <FleetName>{selectedFleet.name}</FleetName>
             {selectedFleet.description && <FleetDescription>{selectedFleet.description}</FleetDescription>}
           </div>
           <Button onClick={onChange} disabled={disabled}>
-            Change fleet
+            {t('Change fleet')}
           </Button>
         </SelectedBox>
       </Container>
@@ -138,28 +140,28 @@ const FleetChoice = ({ fleets, selectedFleet, onSelect, onChange, disabled = fal
 
   return (
     <Container $inline={inline}>
-      {!inline && <Heading>Choose a Fleet for This Collector</Heading>}
+      {!inline && <Heading>{t('Choose a Fleet for This Collector')}</Heading>}
       <Row $inline={inline}>
         {canCreateFleet && (
           <>
             <Button bsStyle="primary" onClick={() => onSelect({ kind: 'create-new' })} disabled={disabled}>
-              Create new fleet
+              {t('Create new fleet')}
             </Button>
-            {options.length > 0 && <Separator>or</Separator>}
+            {options.length > 0 && <Separator>{t('or')}</Separator>}
           </>
         )}
         {options.length > 0 && (
           <SelectField>
-            <HiddenLabel htmlFor={FLEET_SELECT_ID}>Select existing fleet</HiddenLabel>
+            <HiddenLabel htmlFor={FLEET_SELECT_ID}>{t('Select existing fleet')}</HiddenLabel>
             <Select
               inputId={FLEET_SELECT_ID}
-              aria-label="Select existing fleet"
+              aria-label={t('Select existing fleet')}
               options={options}
               value={null}
               onChange={(value: string) => onSelect({ kind: 'existing', fleetId: value })}
               clearable={false}
               disabled={disabled}
-              placeholder="Select existing fleet..."
+              placeholder={t('Select existing fleet...')}
             />
           </SelectField>
         )}

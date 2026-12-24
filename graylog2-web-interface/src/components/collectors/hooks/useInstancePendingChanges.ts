@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Collectors } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import useCollectorRefetchInterval from './useCollectorRefetchInterval';
 
@@ -43,8 +44,8 @@ const useInstancePendingChanges = (
     queryFn: () =>
       defaultOnError(
         fetchPendingChanges(instanceUid),
-        'Loading pending changes failed with status',
-        'Could not load pending changes',
+        translate('Loading pending changes failed with status'),
+        translate('Could not load pending changes'),
       ),
     refetchInterval,
   });

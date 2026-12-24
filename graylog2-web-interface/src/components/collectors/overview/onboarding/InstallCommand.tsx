@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { ClipboardButton } from 'components/common';
 import { formatDuration } from 'util/ISODurationUtils';
+import { translate } from 'i18n/translate';
 
 type Props = {
   command: string;
@@ -89,17 +90,22 @@ const InstallCommand = ({
 }: Props) => (
   <Container>
     <Header>
-      <Title>Run This on {platformLabel}</Title>
+      <Title>{translate('Run This on {platform}', { platform: platformLabel })}</Title>
       <HeaderActions>
         {actions}
-        <ClipboardButton text={command} title="Copy command" bsSize="sm" onSuccess={onCopySuccess} />
+        <ClipboardButton text={command} title={translate('Copy command')} bsSize="sm" onSuccess={onCopySuccess} />
       </HeaderActions>
     </Header>
     <CommandBlock>{command}</CommandBlock>
     <Note>
-      Downloads and installs the collector, enrolls it in the selected fleet, and starts the service. Requires
-      administrator privileges.{' '}
-      {tokenDuration ? <>Token expires in {formatDuration(tokenDuration, () => true)}.</> : 'This token never expires.'}
+      {translate(
+        'Downloads and installs the collector, enrolls it in the selected fleet, and starts the service. Requires administrator privileges.',
+      )}{' '}
+      {tokenDuration ? (
+        <>{translate('Token expires in {duration}.', { duration: formatDuration(tokenDuration, () => true) })}</>
+      ) : (
+        translate('This token never expires.')
+      )}
     </Note>
   </Container>
 );

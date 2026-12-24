@@ -26,6 +26,7 @@ import Routes from 'routing/Routes';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { CollectorStats } from 'components/collectors/types';
 import StatCard from 'components/common/StatCard/StatCard';
+import useTranslation from 'i18n/useTranslation';
 
 import FleetCardsGrid from './FleetCardsGrid';
 import RecentActivity from './RecentActivity';
@@ -60,6 +61,7 @@ const SectionTitle = styled.h3(
 );
 
 const StatsSection = ({ stats }: { stats: CollectorStats }) => {
+  const { t } = useTranslation();
   const history = useHistory();
   const sendTelemetry = useSendCollectorsTelemetry();
 
@@ -91,7 +93,7 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
     <StatsRow>
       <StatCard
         value={stats?.total_instances ?? 0}
-        label="Instances"
+        label={t('Instances')}
         helpText="Running Collector processes across all fleets."
         onClick={() => {
           emitStatCard('instances', stats?.total_instances ?? 0, 'default', 'instances');
@@ -100,7 +102,7 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
       />
       <StatCard
         value={stats?.online_instances ?? 0}
-        label="Online"
+        label={t('Online')}
         helpText="Instances that reported a heartbeat within the offline threshold."
         variant="success"
         onClick={() => {
@@ -110,7 +112,7 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
       />
       <StatCard
         value={stats?.offline_instances ?? 0}
-        label="Offline"
+        label={t('Offline')}
         helpText="Instances that missed their heartbeat. Check host connectivity or Collector process status."
         variant="warning"
         onClick={() => {
@@ -120,7 +122,7 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
       />
       <StatCard
         value={stats?.total_fleets ?? 0}
-        label="Fleets"
+        label={t('Fleets')}
         helpText="Logical groups of Collectors that share the same source configuration."
         onClick={() => {
           emitStatCard('fleets', stats?.total_fleets ?? 0, 'default', 'fleets');
@@ -129,7 +131,7 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
       />
       <StatCard
         value={stats?.total_sources ?? 0}
-        label="Sources"
+        label={t('Sources')}
         helpText="Data collection configurations (file paths, journald, Windows Event Logs) across all fleets."
       />
     </StatsRow>
@@ -137,23 +139,25 @@ const StatsSection = ({ stats }: { stats: CollectorStats }) => {
 };
 
 const FleetsSection = ({ filter }: { filter: string }) => {
+  const { t } = useTranslation();
   const { data: bulkStats, isLoading, isError } = useFleetsBulkStats();
 
   if (isLoading) return <Spinner />;
 
-  if (isError) return <Alert bsStyle="danger">Could not load fleet stats.</Alert>;
+  if (isError) return <Alert bsStyle="danger">{t('Could not load fleet stats.')}</Alert>;
 
   return <FleetCardsGrid fleets={bulkStats?.fleets ?? []} filter={filter} />;
 };
 
 const CollectorsOverview = () => {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState('');
   const { data: stats, isLoading, isError } = useCollectorStats();
   const { canCreateFleet } = useCollectorPermissions();
 
   if (isLoading) return <Spinner />;
 
-  if (isError) return <Alert bsStyle="danger">Could not load Collector stats.</Alert>;
+  if (isError) return <Alert bsStyle="danger">{t('Could not load Collector stats.')}</Alert>;
 
   // A user who can't create a fleet has no path forward in the wizard (its every write —
   // create fleet, create source, mint an enrollment token — requires it). Falling through to the
@@ -165,10 +169,10 @@ const CollectorsOverview = () => {
       <StatsSection stats={stats} />
 
       <SectionHeader>
-        <SectionTitle>Fleets</SectionTitle>
+        <SectionTitle>{t('Fleets')}</SectionTitle>
         <Input
           type="text"
-          placeholder="Filter fleets..."
+          placeholder={t('Filter fleets...')}
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           style={{ width: 200, marginBottom: 0 }}

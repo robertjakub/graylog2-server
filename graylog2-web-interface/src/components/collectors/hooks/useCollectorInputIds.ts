@@ -20,6 +20,7 @@ import { CollectorsConfig as CollectorsConfigApi } from '@graylog/server-api';
 
 import AppConfig from 'util/AppConfig';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import type { CollectorInputIdsResponse } from '../types';
 
@@ -31,8 +32,8 @@ export const useCollectorInputIds = (): { data: string[] | undefined; isLoading:
     queryFn: () =>
       defaultOnError(
         CollectorsConfigApi.getInputIds(),
-        'Loading Collector input IDs failed with status',
-        'Could not load Collector input IDs.',
+        translate('Loading Collector input IDs failed with status'),
+        translate('Could not load Collector input IDs.'),
       ),
     enabled: !AppConfig.isCloud(),
     refetchOnWindowFocus: true, // override global false — refresh input data when user returns to this tab

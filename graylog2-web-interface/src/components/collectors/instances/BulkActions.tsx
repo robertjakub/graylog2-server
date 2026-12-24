@@ -20,6 +20,7 @@ import { useState, useCallback } from 'react';
 import { MenuItem } from 'components/bootstrap';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
+import useTranslation from 'i18n/useTranslation';
 
 import ReassignFleetModal from './ReassignFleetModal';
 
@@ -46,6 +47,7 @@ export const useHasBulkActions = () => {
 };
 
 const BulkActions = () => {
+  const { t } = useTranslation();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const [showReassignModal, setShowReassignModal] = useState(false);
   const canReassignAnywhere = useHasBulkActions();
@@ -62,7 +64,7 @@ const BulkActions = () => {
     <>
       {canReassignAnywhere && (
         <BulkActionsDropdown>
-          <MenuItem onSelect={toggleReassignModal}>Reassign to fleet</MenuItem>
+          <MenuItem onSelect={toggleReassignModal}>{t('Reassign to fleet')}</MenuItem>
         </BulkActionsDropdown>
       )}
       {showReassignModal && (

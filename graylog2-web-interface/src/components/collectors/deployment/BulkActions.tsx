@@ -22,6 +22,7 @@ import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDr
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import { ConfirmDialog } from 'components/common';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import { useCollectorsMutations, useFleets, useCollectorPermissions } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -47,6 +48,7 @@ export const useHasBulkActions = () => {
 };
 
 const BulkActions = () => {
+  const { t } = useTranslation();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const { bulkDeleteEnrollmentTokens } = useCollectorsMutations();
   const sendTelemetry = useSendCollectorsTelemetry();
@@ -72,12 +74,14 @@ const BulkActions = () => {
       )}
       {showConfirm && (
         <ConfirmDialog
-          title="Delete enrollment tokens"
+          title={t('Delete enrollment tokens')}
           show
           onConfirm={handleConfirm}
           onCancel={() => setShowConfirm(false)}>
-          Are you sure you want to delete {selectedEntities.length} enrollment tokens? New Collectors will not be able
-          to enroll using the deleted tokens.
+          {t(
+            'Are you sure you want to delete {count, plural, one{# enrollment token} other{# enrollment tokens}}? New Collectors will not be able to enroll using the deleted tokens.',
+            { count: selectedEntities.length },
+          )}
         </ConfirmDialog>
       )}
     </>

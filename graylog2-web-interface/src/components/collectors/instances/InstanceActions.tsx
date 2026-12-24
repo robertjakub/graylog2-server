@@ -21,6 +21,7 @@ import { Button, ButtonToolbar, DeleteMenuItem, MenuItem } from 'components/boot
 import { ConfirmDialog, IconButton, LinkContainer } from 'components/common';
 import { MoreActions } from 'components/common/EntityDataTable';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import ReassignFleetModal from './ReassignFleetModal';
 
@@ -38,6 +39,7 @@ type Props = {
 };
 
 const InstanceActions = ({ instance, onDetailsClick }: Props) => {
+  const { t } = useTranslation();
   const [showReassignModal, setShowReassignModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const { deleteInstance } = useCollectorsMutations();
@@ -61,7 +63,7 @@ const InstanceActions = ({ instance, onDetailsClick }: Props) => {
         <LinkContainer to={collectorReceivedMessagesUrl(AGENT_ID_FIELD, instance.instance_uid)}>
           <IconButton
             name="search"
-            title="Received messages"
+            title={t('Received messages')}
             bsStyle="default"
             size="xsmall"
             onClick={() =>
@@ -85,7 +87,7 @@ const InstanceActions = ({ instance, onDetailsClick }: Props) => {
                   origin: 'row',
                 })
               }>
-              View System Logs
+              {t('View System Logs')}
             </Button>
           </LinkContainer>
         )}
@@ -102,7 +104,7 @@ const InstanceActions = ({ instance, onDetailsClick }: Props) => {
         </Button>
         {(canReassign || canDelete) && (
           <MoreActions>
-            {canReassign && <MenuItem onSelect={() => setShowReassignModal(true)}>Reassign to fleet</MenuItem>}
+            {canReassign && <MenuItem onSelect={() => setShowReassignModal(true)}>{t('Reassign to fleet')}</MenuItem>}
             {canReassign && canDelete && <MenuItem divider />}
             {canDelete && <DeleteMenuItem onSelect={() => setShowDeleteConfirm(true)} />}
           </MoreActions>
@@ -118,12 +120,15 @@ const InstanceActions = ({ instance, onDetailsClick }: Props) => {
       )}
       {showDeleteConfirm && (
         <ConfirmDialog
-          title="Delete Collector instance"
+          title={t('Delete Collector instance')}
           show
           onConfirm={handleConfirmDelete}
           onCancel={() => setShowDeleteConfirm(false)}>
-          Are you sure you want to delete instance <strong>{instance.hostname || instance.instance_uid}</strong>?<br />
-          The Collector will need to be re-enrolled to appear again.
+          {t('Are you sure you want to delete instance {name}?', {
+            name: instance.hostname || instance.instance_uid,
+          })}
+          <br />
+          {t('The Collector will need to be re-enrolled to appear again.')}
         </ConfirmDialog>
       )}
     </>

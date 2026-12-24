@@ -17,29 +17,31 @@
 import React from 'react';
 
 import { KeyValueTable } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type HTTPJSONPathAdapterSummaryProps = {
   dataAdapter: any;
 };
 
 const HTTPJSONPathAdapterSummary = ({ dataAdapter }: HTTPJSONPathAdapterSummaryProps) => {
+  const { t } = useTranslation();
   const { config } = dataAdapter;
 
   return (
     <dl>
-      <dt>Lookup URL</dt>
+      <dt>{t('Lookup URL')}</dt>
       <dd>{config.url}</dd>
-      <dt>Single value JSONPath</dt>
+      <dt>{t('Single value JSONPath')}</dt>
       <dd>
         <code>{config.single_value_jsonpath}</code>
       </dd>
-      <dt>Multi value JSONPath</dt>
+      <dt>{t('Multi value JSONPath')}</dt>
       <dd>
         <code>{config.multi_value_jsonpath}</code>
       </dd>
-      <dt>HTTP User-Agent</dt>
+      <dt>{t('HTTP User-Agent')}</dt>
       <dd>{config.user_agent}</dd>
-      <dt>HTTP Headers</dt>
+      <dt>{t('HTTP Headers')}</dt>
       <dd>
         <KeyValueTable pairs={config.headers || {}} />
       </dd>

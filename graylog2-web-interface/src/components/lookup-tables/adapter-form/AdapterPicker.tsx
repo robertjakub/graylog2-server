@@ -22,6 +22,7 @@ import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import { Input, Button } from 'components/bootstrap';
 import { Select } from 'components/common';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledSelect = styled(Select)`
   flex: 1 1 auto;
@@ -40,6 +41,7 @@ type Props = {
 };
 
 function DataAdapterPicker({ onCreateClick, dataAdapters = [] }: Props) {
+  const { t } = useTranslation();
   const [, { value, touched, error }, { setTouched, setValue }] = useField('data_adapter_id');
   const sortedAdapters = dataAdapters
     .map((adapter: LookupTableAdapter) => ({ value: adapter.id, label: `${adapter.title} (${adapter.name})` }))
@@ -51,7 +53,7 @@ function DataAdapterPicker({ onCreateClick, dataAdapters = [] }: Props) {
     <fieldset>
       <Input
         id="data-adapter-select"
-        label="Data Adapter"
+        label={t('Data Adapter')}
         required
         bsStyle={errorMessage ? 'error' : undefined}
         labelClassName="d-block mb-1"
@@ -59,15 +61,15 @@ function DataAdapterPicker({ onCreateClick, dataAdapters = [] }: Props) {
         formGroupClassName="mb-3">
         <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
           <StyledSelect
-            placeholder="Select a data adapter"
+            placeholder={t('Select a data adapter')}
             clearable={false}
             options={sortedAdapters}
             onBlur={() => setTouched(true)}
             onChange={(v) => setValue(v)}
             value={value}
           />
-          <StyledButton type="button" aria-label="Create Data Adapter" onClick={onCreateClick}>
-            Create Data Adapter
+          <StyledButton type="button" aria-label={t('Create Data Adapter')} onClick={onCreateClick}>
+            {t('Create Data Adapter')}
           </StyledButton>
         </div>
         <div className={`mb-1 ${errorMessage ? 'text-danger' : 'text-muted'}`}>

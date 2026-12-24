@@ -19,34 +19,37 @@ import React from 'react';
 
 import { Accordion, AccordionItem } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const CaffeineCacheDocumentation = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   const accordionItems = [
     {
       value: 'cache_size',
       label: 'Cache Size',
-      content: <p>Every cache has a maximum number of entries, unbounded caches are not supported.</p>,
+      content: <p>{t('Every cache has a maximum number of entries, unbounded caches are not supported.')}</p>,
     },
     {
       value: 'time_based_expiration',
       label: 'Time Based Expiration',
       content: (
         <div>
-          <h5 style={{ marginBottom: 10 }}>Expire after access</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Expire after access')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            The cache will remove entries after a fixed time since they have been used the last time.
+            {t('The cache will remove entries after a fixed time since they have been used the last time.')}
             <br />
-            This results in the cache behaving as a space limited least recently used cache.
+            {t('This results in the cache behaving as a space limited least recently used cache.')}
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>Expire after write</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Expire after write')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            The cache will remove entries after a fixed time since they have been entered into the cache.
+            {t('The cache will remove entries after a fixed time since they have been entered into the cache.')}
             <br />
-            This results in entries that are never older than the given time, which can be important for regularly
-            changing data, such as configuration state of external systems.
+            {t(
+              'This results in entries that are never older than the given time, which can be important for regularly changing data, such as configuration state of external systems.',
+            )}
           </p>
         </div>
       ),
@@ -55,14 +58,20 @@ const CaffeineCacheDocumentation = () => {
 
   return (
     <div>
-      <p>The in-memory cache maintains recently used values from data adapters.</p>
+      <p>{t('The in-memory cache maintains recently used values from data adapters.')}</p>
       <p>
-        Please make sure your {productName} servers have enough heap to accommodate the cached entries and monitor the
-        cache efficiency.
+        {t(
+          'Please make sure your {product} servers have enough heap to accommodate the cached entries and monitor the cache efficiency.',
+          { product: productName },
+        )}
       </p>
 
-      <p>The cache is local to each {productName} server, they do not share the entries.</p>
-      <p>For example, if you have two servers, they will maintain a completely independent cache from each other.</p>
+      <p>
+        {t('The cache is local to each {product} server, they do not share the entries.', { product: productName })}
+      </p>
+      <p>
+        {t('For example, if you have two servers, they will maintain a completely independent cache from each other.')}
+      </p>
 
       <hr />
 

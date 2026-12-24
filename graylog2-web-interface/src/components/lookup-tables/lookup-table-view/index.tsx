@@ -24,16 +24,19 @@ import {
   useFetchDataAdapter,
 } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import { ErrorsProvider } from 'components/lookup-tables/contexts/ErrorsContext';
+import useTranslation from 'i18n/useTranslation';
 
 import LookupTableShow from './lookup-table-show';
 
 function LookupTableView() {
+  const { t } = useTranslation();
   const { lutIdOrName } = useParams<{ lutIdOrName: string }>();
   const { lookupTable, loadingLookupTable } = useFetchLookupTable(lutIdOrName);
   const { cache, loadingCache } = useFetchCache(lookupTable?.cache_id);
   const { dataAdapter, loadingDataAdapter } = useFetchDataAdapter(lookupTable?.data_adapter_id);
 
-  if (loadingLookupTable || loadingCache || loadingDataAdapter) return <Spinner text="Loading lookup table details" />;
+  if (loadingLookupTable || loadingCache || loadingDataAdapter)
+    return <Spinner text={t('Loading lookup table details')} />;
 
   return (
     <ErrorsProvider>

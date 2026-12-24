@@ -21,10 +21,12 @@ import { useFormikContext } from 'formik';
 import { useValidateCache } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import { FormikFormGroup } from 'components/common';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import CacheConfigFormFields from './CacheConfigFormFields';
 
 function CacheFormFields() {
+  const { t } = useTranslation();
   const { errors, values, touched, setValues, setErrors } = useFormikContext<LookupTableCache>();
   const { validateCache } = useValidateCache();
   const configRef = useRef(null);
@@ -71,8 +73,8 @@ function CacheFormFields() {
       <FormikFormGroup
         type="text"
         name="description"
-        label="Description"
-        help="Cache description."
+        label={t('Description')}
+        help={t('Cache description.')}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
       />

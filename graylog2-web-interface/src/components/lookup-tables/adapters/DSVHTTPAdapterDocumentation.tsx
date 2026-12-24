@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Accordion, AccordionItem } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const csvFile1 = `"127.0.0.1","localhost"
 "10.0.0.1","server1"
@@ -28,6 +29,7 @@ const csvFile2 = `'127.0.0.1';'e4:b2:11:d1:38:14'
 '10.0.0.2';'e4:b2:11:d1:58:34'`;
 
 const DSVHTTPAdapterDocumentation = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   const accordionItems = [
@@ -36,15 +38,15 @@ const DSVHTTPAdapterDocumentation = () => {
       label: 'Example 1',
       content: (
         <div>
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>,</code>
+            {t('Separator')}: <code>,</code>
             <br />
-            Quote character: <code>&#34;</code>
+            {t('Quote character')}: <code>&#34;</code>
             <br />
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>DSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('DSV File')}</h5>
           <pre>{csvFile1}</pre>
         </div>
       ),
@@ -54,15 +56,15 @@ const DSVHTTPAdapterDocumentation = () => {
       label: 'Example 2',
       content: (
         <div>
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>;</code>
+            {t('Separator')}: <code>;</code>
             <br />
-            Quote character: <code>&#39;</code>
+            {t('Quote character')}: <code>&#39;</code>
             <br />
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>DSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('DSV File')}</h5>
           <pre>{csvFile2}</pre>
         </div>
       ),
@@ -71,22 +73,25 @@ const DSVHTTPAdapterDocumentation = () => {
 
   return (
     <div>
-      <p>The DSV data adapter can read key value pairs (or check for the presence of a key) from a DSV file.</p>
-      <p>Please make sure your DSV file is formatted according to your configuration settings.</p>
+      <p>{t('The DSV data adapter can read key value pairs (or check for the presence of a key) from a DSV file.')}</p>
+      <p>{t('Please make sure your DSV file is formatted according to your configuration settings.')}</p>
 
-      <h4>CSV file requirements</h4>
+      <h4>{t('CSV file requirements')}</h4>
       <p>
         The file uses <strong>utf-8</strong> encoding
       </p>
       <p>
-        The file is accessible using the same URL by <strong>every</strong> {productName} server node
+        {t('The file is accessible using the same URL by {emphasis} {product} server node', {
+          emphasis: <strong>{t('every')}</strong>,
+          product: productName,
+        })}
       </p>
 
       <hr />
 
       <Accordion id="dsv-http-adapter-documentation" defaultActiveKey="example_1">
         {accordionItems.map(({ value, label, content }) => (
-          <AccordionItem key={value} id={value} name={label}>
+          <AccordionItem key={value} id={value} name={t(label)}>
             {content}
           </AccordionItem>
         ))}

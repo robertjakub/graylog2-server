@@ -23,6 +23,7 @@ import { Select } from 'components/common';
 import { Input } from 'components/bootstrap';
 import { useFetchDataAdapterTypes } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   adapterConfigType: string;
@@ -30,6 +31,7 @@ type Props = {
 };
 
 function AdapterTypeSelect({ adapterConfigType, onAdapterChange }: Props) {
+  const { t } = useTranslation();
   const { types, fetchingDataAdapterTypes } = useFetchDataAdapterTypes();
   const plugins = usePluginEntities('lookupTableAdapters');
   const adapterPlugins = Object.fromEntries(plugins.map((p) => [p.type, p]));
@@ -82,11 +84,11 @@ function AdapterTypeSelect({ adapterConfigType, onAdapterChange }: Props) {
   return (
     <Input
       id="data-adapter-type-select"
-      label="Data Adapter Type"
+      label={t('Data Adapter Type')}
       required
-      help="The type of data adapter to configure.">
+      help={t('The type of data adapter to configure.')}>
       <Select
-        placeholder="Select Data Adapter Type"
+        placeholder={t('Select Data Adapter Type')}
         clearable={false}
         options={sortedAdapters}
         onChange={handleTypeSelect}

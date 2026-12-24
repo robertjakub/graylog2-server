@@ -19,6 +19,7 @@ import React from 'react';
 
 import { Input } from 'components/bootstrap';
 import type { LookupTableDataAdapterConfig } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   config: LookupTableDataAdapterConfig;
@@ -28,7 +29,8 @@ type Props = {
 };
 
 const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, validationMessage }: Props) => {
-  const valueLabel = config.multi_value_lookup ? 'Value columns' : 'Value column';
+  const { t } = useTranslation();
+  const valueLabel = config.multi_value_lookup ? t('Value columns') : t('Value column');
   const valueHelp = config.multi_value_lookup
     ? 'The column names that should be used as the values for a key, or leave empty for all columns except the key.'
     : 'The column name that should be used as the value for a key.';
@@ -39,7 +41,7 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="text"
         id="path"
         name="path"
-        label="File path"
+        label={t('File path')}
         autoFocus
         required
         onChange={handleFormEvent}
@@ -53,10 +55,10 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="number"
         id="check_interval"
         name="check_interval"
-        label="Check interval"
+        label={t('Check interval')}
         required
         onChange={handleFormEvent}
-        help="The interval to check if the CSV file needs a reload. (in seconds)"
+        help={t('The interval to check if the CSV file needs a reload. (in seconds)')}
         value={config.check_interval}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
@@ -65,10 +67,10 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="text"
         id="separator"
         name="separator"
-        label="Separator"
+        label={t('Separator')}
         required
         onChange={handleFormEvent}
-        help="The delimiter to use for separating entries."
+        help={t('The delimiter to use for separating entries.')}
         value={config.separator}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
@@ -77,10 +79,10 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="text"
         id="quotechar"
         name="quotechar"
-        label="Quote character"
+        label={t('Quote character')}
         required
         onChange={handleFormEvent}
-        help="The character to use for quoted elements."
+        help={t('The character to use for quoted elements.')}
         value={config.quotechar}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
@@ -89,10 +91,10 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="text"
         id="key_column"
         name="key_column"
-        label="Key column"
+        label={t('Key column')}
         required
         onChange={handleFormEvent}
-        help="The column name that should be used for the key lookup."
+        help={t('The column name that should be used for the key lookup.')}
         value={config.key_column}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
@@ -113,27 +115,27 @@ const CSVFileAdapterFieldSet = ({ config, handleFormEvent, validationState, vali
         type="checkbox"
         id="multi_value_lookup"
         name="multi_value_lookup"
-        label="Multi-value lookup"
+        label={t('Multi-value lookup')}
         checked={config.multi_value_lookup}
         onChange={handleFormEvent}
-        help="Enable for multiple value columns."
+        help={t('Enable for multiple value columns.')}
         wrapperClassName="col-md-offset-3 col-md-9"
       />
       <Input
         type="checkbox"
         id="case_insensitive_lookup"
         name="case_insensitive_lookup"
-        label="Allow case-insensitive lookups"
+        label={t('Allow case-insensitive lookups')}
         checked={config.case_insensitive_lookup}
         onChange={handleFormEvent}
-        help="Enable if the key lookup should be case-insensitive."
+        help={t('Enable if the key lookup should be case-insensitive.')}
         wrapperClassName="col-md-offset-3 col-md-9"
       />
       <Input
         type="checkbox"
         id="cidr_lookup"
         name="cidr_lookup"
-        label="CIDR lookup"
+        label={t('CIDR lookup')}
         checked={config.cidr_lookup}
         onChange={handleFormEvent}
         help="Enable if the keys in the lookup table are in CIDR notation and lookups will be done with IPs"

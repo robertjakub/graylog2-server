@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { Button } from 'components/bootstrap';
 import { RowContainer } from 'components/lookup-tables/layout-componets';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import DataAdapterForm from './AdapterForm';
 import DataAdapterTypeSelect from './AdapterTypeSelect';
@@ -37,6 +38,7 @@ type Props = {
 };
 
 const DataAdapterFormView = ({ saved = undefined, onCancel, adapter = undefined, isStep = false }: Props) => {
+  const { t } = useTranslation();
   const [dataAdapter, setDataAdapter] = useState<LookupTableAdapter>(adapter);
   const isCreate = useMemo(() => !dataAdapter?.id, [dataAdapter]);
 
@@ -48,7 +50,7 @@ const DataAdapterFormView = ({ saved = undefined, onCancel, adapter = undefined,
             adapterConfigType={dataAdapter ? dataAdapter.config.type : null}
             onAdapterChange={setDataAdapter}
           />
-          {isStep && <UseExistingButton onClick={onCancel}>Use Existing Data Adapter</UseExistingButton>}
+          {isStep && <UseExistingButton onClick={onCancel}>{t('Use Existing Data Adapter')}</UseExistingButton>}
         </RowContainer>
       )}
       {dataAdapter && (
@@ -56,7 +58,7 @@ const DataAdapterFormView = ({ saved = undefined, onCancel, adapter = undefined,
           dataAdapter={dataAdapter}
           type={dataAdapter?.config?.type}
           create={isCreate}
-          title="Configure Adapter"
+          title={t('Configure Adapter')}
           saved={saved}
           onCancel={onCancel}
         />

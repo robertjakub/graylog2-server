@@ -24,6 +24,7 @@ import useScopePermissions from 'hooks/useScopePermissions';
 import Cache from 'components/lookup-tables/Cache';
 import DataAdapter from 'components/lookup-tables/DataAdapter';
 import type { LookupTable, LookupTableAdapter, LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import LookupTableDetails from './basic-details';
 import PurgeCache from './purge-cache';
@@ -43,6 +44,7 @@ type Props = {
 };
 
 function LookupTableShow({ table, cache = undefined, dataAdapter = undefined }: Props) {
+  const { t } = useTranslation();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(table);
 
   const canEdit = useMemo(
@@ -55,29 +57,29 @@ function LookupTableShow({ table, cache = undefined, dataAdapter = undefined }: 
       <Col $gap="lg" $width="50%" style={{ flexShrink: 0 }}>
         <LookupTableDetails table={table} canEdit={canEdit} />
         <Col $gap="xs">
-          <h2>Attached</h2>
+          <h2>{t('Attached')}</h2>
           <DataWell style={{ overflow: 'auto' }}>
             <Col $gap="xs">
               <Row>
-                <span style={{ width: 100, flexShrink: 0 }}>Cache</span>
+                <span style={{ width: 100, flexShrink: 0 }}>{t('Cache')}</span>
                 <Row $justify="space-between" $align="center">
                   {cache ? (
                     <span aria-label="cache details">{cache.title}</span>
                   ) : (
                     <i>
-                      <Description>No cache</Description>
+                      <Description>{t('No cache')}</Description>
                     </i>
                   )}
                 </Row>
               </Row>
               <Row>
-                <span style={{ width: 100, flexShrink: 0 }}>Data Adapter</span>
+                <span style={{ width: 100, flexShrink: 0 }}>{t('Data Adapter')}</span>
                 <Row $justify="space-between" $align="center">
                   {dataAdapter ? (
                     <span aria-label="adapter details">{dataAdapter.title}</span>
                   ) : (
                     <i>
-                      <Description>No data adapter</Description>
+                      <Description>{t('No data adapter')}</Description>
                     </i>
                   )}
                 </Row>
@@ -90,18 +92,18 @@ function LookupTableShow({ table, cache = undefined, dataAdapter = undefined }: 
       </Col>
       <Col $gap="lg" $width="50%">
         <Col $gap="sm">
-          <h2>Cache</h2>
+          <h2>{t('Cache')}</h2>
           <BSCol style={{ width: '100%' }}>
-            {cache ? <Cache cache={cache} /> : <Alert bsStyle="info">No cache set</Alert>}
+            {cache ? <Cache cache={cache} /> : <Alert bsStyle="info">{t('No cache set')}</Alert>}
           </BSCol>
         </Col>
         <Col $gap="sm">
-          <h2>Data Adapter</h2>
+          <h2>{t('Data Adapter')}</h2>
           <BSCol style={{ width: '100%' }}>
             {dataAdapter ? (
               <DataAdapter dataAdapter={dataAdapter} />
             ) : (
-              <Alert bsStyle="info">No data adapter set</Alert>
+              <Alert bsStyle="info">{t('No data adapter set')}</Alert>
             )}
           </BSCol>
         </Col>

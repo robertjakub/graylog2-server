@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import useTranslation from 'i18n/useTranslation';
+
 type DSVHTTPAdapterConfig = {
   url: string;
   separator: string;
@@ -35,35 +37,36 @@ type Props = {
 };
 
 const DSVHTTPAdapterSummary = ({ dataAdapter }: Props) => {
+  const { t } = useTranslation();
   const { config } = dataAdapter;
 
   return (
     <dl>
-      <dt>File URL</dt>
+      <dt>{t('File URL')}</dt>
       <dd>{config.url}</dd>
-      <dt>Separator</dt>
+      <dt>{t('Separator')}</dt>
       <dd>
         <code>{config.separator}</code>
       </dd>
-      <dt>Line Separator</dt>
+      <dt>{t('Line Separator')}</dt>
       <dd>
         <code>{config.line_separator}</code>
       </dd>
-      <dt>Quote character</dt>
+      <dt>{t('Quote character')}</dt>
       <dd>
         <code>{config.quotechar}</code>
       </dd>
-      <dt>Ignore lines starting with</dt>
+      <dt>{t('Ignore lines starting with')}</dt>
       <dd>
         <code>{config.ignorechar}</code>
       </dd>
-      <dt>Key column</dt>
+      <dt>{t('Key column')}</dt>
       <dd>{config.key_column}</dd>
-      <dt>Value column</dt>
+      <dt>{t('Value column')}</dt>
       <dd>{config.value_column}</dd>
-      <dt>Check interval</dt>
+      <dt>{t('Check interval')}</dt>
       <dd>{config.check_interval} seconds</dd>
-      <dt>Case-insensitive lookup</dt>
+      <dt>{t('Case-insensitive lookup')}</dt>
       <dd>{config.case_insensitive_lookup ? 'yes' : 'no'}</dd>
     </dl>
   );

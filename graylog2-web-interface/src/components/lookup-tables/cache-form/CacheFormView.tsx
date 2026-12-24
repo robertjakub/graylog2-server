@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { Button } from 'components/bootstrap';
 import { RowContainer } from 'components/lookup-tables/layout-componets';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import CacheForm from './CacheForm';
 import CacheTypeSelect from './CacheTypeSelect';
@@ -37,6 +38,7 @@ type Props = {
 };
 
 function CacheFormView({ saved = undefined, onCancel, cache = undefined, isStep = false }: Props) {
+  const { t } = useTranslation();
   const [lutCache, setLutCache] = useState<LookupTableCache>(cache);
   const isCreate = useMemo(() => !lutCache?.id, [lutCache]);
 
@@ -45,7 +47,7 @@ function CacheFormView({ saved = undefined, onCancel, cache = undefined, isStep 
       {isCreate && (
         <RowContainer>
           <CacheTypeSelect cacheConfigType={lutCache ? lutCache.config.type : null} onCacheChange={setLutCache} />
-          {isStep && <UseExistingButton onClick={onCancel}>Use Existing Cache</UseExistingButton>}
+          {isStep && <UseExistingButton onClick={onCancel}>{t('Use Existing Cache')}</UseExistingButton>}
         </RowContainer>
       )}
       {lutCache && (
@@ -53,7 +55,7 @@ function CacheFormView({ saved = undefined, onCancel, cache = undefined, isStep 
           cache={lutCache}
           type={lutCache?.config?.type}
           create={isCreate}
-          title="Configure Cache"
+          title={t('Configure Cache')}
           saved={saved}
           onCancel={onCancel}
         />

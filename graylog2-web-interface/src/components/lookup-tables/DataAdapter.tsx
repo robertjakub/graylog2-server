@@ -26,6 +26,7 @@ import { getValueFromInput } from 'util/FormsUtils';
 import { lookupDataAdapter } from 'components/lookup-tables/hooks/api/lookupTablesAPI';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
 import useScopePermissions from 'hooks/useScopePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import type { DataAdapterPluginType } from './types';
 import ConfigSummaryDefinitionListWrapper from './ConfigSummaryDefinitionListWrapper';
@@ -36,6 +37,7 @@ type Props = {
 };
 
 const DataAdapter = ({ dataAdapter, noEdit = false }: Props) => {
+  const { t } = useTranslation();
   const [lookupKey, setLookupKey] = useState('');
   const [lookupResult, setLookupResult] = useState(null);
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(dataAdapter);
@@ -64,7 +66,7 @@ const DataAdapter = ({ dataAdapter, noEdit = false }: Props) => {
   );
 
   if (!plugin) {
-    return <p>Unknown data adapter type {dataAdapter.config.type}. Is the plugin missing?</p>;
+    return <p>{t('Unknown data adapter type {type}. Is the plugin missing?', { type: dataAdapter.config.type })}</p>;
   }
 
   const { description: adapterDescription } = dataAdapter;
@@ -83,38 +85,38 @@ const DataAdapter = ({ dataAdapter, noEdit = false }: Props) => {
         </div>
         <ConfigSummaryDefinitionListWrapper>
           <dl>
-            <dt>Description</dt>
-            <dd>{adapterDescription || <em>No description.</em>}</dd>
+            <dt>{t('Description')}</dt>
+            <dd>{adapterDescription || <em>{t('No description.')}</em>}</dd>
           </dl>
         </ConfigSummaryDefinitionListWrapper>
         <hr />
-        <h4>Configuration</h4>
+        <h4>{t('Configuration')}</h4>
         <ConfigSummaryDefinitionListWrapper>
           {React.createElement(summary, { dataAdapter: dataAdapter })}
         </ConfigSummaryDefinitionListWrapper>
         <hr />
-        <h3>Test lookup</h3>
-        <p>You can manually trigger the data adapter using this form. The data will be not cached.</p>
+        <h3>{t('Test lookup')}</h3>
+        <p>{t('You can manually trigger the data adapter using this form. The data will be not cached.')}</p>
         <form onSubmit={_lookupKey}>
           <fieldset>
             <Input
               type="text"
               id="key"
               name="key"
-              label="Key"
+              label={t('Key')}
               required
               onChange={_onChange}
-              help="Key to look up a value for."
+              help={t('Key to look up a value for.')}
               value={lookupKey}
             />
             <Button type="submit" bsStyle="primary">
-              Look up
+              {t('Look up')}
             </Button>
           </fieldset>
         </form>
         {lookupResult && (
           <div>
-            <h4>Lookup result</h4>
+            <h4>{t('Lookup result')}</h4>
             <pre>{JSON.stringify(lookupResult, null, 2)}</pre>
           </div>
         )}

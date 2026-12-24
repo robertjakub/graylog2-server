@@ -20,6 +20,7 @@ import { defaultOnError } from 'util/conditional/onError';
 import type { SearchParams } from 'stores/PaginationTypes';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import {
   fetchErrors,
@@ -55,7 +56,7 @@ export const lookupTablesKeyFn = (searchParams: SearchParams) => ['lookup-tables
 export function useFetchLookupTable(idOrName: string) {
   const { data, isLoading } = useQuery({
     queryKey: ['lookup-table-details', idOrName],
-    queryFn: () => defaultOnError(fetchLookupTable(idOrName), 'Failed to fetch lookup table'),
+    queryFn: () => defaultOnError(fetchLookupTable(idOrName), translate('Failed to fetch lookup table')),
     retry: false,
     enabled: !!idOrName,
   });
@@ -172,7 +173,7 @@ export function useTestLookupTableKey() {
 export function useFetchLookupPreview(idOrName: string, enabled: boolean = false, size: number = 5) {
   const { data, isLoading } = useQuery({
     queryKey: ['lookup-preview', idOrName, size, enabled],
-    queryFn: () => defaultOnError(fetchLookupPreview(idOrName, size), 'Failed to fetch lookup preview'),
+    queryFn: () => defaultOnError(fetchLookupPreview(idOrName, size), translate('Failed to fetch lookup preview')),
     retry: false,
     enabled,
   });
@@ -217,7 +218,7 @@ export function useFetchAllCaches() {
           query: null,
           sort: { attributeId: 'name', direction: 'asc' },
         }),
-        'Failed to fetch all caches',
+        translate('Failed to fetch all caches'),
       ),
     retry: false,
   });
@@ -231,7 +232,7 @@ export function useFetchAllCaches() {
 export function useFetchCache(idOrName: string) {
   const { data, isLoading } = useQuery({
     queryKey: ['cache-details', idOrName],
-    queryFn: () => defaultOnError(fetchCache(idOrName), 'Failed to fetch cache'),
+    queryFn: () => defaultOnError(fetchCache(idOrName), translate('Failed to fetch cache')),
     retry: false,
     enabled: !!idOrName,
   });
@@ -352,7 +353,7 @@ export function useFetchAllDataAdapters() {
           query: null,
           sort: { attributeId: 'name', direction: 'asc' },
         }),
-        'Failed to fetch all data adapters',
+        translate('Failed to fetch all data adapters'),
       ),
     retry: false,
   });
@@ -375,7 +376,7 @@ export function useFetchDataAdapterTypes() {
 export function useFetchDataAdapter(idOrName: string) {
   const { data, isFetching } = useQuery({
     queryKey: ['data-adapter-details', idOrName],
-    queryFn: () => defaultOnError(fetchDataAdapter(idOrName), 'Failed to fetch data adapter'),
+    queryFn: () => defaultOnError(fetchDataAdapter(idOrName), translate('Failed to fetch data adapter')),
     retry: false,
     enabled: !!idOrName,
   });

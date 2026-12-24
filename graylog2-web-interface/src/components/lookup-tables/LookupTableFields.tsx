@@ -26,6 +26,7 @@ import { naturalSortIgnoreCase } from 'util/SortUtils';
 import usePermissions from 'hooks/usePermissions';
 import { ALL_MESSAGES_TIMERANGE } from 'views/Constants';
 import { fetchAllLookupTables } from 'components/lookup-tables/hooks/api/lookupTablesAPI';
+import useTranslation from 'i18n/useTranslation';
 
 const LOOKUP_PERMISSIONS: Permission[] = ['lookuptables:read'] as const;
 
@@ -52,6 +53,7 @@ const LookupTableFields = ({
   lookupTableKeyLabel = '',
   customKeyField = null,
 }: Props) => {
+  const { t } = useTranslation();
   const { data: allFieldTypes } = useFieldTypes([], ALL_MESSAGES_TIMERANGE);
   const { isPermitted } = usePermissions();
   const hasPermission = isPermitted(LOOKUP_PERMISSIONS);
@@ -66,7 +68,7 @@ const LookupTableFields = ({
     return (
       <Row>
         <Col md={6} lg={5}>
-          <p>No Lookup Tables found.</p>
+          <p>{t('No Lookup Tables found.')}</p>
         </Col>
       </Row>
     );
@@ -91,7 +93,7 @@ const LookupTableFields = ({
   const isLoading = !allFieldTypes || !tables;
 
   if (isLoading) {
-    return <Spinner text="Loading Field Provider information..." />;
+    return <Spinner text={t('Loading Field Provider information...')} />;
   }
 
   return (
@@ -101,7 +103,7 @@ const LookupTableFields = ({
           <ControlLabel>{lookupTableNameLabel || 'Select Lookup Table'}</ControlLabel>
           <Select
             name="event-field-table-name"
-            placeholder="Select Lookup Table"
+            placeholder={t('Select Lookup Table')}
             onChange={onTableNameChange}
             options={formatLookupTables(tables)}
             value={selectedTableName}
@@ -118,7 +120,7 @@ const LookupTableFields = ({
             <ControlLabel>{lookupTableKeyLabel || 'Lookup Table Key Field'}</ControlLabel>
             <Select
               name="lookup-provider-key"
-              placeholder="Select Field"
+              placeholder={t('Select Field')}
               onChange={onKeyChange}
               options={formatMessageFields(allFieldTypes)}
               value={selectedKeyName}

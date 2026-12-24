@@ -20,6 +20,7 @@ import ObjectUtils from 'util/ObjectUtils';
 import { Input } from 'components/bootstrap';
 import { Select, TimeUnitInput } from 'components/common';
 import type { ValidationState } from 'components/common/types';
+import { translate } from 'i18n/translate';
 
 type DnsAdapterFieldSetProps = {
   config: {
@@ -84,15 +85,15 @@ class DnsAdapterFieldSet extends React.Component<
     return (
       <fieldset>
         <Input
-          label="DNS Lookup Type"
+          label={translate('DNS Lookup Type')}
           id="lookup-type"
           required
           autoFocus
-          help="Select the type of DNS lookup to perform."
+          help={translate('Select the type of DNS lookup to perform.')}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9">
           <Select
-            placeholder="Select the type of DNS lookup"
+            placeholder={translate('Select the type of DNS lookup')}
             clearable={false}
             options={lookupTypes}
             onChange={this._onLookupTypeSelect}
@@ -103,7 +104,7 @@ class DnsAdapterFieldSet extends React.Component<
           type="text"
           id="server_ips"
           name="server_ips"
-          label="DNS Server IP Address"
+          label={translate('DNS Server IP Address')}
           onChange={handleFormEvent}
           help={validationMessage('server_ips', 'An optional comma-separated list of DNS server IP addresses.')}
           bsStyle={validationState('server_ips')}
@@ -115,7 +116,7 @@ class DnsAdapterFieldSet extends React.Component<
           type="number"
           id="request_timeout"
           name="request_timeout"
-          label="DNS Request Timeout"
+          label={translate('DNS Request Timeout')}
           required
           onChange={handleFormEvent}
           help={validationMessage('request_timeout', 'DNS request timeout in milliseconds.')}
@@ -125,8 +126,8 @@ class DnsAdapterFieldSet extends React.Component<
           wrapperClassName="col-sm-9"
         />
         <TimeUnitInput
-          label="Cache TTL Override"
-          help="If enabled, the cache TTL will be overridden with the specified value."
+          label={translate('Cache TTL Override')}
+          help={translate('If enabled, the cache TTL will be overridden with the specified value.')}
           update={this.updateCacheTTLOverride}
           value={config.cache_ttl_override}
           unit={config.cache_ttl_override_unit || 'MINUTES'}

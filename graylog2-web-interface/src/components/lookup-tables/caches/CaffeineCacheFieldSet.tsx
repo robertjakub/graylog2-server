@@ -22,12 +22,14 @@ import { Input } from 'components/bootstrap';
 import { FormikFormGroup, TimeUnitInput } from 'components/common';
 import type { LookupTableCache, LookupTableCacheConfig } from 'logic/lookup-tables/types';
 import { getValueFromInput } from 'util/FormsUtils';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   config: LookupTableCacheConfig;
 };
 
 const CaffeineCacheFieldSet = ({ config }: Props, ref: any) => {
+  const { t } = useTranslation();
   const { values, setValues, errors }: { values: Partial<LookupTableCache>; setValues: any; errors: any } =
     useFormikContext();
   const [stateConfig, setStateConfig] = useState<LookupTableCacheConfig>({ ...config });
@@ -81,7 +83,7 @@ const CaffeineCacheFieldSet = ({ config }: Props, ref: any) => {
         wrapperClassName="col-sm-9"
       />
       <TimeUnitInput
-        label="Expire after access"
+        label={t('Expire after access')}
         help="If enabled, entries are removed from the cache after the specified time from when they were last used."
         update={handleUpdate('expire_after_access')}
         name="config.expire_after_access"
@@ -93,7 +95,7 @@ const CaffeineCacheFieldSet = ({ config }: Props, ref: any) => {
         wrapperClassName="col-sm-9"
       />
       <TimeUnitInput
-        label="Expire after write"
+        label={t('Expire after write')}
         help="If enabled, entries are removed from the cache after the specified time from when they were first used."
         update={handleUpdate('expire_after_write')}
         name="config.expire_after_write"
@@ -108,15 +110,15 @@ const CaffeineCacheFieldSet = ({ config }: Props, ref: any) => {
         type="checkbox"
         id="ignore_null"
         name="ignore_null"
-        label="Ignore empty results"
+        label={t('Ignore empty results')}
         checked={stateConfig.ignore_null}
         onChange={handleIgnoreNullChange}
-        help="When enabled, empty lookup results will be ignored and not cached."
+        help={t('When enabled, empty lookup results will be ignored and not cached.')}
         wrapperClassName="col-md-offset-3 col-md-9"
       />
       <TimeUnitInput
-        label="TTL for empty results"
-        help="Empty results are removed from the cache after the specified time."
+        label={t('TTL for empty results')}
+        help={t('Empty results are removed from the cache after the specified time.')}
         update={handleUpdate('ttl_empty')}
         name="config.ttl_empty"
         unitName="config.ttl_empty_unit"

@@ -26,8 +26,10 @@ import DataAdapterPicker from 'components/lookup-tables/adapter-form/AdapterPick
 import DataAdapterFormView from 'components/lookup-tables/adapter-form/AdapterFormView';
 import type { LookupTable, LookupTableAdapter } from 'logic/lookup-tables/types';
 import AdapterShow from 'components/lookup-tables/adapter-view/adapter-show';
+import useTranslation from 'i18n/useTranslation';
 
 function DataAdapterFormStep() {
+  const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext<LookupTable>();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(values);
   const { allDataAdapters, loadingAllDataAdapters } = useFetchAllDataAdapters();
@@ -59,7 +61,7 @@ function DataAdapterFormStep() {
     <ColContainer $gap="lg" $align="center">
       {loadingAllDataAdapters ? (
         <RowContainer>
-          <Spinner text="Loading data adapters..." />
+          <Spinner text={t('Loading data adapters...')} />
         </RowContainer>
       ) : (
         <>

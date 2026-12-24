@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Accordion, AccordionItem } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledPre = styled.pre(
   ({ theme }) => css`
@@ -26,6 +27,7 @@ const StyledPre = styled.pre(
 );
 
 const DnsAdapterDocumentation = () => {
+  const { t } = useTranslation();
   const styleMarginBottom = { marginBottom: 10 };
 
   const aResponse = `{
@@ -111,9 +113,14 @@ const DnsAdapterDocumentation = () => {
       content: (
         <div>
           <p style={styleMarginBottom}>
-            Returns both a <code>single_value</code> containing one of the IPv4 addresses that the hostname resolves to,
-            and a <code>multi_value</code> containing all IPv4 addresses that the hostname resolves to. Input for this
-            type must be a pure domain name (eg. <code>api.example.com</code>).
+            {t(
+              'Returns both a {single} containing one of the IPv4 addresses that the hostname resolves to, and a {multi} containing all IPv4 addresses that the hostname resolves to. Input for this type must be a pure domain name (eg. {example}).',
+              {
+                single: <code>single_value</code>,
+                multi: <code>multi_value</code>,
+                example: <code>api.example.com</code>,
+              },
+            )}
           </p>
           <StyledPre>{aResponse}</StyledPre>
         </div>
@@ -125,9 +132,14 @@ const DnsAdapterDocumentation = () => {
       content: (
         <div>
           <p style={styleMarginBottom}>
-            Returns both a <code>single_value</code> containing one of the IPv6 addresses that the hostname resolves to,
-            and a <code>multi_value</code> containing all IPv6 addresses that the hostname resolves to. Input for this
-            type must be a pure domain name (eg. <code>api.example.com</code>).
+            {t(
+              'Returns both a {single} containing one of the IPv6 addresses that the hostname resolves to, and a {multi} containing all IPv6 addresses that the hostname resolves to. Input for this type must be a pure domain name (eg. {example}).',
+              {
+                single: <code>single_value</code>,
+                multi: <code>multi_value</code>,
+                example: <code>api.example.com</code>,
+              },
+            )}
           </p>
           <StyledPre>{aaaaResponse}</StyledPre>
         </div>
@@ -139,10 +151,14 @@ const DnsAdapterDocumentation = () => {
       content: (
         <div>
           <p style={styleMarginBottom}>
-            Returns both a <code>single_value</code> containing one of the IPv4 or IPv6 addresses that the hostname
-            resolves to (will return IPv4 if available), and a <code>multi_value</code> containing all IPv4 and IPv6
-            addresses that the hostname resolves to. Input for this type must be a pure domain name (eg.{' '}
-            <code>api.example.com</code>).
+            {t(
+              'Returns both a {single} containing one of the IPv4 or IPv6 addresses that the hostname resolves to (will return IPv4 if available), and a {multi} containing all IPv4 and IPv6 addresses that the hostname resolves to. Input for this type must be a pure domain name (eg. {example}).',
+              {
+                single: <code>single_value</code>,
+                multi: <code>multi_value</code>,
+                example: <code>api.example.com</code>,
+              },
+            )}
           </p>
           <StyledPre>{aAndAaaaResponse}</StyledPre>
         </div>
@@ -154,10 +170,16 @@ const DnsAdapterDocumentation = () => {
       content: (
         <div>
           <p style={styleMarginBottom}>
-            Returns a <code>single_value</code> containing the PTR value if defined for the IP address. The{' '}
-            <code>domain</code> field displays the domain name (with no subdomains). The <code>full_domain</code> field
-            displays the full un-trimmed host name/PTR value. The input for this type must be a pure IPv4 or IPv6
-            address (eg. <code>10.0.0.1</code> or <code>2622:f3b0:4000:812::200c</code>).
+            {t(
+              'Returns a {single} containing the PTR value if defined for the IP address. The {domain} field displays the domain name (with no subdomains). The {fullDomain} field displays the full un-trimmed host name/PTR value. The input for this type must be a pure IPv4 or IPv6 address (eg. {ip} or {ipv6}).',
+              {
+                single: <code>single_value</code>,
+                domain: <code>domain</code>,
+                fullDomain: <code>full_domain</code>,
+                ip: <code>10.0.0.1</code>,
+                ipv6: <code>{t('2622:f3b0:4000:812::200c')}</code>,
+              },
+            )}
           </p>
           <StyledPre>{ptrResponse}</StyledPre>
         </div>
@@ -169,8 +191,13 @@ const DnsAdapterDocumentation = () => {
       content: (
         <div>
           <p style={styleMarginBottom}>
-            Returns a <code>multi_value</code> with all TXT records defined for the hostname. Input for this type must
-            be a pure domain name (eg. <code>api.example.com</code>).
+            {t(
+              'Returns a {multi} with all TXT records defined for the hostname. Input for this type must be a pure domain name (eg. {example}).',
+              {
+                multi: <code>multi_value</code>,
+                example: <code>api.example.com</code>,
+              },
+            )}
           </p>
           <StyledPre>{txtResponse}</StyledPre>
         </div>
@@ -180,35 +207,36 @@ const DnsAdapterDocumentation = () => {
 
   return (
     <div>
-      <h3 style={styleMarginBottom}>Configuration</h3>
+      <h3 style={styleMarginBottom}>{t('Configuration')}</h3>
 
-      <h5 style={styleMarginBottom}>DNS Lookup Type</h5>
+      <h5 style={styleMarginBottom}>{t('DNS Lookup Type')}</h5>
 
       <Accordion id="dns-adapter-documentation" defaultActiveKey="ipv4">
         {accordionItems.map(({ value, label, content }) => (
-          <AccordionItem key={value} id={value} name={label}>
+          <AccordionItem key={value} id={value} name={t(label)}>
             {content}
           </AccordionItem>
         ))}
       </Accordion>
 
       <hr />
-      <h5 style={styleMarginBottom}>DNS Server IP Addresses</h5>
+      <h5 style={styleMarginBottom}>{t('DNS Server IP Addresses')}</h5>
 
       <p style={styleMarginBottom}>
-        A comma-separated list of DNS server IP addresses and optional ports to use (eg.{' '}
-        <code>192.168.1.1:5353, 192.168.1.244</code>). Leave this blank to use the DNS server defined for your local
-        system. All requests use port 53 unless otherwise specified.
+        {t(
+          'A comma-separated list of DNS server IP addresses and optional ports to use (eg. {example}). Leave this blank to use the DNS server defined for your local system. All requests use port 53 unless otherwise specified.',
+          { example: <code>{t('192.168.1.1:5353, 192.168.1.244')}</code> },
+        )}
       </p>
 
-      <h5 style={styleMarginBottom}>DNS Request Timeout</h5>
+      <h5 style={styleMarginBottom}>{t('DNS Request Timeout')}</h5>
 
-      <p style={styleMarginBottom}>The DNS request timeout in milliseconds.</p>
+      <p style={styleMarginBottom}>{t('The DNS request timeout in milliseconds.')}</p>
 
-      <h5 style={styleMarginBottom}>Cache TTL Override</h5>
+      <h5 style={styleMarginBottom}>{t('Cache TTL Override')}</h5>
 
       <p style={styleMarginBottom}>
-        If enabled, the TTL for this adapter&apos;s cache will be overridden with the specified value.
+        {t("If enabled, the TTL for this adapter's cache will be overridden with the specified value.")}
       </p>
     </div>
   );

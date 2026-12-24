@@ -20,6 +20,7 @@ import React from 'react';
 import { Input } from 'components/bootstrap';
 import { URLAllowListInput, KeyValueTable } from 'components/common';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 type Headers = { [key: string]: string };
 
@@ -54,7 +55,7 @@ class HTTPJSONPathAdapterFieldSet extends React.Component<Props> {
     return (
       <fieldset>
         <URLAllowListInput
-          label="Lookup URL"
+          label={translate('Lookup URL')}
           onChange={handleFormEvent}
           validationMessage={validationMessage(
             'url',
@@ -70,7 +71,7 @@ class HTTPJSONPathAdapterFieldSet extends React.Component<Props> {
           type="text"
           id="single_value_jsonpath"
           name="single_value_jsonpath"
-          label="Single value JSONPath"
+          label={translate('Single value JSONPath')}
           required
           onChange={handleFormEvent}
           help={validationMessage(
@@ -86,7 +87,7 @@ class HTTPJSONPathAdapterFieldSet extends React.Component<Props> {
           type="text"
           id="multi_value_jsonpath"
           name="multi_value_jsonpath"
-          label="Multi value JSONPath"
+          label={translate('Multi value JSONPath')}
           onChange={handleFormEvent}
           help={validationMessage(
             'multi_value_jsonpath',
@@ -101,17 +102,17 @@ class HTTPJSONPathAdapterFieldSet extends React.Component<Props> {
           type="text"
           id="user_agent"
           name="user_agent"
-          label="HTTP User-Agent"
+          label={translate('HTTP User-Agent')}
           required
           onChange={handleFormEvent}
-          help="The User-Agent header to use for the HTTP request."
+          help={translate('The User-Agent header to use for the HTTP request.')}
           value={config.user_agent}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9"
         />
         <Input
           id="http_headers"
-          label="HTTP Headers"
+          label={translate('HTTP Headers')}
           help="The custom HTTP headers to use for the HTTP request. Multiple values must be comma-separated."
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9">

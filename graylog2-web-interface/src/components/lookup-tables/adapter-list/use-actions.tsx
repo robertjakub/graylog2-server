@@ -27,12 +27,14 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { useDeleteDataAdapter } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { DataAdapterEntity } from 'components/lookup-tables/types';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import useTranslation from 'i18n/useTranslation';
 
 type ActionsProps = {
   adapter: DataAdapterEntity;
 };
 
 function Actions({ adapter }: ActionsProps) {
+  const { t } = useTranslation();
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
   const sendTelemetry = useSendTelemetry('lut_data_adapter');
   const { deleteDataAdapter, deletingDataAdapter } = useDeleteDataAdapter();
@@ -58,20 +60,20 @@ function Actions({ adapter }: ActionsProps) {
   return (
     <>
       <MoreActionsMenu id={adapter.id} size="lg" pullRight title={`More Actions for ${adapter.name}`}>
-        <MenuItem onSelect={handleEdit}>Edit</MenuItem>
+        <MenuItem onSelect={handleEdit}>{t('Edit')}</MenuItem>
         <MenuItem divider />
-        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>Delete</DeleteMenuItem>
+        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>{t('Delete')}</DeleteMenuItem>
       </MoreActionsMenu>
       {showDeleteModal && (
         <BootstrapModalConfirm
           showModal
-          title="Delete Data Adapter"
+          title={t('Delete Data Adapter')}
           onCancel={() => setShowDeleteModal(false)}
           onConfirm={handleDelete}
           cancelButtonDisabled={deletingDataAdapter}
           confirmButtonDisabled={deletingDataAdapter}
-          confirmButtonText="Delete">
-          <p>Are you sure you want to delete the data adapter &quot;{adapter.title}&quot;?</p>
+          confirmButtonText={t('Delete')}>
+          <p>{t('Are you sure you want to delete the data adapter "{title}"?', { title: adapter.title })}</p>
         </BootstrapModalConfirm>
       )}
     </>

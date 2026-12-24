@@ -25,6 +25,7 @@ import type { ColumnRenderers } from 'components/common/EntityDataTable';
 import ErrorPopover from 'components/lookup-tables/ErrorPopover';
 import type { LookupTableEntity, CachesMap, AdaptersMap } from 'components/lookup-tables/types';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const TitleRow = styled.div`
   display: flex;
@@ -46,6 +47,7 @@ const Title = styled.div`
 `;
 
 const TitleCol = ({ lut, children }: { lut: LookupTableEntity; children: string }) => {
+  const { t } = useTranslation();
   const { errors } = useErrorsContext();
   const tableErrorText = errors?.lutErrors[lut.name];
   const { push } = useHistory();
@@ -56,13 +58,16 @@ const TitleCol = ({ lut, children }: { lut: LookupTableEntity; children: string 
 
   return (
     <TitleRow>
-      {tableErrorText && <ErrorPopover placement="right" errorText={tableErrorText} title="Lookup Table problem" />}
+      {tableErrorText && (
+        <ErrorPopover placement="right" errorText={tableErrorText} title={t('Lookup Table problem')} />
+      )}
       <Title onClick={onClick}>{children}</Title>
     </TitleRow>
   );
 };
 
 const CacheCol = ({ cacheId, caches }: { cacheId: string; caches: CachesMap }) => {
+  const { t } = useTranslation();
   const { errors } = useErrorsContext();
   const { push } = useHistory();
 
@@ -70,19 +75,20 @@ const CacheCol = ({ cacheId, caches }: { cacheId: string; caches: CachesMap }) =
     push(Routes.SYSTEM.LOOKUPTABLES.CACHES.show(caches?.[cacheId]?.name));
   }, [cacheId, caches, push]);
 
-  if (!caches || !cacheId || !caches[cacheId]) return <i>No cache</i>;
+  if (!caches || !cacheId || !caches[cacheId]) return <i>{t('No cache')}</i>;
 
   const cacheErrorText = errors?.cacheErrors[caches[cacheId].name];
 
   return (
     <TitleRow>
-      {cacheErrorText && <ErrorPopover placement="bottom" errorText={cacheErrorText} title="Cache problem" />}
+      {cacheErrorText && <ErrorPopover placement="bottom" errorText={cacheErrorText} title={t('Cache problem')} />}
       <Title onClick={onClick}>{caches[cacheId].title}</Title>
     </TitleRow>
   );
 };
 
 const DataAdapterCol = ({ dataAdapterId, dataAdapters }: { dataAdapterId: string; dataAdapters: AdaptersMap }) => {
+  const { t } = useTranslation();
   const { errors } = useErrorsContext();
   const { push } = useHistory();
 
@@ -90,14 +96,14 @@ const DataAdapterCol = ({ dataAdapterId, dataAdapters }: { dataAdapterId: string
     push(Routes.SYSTEM.LOOKUPTABLES.DATA_ADAPTERS.show(dataAdapters?.[dataAdapterId]?.name));
   }, [dataAdapterId, dataAdapters, push]);
 
-  if (!dataAdapters || !dataAdapterId || !dataAdapters[dataAdapterId]) return <i>No data adapters</i>;
+  if (!dataAdapters || !dataAdapterId || !dataAdapters[dataAdapterId]) return <i>{t('No data adapters')}</i>;
 
   const adapterErrorText = errors?.adapterErrors[dataAdapters[dataAdapterId].name];
 
   return (
     <TitleRow>
       {adapterErrorText && (
-        <ErrorPopover placement="bottom" errorText={adapterErrorText} title="Data Adapter problem" />
+        <ErrorPopover placement="bottom" errorText={adapterErrorText} title={t('Data Adapter problem')} />
       )}
       <Title onClick={onClick}>{dataAdapters[dataAdapterId].title}</Title>
     </TitleRow>

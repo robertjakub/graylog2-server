@@ -32,6 +32,8 @@ import {
 } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import useSteps from 'components/lookup-tables/lookup-table-form/use-steps';
 import type { LookupTable } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import WizardButtons from './wizard-buttons';
 
@@ -50,13 +52,14 @@ export const INIT_TABLE_VALUES: LookupTable = {
 };
 
 const validations = (values: LookupTable): FormikErrors<LookupTable> => ({
-  ...(!values.title && { title: 'Title is required' }),
-  ...(!values.name && { name: 'Name is required' }),
-  ...(!values.cache_id && { cache_id: 'Cache is required' }),
+  ...(!values.title && { title: translate('Title is required') }),
+  ...(!values.name && { name: translate('Name is required') }),
+  ...(!values.cache_id && { cache_id: translate('Cache is required') }),
   ...(!values.data_adapter_id && { data_adapter_id: 'Data Adapter is required' }),
 });
 
 function LookupTableWizard() {
+  const { t } = useTranslation();
   const { lutIdOrName } = useParams<{ lutIdOrName: string }>();
   const { lookupTable, loadingLookupTable } = useFetchLookupTable(lutIdOrName);
   const initialValues = useMemo(() => lookupTable || INIT_TABLE_VALUES, [lookupTable]);
@@ -93,7 +96,7 @@ function LookupTableWizard() {
     });
   };
 
-  if (loadingLookupTable) return <Spinner text="Loading Lookup Table ..." />;
+  if (loadingLookupTable) return <Spinner text={t('Loading Lookup Table ...')} />;
 
   return (
     <Formik initialValues={initialValues} onSubmit={handleSubmit} validate={validations} validateOnMount>

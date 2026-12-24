@@ -25,6 +25,7 @@ import ErrorsConsumer from 'components/lookup-tables/lookup-table-list/errors-co
 import { useFetchDataAdapters } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { SearchParams, Attribute } from 'stores/PaginationTypes';
 import type { DataAdapterEntity } from 'components/lookup-tables/types';
+import { translate } from 'i18n/translate';
 
 import { adapterListElements } from './constants';
 import columnRenderers from './column-renderers';
@@ -36,10 +37,12 @@ const queryHelpComponent = (
     commonFields={['id', 'title', 'name', 'description']}
     example={
       <p>
-        searching without a field name matches against the <code>title</code> field:
+        {translate('searching without a field name matches against the {field} field:', {
+          field: <code>title</code>,
+        })}
         <br />
         <kbd>geoip</kbd> <br />
-        is the same as
+        {translate('is the same as')}
         <br />
         <kbd>title:geoip</kbd>
       </p>

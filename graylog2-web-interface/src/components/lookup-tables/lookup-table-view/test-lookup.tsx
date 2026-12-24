@@ -25,6 +25,7 @@ import { Col, Row, DataWell } from 'components/lookup-tables/layout-componets';
 import { Button, Input, Alert } from 'components/bootstrap';
 import { useFetchLookupPreview, useTestLookupTableKey } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTable } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import { Description } from './lookup-table-show';
 
@@ -55,6 +56,7 @@ type Props = {
 };
 
 function TestLookup({ table }: Props) {
+  const { t } = useTranslation();
   const { errors } = useErrorsContext();
   const lutError = errors?.lutErrors[table.name];
   const [lookupKey, setLookupKey] = useState<{ value: string; valid: boolean }>(INIT_INPUT);
@@ -117,10 +119,12 @@ function TestLookup({ table }: Props) {
   return (
     <Col $gap="sm">
       <Col $gap="xs">
-        <h2>Test lookup</h2>
+        <h2>{t('Test lookup')}</h2>
         <Description>
-          You can manually query the lookup table using this form. The data will be cached as configured by{' '}
-          {productName}.
+          {t(
+            'You can manually query the lookup table using this form. The data will be cached as configured by {product}.',
+            { product: productName },
+          )}
         </Description>
       </Col>
       <Col $gap="xs">
@@ -130,12 +134,12 @@ function TestLookup({ table }: Props) {
               type="text"
               id="key"
               name="lookupkey"
-              placeholder="Insert key that should be looked up"
-              label="Key"
+              placeholder={t('Insert key that should be looked up')}
+              label={t('Key')}
               required
               onKeyDown={onKeyDown}
               onChange={onChange}
-              help="Key to look up a value for."
+              help={t('Key to look up a value for.')}
               value={lookupKey.value}
             />
             <Row $justify="flex-end">
@@ -148,7 +152,7 @@ function TestLookup({ table }: Props) {
                 bsStyle="primary"
                 data-testid="lookupbutton"
                 disabled={!lookupKey.valid}>
-                Look up
+                {t('Look up')}
               </Button>
             </Row>
           </fieldset>
@@ -159,7 +163,7 @@ function TestLookup({ table }: Props) {
         <Col $gap="xs" style={{ marginTop: 20 }}>
           <h4 style={{ width: '100%' }}>
             <Row $align="center" $justify="space-between">
-              <span>Lookup result</span>
+              <span>{t('Lookup result')}</span>
               {supported && total > 0 && !lookupResult && (
                 <Row $width="auto" $align="center">
                   <NoMarginInput>

@@ -22,6 +22,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import { Row, Col, Button, Label } from 'components/bootstrap';
 import useScopePermissions from 'hooks/useScopePermissions';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import type { CachePluginType } from './types';
 import { SummaryRow, Title, Value } from './caches/SummaryComponents.styled';
@@ -32,6 +33,7 @@ type Props = {
 };
 
 const Cache = ({ cache, noEdit = false }: Props) => {
+  const { t } = useTranslation();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(cache);
   const plugin = usePluginEntities('lookupTableCaches').find((p: CachePluginType) => p.type === cache.config?.type);
   const { push } = useHistory();
@@ -39,7 +41,7 @@ const Cache = ({ cache, noEdit = false }: Props) => {
   const canEdit = !noEdit && !loadingScopePermissions && scopePermissions?.is_mutable;
 
   if (!plugin) {
-    return <p>Unknown cache type {cache.config.type}. Is the plugin missing?</p>;
+    return <p>{t('Unknown cache type {type}. Is the plugin missing?', { type: cache.config.type })}</p>;
   }
 
   const handleEdit = () => {
@@ -59,11 +61,11 @@ const Cache = ({ cache, noEdit = false }: Props) => {
         </div>
 
         <SummaryRow>
-          <Title>Description:</Title>
-          <Value>{cache.description || <em>No description.</em>}</Value>
+          <Title>{t('Description:')}</Title>
+          <Value>{cache.description || <em>{t('No description.')}</em>}</Value>
         </SummaryRow>
 
-        <h4>Configuration</h4>
+        <h4>{t('Configuration')}</h4>
         <div>{React.createElement(plugin.summaryComponent, { cache: cache })}</div>
       </Col>
     </Row>

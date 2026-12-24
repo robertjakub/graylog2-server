@@ -26,8 +26,10 @@ import CachePicker from 'components/lookup-tables/cache-form/CachePicker';
 import CacheFormView from 'components/lookup-tables/cache-form/CacheFormView';
 import type { LookupTable, LookupTableCache } from 'logic/lookup-tables/types';
 import CacheShow from 'components/lookup-tables/cache-view/cache-show';
+import useTranslation from 'i18n/useTranslation';
 
 function CacheFormStep() {
+  const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext<LookupTable>();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(values);
   const { allCaches, loadingAllCaches } = useFetchAllCaches();
@@ -59,7 +61,7 @@ function CacheFormStep() {
     <ColContainer $gap="lg" $align="center">
       {loadingAllCaches ? (
         <RowContainer>
-          <Spinner text="Loading caches..." />
+          <Spinner text={t('Loading caches...')} />
         </RowContainer>
       ) : (
         <>

@@ -19,14 +19,16 @@ import { useParams } from 'react-router-dom';
 
 import { Spinner } from 'components/common';
 import { useFetchCache } from 'components/lookup-tables/hooks/useLookupTablesAPI';
+import useTranslation from 'i18n/useTranslation';
 
 import CacheShow from './cache-show';
 
 function CacheView() {
+  const { t } = useTranslation();
   const { cacheIdOrName } = useParams<{ cacheIdOrName: string }>();
   const { cache, loadingCache } = useFetchCache(cacheIdOrName);
 
-  if (loadingCache) return <Spinner text="Loading cache details" />;
+  if (loadingCache) return <Spinner text={t('Loading cache details')} />;
 
   return <CacheShow cache={cache} />;
 }

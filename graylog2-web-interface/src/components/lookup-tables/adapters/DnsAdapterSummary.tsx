@@ -18,6 +18,7 @@ import React from 'react';
 
 import { TimeUnit } from 'components/common';
 import type { TimeUnit as TimeUnitString } from 'components/common/types';
+import useTranslation from 'i18n/useTranslation';
 
 type DnsAdapterSummaryProps = {
   dataAdapter: {
@@ -33,6 +34,7 @@ type DnsAdapterSummaryProps = {
 };
 
 const DnsAdapterSummary = ({ dataAdapter }: DnsAdapterSummaryProps) => {
+  const { t } = useTranslation();
   const { config } = dataAdapter;
 
   // Allows enum > display label translation.
@@ -46,16 +48,16 @@ const DnsAdapterSummary = ({ dataAdapter }: DnsAdapterSummaryProps) => {
 
   return (
     <dl>
-      <dt>DNS Lookup Type</dt>
+      <dt>{t('DNS Lookup Type')}</dt>
       <dd>{lookupType[config.lookup_type]}</dd>
 
-      <dt>DNS Server IP Address</dt>
+      <dt>{t('DNS Server IP Address')}</dt>
       <dd>{config.server_ips || 'n/a'}</dd>
 
-      <dt>DNS Request Timeout</dt>
+      <dt>{t('DNS Request Timeout')}</dt>
       <dd>{config.request_timeout} ms</dd>
 
-      <dt>Cache TTL Override</dt>
+      <dt>{t('Cache TTL Override')}</dt>
       <dd>
         {!config.cache_ttl_override_enabled ? (
           'n/a'

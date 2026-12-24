@@ -17,39 +17,41 @@
 import React from 'react';
 
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   dataAdapter: LookupTableAdapter;
 };
 
 const CSVFileAdapterSummary = ({ dataAdapter }: Props) => {
+  const { t } = useTranslation();
   const { config } = dataAdapter;
   const valueLabel = config.multi_value_lookup ? 'Value columns' : 'Value column';
   const value = config.multi_value_lookup && !config.value_column ? 'All columns except the key' : config.value_column;
 
   return (
     <dl>
-      <dt>File path</dt>
+      <dt>{t('File path')}</dt>
       <dd>{config.path}</dd>
-      <dt>Separator</dt>
+      <dt>{t('Separator')}</dt>
       <dd>
         <code>{config.separator}</code>
       </dd>
-      <dt>Quote character</dt>
+      <dt>{t('Quote character')}</dt>
       <dd>
         <code>{config.quotechar}</code>
       </dd>
-      <dt>Key column</dt>
+      <dt>{t('Key column')}</dt>
       <dd>{config.key_column}</dd>
       <dt>{valueLabel}</dt>
       <dd>{value}</dd>
-      <dt>Check interval</dt>
+      <dt>{t('Check interval')}</dt>
       <dd>{config.check_interval} seconds</dd>
-      <dt>Multi-value lookup</dt>
+      <dt>{t('Multi-value lookup')}</dt>
       <dd>{config.multi_value_lookup ? 'yes' : 'no'}</dd>
-      <dt>Case-insensitive lookup</dt>
+      <dt>{t('Case-insensitive lookup')}</dt>
       <dd>{config.case_insensitive_lookup ? 'yes' : 'no'}</dd>
-      <dt>CIDR lookup</dt>
+      <dt>{t('CIDR lookup')}</dt>
       <dd>{config.cidr_lookup ? 'yes' : 'no'}</dd>
     </dl>
   );

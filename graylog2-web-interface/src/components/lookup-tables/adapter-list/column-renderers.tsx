@@ -25,6 +25,7 @@ import type { ColumnRenderers } from 'components/common/EntityDataTable';
 import ErrorPopover from 'components/lookup-tables/ErrorPopover';
 import { useErrorsContext } from 'components/lookup-tables/contexts/ErrorsContext';
 import type { DataAdapterEntity } from 'components/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 const TitleRow = styled.div`
   display: flex;
@@ -46,6 +47,7 @@ const Title = styled.div`
 `;
 
 const TitleCol = ({ adapter, children }: { adapter: DataAdapterEntity; children: string }) => {
+  const { t } = useTranslation();
   const { errors } = useErrorsContext();
   const adapterErrorText = errors?.adapterErrors[adapter.name];
   const { push } = useHistory();
@@ -56,7 +58,9 @@ const TitleCol = ({ adapter, children }: { adapter: DataAdapterEntity; children:
 
   return (
     <TitleRow>
-      {adapterErrorText && <ErrorPopover placement="right" errorText={adapterErrorText} title="Data Adapter problem" />}
+      {adapterErrorText && (
+        <ErrorPopover placement="right" errorText={adapterErrorText} title={t('Data Adapter problem')} />
+      )}
       <Title onClick={onClick}>{children}</Title>
     </TitleRow>
   );

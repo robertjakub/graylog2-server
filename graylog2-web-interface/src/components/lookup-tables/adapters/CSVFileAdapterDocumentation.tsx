@@ -19,6 +19,7 @@ import React from 'react';
 
 import { Accordion, AccordionItem } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const csvFile1 = `"ipaddr","hostname"
 "127.0.0.1","localhost"
@@ -41,6 +42,7 @@ const multiValueCsvFile = `"user_id","first_name","last_name","username","email"
 "000003","Admin","One","admin1","admin@company.net"`;
 
 const CSVFileAdapterDocumentation = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   const accordionItems = [
@@ -49,18 +51,18 @@ const CSVFileAdapterDocumentation = () => {
       label: 'Example 1',
       content: (
         <div>
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>,</code>
+            {t('Separator')}: <code>,</code>
             <br />
-            Quote character: <code>"</code>
+            {t('Quote character')}: <code>"</code>
             <br />
-            Key column: <code>ipaddr</code>
+            {t('Key column')}: <code>ipaddr</code>
             <br />
-            Value column: <code>hostname</code>
+            {t('Value column')}: <code>hostname</code>
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>CSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('CSV File')}</h5>
           <pre>{csvFile1}</pre>
         </div>
       ),
@@ -70,18 +72,18 @@ const CSVFileAdapterDocumentation = () => {
       label: 'Example 2',
       content: (
         <div>
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>;</code>
+            {t('Separator')}: <code>;</code>
             <br />
-            Quote character: <code>'</code>
+            {t('Quote character')}: <code>'</code>
             <br />
-            Key column: <code>ipaddr</code>
+            {t('Key column')}: <code>ipaddr</code>
             <br />
-            Value column: <code>hostname</code>
+            {t('Value column')}: <code>hostname</code>
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>CSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('CSV File')}</h5>
           <pre>{csvFile2}</pre>
         </div>
       ),
@@ -91,22 +93,22 @@ const CSVFileAdapterDocumentation = () => {
       label: 'Multi Value Example',
       content: (
         <div>
-          <h3 style={{ marginBottom: 10 }}>Multi-Value Example</h3>
+          <h3 style={{ marginBottom: 10 }}>{t('Multi-Value Example')}</h3>
 
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>,</code>
+            {t('Separator')}: <code>,</code>
             <br />
-            Quote character: <code>"</code>
+            {t('Quote character')}: <code>"</code>
             <br />
-            Key column: <code>user_id</code>
+            {t('Key column')}: <code>user_id</code>
             <br />
-            Value columns: <code>first_name,last_name,username</code>
+            {t('Value columns')}: <code>first_name,last_name,username</code>
             <br />
-            Multi-value lookup: <code>true</code>
+            {t('Multi-value lookup')}: <code>true</code>
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>CSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('CSV File')}</h5>
           <pre>{multiValueCsvFile}</pre>
         </div>
       ),
@@ -117,26 +119,26 @@ const CSVFileAdapterDocumentation = () => {
       content: (
         <div>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            If this data adapter will be used to lookup IP address keys against CIDR addresses
-            <br />
-            then it should be marked as a CIDR lookup. For example:
+            {t(
+              'If this data adapter will be used to lookup IP address keys against CIDR addresses then it should be marked as a CIDR lookup. For example:',
+            )}
             <br />
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>Configuration</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('Configuration')}</h5>
           <p style={{ marginBottom: 10, padding: 0 }}>
-            Separator: <code>,</code>
+            {t('Separator')}: <code>,</code>
             <br />
-            Quote character: <code>"</code>
+            {t('Quote character')}: <code>"</code>
             <br />
-            Key column: <code>cidr</code>
+            {t('Key column')}: <code>cidr</code>
             <br />
-            Value column: <code>subnet</code>
+            {t('Value column')}: <code>subnet</code>
             <br />
-            CIDR lookup: <code>true</code>
+            {t('CIDR lookup')}: <code>true</code>
           </p>
 
-          <h5 style={{ marginBottom: 10 }}>CSV File</h5>
+          <h5 style={{ marginBottom: 10 }}>{t('CSV File')}</h5>
           <pre>{csvFile3}</pre>
 
           <p>
@@ -149,23 +151,26 @@ const CSVFileAdapterDocumentation = () => {
 
   return (
     <div>
-      <p>The CSV data adapter can read key value pairs from a CSV file.</p>
-      <p>Please make sure your CSV file is formatted according to your configuration settings.</p>
+      <p>{t('The CSV data adapter can read key value pairs from a CSV file.')}</p>
+      <p>{t('Please make sure your CSV file is formatted according to your configuration settings.')}</p>
 
-      <h4>CSV file requirements</h4>
-      <p>The first line in the CSV file needs to be a list of field/column names</p>
+      <h4>{t('CSV file requirements')}</h4>
+      <p>{t('The first line in the CSV file needs to be a list of field/column names')}</p>
       <p>
         The file uses <strong>utf-8</strong> encoding
       </p>
       <p>
-        The file is readable by <strong>every</strong> {productName} server node
+        {t('The file is readable by {emphasis} {product} server node', {
+          emphasis: <strong>{t('every')}</strong>,
+          product: productName,
+        })}
       </p>
 
       <hr />
 
       <Accordion id="csv-file-adapter-documentation" defaultActiveKey="example_1">
         {accordionItems.map(({ value, label, content }) => (
-          <AccordionItem key={value} id={value} name={label}>
+          <AccordionItem key={value} id={value} name={t(label)}>
             {content}
           </AccordionItem>
         ))}

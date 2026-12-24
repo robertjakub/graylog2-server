@@ -27,12 +27,14 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { useDeleteCache } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { CacheEntity } from 'components/lookup-tables/types';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import useTranslation from 'i18n/useTranslation';
 
 type ActionsProps = {
   cache: CacheEntity;
 };
 
 function Actions({ cache }: ActionsProps) {
+  const { t } = useTranslation();
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
   const sendTelemetry = useSendTelemetry('lut_cache');
   const { deleteCache, deletingCache } = useDeleteCache();
@@ -58,20 +60,20 @@ function Actions({ cache }: ActionsProps) {
   return (
     <>
       <MoreActionsMenu id={cache.id} size="lg" pullRight title={`More Actions for ${cache.name}`}>
-        <MenuItem onSelect={handleEdit}>Edit</MenuItem>
+        <MenuItem onSelect={handleEdit}>{t('Edit')}</MenuItem>
         <MenuItem divider />
-        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>Delete</DeleteMenuItem>
+        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>{t('Delete')}</DeleteMenuItem>
       </MoreActionsMenu>
       {showDeleteModal && (
         <BootstrapModalConfirm
           showModal
-          title="Delete Cache"
+          title={t('Delete Cache')}
           onCancel={() => setShowDeleteModal(false)}
           onConfirm={handleDelete}
           cancelButtonDisabled={deletingCache}
           confirmButtonDisabled={deletingCache}
-          confirmButtonText="Delete">
-          <p>Are you sure you want to delete the cache &quot;{cache.title}&quot;?</p>
+          confirmButtonText={t('Delete')}>
+          <p>{t('Are you sure you want to delete the cache "{title}"?', { title: cache.title })}</p>
         </BootstrapModalConfirm>
       )}
     </>

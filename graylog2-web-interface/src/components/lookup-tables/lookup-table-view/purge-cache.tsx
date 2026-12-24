@@ -21,6 +21,7 @@ import { Button, Input } from 'components/bootstrap';
 import { Col, Row } from 'components/lookup-tables/layout-componets';
 import type { LookupTable } from 'logic/lookup-tables/types';
 import { usePurgeAllLookupTableKey, usePurgeLookupTableKey } from 'components/lookup-tables/hooks/useLookupTablesAPI';
+import useTranslation from 'i18n/useTranslation';
 
 import { Description } from './lookup-table-show';
 
@@ -31,6 +32,7 @@ type Props = {
 };
 
 function PurgeCache({ table }: Props) {
+  const { t } = useTranslation();
   const [purgeKey, setPurgeKey] = useState<{ value: string; valid: boolean }>(INIT_INPUT);
   const { purgeLookupTableKey } = usePurgeLookupTableKey();
   const { purgeAllLookupTableKey } = usePurgeAllLookupTableKey();
@@ -60,9 +62,9 @@ function PurgeCache({ table }: Props) {
   return (
     <Col $gap="sm">
       <Col $gap="xs">
-        <h2>Purge Cache</h2>
+        <h2>{t('Purge Cache')}</h2>
         <Description>
-          You can purge the complete cache for this lookup table or only the cache entry for a single key.
+          {t('You can purge the complete cache for this lookup table or only the cache entry for a single key.')}
         </Description>
       </Col>
       <form onSubmit={handlePurgeKey} style={{ width: '100%' }}>
@@ -71,20 +73,20 @@ function PurgeCache({ table }: Props) {
             type="text"
             id="purge-key"
             name="purgekey"
-            placeholder="Insert key which should be purged"
-            label="Key"
+            placeholder={t('Insert key which should be purged')}
+            label={t('Key')}
             data-testid="purgekey"
             onChange={onChange}
-            help="Key to purge from cache"
+            help={t('Key to purge from cache')}
             required
             value={purgeKey.value}
           />
           <Row $justify="flex-end">
             <Button type="submit" disabled={!purgeKey.valid}>
-              Purge key
+              {t('Purge key')}
             </Button>
             <Button type="button" bsStyle="primary" onClick={hadlePurgeAll}>
-              Purge all
+              {t('Purge all')}
             </Button>
           </Row>
         </fieldset>

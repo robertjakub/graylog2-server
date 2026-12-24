@@ -19,14 +19,16 @@ import { useParams } from 'react-router-dom';
 
 import { Spinner } from 'components/common';
 import { useFetchDataAdapter } from 'components/lookup-tables/hooks/useLookupTablesAPI';
+import useTranslation from 'i18n/useTranslation';
 
 import AdapterShow from './adapter-show';
 
 function AdapterView() {
+  const { t } = useTranslation();
   const { adapterIdOrName } = useParams<{ adapterIdOrName: string }>();
   const { dataAdapter, loadingDataAdapter } = useFetchDataAdapter(adapterIdOrName);
 
-  if (loadingDataAdapter) return <Spinner text="Loading data adapter details" />;
+  if (loadingDataAdapter) return <Spinner text={t('Loading data adapter details')} />;
 
   return <AdapterShow dataAdapter={dataAdapter} />;
 }

@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { TimeUnit } from 'components/common';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import { translate } from 'i18n/translate';
 
 import { SummaryContainer, SummaryRow, Title, Value } from './SummaryComponents.styled';
 
@@ -28,23 +29,23 @@ type Props = {
 const CaffeineCacheSummary = ({ cache }: Props) => (
   <SummaryContainer>
     <SummaryRow>
-      <Title>Maximum entries:</Title>
+      <Title>{translate('Maximum entries:')}</Title>
       <Value style={{ borderBottom: '1px solid #eee' }}>{cache.config.max_size}</Value>
     </SummaryRow>
     <SummaryRow>
-      <Title>Expire after access:</Title>
+      <Title>{translate('Expire after access:')}</Title>
       <Value style={{ borderBottom: '1px solid #eee' }}>
         <TimeUnit value={cache.config.expire_after_access} unit={cache.config.expire_after_access_unit} />
       </Value>
     </SummaryRow>
     <SummaryRow>
-      <Title>Expire after write:</Title>
+      <Title>{translate('Expire after write:')}</Title>
       <Value>
         <TimeUnit value={cache.config.expire_after_write} unit={cache.config.expire_after_write_unit} />
       </Value>
     </SummaryRow>
     <SummaryRow>
-      <Title>TTL for empty results:</Title>
+      <Title>{translate('TTL for empty results:')}</Title>
       <Value>
         <TimeUnit value={cache.config.ttl_empty || 0} unit={cache.config.ttl_empty_unit || 'SECONDS'} />
       </Value>

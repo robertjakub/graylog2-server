@@ -16,6 +16,8 @@
  */
 import * as React from 'react';
 
-const NullCacheSummary = () => <p>This cache has no configuration.</p>;
+import { translate } from 'i18n/translate';
+
+const NullCacheSummary = () => <p>{translate('This cache has no configuration.')}</p>;
 
 export default NullCacheSummary;

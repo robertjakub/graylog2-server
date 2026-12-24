@@ -22,6 +22,7 @@ import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import { Input, Button } from 'components/bootstrap';
 import { Select } from 'components/common';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledSelect = styled(Select)`
   flex: 1 1 auto;
@@ -40,6 +41,7 @@ type Props = {
 };
 
 function CachePicker({ onCreateClick, caches = [] }: Props) {
+  const { t } = useTranslation();
   const [, { value, touched, error }, { setTouched, setValue }] = useField('cache_id');
   const sortedCaches = caches
     .map((inCache: LookupTableCache) => ({ value: inCache.id, label: `${inCache.title} (${inCache.name})` }))
@@ -51,7 +53,7 @@ function CachePicker({ onCreateClick, caches = [] }: Props) {
     <fieldset>
       <Input
         id="cache-select"
-        label="Cache"
+        label={t('Cache')}
         required
         bsStyle={errorMessage ? 'error' : undefined}
         labelClassName="d-block mb-1"
@@ -59,15 +61,15 @@ function CachePicker({ onCreateClick, caches = [] }: Props) {
         formGroupClassName="mb-3">
         <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
           <StyledSelect
-            placeholder="Select a cache"
+            placeholder={t('Select a cache')}
             clearable={false}
             options={sortedCaches}
             onBlur={() => setTouched(true)}
             onChange={(v) => setValue(v)}
             value={value}
           />
-          <StyledButton type="button" aria-label="Create Cache" onClick={onCreateClick}>
-            Create Cache
+          <StyledButton type="button" aria-label={t('Create Cache')} onClick={onCreateClick}>
+            {t('Create Cache')}
           </StyledButton>
         </div>
         <div className={`mb-1 ${errorMessage ? 'text-danger' : 'text-muted'}`}>

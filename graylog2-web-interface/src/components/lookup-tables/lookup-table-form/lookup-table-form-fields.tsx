@@ -23,6 +23,7 @@ import useScopePermissions from 'hooks/useScopePermissions';
 import { Input } from 'components/bootstrap';
 import { FormikFormGroup, JSONValueInput } from 'components/common';
 import type { LookupTable } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import useDefaultValueValidation from './use-default-value-validation';
 
@@ -42,6 +43,7 @@ const StyledDefaultValueSection = styled.div(
 );
 
 function LookupTableFormFields() {
+  const { t } = useTranslation();
   const { setValues, values, touched, errors } = useFormikContext<LookupTable>();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(values);
   const { defaultValueErrors, validateDefaultValues, clearDefaultValueError } = useDefaultValueValidation();
@@ -64,7 +66,7 @@ function LookupTableFormFields() {
       <FormikFormGroup
         type="text"
         name="title"
-        label="Title *"
+        label={t('Title *')}
         help={touched.title && errors.title ? undefined : 'A short title for this lookup table.'}
         labelClassName="d-block mb-1"
         wrapperClassName="d-block"
@@ -75,8 +77,8 @@ function LookupTableFormFields() {
       <FormikFormGroup
         type="text"
         name="description"
-        label="Description"
-        help="Description of the lookup table."
+        label={t('Description')}
+        help={t('Description of the lookup table.')}
         labelClassName="d-block mb-1"
         wrapperClassName="d-block"
         formGroupClassName="mb-3"
@@ -86,7 +88,7 @@ function LookupTableFormFields() {
       <FormikFormGroup
         type="text"
         name="name"
-        label="Name *"
+        label={t('Name *')}
         help={
           touched.name && errors.name
             ? undefined
@@ -103,8 +105,8 @@ function LookupTableFormFields() {
           id="enable_single_value"
           name="enable_single_value"
           type="checkbox"
-          label="Enable single default value"
-          help="Enable if the lookup table should provide a default for the single value."
+          label={t('Enable single default value')}
+          help={t('Enable if the lookup table should provide a default for the single value.')}
           labelClassName="d-block mb-1"
           wrapperClassName="d-block"
           formGroupClassName="mb-3"
@@ -121,7 +123,7 @@ function LookupTableFormFields() {
         />
         {singleValueEnabled && (
           <StyledJSONValueInput
-            label="Default single value *"
+            label={t('Default single value *')}
             help={
               defaultValueErrors.default_single_value ||
               'The single value that is being used as lookup result if the data adapter or cache does not find a value.'
@@ -149,8 +151,8 @@ function LookupTableFormFields() {
           id="enable_multi_value"
           name="enable_multi_value"
           type="checkbox"
-          label="Enable multi default value"
-          help="Enable if the lookup table should provide a default for the multi value."
+          label={t('Enable multi default value')}
+          help={t('Enable if the lookup table should provide a default for the multi value.')}
           labelClassName="d-block mb-1"
           wrapperClassName="d-block"
           formGroupClassName="mb-3"
@@ -167,7 +169,7 @@ function LookupTableFormFields() {
         />
         {multiValueEnabled && (
           <StyledJSONValueInput
-            label="Default multi value *"
+            label={t('Default multi value *')}
             help={
               defaultValueErrors.default_multi_value ||
               'The multi value that is being used as lookup result if the data adapter or cache does not find a value.'

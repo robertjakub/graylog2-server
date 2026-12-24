@@ -23,6 +23,7 @@ import { Select } from 'components/common';
 import { Input } from 'components/bootstrap';
 import { useFetchCacheTypes } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   cacheConfigType: string;
@@ -30,6 +31,7 @@ type Props = {
 };
 
 function CacheTypeSelect({ cacheConfigType, onCacheChange }: Props) {
+  const { t } = useTranslation();
   const { types, fetchingCacheTypes } = useFetchCacheTypes();
   const plugins = usePluginEntities('lookupTableCaches');
   const cachePlugins = Object.fromEntries(plugins.map((p) => [p.type, p]));
@@ -78,9 +80,9 @@ function CacheTypeSelect({ cacheConfigType, onCacheChange }: Props) {
   );
 
   return (
-    <Input id="cache-type-select" label="Cache Type" required help="The type of cache to configure.">
+    <Input id="cache-type-select" label={t('Cache Type')} required help={t('The type of cache to configure.')}>
       <Select
-        placeholder="Select Cache Type"
+        placeholder={t('Select Cache Type')}
         clearable={false}
         options={sortedCaches}
         onChange={handleTypeSelect}

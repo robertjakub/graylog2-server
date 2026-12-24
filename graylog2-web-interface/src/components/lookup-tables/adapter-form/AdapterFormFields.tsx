@@ -21,10 +21,12 @@ import { useFormikContext } from 'formik';
 import { FormikFormGroup, TimeUnitInput } from 'components/common';
 import { useValidateDataAdapter } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
 
 import AdapterConfigFormFields from './AdapterConfigFormFields';
 
 function AdapterFormFields() {
+  const { t } = useTranslation();
   const { errors, values, touched, setFieldValue, setValues, setErrors } = useFormikContext<LookupTableAdapter>();
   const { validateDataAdapter } = useValidateDataAdapter();
   const configRef = useRef(null);
@@ -77,8 +79,8 @@ function AdapterFormFields() {
       <FormikFormGroup
         type="text"
         name="description"
-        label="Description"
-        help="Data adapter description."
+        label={t('Description')}
+        help={t('Data adapter description.')}
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9"
       />
@@ -98,7 +100,7 @@ function AdapterFormFields() {
         wrapperClassName="col-sm-9"
       />
       <TimeUnitInput
-        label="Custom Error TTL"
+        label={t('Custom Error TTL')}
         help="Define a custom TTL for caching erroneous results. Otherwise the default of 5 seconds is used"
         update={updateCustomErrorTTL}
         value={values.custom_error_ttl}

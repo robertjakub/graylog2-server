@@ -31,6 +31,8 @@ import { useFetchCache, useFetchDataAdapter } from 'components/lookup-tables/hoo
 import Cache from 'components/lookup-tables/Cache';
 import DataAdapter from 'components/lookup-tables/DataAdapter';
 import type { LookupTable, LookupTableCache, LookupTableAdapter } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import useDefaultValueValidation from './use-default-value-validation';
 import type { DefaultValueErrors as DefaultValueErrorsType } from './use-default-value-validation';
@@ -65,37 +67,40 @@ const MuttedText = styled.span`
 `;
 
 function DefaultValueErrors({ errors }: { errors: DefaultValueErrorsType }) {
+  const { t } = useTranslation();
   const invalidDefaults = [
-    ['Default single value', errors.default_single_value],
-    ['Default multi value', errors.default_multi_value],
+    [t('Default single value'), errors.default_single_value],
+    [t('Default multi value'), errors.default_multi_value],
   ].filter(([, error]) => !!error);
 
   if (invalidDefaults.length === 0) return null;
 
   return (
-    <Alert style={{ width: '100%' }} bsStyle="danger" title="Invalid default values">
+    <Alert style={{ width: '100%' }} bsStyle="danger" title={t('Invalid default values')}>
       {invalidDefaults.map(([label, error]) => (
         <div key={label}>
           {label}: {error}
         </div>
       ))}
-      <div>Fix them on the Lookup Table step.</div>
+      <div>{t('Fix them on the Lookup Table step.')}</div>
     </Alert>
   );
 }
 
 function TableSummary({ table, errors }: { table: LookupTable; errors: DefaultValueErrorsType }) {
+  const { t } = useTranslation();
+
   return (
     <Col $gap="lg">
       <Col $gap="sm">
-        <h2>Lookup Table Details</h2>
+        <h2>{t('Lookup Table Details')}</h2>
         <Row>
-          <MuttedText>Title:</MuttedText>
-          <span>{table.title || <DangerText>No title set (required)</DangerText>}</span>
+          <MuttedText>{t('Title:')}</MuttedText>
+          <span>{table.title || <DangerText>{t('No title set (required)')}</DangerText>}</span>
         </Row>
         <Row>
-          <MuttedText>Name:</MuttedText>
-          <span>{table.name || <DangerText>No name set (required)</DangerText>}</span>
+          <MuttedText>{t('Name:')}</MuttedText>
+          <span>{table.name || <DangerText>{t('No name set (required)')}</DangerText>}</span>
         </Row>
       </Col>
       <LookupTableDetails table={table} />
@@ -114,7 +119,7 @@ function CacheSummary({ cache }: { cache: LookupTableCache }) {
   if (!cache)
     return (
       <Alert style={{ width: '100%' }} bsStyle="danger">
-        No cache selected.
+        {translate('No cache selected.')}
       </Alert>
     );
 
@@ -125,7 +130,7 @@ function AdapterSummary({ adapter }: { adapter: LookupTableAdapter }) {
   if (!adapter)
     return (
       <Alert style={{ width: '100%' }} bsStyle="danger">
-        No data adapter selected.
+        {translate('No data adapter selected.')}
       </Alert>
     );
 
@@ -133,6 +138,7 @@ function AdapterSummary({ adapter }: { adapter: LookupTableAdapter }) {
 }
 
 function SummaryStep() {
+  const { t } = useTranslation();
   const { values, initialValues } = useFormikContext<LookupTable>();
   const { defaultValueErrors, validateDefaultValues } = useDefaultValueValidation();
   const { cache, loadingCache } = useFetchCache(values.cache_id);
@@ -155,18 +161,18 @@ function SummaryStep() {
         <TableSummary table={values} errors={defaultValueErrors} />
         <Col $gap="lg">
           {loadingCache ? (
-            <Spinner text="Loading cache..." />
+            <Spinner text={t('Loading cache...')} />
           ) : (
             <Col $gap="sm">
-              <h2>Cache Details</h2>
+              <h2>{t('Cache Details')}</h2>
               <CacheSummary cache={cache} />
             </Col>
           )}
           {loadingDataAdapter ? (
-            <Spinner text="Loading data adapter..." />
+            <Spinner text={t('Loading data adapter...')} />
           ) : (
             <Col $gap="sm">
-              <h2>Data Adapter Details</h2>
+              <h2>{t('Data Adapter Details')}</h2>
               <AdapterSummary adapter={dataAdapter} />
             </Col>
           )}

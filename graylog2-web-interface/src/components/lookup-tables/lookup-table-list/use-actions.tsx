@@ -27,12 +27,14 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { useDeleteLookupTable } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTableEntity } from 'components/lookup-tables/types';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import useTranslation from 'i18n/useTranslation';
 
 type ActionsProps = {
   lut: LookupTableEntity;
 };
 
 function Actions({ lut }: ActionsProps) {
+  const { t } = useTranslation();
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
   const sendTelemetry = useSendTelemetry('lut');
   const { deleteLookupTable, deletingLookupTable } = useDeleteLookupTable();
@@ -58,20 +60,20 @@ function Actions({ lut }: ActionsProps) {
   return (
     <>
       <MoreActionsMenu id={lut.id} size="lg" pullRight title={`More Actions for ${lut.name}`}>
-        <MenuItem onSelect={handleEdit}>Edit</MenuItem>
+        <MenuItem onSelect={handleEdit}>{t('Edit')}</MenuItem>
         <MenuItem divider />
-        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>Delete</DeleteMenuItem>
+        <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>{t('Delete')}</DeleteMenuItem>
       </MoreActionsMenu>
       {showDeleteModal && (
         <BootstrapModalConfirm
           showModal
-          title="Delete Lookup Table"
+          title={t('Delete Lookup Table')}
           onCancel={() => setShowDeleteModal(false)}
           onConfirm={handleDelete}
           cancelButtonDisabled={deletingLookupTable}
           confirmButtonDisabled={deletingLookupTable}
-          confirmButtonText="Delete">
-          <p>Are you sure you want to delete lookup table &quot;{lut.title}&quot;?</p>
+          confirmButtonText={t('Delete')}>
+          <p>{t('Are you sure you want to delete lookup table "{title}"?', { title: lut.title })}</p>
         </BootstrapModalConfirm>
       )}
     </>

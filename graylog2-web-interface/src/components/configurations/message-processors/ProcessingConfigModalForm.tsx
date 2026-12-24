@@ -29,6 +29,7 @@ import type { FormConfig, Processor } from 'components/configurations/message-pr
 import MessageProcessorStatusFormGroup from 'components/configurations/message-processors/MessageProcessorStatusFormGroup';
 import useProductName from 'brand-customization/useProductName';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   closeModal: () => void;
@@ -52,6 +53,7 @@ const notifySavedParts = (processorsSaved: boolean, timestampSaved: boolean) => 
 };
 
 const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
+  const { t } = useTranslation();
   const { updateMessageProcessorsConfig } = useUpdateMessageProcessorsConfig();
   const { mutateAsync: updateTimestampConfig } = useUpdateClusterConfig(
     ConfigurationType.GLOBAL_PROCESSING_RULE_CONFIG,
@@ -118,12 +120,12 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
         {({ isSubmitting, values, setFieldValue, isValid }) => (
           <Form>
             <Modal.Header>
-              <Modal.Title>Update Message Processors Configuration</Modal.Title>
+              <Modal.Title>{t('Update Message Processors Configuration')}</Modal.Title>
             </Modal.Header>
 
             <Modal.Body>
               <>
-                <h2>Global Processing Rules Configuration</h2>
+                <h2>{t('Global Processing Rules Configuration')}</h2>
                 <FormikInput
                   type="checkbox"
                   name="enableFutureTimestampNormalization"
@@ -132,14 +134,14 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
                   onChange={(event) =>
                     handleEnableFutureTimestampNormalisation(Boolean(getValueFromInput(event.target)), setFieldValue)
                   }
-                  label={<LabelSpan>Future Timestamp Normalization</LabelSpan>}
+                  label={<LabelSpan>{t('Future Timestamp Normalization')}</LabelSpan>}
                 />
                 <FormikInput
                   type="text"
                   name="grace_period"
                   id="grace_period"
                   placeholder="P2D"
-                  label="Grace Period"
+                  label={t('Grace Period')}
                   disabled={!values?.enableFutureTimestampNormalization}
                   help={`If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the ${productName} system time than the Grace Period interval will be normalised.`}
                   addonAfter={
@@ -149,21 +151,21 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
                   validate={validateGracePeriodField(values.enableFutureTimestampNormalization)}
                   required
                 />
-                <h2>Message Processors Configuration</h2>
-                <h3>Order</h3>
-                <p>Use drag and drop to change the execution order of the message processors.</p>
+                <h2>{t('Message Processors Configuration')}</h2>
+                <h3>{t('Order')}</h3>
+                <p>{t('Use drag and drop to change the execution order of the message processors.')}</p>
                 <SortableList
                   items={sortableItems(values)}
                   onMoveItem={(newSorting) => updateSorting(newSorting, setFieldValue)}
                   displayOverlayInPortal
                 />
-                <h3>Status</h3>
-                <p>Change the checkboxes to change the status of a message processor.</p>
+                <h3>{t('Status')}</h3>
+                <p>{t('Change the checkboxes to change the status of a message processor.')}</p>
                 <Table bordered condensed className="top-margin">
                   <thead>
                     <tr>
-                      <th>Processor</th>
-                      <th>Enabled</th>
+                      <th>{t('Processor')}</th>
+                      <th>{t('Enabled')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -171,8 +173,8 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
                   </tbody>
                 </Table>
                 {hasNoActiveProcessor(values) && (
-                  <Alert bsStyle="danger" title="Error">
-                    No active message processor!
+                  <Alert bsStyle="danger" title={t('Error')}>
+                    {t('No active message processor!')}
                   </Alert>
                 )}
               </>
@@ -183,8 +185,8 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
                 isSubmitting={isSubmitting}
                 disabledSubmit={!isValid || hasNoActiveProcessor(values)}
                 isAsyncSubmit
-                submitLoadingText="Update configuration"
-                submitButtonText="Update configuration"
+                submitLoadingText={t('Update configuration')}
+                submitButtonText={t('Update configuration')}
               />
             </Modal.Footer>
           </Form>

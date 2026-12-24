@@ -30,6 +30,7 @@ import { SectionNav, SectionNavItem } from 'components/configurations/SectionNav
 import type { SystemConfiguration } from 'views/types';
 import useClusterConfig, { useUpdateClusterConfig } from 'hooks/useClusterConfig';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 type PluginSectionLinkProps = {
   configType: string;
@@ -71,8 +72,8 @@ const PluginConfigSection = ({
   // Plugins loading their own data stay usable, but saving defaults over a config which failed to load is refused.
   const refuseUpdate = () => {
     UserNotification.error(
-      'The configuration could not be loaded, so it was not saved to avoid overwriting it.',
-      `Could not update configuration: ${configType}`,
+      translate('The configuration could not be loaded, so it was not saved to avoid overwriting it.'),
+      translate('Could not update configuration: {configType}', { configType }),
     );
 
     return Promise.reject(error);
@@ -80,7 +81,7 @@ const PluginConfigSection = ({
 
   return (
     <>
-      {error && <FetchErrorAlert message="Could not load configuration" error={error} />}
+      {error && <FetchErrorAlert message={translate('Could not load configuration')} error={error} />}
       <SystemConfigComponent
         config={data ?? undefined}
         updateConfig={error && data === undefined ? refuseUpdate : updateConfig}

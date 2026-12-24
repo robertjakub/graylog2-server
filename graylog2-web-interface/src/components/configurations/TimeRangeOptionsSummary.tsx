@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import { translate } from 'i18n/translate';
+
 type Props = { options: { [key: string]: string } };
 
 const TimeRangeOptionsSummary = ({ options }: Props) => {
@@ -25,7 +27,8 @@ const TimeRangeOptionsSummary = ({ options }: Props) => {
     timerangeOptionsSummary = Object.keys(options).map((key) => (
       <span key={`timerange-options-summary-${key}`}>
         <dt>{key}</dt>
-        <dd>{options[key]}</dd>
+        {/* Server-provided label; translate() falls back for custom values. */}
+        <dd>{translate(options[key])}</dd>
       </span>
     ));
   }

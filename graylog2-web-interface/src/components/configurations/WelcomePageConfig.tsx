@@ -29,6 +29,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { WelcomePageConfigType } from 'components/common/types';
 import { DEFAULT_WELCOME_PAGE_CONFIG } from 'logic/welcome/welcomePageConfig';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
   ({ theme }) => css`
@@ -53,6 +54,7 @@ const configType = ConfigurationType.WELCOME_PAGE_CONFIG;
 type FormValues = { metrics_enabled: boolean };
 
 const WelcomePageConfig = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { data, error, isLoading } = useClusterConfig(configType);
   const { mutateAsync: updateConfig } = useUpdateClusterConfig(configType);
@@ -79,20 +81,20 @@ const WelcomePageConfig = () => {
 
   return (
     <div>
-      <h2>Welcome Page</h2>
+      <h2>{t('Welcome Page')}</h2>
       <p>
-        The welcome page can show widgets with message, alert, and event counts, plus a top sources chart. On large or
-        busy clusters, these queries add extra load every time a user opens the welcome page. Disable them below if you
-        want to avoid that load. The widgets will be hidden and their queries will not run.
+        {t(
+          'The welcome page can show widgets with message, alert, and event counts, plus a top sources chart. On large or busy clusters, these queries add extra load every time a user opens the welcome page. Disable them below if you want to avoid that load. The widgets will be hidden and their queries will not run.',
+        )}
       </p>
 
-      {loadError && <FetchErrorAlert message="Could not load the Welcome page configuration" error={loadError} />}
+      {loadError && <FetchErrorAlert message={t('Could not load the Welcome page configuration')} error={loadError} />}
       {!loadError && !viewConfig && <Spinner />}
       {viewConfig && (
         <>
           <StyledDefList>
-            <dt>Welcome page metrics:</dt>
-            <dd>{viewConfig.disable_metrics ? 'Disabled' : 'Enabled'}</dd>
+            <dt>{t('Welcome page metrics:')}</dt>
+            <dd>{viewConfig.disable_metrics ? t('Disabled') : t('Enabled')}</dd>
           </StyledDefList>
 
           <IfPermitted permissions="clusterconfigentry:edit">
@@ -104,7 +106,7 @@ const WelcomePageConfig = () => {
                 onClick={() => {
                   setShowModal(true);
                 }}>
-                Edit configuration
+                {t('Edit configuration')}
               </Button>
             </p>
           </IfPermitted>
@@ -114,7 +116,7 @@ const WelcomePageConfig = () => {
               {({ isSubmitting }) => (
                 <Form>
                   <Modal.Header>
-                    <Modal.Title>Update Welcome Page Configuration</Modal.Title>
+                    <Modal.Title>{t('Update Welcome Page Configuration')}</Modal.Title>
                   </Modal.Header>
 
                   <Modal.Body>
@@ -124,7 +126,7 @@ const WelcomePageConfig = () => {
                           type="checkbox"
                           name="metrics_enabled"
                           id="metrics_enabled"
-                          label={<LabelSpan>Enable welcome page metrics</LabelSpan>}
+                          label={<LabelSpan>{t('Enable welcome page metrics')}</LabelSpan>}
                           help="If disabled, the message, alert, and event count widgets and the top sources chart will be hidden from the welcome page, and their underlying queries will not run. Turn this off on large or busy clusters to reduce query load."
                         />
                       </Col>
@@ -136,8 +138,8 @@ const WelcomePageConfig = () => {
                       onCancel={resetConfig}
                       isSubmitting={isSubmitting}
                       isAsyncSubmit
-                      submitLoadingText="Update configuration"
-                      submitButtonText="Update configuration"
+                      submitLoadingText={t('Update configuration')}
+                      submitButtonText={t('Update configuration')}
                     />
                   </Modal.Footer>
                 </Form>

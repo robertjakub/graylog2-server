@@ -25,6 +25,7 @@ import Spinner from 'components/common/Spinner';
 import 'moment-duration-format';
 import { DocumentationLink } from 'components/support';
 import DocsHelper from 'util/DocsHelper';
+import useTranslation from 'i18n/useTranslation';
 
 export type McpConfigType = {
   enable_remote_access: boolean;
@@ -33,6 +34,7 @@ export type McpConfigType = {
 };
 
 const McpConfig = () => {
+  const { t } = useTranslation();
   const [showConfigModal, setShowConfigModal] = useState<boolean>(false);
   const [modalConfig, setModalConfig] = useState<McpConfigType | undefined>(undefined);
   const { data: viewConfig, error, isLoading } = useClusterConfig(ConfigurationType.MCP_CONFIG);
@@ -64,7 +66,7 @@ const McpConfig = () => {
   };
 
   if (!viewConfig && error && !isLoading) {
-    return <FetchErrorAlert message="Could not load the MCP configuration" error={error} />;
+    return <FetchErrorAlert message={t('Could not load the MCP configuration')} error={error} />;
   }
 
   if (!viewConfig) {
@@ -73,29 +75,39 @@ const McpConfig = () => {
 
   return (
     <div>
-      <h2>MCP Server Configuration</h2>
+      <h2>{t('MCP Server Configuration')}</h2>
       <br />
-      <p>Activate MCP (Model Context Protocol) to enable LLM-powered communication and automation with your cluster.</p>
       <p>
-        See the{' '}
-        <DocumentationLink text="MCP connection documentation" page={DocsHelper.PAGES.MCP_SERVER} displayIcon={false} />{' '}
-        for client setup instructions.
+        {t(
+          'Activate MCP (Model Context Protocol) to enable LLM-powered communication and automation with your cluster.',
+        )}
+      </p>
+      <p>
+        {t('See the {link} for client setup instructions.', {
+          link: (
+            <DocumentationLink
+              text={t('MCP connection documentation')}
+              page={DocsHelper.PAGES.MCP_SERVER}
+              displayIcon={false}
+            />
+          ),
+        })}
       </p>
       <hr />
       <dl className="deflist">
-        <dt>Remote MCP access</dt>
-        <dd>{viewConfig.enable_remote_access ? 'Enabled' : 'Disabled'}</dd>
+        <dt>{t('Remote MCP access')}</dt>
+        <dd>{viewConfig.enable_remote_access ? t('Enabled') : t('Disabled')}</dd>
         <br />
-        <dt>Output schema</dt>
-        <dd>{viewConfig.enable_output_schema ? 'Enabled' : 'Disabled'}</dd>
+        <dt>{t('Output schema')}</dt>
+        <dd>{viewConfig.enable_output_schema ? t('Enabled') : t('Disabled')}</dd>
         <br />
-        <dt>Input validation</dt>
-        <dd>{viewConfig.enable_input_validation ? 'Enabled' : 'Disabled'}</dd>
+        <dt>{t('Input validation')}</dt>
+        <dd>{viewConfig.enable_input_validation ? t('Enabled') : t('Disabled')}</dd>
       </dl>
 
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
 
@@ -103,15 +115,15 @@ const McpConfig = () => {
         <BootstrapModalForm
           show
           bsSize="large"
-          title="Update MCP Server Configuration"
+          title={t('Update MCP Server Configuration')}
           onSubmitForm={onModalSave}
           onCancel={onModalCancel}
-          submitButtonText="Update configuration">
+          submitButtonText={t('Update configuration')}>
           <fieldset>
             <Input
               id="enable-remote-access-checkbox"
               type="checkbox"
-              label="Enable remote MCP access"
+              label={t('Enable remote MCP access')}
               name="enabled"
               checked={modalConfig.enable_remote_access}
               onChange={onModalClickEnableRemoteAccess}
@@ -120,7 +132,7 @@ const McpConfig = () => {
               id="enable-output-schema-checkbox"
               disabled={!modalConfig.enable_remote_access}
               type="checkbox"
-              label="Enable Output Schema generation"
+              label={t('Enable Output Schema generation')}
               name="output-schema-enabled"
               checked={modalConfig.enable_output_schema}
               onChange={onModalClickEnableOutputSchema}
@@ -129,7 +141,7 @@ const McpConfig = () => {
               id="enable-input-validation-checkbox"
               disabled={!modalConfig.enable_remote_access}
               type="checkbox"
-              label="Enable Tool Input Validation"
+              label={t('Enable Tool Input Validation')}
               name="input-validation-enabled"
               checked={modalConfig.enable_input_validation}
               onChange={onModalClickEnableInputValidation}

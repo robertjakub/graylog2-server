@@ -21,6 +21,7 @@ import assertUnreachable from 'logic/assertUnreachable';
 import type { TimeRangePreset } from 'components/configurations/TimeRangePresetForm';
 import type { KeywordTimeRange, TimeRange } from 'views/logic/queries/Query';
 import { range } from 'views/components/time-range-picker/TimeRangeDisplay';
+import { translate } from 'i18n/translate';
 
 type Props = { options: Array<TimeRangePreset> };
 
@@ -61,7 +62,8 @@ const TimeRangePresetOptionSummary = ({ options }: Props) => (
     {options.map(({ timerange, id, description }) => (
       <span key={`timerange-options-summary-${id}`}>
         <dt>{getTimeRangeValueSummary(timerange)}</dt>
-        <dd>{description}</dd>
+        {/* Server-provided preset label; translate() falls back for custom values. */}
+        <dd>{translate(description)}</dd>
       </span>
     ))}
   </StyledDL>

@@ -24,10 +24,12 @@ import { Button, Table } from 'components/bootstrap';
 import { FetchErrorAlert, IfPermitted, Spinner } from 'components/common';
 import type { FormConfig, Processor, ProcessorConfig } from 'components/configurations/message-processors/Types';
 import GlobalProcessingView from 'components/configurations/message-processors/GlobalProcessingView';
+import useTranslation from 'i18n/useTranslation';
 
 import ProcessingConfigModalForm from './message-processors/ProcessingConfigModalForm';
 
 const MessageProcessorsConfig = () => {
+  const { t } = useTranslation();
   const [showConfigModal, setShowConfigModal] = useState<boolean>(false);
   const {
     data: processorConfig,
@@ -70,7 +72,7 @@ const MessageProcessorsConfig = () => {
     });
 
   if (loadError) {
-    return <FetchErrorAlert message="Could not load the Message Processors configuration" error={loadError} />;
+    return <FetchErrorAlert message={t('Could not load the Message Processors configuration')} error={loadError} />;
   }
 
   if (!viewConfig) {
@@ -80,15 +82,15 @@ const MessageProcessorsConfig = () => {
   return (
     <div>
       <GlobalProcessingView gracePeriod={viewConfig.grace_period} />
-      <h2>Message Processors Configuration</h2>
-      <p>The following message processors are executed in order. Disabled processors will be skipped.</p>
+      <h2>{t('Message Processors Configuration')}</h2>
+      <p>{t('The following message processors are executed in order. Disabled processors will be skipped.')}</p>
 
       <Table bordered condensed className="top-margin">
         <thead>
           <tr>
             <th>#</th>
-            <th>Processor</th>
-            <th>Status</th>
+            <th>{t('Processor')}</th>
+            <th>{t('Status')}</th>
           </tr>
         </thead>
         <tbody>{summary()}</tbody>
@@ -96,7 +98,7 @@ const MessageProcessorsConfig = () => {
 
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
       {showConfigModal && <ProcessingConfigModalForm closeModal={closeModal} formConfig={viewConfig} />}

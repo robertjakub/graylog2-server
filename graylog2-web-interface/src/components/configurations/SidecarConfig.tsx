@@ -25,6 +25,7 @@ import Spinner from 'components/common/Spinner';
 import * as ISODurationUtils from 'util/ISODurationUtils';
 import { getValueFromInput } from 'util/FormsUtils';
 import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 export type SidecarConfigType = {
   sidecar_expiration_threshold: string;
@@ -43,6 +44,7 @@ const DEFAULT_CONFIG: SidecarConfigType = {
 };
 
 const SidecarConfig = () => {
+  const { t } = useTranslation();
   const [showConfigModal, setShowConfigModal] = useState(false);
   const { data, error, isLoading } = useClusterConfig(ConfigurationType.SIDECAR_CONFIG);
   const { mutate: updateConfig } = useUpdateClusterConfig(ConfigurationType.SIDECAR_CONFIG);
@@ -87,46 +89,46 @@ const SidecarConfig = () => {
   }
 
   if (error && data === undefined) {
-    return <FetchErrorAlert message="Could not load the Sidecars configuration" error={error} />;
+    return <FetchErrorAlert message={t('Could not load the Sidecars configuration')} error={error} />;
   }
 
   return (
     <div>
-      <h2>Sidecars Configuration</h2>
+      <h2>{t('Sidecars Configuration')}</h2>
 
       <dl className="deflist">
-        <dt>Inactive threshold:</dt>
+        <dt>{t('Inactive threshold:')}</dt>
         <dd>{viewConfig.sidecar_inactive_threshold}</dd>
-        <dt>Expiration threshold:</dt>
+        <dt>{t('Expiration threshold:')}</dt>
         <dd>{viewConfig.sidecar_expiration_threshold}</dd>
-        <dt>Update interval:</dt>
+        <dt>{t('Update interval:')}</dt>
         <dd>{viewConfig.sidecar_update_interval}</dd>
-        <dt>Send status:</dt>
+        <dt>{t('Send status:')}</dt>
         <dd>{StringUtils.capitalizeFirstLetter(viewConfig.sidecar_send_status.toString())}</dd>
-        <dt>Override configuration:</dt>
+        <dt>{t('Override configuration:')}</dt>
         <dd>{StringUtils.capitalizeFirstLetter(viewConfig.sidecar_configuration_override.toString())}</dd>
       </dl>
 
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
 
       {showConfigModal && formConfig && (
         <BootstrapModalForm
           show
-          title="Update Sidecars System Configuration"
+          title={t('Update Sidecars System Configuration')}
           onSubmitForm={saveConfig}
           onCancel={closeModal}
-          submitButtonText="Update configuration">
+          submitButtonText={t('Update configuration')}>
           <fieldset>
             <ISODurationInput
               id="inactive-threshold-field"
               duration={formConfig.sidecar_inactive_threshold}
               update={onUpdate('sidecar_inactive_threshold')}
-              label="Inactive threshold (as ISO8601 Duration)"
-              help="Amount of time of inactivity after which Sidecars are flagged as inactive."
+              label={t('Inactive threshold (as ISO8601 Duration)')}
+              help={t('Amount of time of inactivity after which Sidecars are flagged as inactive.')}
               validator={inactiveThresholdValidator}
               errorText="invalid (min: 1 second)"
               required
@@ -136,8 +138,8 @@ const SidecarConfig = () => {
               id="sidecar-expiration-field"
               duration={formConfig.sidecar_expiration_threshold}
               update={onUpdate('sidecar_expiration_threshold')}
-              label="Expiration threshold (as ISO8601 Duration)"
-              help="Amount of time after which inactive Sidecars are purged from the database."
+              label={t('Expiration threshold (as ISO8601 Duration)')}
+              help={t('Amount of time after which inactive Sidecars are purged from the database.')}
               validator={expirationThresholdValidator}
               errorText="invalid (min: 1 minute)"
               required
@@ -146,8 +148,8 @@ const SidecarConfig = () => {
               id="sidecar-update-field"
               duration={formConfig.sidecar_update_interval}
               update={onUpdate('sidecar_update_interval')}
-              label="Update interval (as ISO8601 Duration)"
-              help="Time between Sidecar update requests."
+              label={t('Update interval (as ISO8601 Duration)')}
+              help={t('Time between Sidecar update requests.')}
               validator={updateIntervalValidator}
               errorText="invalid (min: 1 second, but less than Inactive threshold)"
               required
@@ -156,18 +158,18 @@ const SidecarConfig = () => {
           <Input
             type="checkbox"
             id="send-status-updates-checkbox"
-            label="Send status updates"
+            label={t('Send status updates')}
             checked={formConfig.sidecar_send_status}
             onChange={onUpdate('sidecar_send_status')}
-            help="Send Sidecar status and host metrics from each client"
+            help={t('Send Sidecar status and host metrics from each client')}
           />
           <Input
             type="checkbox"
             id="override-sidecar-config-checkbox"
-            label="Override Sidecar configuration"
+            label={t('Override Sidecar configuration')}
             checked={formConfig.sidecar_configuration_override}
             onChange={onUpdate('sidecar_configuration_override')}
-            help="Override configuration file settings for all Sidecars"
+            help={t('Override configuration file settings for all Sidecars')}
           />
         </BootstrapModalForm>
       )}

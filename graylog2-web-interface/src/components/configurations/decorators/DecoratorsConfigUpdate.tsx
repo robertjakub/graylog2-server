@@ -27,6 +27,7 @@ import AddDecoratorButton from 'views/components/messagelist/decorators/AddDecor
 import type { Decorator } from 'views/components/messagelist/decorators/Types';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 import StreamSelect, { DEFAULT_SEARCH_ID, DEFAULT_STREAM_ID } from './StreamSelect';
 import formatDecorator from './FormatDecorator';
@@ -62,6 +63,7 @@ const _updateOrder = (
 };
 
 const DecoratorsConfigUpdate = ({ streams, decorators, types, show = false, onCancel, onSave }: Props) => {
+  const { t } = useTranslation();
   const [currentStream, setCurrentStream] = useState(DEFAULT_STREAM_ID);
   const [modifiedDecorators, setModifiedDecorators] = useState(decorators);
   const sendTelemetry = useSendTelemetry('decorators');
@@ -123,16 +125,16 @@ const DecoratorsConfigUpdate = ({ streams, decorators, types, show = false, onCa
         <Modal.Title>{modalTitle}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Select the stream for which you want to change the set of default decorators.</p>
+        <p>{t('Select the stream for which you want to change the set of default decorators.')}</p>
 
         <StreamSelect onChange={setCurrentStream} value={currentStream} streams={streams} />
 
         {!canEditStream && currentStream && (
-          <Alert bsStyle="warning">Read only access - you need permission to edit the selected stream</Alert>
+          <Alert bsStyle="warning">{t('Read only access - you need permission to edit the selected stream')}</Alert>
         )}
 
         <IfPermitted permissions="decorators:create">
-          <p>Select the type to create a new decorator for this stream:</p>
+          <p>{t('Select the type to create a new decorator for this stream:')}</p>
           <AddDecoratorButton
             stream={currentStream}
             nextOrder={nextOrder}
@@ -143,7 +145,7 @@ const DecoratorsConfigUpdate = ({ streams, decorators, types, show = false, onCa
           />
         </IfPermitted>
 
-        <p>Use drag and drop to change the execution order of the decorators.</p>
+        <p>{t('Use drag and drop to change the execution order of the decorators.')}</p>
 
         <DecoratorList decorators={decoratorItems} onReorder={onReorder} />
       </Modal.Body>
@@ -151,7 +153,7 @@ const DecoratorsConfigUpdate = ({ streams, decorators, types, show = false, onCa
         <ModalSubmit
           onSubmit={onSubmit}
           onCancel={_onCancel}
-          submitButtonText="Update configuration"
+          submitButtonText={t('Update configuration')}
           disabledSubmit={!canEditStream}
         />
       </Modal.Footer>

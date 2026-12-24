@@ -27,6 +27,7 @@ import Spinner from 'components/common/Spinner';
 import { getValueFromInput } from 'util/FormsUtils';
 import Input from 'components/bootstrap/Input';
 import { extractDurationAndUnit } from 'components/common/TimeUnitInput';
+import useTranslation from 'i18n/useTranslation';
 
 const TIME_UNITS = ['HOURS', 'MINUTES', 'SECONDS'];
 const DEFAULT_CATCH_UP_WINDOW = 3600000;
@@ -48,6 +49,7 @@ const DEFAULT_CONFIG: EventsConfigType = {
 };
 
 const EventsConfig = () => {
+  const { t } = useTranslation();
   const [showConfigModal, setShowConfigModal] = useState(false);
   const { data, error, isLoading } = useClusterConfig(ConfigurationType.EVENTS_CONFIG);
   const { mutate: updateConfig } = useUpdateClusterConfig(ConfigurationType.EVENTS_CONFIG);
@@ -115,13 +117,23 @@ const EventsConfig = () => {
   };
 
   const titleCase = (str) => capitalize(str);
+  // Unit words render as locale-aware plural ICU messages (the catalog already
+  // carries minute/hour/second plurals); the fallback keeps the old behaviour
+  // for unknown units.
+  const UNIT_PLURAL_KEY = {
+    seconds: '{count, plural, one{# second} other{# seconds}}',
+    minutes: '{count, plural, one{# minute} other{# minutes}}',
+    hours: '{count, plural, one{# hour} other{# hours}}',
+  };
+  const durationLabel = ({ duration, unit }: { duration: number; unit: string }) =>
+    UNIT_PLURAL_KEY[unit] ? t(UNIT_PLURAL_KEY[unit], { count: duration }) : `${duration} ${titleCase(unit)}`;
 
   if (isLoading) {
     return <Spinner />;
   }
 
   if (error && data === undefined) {
-    return <FetchErrorAlert message="Could not load the Events configuration" error={error} />;
+    return <FetchErrorAlert message={t('Could not load the Events configuration')} error={error} />;
   }
 
   const eventsSearchTimeout = (config) => extractDurationAndUnit(config.events_search_timeout, TIME_UNITS);
@@ -133,46 +145,42 @@ const EventsConfig = () => {
 
   return (
     <div>
-      <h2>Events Configuration</h2>
+      <h2>{t('Events Configuration')}</h2>
 
       <dl className="deflist">
-        <dt>Search Timeout:</dt>
-        <dd>
-          {eventsSearchTimeout(viewConfig).duration} {titleCase(eventsSearchTimeout(viewConfig).unit)}
-        </dd>
-        <dt>Notification Retry:</dt>
-        <dd>
-          {eventsNotificationRetryPeriod(viewConfig).duration}{' '}
-          {titleCase(eventsNotificationRetryPeriod(viewConfig).unit)}
-        </dd>
-        <dt>Notification Backlog:</dt>
+        <dt>{t('Search Timeout:')}</dt>
+        <dd>{durationLabel(eventsSearchTimeout(viewConfig))}</dd>
+        <dt>{t('Notification Retry:')}</dt>
+        <dd>{durationLabel(eventsNotificationRetryPeriod(viewConfig))}</dd>
+        <dt>{t('Notification Backlog:')}</dt>
         <dd>{eventsNotificationDefaultBacklog(viewConfig)}</dd>
-        <dt>Catch Up Window:</dt>
+        <dt>{t('Catch Up Window:')}</dt>
         <dd>
-          {eventsCatchupWindow(viewConfig).duration > 0 ? eventsCatchupWindow(viewConfig).duration : 'disabled'}{' '}
-          {eventsCatchupWindow(viewConfig).duration > 0 ? titleCase(eventsCatchupWindow(viewConfig).unit) : ''}
+          {eventsCatchupWindow(viewConfig).duration > 0
+            ? durationLabel(eventsCatchupWindow(viewConfig))
+            : t('disabled')}
         </dd>
-        <dt>TCP keep-alive probes:</dt>
-        <dd>{eventsNotificationTcpKeepalive(viewConfig) ? 'enabled' : 'disabled'}</dd>
+        <dt>{t('TCP keep-alive probes:')}</dt>
+        <dd>{eventsNotificationTcpKeepalive(viewConfig) ? t('enabled') : t('disabled')}</dd>
       </dl>
 
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
 
       {showConfigModal && formConfig && (
         <BootstrapModalForm
           show
-          title="Update Events System Configuration"
+          title={t('Update Events System Configuration')}
           onSubmitForm={saveConfig}
           onCancel={closeModal}
-          submitButtonText="Update configuration">
+          submitButtonText={t('Update configuration')}>
           <fieldset>
             <FormGroup controlId="search-timeout-field">
               <TimeUnitInput
-                label="Search Timeout"
+                label={t('Search Timeout')}
                 update={onSearchTimeoutUpdate}
                 value={eventsSearchTimeout(formConfig).duration}
                 unit={eventsSearchTimeout(formConfig).unit}
@@ -180,12 +188,12 @@ const EventsConfig = () => {
                 required
               />
               <HelpBlock>
-                Amount of time after which an Elasticsearch query is interrupted. (Minimum timeout is 1s)
+                {t('Amount of time after which an Elasticsearch query is interrupted. (Minimum timeout is 1s)')}
               </HelpBlock>
             </FormGroup>
             <FormGroup controlId="notifications-retry-field">
               <TimeUnitInput
-                label="Notifications retry period"
+                label={t('Notifications retry period')}
                 update={onRetryPeriodUpdate}
                 value={eventsNotificationRetryPeriod(formConfig).duration}
                 unit={eventsNotificationRetryPeriod(formConfig).unit}
@@ -193,22 +201,22 @@ const EventsConfig = () => {
                 required
               />
               <HelpBlock>
-                Amount of time after which a failed notification is resend. (Minimum is 0 or immediate retry)
+                {t('Amount of time after which a failed notification is resend. (Minimum is 0 or immediate retry)')}
               </HelpBlock>
             </FormGroup>
             <Input
               id="notification-backlog-field"
               type="number"
               onChange={onBacklogUpdate}
-              label="Default notifications backlog size"
-              help="Amount of log messages included in a notification by default."
+              label={t('Default notifications backlog size')}
+              help={t('Amount of log messages included in a notification by default.')}
               value={eventsNotificationDefaultBacklog(formConfig)}
               min="0"
               required
             />
             <FormGroup controlId="catch-up-window">
               <TimeUnitInput
-                label="Catch up window size"
+                label={t('Catch up window size')}
                 update={onCatchUpWindowUpdate}
                 value={eventsCatchupWindow(formConfig).duration}
                 unit={eventsCatchupWindow(formConfig).unit}
@@ -216,20 +224,22 @@ const EventsConfig = () => {
                 units={TIME_UNITS}
               />
               <HelpBlock>
-                If Event processor execution is behind schedule, queries on older data will be run with this window size
-                to speed up processing. (If the &quot;search within the last&quot; setting of an event definition is
-                greater, this setting will be ignored)
+                {t(
+                  'If Event processor execution is behind schedule, queries on older data will be run with this window size to speed up processing. (If the "search within the last" setting of an event definition is greater, this setting will be ignored)',
+                )}
               </HelpBlock>
             </FormGroup>
             <FormGroup controlId="notification-tcp-keepalive-field">
               <Input
                 id="notification-tcp-keepalive-field"
-                label="Send TCP keep-alive probes for notification connections"
+                label={t('Send TCP keep-alive probes for notification connections')}
                 type="checkbox"
                 onChange={onNotificationTcpKeepAliveUpdate}
                 checked={eventsNotificationTcpKeepalive(formConfig)}
               />
-              <HelpBlock>If enabled, http connections for notifications will send TCP keep-alive probes</HelpBlock>
+              <HelpBlock>
+                {t('If enabled, http connections for notifications will send TCP keep-alive probes')}
+              </HelpBlock>
             </FormGroup>
           </fieldset>
         </BootstrapModalForm>

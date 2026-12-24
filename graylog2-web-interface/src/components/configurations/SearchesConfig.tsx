@@ -40,9 +40,11 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useMinimumRefreshInterval from 'views/hooks/useMinimumRefreshInterval';
 import Alert from 'components/bootstrap/Alert';
 import ReadableDuration from 'components/common/ReadableDuration';
+import useTranslation from 'i18n/useTranslation';
 
 import TimeRangeOptionsForm from './TimeRangeOptionsForm';
 import TimeRangeOptionsSummary from './TimeRangeOptionsSummary';
+import { translate } from 'i18n/translate';
 
 const queryTimeRangeLimitValidator = (milliseconds: number) => milliseconds >= 1;
 
@@ -75,6 +77,7 @@ const mapQuickAccessBEData = (
   );
 
 const SearchesConfig = () => {
+  const { t } = useTranslation();
   const { userTimezone, formatTime } = useUserDateTime();
   const isLimitEnabled = (config: { query_time_range_limit: string }) =>
     moment.duration(config?.query_time_range_limit).asMilliseconds() > 0;
@@ -255,7 +258,7 @@ const SearchesConfig = () => {
   );
 
   if (!viewConfig && error && !isLoading) {
-    return <FetchErrorAlert message="Could not load the Search configuration" error={error} />;
+    return <FetchErrorAlert message={t('Could not load the Search configuration')} error={error} />;
   }
 
   if (!viewConfig) {
@@ -264,7 +267,9 @@ const SearchesConfig = () => {
 
   const duration = (config) => moment.duration(config.query_time_range_limit);
   const limit = (config) =>
-    isLimitEnabled(config) ? `${config.query_time_range_limit} (${duration(config).humanize()})` : 'disabled';
+    isLimitEnabled(config)
+      ? `${config.query_time_range_limit} (${duration(config).humanize()})`
+      : translate('disabled');
   const autoRefreshOptions = (config) =>
     autoRefreshTimeRangeOptionsUpdate ?? buildTimeRangeOptions(config.auto_refresh_timerange_options);
   const formDefaultAutoRefreshOptionUpdate = (config) =>
@@ -275,42 +280,46 @@ const SearchesConfig = () => {
       : autoRefreshOptions(config)[0]?.period;
 
   const cancellationTimeout = (config) =>
-    config.cancel_after_seconds ? `${config.cancel_after_seconds} seconds` : 'disabled';
+    // `seconds` was a hardcoded English literal next to the untranslated `disabled`.
+    config.cancel_after_seconds
+      ? translate('{count, plural, one{# second} other{# seconds}}', { count: config.cancel_after_seconds })
+      : translate('disabled');
 
   return (
     <div>
-      <h2>Search Configuration</h2>
+      <h2>{t('Search Configuration')}</h2>
 
       <dl className="deflist">
-        <dt>Query time range limit</dt>
+        <dt>{t('Query time range limit')}</dt>
         <dd>{limit(viewConfig)}</dd>
         <dd>
-          The maximum length of a search&apos;s time range. Searches can start at any point in the past, but can&apos;t
-          cover more than this duration. This prevents users from accidentally creating queries which span a lot of data
-          and would need a long time and many resources to complete.
+          {t(
+            "The maximum length of a search's time range. Searches can start at any point in the past, but can't cover more than this duration. This prevents users from accidentally creating queries which span a lot of data and would need a long time and many resources to complete.",
+          )}
         </dd>
       </dl>
 
       <dl className="deflist">
-        <dt>Cancellation timeout</dt>
+        <dt>{t('Cancellation timeout')}</dt>
         <dd>{cancellationTimeout(viewConfig)}</dd>
         <dd>
-          The time in seconds per widget after which search execution will be canceled automatically. This minimizes the
-          amount of executed searches and improves performance.
+          {t(
+            'The time in seconds per widget after which search execution will be canceled automatically. This minimizes the amount of executed searches and improves performance.',
+          )}
         </dd>
       </dl>
 
       <Row>
         <Col md={4}>
-          <strong>Search Time Range Presets</strong>
+          <strong>{t('Search Time Range Presets')}</strong>
           <TimeRangePresetOptionsSummary options={savedTimeRangePresets.toArray()} />
-          <strong>Surrounding time range options</strong>
+          <strong>{t('Surrounding time range options')}</strong>
           <TimeRangeOptionsSummary options={viewConfig.surrounding_timerange_options} />
         </Col>
         <Col md={4}>
           <Row style={{ marginBottom: 20 }}>
             <Col>
-              <strong>Surrounding search filter fields</strong>
+              <strong>{t('Surrounding search filter fields')}</strong>
               <ul>
                 {viewConfig.surrounding_filter_fields &&
                   viewConfig.surrounding_filter_fields.map((f: string) => <li key={f}>{f}</li>)}
@@ -319,7 +328,7 @@ const SearchesConfig = () => {
           </Row>
           <Row>
             <Col>
-              <strong>UI analysis disabled for fields</strong>
+              <strong>{t('UI analysis disabled for fields')}</strong>
               <ul>
                 {viewConfig.analysis_disabled_fields &&
                   viewConfig.analysis_disabled_fields.map((f: string) => <li key={f}>{f}</li>)}
@@ -328,10 +337,10 @@ const SearchesConfig = () => {
           </Row>
         </Col>
         <Col md={4}>
-          <strong>Auto-refresh interval options</strong>
+          <strong>{t('Auto-refresh interval options')}</strong>
           <TimeRangeOptionsSummary options={viewConfig.auto_refresh_timerange_options} />
 
-          <strong>Default auto-refresh interval</strong>
+          <strong>{t('Default auto-refresh interval')}</strong>
           <TimeRangeOptionsSummary
             options={{
               [viewConfig.default_auto_refresh_option]:
@@ -342,7 +351,7 @@ const SearchesConfig = () => {
       </Row>
       <IfPermitted permissions="clusterconfigentry:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
 
@@ -350,16 +359,16 @@ const SearchesConfig = () => {
         <BootstrapModalForm
           show
           bsSize="large"
-          title="Update Search Configuration"
+          title={t('Update Search Configuration')}
           onSubmitForm={saveConfig}
           onCancel={handleModalCancel}
-          submitButtonText="Update configuration">
+          submitButtonText={t('Update configuration')}>
           <fieldset>
-            <label htmlFor="query-limit-checkbox">Query Time Range Limit</label>
+            <label htmlFor="query-limit-checkbox">{t('Query Time Range Limit')}</label>
             <Input
               id="query-limit-checkbox"
               type="checkbox"
-              label="Enable query limit"
+              label={t('Enable query limit')}
               name="enabled"
               checked={isLimitEnabled(formConfig)}
               onChange={onChecked}
@@ -369,17 +378,17 @@ const SearchesConfig = () => {
                 id="query-timerange-limit-field"
                 duration={formConfig.query_time_range_limit}
                 update={onUpdate('query_time_range_limit')}
-                label="Query time range limit (ISO8601 Duration)"
+                label={t('Query time range limit (ISO8601 Duration)')}
                 help='The maximum time range for searches. (i.e. "P30D" for 30 days, "PT24H" for 24 hours)'
                 validator={queryTimeRangeLimitValidator}
                 required
               />
             )}
-            <label htmlFor="cancel_after_seconds_checkbox">Query Cancellation Timeout</label>
+            <label htmlFor="cancel_after_seconds_checkbox">{t('Query Cancellation Timeout')}</label>
             <Input
               id="cancel_after_seconds_checkbox"
               type="checkbox"
-              label="Enable query cancellation timeout"
+              label={t('Enable query cancellation timeout')}
               name="cancel_after_seconds_checkbox"
               checked={showCancelAfterSeconds}
               onChange={onCheckedCancelAfterSeconds}
@@ -389,7 +398,7 @@ const SearchesConfig = () => {
               <Input
                 id="cancel_after_seconds"
                 type="number"
-                label="Cancellation timeout"
+                label={t('Cancellation timeout')}
                 name="cancel_after_seconds"
                 min="1"
                 step="1"
@@ -406,11 +415,13 @@ const SearchesConfig = () => {
               }
               update={onSurroundingTimeRangeOptionsUpdate}
               validator={surroundingTimeRangeValidator}
-              title="Surrounding Timerange Options"
+              title={t('Surrounding Timerange Options')}
               help={
                 <span>
-                  Configure the available options for the <strong>surrounding</strong> time range selector as{' '}
-                  <strong>ISO8601 duration</strong>
+                  {t('Configure the available options for the {surrounding} time range selector as {format}', {
+                    surrounding: <strong>{t('surrounding')}</strong>,
+                    format: <strong>{t('ISO8601 duration')}</strong>,
+                  })}
                 </span>
               }
             />
@@ -418,7 +429,7 @@ const SearchesConfig = () => {
             <Input
               id="filter-fields-input"
               type="text"
-              label="Surrounding search filter fields"
+              label={t('Surrounding search filter fields')}
               onChange={onFilterFieldsUpdate}
               value={
                 surroundingFilterFieldsUpdate ||
@@ -431,7 +442,7 @@ const SearchesConfig = () => {
             <Input
               id="disabled-fields-input"
               type="text"
-              label="Disabled analysis fields"
+              label={t('Disabled analysis fields')}
               onChange={onAnalysisDisabledFieldsUpdate}
               value={
                 analysisDisabledFieldsUpdate ||
@@ -444,21 +455,23 @@ const SearchesConfig = () => {
               options={autoRefreshOptions(formConfig)}
               update={onAutoRefreshTimeRangeOptionsUpdate}
               validator={autoRefreshTimeRangeValidator(minimumRefreshIntervalMS)}
-              title="Auto-Refresh Interval Options"
+              title={t('Auto-Refresh Interval Options')}
               help={
                 <span>
-                  Configure the available options for the <strong>auto-refresh</strong> interval selector as{' '}
-                  <strong>ISO8601 duration</strong>
+                  {t('Configure the available options for the {autoRefresh} interval selector as {format}', {
+                    autoRefresh: <strong>{t('auto-refresh')}</strong>,
+                    format: <strong>{t('ISO8601 duration')}</strong>,
+                  })}
                 </span>
               }
             />
             <Input
-              label="Default Auto-Refresh Option"
+              label={t('Default Auto-Refresh Option')}
               id="default-auto-refresh-option"
               required
               help="Select the interval which is used when auto-refresh is started without explicitly selecting one">
               <Select
-                placeholder="Select the default interval"
+                placeholder={t('Select the default interval')}
                 clearable={false}
                 options={autoRefreshOptions(formConfig)}
                 displayKey="description"
@@ -469,9 +482,13 @@ const SearchesConfig = () => {
             </Input>
             {!isLoadingMinimumRefreshInterval && (
               <Alert bsStyle="warning">
-                Please note, a minimum refresh interval of <ReadableDuration duration={minimumRefreshInterval} /> (
-                {minimumRefreshInterval}) has been configured in the server configuration file. Only intervals which are
-                equal or above the minimum can be used.
+                {t(
+                  'Please note, a minimum refresh interval of {duration} ({raw}) has been configured in the server configuration file. Only intervals which are equal or above the minimum can be used.',
+                  {
+                    duration: <ReadableDuration duration={minimumRefreshInterval} />,
+                    raw: minimumRefreshInterval,
+                  },
+                )}
               </Alert>
             )}
           </fieldset>

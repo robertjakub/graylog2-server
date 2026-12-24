@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import Select from 'components/common/Select';
 import type { Stream } from 'logic/streams/types';
 import { defaultCompare } from 'logic/DefaultCompare';
+import useTranslation from 'i18n/useTranslation';
 
 export const DEFAULT_STREAM_ID = '000000000000000000000001';
 export const DEFAULT_SEARCH_ID = 'DEFAULT_SEARCH';
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const StreamSelect = ({ onChange, value, streams }: Props) => {
+  const { t } = useTranslation();
   const options = [
     { label: 'Default Search', value: DEFAULT_SEARCH_ID },
     ...streams
@@ -49,7 +51,7 @@ const StreamSelect = ({ onChange, value, streams }: Props) => {
         onChange={onChange}
         options={options}
         clearable={false}
-        placeholder="There are no decorators configured for any stream."
+        placeholder={t('There are no decorators configured for any stream.')}
         value={options.map(({ value: id }) => id).includes(value) ? value : ''}
       />
     </SelectContainer>

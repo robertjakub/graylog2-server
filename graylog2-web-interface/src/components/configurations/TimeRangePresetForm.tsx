@@ -26,6 +26,7 @@ import type { TimeRange } from 'views/logic/queries/Query';
 import TimeRangeFilter from 'views/components/searchbar/time-range-filter';
 import TimeRangeInputSettingsContext from 'views/components/contexts/TimeRangeInputSettingsContext';
 import generateId from 'logic/generateId';
+import useTranslation from 'i18n/useTranslation';
 
 export type TimeRangePreset = {
   timerange: TimeRange;
@@ -70,6 +71,7 @@ const contextSettings = {
 };
 
 const TimeRangePresetFormItem = ({ idx, id, timerange, description, onChange, onRemove, limitDuration }: ItemProps) => {
+  const { t } = useTranslation();
   const handleOnChangeRange = useCallback(
     (newTimerange: TimeRange) => {
       onChange({ timerange: newTimerange, description, id }, idx);
@@ -102,15 +104,15 @@ const TimeRangePresetFormItem = ({ idx, id, timerange, description, onChange, on
         <StyledInput
           type="text"
           id={`quick-access-time-range-description-${id}`}
-          placeholder="Add description..."
-          title="Time range preset description"
-          aria-label="Time range preset description"
+          placeholder={t('Add description...')}
+          title={t('Time range preset description')}
+          aria-label={t('Time range preset description')}
           required
           defaultValue={description}
           onChange={({ target: { value } }) => debounceHandleOnChangeDescription(value)}
           formGroupClassName=""
         />
-        <IconWrapper className="input-group-addon" onClick={handleOnRemove} title="Remove preset">
+        <IconWrapper className="input-group-addon" onClick={handleOnRemove} title={t('Remove preset')}>
           <Icon name="delete" style={{ cursor: 'pointer' }} />
         </IconWrapper>
       </Description>
@@ -125,6 +127,7 @@ const TimeRangePresetForm = ({
   options: Immutable.List<TimeRangePreset>;
   onUpdate: Dispatch<Immutable.List<TimeRangePreset>>;
 }) => {
+  const { t } = useTranslation();
   const onChange = useCallback(
     (newPreset: TimeRangePreset, idx: number) => {
       const newState = options.set(idx, newPreset);
@@ -174,9 +177,9 @@ const TimeRangePresetForm = ({
 
   return (
     <div className="form-group">
-      <strong>Search Time Range Presets</strong>
+      <strong>{t('Search Time Range Presets')}</strong>
       <span className="help-block">
-        <span>Configure the available search time range presets.</span>
+        <span>{t('Configure the available search time range presets.')}</span>
       </span>
       <div className="wrapper">
         <TimeRangeInputSettingsContext.Provider value={contextSettings}>
@@ -192,9 +195,9 @@ const TimeRangePresetForm = ({
       <Button
         bsSize="xs"
         onClick={addTimeRange}
-        title="Add new search time range preset"
-        aria-label="Add new search time range preset">
-        Add option
+        title={t('Add new search time range preset')}
+        aria-label={t('Add new search time range preset')}>
+        {t('Add option')}
       </Button>
     </div>
   );

@@ -29,11 +29,13 @@ import UrlAllowListForm from 'components/configurations/UrlAllowListForm';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 // Same default as the backend uses when no allowlist was saved.
 const DEFAULT_ALLOWLIST: AllowListConfig = { entries: [], disabled: true };
 
 const UrlAllowListConfig = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const [showConfigModal, setShowConfigModal] = useState(false);
   // Reads the stored config, because the allowlist endpoint may return a node's outdated cached copy.
@@ -87,7 +89,7 @@ const UrlAllowListConfig = () => {
   };
 
   if (loadError) {
-    return <FetchErrorAlert message="Could not load the URL Allowlist configuration" error={loadError} />;
+    return <FetchErrorAlert message={t('Could not load the URL Allowlist configuration')} error={loadError} />;
   }
 
   if (!viewConfig) {
@@ -98,40 +100,42 @@ const UrlAllowListConfig = () => {
 
   return (
     <div>
-      <h2>URL Allowlist Configuration {disabled ? <small>(Disabled)</small> : <small>(Enabled)</small>}</h2>
+      <h2>
+        {t('URL Allowlist Configuration')}{' '}
+        {disabled ? <small>({t('Disabled')})</small> : <small>({t('Enabled')})</small>}
+      </h2>
       <p>
-        When enabled, outgoing HTTP requests from {productName} servers, such as event notifications or HTTP-based data
-        adapter requests, are validated against the allowlists configured here. Because the HTTP requests are made from
-        the {productName} servers, they might be able to reach more sensitive systems than an external user would have
-        access to, including AWS EC2 metadata, which can contain keys and other secrets, Elasticsearch and others.
-        Allowlist administrative access is separate from data adapters and event notification configuration.
+        {t(
+          'When enabled, outgoing HTTP requests from {product} servers, such as event notifications or HTTP-based data adapter requests, are validated against the allowlists configured here. Because the HTTP requests are made from the {product} servers, they might be able to reach more sensitive systems than an external user would have access to, including AWS EC2 metadata, which can contain keys and other secrets, Elasticsearch and others. Allowlist administrative access is separate from data adapters and event notification configuration.',
+          { product: productName },
+        )}
       </p>
       <Table bordered condensed className="top-margin">
         <thead>
           <tr>
             <th>#</th>
-            <th>Title</th>
+            <th>{t('Title')}</th>
             <th>URL</th>
-            <th>Type</th>
+            <th>{t('Type')}</th>
           </tr>
         </thead>
         <tbody>{summary()}</tbody>
       </Table>
       <IfPermitted permissions="urlallowlist:write">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
       {showConfigModal && formConfig && (
         <BootstrapModalForm
           show
           bsSize="lg"
-          title="Update Allowlist Configuration"
+          title={t('Update Allowlist Configuration')}
           onSubmitForm={saveConfig}
           onCancel={closeModal}
           submitButtonDisabled={!isValid}
-          submitButtonText="Update configuration">
-          <h3>Allowlist URLs</h3>
+          submitButtonText={t('Update configuration')}>
+          <h3>{t('Allowlist URLs')}</h3>
           <UrlAllowListForm urls={formConfig.entries} disabled={formConfig.disabled} onUpdate={update} />
         </BootstrapModalForm>
       )}

@@ -28,6 +28,7 @@ import Spinner from 'components/common/Spinner';
 import { FetchErrorAlert, InputDescription, ModalSubmit, IfPermitted } from 'components/common';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
   ({ theme }) => css`
@@ -54,6 +55,7 @@ const DEFAULT_PERMISSIONS_CONFIG: PermissionsConfigType = {
 };
 
 const PermissionsConfig = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { data, error, isLoading } = useClusterConfig(ConfigurationType.PERMISSIONS_CONFIG);
   const { mutateAsync: updateConfig } = useUpdateClusterConfig(ConfigurationType.PERMISSIONS_CONFIG);
@@ -81,18 +83,18 @@ const PermissionsConfig = () => {
 
   return (
     <div>
-      <h2>Permissions Configuration</h2>
-      <p>These settings can be used to control which entity sharing options are available.</p>
+      <h2>{t('Permissions Configuration')}</h2>
+      <p>{t('These settings can be used to control which entity sharing options are available.')}</p>
 
-      {loadError && <FetchErrorAlert message="Could not load the Permissions configuration" error={loadError} />}
+      {loadError && <FetchErrorAlert message={t('Could not load the Permissions configuration')} error={loadError} />}
       {!config && !loadError && <Spinner />}
       {config && (
         <>
           <StyledDefList>
-            <dt>Share with everyone:</dt>
-            <dd>{config.allow_sharing_with_everyone ? 'Enabled' : 'Disabled'}</dd>
-            <dt>Share with users:</dt>
-            <dd>{config.allow_sharing_with_users ? 'Enabled' : 'Disabled'}</dd>
+            <dt>{t('Share with everyone:')}</dt>
+            <dd>{config.allow_sharing_with_everyone ? t('Enabled') : t('Disabled')}</dd>
+            <dt>{t('Share with users:')}</dt>
+            <dd>{config.allow_sharing_with_users ? t('Enabled') : t('Disabled')}</dd>
           </StyledDefList>
 
           <IfPermitted permissions="clusterconfigentry:edit">
@@ -104,7 +106,7 @@ const PermissionsConfig = () => {
                 onClick={() => {
                   setShowModal(true);
                 }}>
-                Edit configuration
+                {t('Edit configuration')}
               </Button>
             </p>
           </IfPermitted>
@@ -125,18 +127,18 @@ const PermissionsConfig = () => {
                             type="checkbox"
                             name="allow_sharing_with_everyone"
                             id="shareWithEveryone"
-                            label={<LabelSpan>Share with everyone</LabelSpan>}
+                            label={<LabelSpan>{t('Share with everyone')}</LabelSpan>}
                           />
-                          <InputDescription help="Control whether it is possible to share with everyone." />
+                          <InputDescription help={t('Control whether it is possible to share with everyone.')} />
                         </Col>
                         <Col sm={12}>
                           <FormikInput
                             type="checkbox"
                             name="allow_sharing_with_users"
                             id="shareWithUsers"
-                            label={<LabelSpan>Share with users</LabelSpan>}
+                            label={<LabelSpan>{t('Share with users')}</LabelSpan>}
                           />
-                          <InputDescription help="Control whether it is possible to share with single users." />
+                          <InputDescription help={t('Control whether it is possible to share with single users.')} />
                         </Col>
                       </Row>
                     </div>
@@ -147,8 +149,8 @@ const PermissionsConfig = () => {
                       onCancel={resetConfig}
                       isSubmitting={isSubmitting}
                       isAsyncSubmit
-                      submitLoadingText="Update configuration"
-                      submitButtonText="Update configuration"
+                      submitLoadingText={t('Update configuration')}
+                      submitButtonText={t('Update configuration')}
                     />
                   </Modal.Footer>
                 </Form>

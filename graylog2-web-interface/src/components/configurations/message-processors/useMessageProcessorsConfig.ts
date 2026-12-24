@@ -20,6 +20,7 @@ import { SystemMessageProcessors } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { ProcessorConfig } from 'components/configurations/message-processors/Types';
+import { translate } from 'i18n/translate';
 
 const MESSAGE_PROCESSORS_CONFIG_QUERY_KEY = ['system', 'message_processors', 'config'];
 
@@ -45,8 +46,8 @@ export const useUpdateMessageProcessorsConfig = (): {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: MESSAGE_PROCESSORS_CONFIG_QUERY_KEY }),
     onError: (error) =>
       UserNotification.error(
-        `Message processors config update failed: ${error}`,
-        'Could not update message processors config',
+        translate('Message processors config update failed: {error}', { error: error }),
+        translate('Could not update message processors config'),
       ),
   });
 

@@ -28,6 +28,7 @@ import Spinner from 'components/common/Spinner';
 import { FetchErrorAlert, InputDescription, ModalSubmit, IfPermitted, ISODurationInput } from 'components/common';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
   ({ theme }) => css`
@@ -63,6 +64,7 @@ const toFormConfig = (config: UserConfigType): UserConfigType => ({
 });
 
 const UserConfig = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { data, error, isLoading } = useClusterConfig(ConfigurationType.USER_CONFIG);
   const { mutateAsync: updateConfig } = useUpdateClusterConfig(ConfigurationType.USER_CONFIG);
@@ -95,23 +97,23 @@ const UserConfig = () => {
 
   return (
     <div>
-      <h2>Users Configuration</h2>
-      <p>These settings can be used to set a global session timeout value.</p>
+      <h2>{t('Users Configuration')}</h2>
+      <p>{t('These settings can be used to set a global session timeout value.')}</p>
 
-      {loadError && <FetchErrorAlert message="Could not load the Users configuration" error={loadError} />}
+      {loadError && <FetchErrorAlert message={t('Could not load the Users configuration')} error={loadError} />}
       {!viewConfig && !loadError && <Spinner />}
       {viewConfig && (
         <>
           <StyledDefList>
-            <dt>Global session timeout:</dt>
-            <dd>{viewConfig.enable_global_session_timeout ? 'Enabled' : 'Disabled'}</dd>
-            <dt>Timeout interval:</dt>
+            <dt>{t('Global session timeout:')}</dt>
+            <dd>{viewConfig.enable_global_session_timeout ? t('Enabled') : t('Disabled')}</dd>
+            <dt>{t('Timeout interval:')}</dt>
             <dd>{viewConfig.enable_global_session_timeout ? viewConfig.global_session_timeout_interval : '-'}</dd>
-            <dt>Allow users to create personal access tokens:&nbsp;</dt>
-            <dd>{!viewConfig.restrict_access_token_to_admins ? 'Enabled' : 'Disabled'}</dd>
-            <dt>Allow access token for external users:&nbsp;</dt>
-            <dd>{viewConfig.allow_access_token_for_external_user ? 'Enabled' : 'Disabled'}</dd>
-            <dt>Default TTL for new tokens:</dt>
+            <dt>{t('Allow users to create personal access tokens:')}&nbsp;</dt>
+            <dd>{!viewConfig.restrict_access_token_to_admins ? t('Enabled') : t('Disabled')}</dd>
+            <dt>{t('Allow access token for external users:')}&nbsp;</dt>
+            <dd>{viewConfig.allow_access_token_for_external_user ? t('Enabled') : t('Disabled')}</dd>
+            <dt>{t('Default TTL for new tokens:')}</dt>
             <dd>{viewConfig.default_ttl_for_new_tokens ? viewConfig.default_ttl_for_new_tokens : '-'}</dd>
           </StyledDefList>
 
@@ -125,7 +127,7 @@ const UserConfig = () => {
                   setFormConfig(toFormConfig(viewConfig));
                   setShowModal(true);
                 }}>
-                Edit configuration
+                {t('Edit configuration')}
               </Button>
             </p>
           </IfPermitted>
@@ -146,9 +148,9 @@ const UserConfig = () => {
                             type="checkbox"
                             name="enable_global_session_timeout"
                             id="enable_global_session_timeout"
-                            label={<LabelSpan>Enable global session timeout</LabelSpan>}
+                            label={<LabelSpan>{t('Enable global session timeout')}</LabelSpan>}
                           />
-                          <InputDescription help="If enabled, it will be set for all the users." />
+                          <InputDescription help={t('If enabled, it will be set for all the users.')} />
                         </Col>
                         <Col sm={12}>
                           <fieldset>
@@ -156,7 +158,7 @@ const UserConfig = () => {
                               id="global_session_timeout_interval"
                               duration={values.global_session_timeout_interval}
                               update={(value) => setFieldValue('global_session_timeout_interval', value)}
-                              label="Global session timeout interval (as ISO8601 Duration)"
+                              label={t('Global session timeout interval (as ISO8601 Duration)')}
                               help="Session automatically end after this amount of time, unless they are actively used. Example, for 60 seconds: PT60S, for 60 minutes: PT60M"
                               validator={timeoutIntervalValidator}
                               errorText="invalid (min: 1 second)"
@@ -170,18 +172,20 @@ const UserConfig = () => {
                             type="checkbox"
                             name="restrict_access_token_to_admins"
                             id="restrict_access_token_to_admins"
-                            label={<LabelSpan>Allow users to create personal access tokens</LabelSpan>}
+                            label={<LabelSpan>{t('Allow users to create personal access tokens')}</LabelSpan>}
                           />
-                          <InputDescription help="If enabled, it will allow users to create access tokens." />
+                          <InputDescription help={t('If enabled, it will allow users to create access tokens.')} />
                         </Col>
                         <Col sm={12}>
                           <FormikInput
                             type="checkbox"
                             name="allow_access_token_for_external_user"
                             id="allow_access_token_for_external_user"
-                            label={<LabelSpan>Allow access token for external users</LabelSpan>}
+                            label={<LabelSpan>{t('Allow access token for external users')}</LabelSpan>}
                           />
-                          <InputDescription help="If enabled, it will allow external users to create access tokens." />
+                          <InputDescription
+                            help={t('If enabled, it will allow external users to create access tokens.')}
+                          />
                         </Col>
                         <Col sm={12}>
                           <fieldset>
@@ -189,7 +193,7 @@ const UserConfig = () => {
                               id="default_ttl_for_new_tokens"
                               duration={values.default_ttl_for_new_tokens}
                               update={(value) => setFieldValue('default_ttl_for_new_tokens', value)}
-                              label="Default TTL for new tokens (as ISO8601 Duration)"
+                              label={t('Default TTL for new tokens (as ISO8601 Duration)')}
                               help="Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D"
                               validator={defaultTokenTtlValidator}
                               errorText="invalid (min: 1 day)"
@@ -207,8 +211,8 @@ const UserConfig = () => {
                       onCancel={resetConfig}
                       isSubmitting={isSubmitting}
                       isAsyncSubmit
-                      submitLoadingText="Update configuration"
-                      submitButtonText="Update configuration"
+                      submitLoadingText={t('Update configuration')}
+                      submitButtonText={t('Update configuration')}
                     />
                   </Modal.Footer>
                 </Form>

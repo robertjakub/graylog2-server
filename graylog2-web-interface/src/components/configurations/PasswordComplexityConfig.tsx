@@ -29,6 +29,7 @@ import useClusterConfig, { useUpdateClusterConfig } from 'hooks/useClusterConfig
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { DEFAULT_PASSWORD_COMPLEXITY_CONFIG, PASSWORD_SPECIAL_CHARACTERS } from 'logic/users/passwordComplexity';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
   ({ theme }) => css`
@@ -51,6 +52,7 @@ const LabelSpan = styled.span(
 const configType = ConfigurationType.PASSWORD_COMPLEXITY_CONFIG;
 
 const PasswordComplexityConfig = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { data, error, isLoading } = useClusterConfig(configType);
   const { mutateAsync: updateConfig } = useUpdateClusterConfig(configType);
@@ -90,30 +92,30 @@ const PasswordComplexityConfig = () => {
 
   const renderRequirement = (label: string, value: React.ReactNode) => (
     <>
-      <dt>{label}</dt>
+      <dt>{label}:</dt>
       <dd aria-label={label}>{value}</dd>
     </>
   );
 
-  const requirementLabel = (required: boolean) => (required ? 'Required' : 'Not required');
+  const requirementLabel = (required: boolean) => t(required ? 'Required' : 'Not required');
 
   return (
     <div>
-      <h2>Password Complexity</h2>
-      <p>Configure the minimum password length and character requirements enforced for local users.</p>
+      <h2>{t('Password Complexity')}</h2>
+      <p>{t('Configure the minimum password length and character requirements enforced for local users.')}</p>
 
       {loadError && (
-        <FetchErrorAlert message="Could not load the Password Complexity configuration" error={loadError} />
+        <FetchErrorAlert message={t('Could not load the Password Complexity configuration')} error={loadError} />
       )}
       {!viewConfig && !loadError && <Spinner />}
       {viewConfig && (
         <>
           <StyledDefList>
-            {renderRequirement('Minimum length:', viewConfig.min_length)}
-            {renderRequirement('Require uppercase letters:', requirementLabel(viewConfig.require_uppercase))}
-            {renderRequirement('Require lowercase letters:', requirementLabel(viewConfig.require_lowercase))}
-            {renderRequirement('Require numbers:', requirementLabel(viewConfig.require_numbers))}
-            {renderRequirement('Require special characters:', requirementLabel(viewConfig.require_special_chars))}
+            {renderRequirement(t('Minimum length'), viewConfig.min_length)}
+            {renderRequirement(t('Require uppercase letters'), requirementLabel(viewConfig.require_uppercase))}
+            {renderRequirement(t('Require lowercase letters'), requirementLabel(viewConfig.require_lowercase))}
+            {renderRequirement(t('Require numbers'), requirementLabel(viewConfig.require_numbers))}
+            {renderRequirement(t('Require special characters'), requirementLabel(viewConfig.require_special_chars))}
           </StyledDefList>
 
           <IfPermitted permissions="clusterconfigentry:edit">
@@ -124,7 +126,7 @@ const PasswordComplexityConfig = () => {
               onClick={() => {
                 setShowModal(true);
               }}>
-              Edit configuration
+              {t('Edit configuration')}
             </Button>
           </IfPermitted>
 
@@ -133,7 +135,7 @@ const PasswordComplexityConfig = () => {
               {({ isSubmitting }) => (
                 <Form>
                   <Modal.Header>
-                    <Modal.Title>Update Password Complexity</Modal.Title>
+                    <Modal.Title>{t('Update Password Complexity')}</Modal.Title>
                   </Modal.Header>
 
                   <Modal.Body>
@@ -143,10 +145,10 @@ const PasswordComplexityConfig = () => {
                           type="number"
                           name="min_length"
                           id="min_length"
-                          label="Minimum length"
+                          label={t('Minimum length')}
                           min={1}
                           required
-                          help="Passwords shorter than this length will be rejected."
+                          help={t('Passwords shorter than this length will be rejected.')}
                         />
                       </Col>
                       <Col sm={12}>
@@ -154,8 +156,8 @@ const PasswordComplexityConfig = () => {
                           type="checkbox"
                           name="require_uppercase"
                           id="require_uppercase"
-                          label={<LabelSpan>Require uppercase letters</LabelSpan>}
-                          help="Password must include at least one uppercase character (A-Z)."
+                          label={<LabelSpan>{t('Require uppercase letters')}</LabelSpan>}
+                          help={t('Password must include at least one uppercase character (A-Z).')}
                         />
                       </Col>
                       <Col sm={12}>
@@ -163,8 +165,8 @@ const PasswordComplexityConfig = () => {
                           type="checkbox"
                           name="require_lowercase"
                           id="require_lowercase"
-                          label={<LabelSpan>Require lowercase letters</LabelSpan>}
-                          help="Password must include at least one lowercase character (a-z)."
+                          label={<LabelSpan>{t('Require lowercase letters')}</LabelSpan>}
+                          help={t('Password must include at least one lowercase character (a-z).')}
                         />
                       </Col>
                       <Col sm={12}>
@@ -172,8 +174,8 @@ const PasswordComplexityConfig = () => {
                           type="checkbox"
                           name="require_numbers"
                           id="require_numbers"
-                          label={<LabelSpan>Require numbers</LabelSpan>}
-                          help="Password must include at least one numeric character (0-9)."
+                          label={<LabelSpan>{t('Require numbers')}</LabelSpan>}
+                          help={t('Password must include at least one numeric character (0-9).')}
                         />
                       </Col>
                       <Col sm={12}>
@@ -181,10 +183,10 @@ const PasswordComplexityConfig = () => {
                           type="checkbox"
                           name="require_special_chars"
                           id="require_special_chars"
-                          label={<LabelSpan>Require special characters</LabelSpan>}
+                          label={<LabelSpan>{t('Require special characters')}</LabelSpan>}
                           help={
                             <>
-                              Password must include at least one of the following characters:
+                              {t('Password must include at least one of the following characters:')}
                               <br />
                               {PASSWORD_SPECIAL_CHARACTERS}
                             </>
@@ -199,8 +201,8 @@ const PasswordComplexityConfig = () => {
                       onCancel={resetConfig}
                       isSubmitting={isSubmitting}
                       isAsyncSubmit
-                      submitLoadingText="Update configuration"
-                      submitButtonText="Update configuration"
+                      submitLoadingText={t('Update configuration')}
+                      submitButtonText={t('Update configuration')}
                     />
                   </Modal.Footer>
                 </Form>

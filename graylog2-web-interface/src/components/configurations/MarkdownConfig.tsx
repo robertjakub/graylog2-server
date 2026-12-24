@@ -28,6 +28,7 @@ import useClusterConfig, { useUpdateClusterConfig } from 'hooks/useClusterConfig
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import reloadPage from 'preflight/components/reloadPage';
 import type { MarkdownConfigType } from 'components/common/types';
+import useTranslation from 'i18n/useTranslation';
 
 import Spinner from '../common/Spinner';
 
@@ -54,6 +55,7 @@ const configType = ConfigurationType.MARKDOWN_CONFIG;
 const DEFAULT_MARKDOWN_CONFIG: MarkdownConfigType = { allow_all_image_sources: false, allowed_image_sources: '' };
 
 const MarkdownConfig = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { data, error, isLoading } = useClusterConfig(configType);
   const { mutateAsync: updateConfig } = useUpdateClusterConfig(configType);
@@ -90,21 +92,21 @@ const MarkdownConfig = () => {
 
   return (
     <div>
-      <h2>Markdown Configuration</h2>
+      <h2>{t('Markdown Configuration')}</h2>
       <p>
-        These settings can be used to configure Markdown rendering in different parts of the product, including the
-        Text/Markdown widget. When changing settings for allowed image sources, the page will be reloaded afterwards to
-        make sure they are applied.
+        {t(
+          'These settings can be used to configure Markdown rendering in different parts of the product, including the Text/Markdown widget. When changing settings for allowed image sources, the page will be reloaded afterwards to make sure they are applied.',
+        )}
       </p>
 
-      {loadError && <FetchErrorAlert message="Could not load the Markdown configuration" error={loadError} />}
+      {loadError && <FetchErrorAlert message={t('Could not load the Markdown configuration')} error={loadError} />}
       {!loadError && !viewConfig && <Spinner />}
       {viewConfig && (
         <>
           <StyledDefList>
-            <dt>Allow images from all sources:</dt>
-            <dd>{viewConfig.allow_all_image_sources ? 'Enabled' : 'Disabled'}</dd>
-            <dt>Allowed imaged sources (comma-separated):</dt>
+            <dt>{t('Allow images from all sources:')}</dt>
+            <dd>{viewConfig.allow_all_image_sources ? t('Enabled') : t('Disabled')}</dd>
+            <dt>{t('Allowed imaged sources (comma-separated):')}</dt>
             <dd>{viewConfig.allowed_image_sources || '-'}</dd>
           </StyledDefList>
 
@@ -117,7 +119,7 @@ const MarkdownConfig = () => {
                 onClick={() => {
                   setShowModal(true);
                 }}>
-                Edit configuration
+                {t('Edit configuration')}
               </Button>
             </p>
           </IfPermitted>
@@ -138,9 +140,9 @@ const MarkdownConfig = () => {
                             type="checkbox"
                             name="allow_all_image_sources"
                             id="allow_all_image_sources"
-                            label={<LabelSpan>Allow images from all sources</LabelSpan>}
+                            label={<LabelSpan>{t('Allow images from all sources')}</LabelSpan>}
                           />
-                          <InputDescription help="If enabled, images can be embedded from all sources." />
+                          <InputDescription help={t('If enabled, images can be embedded from all sources.')} />
                         </Col>
                         <Col sm={12}>
                           <FormikInput
@@ -148,9 +150,9 @@ const MarkdownConfig = () => {
                             name="allowed_image_sources"
                             id="allowed_image_sources"
                             disabled={values.allow_all_image_sources === true}
-                            label={<LabelSpan>Allowed images sources (comma-separated)</LabelSpan>}
+                            label={<LabelSpan>{t('Allowed images sources (comma-separated)')}</LabelSpan>}
                           />
-                          <InputDescription help="Allowed image sources for image embedding markdown documents." />
+                          <InputDescription help={t('Allowed image sources for image embedding markdown documents.')} />
                         </Col>
                       </Row>
                     </div>
@@ -161,8 +163,8 @@ const MarkdownConfig = () => {
                       onCancel={resetConfig}
                       isSubmitting={isSubmitting}
                       isAsyncSubmit
-                      submitLoadingText="Update configuration"
-                      submitButtonText="Update configuration"
+                      submitLoadingText={t('Update configuration')}
+                      submitButtonText={t('Update configuration')}
                     />
                   </Modal.Footer>
                 </Form>

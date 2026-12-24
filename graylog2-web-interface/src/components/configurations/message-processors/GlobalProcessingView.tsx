@@ -17,6 +17,8 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
+
 type Props = {
   gracePeriod: string;
 };
@@ -41,15 +43,16 @@ const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
 
 const GlobalProcessingView = ({ gracePeriod }: Props) => (
   <Wrapper>
-    <h2>Global Processing Rules Configuration</h2>
+    <h2>{translate('Global Processing Rules Configuration')}</h2>
     <p>
-      Global Processing Rules are applied after receipt by an Input, and before processing rules applied by Message
-      Processors.
+      {translate(
+        'Global Processing Rules are applied after receipt by an Input, and before processing rules applied by Message Processors.',
+      )}
     </p>
     <StyledDefList>
-      <dt>Future Timestamp Normalization:</dt>
-      <dd>{gracePeriod ? 'Enabled' : 'Disabled'}</dd>
-      <dt>Grace Period:</dt>
+      <dt>{translate('Future Timestamp Normalization:')}</dt>
+      <dd>{gracePeriod ? translate('Enabled') : translate('Disabled')}</dd>
+      <dt>{translate('Grace Period:')}</dt>
       <dd>{gracePeriod}</dd>
     </StyledDefList>
   </Wrapper>

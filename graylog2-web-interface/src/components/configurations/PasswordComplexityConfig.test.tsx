@@ -53,7 +53,7 @@ describe('PasswordComplexityConfig', () => {
   it('renders current password requirements', async () => {
     render(<PasswordComplexityConfig />);
 
-    expect(await screen.findByRole('definition', { name: /require lowercase letters:/i })).toHaveTextContent(
+    expect(await screen.findByRole('definition', { name: /require lowercase letters/i })).toHaveTextContent(
       /Required/i,
     );
   });

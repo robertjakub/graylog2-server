@@ -29,6 +29,7 @@ import UserNotification from 'util/UserNotification';
 import DecoratorList from 'views/components/messagelist/decorators/DecoratorList';
 import type { Decorator, DecoratorType } from 'views/components/messagelist/decorators/Types';
 import { defaultCompare } from 'logic/DefaultCompare';
+import useTranslation from 'i18n/useTranslation';
 
 import DecoratorsConfigUpdate from './decorators/DecoratorsConfigUpdate';
 import { DEFAULT_SEARCH_ID } from './decorators/StreamSelect';
@@ -36,6 +37,7 @@ import DecoratorsUpdater from './decorators/DecoratorsUpdater';
 import formatDecorator from './decorators/FormatDecorator';
 
 const DecoratorsConfig = () => {
+  const { t } = useTranslation();
   const { data: streams, isLoading: streamsLoading } = useQuery<Array<Stream>>({
     queryKey: ['streamsMap'],
     queryFn: () => fetchStreams(),
@@ -62,12 +64,16 @@ const DecoratorsConfig = () => {
     (newDecorators: Array<Decorator>) =>
       DecoratorsUpdater(newDecorators, decorators)
         .then(
-          () => UserNotification.success('Updated decorators configuration.', 'Success!'),
-          (error) => UserNotification.error(`Unable to save new decorators: ${error}`, 'Saving decorators failed'),
+          () => UserNotification.success(t('Updated decorators configuration.'), t('Success!')),
+          (error) =>
+            UserNotification.error(
+              t('Unable to save new decorators: {error}', { error }),
+              t('Saving decorators failed'),
+            ),
         )
         .then(() => refetchDecorators())
         .then(closeModal),
-    [closeModal, decorators, refetchDecorators],
+    [closeModal, decorators, refetchDecorators, t],
   );
 
   const decoratorMap = useMemo(() => {
@@ -76,7 +82,7 @@ const DecoratorsConfig = () => {
     }
 
     if (!decorators || decorators.length === 0) {
-      return <i>No decorators currently configured.</i>;
+      return <i>{t('No decorators currently configured.')}</i>;
     }
 
     const decoratorsGroupedByStream = groupBy(decorators, (decorator) => decorator.stream || DEFAULT_SEARCH_ID);
@@ -100,7 +106,7 @@ const DecoratorsConfig = () => {
           </dd>
         </>
       ));
-  }, [decorators, decoratorsLoading, streamsMap, types, typesLoading]);
+  }, [decorators, decoratorsLoading, streamsMap, t, types, typesLoading]);
 
   if (streamsLoading || typesLoading || decoratorsLoading) {
     return <Spinner />;
@@ -108,12 +114,12 @@ const DecoratorsConfig = () => {
 
   return (
     <div>
-      <h2>Decorators Configuration</h2>
-      <p>These are the currently configured decorators grouped by stream:</p>
+      <h2>{t('Decorators Configuration')}</h2>
+      <p>{t('These are the currently configured decorators grouped by stream:')}</p>
       <p>{decoratorMap}</p>
       <IfPermitted permissions="decorators:edit">
         <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-          Edit configuration
+          {t('Edit configuration')}
         </Button>
       </IfPermitted>
       <DecoratorsConfigUpdate

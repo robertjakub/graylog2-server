@@ -16,11 +16,15 @@
  */
 import * as React from 'react';
 import { useContext } from 'react';
+import userEvent from '@testing-library/user-event';
 import { render, screen } from 'wrappedTestingLibrary';
 
+import Store from 'logic/local-storage/Store';
+import { asMock } from 'helpers/mocking';
 import AppIntlProvider from 'i18n/AppIntlProvider';
 import LanguageContext from 'i18n/LanguageContext';
 import useTranslation from 'i18n/useTranslation';
+import { saveUserPreferences } from 'api/preferences';
 
 jest.mock('api/preferences', () => ({
   saveUserPreferences: jest.fn(() => Promise.resolve()),
@@ -79,6 +83,19 @@ describe('AppIntlProvider', () => {
     expect(screen.getByTestId('current-locale')).toHaveTextContent('en-US');
   });
 
+  it('switches the language and persists the choice to localStorage', async () => {
+    const user = userEvent.setup();
+
+    renderWithProvider();
+    await screen.findByText('Log out');
+
+    await user.click(screen.getByRole('button', { name: 'Switch to German' }));
+
+    await screen.findByText('Abmelden');
+    expect(screen.getByTestId('current-locale')).toHaveTextContent('de-DE');
+    expect(Store.get('locale')).toBe('de-DE');
+    expect(saveUserPreferences).not.toHaveBeenCalled();
+  });
 
   it('prefers the locale stored in the user preferences', async () => {
     mockCurrentUserSnapshot.currentUser = {
@@ -92,7 +109,41 @@ describe('AppIntlProvider', () => {
     expect(screen.getByTestId('current-locale')).toHaveTextContent('pl-PL');
   });
 
+  it('saves the locale to the user preferences for logged-in users', async () => {
+    const user = userEvent.setup();
 
+    mockCurrentUserSnapshot.currentUser = {
+      username: 'admin',
+      read_only: false,
+      preferences: { updateUnfocussed: false },
+    };
+    renderWithProvider();
+    await screen.findByText('Log out');
+
+    await user.click(screen.getByRole('button', { name: 'Switch to German' }));
+
+    await screen.findByText('Abmelden');
+    expect(asMock(saveUserPreferences)).toHaveBeenCalledWith(
+      'admin',
+      { updateUnfocussed: false, locale: 'de-DE' },
+      undefined,
+      false,
+    );
+  });
+
+  it('does not save preferences for read-only users but still persists locally', async () => {
+    const user = userEvent.setup();
+
+    mockCurrentUserSnapshot.currentUser = { username: 'admin', read_only: true, preferences: {} };
+    renderWithProvider();
+    await screen.findByText('Log out');
+
+    await user.click(screen.getByRole('button', { name: 'Switch to German' }));
+
+    await screen.findByText('Abmelden');
+    expect(saveUserPreferences).not.toHaveBeenCalled();
+    expect(Store.get('locale')).toBe('de-DE');
+  });
 
   it('ignores invalid locales in the user preferences', async () => {
     mockCurrentUserSnapshot.currentUser = {

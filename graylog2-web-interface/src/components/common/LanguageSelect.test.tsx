@@ -20,7 +20,9 @@ import { render, screen, within } from 'wrappedTestingLibrary';
 
 import Store from 'logic/local-storage/Store';
 import AppIntlProvider from 'i18n/AppIntlProvider';
+import LanguageContext from 'i18n/LanguageContext';
 import LanguageSelect from 'components/common/LanguageSelect';
+import { SUPPORTED_LOCALES } from 'i18n/locales';
 
 describe('LanguageSelect', () => {
   beforeEach(() => {
@@ -38,6 +40,7 @@ describe('LanguageSelect', () => {
 
     expect(select).toHaveValue('en-US');
     expect(within(select).getByRole('option', { name: 'English' })).toBeInTheDocument();
+    expect(within(select).getByRole('option', { name: 'Deutsch' })).toBeInTheDocument();
     expect(within(select).getByRole('option', { name: 'Polski' })).toBeInTheDocument();
     expect(screen.getByText('Language')).toBeInTheDocument();
   });
@@ -60,4 +63,18 @@ describe('LanguageSelect', () => {
     expect(Store.get('locale')).toBe('pl-PL');
   });
 
+  it('calls setLocale with the selected language', async () => {
+    const user = userEvent.setup();
+    const setLocale = jest.fn();
+
+    render(
+      <LanguageContext.Provider value={{ locale: 'en-US', setLocale, supportedLocales: SUPPORTED_LOCALES }}>
+        <LanguageSelect />
+      </LanguageContext.Provider>,
+    );
+
+    await user.selectOptions(screen.getByLabelText('Language'), 'de-DE');
+
+    expect(setLocale).toHaveBeenCalledWith('de-DE');
+  });
 });

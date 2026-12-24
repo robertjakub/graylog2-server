@@ -59,6 +59,7 @@ describe('StreamDeleteModal', () => {
 
   it.each([
     ['en-US', 'remove stream'],
+    ['de-DE', 'entfernen'],
     ['pl-PL', 'usunąć strumień'],
   ])('interpolates the stream title into the translated confirmation in %s', (_locale, expected) => {
     renderModal(_locale);

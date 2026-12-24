@@ -12,6 +12,7 @@
 import moment from 'moment';
 
 // Side-effect imports: moment does not bundle locales automatically.
+import 'moment/locale/de';
 import 'moment/locale/pl';
 
 /**
@@ -23,7 +24,7 @@ import 'moment/locale/pl';
  */
 export const setMomentLocale = (locale: string): void => {
   const language = String(locale || 'en').split('-')[0];
-  const supportedLanguages = ['en', 'pl'];
+  const supportedLanguages = ['en', 'pl', 'de'];
 
   moment.locale(supportedLanguages.includes(language) ? language : 'en');
 };

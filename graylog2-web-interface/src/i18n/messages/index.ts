@@ -34,6 +34,24 @@ import en_pipelines_rules from './en-US/pipelines-rules.json';
 import en_content_packs from './en-US/content-packs.json';
 import en_sidecars from './en-US/sidecars.json';
 import en_preflight from './en-US/preflight.json';
+import de_common from './de-DE/common.json';
+import de_server from './de-DE/server.json';
+import de_search from './de-DE/search.json';
+import de_indices from './de-DE/indices.json';
+import de_events from './de-DE/events.json';
+import de_datanode from './de-DE/datanode.json';
+import de_collectors from './de-DE/collectors.json';
+import de_integrations from './de-DE/integrations.json';
+import de_pages from './de-DE/pages.json';
+import de_lookup_tables from './de-DE/lookup-tables.json';
+import de_inputs_outputs from './de-DE/inputs-outputs.json';
+import de_users_auth from './de-DE/users-auth.json';
+import de_system_config from './de-DE/system-config.json';
+import de_streams from './de-DE/streams.json';
+import de_pipelines_rules from './de-DE/pipelines-rules.json';
+import de_content_packs from './de-DE/content-packs.json';
+import de_sidecars from './de-DE/sidecars.json';
+import de_preflight from './de-DE/preflight.json';
 import pl_common from './pl-PL/common.json';
 import pl_server from './pl-PL/server.json';
 import pl_search from './pl-PL/search.json';
@@ -111,6 +129,26 @@ const messagesByLocale: Record<SupportedLocale, Messages> = {
     'content-packs': en_content_packs,
     sidecars: en_sidecars,
     preflight: en_preflight,
+  }),
+  'de-DE': mergeDomains({
+    common: de_common,
+    server: de_server,
+    search: de_search,
+    indices: de_indices,
+    events: de_events,
+    datanode: de_datanode,
+    collectors: de_collectors,
+    integrations: de_integrations,
+    pages: de_pages,
+    'lookup-tables': de_lookup_tables,
+    'inputs-outputs': de_inputs_outputs,
+    'users-auth': de_users_auth,
+    'system-config': de_system_config,
+    streams: de_streams,
+    'pipelines-rules': de_pipelines_rules,
+    'content-packs': de_content_packs,
+    sidecars: de_sidecars,
+    preflight: de_preflight,
   }),
   'pl-PL': mergeDomains({
     common: pl_common,

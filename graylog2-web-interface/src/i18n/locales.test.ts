@@ -19,16 +19,18 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES, detectBrowserLocale, normalizeLocale
 describe('normalizeLocale', () => {
   it('matches supported locales', () => {
     expect(normalizeLocale('en-US')).toBe('en-US');
+    expect(normalizeLocale('de-DE')).toBe('de-DE');
     expect(normalizeLocale('pl-PL')).toBe('pl-PL');
   });
 
   it('normalizes underscores, casing and whitespace', () => {
     expect(normalizeLocale('en_US')).toBe('en-US');
+    expect(normalizeLocale('DE-de')).toBe('de-DE');
     expect(normalizeLocale(' pl_PL ')).toBe('pl-PL');
   });
 
   it('falls back to the language subtag', () => {
-    expect(normalizeLocale('en')).toBe('en-US');
+    expect(normalizeLocale('de-AT')).toBe('de-DE');
     expect(normalizeLocale('pl')).toBe('pl-PL');
   });
 
@@ -58,7 +60,7 @@ describe('detectBrowserLocale', () => {
   it('picks the first supported language from navigator.languages', () => {
     setBrowserLanguages(['es-ES', 'de-DE', 'en-US'], 'es-ES');
 
-    expect(detectBrowserLocale()).toBe('en-US');
+    expect(detectBrowserLocale()).toBe('de-DE');
   });
 
   it('falls back to navigator.language', () => {
@@ -94,10 +96,10 @@ describe('resolveLocale', () => {
   });
 
   it('uses the browser language when there is no valid preference', () => {
-    setBrowserLanguages(['en-GB'], 'en-GB');
+    setBrowserLanguages(['de-DE'], 'de-DE');
 
-    expect(resolveLocale(undefined)).toBe('en-US');
-    expect(resolveLocale('es-ES')).toBe('en-US');
+    expect(resolveLocale(undefined)).toBe('de-DE');
+    expect(resolveLocale('es-ES')).toBe('de-DE');
   });
 
   it(`falls back to ${DEFAULT_LOCALE} when nothing matches`, () => {

@@ -14,15 +14,24 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import styled, { css, useTheme } from 'styled-components';
 
 import type { PlotLayout } from 'views/components/visualizations/GenericPlot';
 import GenericPlot from 'views/components/visualizations/GenericPlot';
 import { getHoverTemplateSettings } from 'views/components/visualizations/utils/chartLayoutGenerators';
 import FieldUnit from 'views/logic/aggregationbuilder/FieldUnit';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
-import { canZoomIn, getGraphHeight, getTrafficLimitLabel, getYAxis, getZoomedYAxis } from './trafficGraphLayout';
+import {
+  canZoomIn,
+  getGraphHeight,
+  getTrafficLimitLabel,
+  getXTicks,
+  getYAxis,
+  getZoomedYAxis,
+} from './trafficGraphLayout';
 
 type Props = {
   traffic: { [key: string]: number };
@@ -62,6 +71,7 @@ const trafficLimitLegend: Partial<PlotLayout> = {
 };
 
 const TrafficGraph = ({ width, traffic, trafficLimit = undefined }: Props) => {
+  const { t, intl } = useTranslation();
   const theme = useTheme();
 
   const yValues = useMemo(() => Object.values(traffic), [traffic]);
@@ -107,6 +117,14 @@ const TrafficGraph = ({ width, traffic, trafficLimit = undefined }: Props) => {
   const yAxis = useMemo(() => getYAxis(yValues, trafficLimit), [trafficLimit, yValues]);
   const zoomedYAxis = useMemo(() => getZoomedYAxis(yValues), [yValues]);
 
+  // Plotly's strftime is English-only, so the axis labels are computed with moment
+  // instead. Recomputed when the visible range changes, i.e. on zoom.
+  const [visibleRange, setVisibleRange] = useState<{ from: string; to: string } | undefined>(undefined);
+  const xTicks = useMemo(
+    () => getXTicks(Object.keys(traffic), visibleRange, intl.locale),
+    [traffic, visibleRange, intl.locale],
+  );
+
   const layout: Partial<PlotLayout> = useMemo(
     () => ({
       showlegend: false,
@@ -115,10 +133,11 @@ const TrafficGraph = ({ width, traffic, trafficLimit = undefined }: Props) => {
       },
       xaxis: {
         type: 'date',
-        tickformat: '%b %d',
+        ...xTicks,
+        // Tooltip dates still go through strftime, which moment cannot influence.
         hoverformat: '%b %d, %Y',
         title: {
-          text: 'Date (UTC)',
+          text: translate('Date (UTC)'),
         },
       },
       hovermode: 'x',
@@ -166,7 +185,7 @@ const TrafficGraph = ({ width, traffic, trafficLimit = undefined }: Props) => {
         },
       ],
     }),
-    [theme.colors.global.link, trafficLimit, yAxis, zoomedYAxis],
+    [theme.colors.global.link, trafficLimit, yAxis, zoomedYAxis, xTicks],
   );
 
   const trafficLayout = useMemo(() => {
@@ -176,8 +195,8 @@ const TrafficGraph = ({ width, traffic, trafficLimit = undefined }: Props) => {
   }, [layout, trafficLimit, trafficLimitAnnotationShape]);
 
   return (
-    <GraphWrapper $width={width} $height={getGraphHeight(trafficLimit)} role="figure" aria-label="Traffic graph">
-      <GenericPlot chartData={chartData} layout={trafficLayout} />
+    <GraphWrapper $width={width} $height={getGraphHeight(trafficLimit)} role="figure" aria-label={t('Traffic graph')}>
+      <GenericPlot chartData={chartData} layout={trafficLayout} onZoom={(from, to) => setVisibleRange({ from, to })} />
     </GraphWrapper>
   );
 };

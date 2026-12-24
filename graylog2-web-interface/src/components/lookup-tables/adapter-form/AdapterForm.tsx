@@ -26,6 +26,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
+import { translate } from 'i18n/translate';
 
 import AdapterFormFields from './AdapterFormFields';
 
@@ -118,8 +119,8 @@ const DataAdapterForm = ({ type, title, saved, onCancel, create = false, dataAda
               {canModify && (
                 <Row $align="center" $justify="flex-end">
                   <FormSubmit
-                    submitButtonText={create ? 'Create adapter' : 'Update adapter'}
-                    submitLoadingText={create ? 'Creating adapter...' : 'Updating adapter...'}
+                    submitButtonText={create ? translate('Create adapter') : translate('Update adapter')}
+                    submitLoadingText={create ? translate('Creating adapter...') : translate('Updating adapter...')}
                     isSubmitting={isSubmitting || creatingAdapter || updatingAdapter}
                     disabledSubmit={isSubmitting || creatingAdapter || updatingAdapter || !isValid}
                     isAsyncSubmit

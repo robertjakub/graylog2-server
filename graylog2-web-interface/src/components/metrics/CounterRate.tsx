@@ -18,6 +18,7 @@ import React from 'react';
 import numeral from 'numeral';
 
 import TimeHelper from 'util/TimeHelper';
+import { translate } from 'i18n/translate';
 
 type Props = {
   metric?: any;
@@ -127,7 +128,7 @@ class CounterRate extends React.Component<
         {this.props.showTotal && (
           <span key="absolute" className="number-format">
             {' '}
-            ({numeral(count).format('0')} total)
+            ({numeral(count).format('0')} {translate('total')})
           </span>
         )}
       </span>

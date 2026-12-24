@@ -19,6 +19,7 @@ import { useState } from 'react';
 
 import { Button } from 'components/bootstrap';
 import { ConfigurationForm } from 'components/configurationforms';
+import useTranslation from 'i18n/useTranslation';
 
 type EditOutputButtonProps = {
   output: any;
@@ -33,6 +34,7 @@ const EditOutputButton = ({
   getTypeDefinition,
   onUpdate = () => {},
 }: EditOutputButtonProps) => {
+  const { t } = useTranslation();
   const [typeDefinition, setTypeDefinition] = useState<any>(null);
   const onModalClose = () => setTypeDefinition(null);
   const handleClick = () => {
@@ -59,9 +61,9 @@ const EditOutputButton = ({
           configFields={typeDefinition}
           title={`Editing Output ${output.title}`}
           typeName={output.type}
-          titleHelpText="Select a name of your new output that describes it."
+          titleHelpText={t('Select a name of your new output that describes it.')}
           submitAction={handleSubmit}
-          submitButtonText="Update output"
+          submitButtonText={t('Update output')}
           values={output.configuration}
           titleValue={output.title}
         />

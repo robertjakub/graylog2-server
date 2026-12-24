@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import OverlayDropdownButton from 'components/common/OverlayDropdownButton';
+import { translate } from 'i18n/translate';
 
 import { MORE_ACTIONS_TITLE, MORE_ACTIONS_HOVER_TITLE } from './Constants';
 
@@ -25,9 +26,9 @@ type Props = React.PropsWithChildren<{
 }>;
 const MoreActions = ({ children = undefined, disabled = false }: Props) => (
   <OverlayDropdownButton
-    title={MORE_ACTIONS_TITLE}
+    title={translate(MORE_ACTIONS_TITLE)}
     bsSize="xsmall"
-    buttonTitle={MORE_ACTIONS_HOVER_TITLE}
+    buttonTitle={translate(MORE_ACTIONS_HOVER_TITLE)}
     disabled={disabled}>
     {children}
   </OverlayDropdownButton>

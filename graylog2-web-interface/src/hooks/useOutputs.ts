@@ -21,6 +21,7 @@ import { SystemOutputs } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 export type Output = {
   id: string;
@@ -51,7 +52,12 @@ const useOutputs = (
 } => {
   const { data, refetch, isInitialLoading } = useQuery({
     queryKey: keyFn(),
-    queryFn: () => defaultOnError(fetchOutputs(), 'Loading outputs failed with status', 'Could not load outputs'),
+    queryFn: () =>
+      defaultOnError(
+        fetchOutputs(),
+        translate('Loading outputs failed with status'),
+        translate('Could not load outputs'),
+      ),
     placeholderData: keepPreviousData,
     enabled,
   });

@@ -19,13 +19,14 @@ import { FastField } from 'formik';
 
 import { Input } from 'components/bootstrap';
 import { TimezoneSelect } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const TimezoneFormGroup = () => (
   <FastField name="timezone">
     {({ field: { name, value, onChange } }) => (
       <Input
         id="timezone-select"
-        label="Time Zone"
+        label={translate('Time Zone')}
         help="Choose your local time zone or leave it as it is to use the browser's default."
         labelClassName="col-sm-3"
         wrapperClassName="col-sm-9">

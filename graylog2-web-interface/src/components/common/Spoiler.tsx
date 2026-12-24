@@ -18,6 +18,8 @@ import * as React from 'react';
 import { Spoiler as MantineSpoiler } from '@mantine/core';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
+
 const StyledSpoiler = styled(MantineSpoiler)(
   ({ theme }) => css`
     .mantine-Spoiler-control {
@@ -37,10 +39,14 @@ const Spoiler = ({
   maxHeight,
   children = undefined,
   className = undefined,
-  showLabel = 'Show more',
-  hideLabel = 'Hide',
+  showLabel,
+  hideLabel,
 }: Props) => (
-  <StyledSpoiler maxHeight={maxHeight} showLabel={showLabel} hideLabel={hideLabel} className={className}>
+  <StyledSpoiler
+    maxHeight={maxHeight}
+    showLabel={showLabel ?? translate('Show more')}
+    hideLabel={hideLabel ?? translate('Hide')}
+    className={className}>
     {children}
   </StyledSpoiler>
 );

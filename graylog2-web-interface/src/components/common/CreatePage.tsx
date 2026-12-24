@@ -24,6 +24,7 @@ import { Alert, Col, Row } from 'components/bootstrap';
 import DocumentTitle from 'components/common/DocumentTitle';
 import FormSubmit from 'components/common/FormSubmit';
 import PageHeader from 'components/common/PageHeader';
+import useTranslation from 'i18n/useTranslation';
 
 type ContentProps = {
   entityName: string;
@@ -42,6 +43,7 @@ const CreatePageContent = ({
   submitError,
   children,
 }: ContentProps) => {
+  const { t } = useTranslation();
   const { isSubmitting, isValidating, isValid } = useFormikContext();
   const title = `Create ${entityName}`;
   const entityNameLower = entityName.toLowerCase();
@@ -56,7 +58,7 @@ const CreatePageContent = ({
           <Form>
             {children}
             {submitError && (
-              <Alert bsStyle="danger" title="Failed to save">
+              <Alert bsStyle="danger" title={t('Failed to save')}>
                 {submitError}
               </Alert>
             )}

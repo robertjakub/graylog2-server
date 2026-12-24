@@ -23,6 +23,7 @@ import copyToClipboard from 'util/copyToClipboard';
 import type { TelemetryDebugEntry } from 'logic/telemetry/debug/TelemetryDebugStore';
 import { telemetryDebugStore, isTelemetryDebugEnabled } from 'logic/telemetry/debug/TelemetryDebugStore';
 import zIndices from 'theme/z-indices';
+import useTranslation from 'i18n/useTranslation';
 
 import TelemetryDebugEntryRow from './TelemetryDebugEntryRow';
 
@@ -149,6 +150,7 @@ const matchesFilter = (entry: TelemetryDebugEntry, filter: string) => {
  * TelemetryDebugStore); toggled via the dev-mode quick-jump action or localStorage.
  */
 const TelemetryDebugOverlay = () => {
+  const { t } = useTranslation();
   const enabled = useSyncExternalStore(telemetryDebugStore.subscribe, isTelemetryDebugEnabled);
   const liveEntries = useSyncExternalStore(telemetryDebugStore.subscribe, telemetryDebugStore.getEntries);
   const [open, setOpen] = useState(false);
@@ -190,7 +192,7 @@ const TelemetryDebugOverlay = () => {
 
   if (!open) {
     return (
-      <Badge type="button" aria-label="Telemetry debug" onClick={() => setOpen(true)}>
+      <Badge type="button" aria-label={t('Telemetry debug')} onClick={() => setOpen(true)}>
         Telemetry debug: {liveEntries.length}
       </Badge>
     );
@@ -206,11 +208,11 @@ const TelemetryDebugOverlay = () => {
   };
 
   return (
-    <Drawer role="region" aria-label="Telemetry debug panel" style={{ height: `${height}px` }}>
+    <Drawer role="region" aria-label={t('Telemetry debug panel')} style={{ height: `${height}px` }}>
       <ResizeHandle
         role="separator"
         aria-orientation="horizontal"
-        aria-label="Resize telemetry debug panel"
+        aria-label={t('Resize telemetry debug panel')}
         onPointerDown={handleDragStart}
         onPointerMove={handleDragMove}
         onPointerUp={handleDragEnd}
@@ -219,8 +221,8 @@ const TelemetryDebugOverlay = () => {
         <Title>Telemetry Debug ({entries.length})</Title>
         <FilterInput
           type="text"
-          aria-label="Filter events"
-          placeholder="Filter by event name or payload..."
+          aria-label={t('Filter events')}
+          placeholder={t('Filter by event name or payload...')}
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
@@ -237,7 +239,7 @@ const TelemetryDebugOverlay = () => {
           Clear
         </Button>
         <Button bsSize="xsmall" onClick={() => copyToClipboard(JSON.stringify(entries, null, 2))}>
-          Export session
+          {t('Export session')}
         </Button>
         <Spacer />
         <Button bsSize="xsmall" onClick={() => setOpen(false)}>
@@ -246,15 +248,15 @@ const TelemetryDebugOverlay = () => {
       </Toolbar>
       <Body>
         {visible.length === 0 ? (
-          <EmptyHint>No telemetry events recorded yet — interact with the app to see them here.</EmptyHint>
+          <EmptyHint>{t('No telemetry events recorded yet — interact with the app to see them here.')}</EmptyHint>
         ) : (
           <Table condensed>
             <thead>
               <tr>
-                <th>Time</th>
+                <th>{t('Time')}</th>
                 <th>Event</th>
-                <th>Action</th>
-                <th>Status</th>
+                <th>{t('Action')}</th>
+                <th>{t('Status')}</th>
               </tr>
             </thead>
             <tbody>

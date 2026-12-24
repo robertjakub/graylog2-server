@@ -19,6 +19,7 @@ import * as React from 'react';
 import { Button, Modal } from 'components/bootstrap';
 import { ModalButtonToolbar } from 'components/common';
 import MediaPreviewContext from 'components/common/media-preview/MediaPreviewContext';
+import useTranslation from 'i18n/useTranslation';
 
 import Preview from './Preview';
 
@@ -29,10 +30,12 @@ type Props = {
 };
 
 function PreviewModal({ value, show, onClose }: Props) {
+  const { t } = useTranslation();
+
   return (
     <Modal show={show} onHide={onClose}>
       <Modal.Header>
-        <Modal.Title>Markdown Preview</Modal.Title>
+        <Modal.Title>{t('Markdown Preview')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {/* The overlay of enlarged images and diagrams would open behind this modal. */}

@@ -24,6 +24,7 @@ import type { UrlQueryFilters } from 'components/common/EntityFilters/types';
 import { slicesQueryKey } from 'components/common/PaginatedEntityTable/slicing/queryKeys';
 import useOnRefresh from 'components/common/PaginatedEntityTable/useOnRefresh';
 import useTableFetchContext from 'components/common/PaginatedEntityTable/useTableFetchContext';
+import { translate } from 'i18n/translate';
 
 export type FetchSlices = (
   column: string,
@@ -45,7 +46,7 @@ const useFetchSlices = (fetchSlices: FetchSlices, sliceRenderers?: SliceRenderer
         fetchSlices(sliceCol, query, filters).then(
           ({ slices }) => sliceRenderers?.[sliceCol]?.extendSlices?.(slices) ?? slices,
         ),
-        'Error fetching table slices',
+        translate('Error fetching table slices'),
       ),
   });
   useOnRefresh(refetch);

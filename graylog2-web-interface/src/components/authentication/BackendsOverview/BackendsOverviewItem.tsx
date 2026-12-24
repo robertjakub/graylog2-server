@@ -28,6 +28,7 @@ import AuthenticationDomain from 'domainActions/authentication/AuthenticationDom
 import { AUTHENTICATION_QUERY_KEY } from 'hooks/useAuthentication';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
 import { Button, ButtonToolbar } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   authenticationBackend: AuthenticationBackend;
@@ -108,17 +109,17 @@ const ActionsCell = ({
           <>
             <EditButton authenticationBackend={authenticationBackend} />
             <Button onClick={_deactivateBackend} bsStyle="warning" bsSize="xs" type="button">
-              Deactivate
+              {translate('Deactivate')}
             </Button>
           </>
         ) : (
           <>
             <EditButton authenticationBackend={authenticationBackend} />
             <Button onClick={_activateBackend} bsStyle="warning" bsSize="xs" type="button">
-              Activate
+              {translate('Activate')}
             </Button>
             <Button onClick={_deleteBackend} bsStyle="danger" bsSize="xs" type="button">
-              Delete
+              {translate('Delete')}
             </Button>
           </>
         )}

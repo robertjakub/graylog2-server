@@ -22,6 +22,7 @@ import type { AllowListConfig } from 'components/configurations/Types';
 import { ConfigurationType } from 'components/configurations/ConfigurationTypes';
 import { CLUSTER_CONFIG_QUERY_KEY } from 'hooks/useClusterConfig';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const URL_ALLOWLIST_QUERY_KEY = ['system', 'urlallowlist'];
 
@@ -43,7 +44,7 @@ export const useUpdateUrlAllowList = (): { updateUrlAllowList: (config: AllowLis
   const { mutateAsync: updateUrlAllowList } = useMutation({
     mutationFn: (config: AllowListConfig) => SystemUrlAllowlist.put(config),
     onSuccess: (_result, config) => {
-      UserNotification.success('Url allowlist Configuration updated successfully');
+      UserNotification.success(translate('Url allowlist Configuration updated successfully'));
       // Other nodes may still serve their cached allowlist, so a reload could return the old one.
       queryClient.setQueryData(URL_ALLOWLIST_QUERY_KEY, config);
 
@@ -52,7 +53,10 @@ export const useUpdateUrlAllowList = (): { updateUrlAllowList: (config: AllowLis
       });
     },
     onError: (error) =>
-      UserNotification.error(`Url allowlist config update failed: ${error}`, 'Could not update Url allowlist'),
+      UserNotification.error(
+        translate('Url allowlist config update failed: {error}', { error: error }),
+        translate('Could not update Url allowlist'),
+      ),
   });
 
   return { updateUrlAllowList };

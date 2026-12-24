@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { StreamRulesInputs } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 const useStreamRulesInputs = () =>
   useQuery({
@@ -26,8 +27,8 @@ const useStreamRulesInputs = () =>
     queryFn: () =>
       StreamRulesInputs.list().catch((error) => {
         UserNotification.error(
-          `Fetching Stream Rule Inputs List failed with status: ${error}`,
-          'Could not retrieve Stream Rule Inputs',
+          translate('Fetching Stream Rule Inputs List failed with status: {error}', { error: error }),
+          translate('Could not retrieve Stream Rule Inputs'),
         );
 
         throw error;

@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Modal } from 'components/bootstrap';
 import ModalSubmit from 'components/common/ModalSubmit';
+import { translate } from 'i18n/translate';
 
 type Props = {
   btnConfirmDisabled?: boolean;
@@ -42,7 +43,7 @@ type Props = {
 const ConfirmDialog = ({
   btnConfirmDisabled = false,
   btnConfirmStyle = 'primary',
-  btnConfirmText = 'Confirm',
+  btnConfirmText,
   children,
   hideCancelButton = false,
   isAsyncSubmit = undefined,
@@ -53,6 +54,12 @@ const ConfirmDialog = ({
   submitLoadingText = undefined,
   title,
 }: Props) => {
+  // Was a module-scope prop default (`btnConfirmText = 'Confirm'`), so it was
+  // both untranslatable there and leaking: 28 of the 39 call sites rely on it,
+  // which is why confirmation dialogs showed an English button under a
+  // translated title and body. Resolved inside the component instead.
+  const confirmText = btnConfirmText ?? translate('Confirm');
+
   const onHide = hideCancelButton ? onConfirm : onCancel;
 
   const submit = hideCancelButton ? (
@@ -62,7 +69,7 @@ const ConfirmDialog = ({
       submitButtonType="button"
       disabledSubmit={btnConfirmDisabled}
       submitButtonStyle={btnConfirmStyle}
-      submitButtonText={btnConfirmText}
+      submitButtonText={confirmText}
     />
   ) : (
     <ModalSubmit
@@ -74,7 +81,7 @@ const ConfirmDialog = ({
       onCancel={onCancel}
       onSubmit={onConfirm}
       submitButtonStyle={btnConfirmStyle}
-      submitButtonText={btnConfirmText}
+      submitButtonText={confirmText}
       submitButtonType="button"
       submitLoadingText={submitLoadingText}
     />

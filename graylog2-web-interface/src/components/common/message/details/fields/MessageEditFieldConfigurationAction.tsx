@@ -18,11 +18,13 @@
 import React, { useState, useCallback } from 'react';
 
 import { Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import MessageFieldsEditModal from './MessageFieldsEditModal';
 import useSendFavoriteFieldTelemetry from './hooks/useSendFavoriteFieldTelemetry';
 
 const MessageEditFieldConfigurationAction = () => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
   const sendFavoriteFieldTelemetry = useSendFavoriteFieldTelemetry();
 
@@ -36,8 +38,8 @@ const MessageEditFieldConfigurationAction = () => {
 
   return (
     <>
-      <Button bsSize="small" onClick={onClick} title="Edit favorite fields">
-        Edit favorite fields
+      <Button bsSize="small" onClick={onClick} title={t('Edit favorite fields')}>
+        {t('Edit favorite fields')}
       </Button>
       {showModal && <MessageFieldsEditModal toggleEditMode={toggleEditMode} />}
     </>

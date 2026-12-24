@@ -31,6 +31,7 @@ import {
 } from 'components/bootstrap';
 import TextInput from 'components/common/TextInput';
 import { getValueFromInput } from 'util/FormsUtils';
+import useTranslation from 'i18n/useTranslation';
 
 /**
  * Returns a duration and unit compatible with `TimeUnitInput` from a duration accepted by `moment.duration()`
@@ -146,6 +147,7 @@ const TimeUnitInput = ({
   wrapperClassName = '',
   labelClassName = '',
 }: Props) => {
+  const { t } = useTranslation();
   const [checked, setChecked] = useState<boolean>(enabled ?? defaultEnabled);
   const [previousEnabled, setPreviousEnabled] = useState(enabled);
 
@@ -183,7 +185,9 @@ const TimeUnitInput = ({
 
   const unitOptions: UnitOption[] = unitValues
     .filter((option) => units.includes(option))
-    .map((option) => ({ value: option, label: option.toLowerCase() }));
+    // the VALUE stays the uppercase enum (it is sent to the API); only the
+    // displayed label is translated.
+    .map((option) => ({ value: option, label: t(option.toLowerCase()) }));
 
   return (
     <FormGroup>
@@ -196,8 +200,8 @@ const TimeUnitInput = ({
                 type="checkbox"
                 checked={getCheckedValue()}
                 onChange={handleCheckedChange}
-                title="Toggle time"
-                aria-label="Toggle time"
+                title={t('Toggle time')}
+                aria-label={t('Toggle time')}
               />
             </InputGroupAddon>
           )}
@@ -205,7 +209,7 @@ const TimeUnitInput = ({
             type={typeof value === 'string' ? 'text' : 'number'}
             name={name}
             disabled={!getCheckedValue() || disabled}
-            aria-label={label || 'Time unit input'}
+            aria-label={label || t('Time unit input')}
             onChange={(e) => handleValueChange(e)}
             value={getEffectiveValue() ?? ''}
           />

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import styled, { css } from 'styled-components';
 
 import NavItemStateIndicator from 'components/common/NavItemStateIndicator';
@@ -54,7 +55,9 @@ const NavItem = ({
   ...props
 }: React.ComponentProps<typeof NavItem> & { withMinHeight?: boolean }) => (
   <NavigationLink {...props} $withMinHeight={withMinHeight}>
-    <NavItemStateIndicator>{children}</NavItemStateIndicator>
+    {/* Nav labels come from the navigation config as plain strings; they are
+        message ids, so translate them here for every navbar variant. */}
+    <NavItemStateIndicator>{typeof children === 'string' ? translate(children) : children}</NavItemStateIndicator>
   </NavigationLink>
 );
 

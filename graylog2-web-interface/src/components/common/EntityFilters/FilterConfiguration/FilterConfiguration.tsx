@@ -24,6 +24,7 @@ import {
   isDateAttribute,
   isCustomComponentFilter,
 } from 'components/common/EntityFilters/helpers/AttributeIdentification';
+import { translate } from 'i18n/translate';
 
 import SuggestionsListFilter from './SuggestionsListFilter';
 import GenericFilterInput from './GenericFilterInput';
@@ -90,7 +91,12 @@ export const FilterConfiguration = ({
 }: FilterComponentProps) => (
   <>
     <MenuItem header>
-      {filter ? 'Edit' : 'Create'} {attribute.title.toLowerCase()} filter
+      {translate(filter ? 'Edit {attribute} filter' : 'Create {attribute} filter', {
+        // The attribute title is itself a catalog key; interpolating the raw value
+        // produced "Utwórz filtr event definition" -- a translated message with an
+        // untranslated hole in it.
+        attribute: translate(attribute.title).toLowerCase(),
+      })}
     </MenuItem>
     <FilterComponent
       attribute={attribute}

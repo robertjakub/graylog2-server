@@ -26,6 +26,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { IconButton } from 'components/common';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 const SliceHeader = styled.div(
   ({ theme }) => css`
@@ -69,6 +70,7 @@ const SliceHeaderControls = ({
     .filter((schema) => schema.sliceable && isPermitted(schema.permissions))
     .sort(({ title: title1 }, { title: title2 }) => defaultCompare(title1, title2));
   const sendTelemetry = useSendTelemetry(appSection);
+  const { t } = useTranslation();
   const onSliceColumn = (columnId: string) => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.ENTITY_DATA_TABLE.SLICE_COLUMN_SELECTED_SECTION, {
       app_action_value: 'slice-column-select',
@@ -86,8 +88,8 @@ const SliceHeaderControls = ({
 
   return (
     <SliceHeader>
-      <DropdownButton bsSize="small" title={activeColumnTitle ?? 'Slice by'} disabled={isSlicingReadOnly}>
-        <MenuItem header>Slice by</MenuItem>
+      <DropdownButton bsSize="small" title={activeColumnTitle ?? t('Slice by')} disabled={isSlicingReadOnly}>
+        <MenuItem header>{t('Slice by')}</MenuItem>
         {sliceableColumns.map((schema) => (
           <MenuItem key={schema.id} onClick={() => onSliceColumn(schema.id)}>
             {schema.title}
@@ -97,10 +99,10 @@ const SliceHeaderControls = ({
       <HeaderActions>
         {activeSlice && (
           <Button bsStyle="link" bsSize="sm" onClick={() => onChangeSlicing(sliceCol, undefined)}>
-            Unselect slice
+            {t('Unselect slice')}
           </Button>
         )}
-        <IconButton disabled={isSlicingReadOnly} name="close" title="No slicing" onClick={onRemoveSlicing} />
+        <IconButton disabled={isSlicingReadOnly} name="close" title={t('No slicing')} onClick={onRemoveSlicing} />
       </HeaderActions>
     </SliceHeader>
   );

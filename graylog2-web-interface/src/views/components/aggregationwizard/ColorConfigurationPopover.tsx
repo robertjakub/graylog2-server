@@ -21,6 +21,7 @@ import React, { useState, useCallback } from 'react';
 import Popover from 'components/common/Popover';
 import { ColorPicker } from 'components/common';
 import { colors as defaultColors } from 'views/components/visualizations/Colors';
+import useTranslation from 'i18n/useTranslation';
 
 export const ColorHintWrapper = styled.div`
   width: 25px;
@@ -40,6 +41,7 @@ export const ColorHint = styled.div(
 );
 
 const ColorConfigurationPopover = ({ onColorSelect, curColor, title }) => {
+  const { t } = useTranslation();
   const [showPopover, setShowPopover] = useState(false);
   const togglePopover = useCallback(() => setShowPopover((show) => !show), []);
   const _onColorSelect = useCallback(
@@ -54,7 +56,7 @@ const ColorConfigurationPopover = ({ onColorSelect, curColor, title }) => {
     <Popover position="top" withArrow opened={showPopover} onChange={setShowPopover}>
       <Popover.Target>
         <ColorHintWrapper>
-          <ColorHint aria-label="Color Hint" onClick={togglePopover} color={curColor} />
+          <ColorHint aria-label={t('Color Hint')} onClick={togglePopover} color={curColor} />
         </ColorHintWrapper>
       </Popover.Target>
       <Popover.Dropdown title={title}>

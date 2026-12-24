@@ -25,6 +25,7 @@ import NoSearchResult from 'components/common/NoSearchResult';
 import useIsKeyHeld from 'hooks/useIsKeyHeld';
 import Spinner from 'components/common/Spinner';
 import PaginatedList from 'components/common/PaginatedList';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div(
   ({ theme }) => css`
@@ -99,6 +100,7 @@ const SuggestionsList = ({
   suggestions,
   total,
 }: Props) => {
+  const { t } = useTranslation();
   const isShiftHeld = useIsKeyHeld('Shift');
   const handleSearchChange = useCallback(
     (newSearchQuery: string) => {
@@ -171,11 +173,11 @@ const SuggestionsList = ({
         </StyledPaginatedList>
       )}
       <PaddingContainer>
-        {!suggestions?.length && <NoSearchResult>No entities found</NoSearchResult>}
+        {!suggestions?.length && <NoSearchResult>{t('No entities found')}</NoSearchResult>}
 
         {multiSelect && (
           <Hint>
-            <i>Hold Shift to select multiple</i>
+            <i>{t('Hold Shift to select multiple')}</i>
           </Hint>
         )}
       </PaddingContainer>

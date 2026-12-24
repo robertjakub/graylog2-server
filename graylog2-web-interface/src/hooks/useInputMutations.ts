@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SystemInputs } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 import { KEY_PREFIX } from './usePaginatedInputs';
 
@@ -32,30 +33,39 @@ const useInputMutations = () => {
   const createMutation = useMutation({
     mutationFn: createInput,
     onError: (errorThrown) => {
-      UserNotification.error(`Saving input failed with status: ${errorThrown}`, 'Could not save input');
+      UserNotification.error(
+        translate('Saving input failed with status: {error}', { error: errorThrown }),
+        translate('Could not save input'),
+      );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully created.', 'Success!');
+      UserNotification.success(translate('Input has been successfully created.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: KEY_PREFIX });
     },
   });
   const updateMutation = useMutation({
     mutationFn: updateInput,
     onError: (errorThrown) => {
-      UserNotification.error(`Updating input failed with status: ${errorThrown}`, 'Could not update input');
+      UserNotification.error(
+        translate('Updating input failed with status: {error}', { error: errorThrown }),
+        translate('Could not update input'),
+      );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully updated.', 'Success!');
+      UserNotification.success(translate('Input has been successfully updated.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: ['inputs'] });
     },
   });
   const deleteMutation = useMutation({
     mutationFn: deleteInput,
     onError: (errorThrown) => {
-      UserNotification.error(`Deleting input failed with status: ${errorThrown}`, 'Could not delete input');
+      UserNotification.error(
+        translate('Deleting input failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete input'),
+      );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully deleted.', 'Success!');
+      UserNotification.success(translate('Input has been successfully deleted.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: KEY_PREFIX });
     },
   });

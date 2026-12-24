@@ -21,6 +21,7 @@ import { StreamOutputs } from '@graylog/server-api';
 
 import type { Output } from 'hooks/useOutputs';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const KEY_PREFIX = ['outputs', 'overview'];
 export const keyFn = (streamId: string) => [...KEY_PREFIX, streamId];
@@ -49,8 +50,8 @@ const useStreamOutputs = (
     queryFn: () =>
       defaultOnError(
         fetchStreamOutputs(streamId),
-        'Loading stream outputs failed with status',
-        'Could not load stream outputs',
+        translate('Loading stream outputs failed with status'),
+        translate('Could not load stream outputs'),
       ),
     placeholderData: keepPreviousData,
     enabled,

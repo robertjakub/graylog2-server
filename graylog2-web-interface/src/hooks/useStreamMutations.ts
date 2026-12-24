@@ -30,6 +30,7 @@ import {
   cloneStream as cloneStreamApi,
 } from 'api/streams';
 import type { CloneStreamRequest } from 'api/streams';
+import { translate } from 'i18n/translate';
 
 export type Stream = OriginalStream;
 
@@ -64,7 +65,10 @@ const useStreamMutations = () => {
       CurrentUser.reload();
     },
     onError: (errorThrown) => {
-      UserNotification.error(`Saving Stream failed with status: ${errorThrown}`, 'Could not save Stream');
+      UserNotification.error(
+        translate('Saving Stream failed with status: {error}', { error: errorThrown }),
+        translate('Could not save Stream'),
+      );
     },
   });
 

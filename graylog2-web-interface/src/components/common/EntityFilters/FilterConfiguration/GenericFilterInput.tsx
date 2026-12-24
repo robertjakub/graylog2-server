@@ -22,6 +22,7 @@ import { Formik, Form } from 'formik';
 
 import type { Filter } from 'components/common/EntityFilters/types';
 import { ModalSubmit, FormikInput } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   filter?: Filter;
@@ -49,6 +50,7 @@ const validate = ({ value }: FormValues) => {
 };
 
 const GenericFilterInput = ({ filter = undefined, onSubmit }: Props) => {
+  const { t } = useTranslation();
   const initialValues = { value: filter?.value };
   const createFilter = useCallback(({ value }: FormValues) => onSubmit({ title: value, value }, true), [onSubmit]);
 
@@ -63,10 +65,10 @@ const GenericFilterInput = ({ filter = undefined, onSubmit }: Props) => {
               name="value"
               formGroupClassName=""
               required
-              placeholder="Enter value to filter for"
+              placeholder={t('Enter value to filter for')}
             />
             <ModalSubmit
-              submitButtonText={`${filter ? 'Update' : 'Create'} filter`}
+              submitButtonText={filter ? t('Update filter') : t('Create filter')}
               bsSize="small"
               disabledSubmit={!isValid}
               displayCancel={false}

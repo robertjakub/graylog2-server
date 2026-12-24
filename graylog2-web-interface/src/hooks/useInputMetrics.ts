@@ -19,6 +19,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { SystemInputsMetrics } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type InputMetricField = 'messages_per_stream' | 'extractor_count';
 
@@ -59,8 +60,8 @@ const useInputMetrics = (
     queryFn: () =>
       defaultOnError(
         fetchInputMetrics(stableIds, stableFields),
-        'Loading input metrics failed with status',
-        'Could not load input metrics',
+        translate('Loading input metrics failed with status'),
+        translate('Could not load input metrics'),
       ),
     enabled,
     placeholderData: keepPreviousData,

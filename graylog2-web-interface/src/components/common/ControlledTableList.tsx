@@ -17,15 +17,17 @@
 import React from 'react';
 
 import { ListGroup } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import ControlledTableListHeader from './ControlledTableListHeader';
 import ControlledTableListItem from './ControlledTableListItem';
 
 const ControlledTableList = ({ children }: { children: Array<React.ReactNode> }) => {
+  const { t } = useTranslation();
   let effectiveChildren;
 
   if (children.length === 0) {
-    effectiveChildren = <ControlledTableListItem>No items to display</ControlledTableListItem>;
+    effectiveChildren = <ControlledTableListItem>{t('No items to display')}</ControlledTableListItem>;
   } else {
     effectiveChildren = children;
   }

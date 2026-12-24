@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import { useContext, useMemo } from 'react';
+import { translate } from 'i18n/translate';
 import type { Permission } from 'graylog-web-plugin/plugin';
 
 import usePluginEntities from 'hooks/usePluginEntities';
@@ -104,7 +105,9 @@ const useQuickJumpActions = (): SearchResultItem[] => {
       ? [
           {
             type: ACTION_TYPE,
-            title: `${isTelemetryDebugEnabled() ? 'Disable' : 'Enable'} Telemetry Debug Overlay`,
+            title: translate(
+              isTelemetryDebugEnabled() ? 'Disable Telemetry Debug Overlay' : 'Enable Telemetry Debug Overlay',
+            ),
             action: () => {
               setTelemetryDebugEnabled(!isTelemetryDebugEnabled());
             },
@@ -120,7 +123,7 @@ const useQuickJumpLinks = () => {
   return [
     {
       type: PAGE_TYPE,
-      title: `${readOnly ? 'Show' : 'Edit'} profile for current user`,
+      title: translate(readOnly ? 'Show profile for current user' : 'Edit profile for current user'),
       link: readOnly ? Routes.SYSTEM.USERS.show(userId) : Routes.SYSTEM.USERS.edit(userId),
     },
     {

@@ -23,6 +23,7 @@ import type { Attributes } from 'stores/PaginationTypes';
 import type { Filters, Filter, UrlQueryFilters } from 'components/common/EntityFilters/types';
 import ActiveFilters from 'components/common/EntityFilters/ActiveFilters';
 import useFiltersWithTitle from 'components/common/EntityFilters/hooks/useFiltersWithTitle';
+import useTranslation from 'i18n/useTranslation';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { defaultCompare } from 'logic/DefaultCompare';
@@ -61,6 +62,7 @@ const EntityFilters = ({
   activeSliceCol = undefined,
   activeSlice = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry(appSection);
 
   const { data: activeFilters, onChange: onChangeFiltersWithTitle } = useFiltersWithTitle(
@@ -144,7 +146,7 @@ const EntityFilters = ({
   return (
     <>
       <FilterCreation>
-        Filters
+        {t('Filters')}
         <CreateFilterDropdown
           filterableAttributes={filterableAttributes}
           onCreateFilter={onCreateFilter}

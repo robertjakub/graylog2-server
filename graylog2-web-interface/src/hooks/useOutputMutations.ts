@@ -20,6 +20,7 @@ import { SystemOutputs } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import { KEY_PREFIX } from 'hooks/useOutputs';
+import { translate } from 'i18n/translate';
 
 const useOutputMutations = () => {
   const queryClient = useQueryClient();
@@ -33,7 +34,10 @@ const useOutputMutations = () => {
       SystemOutputs.create(output as any),
     onSuccess: () => invalidateOutputQueries(),
     onError: (error: Error, output) => {
-      UserNotification.error(`Saving Output "${output.title}" failed with status: ${error}`, 'Could not save Output');
+      UserNotification.error(
+        translate('Saving Output "{title}" failed with status: {error}', { title: output.title, error: error }),
+        translate('Could not save Output'),
+      );
     },
   });
 
@@ -42,7 +46,10 @@ const useOutputMutations = () => {
       SystemOutputs.update(outputId, deltas),
     onSuccess: () => invalidateOutputQueries(),
     onError: (error: Error, { title }) => {
-      UserNotification.error(`Updating Output "${title}" failed with status: ${error}`, 'Could not update Output');
+      UserNotification.error(
+        translate('Updating Output "{title}" failed with status: {error}', { title: title, error: error }),
+        translate('Could not update Output'),
+      );
     },
   });
 
@@ -50,7 +57,10 @@ const useOutputMutations = () => {
     mutationFn: (outputId: string) => SystemOutputs.remove(outputId),
     onSuccess: () => invalidateOutputQueries(),
     onError: (error: Error) => {
-      UserNotification.error(`Terminating output failed with status: ${error}`, 'Could not terminate output');
+      UserNotification.error(
+        translate('Terminating output failed with status: {error}', { error: error }),
+        translate('Could not terminate output'),
+      );
     },
   });
 

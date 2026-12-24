@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 
 import { Input } from 'components/bootstrap';
 import * as ISODurationUtils from 'util/ISODurationUtils';
+import { translate } from 'i18n/translate';
 
 /**
  * Displays an `Input` component for ISO8601 durations.
@@ -40,7 +41,7 @@ const ISODurationInput = ({
   id,
   duration: propDuration,
   update,
-  label = 'Duration',
+  label,
   help = 'as ISO8601 Duration',
   validator = () => true,
   errorText = 'invalid',
@@ -79,7 +80,7 @@ const ISODurationInput = ({
     <Input
       id={id}
       type="text"
-      label={label}
+      label={label ?? translate('Duration')}
       onChange={handleChange}
       value={duration}
       help={help}

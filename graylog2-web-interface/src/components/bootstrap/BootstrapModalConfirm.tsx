@@ -21,6 +21,7 @@ import ModalSubmit from 'components/common/ModalSubmit';
 import type { ModalSize } from './Modal';
 import Modal from './Modal';
 import BootstrapModalWrapper from './BootstrapModalWrapper';
+import { translate } from 'i18n/translate';
 
 type Props = {
   cancelButtonDisabled?: boolean;
@@ -45,7 +46,7 @@ const BootstrapModalConfirm = ({
   cancelButtonDisabled = false,
   children,
   confirmButtonDisabled = false,
-  confirmButtonText = 'Confirm',
+  confirmButtonText,
   isAsyncSubmit = undefined,
   isSubmitting = undefined,
   onCancel,
@@ -72,7 +73,7 @@ const BootstrapModalConfirm = ({
         onCancel={onCancel}
         onSubmit={onConfirm}
         isSubmitting={isSubmitting}
-        submitButtonText={confirmButtonText}
+        submitButtonText={confirmButtonText ?? translate('Confirm')}
         submitButtonType="button"
       />
     </Modal.Footer>

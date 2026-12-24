@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Button } from 'components/bootstrap';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 type Props = {
   messageIndex: string | undefined;
@@ -29,7 +30,7 @@ const MessagePermalinkButton = ({ messageIndex, messageId }: Props) => {
 
   return (
     <Button href={messageUrl} disabled={!messageIndex} bsSize="small">
-      Permalink
+      {translate('Permalink')}
     </Button>
   );
 };

@@ -20,15 +20,19 @@ import { DocumentTitle, Spinner } from 'components/common';
 import Welcome from 'components/welcome/Welcome';
 import useShowOnboardingWizard from 'components/welcome/useShowOnboardingWizard';
 import FirstUseWelcome from 'components/welcome/FirstUseWelcome';
+import useTranslation from 'i18n/useTranslation';
 
 const WelcomePage = () => {
+  const { t } = useTranslation();
   const showOnboardingWizard = useShowOnboardingWizard();
   if (showOnboardingWizard === 'LOADING') {
     return <Spinner />;
   }
 
   return (
-    <DocumentTitle title="Welcome">{showOnboardingWizard === 'SHOW' ? <FirstUseWelcome /> : <Welcome />}</DocumentTitle>
+    <DocumentTitle title={t('Welcome')}>
+      {showOnboardingWizard === 'SHOW' ? <FirstUseWelcome /> : <Welcome />}
+    </DocumentTitle>
   );
 };
 

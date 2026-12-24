@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import AppConfig from 'util/AppConfig';
 import HideOnCloud from 'util/conditional/HideOnCloud';
 import useClusterNodes from 'hooks/useClusterNodes';
+import useTranslation from 'i18n/useTranslation';
 
 import Icon from './Icon';
 import Spinner from './Spinner';
@@ -40,6 +41,7 @@ type LinkToNodeProps = {
  */
 
 const LinkToNode = ({ nodeId }: LinkToNodeProps) => {
+  const { t } = useTranslation();
   const { nodes, isError } = useClusterNodes();
 
   if (!nodes) {
@@ -67,7 +69,7 @@ const LinkToNode = ({ nodeId }: LinkToNodeProps) => {
     return <Link to={Routes.SYSTEM.CLUSTER.NODE_SHOW(nodeId)}>{content}</Link>;
   }
 
-  return <i>Unknown Node</i>;
+  return <i>{t('Unknown Node')}</i>;
 };
 
 export default LinkToNode;

@@ -19,6 +19,7 @@ import * as React from 'react';
 import { MessageDetailsDefinitionList } from 'components/common';
 import type { Stream } from 'logic/streams/types';
 import StreamLink from 'components/streams/StreamLink';
+import { translate } from 'i18n/translate';
 
 type Props = {
   timestamp: string;
@@ -33,12 +34,12 @@ const MessageMetadata = ({ timestamp, receivedBy, index, streams, assets }: Prop
     {timestamp}
     {receivedBy}
 
-    <dt>Stored in index</dt>
+    <dt>{translate('Stored in index')}</dt>
     <dd>{index || 'Message is not stored'}</dd>
 
     {!!streams.length && (
       <>
-        <dt>Routed into streams</dt>
+        <dt>{translate('Routed into streams')}</dt>
         <dd className="stream-list">
           <ul>
             {streams.map((stream) => (

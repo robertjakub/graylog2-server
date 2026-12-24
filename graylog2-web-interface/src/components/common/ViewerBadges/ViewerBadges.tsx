@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import Tooltip from 'components/common/Tooltip';
 import useCurrentUser from 'hooks/useCurrentUser';
+import useTranslation from 'i18n/useTranslation';
 
 import type { Viewer } from './types';
 import { currentUserFirst, initials, viewerLabel } from './viewers';
@@ -56,6 +57,7 @@ type Props = {
 };
 
 const ViewerBadges = ({ viewers, max = 5 }: Props) => {
+  const { t } = useTranslation();
   const currentUser = useCurrentUser(false);
 
   if (viewers.length === 0) {
@@ -68,7 +70,7 @@ const ViewerBadges = ({ viewers, max = 5 }: Props) => {
   const label = (viewer: Viewer) => viewerLabel(viewer, viewer.id === currentUser?.id);
 
   return (
-    <Avatar.Group spacing="xs" role="group" aria-label="Current viewers">
+    <Avatar.Group spacing="xs" role="group" aria-label={t('Current viewers')}>
       {visible.map((viewer) => {
         const ViewerAvatar = viewer.id === currentUser?.id ? CurrentUserAvatar : StyledAvatar;
 

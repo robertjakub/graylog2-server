@@ -30,6 +30,7 @@ import ServerAvailabilityContext from 'contexts/ServerAvailabilityContext';
 import GraylogThemeProvider from 'theme/GraylogThemeProvider';
 import GlobalThemeStyles from 'theme/GlobalThemeStyles';
 import Notifications from 'routing/Notifications';
+import useTranslation from 'i18n/useTranslation';
 
 const LoginPage = loadAsync(() => import(/* webpackChunkName: "LoginPage" */ 'pages/LoginPage'));
 const LoadingPage = loadAsync(() => import(/* webpackChunkName: "LoadingPage" */ 'pages/LoadingPage'));
@@ -50,6 +51,7 @@ const AppFacade = () => {
   const loadError = useExternalStore(CurrentUser, (state) => state.loadError);
   const { server, ping } = useContext(ServerAvailabilityContext);
   const username = useExternalStore(Session, (state) => state.username ?? '');
+  const { t } = useTranslation();
 
   useEffect(() => {
     validate().catch(() => {});
@@ -76,20 +78,20 @@ const AppFacade = () => {
 
     if (loadError) {
       return (
-        <ErrorPage title="Loading your user failed" description={loadError.message} displayPageLayout={false}>
+        <ErrorPage title={t('Loading your user failed')} description={loadError.message} displayPageLayout={false}>
           <Button bsStyle="primary" onClick={() => window.location.reload()}>
-            Reload page
+            {t('Reload page')}
           </Button>
         </ErrorPage>
       );
     }
 
     if (!currentUser) {
-      return <LoadingPage text="We are preparing the web interface for you..." />;
+      return <LoadingPage text={t('We are preparing the web interface for you...')} />;
     }
 
     return <LoggedInPage />;
-  }, [currentUser, loadError, server, username]);
+  }, [currentUser, loadError, server, username, t]);
 
   return <ThemeProvider>{content}</ThemeProvider>;
 };

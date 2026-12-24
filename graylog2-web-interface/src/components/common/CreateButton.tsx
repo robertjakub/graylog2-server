@@ -22,6 +22,7 @@ import { LinkContainer } from 'components/common';
 import { Button } from 'components/bootstrap';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   entityKey: string;
@@ -49,6 +50,7 @@ const PermissionWrapper = ({
   permissions ? <IfPermitted permissions={permissions}>{children}</IfPermitted> : <>{children}</>;
 
 const CreateButton = ({ disabled = false, entityKey }: Props) => {
+  const { t } = useTranslation();
   const entityCreator = useEntityCreator(entityKey);
   const sendTelemetry = useSendTelemetry(entityCreator.telemetryEvent?.section);
 
@@ -65,7 +67,7 @@ const CreateButton = ({ disabled = false, entityKey }: Props) => {
     <PermissionWrapper permissions={entityCreator?.permissions}>
       <LinkContainer to={entityCreator.path}>
         <Button bsSize="md" bsStyle="primary" onClick={_onClick} disabled={disabled}>
-          {entityCreator.title}
+          {t(entityCreator.title)}
         </Button>
       </LinkContainer>
     </PermissionWrapper>

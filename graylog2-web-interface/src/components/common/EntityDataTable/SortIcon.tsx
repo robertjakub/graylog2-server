@@ -21,6 +21,7 @@ import type { Column } from '@tanstack/react-table';
 
 import CommonSortIcon from 'components/common/SortIcon';
 import type { ColumnMetaContext, EntityBase } from 'components/common/EntityDataTable/types';
+import { translate } from 'i18n/translate';
 
 const StyledCommonSortIcon = styled(CommonSortIcon)<{ $isRightAligned?: boolean }>(
   ({ theme, $isRightAligned }) => css`
@@ -60,7 +61,11 @@ const SortIcon = <Entity extends EntityBase>({ column }: { column: Column<Entity
     <StyledCommonSortIcon
       activeDirection={column.getIsSorted() || null}
       onChange={() => column.toggleSorting()}
-      title={`Sort ${columnMeta.label.toLowerCase()} ${SORT_ORDER_NAMES[nextSortDirection]}`}
+      // Was a template literal: fragment composition, and untranslated.
+      title={translate('Sort {column} {direction}', {
+        column: translate(columnMeta?.label ?? column.id).toLowerCase(),
+        direction: translate(SORT_ORDER_NAMES[nextSortDirection]),
+      })}
       ascId={SORT_DIRECTIONS.ASC}
       descId={SORT_DIRECTIONS.DESC}
       $isRightAligned={isRightAligned}

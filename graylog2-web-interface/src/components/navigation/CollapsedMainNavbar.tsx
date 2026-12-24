@@ -23,6 +23,7 @@ import { Icon } from 'components/common';
 import { hoverIndicatorStyles } from 'components/common/NavItemStateIndicator';
 import usePermissions from 'hooks/usePermissions';
 import NavigationLink from 'components/navigation/NavigationLink';
+import useTranslation from 'i18n/useTranslation';
 import shouldRenderNavigationItem from 'components/navigation/util/shouldRenderNavigationItem';
 import { NAV_ITEM_HEIGHT } from 'theme/constants';
 
@@ -49,6 +50,7 @@ type Props = {
 
 const CollapsedMainNavbar = ({ navigationItems }: Props) => {
   const { isPermitted } = usePermissions();
+  const { t } = useTranslation();
 
   const accessibleItems = navigationItems.filter(({ requiredFeatureFlag, permissions }) =>
     shouldRenderNavigationItem(requiredFeatureFlag, permissions, isPermitted),
@@ -57,7 +59,7 @@ const CollapsedMainNavbar = ({ navigationItems }: Props) => {
   return (
     <Menu>
       <Menu.Target>
-        <BurgerToggle type="button" aria-label="Toggle navigation">
+        <BurgerToggle type="button" aria-label={t('Toggle navigation')}>
           <Icon name="menu" size="lg" />
         </BurgerToggle>
       </Menu.Target>
@@ -80,7 +82,7 @@ const CollapsedMainNavbar = ({ navigationItems }: Props) => {
           return (
             <Menu.Sub key={description}>
               <Menu.Sub.Target>
-                <Menu.Sub.Item>{description}</Menu.Sub.Item>
+                <Menu.Sub.Item>{t(description)}</Menu.Sub.Item>
               </Menu.Sub.Target>
               <Menu.Sub.Dropdown>
                 {accessibleChildren.map((child) => (

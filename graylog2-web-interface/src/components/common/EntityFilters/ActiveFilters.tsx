@@ -22,6 +22,7 @@ import type { Attributes } from 'stores/PaginationTypes';
 import ActiveFilter from 'components/common/EntityFilters/ActiveFilter';
 import HoverForHelp from 'components/common/HoverForHelp';
 import { ROW_MIN_HEIGHT } from 'components/common/EntityFilters/Constants';
+import { translate } from 'i18n/translate';
 
 const FilterGroup = styled.div(
   ({ theme }) => css`
@@ -77,9 +78,9 @@ const ActiveFilters = ({
         return (
           <FilterGroup key={attributeId}>
             <FilterGroupTitle>
-              <span>{attribute.title}:</span>
+              <span>{translate(attribute.title)}:</span>
               {isConflictingAttribute && (
-                <HoverForHelp title="Filter ignored" pullRight={false}>
+                <HoverForHelp title={translate('Filter ignored')} pullRight={false}>
                   {SLICE_FILTER_CONFLICT_HELP}
                 </HoverForHelp>
               )}

@@ -17,16 +17,17 @@
 import { ClusterProcessing } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const pauseProcessing = (nodeId: string): Promise<void> =>
   ClusterProcessing.pause(nodeId).then(
     () => {
-      UserNotification.success(`Message processing paused successfully in '${nodeId}'`);
+      UserNotification.success(translate('Message processing paused successfully in ‘{nodeId}’', { nodeId: nodeId }));
     },
     (error: unknown) => {
       UserNotification.error(
-        `Pausing message processing in '${nodeId}' failed: ${error}`,
-        `Could not pause message processing in node '${nodeId}'`,
+        translate('Pausing message processing in ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not pause message processing in node ‘{nodeId}’', { nodeId: nodeId }),
       );
     },
   );
@@ -34,12 +35,12 @@ export const pauseProcessing = (nodeId: string): Promise<void> =>
 export const resumeProcessing = (nodeId: string): Promise<void> =>
   ClusterProcessing.resume(nodeId).then(
     () => {
-      UserNotification.success(`Message processing resumed successfully in '${nodeId}'`);
+      UserNotification.success(translate('Message processing resumed successfully in ‘{nodeId}’', { nodeId: nodeId }));
     },
     (error: unknown) => {
       UserNotification.error(
-        `Resuming message processing in '${nodeId}' failed: ${error}`,
-        `Could not resume message processing in node '${nodeId}'`,
+        translate('Resuming message processing in ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not resume message processing in node ‘{nodeId}’', { nodeId: nodeId }),
       );
     },
   );

@@ -23,6 +23,7 @@ import NavItemStateIndicator, {
   activeIndicatorStyles,
 } from 'components/common/NavItemStateIndicator';
 import { ButtonToolbar, Button } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled(ButtonToolbar)`
   margin-bottom: 10px;
@@ -68,18 +69,22 @@ type Props = {
   }>;
 };
 
-const NavTabs = ({ items }: Props) => (
-  <Container>
-    {items.map(({ path, description, exactPathMatch, BadgeComponent }) => (
-      <LinkContainer to={path} relativeActive={!exactPathMatch} key={path}>
-        <StyledButton bsStyle="transparent" showOverflow>
-          <NavItemStateIndicator>
-            {BadgeComponent ? <BadgeComponent text={description} /> : description}
-          </NavItemStateIndicator>
-        </StyledButton>
-      </LinkContainer>
-    ))}
-  </Container>
-);
+const NavTabs = ({ items }: Props) => {
+  const { t } = useTranslation();
+
+  return (
+    <Container>
+      {items.map(({ path, description, exactPathMatch, BadgeComponent }) => (
+        <LinkContainer to={path} relativeActive={!exactPathMatch} key={path}>
+          <StyledButton bsStyle="transparent" showOverflow>
+            <NavItemStateIndicator>
+              {BadgeComponent ? <BadgeComponent text={t(description)} /> : t(description)}
+            </NavItemStateIndicator>
+          </StyledButton>
+        </LinkContainer>
+      ))}
+    </Container>
+  );
+};
 
 export default NavTabs;

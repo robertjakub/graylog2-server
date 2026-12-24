@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Well } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 import type {
   ConfigurationField,
   ConfigurationFieldValue,
@@ -130,7 +131,7 @@ const Configuration = ({
     });
 
   if (formattedItems.length < 1) {
-    formattedItems.push(<li key="placeholder">-- no configuration --</li>);
+    formattedItems.push(<li key="placeholder">{translate('-- no configuration --')}</li>);
   }
 
   return <ul>{formattedItems}</ul>;

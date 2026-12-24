@@ -16,6 +16,8 @@
  */
 import * as React from 'react';
 
+import useTranslation from 'i18n/useTranslation';
+
 import type { TimeUnit as TimeUnitString } from './types';
 
 /**
@@ -39,8 +41,9 @@ const UNITS = {
 };
 
 const TimeUnit = ({ value, unit, zeroIsNever = true }: Props) => {
+  const { t } = useTranslation();
   if (value === 0 && zeroIsNever) {
-    return <span>Never</span>;
+    return <span>{t('Never')}</span>;
   }
 
   return (

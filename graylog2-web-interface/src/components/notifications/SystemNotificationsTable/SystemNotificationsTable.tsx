@@ -22,6 +22,7 @@ import { Row, Col } from 'components/bootstrap';
 import type { Sort } from 'stores/PaginationTypes';
 import type { NotificationType } from 'components/notifications/types';
 import { fetchNotifications, keyFn } from 'components/notifications/hooks/useNotificationsList';
+import { translate } from 'i18n/translate';
 
 import expandedSections from './expandedSections';
 import BulkActions from './BulkActions';
@@ -53,7 +54,7 @@ const renderActions = (row: NotificationType) => <ActionsCell row={row} />;
 const SystemNotificationsTable = () => (
   <Row className="content">
     <Col md={12}>
-      <StyledHeading>Notifications</StyledHeading>
+      <StyledHeading>{translate('Notifications')}</StyledHeading>
       <PaginatedEntityTable<NotificationType>
         humanName="notifications"
         tableLayout={TABLE_LAYOUT}

@@ -21,6 +21,7 @@ import { Badge } from 'components/bootstrap';
 import Icon from 'components/common/Icon';
 import useExpandedSections from 'components/common/EntityDataTable/hooks/useExpandedSections';
 import { formatReadableNumber } from 'util/NumberFormatting';
+import { translate } from 'i18n/translate';
 
 type Props = {
   entityId: string;
@@ -50,7 +51,7 @@ const ExpandedSectionCount = (
       color={isActive ? 'primary' : undefined}
       variant={isActive ? 'filled' : undefined}
       onClick={() => toggleSection(entityId, section)}
-      title={`${isActive ? 'Hide' : 'Show'} ${label}`}>
+      title={isActive ? translate('Hide {label}', { label }) : translate('Show {label}', { label })}>
       {children ?? (abbreviate ? formatReadableNumber(count) : count)}
       <Icon name="dock_to_bottom" size="xs" type="regular" />
     </Badge>

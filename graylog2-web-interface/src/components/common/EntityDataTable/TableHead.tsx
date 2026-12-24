@@ -28,6 +28,7 @@ import {
   displayScrollRightIndicatorVar,
 } from 'components/common/EntityDataTable/CSSVariables';
 import { ACTIONS_COL_ID, RESIZE_HIT_AREA_OVERHANG } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 import ScrollShadow from 'theme/box-shadows/ScrollShadow';
 import useForceUpdate from 'util/hooks/useForceUpdate';
 import zIndices from 'theme/z-indices';
@@ -180,6 +181,21 @@ const ResizeCursorGlobalStyle = createGlobalStyle`
   }
 `;
 
+/**
+ * Column headers declared as plain strings are message ids, so they are translated here —
+ * a single chokepoint covering every `columnDef.header` string across all entity tables.
+ * Render-function headers (custom cells, sort icons) are passed through untouched.
+ */
+const renderColumnHeader = <Entity extends EntityBase>(header: Header<Entity, unknown>) => {
+  const headerDef = header.column.columnDef.header;
+
+  if (typeof headerDef === 'string') {
+    return translate(headerDef);
+  }
+
+  return flexRender(headerDef, header.getContext());
+};
+
 const TableHeaderCell = <Entity extends EntityBase>({
   header,
   isTailColumnEmpty,
@@ -224,7 +240,7 @@ const TableHeaderCell = <Entity extends EntityBase>({
       $pinningPosition={header.column.getIsPinned()}
       $zIndex={zIndices.tableHeaderCell - header.index}
       $revealHeaderActions={isHoveringResizeHandle || header.column.getIsResizing()}>
-      {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+      {header.isPlaceholder ? null : renderColumnHeader(header)}
       {header.column.getCanResize() && (
         <ResizeHitArea
           onMouseDown={bindResizeHandler(header.getResizeHandler())}
@@ -234,8 +250,12 @@ const TableHeaderCell = <Entity extends EntityBase>({
           $isResizing={header.column.getIsResizing()}
           $constrainOverhang={constrainResizeOverhang}
           role="separator"
-          aria-label={`Resize ${columnMeta?.label ?? header.column.id} column`}
-          title={`Resize ${columnMeta?.label ?? header.column.id} column`}
+          aria-label={translate('Resize {column} column', {
+            column: translate(columnMeta?.label ?? header.column.id),
+          })}
+          title={translate('Resize {column} column', {
+            column: translate(columnMeta?.label ?? header.column.id),
+          })}
         />
       )}
     </Th>

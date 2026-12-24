@@ -23,6 +23,7 @@ import { FavoriteFields } from '@graylog/server-api';
 import { STREAMS_QUERY_KEY } from 'components/streams/hooks/useAllStreams';
 import UserNotification from 'util/UserNotification';
 import useSendFavoriteFieldTelemetry from 'components/common/message/details/fields/hooks/useSendFavoriteFieldTelemetry';
+import { translate } from 'i18n/translate';
 
 interface FavoriteFieldRequest {
   readonly field: string;
@@ -52,8 +53,8 @@ const useMessageFavoriteFieldsMutation = (
     },
     onError: (errorThrown) =>
       UserNotification.error(
-        `Setting fields to favorites failed with error: ${errorThrown}`,
-        'Could not set fields to favorites',
+        translate('Setting fields to favorites failed with error: {error}', { error: errorThrown }),
+        translate('Could not set fields to favorites'),
       ),
   });
 
@@ -68,8 +69,8 @@ const useMessageFavoriteFieldsMutation = (
     },
     onError: (errorThrown) =>
       UserNotification.error(
-        `Adding field to favorites failed with error: ${errorThrown}`,
-        'Could not add field to favorites',
+        translate('Adding field to favorites failed with error: {error}', { error: errorThrown }),
+        translate('Could not add field to favorites'),
       ),
   });
 
@@ -84,8 +85,8 @@ const useMessageFavoriteFieldsMutation = (
     },
     onError: (errorThrown) =>
       UserNotification.error(
-        `Removing field from favorites failed with error: ${errorThrown}`,
-        'Could not remove field from favorites',
+        translate('Removing field from favorites failed with error: {error}', { error: errorThrown }),
+        translate('Could not remove field from favorites'),
       ),
   });
 

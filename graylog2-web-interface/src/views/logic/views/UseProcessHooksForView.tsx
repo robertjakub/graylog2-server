@@ -22,11 +22,13 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import type SearchExecutionState from 'views/logic/search/SearchExecutionState';
 import useProductName from 'brand-customization/useProductName';
 import useUserDateTime from 'hooks/useUserDateTime';
+import useTranslation from 'i18n/useTranslation';
 
 import type View from './View';
 import processHooks from './processHooks';
 
 const LoadViewError = ({ error }: { error: Error }) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   useEffect(() => {
     // eslint-disable-next-line no-console
@@ -35,7 +37,7 @@ const LoadViewError = ({ error }: { error: Error }) => {
 
   return (
     <ErrorPage
-      title="Something went wrong"
+      title={t('Something went wrong')}
       description={
         <p>
           An unknown error has occurred. Please have a look at the following message and the {productName} server log

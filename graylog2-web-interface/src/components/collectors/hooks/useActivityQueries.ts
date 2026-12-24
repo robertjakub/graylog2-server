@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { CollectorsActivity } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import useCollectorRefetchInterval from './useCollectorRefetchInterval';
 // Import directly (not via '../hooks'): useRecentActivity is itself re-exported from that barrel,
@@ -42,8 +43,8 @@ export const useRecentActivity = (): { data: RecentActivityResponse | undefined;
     queryFn: () =>
       defaultOnError(
         fetchRecentActivity(),
-        'Loading recent activity failed with status',
-        'Could not load recent activity',
+        translate('Loading recent activity failed with status'),
+        translate('Could not load recent activity'),
       ),
     refetchInterval,
     // A 403 here would be reported by FetchProvider and replace the whole Overview page

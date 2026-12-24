@@ -20,6 +20,7 @@ import { OrderedMap } from 'immutable';
 
 import type { SearchParams, Attribute } from 'stores/PaginationTypes';
 import { defaultOnError } from 'util/conditional/onError';
+import useTranslation from 'i18n/useTranslation';
 
 export type PaginatedResponse<T, M = unknown> = {
   list: Array<T>;
@@ -69,6 +70,7 @@ const useFetchEntities = <T, M = unknown>({
   isError?: boolean;
   error?: Error | null;
 } => {
+  const { t } = useTranslation();
   const { data, isInitialLoading, refetch, isError, error } = useQuery({
     // eslint-disable-next-line @tanstack/query/exhaustive-deps
     queryKey: fetchKey,
@@ -76,8 +78,8 @@ const useFetchEntities = <T, M = unknown>({
     queryFn: () =>
       defaultOnError(
         fetchEntities(slicesToFilters(searchParams)),
-        `Fetching ${humanName} failed with status`,
-        `Could not retrieve ${humanName}`,
+        t('Fetching {entity} failed with status', { entity: t(humanName) }),
+        t('Could not retrieve {entity}', { entity: t(humanName) }),
       ),
     enabled,
     placeholderData: keepPreviousData,

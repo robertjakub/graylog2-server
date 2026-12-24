@@ -24,6 +24,7 @@ import Routes from 'routing/Routes';
 import OperatingSystemIcon from 'components/sidecars/common/OperatingSystemIcon';
 import { MoreActions } from 'components/common/EntityDataTable';
 import type { Collector, CollectorValidation } from 'components/sidecars/types';
+import useTranslation from 'i18n/useTranslation';
 
 import CopyCollectorModal from './CopyCollectorModal';
 
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const CollectorRow = ({ collector, onClone, onDelete, validateCollector }: Props) => {
+  const { t } = useTranslation();
   const handleDelete = useCallback(() => {
     // eslint-disable-next-line no-alert
     if (window.confirm(`You are about to delete collector "${collector.name}". Are you sure?`)) {
@@ -52,7 +54,7 @@ const CollectorRow = ({ collector, onClone, onDelete, validateCollector }: Props
       <td>
         <ButtonToolbar>
           <LinkContainer to={Routes.SYSTEM.SIDECARS.EDIT_COLLECTOR(collector.id)}>
-            <Button bsSize="xsmall">Edit</Button>
+            <Button bsSize="xsmall">{t('Edit')}</Button>
           </LinkContainer>
           <MoreActions>
             <CopyCollectorModal collector={collector} validateCollector={validateCollector} copyCollector={onClone} />

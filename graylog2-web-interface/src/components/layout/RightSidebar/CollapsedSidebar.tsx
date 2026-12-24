@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import IconButton from 'components/common/IconButton';
+import { translate } from 'i18n/translate';
 
 const WIDTH = 36;
 
@@ -96,7 +97,7 @@ const CollapsedSidebar = ({
   icon = undefined,
   status = undefined,
   expandTitle,
-  closeTitle = 'Close sidebar',
+  closeTitle,
   onExpand,
   onClose = undefined,
   className = undefined,
@@ -104,7 +105,7 @@ const CollapsedSidebar = ({
   'aria-label': ariaLabel = undefined,
 }: Props) => (
   <Container className={className} role={role} aria-label={ariaLabel}>
-    {onClose && <IconButton name="close" title={closeTitle} onClick={onClose} />}
+    {onClose && <IconButton name="close" title={closeTitle ?? translate('Close sidebar')} onClick={onClose} />}
     {status}
     <ExpandButton type="button" title={expandTitle} onClick={onExpand}>
       <Title>{children}</Title>

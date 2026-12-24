@@ -20,6 +20,7 @@ import { Spinner } from 'components/common';
 import ExpandableCellList from 'components/common/cell-list/ExpandableCellList';
 import EventNotificationLink from 'components/event-notifications/event-notifications/EventNotificationLink';
 import useResolvedNotifications from 'components/event-definitions/hooks/useResolvedNotifications';
+import { translate } from 'i18n/translate';
 
 import type { EventDefinition } from '../event-definitions-types';
 
@@ -30,7 +31,7 @@ type NotificationItem = {
 };
 
 const renderNotification = ({ id, title, isPermitted }: NotificationItem) =>
-  isPermitted ? <EventNotificationLink id={id} title={title} /> : <i title="Missing permissions">{id}</i>;
+  isPermitted ? <EventNotificationLink id={id} title={title} /> : <i title={translate('Missing permissions')}>{id}</i>;
 
 type Props = {
   eventDefinition: EventDefinition;

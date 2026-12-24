@@ -30,6 +30,7 @@ import UnsecureConnectionAlert from 'preflight/components/ConfigurationWizard/Un
 import { MIGRATION_STATE_QUERY_KEY } from 'components/datanode/hooks/useMigrationState';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type FormValues = {
   files?: Array<File>;
@@ -96,6 +97,7 @@ const Explanation = styled.p`
 `;
 
 const CAUpload = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const sendTelemetry = useSendTelemetry('migration');
   const onRejectUpload = useCallback(() => {
@@ -106,13 +108,13 @@ const CAUpload = () => {
     mutationFn: submitUpload,
 
     onSuccess: () => {
-      UserNotification.success('CA uploaded successfully');
+      UserNotification.success(t('CA uploaded successfully'));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_CA_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MIGRATION_STATE_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`CA upload failed with error: ${error}`);
+      UserNotification.error(t('CA upload failed with error: {error}', { error }));
     },
   });
 
@@ -132,14 +134,14 @@ const CAUpload = () => {
       {({ isSubmitting, isValid }) => (
         <Form>
           <Explanation>
-            Here you can upload your existing CA. You need to upload a single file containing both private key
-            (encrypted or unencrypted), the CA certificate as well as any intermediate certificates. The file can be in
-            PEM or in PKCS#12 format. If your private key is encrypted, you also need to supply its password.
+            {t(
+              'Here you can upload your existing CA. You need to upload a single file containing both private key (encrypted or unencrypted), the CA certificate as well as any intermediate certificates. The file can be in PEM or in PKCS#12 format. If your private key is encrypted, you also need to supply its password.',
+            )}
           </Explanation>
           <Field name="files">
             {({ field: { name, onChange, value }, meta: { error } }) => (
               <>
-                <label htmlFor="ca-dropzone">Certificate Authority</label>
+                <label htmlFor="ca-dropzone">{t('Certificate Authority')}</label>
                 <CADropzone
                   onDrop={(files) => onChange({ target: { name, value: files } })}
                   onReject={onRejectUpload}
@@ -155,7 +157,7 @@ const CAUpload = () => {
                     <Dropzone.Idle>
                       <Icon name="draft" type="regular" size="2x" />
                     </Dropzone.Idle>
-                    <div>Drag CA here or click to select file</div>
+                    <div>{t('Drag CA here or click to select file')}</div>
                   </DropzoneInner>
                 </CADropzone>
                 <Files>
@@ -179,7 +181,13 @@ const CAUpload = () => {
             )}
           </Field>
 
-          <FormikInput id="password" placeholder="Password" name="password" type="password" label="Password" />
+          <FormikInput
+            id="password"
+            placeholder={t('Password')}
+            name="password"
+            type="password"
+            label={t('Password')}
+          />
           <UnsecureConnectionAlert renderIfSecure={<br />} />
           <Button bsStyle="primary" bsSize="small" disabled={!isValid} type="submit">
             {isSubmitting ? 'Uploading CA...' : 'Upload CA'}

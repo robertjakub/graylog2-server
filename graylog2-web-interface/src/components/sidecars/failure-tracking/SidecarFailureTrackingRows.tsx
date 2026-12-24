@@ -23,6 +23,7 @@ import Routes from 'routing/Routes';
 import StatusIndicator from 'components/sidecars/common/StatusIndicator';
 import { Button } from 'components/bootstrap';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
+import { translate } from 'i18n/translate';
 
 import type { Collector, SidecarSummary } from '../types';
 
@@ -91,7 +92,7 @@ const SidecarFailureTrackingRows = ({ sidecar, collectors, onShowDetails }: Prop
                   onClick={() =>
                     onShowDetails({ name: collectorData?.name, verbose_message: collector.verbose_message })
                   }>
-                  Show more
+                  {translate('Show more')}
                 </ShowDetailsLink>
               </td>
             </tr>

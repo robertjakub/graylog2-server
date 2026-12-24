@@ -19,6 +19,7 @@ import * as React from 'react';
 import HasOwnership from 'components/common/HasOwnership';
 import IconButton from 'components/common/IconButton';
 import type { StyleProps } from 'components/bootstrap/Button';
+import { translate } from 'i18n/translate';
 
 type Props = {
   /**
@@ -43,7 +44,7 @@ const ShareButton = ({
   disabledInfo = undefined,
   bsSize = undefined,
   bsStyle = 'default',
-  title = 'Share',
+  title = translate('Share'),
   showTitle = false,
 }: Props) => (
   <HasOwnership id={entityId} type={entityType}>

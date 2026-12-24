@@ -27,6 +27,7 @@ import GeneralMetrics from 'components/welcome/GeneralMetrics';
 import type { WelcomePageMetricsPlugin } from 'components/welcome/types';
 import useHasAccessToAnyStream from 'hooks/useHasAccessToAnyStream';
 import NoStreamAccessAlert from 'components/welcome/NoStreamAccessAlert';
+import { translate } from 'i18n/translate';
 
 import GeneralWelcomeMetrics from './GeneralWelcomeMetrics';
 
@@ -51,7 +52,7 @@ type OverviewSectionProps = React.PropsWithChildren<{
 const OverviewSection = ({ headerActions = undefined, children = undefined }: OverviewSectionProps) => (
   <>
     <SectionHeader>
-      <h2>Overview</h2>
+      <h2>{translate('Overview')}</h2>
       {headerActions}
     </SectionHeader>
     <Container>{children}</Container>

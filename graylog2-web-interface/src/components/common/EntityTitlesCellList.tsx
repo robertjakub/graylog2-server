@@ -19,6 +19,7 @@ import * as React from 'react';
 import useEntityTitles from 'hooks/useEntityTitles';
 import { Link, Spinner } from 'components/common';
 import ExpandableCellList from 'components/common/cell-list/ExpandableCellList';
+import useTranslation from 'i18n/useTranslation';
 
 type EntityItem = {
   id: string;
@@ -41,6 +42,7 @@ type Props = {
  * Lists entities by their titles in an entity data table cell, linked to their pages.
  */
 const EntityTitlesCellList = ({ entityIds, entityType, entityRoute }: Props) => {
+  const { t } = useTranslation();
   const { titlesById, notPermittedIds, isInitialLoading, isFetching, isError } = useEntityTitles(
     entityIds.map((id) => ({ id, type: entityType })),
   );
@@ -55,7 +57,7 @@ const EntityTitlesCellList = ({ entityIds, entityType, entityRoute }: Props) => 
 
   const renderEntity = ({ id, title, isPermitted }: EntityItem) => {
     if (!isPermitted) {
-      return <i title="Missing permissions">{id}</i>;
+      return <i title={t('Missing permissions')}>{id}</i>;
     }
 
     if (title) {

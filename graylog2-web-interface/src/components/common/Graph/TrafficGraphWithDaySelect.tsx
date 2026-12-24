@@ -32,6 +32,8 @@ import { DAYS } from 'components/common/Graph/types';
 import useGraphDays from 'components/common/Graph/contexts/useGraphDays';
 import { getPrettifiedValue } from 'views/components/visualizations/utils/unitConverters';
 import formatValueWithUnitLabel from 'views/components/visualizations/utils/formatValueWithUnitLabel';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledH3 = styled.h3(
   ({ theme }) => css`
@@ -73,6 +75,7 @@ const TrafficGraphWithDaySelect = ({
   title = undefined,
   trafficType = 'output',
 }: Props) => {
+  const { t } = useTranslation();
   const { graphDays, setGraphDays } = useGraphDays();
   const { graphWidth, graphContainerRef } = useGraphWidth();
 
@@ -103,7 +106,7 @@ const TrafficGraphWithDaySelect = ({
   return (
     <>
       <Wrapper className="form-inline graph-days pull-right">
-        <Input id="graph-days" label="Days" formGroupClassName="graph-days-select">
+        <Input id="graph-days" label={t('Days')} formGroupClassName="graph-days-select">
           <DaysSelectContainer>
             <Select
               inputId="graph-days"
@@ -118,7 +121,7 @@ const TrafficGraphWithDaySelect = ({
       </Wrapper>
 
       <StyledH3 ref={graphContainerRef}>
-        {title ?? (trafficType === 'input-indexed' ? 'Incoming traffic' : 'Outgoing traffic')}{' '}
+        {title ?? translate(trafficType === 'input-indexed' ? 'Incoming traffic' : 'Outgoing traffic')}{' '}
         {!!bytesOut && (
           <small>
             Last {graphDays} days: {formattedTotalTraffic}

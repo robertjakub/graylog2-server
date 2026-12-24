@@ -21,6 +21,7 @@ import { SidecarCollectors } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { Collector, CollectorRequest } from 'components/sidecars/types';
+import { translate } from 'i18n/translate';
 
 export const COLLECTORS_QUERY_KEY = ['collectors'] as const;
 
@@ -53,7 +54,10 @@ export const fetchCollectorsAll = (): Promise<{ collectors: Array<Collector> }> 
   const promise = _fetch({ pageSize: 0 });
 
   promise.catch((error) => {
-    UserNotification.error(`Fetching collectors failed with status: ${error}`, 'Could not retrieve collectors');
+    UserNotification.error(
+      translate('Fetching collectors failed with status: {error}', { error: error }),
+      translate('Could not retrieve collectors'),
+    );
   });
 
   return promise;
@@ -71,7 +75,10 @@ export const fetchCollectorsPaginated = ({
   const promise = _fetch({ query, page, pageSize });
 
   promise.catch((error) => {
-    UserNotification.error(`Fetching collectors failed with status: ${error}`, 'Could not retrieve collectors');
+    UserNotification.error(
+      translate('Fetching collectors failed with status: {error}', { error: error }),
+      translate('Could not retrieve collectors'),
+    );
   });
 
   return promise;
@@ -81,13 +88,18 @@ export const fetchCollector = (collectorId: string): Promise<Collector> => {
   const promise = SidecarCollectors.getCollector(collectorId);
 
   promise.catch((error) => {
-    let errorMessage = `Fetching Collector failed with status: ${error}`;
+    let errorMessage = translate('Fetching Collector failed with status: {error}', { error });
 
     if (error.status === 404) {
-      errorMessage = `Unable to find a collector with ID <${collectorId}>, please ensure it was not deleted.`;
+      errorMessage = translate(
+        'Unable to find a collector with ID <{collectorId}>, please ensure it was not deleted.',
+        {
+          collectorId,
+        },
+      );
     }
 
-    UserNotification.error(errorMessage, 'Could not retrieve Collector');
+    UserNotification.error(errorMessage, translate('Could not retrieve Collector'));
   });
 
   return promise;
@@ -97,9 +109,12 @@ export const createCollector = (collector: CollectorRequest): Promise<unknown> =
   const promise = SidecarCollectors.createCollector(collector);
 
   promise.then(
-    () => UserNotification.success('', 'Collector successfully created'),
+    () => UserNotification.success('', translate('Collector successfully created')),
     (error) => {
-      UserNotification.error(`Fetching collectors failed with status: ${error}`, 'Could not retrieve collectors');
+      UserNotification.error(
+        translate('Fetching collectors failed with status: {error}', { error: error }),
+        translate('Could not retrieve collectors'),
+      );
     },
   );
 
@@ -110,9 +125,12 @@ export const updateCollector = (collector: CollectorRequest): Promise<unknown> =
   const promise = SidecarCollectors.updateCollector(collector.id, collector);
 
   promise.then(
-    () => UserNotification.success('', 'Collector successfully updated'),
+    () => UserNotification.success('', translate('Collector successfully updated')),
     (error) => {
-      UserNotification.error(`Fetching collectors failed with status: ${error}`, 'Could not retrieve collectors');
+      UserNotification.error(
+        translate('Fetching collectors failed with status: {error}', { error: error }),
+        translate('Could not retrieve collectors'),
+      );
     },
   );
 
@@ -123,11 +141,13 @@ export const deleteCollector = (collector: Collector): Promise<unknown> => {
   const promise = SidecarCollectors.deleteCollector(collector.id);
 
   promise.then(
-    () => UserNotification.success('', `Collector "${collector.name}" successfully deleted`),
+    () => UserNotification.success('', translate('Collector "{name}" successfully deleted', { name: collector.name })),
     (error) => {
       UserNotification.error(
-        `Deleting Collector failed: ${error.status === 400 ? error.responseMessage : error.message}`,
-        `Could not delete Collector "${collector.name}"`,
+        translate('Deleting Collector failed: {error}', {
+          error: error.status === 400 ? error.responseMessage : error.message,
+        }),
+        translate('Could not delete Collector "{name}"', { name: collector.name }),
       );
     },
   );
@@ -139,11 +159,11 @@ export const copyCollector = (collectorId: string, name: string): Promise<unknow
   const promise = SidecarCollectors.copyCollector(collectorId, name);
 
   promise.then(
-    () => UserNotification.success('', `Collector "${name}" successfully copied`),
+    () => UserNotification.success('', translate('Collector "{name}" successfully copied', { name: name })),
     (error) => {
       UserNotification.error(
-        `Saving collector "${name}" failed with status: ${error.message}`,
-        'Could not save Collector',
+        translate('Saving collector "{name}" failed with status: {error}', { name: name, error: error.message }),
+        translate('Could not save Collector'),
       );
     },
   );
@@ -168,8 +188,11 @@ export const validateCollector = (collector: Collector) => {
     (response) => response,
     (error) =>
       UserNotification.error(
-        `Validating collector "${payload.name}" failed with status: ${error.message}`,
-        'Could not validate collector',
+        translate('Validating collector "{name}" failed with status: {error}', {
+          name: payload.name,
+          error: error.message,
+        }),
+        translate('Could not validate collector'),
       ),
   );
 

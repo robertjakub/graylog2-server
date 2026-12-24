@@ -21,6 +21,7 @@ import { Formik, Form, useFormikContext } from 'formik';
 
 import { Alert, BootstrapModalWrapper, Modal } from 'components/bootstrap';
 import ModalSubmit from 'components/common/ModalSubmit';
+import useTranslation from 'i18n/useTranslation';
 
 type ContentProps = {
   entityName: string;
@@ -30,6 +31,7 @@ type ContentProps = {
 };
 
 const CreateModalContent = ({ entityName, onCancel, submitError, children }: ContentProps) => {
+  const { t } = useTranslation();
   const { isSubmitting, isValidating, isValid } = useFormikContext();
   const entityNameLower = entityName.toLowerCase();
 
@@ -42,7 +44,7 @@ const CreateModalContent = ({ entityName, onCancel, submitError, children }: Con
         <div className="container-fluid">
           {children}
           {submitError && (
-            <Alert bsStyle="danger" title="Failed to save">
+            <Alert bsStyle="danger" title={t('Failed to save')}>
               {submitError}
             </Alert>
           )}

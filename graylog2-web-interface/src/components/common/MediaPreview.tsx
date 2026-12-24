@@ -25,6 +25,7 @@ import ZoomableContent from 'components/common/media-preview/ZoomableContent';
 import MediaPreviewContext from 'components/common/media-preview/MediaPreviewContext';
 import InteractiveContext from 'views/components/contexts/InteractiveContext';
 import useDisclosure from 'util/hooks/useDisclosure';
+import useTranslation from 'i18n/useTranslation';
 
 // Above the trigger, but clicks outside of the actions still reach it.
 const Corner = styled.span(
@@ -95,6 +96,7 @@ const MediaPreview = ({
   actions = undefined,
   className = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [opened, { open, close }] = useDisclosure(false);
   const turnedOn = useContext(MediaPreviewContext);
   // E.g. on dashboards in full screen mode.
@@ -108,7 +110,7 @@ const MediaPreview = ({
   return (
     <>
       <Container className={className}>
-        <Trigger type="button" onClick={open} aria-label={`Enlarge ${title}`} title="Enlarge">
+        <Trigger type="button" onClick={open} aria-label={`Enlarge ${title}`} title={t('Enlarge')}>
           {children}
         </Trigger>
         <Corner>

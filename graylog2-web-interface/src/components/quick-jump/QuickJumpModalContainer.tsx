@@ -20,10 +20,12 @@ import React, { useCallback, useState } from 'react';
 import useHotkey from 'hooks/useHotkey';
 import NavIcon from 'components/navigation/NavIcon';
 import NavigationButton from 'components/navigation/NavigationButton';
+import useTranslation from 'i18n/useTranslation';
 
 import QuickJumpModal from './QuickJumpModal';
 
 const QuickJumpModalContainer = () => {
+  const { t } = useTranslation();
   const [showQuickJumpModal, setShowQuickJumpModal] = useState(false);
   const toggleModal = useCallback(() => setShowQuickJumpModal((cur) => !cur), [setShowQuickJumpModal]);
 
@@ -37,8 +39,8 @@ const QuickJumpModalContainer = () => {
 
   return (
     <>
-      <NavigationButton aria-label="Open Quick Jump" id="quickjump-search-nav" onClick={toggleModal}>
-        <NavIcon type="search" title="Open Quick Jump" />
+      <NavigationButton aria-label={t('Open Quick Jump')} id="quickjump-search-nav" onClick={toggleModal}>
+        <NavIcon type="search" title={t('Open Quick Jump')} />
       </NavigationButton>
       {showQuickJumpModal && <QuickJumpModal onToggle={() => toggleModal()} />}
     </>

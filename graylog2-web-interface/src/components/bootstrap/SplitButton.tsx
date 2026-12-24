@@ -19,6 +19,7 @@ import * as React from 'react';
 import Menu from 'components/bootstrap/Menu';
 import Button from 'components/bootstrap/Button';
 import { ButtonGroup } from 'components/bootstrap/index';
+import { translate } from 'i18n/translate';
 
 import Icon from '../common/Icon';
 
@@ -50,7 +51,7 @@ const SplitButton = (
         {title}
       </Button>
       <Menu.Target>
-        <Button ref={ref} aria-label="More Actions" {...props}>
+        <Button ref={ref} aria-label={translate('More Actions')} {...props}>
           <Icon name="arrow_drop_down" />
         </Button>
       </Menu.Target>

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 
 import usePluginEntities from 'hooks/usePluginEntities';
 
@@ -44,7 +45,7 @@ const usePluggableSharedEntityTableElements = () => {
     .reduce((acc, curr) => [...acc, ...curr.attributes], [])
     .map((attribute) => (
       <th key={attribute.id} className={`entity-table-header-${attribute.id}`}>
-        {attribute.title}
+        {translate(attribute.title)}
       </th>
     ));
 

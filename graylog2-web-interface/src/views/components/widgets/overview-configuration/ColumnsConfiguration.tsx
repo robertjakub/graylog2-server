@@ -21,6 +21,7 @@ import * as Immutable from 'immutable';
 
 import ColumnSelect from './ColumnSelect';
 import SelectedColumnsList from './SelectedColumnsList';
+import { translate } from 'i18n/translate';
 
 type Props = {
   columnTitle: (column: string) => string;
@@ -33,7 +34,7 @@ type Props = {
 const ColumnsConfiguration = ({
   columnTitle,
   columns,
-  createSelectPlaceholder = 'Add a column',
+  createSelectPlaceholder,
   displaySortableListOverlayInPortal = false,
   name,
 }: Props) => (
@@ -58,8 +59,8 @@ const ColumnsConfiguration = ({
           name="column-create-select"
           value={undefined}
           excludedColumns={value}
-          placeholder={createSelectPlaceholder}
-          ariaLabel={createSelectPlaceholder}
+          placeholder={createSelectPlaceholder ?? translate('Add a column')}
+          ariaLabel={createSelectPlaceholder ?? translate('Add a column')}
         />
       </>
     )}

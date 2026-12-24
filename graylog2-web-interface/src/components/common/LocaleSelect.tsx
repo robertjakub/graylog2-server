@@ -21,6 +21,7 @@ import type { SelectProps } from 'components/common/Select/Select';
 import type { Locales } from 'hooks/useSystemStore';
 import { useSystemLocales } from 'hooks/useSystemStore';
 import Spinner from 'components/common/Spinner';
+import useTranslation from 'i18n/useTranslation';
 
 const _formatLocales = (locales: Locales) => {
   const sortedLocales = Object.values(locales)
@@ -59,6 +60,7 @@ const _renderOption = (option: Option) => (
  * values to quickly find the locale needed.
  */
 const LocaleSelect = (props: Omit<SelectProps<string, Option>, 'placeholder' | 'options' | 'optionRenderer'>) => {
+  const { t } = useTranslation();
   const locales = useSystemLocales();
 
   if (!locales.data) {
@@ -67,7 +69,7 @@ const LocaleSelect = (props: Omit<SelectProps<string, Option>, 'placeholder' | '
 
   const _locales = _formatLocales(locales.data);
 
-  return <Select {...props} placeholder="Pick a locale" options={_locales} optionRenderer={_renderOption} />;
+  return <Select {...props} placeholder={t('Pick a locale')} options={_locales} optionRenderer={_renderOption} />;
 };
 
 export default LocaleSelect;

@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import SegmentedControl from 'components/bootstrap/SegmentedControl';
 import useLayoutVariant from 'components/common/PaginatedEntityTable/hooks/useLayoutVariant';
+import useTranslation from 'i18n/useTranslation';
 
 import { INDEX_SET_VIEW_VARIANTS } from './Constants';
 
@@ -50,6 +51,7 @@ const SEGMENTS = [
 type VariantValue = (typeof INDEX_SET_VIEW_VARIANTS)[keyof typeof INDEX_SET_VIEW_VARIANTS];
 
 const IndexSetViewButtons = () => {
+  const { t } = useTranslation();
   const { activeLayoutVariant, selectLayoutVariant } = useLayoutVariant();
 
   const onChange = (value: VariantValue) => {
@@ -62,9 +64,9 @@ const IndexSetViewButtons = () => {
 
   return (
     <Container>
-      <Label>View:</Label>
+      <Label>{t('View:')}</Label>
       <NarrowSegmentedControl<VariantValue>
-        data={SEGMENTS}
+        data={SEGMENTS.map(({ label, value }) => ({ label: t(label), value }))}
         value={activeLayoutVariant as VariantValue}
         onChange={onChange}
       />

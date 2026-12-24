@@ -23,6 +23,7 @@ import { Link, Spinner } from 'components/common';
 import ExpandableCellList from 'components/common/cell-list/ExpandableCellList';
 import { useStreamMetricsFor } from 'components/streams/StreamsOverview/StreamMetricsContext';
 import { useInputTitleLinkBuilder } from 'components/streams/StreamsOverview/inputTitleLinks';
+import useTranslation from 'i18n/useTranslation';
 
 type InputItem = {
   id: string;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const AssociatedInputsCell = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const { metrics, isInitialLoading, isError } = useStreamMetricsFor(stream.id);
   const typedInputs = metrics?.associated_inputs;
   const {
@@ -60,7 +62,7 @@ const AssociatedInputsCell = ({ stream }: Props) => {
 
   const renderInput = (item: InputItem) => {
     if (!item.isPermitted) {
-      return <i title="Missing permissions">{item.id}</i>;
+      return <i title={t('Missing permissions')}>{item.id}</i>;
     }
 
     const path = item.resolved ? buildLink(item.resolved) : null;

@@ -23,6 +23,7 @@ import * as URLUtils from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
 import fetch from 'logic/rest/FetchProvider';
 import type { Configuration, ConfigurationSidecarsResponse, ConfigurationSummary } from 'components/sidecars/types';
+import { translate } from 'i18n/translate';
 
 const SOURCE_URL = '/sidecar';
 export const COLLECTOR_CONFIGURATIONS_QUERY_KEY = ['collector-configurations'] as const;
@@ -46,8 +47,8 @@ export const fetchAllConfigurations = () => {
 
   promise.catch((error) => {
     UserNotification.error(
-      `Fetching collector configurations failed with status: ${error}`,
-      'Could not retrieve configurations',
+      translate('Fetching collector configurations failed with status: {error}', { error: error }),
+      translate('Could not retrieve configurations'),
     );
   });
 
@@ -67,8 +68,8 @@ export const fetchConfigurationsPaginated = ({
 
   promise.catch((error) => {
     UserNotification.error(
-      `Fetching collector configurations failed with status: ${error}`,
-      'Could not retrieve configurations',
+      translate('Fetching collector configurations failed with status: {error}', { error: error }),
+      translate('Could not retrieve configurations'),
     );
   });
 
@@ -79,13 +80,16 @@ export const fetchConfiguration = (configurationId: string): Promise<Configurati
   const promise = SidecarConfigurations.getConfigurations(configurationId);
 
   promise.catch((error) => {
-    let errorMessage = `Fetching Configuration failed with status: ${error}`;
+    let errorMessage = translate('Fetching Configuration failed with status: {error}', { error });
 
     if (error.status === 404) {
-      errorMessage = `Unable to find a Configuration with ID <${configurationId}>, please ensure it was not deleted.`;
+      errorMessage = translate(
+        'Unable to find a Configuration with ID <{configurationId}>, please ensure it was not deleted.',
+        { configurationId },
+      );
     }
 
-    UserNotification.error(errorMessage, 'Could not retrieve Configuration');
+    UserNotification.error(errorMessage, translate('Could not retrieve Configuration'));
   });
 
   return promise;
@@ -95,13 +99,16 @@ export const fetchConfigurationSidecars = (configurationId: string): Promise<Con
   const promise = SidecarConfigurations.getConfigurationSidecars(configurationId);
 
   promise.catch((error) => {
-    let errorMessage = `Fetching Configuration failed with status: ${error}`;
+    let errorMessage = translate('Fetching Configuration failed with status: {error}', { error });
 
     if (error.status === 404) {
-      errorMessage = `Unable to find a Configuration with ID <${configurationId}>, please ensure it was not deleted.`;
+      errorMessage = translate(
+        'Unable to find a Configuration with ID <{configurationId}>, please ensure it was not deleted.',
+        { configurationId },
+      );
     }
 
-    UserNotification.error(errorMessage, 'Could not retrieve Configuration');
+    UserNotification.error(errorMessage, translate('Could not retrieve Configuration'));
   });
 
   return promise;
@@ -111,7 +118,10 @@ export const renderConfigurationPreview = (template: string): Promise<{ preview:
   const promise = SidecarConfigurations.renderConfiguration({ template });
 
   promise.catch((error) => {
-    UserNotification.error(`Fetching configuration preview failed with status: ${error}`, 'Could not retrieve preview');
+    UserNotification.error(
+      translate('Fetching configuration preview failed with status: {error}', { error: error }),
+      translate('Could not retrieve preview'),
+    );
   });
 
   return promise;
@@ -121,11 +131,13 @@ export const createConfiguration = (configuration: Configuration): Promise<unkno
   const promise = SidecarConfigurations.createConfiguration(configuration);
 
   promise.then(
-    () => UserNotification.success('', 'Configuration successfully created'),
+    () => UserNotification.success('', translate('Configuration successfully created')),
     (error) => {
       UserNotification.error(
-        error.status === 400 ? error.responseMessage : `Creating configuration failed with status: ${error.message}`,
-        'Could not save configuration',
+        error.status === 400
+          ? error.responseMessage
+          : translate('Creating configuration failed with status: {error}', { error: error.message }),
+        translate('Could not save configuration'),
       );
     },
   );
@@ -137,11 +149,13 @@ export const updateConfiguration = (configuration: Configuration): Promise<unkno
   const promise = SidecarConfigurations.updateConfiguration(configuration.id, configuration);
 
   promise.then(
-    () => UserNotification.success('', 'Configuration successfully updated'),
+    () => UserNotification.success('', translate('Configuration successfully updated')),
     (error) => {
       UserNotification.error(
-        `Updating Configuration failed: ${error.status === 400 ? error.responseMessage : error.message}`,
-        `Could not update Configuration ${configuration.name}`,
+        translate('Updating Configuration failed: {error}', {
+          error: error.status === 400 ? error.responseMessage : error.message,
+        }),
+        translate('Could not update Configuration {name}', { name: configuration.name }),
       );
     },
   );
@@ -153,11 +167,11 @@ export const copyConfiguration = (configurationId: string, name: string): Promis
   const promise = SidecarConfigurations.copyConfiguration(configurationId, name);
 
   promise.then(
-    () => UserNotification.success('', `Configuration "${name}" successfully copied`),
+    () => UserNotification.success('', translate('Configuration "{name}" successfully copied', { name: name })),
     (error) => {
       UserNotification.error(
-        `Saving configuration "${name}" failed with status: ${error.message}`,
-        'Could not save Configuration',
+        translate('Saving configuration "{name}" failed with status: {error}', { name: name, error: error.message }),
+        translate('Could not save Configuration'),
       );
     },
   );
@@ -169,11 +183,17 @@ export const deleteConfiguration = (configuration: ConfigurationSummary): Promis
   const promise = SidecarConfigurations.deleteConfiguration(configuration.id);
 
   promise.then(
-    () => UserNotification.success('', `Configuration "${configuration.name}" successfully deleted`),
+    () =>
+      UserNotification.success(
+        '',
+        translate('Configuration "{name}" successfully deleted', { name: configuration.name }),
+      ),
     (error) => {
       UserNotification.error(
-        `Deleting Configuration failed: ${error.status === 400 ? error.responseMessage : error.message}`,
-        `Could not delete Configuration ${configuration.name}`,
+        translate('Deleting Configuration failed: {error}', {
+          error: error.status === 400 ? error.responseMessage : error.message,
+        }),
+        translate('Could not delete Configuration {name}', { name: configuration.name }),
       );
     },
   );
@@ -199,8 +219,11 @@ export const validateConfiguration = (
     (response) => response,
     (error) =>
       UserNotification.error(
-        `Validating configuration "${payload.name}" failed with status: ${error.message}`,
-        'Could not validate configuration',
+        translate('Validating configuration "{name}" failed with status: {error}', {
+          name: payload.name,
+          error: error.message,
+        }),
+        translate('Could not validate configuration'),
       ),
   );
 

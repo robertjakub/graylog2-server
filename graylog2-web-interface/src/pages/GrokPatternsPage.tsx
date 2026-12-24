@@ -18,9 +18,10 @@ import React from 'react';
 
 import GrokPatterns from 'components/grok-patterns/GrokPatterns';
 import { DocumentTitle } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const GrokPatternsPage = () => (
-  <DocumentTitle title="Grok patterns">
+  <DocumentTitle title={translate('Grok patterns')}>
     <GrokPatterns />
   </DocumentTitle>
 );

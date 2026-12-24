@@ -24,6 +24,7 @@ import type EntityShareState from 'logic/permissions/EntityShareState';
 import type Grantee from 'logic/permissions/Grantee';
 import type Capability from 'logic/permissions/Capability';
 import { DEFAULT_PAGE_SIZES } from 'hooks/usePaginationQueryParameter';
+import useTranslation from 'i18n/useTranslation';
 import {
   GranteeListHeader,
   GranteeListStyledPageSizeSelect,
@@ -70,6 +71,7 @@ const GranteesList = ({
   title,
   isCreating = false,
 }: Props) => {
+  const { t } = useTranslation();
   const initialPageSize = DEFAULT_PAGE_SIZES[0];
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [currentPage, setCurrentPage] = useState(1);
@@ -107,7 +109,7 @@ const GranteesList = ({
             .toArray()}
         </StyledGranteeList>
       ) : (
-        <Alert>This {entityTypeTitle || entityType} has no collaborators.</Alert>
+        <Alert>{t('This {entityType} has no collaborators.', { entityType: entityTypeTitle || entityType })}</Alert>
       )}
       <GranteeListPaginationWrapper>
         <GranteeListStyledPagination totalPages={totalPages} currentPage={currentPage} onChange={setCurrentPage} />

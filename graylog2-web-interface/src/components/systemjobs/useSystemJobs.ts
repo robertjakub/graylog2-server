@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ClusterJobs } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const SYSTEM_JOBS_QUERY_KEY = ['system', 'jobs'];
 
@@ -26,7 +27,11 @@ const useSystemJobs = () => {
   const { data: jobs } = useQuery({
     queryKey: SYSTEM_JOBS_QUERY_KEY,
     queryFn: () =>
-      defaultOnError(ClusterJobs.list(), 'Loading system jobs failed with status', 'Could not load system jobs'),
+      defaultOnError(
+        ClusterJobs.list(),
+        translate('Loading system jobs failed with status'),
+        translate('Could not load system jobs'),
+      ),
     refetchInterval: 2000,
   });
 

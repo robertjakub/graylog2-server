@@ -20,6 +20,7 @@ import isEmpty from 'lodash/isEmpty';
 import { Button, Col, Row } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
+import { translate } from 'i18n/translate';
 
 import style from './FiltersSummary.css';
 
@@ -78,7 +79,7 @@ class FiltersSummary extends React.Component<
         <Col md={10}>
           <ul className="list-inline">
             <li>
-              <b>Filters</b>
+              <b>{translate('Filters')}</b>
             </li>
             {this.formatFilters(filters)}
             <li>

@@ -21,6 +21,7 @@ import { SystemClusterConfig } from '@graylog/server-api';
 import readClusterConfig from 'logic/cluster-config/readClusterConfig';
 import type { ClusterConfigType } from 'logic/cluster-config/readClusterConfig';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const CLUSTER_CONFIG_QUERY_KEY = ['system', 'cluster_config'];
 
@@ -60,13 +61,16 @@ export const useUpdateClusterConfig = <K extends string>(
     mutationFn: (config: ClusterConfigType<K>) => SystemClusterConfig.update(configClass, config),
     onSuccess: () => {
       if (notifyOnSuccess) {
-        UserNotification.success('Configuration updated successfully');
+        UserNotification.success(translate('Configuration updated successfully'));
       }
 
       return queryClient.invalidateQueries({ queryKey: [...CLUSTER_CONFIG_QUERY_KEY, configClass] });
     },
     onError: (error) =>
-      UserNotification.error(`Configuration update failed: ${error}`, `Could not update configuration: ${configClass}`),
+      UserNotification.error(
+        translate('Configuration update failed: {error}', { error: error }),
+        translate('Could not update configuration: {configClass}', { configClass: configClass }),
+      ),
   });
 
   return { mutate, mutateAsync };

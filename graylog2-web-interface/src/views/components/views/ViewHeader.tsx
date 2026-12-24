@@ -34,6 +34,7 @@ import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import { createGRN } from 'logic/permissions/GRN';
 import useAlertAndEventDefinitionData from 'components/event-definitions/replay-search/hooks/useAlertAndEventDefinitionData';
 import useReplaySearchContext from 'components/event-definitions/replay-search/hooks/useReplaySearchContext';
+import { translate } from 'i18n/translate';
 import ViewsExecutionInfo from 'views/components/views/ViewsExecutionInto';
 import RightSidebarContext from 'contexts/RightSidebarContext';
 import SidebarEventDetails from 'components/events/SidebarEventDetails';
@@ -67,7 +68,7 @@ const links: Record<string, (params: LinkParams) => Array<Crumb>> = {
   [View.Type.Search]: ({ id, title }) => [
     {
       link: Routes.SEARCH,
-      label: 'Search',
+      label: translate('Search'),
     },
     {
       label: title || id,

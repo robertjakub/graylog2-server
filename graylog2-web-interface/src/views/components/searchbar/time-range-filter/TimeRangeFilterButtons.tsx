@@ -24,6 +24,7 @@ import { ButtonGroup } from 'components/bootstrap';
 import { normalizeIfAllMessagesRange } from 'views/logic/queries/NormalizeTimeRange';
 import { SEARCH_BUTTON_WIDTH } from 'views/components/searchbar/SearchButton';
 import TimeRangePickerButton from 'views/components/time-range-picker/TimeRangePickerButton';
+import { translate } from 'i18n/translate';
 
 import RangePresetDropdown from './TimeRangePresetDropdown';
 
@@ -88,7 +89,7 @@ const TimeRangeFilterButtons = ({
           displayTitle={false}
           onChange={selectRelativeTimeRangePreset}
           onToggle={_onPresetSelectToggle}
-          header="Select time range"
+          header={translate('Select time range')}
           bsSize={null}
         />
       )}

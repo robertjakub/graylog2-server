@@ -18,41 +18,42 @@ import React from 'react';
 import numeral from 'numeral';
 
 import type { HistogramMetric } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 type Props = {
   metric: HistogramMetric;
 };
 const HistogramDetails = ({ metric: { metric: histogram } }: Props) => (
   <dl className="metric-def metric-histogram">
-    <dt>95th percentile:</dt>
+    <dt>{translate('95th percentile:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time['95th_percentile']).format('0,0.[00]')}</span>
     </dd>
-    <dt>98th percentile:</dt>
+    <dt>{translate('98th percentile:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time['98th_percentile']).format('0,0.[00]')}</span>
     </dd>
-    <dt>99th percentile:</dt>
+    <dt>{translate('99th percentile:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time['99th_percentile']).format('0,0.[00]')}</span>
     </dd>
-    <dt>Standard deviation:</dt>
+    <dt>{translate('Standard deviation:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time.std_dev).format('0,0.[00]')}</span>
     </dd>
-    <dt>Mean:</dt>
+    <dt>{translate('Mean:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time.mean).format('0,0.[00]')}</span>
     </dd>
-    <dt>Minimum:</dt>
+    <dt>{translate('Minimum:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time.min).format('0,0.[00]')}</span>
     </dd>
-    <dt>Maximum:</dt>
+    <dt>{translate('Maximum:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.time.max).format('0,0.[00]')}</span>
     </dd>
-    <dt>Count:</dt>
+    <dt>{translate('Count:')}</dt>
     <dd>
       <span className="number-format">{numeral(histogram.count).format('0,0')}</span>
     </dd>

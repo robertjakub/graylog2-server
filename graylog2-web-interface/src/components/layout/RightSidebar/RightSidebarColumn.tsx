@@ -22,6 +22,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import useRightSidebar from 'hooks/useRightSidebar';
 import useSidebarSize from 'hooks/useSidebarSize';
 import SidebarResizeHandle from 'components/common/SidebarResizeHandle';
+import useTranslation from 'i18n/useTranslation';
 
 import RightSidebar from './RightSidebar';
 import { COLLAPSED_SIDEBAR_ORDER, STACKED_MIN_HEIGHT_BELOW } from './SidebarStyles';
@@ -93,6 +94,7 @@ const GlobalSidebars = ({ stacked }: { stacked: boolean }) => {
 // While a global sidebar is open and expanded next to the expanded right sidebar, both share one column, the right
 // sidebar on top. Collapsed, each is a strip next to the page.
 const RightSidebarColumn = () => {
+  const { t } = useTranslation();
   const { isOpen, isCollapsed } = useRightSidebar();
   const globalSidebar = useGlobalSidebarVisibility();
   const columnRef = useRef<HTMLDivElement>(null);
@@ -105,14 +107,14 @@ const RightSidebarColumn = () => {
 
   return (
     <Column ref={columnRef} $stacked={stacked}>
-      {stacked && <SidebarWidthHandle label="Resize sidebars" />}
+      {stacked && <SidebarWidthHandle label={t('Resize sidebars')} />}
       {isOpen && <RightSidebar stackedHeight={stacked ? stackedHeight : undefined} />}
       {stacked && (
         <SidebarResizeHandle
           side="top"
           size={stackedHeight}
           bounds={bounds}
-          label="Resize sidebar"
+          label={t('Resize sidebar')}
           onResize={setStackedHeight}
         />
       )}

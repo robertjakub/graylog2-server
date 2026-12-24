@@ -26,6 +26,8 @@ import { Button } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import { Row } from 'components/lookup-tables/layout-componets';
 import type { LookupTable } from 'logic/lookup-tables/types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import useDefaultValueValidation from './use-default-value-validation';
 
@@ -42,6 +44,7 @@ type Props = {
 };
 
 function WizardButtons({ isCreate, stepIds, activeStepId, onStepChange, isLoading }: Props) {
+  const { t } = useTranslation();
   const { values, submitForm, resetForm, isValid } = useFormikContext<LookupTable>();
   const { hasDefaultValueErrors } = useDefaultValueValidation();
   const { loadingScopePermissions, scopePermissions } = useScopePermissions(values);
@@ -78,7 +81,7 @@ function WizardButtons({ isCreate, stepIds, activeStepId, onStepChange, isLoadin
   if (activeStepId === 'summary') {
     return (
       <ButtonsRow $align="center" $justify="flex-end" $width="100%">
-        <Button onClick={onCancel}>Cancel</Button>
+        <Button onClick={onCancel}>{translate('Cancel')}</Button>
         <Button
           bsStyle="primary"
           onClick={onSubmit}
@@ -100,7 +103,7 @@ function WizardButtons({ isCreate, stepIds, activeStepId, onStepChange, isLoadin
       <Button onClick={onPrev} disabled={onFirstStep}>
         Previous
       </Button>
-      <Button onClick={onNext}>Next</Button>
+      <Button onClick={onNext}>{t('Next')}</Button>
     </ButtonsRow>
   );
 }

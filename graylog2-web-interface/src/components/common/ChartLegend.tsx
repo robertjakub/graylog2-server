@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import ColorPicker from 'components/common/ColorPicker';
 import Popover from 'components/common/Popover';
+import useTranslation from 'i18n/useTranslation';
 
 const ColorHint = styled.div<{ $color: string; $clickable: boolean }>(
   ({ $color, $clickable }) => css`
@@ -93,13 +94,14 @@ type EntryProps = {
 };
 
 const LegendEntry = ({ item: { key, label, color, title = key }, colorPicker = undefined, layout }: EntryProps) => {
+  const { t } = useTranslation();
   const [showPopover, setShowPopover] = useState(false);
   const EntryLabel = layout === 'grid' ? GridLabel : Label;
 
   if (!colorPicker) {
     return (
       <Entry>
-        <ColorHint aria-label="Color Hint" $color={color} $clickable={false} />
+        <ColorHint aria-label={t('Color Hint')} $color={color} $clickable={false} />
         <EntryLabel>{label}</EntryLabel>
       </Entry>
     );
@@ -115,7 +117,7 @@ const LegendEntry = ({ item: { key, label, color, title = key }, colorPicker = u
       <Popover position="top" withArrow opened={showPopover} onChange={setShowPopover}>
         <Popover.Target>
           <ColorHint
-            aria-label="Color Hint"
+            aria-label={t('Color Hint')}
             $color={color}
             $clickable
             onClick={() => setShowPopover((show) => !show)}
@@ -140,10 +142,11 @@ type Props = {
 
 /** The legend of a chart: a color hint and a label per series. */
 const ChartLegend = ({ items, layout = 'wrap', colorPicker = undefined }: Props) => {
+  const { t } = useTranslation();
   const Container = layout === 'grid' ? GridLegend : WrapLegend;
 
   return (
-    <Container role="group" aria-label="Chart legend">
+    <Container role="group" aria-label={t('Chart legend')}>
       {items.map((item) => (
         <LegendEntry key={item.key} item={item} colorPicker={colorPicker} layout={layout} />
       ))}

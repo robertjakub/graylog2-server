@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 
 import Icon from 'components/common/Icon';
 
@@ -29,7 +30,7 @@ const StatusIcon = ({ active, className = undefined }: Props, ref: React.Forward
     name={active ? 'check_circle' : 'cancel'}
     bsStyle={active ? 'success' : undefined}
     className={className}
-    title={active ? 'Yes' : 'No'}
+    title={translate(active ? 'Yes' : 'No')}
   />
 );
 

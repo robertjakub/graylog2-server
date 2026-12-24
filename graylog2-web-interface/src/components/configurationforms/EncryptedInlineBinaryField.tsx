@@ -18,7 +18,8 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 
 import { Button, Input } from 'components/bootstrap';
-import { optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { fieldDescription, optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { translate } from 'i18n/translate';
 
 import type { FieldValue, EncryptedFieldValue, InlineBinaryField as InlineBinaryFieldType } from './types';
 
@@ -105,7 +106,7 @@ const EncryptedInlineBinaryField = ({
 
     return (
       <Button type="button" onClick={handleUndoReset}>
-        Undo Reset
+        {translate('Undo Reset')}
       </Button>
     );
   };
@@ -147,7 +148,7 @@ const EncryptedInlineBinaryField = ({
           label={optionableLabel(field)}
           required={isRequired}
           readOnly
-          help={field.description}
+          help={fieldDescription(field)}
           value="encrypted value"
           buttonAfter={resetButton()}
           autoFocus={autoFocus}
@@ -163,7 +164,7 @@ const EncryptedInlineBinaryField = ({
         label={optionableLabel(field)}
         required={isRequired}
         readOnly
-        help={field.description}
+        help={fieldDescription(field)}
         value="uploaded file content"
         buttonAfter={resetButton()}
         autoFocus={autoFocus}
@@ -178,7 +179,7 @@ const EncryptedInlineBinaryField = ({
         name={`configuration[${title}]`}
         label={optionableLabel(field)}
         required={isRequired}
-        help={field.description}
+        help={fieldDescription(field)}
         autoFocus={autoFocus}
         buttonAfter={
           <>
@@ -195,7 +196,7 @@ const EncryptedInlineBinaryField = ({
         name={`configuration[${title}]`}
         label={optionableLabel(field)}
         required={isRequired}
-        help={field.description}
+        help={fieldDescription(field)}
         buttonAfter={undoResetButton()}
         onChange={(e) => handleFileUpload(e.target.files[0])}
         autoFocus={autoFocus}

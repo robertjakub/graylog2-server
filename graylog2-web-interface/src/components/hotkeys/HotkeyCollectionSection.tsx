@@ -21,6 +21,7 @@ import styled from 'styled-components';
 
 import { Kbd } from 'components/common';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import { translate } from 'i18n/translate';
 
 const ShortcutList = styled.div`
   display: flex;
@@ -94,7 +95,7 @@ const ShortcutKeys = ({ keys, splitKey, combinationKey }: ShortcutKeysProps) => 
 
 const Key = ({ description, keys, combinationKey, splitKey }: KeyProps) => (
   <ShortcutListItem>
-    {description}
+    {translate(description)}
     <KeysList>
       <ShortcutKeys keys={keys} combinationKey={combinationKey} splitKey={splitKey} />
     </KeysList>
@@ -114,12 +115,12 @@ type Props = {
 };
 
 const HotkeyCollectionSection = ({ title, description, sectionActions }: Props) => (
-  <SectionComponent title={title}>
-    <p className="description">{description}</p>
+  <SectionComponent title={translate(title)}>
+    <p className="description">{translate(description)}</p>
     <ShortcutList>
       {sectionActions.map(({ keyDescription, keys, combinationKey, splitKey, reactKey }) => (
         <Key
-          description={keyDescription}
+          description={translate(keyDescription)}
           keys={keys}
           combinationKey={combinationKey}
           splitKey={splitKey}

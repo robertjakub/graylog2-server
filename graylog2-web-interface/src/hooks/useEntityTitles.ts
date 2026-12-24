@@ -22,6 +22,7 @@ import { SystemCatalog } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { RequestOptions } from 'routing/request';
+import { translate } from 'i18n/translate';
 
 export type EntityRef = { id: string; type: string };
 
@@ -40,8 +41,8 @@ const createEntityTitlesBatcher = (requestOptions?: RequestOptions) =>
           uniqBy(entities, ({ id, type }) => `${type}:${id}`),
           requestOptions,
         ),
-        'Loading entity titles failed with status',
-        'Could not load entity titles',
+        translate('Loading entity titles failed with status'),
+        translate('Could not load entity titles'),
       ),
     resolver: (response: TitlesResponse, { id }: EntityRef) => ({
       id,

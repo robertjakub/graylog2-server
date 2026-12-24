@@ -20,6 +20,7 @@ import { SystemIndicesRotation, SystemIndicesRetention } from '@graylog/server-a
 
 import type { RotationStrategyResponse, RetentionStrategyResponse } from 'components/indices/Types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 type Options = {
   enabled?: boolean;
@@ -34,8 +35,8 @@ const useIndicesConfiguration = ({ enabled = true }: Options = {}) => {
     queryFn: () =>
       defaultOnError(
         SystemIndicesRotation.list() as unknown as Promise<RotationStrategyResponse>,
-        'Fetching rotation strategies failed',
-        'Could not retrieve rotation strategies',
+        translate('Fetching rotation strategies failed'),
+        translate('Could not retrieve rotation strategies'),
       ),
     enabled,
   });
@@ -45,8 +46,8 @@ const useIndicesConfiguration = ({ enabled = true }: Options = {}) => {
     queryFn: () =>
       defaultOnError(
         SystemIndicesRetention.list() as unknown as Promise<RetentionStrategyResponse>,
-        'Fetching retention strategies failed',
-        'Could not retrieve retention strategies',
+        translate('Fetching retention strategies failed'),
+        translate('Could not retrieve retention strategies'),
       ),
     enabled,
   });

@@ -21,6 +21,7 @@ import styled, { css } from 'styled-components';
 import { ButtonToolbar, Tabs } from 'components/bootstrap';
 import { CELL_PADDING_HORIZONTAL, CELL_PADDING_VERTICAL } from 'components/common/EntityDataTable/Constants';
 import { scrollContainerWidthVar } from 'components/common/EntityDataTable/CSSVariables';
+import useTranslation from 'i18n/useTranslation';
 
 import type { EntityBase, ExpandedSectionRenderers } from './types';
 import ExpandedEntitiesSectionsContext from './contexts/ExpandedSectionsContext';
@@ -84,6 +85,7 @@ const ExpandedSections = <Entity extends EntityBase>({
   visibleCellCount: number;
 }) => {
   const { expandedSections, toggleSection } = useContext(ExpandedEntitiesSectionsContext);
+  const { t } = useTranslation();
   const activeSectionName = expandedSections?.[entity.id]?.[0];
   const activeSection = activeSectionName ? expandedSectionRenderers?.[activeSectionName] : undefined;
 
@@ -116,7 +118,7 @@ const ExpandedSections = <Entity extends EntityBase>({
                 <Tabs.List>
                   {sectionNames.map((sectionName) => (
                     <Tabs.Tab key={sectionName} value={sectionName}>
-                      {expandedSectionRenderers[sectionName].title}
+                      {t(expandedSectionRenderers[sectionName].title)}
                     </Tabs.Tab>
                   ))}
                 </Tabs.List>
@@ -132,7 +134,7 @@ const ExpandedSections = <Entity extends EntityBase>({
             <>
               {activeSection.disableHeader !== true && (
                 <Header>
-                  <h3>{activeSection.title}</h3>
+                  <h3>{t(activeSection.title)}</h3>
                   {actionsToolbar}
                 </Header>
               )}

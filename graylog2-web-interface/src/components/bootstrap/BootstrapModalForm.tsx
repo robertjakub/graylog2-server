@@ -20,6 +20,7 @@ import ModalSubmit from 'components/common/ModalSubmit';
 
 import Modal from './Modal';
 import BootstrapModalWrapper from './BootstrapModalWrapper';
+import { translate } from 'i18n/translate';
 
 type Props = {
   backdrop?: boolean;
@@ -44,7 +45,7 @@ const BootstrapModalForm = ({
   formProps = {},
   bsSize = undefined,
   show,
-  submitButtonText = 'Submit',
+  submitButtonText,
   onSubmitForm = undefined,
   onCancel,
   title,
@@ -81,7 +82,7 @@ const BootstrapModalForm = ({
       <form ref={form} onSubmit={submit} {...formProps} data-testid="modal-form">
         <Modal.Body>{body}</Modal.Body>
         <Modal.Footer>
-          <ModalSubmit disabledSubmit={submitButtonDisabled} onCancel={onCancel} submitButtonText={submitButtonText} />
+          <ModalSubmit disabledSubmit={submitButtonDisabled} onCancel={onCancel} submitButtonText={submitButtonText ?? translate('Submit')} />
         </Modal.Footer>
       </form>
     </BootstrapModalWrapper>

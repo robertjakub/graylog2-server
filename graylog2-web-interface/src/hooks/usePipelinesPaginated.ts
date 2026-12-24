@@ -20,6 +20,7 @@ import { PipelinesPipelines } from '@graylog/server-api';
 
 import type { PipelineType } from 'components/pipelines/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import { PIPELINES_QUERY_KEY } from './usePipelines';
 
@@ -74,8 +75,8 @@ const usePipelinesPaginated = (
     queryFn: () =>
       defaultOnError(
         getPaginatedPipelines(params),
-        'Loading paginated pipelines failed with status',
-        'Could not load  paginated pipelines',
+        translate('Loading paginated pipelines failed with status'),
+        translate('Could not load paginated pipelines'),
       ),
 
     enabled,

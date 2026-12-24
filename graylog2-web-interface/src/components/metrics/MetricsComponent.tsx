@@ -22,6 +22,7 @@ import { Icon } from 'components/common';
 import { MetricsList } from 'components/metrics';
 import SearchForm from 'components/common/SearchForm';
 import type { Metric } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 const StyledWarningDiv = styled.div(
   ({ theme }) => `
@@ -93,11 +94,16 @@ class MetricsComponent extends React.Component<Props, State> {
             <Alert bsStyle="danger">
               {error ? (
                 <span>
-                  Could not fetch metrics from node: server returned <em>{error.responseMessage || ''}</em> with a{' '}
-                  {error.status} status code.
+                  {translate(
+                    'Could not fetch metrics from node: server returned {message} with a {status} status code.',
+                    {
+                      message: <em>{error.responseMessage || ''}</em>,
+                      status: error.status,
+                    },
+                  )}
                 </span>
               ) : (
-                <span>There was a problem fetching node metrics.</span>
+                <span>{translate('There was a problem fetching node metrics.')}</span>
               )}{' '}
               Attempts to retrieve them will continue in the background.
             </Alert>

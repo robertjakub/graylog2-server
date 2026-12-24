@@ -19,6 +19,7 @@ import { Users } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import CurrentUser from 'logic/users/CurrentUser';
 import type User from 'logic/users/User';
+import { translate } from 'i18n/translate';
 
 export const setStartpage = (user: Pick<User, 'id' | 'timezone'>, type: string, id: string): Promise<void> => {
   const payload: { type?: string; id?: string } = {};
@@ -32,12 +33,12 @@ export const setStartpage = (user: Pick<User, 'id' | 'timezone'>, type: string, 
   return Users.changeUser(encodeURIComponent(user.id), { timezone: user.timezone, startpage: payload }).then(
     () => {
       CurrentUser.reload();
-      UserNotification.success('Your start page was changed successfully');
+      UserNotification.success(translate('Your start page was changed successfully'));
     },
     (error: unknown) =>
       UserNotification.error(
-        `Changing your start page failed with error: ${error}`,
-        'Could not change your start page',
+        translate('Changing your start page failed with error: {error}', { error: error }),
+        translate('Could not change your start page'),
       ),
   );
 };

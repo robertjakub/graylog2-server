@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { DropdownButton, MenuItem } from 'components/bootstrap';
 import { DEFAULT_PAGE_SIZES } from 'hooks/usePaginationQueryParameter';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDropdownButton = styled(DropdownButton)`
   ~ .dropdown-menu {
@@ -47,12 +48,13 @@ const PageSizeSelect = ({
   className = '',
   showLabel = true,
 }: Props) => {
+  const { t } = useTranslation();
   const select = (
     <StyledDropdownButton
       className={className}
       id="page-size-select"
-      title={`${pageSize} Rows`}
-      aria-label="Configure page size"
+      title={t('{count} Rows', { count: pageSize })}
+      aria-label={t('Configure page size')}
       pullRight
       bsSize="small"
       bsStyle="default">
@@ -67,7 +69,7 @@ const PageSizeSelect = ({
   if (showLabel) {
     return (
       <Container className={className}>
-        Show
+        {t('Show')}
         {select}
       </Container>
     );

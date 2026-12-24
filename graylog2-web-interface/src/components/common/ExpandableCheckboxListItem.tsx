@@ -19,6 +19,7 @@ import * as React from 'react';
 
 import { ExpandableListItem } from 'components/common';
 import { Checkbox } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 /*
  * This component is useful, when you want to render the `ExpandableListItem` with a checkbox in the header.
@@ -29,7 +30,7 @@ const Header = ({ checked, readOnly, onChange, children, indeterminate }) => (
   <span onClick={(e) => e.stopPropagation()}>
     <Checkbox
       indeterminate={indeterminate}
-      title="Select item"
+      title={translate('Select item')}
       checked={checked}
       readOnly={readOnly}
       onClick={(e) => e.stopPropagation()}

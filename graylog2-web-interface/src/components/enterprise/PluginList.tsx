@@ -19,6 +19,7 @@ import { PluginStore } from 'graylog-web-plugin/plugin';
 
 import { StatusIcon } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 import style from './PluginList.css';
 
@@ -38,7 +39,9 @@ const PluginList = () => {
       <li key={pluginName} className={plugin ? 'text-success' : 'text-danger'}>
         <StatusIcon active={!!plugin} />
         &nbsp;
-        {ENTERPRISE_PLUGINS[pluginName]} is {plugin ? 'installed' : 'not installed'}
+        {plugin
+          ? translate('{plugin} is installed', { plugin: ENTERPRISE_PLUGINS[pluginName] })
+          : translate('{plugin} is not installed', { plugin: ENTERPRISE_PLUGINS[pluginName] })}
       </li>
     );
   };
@@ -47,7 +50,9 @@ const PluginList = () => {
 
   return (
     <>
-      <p>This is the status of {productName} Enterprise modules in this cluster:</p>
+      <p>
+        {translate('This is the status of {product} Enterprise modules in this cluster:', { product: productName })}
+      </p>
       <ul className={style.enterprisePlugins}>{enterprisePluginList}</ul>
     </>
   );

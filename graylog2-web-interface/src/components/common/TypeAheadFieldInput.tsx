@@ -24,6 +24,7 @@ import { HelpBlock, Input } from 'components/bootstrap';
 import Select from 'components/common/Select/Select';
 import Spinner from 'components/common/Spinner';
 import { naturalSortIgnoreCase } from 'util/SortUtils';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   /** ID of the input. */
@@ -59,6 +60,7 @@ const TypeAheadFieldInput = ({
   name = undefined,
   defaultValue = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const { data, isInitialLoading } = useQuery({
     queryKey: ['system', 'fields'],
     queryFn: () => SystemFields.fields(),
@@ -80,7 +82,7 @@ const TypeAheadFieldInput = ({
         onBlur={onBlur}
         value={defaultValue}
         options={options}
-        placeholder="Select Field"
+        placeholder={t('Select Field')}
         autoFocus={autoFocus}
       />
       <HelpBlock />

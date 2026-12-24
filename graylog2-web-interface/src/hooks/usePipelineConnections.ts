@@ -20,6 +20,7 @@ import { PipelinesConnections } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type PipelineConnectionsType = {
   id?: string;
@@ -35,8 +36,8 @@ const usePipelineConnections = () => {
     queryFn: () =>
       defaultOnError(
         PipelinesConnections.getAll() as Promise<PipelineConnectionsType[]>,
-        'Fetching pipeline connections failed with status',
-        'Could not retrieve pipeline connections',
+        translate('Fetching pipeline connections failed with status'),
+        translate('Could not retrieve pipeline connections'),
       ),
   });
 
@@ -53,13 +54,13 @@ export const usePipelineConnectionMutation = () => {
         stream_ids: reverseConnection.streams,
       }),
     onSuccess: () => {
-      UserNotification.success('Pipeline connections updated successfully');
+      UserNotification.success(translate('Pipeline connections updated successfully'));
       queryClient.invalidateQueries({ queryKey: PIPELINE_CONNECTIONS_QUERY_KEY });
     },
     onError: (error: Error) => {
       UserNotification.error(
-        `Updating pipeline connections failed with status: ${error.message}`,
-        'Could not update pipeline connections',
+        translate('Updating pipeline connections failed with status: {error}', { error: error.message }),
+        translate('Could not update pipeline connections'),
       );
     },
   });

@@ -33,20 +33,26 @@ const sampleTraffic = {
   '2026-04-09T00:00:00.000Z': 4096,
 };
 
+const sampleTrafficKeys = Object.keys(sampleTraffic);
+
 const lastLayout = () => asMock(GenericPlot).mock.lastCall[0].layout;
 
 describe('TrafficGraph', () => {
-  it('configures xaxis with tickformat and hoverformat to prevent millisecond display', () => {
+  it('configures xaxis with locale-aware tick labels instead of a strftime tickformat', () => {
     render(<TrafficGraph traffic={sampleTraffic} width={600} />);
 
-    expect(lastLayout().xaxis).toMatchObject({
-      type: 'date',
-      tickformat: '%b %d',
-      hoverformat: '%b %d, %Y',
-    });
+    const { xaxis } = lastLayout();
+
+    // Plotly's strftime is English-only, so the axis no longer uses `tickformat`.
+    expect(xaxis).toMatchObject({ type: 'date', hoverformat: '%b %d, %Y' });
+    expect(xaxis.tickformat).toBeUndefined();
+    expect(xaxis.tickvals).toHaveLength(sampleTrafficKeys.length);
+    expect(xaxis.ticktext).toHaveLength(sampleTrafficKeys.length);
+    // No millisecond component leaks into a label.
+    xaxis.ticktext.forEach((label) => expect(label).not.toMatch(/\d{2}:\d{2}:\d{2}\.\d{3}/));
   });
 
-  it('sets xaxis title to Date (UTC)', () => {
+  it('keeps the axis title', () => {
     render(<TrafficGraph traffic={sampleTraffic} width={600} />);
 
     expect(lastLayout().xaxis.title).toEqual({ text: 'Date (UTC)' });

@@ -25,6 +25,7 @@ import type {
 } from 'views/components/aggregationwizard/WidgetConfigForm';
 import { HoverForHelp } from 'components/common';
 import TextField from 'views/components/aggregationwizard/visualization/configurationFields/TextField';
+import { translate } from 'i18n/translate';
 
 import BooleanField from './configurationFields/BooleanField';
 import NumericField from './configurationFields/NumericField';
@@ -60,15 +61,20 @@ const componentForType = (type: string): React.FC<FieldComponentProps> => {
 const titleForField = (field: ConfigurationField) => {
   const { helpComponent: HelpComponent } = field;
 
+  // `title` comes from the widget `bindings.tsx` files as an English key. This is
+  // the single place those labels reach the DOM, so it is the chokepoint -- the
+  // same pattern `ExpandedSections` and `ColumnsVisibilitySelect` already use.
+  const label = typeof field.title === 'string' ? translate(field.title) : field.title;
+
   return HelpComponent ? (
     <TitleLabelWithHelp>
-      {field.title}
-      <TitleHoverForHelp title={`Help for ${field.title}`} placement="top">
+      {label}
+      <TitleHoverForHelp title={translate('Help for {field}', { field: label })} placement="top">
         <HelpComponent />
       </TitleHoverForHelp>
     </TitleLabelWithHelp>
   ) : (
-    <>{field.title}</>
+    <>{label}</>
   );
 };
 

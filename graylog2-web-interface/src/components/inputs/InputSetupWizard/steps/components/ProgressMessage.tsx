@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Spinner, Icon } from 'components/common';
 import type { ProcessingSteps } from 'components/inputs/InputSetupWizard/steps/StartInputStep';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stepName?: ProcessingSteps;
@@ -53,6 +54,7 @@ const ProgressMessage = ({
   title = undefined,
   details = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const loadingText: { [key in ProcessingSteps]: (entityName?: string) => string } = {
     createStream: (entityName) => `Creating Stream${entityName !== undefined ? ` "${entityName}"` : ''}...`,
     startStream: (entityName) => `Starting Stream${entityName !== undefined ? ` "${entityName}"` : ''}...`,
@@ -107,7 +109,7 @@ const ProgressMessage = ({
         {details ||
           (errorMessage && (
             <p>
-              <strong>Details:</strong> {details ?? errorMessage.message}
+              <strong>{t('Details:')}</strong> {details ?? errorMessage.message}
             </p>
           ))}
       </>

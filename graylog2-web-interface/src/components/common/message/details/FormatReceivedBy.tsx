@@ -22,6 +22,7 @@ import NodeName from 'views/components/messagelist/NodeName';
 import type { Input } from 'components/messageloaders/Types';
 import usePluginEntities from 'hooks/usePluginEntities';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 type Inputs = Immutable.Map<string, Input>;
 
@@ -32,7 +33,7 @@ const _inputName = (inputs: Inputs, inputId: string) => {
   // The Cloud collector ingest input has no persisted Input record (it runs in-memory), so resolve it to a
   // friendly label linking to the Collectors page instead of the "deleted input" fallback.
   if (inputId === EPHEMERAL_COLLECTOR_INGEST_INPUT_ID) {
-    return <Link to={Routes.SYSTEM.COLLECTORS.OVERVIEW}>Collector Ingest</Link>;
+    return <Link to={Routes.SYSTEM.COLLECTORS.OVERVIEW}>{translate('Collector Ingest')}</Link>;
   }
 
   const input = inputs.get(inputId);
@@ -68,7 +69,7 @@ const FormatReceivedBy = ({
 
   return (
     <div>
-      <dt>Received by</dt>
+      <dt>{translate('Received by')}</dt>
       <dd>
         <em>{_inputName(inputs, sourceInputId)}</em> on <NodeName nodeId={sourceNodeId} />
       </dd>

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React from 'react';
+import { translate } from 'i18n/translate';
 
 import type { Attribute } from 'stores/PaginationTypes';
 import { MenuItem } from 'components/bootstrap';
@@ -37,7 +38,7 @@ const StaticOptionsList = ({ allActiveFilters, attribute, filterValueRenderer, o
 
       return (
         <MenuItem onSelect={() => onSubmit({ value, title })} key={`filter-value-${title}`} disabled={disabled}>
-          {filterValueRenderer ? filterValueRenderer(value, title) : title}
+          {filterValueRenderer ? filterValueRenderer(value, title) : translate(title)}
         </MenuItem>
       );
     })}

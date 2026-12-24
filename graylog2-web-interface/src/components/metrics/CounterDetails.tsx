@@ -18,13 +18,14 @@ import React from 'react';
 import numeral from 'numeral';
 
 import type { CounterMetric } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 type Props = {
   metric: CounterMetric;
 };
 const CounterDetails = ({ metric: { metric } }: Props) => (
   <dl className="metric-def metric-counter">
-    <dt>Value:</dt>
+    <dt>{translate('Value:')}</dt>
     <dd>
       <span className="number-format">{numeral(metric.count).format('0,0')}</span>
     </dd>

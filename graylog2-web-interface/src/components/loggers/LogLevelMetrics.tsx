@@ -21,6 +21,7 @@ import numeral from 'numeral';
 import { Col } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import { useNodeMetric } from 'hooks/useMetrics';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   nodeId: string;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const LogLevelMetrics = ({ nodeId, loglevel }: Props) => {
+  const { t } = useTranslation();
   const metricName = `org.apache.logging.log4j.core.Appender.${loglevel}`;
   const { data: nodeMetrics } = useNodeMetric(nodeId, metricName);
 
@@ -41,17 +43,18 @@ const LogLevelMetrics = ({ nodeId, loglevel }: Props) => {
     metricsDetails =
       'rate' in metric ? (
         <dl className="loglevel-metrics-list">
-          <dt>Total written:</dt>
+          <dt>{t('Total written:')}</dt>
           <dd>
             <span className="loglevel-metric-total">{metric.rate.total}</span>
           </dd>
-          <dt>Mean rate:</dt>
+          <dt>{t('Mean rate:')}</dt>
           <dd>
-            <span className="loglevel-metric-mean">{numeral(metric.rate.mean).format('0.00')}</span> / second
+            <span className="loglevel-metric-mean">{numeral(metric.rate.mean).format('0.00')}</span> {t('/ second')}
           </dd>
-          <dt>1 min rate:</dt>
+          <dt>{t('1 min rate:')}</dt>
           <dd>
-            <span className="loglevel-metric-1min">{numeral(metric.rate.one_minute).format('0.00')}</span> / second
+            <span className="loglevel-metric-1min">{numeral(metric.rate.one_minute).format('0.00')}</span>{' '}
+            {t('/ second')}
           </dd>
         </dl>
       ) : null;
@@ -60,7 +63,9 @@ const LogLevelMetrics = ({ nodeId, loglevel }: Props) => {
   return (
     <div className="loglevel-metrics-row">
       <Col md={4}>
-        <h3 className="u-light">Level: {capitalize(loglevel)}</h3>
+        <h3 className="u-light">
+          {t('Level')}: {capitalize(loglevel)}
+        </h3>
         {metricsDetails}
       </Col>
     </div>

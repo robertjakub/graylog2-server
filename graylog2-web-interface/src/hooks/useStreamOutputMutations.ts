@@ -20,6 +20,7 @@ import { useMutation } from '@tanstack/react-query';
 import { StreamOutputs } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 const addStreamOutput = async ({ streamId, outputs }: { streamId: string; outputs: { outputs: Array<string> } }) =>
   StreamOutputs.add(streamId, outputs);
@@ -32,13 +33,13 @@ const useStreamOutputMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Adding output to stream failed with status: ${errorThrown}`,
-        'Could not add output to stream',
+        translate('Adding output to stream failed with status: {error}', { error: errorThrown }),
+        translate('Could not add output to stream'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Output has been successfully added to Stream.', 'Success!');
+      UserNotification.success(translate('Output has been successfully added to Stream.'), translate('Success!'));
     },
   });
 
@@ -47,13 +48,13 @@ const useStreamOutputMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Deleting output from stream failed with status: ${errorThrown}`,
-        'Could not delete output from stream',
+        translate('Deleting output from stream failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete output from stream'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Output has been successfully removed from stream.', 'Success!');
+      UserNotification.success(translate('Output has been successfully removed from stream.'), translate('Success!'));
     },
   });
 

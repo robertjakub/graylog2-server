@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Label, Table } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import RuleHelperStyle from './RuleHelper.css';
 import { functionSignature, niceType } from './helpers';
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const RuleHelperTable = ({ entries, expanded = {}, onFunctionClick = undefined }: Props) => {
+  const { t } = useTranslation();
   const parameters = (descriptor: BlockDict) =>
     descriptor.params.map((p) => (
       <tr key={p.name}>
@@ -58,10 +60,10 @@ const RuleHelperTable = ({ entries, expanded = {}, onFunctionClick = undefined }
               <Table condensed>
                 <thead>
                   <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
+                    <th>{t('Parameter')}</th>
+                    <th>{t('Type')}</th>
                     <th>Required</th>
-                    <th>Description</th>
+                    <th>{t('Description')}</th>
                   </tr>
                 </thead>
                 <tbody>{parameters(d)}</tbody>
@@ -102,7 +104,7 @@ const RuleHelperTable = ({ entries, expanded = {}, onFunctionClick = undefined }
       <thead>
         <tr>
           <th>Function</th>
-          <th>Description</th>
+          <th>{t('Description')}</th>
         </tr>
       </thead>
       {renderFunctions(entries)}

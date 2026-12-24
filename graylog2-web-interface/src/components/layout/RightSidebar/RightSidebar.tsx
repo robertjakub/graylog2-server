@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import useRightSidebar from 'hooks/useRightSidebar';
 import usePluginEntities from 'hooks/usePluginEntities';
 import IconButton from 'components/common/IconButton';
+import useTranslation from 'i18n/useTranslation';
 
 import { COLLAPSED_SIDEBAR_ORDER, STACKED_MIN_HEIGHT_BELOW, SidebarContentArea, SidebarPanel } from './SidebarStyles';
 import CollapsedSidebar from './CollapsedSidebar';
@@ -92,6 +93,7 @@ type Props = {
 };
 
 const RightSidebar = ({ stackedHeight = undefined }: Props) => {
+  const { t } = useTranslation();
   const {
     content,
     isCollapsed,
@@ -134,7 +136,7 @@ const RightSidebar = ({ stackedHeight = undefined }: Props) => {
 
   return (
     <Panel width={width} slidesIn={slidesIn} stackedHeight={stackedHeight} title={content.title}>
-      {stackedHeight === undefined && <SidebarWidthHandle label="Resize sidebar" />}
+      {stackedHeight === undefined && <SidebarWidthHandle label={t('Resize sidebar')} />}
       <SidebarPanelHeader
         titleId="sidebar-title"
         title={content.title}
@@ -142,17 +144,17 @@ const RightSidebar = ({ stackedHeight = undefined }: Props) => {
           <>
             <IconButton
               name="arrow_back"
-              title="Go back"
+              title={t('Go back')}
               onClick={goBack}
               disabled={!canGoBack}
-              aria-label="Go back to previous content"
+              aria-label={t('Go back to previous content')}
             />
             <IconButton
               name="arrow_forward"
-              title="Go forward"
+              title={t('Go forward')}
               onClick={goForward}
               disabled={!canGoForward}
-              aria-label="Go forward to next content"
+              aria-label={t('Go forward to next content')}
             />
           </>
         }

@@ -23,8 +23,10 @@ import PaginatedList, { INITIAL_PAGE } from 'components/common/PaginatedList';
 import SearchForm from 'components/common/SearchForm';
 import Spinner from 'components/common/Spinner';
 import type { ListPagination, Pagination } from 'stores/PaginationTypes';
+import useTranslation from 'i18n/useTranslation';
 
 import PaginatedItem from './PaginatedItem';
+import { translate } from 'i18n/translate';
 
 export type DescriptiveItem = {
   id: string;
@@ -67,10 +69,11 @@ const PaginatedItemOverview = ({
   overrideList = undefined,
   onDeleteItem = undefined,
   queryHelper = undefined,
-  noDataText = 'No items found to display.',
+  noDataText,
   resultsWrapperComponent: ResultsWrapperComponent = ({ children }) => <div>{children}</div>,
   overrideItemComponent: OverrideItemComponent = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [paginatedList, setPaginatedList] = useState<PaginatedListType | undefined>();
   const [pagination, setPagination] = useState(DEFAULT_PAGINATION);
   useEffect(() => overrideList && setPaginatedList(overrideList), [overrideList]);
@@ -93,7 +96,7 @@ const PaginatedItemOverview = ({
     return <Spinner />;
   }
 
-  const emptyResult = <NoSearchResult>{noDataText}</NoSearchResult>;
+  const emptyResult = <NoSearchResult>{noDataText ?? translate('No items found to display.')}</NoSearchResult>;
   let itemList;
 
   if (paginatedList.list && paginatedList.list.size >= 1) {
@@ -117,10 +120,10 @@ const PaginatedItemOverview = ({
       {!disableSearchFilter && (
         <SearchForm
           onSearch={(newQuery) => setPagination({ ...pagination, page: INITIAL_PAGE, query: newQuery })}
-          label="Filter"
+          label={t('Filter')}
           queryWidth={300}
           wrapperClass="has-bm"
-          placeholder="Enter query to filter"
+          placeholder={t('Enter query to filter')}
           queryHelpComponent={queryHelper}
         />
       )}

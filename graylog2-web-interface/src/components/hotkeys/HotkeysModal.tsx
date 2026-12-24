@@ -26,6 +26,7 @@ import SectionGrid from 'components/common/Section/SectionGrid';
 import HotkeyCollectionSection from 'components/hotkeys/HotkeyCollectionSection';
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const Content = styled.div`
   padding: 20px;
@@ -91,12 +92,13 @@ type Props = {
 };
 
 const HotkeysModal = ({ onToggle }: Props) => {
+  const { t } = useTranslation();
   const enabledCollection = useEnabledCollections();
 
   return (
     <Modal onHide={onToggle} show bsSize="large">
       <Modal.Header>
-        <Modal.Title>Keyboard shortcuts</Modal.Title>
+        <Modal.Title>{t('Keyboard shortcuts')}</Modal.Title>
       </Modal.Header>
 
       <Modal.Body>
@@ -111,7 +113,7 @@ const HotkeysModal = ({ onToggle }: Props) => {
       <Modal.Footer>
         <Footer>
           <Link to={Routes.KEYBOARD_SHORTCUTS} target="_blank">
-            View all keyboard shortcuts
+            {t('View all keyboard shortcuts')}
           </Link>
           <Button onClick={() => onToggle()}>Close</Button>
         </Footer>

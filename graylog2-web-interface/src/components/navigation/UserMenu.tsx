@@ -24,6 +24,8 @@ import useCurrentUser from 'hooks/useCurrentUser';
 import Menu from 'components/bootstrap/Menu';
 import useLogout from 'hooks/useLogout';
 import NavIcon from 'components/navigation/NavIcon';
+import LanguageSelect from 'components/common/LanguageSelect';
+import useTranslation from 'i18n/useTranslation';
 
 import ThemeModeToggle from './ThemeModeToggle';
 
@@ -34,13 +36,14 @@ const FullName = styled.span`
 
 const UserMenu = () => {
   const { fullName, readOnly, id: userId } = useCurrentUser();
+  const { t } = useTranslation();
   const route = readOnly ? Routes.SYSTEM.USERS.show(userId) : Routes.SYSTEM.USERS.edit(userId);
-  const label = readOnly ? 'Show profile' : 'Edit profile';
+  const label = t(readOnly ? 'Show profile' : 'Edit profile');
 
   const onLogoutClicked = useLogout();
 
   return (
-    <NavDropdown title={<NavIcon type="user_menu" />} hoverTitle={`User Menu for ${fullName}`} noCaret>
+    <NavDropdown title={<NavIcon type="user_menu" />} hoverTitle={t('User Menu for {fullName}', { fullName })} noCaret>
       <Menu.Label>
         <FullName>{fullName}</FullName>
       </Menu.Label>
@@ -49,11 +52,15 @@ const UserMenu = () => {
         <ThemeModeToggle />
       </Menu.Label>
       <MenuItem divider />
+      <Menu.Label>
+        <LanguageSelect showLabel />
+      </Menu.Label>
+      <MenuItem divider />
       <LinkContainer to={route}>
         <MenuItem>{label}</MenuItem>
       </LinkContainer>
       <MenuItem onClick={onLogoutClicked} icon="logout">
-        Log out
+        {t('Log out')}
       </MenuItem>
     </NavDropdown>
   );

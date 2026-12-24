@@ -21,6 +21,7 @@ import styled, { css } from 'styled-components';
 import NumberUtils from 'util/NumberUtils';
 import { Markdown, IconButton } from 'components/common';
 import zIndices from 'theme/z-indices';
+import { translate } from 'i18n/translate';
 
 import PreviewModal from './PreviewModal';
 
@@ -135,7 +136,12 @@ function Preview({
           <Markdown text={value} augment />
         </MarkdownStyles>
         {withFullView && (
-          <ExpandIconButton name="expand_content" title="Expand content" size="sm" onClick={() => setFullView(true)} />
+          <ExpandIconButton
+            name="expand_content"
+            title={translate('Expand content')}
+            size="sm"
+            onClick={() => setFullView(true)}
+          />
         )}
         <PreviewModal value={value} show={fullView} onClose={() => setFullView(false)} />
       </Container>

@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Users } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const BASIC_USER_QUERY_KEY = 'basic_user';
 
@@ -54,8 +55,8 @@ const useBasicUser = (
     queryFn: () =>
       defaultOnError(
         getUser({ id: userId }),
-        `Loading User ${userId} failed with status`,
-        `Could not load User ${userId}`,
+        translate('Loading User {userId} failed with status', { userId }),
+        translate('Could not load User {userId}', { userId }),
       ),
     enabled,
   });

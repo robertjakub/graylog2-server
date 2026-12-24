@@ -45,20 +45,6 @@ describe('HTML escape unescape', () => {
   });
 });
 
-describe('pluralize', () => {
-  it('pluralizes a string', () => {
-    const singular = 'racecar';
-    const plural = 'racecars';
-    const resultSingular = StringUtils.pluralize(1, singular, plural);
-
-    expect(resultSingular).toBe(singular);
-
-    const resultPlural = StringUtils.pluralize(2, singular, plural);
-
-    expect(resultPlural).toBe(plural);
-  });
-});
-
 describe('stringify', () => {
   const testObj = {
     fruitName: 'Apple',

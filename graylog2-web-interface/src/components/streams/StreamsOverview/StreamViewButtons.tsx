@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import SegmentedControl from 'components/bootstrap/SegmentedControl';
 import useLayoutVariant from 'components/common/PaginatedEntityTable/hooks/useLayoutVariant';
+import useTranslation from 'i18n/useTranslation';
 
 import { STREAM_VIEW_VARIANTS } from './Constants';
 
@@ -51,6 +52,7 @@ const SEGMENTS = [
 type VariantValue = (typeof STREAM_VIEW_VARIANTS)[keyof typeof STREAM_VIEW_VARIANTS];
 
 const StreamViewButtons = () => {
+  const { t } = useTranslation();
   const { activeLayoutVariant, selectLayoutVariant } = useLayoutVariant();
 
   const onChange = useCallback(
@@ -66,9 +68,9 @@ const StreamViewButtons = () => {
 
   return (
     <Container>
-      <Label>View:</Label>
+      <Label>{t('View:')}</Label>
       <NarrowSegmentedControl<VariantValue>
-        data={SEGMENTS}
+        data={SEGMENTS.map(({ label, value }) => ({ label: t(label), value }))}
         value={activeLayoutVariant as VariantValue}
         onChange={onChange}
       />

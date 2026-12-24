@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 import { createNotFoundError } from 'logic/errors/ReportedErrors';
 import ErrorReporter from 'logic/errors/ErrorReporter';
 
@@ -28,7 +29,7 @@ const _displaySuccessNotification = <T, Args extends Array<T>>(
   ...args: Args
 ) => {
   const { message, title } = successNotification(...args);
-  UserNotification.success(message, title || 'Success');
+  UserNotification.success(message, title || translate('Success'));
 };
 
 const _displayErrorNotification = <T, Args extends Array<T>>(
@@ -43,7 +44,7 @@ const _displayErrorNotification = <T, Args extends Array<T>>(
   }
 
   const { message, title } = errorNotification(errorMessage, ...args);
-  UserNotification.error(message, title || 'Error');
+  UserNotification.error(message, title || translate('Error'));
 };
 
 type Props<F extends (...args: Array<any>) => any> = {

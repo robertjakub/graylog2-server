@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { ReplaySearchButtonComponent } from 'views/components/widgets/ReplaySearchButton';
 import usePermissions from 'hooks/usePermissions';
 import MenuItem from 'components/bootstrap/menuitem/MenuItem';
+import { translate } from 'i18n/translate';
 
 /**
  * Link to replay the search for a specific event, using that event's own parameters. Hidden unless the user
@@ -46,7 +47,7 @@ const EventReplaySearchLink = ({ eventId, eventDefinitionId, onClick = undefined
       searchLink={Routes.ALERTS.replay_search(eventId)}
       onClick={onClick}
       component={isMenuitem ? MenuItem : undefined}>
-      Replay search
+      {translate('Replay search')}
     </ReplaySearchButtonComponent>
   );
 };

@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { SystemJob } from 'components/systemjobs';
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const SystemJobWrap = styled.div(
   ({ theme }) => css`
@@ -50,6 +51,7 @@ type SystemJobsListProps = {
 };
 
 const SystemJobsList = ({ jobs }: SystemJobsListProps): React.ReactElement => {
+  const { t } = useTranslation();
   const formatSystemJob = (job) => (
     <SystemJobWrap key={`job-${job.id}`}>
       <SystemJob job={job} />
@@ -59,7 +61,7 @@ const SystemJobsList = ({ jobs }: SystemJobsListProps): React.ReactElement => {
   const formattedJobs = jobs.map(formatSystemJob);
 
   return formattedJobs.length === 0 ? (
-    <StyledAlert bsStyle="info">No active system jobs.</StyledAlert>
+    <StyledAlert bsStyle="info">{t('No active system jobs.')}</StyledAlert>
   ) : (
     <span>{formattedJobs}</span>
   );

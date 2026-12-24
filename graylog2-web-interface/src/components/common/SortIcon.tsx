@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 import React, { useCallback } from 'react';
 
 import Icon from 'components/common/Icon';
+import { translate } from 'i18n/translate';
 
 const StyledSortIcon = styled.button<{ $disabled: boolean }>(
   ({ theme, $disabled }) => css`
@@ -62,7 +63,7 @@ type Props<AscDirection extends string, DescDirection extends string> = {
 const SortIcon = <AscDirection extends string, DescDirection extends string>({
   activeDirection,
   onChange = undefined,
-  title = 'Sort',
+  title,
   order = undefined,
   ascId = 'Ascending',
   descId = 'Descending',
@@ -81,7 +82,7 @@ const SortIcon = <AscDirection extends string, DescDirection extends string>({
   return (
     <StyledSortIcon
       className={`${className} ${sortActive ? 'active' : ''}`}
-      title={title}
+      title={title ?? translate('Sort')}
       type="button"
       aria-label={title}
       onClick={handleSortChange}

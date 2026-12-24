@@ -31,12 +31,14 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import MessagePermalinkButton from 'views/components/common/MessagePermalinkButton';
 import useFeature from 'hooks/useFeature';
 import useStreams from 'components/streams/hooks/useStreams';
+import useTranslation from 'i18n/useTranslation';
 
 import MessageEditFieldConfigurationAction from './fields/MessageEditFieldConfigurationAction';
 
 const PAGE_SIZE = 10;
 
 const TestAgainstStreamButton = ({ index, id }: { index: string; id: string }) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry('search-message-table');
   const [searchParams, setSearchParams] = useState({
     query: '',
@@ -68,7 +70,7 @@ const TestAgainstStreamButton = ({ index, id }: { index: string; id: string }) =
       <Input
         type="text"
         formGroupClassName=""
-        placeholder="Filter streams"
+        placeholder={t('Filter streams')}
         onChange={({ target: { value } }) => handleSearch(value)}
       />
       {isInitialLoading && <Spinner />}
@@ -85,7 +87,7 @@ const TestAgainstStreamButton = ({ index, id }: { index: string; id: string }) =
           {streams.map((stream) =>
             stream.is_default ? (
               <ListGroupItem key={stream.id} disabled>
-                <span title="Cannot test against the default stream">{stream.title}</span>
+                <span title={t('Cannot test against the default stream')}>{stream.title}</span>
               </ListGroupItem>
             ) : (
               <ListGroupItem key={stream.id}>
@@ -95,14 +97,19 @@ const TestAgainstStreamButton = ({ index, id }: { index: string; id: string }) =
               </ListGroupItem>
             ),
           )}
-          {!isInitialLoading && streams.length === 0 && <ListGroupItem>No streams available</ListGroupItem>}
+          {!isInitialLoading && streams.length === 0 && <ListGroupItem>{t('No streams available')}</ListGroupItem>}
         </ListGroup>
       </PaginatedList>
     </>
   );
 
   return (
-    <OverlayTrigger trigger="click" placement="bottom" overlay={popoverContent} title="Test against stream" rootClose>
+    <OverlayTrigger
+      trigger="click"
+      placement="bottom"
+      overlay={popoverContent}
+      title={t('Test against stream')}
+      rootClose>
       <Button bsSize="small">
         Test against stream <span className="caret" />
       </Button>
@@ -143,6 +150,7 @@ const MessageActions = ({
   showOriginal,
   toggleShowOriginal,
 }: Props) => {
+  const { t } = useTranslation();
   const pluggableActions = usePluggableMessageActions(id, index);
   const isFavoriteFieldsEnabled = useFeature('message_table_favorite_fields');
 
@@ -158,7 +166,7 @@ const MessageActions = ({
 
   const showChanges = decorationStats && (
     <Button onClick={toggleShowOriginal} active={showOriginal}>
-      Show changes
+      {t('Show changes')}
     </Button>
   );
 
@@ -168,8 +176,8 @@ const MessageActions = ({
       <MessagePermalinkButton messageIndex={index} messageId={id} />
       {pluggableActions}
 
-      <ClipboardButton title="Copy ID" text={id} bsSize="small" />
-      <JSONClipboardButton title="Copy message" bsSize="small" content={fields} />
+      <ClipboardButton title={t('Copy ID')} text={id} bsSize="small" />
+      <JSONClipboardButton title={t('Copy message')} bsSize="small" content={fields} />
       {surroundingSearchButton}
       {disableTestAgainstStream ? null : <TestAgainstStreamButton id={id} index={index} />}
       {isFavoriteFieldsEnabled && <MessageEditFieldConfigurationAction />}

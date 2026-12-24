@@ -24,6 +24,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { MenuItem } from 'components/bootstrap';
 import Icon from 'components/common/Icon';
+import useTranslation from 'i18n/useTranslation';
 
 // A plain (non-focusable) span: the header cell itself (ThInner, see AttributeHeader) is the one
 // focusable/clickable element for opening this menu, so this only renders the label -- it must
@@ -82,6 +83,7 @@ const HeaderActionsDropdown = ({
   const sendTelemetry = useSendTelemetry(appSection);
   const hasActions = Boolean(onChangeSlicing || onSort || onHideColumn);
 
+  const { t } = useTranslation();
   const onToggleSlicing = () => {
     if (isSliceActive) {
       sendTelemetry(TELEMETRY_EVENT_TYPE.ENTITY_DATA_TABLE.SLICE_REMOVED, {
@@ -111,7 +113,7 @@ const HeaderActionsDropdown = ({
       {/* Not the Menu.Target: opening/positioning is driven by the whole header's click handler
           (see AttributeHeader) so this only needs to render the label -- clicking it still opens
           the menu, since the click bubbles up to that handler. */}
-      <DropdownTrigger title={`Toggle ${label} actions`}>
+      <DropdownTrigger title={t('Toggle {label} actions', { label })}>
         {textAlign === 'right' && <DropdownCaret name="arrow_drop_down" size="xs" className="header-action" />}
         {children}
         {textAlign !== 'right' && <DropdownCaret name="arrow_drop_down" size="xs" className="header-action" />}
@@ -120,24 +122,24 @@ const HeaderActionsDropdown = ({
       <Menu.Dropdown>
         {onSort && (
           <MenuItem onClick={() => onSort(false)} icon="arrow_upward">
-            <MenuItemLabel $active={activeSort === 'asc'}>Sort ascending</MenuItemLabel>
+            <MenuItemLabel $active={activeSort === 'asc'}>{t('Sort ascending')}</MenuItemLabel>
           </MenuItem>
         )}
         {onSort && (
           <MenuItem onClick={() => onSort(true)} icon="arrow_downward">
-            <MenuItemLabel $active={activeSort === 'desc'}>Sort descending</MenuItemLabel>
+            <MenuItemLabel $active={activeSort === 'desc'}>{t('Sort descending')}</MenuItemLabel>
           </MenuItem>
         )}
         {onSort && onChangeSlicing && <MenuItem divider />}
         {onChangeSlicing && (
           <MenuItem onClick={onToggleSlicing} icon="surgical">
-            {isSliceActive ? 'No slicing' : 'Slice by values'}
+            {isSliceActive ? t('No slicing') : t('Slice by values')}
           </MenuItem>
         )}
         {(onSort || onChangeSlicing) && onHideColumn && <MenuItem divider />}
         {onHideColumn && (
           <MenuItem onClick={onHideColumn} icon="visibility_off">
-            Hide column
+            {t('Hide column')}
           </MenuItem>
         )}
       </Menu.Dropdown>

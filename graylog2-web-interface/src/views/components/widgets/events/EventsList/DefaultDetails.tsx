@@ -24,6 +24,7 @@ import sortEventDetailsAttributes from 'components/events/events/sortEventDetail
 import DropdownButton from 'components/bootstrap/DropdownButton';
 import useEventAction from 'components/events/events/hooks/useEventAction';
 import { useIsInteractiveMode } from 'views/components/contexts/InteractiveContext';
+import { translate } from 'i18n/translate';
 
 type Props = {
   event: Event;
@@ -41,7 +42,7 @@ const ActionsWrapperContainer = styled.div`
 
 const ActionsWrapper = ({ children }) => (
   <ActionsWrapperContainer>
-    <DropdownButton title="Actions" buttonTitle="Actions">
+    <DropdownButton title={translate('Actions')} buttonTitle="Actions">
       {children}
     </DropdownButton>
   </ActionsWrapperContainer>

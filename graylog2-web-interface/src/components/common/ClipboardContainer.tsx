@@ -20,6 +20,7 @@ import { useCallback, useState } from 'react';
 import useTimeout from 'util/hooks/useTimeout';
 import copyToClipboard from 'util/copyToClipboard';
 import Tooltip from 'components/common/Tooltip';
+import { translate } from 'i18n/translate';
 
 /**
  * This component can be used as a wrapper for other components. When users click on the children,
@@ -61,7 +62,7 @@ const ClipboardContainer = ({ children, text }: Props) => (
   <Copy value={text} timeout={2000}>
     {({ copied, copy }) =>
       copied ? (
-        <Tooltip label="Copied!" withArrow position="top" opened>
+        <Tooltip label={translate('Copied!')} withArrow position="top" opened>
           {children({ copy })}
         </Tooltip>
       ) : (

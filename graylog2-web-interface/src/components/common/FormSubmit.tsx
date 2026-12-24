@@ -22,6 +22,7 @@ import Button from 'components/bootstrap/Button';
 import type { IconName } from 'components/common/Icon';
 import Icon from 'components/common/Icon';
 import Spinner from 'components/common/Spinner';
+import { translate } from 'i18n/translate';
 
 const StyledIcon = styled(Icon)`
   margin-right: 0.2em;
@@ -90,10 +91,10 @@ const FormSubmit = ({ ...props }: Props) => {
           type="button"
           bsSize={bsSize}
           onClick={props.onCancel}
-          title="Cancel"
-          aria-label="Cancel"
+          title={translate('Cancel')}
+          aria-label={translate('Cancel')}
           disabled={props.disabledCancel || submittingAsync}>
-          Cancel
+          {translate('Cancel')}
         </Button>
       )}
       {centerCol}

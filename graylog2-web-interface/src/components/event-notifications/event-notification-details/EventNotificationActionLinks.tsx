@@ -19,6 +19,7 @@ import * as React from 'react';
 import { LinkContainer, IfPermitted } from 'components/common';
 import { Button, ButtonToolbar } from 'components/bootstrap';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 type EventNotificationActionLinksProps = {
   notificationId: string;
@@ -28,12 +29,12 @@ const EventNotificationActionLinks = ({ notificationId }: EventNotificationActio
   <ButtonToolbar>
     <IfPermitted permissions={`eventnotifications:read:${notificationId}`}>
       <LinkContainer to={Routes.ALERTS.NOTIFICATIONS.show(notificationId)}>
-        <Button>View Details</Button>
+        <Button>{translate('View Details')}</Button>
       </LinkContainer>
     </IfPermitted>
     <IfPermitted permissions={`eventnotifications:edit:${notificationId}`}>
       <LinkContainer to={Routes.ALERTS.NOTIFICATIONS.edit(notificationId)}>
-        <Button bsStyle="primary">Edit Notification</Button>
+        <Button bsStyle="primary">{translate('Edit Notification')}</Button>
       </LinkContainer>
     </IfPermitted>
   </ButtonToolbar>

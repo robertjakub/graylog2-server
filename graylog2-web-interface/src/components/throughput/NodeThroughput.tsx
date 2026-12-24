@@ -20,6 +20,7 @@ import numeral from 'numeral';
 import { Spinner } from 'components/common';
 import MetricsExtractor from 'logic/metrics/MetricsExtractor';
 import { useNodeMetrics } from 'hooks/useMetrics';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   nodeId: string;
@@ -33,30 +34,31 @@ const metricNames = {
 const metricValues = Object.values(metricNames);
 
 const NodeThroughput = ({ nodeId, longFormat = false }: Props) => {
+  const { t } = useTranslation();
   const { data: nodeMetrics, isLoading } = useNodeMetrics(nodeId, metricValues);
 
   if (isLoading || !nodeMetrics) {
-    return <Spinner text="Loading throughput..." />;
+    return <Spinner text={t('Loading throughput...')} />;
   }
 
   const metrics = MetricsExtractor.getValuesForNode(nodeMetrics, metricNames);
 
   if (Object.keys(metrics).length === 0) {
-    return <span>Unable to load throughput.</span>;
+    return <span>{t('Unable to load throughput.')}</span>;
   }
 
   if (longFormat) {
     return (
       <span>
-        Processing <strong>{numeral(metrics.totalIn).format('0,0')}</strong> incoming and{' '}
-        <strong>{numeral(metrics.totalOut).format('0,0')}</strong> outgoing msg/s.
+        {t('Processing')} <strong>{numeral(metrics.totalIn).format('0,0')}</strong> {t('incoming and')}{' '}
+        <strong>{numeral(metrics.totalOut).format('0,0')}</strong> {t('outgoing msg/s.')}
       </span>
     );
   }
 
   return (
     <span>
-      In {numeral(metrics.totalIn).format('0,0')} / Out {numeral(metrics.totalOut).format('0,0')} msg/s.
+      {t('In')} {numeral(metrics.totalIn).format('0,0')} / {t('Out')} {numeral(metrics.totalOut).format('0,0')} msg/s.
     </span>
   );
 };

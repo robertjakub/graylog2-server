@@ -19,16 +19,19 @@ import * as React from 'react';
 import './types';
 
 import usePluginEntities from 'hooks/usePluginEntities';
+import { translate } from 'i18n/translate';
 
 export const UnlicensedText = () => (
   <>
     <strong>
-      Please examine the bundle content before sharing it. It might contain sensitive data like IP addresses, hostnames
-      or even passwords!
+      {translate(
+        'Please examine the bundle content before sharing it. It might contain sensitive data like IP addresses, hostnames or even passwords!',
+      )}
     </strong>
     <br />
-    Only paid license users are entitled to use Graylog enterprise support. You may however use this file for other
-    means of debugging.
+    {translate(
+      'Only paid license users are entitled to use Graylog enterprise support. You may however use this file for other means of debugging.',
+    )}
   </>
 );
 
@@ -38,10 +41,11 @@ const ClusterSupportBundleInfo = () => {
 
   return (
     <p className="description">
-      Create a zip file which contains useful debugging information from your Graylog cluster.
+      {translate('Create a zip file which contains useful debugging information from your Graylog cluster.')}
       <br />
-      Graylog Enterprise customers can attach bundles to their support ticket, which will help the Graylog technical
-      support team with analyzing and diagnosing issues.
+      {translate(
+        'Graylog Enterprise customers can attach bundles to their support ticket, which will help the Graylog technical support team with analyzing and diagnosing issues.',
+      )}
       <br />
       <br />
       {InfoComponent && <InfoComponent />}

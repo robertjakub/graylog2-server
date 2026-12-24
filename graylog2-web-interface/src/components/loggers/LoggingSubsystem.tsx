@@ -19,6 +19,7 @@ import capitalize from 'lodash/capitalize';
 
 import { ButtonGroup, Col } from 'components/bootstrap';
 import { LogLevelDropdown } from 'components/loggers';
+import { translate } from 'i18n/translate';
 
 type Props = {
   name: string;
@@ -30,12 +31,14 @@ const LoggingSubsystem = ({ name, nodeId, subsystem }: Props) => (
   <div className="subsystem-row">
     <Col md={6} className="subsystem" style={{ marginBottom: '10px' }}>
       <h3 className="u-light">
-        Subsystem: {capitalize(name)}
+        {translate('Subsystem')}: {capitalize(name)}
         <ButtonGroup className="pull-right">
           <LogLevelDropdown nodeId={nodeId} name={name} subsystem={subsystem} />
         </ButtonGroup>
       </h3>
-      {subsystem.description}
+      {/* Server-provided description: translate at the render site so a catalog key
+          can match it, falling back to the id when the backend sends an unknown one. */}
+      {translate(subsystem.description)}
       <br style={{ clear: 'both' }} />
     </Col>
   </div>

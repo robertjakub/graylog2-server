@@ -17,7 +17,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import useSelectedEntities from './hooks/useSelectedEntities';
 
@@ -37,13 +37,14 @@ type Props = {
 
 const BulkActionsRow = ({ bulkActions, className = undefined }: Props) => {
   const { selectedEntities } = useSelectedEntities();
+  const { t } = useTranslation();
 
   return (
     <Container className={className}>
       {bulkActions}
       {!!selectedEntities.length && (
         <SelectedEntitiesAmount>
-          {selectedEntities.length} {StringUtils.pluralize(selectedEntities.length, 'item', 'items')} selected
+          {t('{count, plural, one{# item} other{# items}} selected', { count: selectedEntities.length })}
         </SelectedEntitiesAmount>
       )}
     </Container>

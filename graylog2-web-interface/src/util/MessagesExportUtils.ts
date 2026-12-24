@@ -22,6 +22,7 @@ import type { TimeRange } from 'views/logic/queries/Query';
 import type SearchExecutionState from 'views/logic/search/SearchExecutionState';
 import { createLinkAndDownload } from 'util/FileDownloadUtils';
 import type { QueryString } from 'views/logic/queries/types';
+import { translate } from 'i18n/translate';
 
 export type ExportPayload = {
   timerange?: TimeRange | undefined | null;
@@ -48,7 +49,7 @@ export const exportSearchMessages = (
   return fetchFile('POST', qualifyUrl(url), exportPayload, mimeType)
     .then((result: string) => downloadFile(result, filename))
     .catch(() => {
-      UserNotification.error('Export failed');
+      UserNotification.error(translate('Export failed'));
     });
 };
 
@@ -64,6 +65,6 @@ export const exportSearchTypeMessages = (
   return fetchFile('POST', qualifyUrl(url), exportPayload, mimeType)
     .then((result: string) => downloadFile(result, filename))
     .catch(() => {
-      UserNotification.error('Export for widget failed');
+      UserNotification.error(translate('Export for widget failed'));
     });
 };

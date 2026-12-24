@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Table } from 'components/bootstrap';
 import { SystemMessage } from 'components/systemmessages';
+import { translate } from 'i18n/translate';
 
 const SystemMessagesTable = styled(Table)(
   ({ theme }) => css`
@@ -42,9 +43,9 @@ const SystemMessagesList = ({ messages }: SystemMessagesListProps) => (
   <SystemMessagesTable condensed>
     <thead>
       <tr>
-        <TimestampTH>Timestamp</TimestampTH>
-        <th>Node</th>
-        <th>Message</th>
+        <TimestampTH>{translate('Timestamp')}</TimestampTH>
+        <th>{translate('Node')}</th>
+        <th>{translate('Message')}</th>
       </tr>
     </thead>
 

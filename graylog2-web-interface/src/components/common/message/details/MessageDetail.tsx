@@ -32,6 +32,7 @@ import type { Stream } from 'logic/streams/types';
 import type { FieldTypeMappingsList } from 'views/logic/fieldtypes/types';
 import useIsLocalNode from 'views/hooks/useIsLocalNode';
 import useFeature from 'hooks/useFeature';
+import { translate } from 'i18n/translate';
 
 import MessageFavoriteFieldsProvider from './context/MessageFavoriteFieldsProvider';
 import MessageDetailAdditionalContextProvider from './context/MessageDetailAdditionalContextProvider';
@@ -51,7 +52,7 @@ const _formatMessageTitle = (index, id) => {
 
   return (
     <span>
-      {id} <Label bsStyle="warning">Not stored</Label>
+      {id} <Label bsStyle="warning">{translate('Not stored')}</Label>
     </span>
   );
 };
@@ -119,7 +120,7 @@ const MessageDetail = ({
     timestamp = [];
     const rawTimestamp = fields.timestamp;
 
-    timestamp.push(<dt key={`dt-${rawTimestamp}`}>Timestamp</dt>);
+    timestamp.push(<dt key={`dt-${rawTimestamp}`}>{translate('Timestamp')}</dt>);
     timestamp.push(
       <dd key={`dd-${rawTimestamp}`}>
         <Timestamp dateTime={rawTimestamp} format="complete" />

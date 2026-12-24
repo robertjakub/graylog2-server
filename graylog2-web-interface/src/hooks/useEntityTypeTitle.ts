@@ -16,6 +16,7 @@
  */
 import lowerCase from 'lodash/lowerCase';
 
+import { translate } from 'i18n/translate';
 import usePluginEntities from 'hooks/usePluginEntities';
 
 const coreEntityTypes = new Set([
@@ -40,7 +41,16 @@ const coreEntityTypes = new Set([
 const useEntityTypeTitle = (type: string): string | undefined => {
   const pluginTitle = usePluginEntities('entityTypeTitles').findLast((entry) => entry.type === type)?.title;
 
-  return coreEntityTypes.has(type) ? lowerCase(type) : pluginTitle;
+  // The GRN type is a machine identifier (`event_definition`, `search_filter`).
+  // It used to be returned verbatim and rendered as-is, so a translated UI showed
+  // raw identifiers — CSS `text-transform: capitalize` made `dashboard` merely
+  // *look* like a word. Both consumers are display-only, so translating here
+  // covers every call site; unknown ids fall back to themselves via translate().
+  if (coreEntityTypes.has(type)) {
+    return translate(lowerCase(type));
+  }
+
+  return pluginTitle ? translate(pluginTitle) : undefined;
 };
 
 export default useEntityTypeTitle;

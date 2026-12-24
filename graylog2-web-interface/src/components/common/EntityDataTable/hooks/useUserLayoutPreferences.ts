@@ -27,6 +27,7 @@ import type {
 import { defaultOnError } from 'util/conditional/onError';
 import type { UrlQueryFilters } from 'components/common/EntityFilters/types';
 import { TABLE_LAYOUT_DEFAULT_FILTERS_KEY_SPLITTER } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {};
 
@@ -84,7 +85,7 @@ const useUserLayoutPreferences = <T>(
     queryFn: () =>
       defaultOnError(
         fetchUserLayoutPreferences(entityId, layoutVariant),
-        `Loading layout preferences for "${entityId}" overview failed with`,
+        translate('Loading layout preferences for "{entityId}" overview failed with', { entityId }),
       ),
     placeholderData: keepPreviousData,
     // 1 hour

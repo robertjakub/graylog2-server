@@ -20,6 +20,7 @@ import { Telemetry } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 export type UserTelemetrySettings = StubResponse<typeof Telemetry.getTelemetryUserSettings>;
 
@@ -44,7 +45,10 @@ export const useUpdateTelemetrySettings = () => {
     mutationFn: updateTelemetrySettings,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: TELEMETRY_SETTINGS_QUERY_KEY }),
     onError: (error) => {
-      UserNotification.error(`Update failed: ${error}`, 'Could not update telemetry settings.');
+      UserNotification.error(
+        translate('Update failed: {error}', { error: error }),
+        translate('Could not update telemetry settings.'),
+      );
     },
   });
 };

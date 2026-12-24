@@ -25,6 +25,7 @@ import DocumentationLink from 'components/support/DocumentationLink';
 import ContentHeadRow from 'components/common/ContentHeadRow';
 import { useAssistantPageDescription } from 'components/assistant';
 import useElementText from 'hooks/useElementText';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div`
   display: flex;
@@ -89,13 +90,15 @@ const LifecycleIndicator = ({
   lifecycle: 'experimental' | 'legacy' | undefined;
   lifecycleMessage: React.ReactNode | undefined;
 }) => {
+  const { t } = useTranslation();
+
   if (lifecycle === undefined) {
     return null;
   }
 
-  const label = upperFirst(lifecycle);
+  const label = t(upperFirst(lifecycle));
   const defaultMessage =
-    lifecycle === 'experimental' ? LIFECYCLE_DEFAULT_MESSAGES.experimental : LIFECYCLE_DEFAULT_MESSAGES.legacy;
+    lifecycle === 'experimental' ? t(LIFECYCLE_DEFAULT_MESSAGES.experimental) : t(LIFECYCLE_DEFAULT_MESSAGES.legacy);
 
   return (
     <LifecycleIndicatorContainer>
@@ -134,6 +137,7 @@ const PageHeader = ({
   className = undefined,
   documentationLink = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const topLevelClassNames = subpage ? '' : 'content';
   const descriptionRef = useRef<HTMLParagraphElement>(null);
   useAssistantPageDescription(useElementText(descriptionRef));
@@ -144,7 +148,7 @@ const PageHeader = ({
         <Container>
           <FlexRow>
             <h1>
-              {title}{' '}
+              {typeof title === 'string' && title !== '' ? t(title) : title}{' '}
               <small>
                 <LifecycleIndicator lifecycle={lifecycle} lifecycleMessage={lifecycleMessage} />
               </small>
@@ -152,7 +156,7 @@ const PageHeader = ({
             {(documentationLink || topActions) && (
               <TopActions $hasMultipleChildren={!!documentationLink && !!topActions}>
                 {documentationLink && (
-                  <DocumentationLink text={documentationLink.title} page={documentationLink.path} displayIcon />
+                  <DocumentationLink text={t(documentationLink.title)} page={documentationLink.path} displayIcon />
                 )}
                 {topActions}
               </TopActions>

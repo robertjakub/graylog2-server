@@ -19,6 +19,7 @@ import * as React from 'react';
 import DocsHelper from 'util/DocsHelper';
 import DocumentationLink from 'components/support/DocumentationLink';
 import Alert from 'components/bootstrap/Alert';
+import { translate } from 'i18n/translate';
 
 type Props = {
   featureName: string;
@@ -26,12 +27,18 @@ type Props = {
 };
 
 const EnterprisePluginNotFound = ({ featureName, wrapperClassName = 'no-bm' }: Props) => (
-  <Alert bsStyle="info" title="Enterprise Feature" className={wrapperClassName}>
-    To use the <b>{featureName}</b> functionality you need the{' '}
-    <a href="https://www.graylog.org/products/enterprise" rel="noopener noreferrer" target="_blank">
-      Graylog Enterprise license
-    </a>{' '}
-    and the <DocumentationLink page={DocsHelper.PAGES.ENTERPRISE_SETUP} text="Graylog Enterprise plugin" />.
+  <Alert bsStyle="info" title={translate('Enterprise Feature')} className={wrapperClassName}>
+    {translate('To use the {feature} functionality you need the {licenseLink} and the {pluginLink}.', {
+      feature: <b>{featureName}</b>,
+      licenseLink: (
+        <a href="https://www.graylog.org/products/enterprise" rel="noopener noreferrer" target="_blank">
+          {translate('Graylog Enterprise license')}
+        </a>
+      ),
+      pluginLink: (
+        <DocumentationLink page={DocsHelper.PAGES.ENTERPRISE_SETUP} text={translate('Graylog Enterprise plugin')} />
+      ),
+    })}
   </Alert>
 );
 

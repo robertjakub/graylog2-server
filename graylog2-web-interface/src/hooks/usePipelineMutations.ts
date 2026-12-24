@@ -23,6 +23,7 @@ import type { NewPipelineType, PipelineType } from 'components/pipelines/types';
 import { DEFAULT_PIPELINE } from 'components/pipelines/types';
 import UserNotification from 'util/UserNotification';
 import SourceGenerator from 'logic/pipelines/SourceGenerator';
+import { translate } from 'i18n/translate';
 
 import { PIPELINES_QUERY_KEY } from './usePipelines';
 import { PIPELINE_QUERY_KEY } from './usePipeline';
@@ -51,11 +52,14 @@ const usePipelineMutations = () => {
     mutationFn: createPipeline,
 
     onError: (errorThrown) => {
-      UserNotification.error(`Creating pipeline failed with status: ${errorThrown}`, 'Could not create pipeline');
+      UserNotification.error(
+        translate('Creating pipeline failed with status: {error}', { error: errorThrown }),
+        translate('Could not create pipeline'),
+      );
     },
 
     onSuccess: () => {
-      UserNotification.success('Pipeline has been successfully created.', 'Success!');
+      UserNotification.success(translate('Pipeline has been successfully created.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: PIPELINES_QUERY_KEY });
     },
   });
@@ -64,11 +68,14 @@ const usePipelineMutations = () => {
     mutationFn: updatePipeline,
 
     onError: (errorThrown) => {
-      UserNotification.error(`Updating pipeline failed with status: ${errorThrown}`, 'Could not update pipeline');
+      UserNotification.error(
+        translate('Updating pipeline failed with status: {error}', { error: errorThrown }),
+        translate('Could not update pipeline'),
+      );
     },
 
     onSuccess: () => {
-      UserNotification.success('Pipeline has been successfully updated.', 'Success!');
+      UserNotification.success(translate('Pipeline has been successfully updated.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: PIPELINES_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: PIPELINE_QUERY_KEY });
     },
@@ -78,11 +85,14 @@ const usePipelineMutations = () => {
     mutationFn: deletePipeline,
 
     onError: (errorThrown) => {
-      UserNotification.error(`Deleting pipeline failed with status: ${errorThrown}`, 'Could not delete pipeline');
+      UserNotification.error(
+        translate('Deleting pipeline failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete pipeline'),
+      );
     },
 
     onSuccess: () => {
-      UserNotification.success('Pipeline has been successfully deleted.', 'Success!');
+      UserNotification.success(translate('Pipeline has been successfully deleted.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: PIPELINES_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: PIPELINE_QUERY_KEY });
     },

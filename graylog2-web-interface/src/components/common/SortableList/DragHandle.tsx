@@ -20,8 +20,7 @@ import { styled, css } from 'styled-components';
 
 import { Icon } from 'components/common';
 import type { DragHandleProps } from 'components/common/SortableList/types';
-
-export const DRAG_HANDLE_DEFAULT_TITLE = 'Drag or press space to reorder';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.button<{ $isDragging: boolean }>(
   ({ $isDragging, theme }) => css`
@@ -44,10 +43,11 @@ const DragHandle = (
   { itemTitle = undefined, dragHandleProps, isDragging, index }: Props,
   ref: React.Ref<HTMLButtonElement>,
 ) => {
+  const { t } = useTranslation();
   const dragHandleTitle =
     typeof itemTitle === 'string'
-      ? `${DRAG_HANDLE_DEFAULT_TITLE} ${itemTitle.toLocaleLowerCase()}`
-      : `${DRAG_HANDLE_DEFAULT_TITLE}`;
+      ? t('Drag or press space to reorder {item}', { item: itemTitle.toLocaleLowerCase() })
+      : t('Drag or press space to reorder');
 
   return (
     <Container

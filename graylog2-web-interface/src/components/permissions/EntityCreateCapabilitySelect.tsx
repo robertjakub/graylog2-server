@@ -19,6 +19,7 @@ import * as React from 'react';
 import { Select } from 'components/common';
 import type { CapabilityType } from 'logic/permissions/types';
 import type { CapabilitiesList } from 'logic/permissions/EntityShareState';
+import { translate } from 'i18n/translate';
 
 type Props = {
   onChange: (id: CapabilityType['id']) => void;
@@ -28,13 +29,15 @@ type Props = {
 };
 
 const _capabilitiesOptions = (capabilities: CapabilitiesList) =>
-  capabilities.map((capability) => ({ label: capability.title, value: capability.id })).toJS();
+  // `title` is server-provided and used for identity elsewhere; only the display
+  // label is translated.
+  capabilities.map((capability) => ({ label: translate(capability.title), value: capability.id })).toJS();
 
 const EntityCreateCapabilitySelect = ({
   capabilities,
   onChange,
   value,
-  title = 'Select a capability',
+  title,
   ...rest
 }: Props) => {
   const capabilitiesOptions = _capabilitiesOptions(capabilities);
@@ -44,7 +47,7 @@ const EntityCreateCapabilitySelect = ({
       clearable={false}
       onChange={onChange}
       options={capabilitiesOptions}
-      placeholder={title}
+      placeholder={title ?? translate('Select a capability')}
       value={value}
       {...rest}
     />

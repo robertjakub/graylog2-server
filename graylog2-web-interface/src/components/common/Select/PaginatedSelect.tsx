@@ -21,6 +21,7 @@ import debounce from 'lodash/debounce';
 import Select from 'components/common/Select';
 import type { SelectProps } from 'components/common/Select/Select';
 import { Spinner } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const DEFAULT_PAGINATION = { page: 1, perPage: 50, query: '' };
 
@@ -41,6 +42,7 @@ type Props = Omit<SelectProps, 'options'> & {
 };
 
 const PaginatedSelect = ({ onLoadOptions, ...rest }: Props) => {
+  const { t } = useTranslation();
   const [paginatedOptions, setPaginatedOptions] = useState<PaginatedOptions | undefined>();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -88,7 +90,7 @@ const PaginatedSelect = ({ onLoadOptions, ...rest }: Props) => {
   }, []);
 
   if (!paginatedOptions) {
-    return <Spinner text="Loading options..." />;
+    return <Spinner text={t('Loading options...')} />;
   }
 
   return (

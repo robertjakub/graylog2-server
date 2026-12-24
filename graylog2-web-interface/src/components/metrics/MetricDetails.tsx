@@ -25,6 +25,7 @@ import MeterDetails from 'components/metrics/MeterDetails';
 import TimerDetails from 'components/metrics/TimerDetails';
 import type { Metric } from 'types/metrics';
 import { useNodeMetric } from 'hooks/useMetrics';
+import { translate } from 'i18n/translate';
 
 const DetailsForType = ({ metric }: { metric: Metric }) => {
   switch (metric.type) {
@@ -39,7 +40,11 @@ const DetailsForType = ({ metric }: { metric: Metric }) => {
     case 'timer':
       return <TimerDetails metric={metric} />;
     default:
-      return <i>Invalid metric type: {metric}</i>;
+      return (
+        <i>
+          {translate('Invalid metric type:')} {metric}
+        </i>
+      );
   }
 };
 

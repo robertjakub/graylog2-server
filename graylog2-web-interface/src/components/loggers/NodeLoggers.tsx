@@ -24,6 +24,7 @@ import LogLevelMetricsOverview from 'components/loggers/LogLevelMetricsOverview'
 import { Col, Row, Button } from 'components/bootstrap';
 import { LinkToNode, IfPermitted, Icon } from 'components/common';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 type Props = {
   nodeId: string;
@@ -77,13 +78,15 @@ const NodeLoggers = ({ nodeId, subsystems }: Props) => {
                     event_details: { showing: !showDetails },
                   });
                 }}>
-                <Icon name="speed" /> {showDetails ? 'Hide' : 'Show'} log level metrics
+                <Icon name="speed" />{' '}
+                {showDetails ? translate('Hide log level metrics') : translate('Show log level metrics')}
               </Button>
             </div>
             <h2>
               <LinkToNode nodeId={nodeId} />{' '}
               <small>
-                Has written a total of <strong>{_formattedThroughput} internal log messages.</strong>
+                {translate('Has written a total of')}{' '}
+                <strong>{translate('{count} internal log messages.', { count: _formattedThroughput })}</strong>
               </small>
             </h2>
           </div>

@@ -22,6 +22,7 @@ import { Button, DropdownButton, MenuItem, ButtonGroup } from 'components/bootst
 import ReadableDuration from 'components/common/ReadableDuration';
 import useAutoRefresh from 'views/hooks/useAutoRefresh';
 import { durationToMS } from 'util/DateTime';
+import { translate } from 'i18n/translate';
 
 const FlexibleButtonGroup = styled(ButtonGroup)`
   display: flex;
@@ -39,12 +40,17 @@ const ButtonLabel = ({ children }: React.PropsWithChildren) => {
   const { refreshConfig } = useAutoRefresh();
 
   if (!refreshConfig?.enabled) {
-    return <>Not updating{children}</>;
+    return (
+      <>
+        {translate('Not updating')}
+        {children}
+      </>
+    );
   }
 
   return (
     <>
-      Every <ReadableDuration duration={refreshConfig.interval} />
+      {translate('Every {duration}', { duration: <ReadableDuration duration={refreshConfig.interval} /> })}
       {children}
     </>
   );
@@ -123,7 +129,7 @@ const RefreshControls = ({
   ]);
 
   return (
-    <FlexibleButtonGroup aria-label={`Refresh ${humanName} Controls`}>
+    <FlexibleButtonGroup aria-label={translate('Refresh {name} Controls', { name: humanName })}>
       {refreshConfig?.enabled && animationId && (
         <ProgressAnimation
           key={`${refreshConfig.interval}-${animationId}`}
@@ -134,7 +140,7 @@ const RefreshControls = ({
 
       <Button
         onClick={toggleEnable}
-        title={refreshConfig?.enabled ? 'Pause Refresh' : 'Start Refresh'}
+        title={refreshConfig?.enabled ? translate('Pause Refresh') : translate('Start Refresh')}
         disabled={disable || isLoadingMinimumInterval || !defaultInterval}>
         <Icon name={refreshConfig?.enabled ? 'pause' : 'update'} />
       </Button>
@@ -150,11 +156,18 @@ const RefreshControls = ({
                 key={`RefreshControls-${label}`}
                 onClick={() => selectInterval(interval)}
                 disabled={isBelowMinimum}>
-                {label}
+                {translate(label)}
                 {isBelowMinimum && (
                   <HoverForHelp displayLeftMargin>
-                    Interval of <ReadableDuration duration={interval} /> ({interval}) is below configured minimum
-                    interval of <ReadableDuration duration={minimumRefreshInterval} /> ({minimumRefreshInterval}).
+                    {translate(
+                      'Interval of {interval} ({raw}) is below configured minimum interval of {minimum} ({rawMinimum}).',
+                      {
+                        interval: <ReadableDuration duration={interval} />,
+                        raw: interval,
+                        minimum: <ReadableDuration duration={minimumRefreshInterval} />,
+                        rawMinimum: minimumRefreshInterval,
+                      },
+                    )}
                   </HoverForHelp>
                 )}
               </MenuItem>

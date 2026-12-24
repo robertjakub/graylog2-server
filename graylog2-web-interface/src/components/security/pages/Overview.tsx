@@ -23,6 +23,7 @@ import viewJson from 'components/security/teaser/sample-dashboards/overview_view
 import searchJson from 'components/security/teaser/sample-dashboards/overview_search.json';
 import resultJson from 'components/security/teaser/sample-dashboards/overview_results.json';
 import type { SearchJson } from 'views/logic/search/Search';
+import { translate } from 'i18n/translate';
 
 const hotspots = [
   {
@@ -42,7 +43,7 @@ const hotspots = [
   },
 ];
 const Overview = () => (
-  <DocumentTitle title="Overview">
+  <DocumentTitle title={translate('Overview')}>
     <TeaserSearch
       viewJson={viewJson}
       searchJson={searchJson as SearchJson}

@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Alert } from 'components/bootstrap';
 import { DocumentationLink } from 'components/support';
 import DocsHelper from 'util/DocsHelper';
+import { translate } from 'i18n/translate';
 
 const ESClusterStatus = styled(Alert)`
   margin-top: 10px;
@@ -75,9 +76,17 @@ const IndexerClusterHealthSummary = ({
 
   return (
     <ESClusterStatus bsStyle={alertClassForHealth()}>
-      {formattedTextForHealth} Shards: {health.shards.active} active, {health.shards.initializing} initializing,{' '}
-      {health.shards.relocating} relocating, {health.shards.unassigned} unassigned,{' '}
-      <DocumentationLink page={DocsHelper.PAGES.CLUSTER_STATUS_EXPLAINED} text="What does this mean?" />
+      {formattedTextForHealth}{' '}
+      {translate(
+        'Shards: {active} active, {initializing} initializing, {relocating} relocating, {unassigned} unassigned,',
+        {
+          active: health.shards.active,
+          initializing: health.shards.initializing,
+          relocating: health.shards.relocating,
+          unassigned: health.shards.unassigned,
+        },
+      )}{' '}
+      <DocumentationLink page={DocsHelper.PAGES.CLUSTER_STATUS_EXPLAINED} text={translate('What does this mean?')} />
     </ESClusterStatus>
   );
 };

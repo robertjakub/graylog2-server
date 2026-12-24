@@ -20,7 +20,7 @@ import React from 'react';
 import type { DropdownField as DropdownFieldType } from 'components/configurationforms/types';
 import { Input } from 'components/bootstrap';
 import Select from 'components/common/Select';
-import { optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { fieldDescription, optionableLabel } from 'components/configurationforms/FieldHelpers';
 
 type Props = {
   autoFocus?: boolean;
@@ -48,7 +48,7 @@ const DropdownField = ({
   }));
 
   return (
-    <Input id={id} label={optionableLabel(field)} help={field.description}>
+    <Input id={id} label={optionableLabel(field)} help={fieldDescription(field)}>
       <Select
         inputId={id}
         aria-label={optionableLabel(field)}

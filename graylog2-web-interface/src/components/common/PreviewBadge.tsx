@@ -18,12 +18,13 @@ import * as React from 'react';
 import styled from 'styled-components';
 
 import Badge from 'components/bootstrap/Badge';
+import { translate } from 'i18n/translate';
 
 const StyledBadge = styled(Badge)`
   vertical-align: middle;
   margin-top: -2%;
 `;
 
-const PreviewBadge = () => <StyledBadge bsStyle="info">Preview</StyledBadge>;
+const PreviewBadge = () => <StyledBadge bsStyle="info">{translate('Preview')}</StyledBadge>;
 
 export default PreviewBadge;

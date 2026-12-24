@@ -23,6 +23,7 @@ import Spinner from 'components/common/Spinner';
 import zIndices from 'theme/z-indices';
 
 import Delayed from './Delayed';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div(
   ({ theme }) => css`
@@ -58,15 +59,15 @@ type Props = {
  * an action is happening.
  */
 const LoadingIndicator = ({
-  text = 'Loading...',
-  longWaitText = 'This is taking a bit longer, please hold on...',
+  text,
+  longWaitText,
   longWaitTimeout = 20000,
 }: Props) => {
-  const [indicatorText, setIndicatorText] = useState(text);
+  const [indicatorText, setIndicatorText] = useState(text ?? translate('Loading...'));
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      setIndicatorText(longWaitText);
+      setIndicatorText(longWaitText ?? translate('This is taking a bit longer, please hold on...'));
     }, longWaitTimeout);
 
     return () => clearTimeout(timeoutId);

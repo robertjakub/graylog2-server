@@ -18,6 +18,7 @@ import React, { useRef } from 'react';
 import styled, { css } from 'styled-components';
 
 import Menu from 'components/bootstrap/Menu';
+import { translate } from 'i18n/translate';
 
 type Placement = 'top' | 'right' | 'bottom' | 'left' | 'bottom-start';
 
@@ -61,7 +62,7 @@ const OverlayDropdown = ({
   onToggle,
   placement = 'bottom',
   show,
-  toggleChild = 'Toggle',
+  toggleChild,
 }: Props) => {
   const toggleTarget = useRef<HTMLButtonElement>();
 
@@ -81,7 +82,7 @@ const OverlayDropdown = ({
           onClick={onToggle}
           ref={toggleTarget}
           role="presentation">
-          {toggleChild}
+          {toggleChild ?? translate('Toggle')}
         </ToggleDropdown>
       </Menu.Target>
       <Menu.Dropdown>{children}</Menu.Dropdown>

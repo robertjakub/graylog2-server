@@ -23,6 +23,7 @@ import { HoverForHelp, Icon } from 'components/common';
 import type { Attributes } from 'stores/PaginationTypes';
 import type { Filters, Filter } from 'components/common/EntityFilters/types';
 import FilterConfiguration from 'components/common/EntityFilters/FilterConfiguration';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div`
   margin-left: 5px;
@@ -38,19 +39,19 @@ const AttributeSelect = ({
   setSelectedAttributeId: React.Dispatch<React.SetStateAction<string>>;
 }) => (
   <>
-    <MenuItem header>Create Filter</MenuItem>
+    <MenuItem header>{translate('Create Filter')}</MenuItem>
     {attributes.map(({ id, title, type, single_filter }) => {
       const hasActiveFilter = !!activeFilters?.get(id)?.length;
       const disabled = (type === 'BOOLEAN' || !!single_filter) && hasActiveFilter;
 
       return (
         <MenuItem onSelect={() => setSelectedAttributeId(id)} key={`${title}-filter`} disabled={disabled}>
-          {title}
+          {translate(title)}
           {disabled && (
             <HoverForHelp displayLeftMargin>
-              You can only create one filter for this attribute.
+              {translate('You can only create one filter for this attribute.')}
               <br />
-              If you want to change the filter value, you can update the existing one.
+              {translate('If you want to change the filter value, you can update the existing one.')}
             </HoverForHelp>
           )}
         </MenuItem>
@@ -78,7 +79,7 @@ const CreateFilterDropdown = ({ filterableAttributes, filterValueRenderers, onCr
       <OverlayDropdownButton
         title={<Icon name="add" />}
         bsSize="small"
-        buttonTitle="Create Filter"
+        buttonTitle={translate('Create Filter')}
         onToggle={onToggleDropdown}
         closeOnSelect={false}
         dropdownZIndex={1050}>

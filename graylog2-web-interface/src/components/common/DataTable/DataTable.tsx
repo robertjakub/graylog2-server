@@ -18,6 +18,7 @@ import React from 'react';
 import isEqual from 'lodash/isEqual';
 
 import Table from 'components/bootstrap/Table';
+import { translate } from 'i18n/translate';
 
 import Filter from './Filter';
 import DataTableElement from './DataTableElement';
@@ -128,7 +129,14 @@ class DataTable extends React.Component<
     let i = 0;
     const { headerCellFormatter, headers } = this.props;
     const formattedHeaders = headers.map((header) => {
-      const el = <DataTableElement key={`header-${i}`} element={header} index={i} formatter={headerCellFormatter} />;
+      const el = (
+        <DataTableElement
+          key={`header-${i}`}
+          element={typeof header === 'string' ? translate(header) : header}
+          index={i}
+          formatter={headerCellFormatter}
+        />
+      );
 
       i += 1;
 
@@ -197,7 +205,7 @@ class DataTable extends React.Component<
     if (rows.length === 0) {
       data = <NoData noDataText={noDataText} />;
     } else if (effectiveRows.length === 0) {
-      data = <p>Filter does not match any data.</p>;
+      data = <p>{translate('Filter does not match any data.')}</p>;
     } else {
       data = (
         <Table className={className} striped={striped} hover={hover} condensed={condensed}>
@@ -210,7 +218,14 @@ class DataTable extends React.Component<
     return (
       <div>
         {customFilter || (
-          <Filter label={filterLabel} rows={rows} id={id} filterKeys={filterKeys} onDataFiltered={this.filterDataRows}>
+          // `filterLabel` arrives from call sites as an English key; translating it
+          // here covers every table's search box through one chokepoint.
+          <Filter
+            label={filterLabel ? translate(filterLabel) : filterLabel}
+            rows={rows}
+            id={id}
+            filterKeys={filterKeys}
+            onDataFiltered={this.filterDataRows}>
             {children}
           </Filter>
         )}

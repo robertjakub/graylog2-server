@@ -24,6 +24,7 @@ import { Icon } from 'components/common';
 import SelectedFieldsList from 'views/components/widgets/SelectedFieldsList';
 import FieldSelect from 'views/components/aggregationwizard/FieldSelect';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
+import { translate } from 'i18n/translate';
 
 const FIELD_LIST_LIMIT = 1;
 
@@ -53,7 +54,7 @@ type Props = {
 };
 
 const FieldsConfiguration = ({
-  createSelectPlaceholder = 'Add a field',
+  createSelectPlaceholder,
   displaySortableListOverlayInPortal = false,
   onChange,
   isFieldQualified = undefined,
@@ -67,6 +68,7 @@ const FieldsConfiguration = ({
   allowCreate = false,
 }: Props) => {
   const [showSelectedList, setShowSelectedList] = useState(true);
+  const resolvedCreateSelectPlaceholder = createSelectPlaceholder ?? translate('Add a field');
   const onAddField = useCallback(
     (newField: string) => onChange([...selectedFields, newField]),
     [onChange, selectedFields],
@@ -98,8 +100,8 @@ const FieldsConfiguration = ({
             setShowSelectedList((cur) => !cur);
           }}>
           {showSelectedList
-            ? `Hide ${selectedFields.length} selected fields`
-            : `Show ${selectedFields.length} selected fields`}
+            ? translate('Hide {count} selected fields', { count: selectedFields.length })
+            : translate('Show {count} selected fields', { count: selectedFields.length })}
           <ToggleIcon name={showSelectedList ? 'keyboard_arrow_up' : 'keyboard_arrow_down'} />
         </ToggleButton>
       )}
@@ -124,8 +126,8 @@ const FieldsConfiguration = ({
         value={undefined}
         size={selectSize}
         excludedFields={selectedFields ?? []}
-        placeholder={createSelectPlaceholder}
-        ariaLabel={createSelectPlaceholder}
+        placeholder={resolvedCreateSelectPlaceholder}
+        ariaLabel={resolvedCreateSelectPlaceholder}
         onSelectAllRest={showSelectAllRest && onSelectAllRest}
         showSelectAllRest={showSelectAllRest}
         onDeSelectAll={onDeselectAll}

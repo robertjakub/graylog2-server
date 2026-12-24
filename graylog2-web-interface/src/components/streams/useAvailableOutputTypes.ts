@@ -22,6 +22,7 @@ import ApiRoutes from 'routing/ApiRoutes';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const KEY_PREFIX = ['outputs', 'types'];
 export const keyFn = () => [...KEY_PREFIX];
@@ -72,7 +73,11 @@ const useAvailableOutputTypes = (
     queryKey: keyFn(),
 
     queryFn: () =>
-      defaultOnError(fetchOutputsTypes(), 'Loading stream outputs failed with status', 'Could not load stream outputs'),
+      defaultOnError(
+        fetchOutputsTypes(),
+        translate('Loading stream outputs failed with status'),
+        translate('Could not load stream outputs'),
+      ),
     placeholderData: keepPreviousData,
     enabled,
   });

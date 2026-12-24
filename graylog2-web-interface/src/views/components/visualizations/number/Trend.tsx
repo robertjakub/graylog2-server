@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import styled, { css } from 'styled-components';
 
 import Icon from 'components/common/Icon';
@@ -131,8 +132,12 @@ const Trend = (
         <Icon name={trendIcon} data-testid="trend-icon" />{' '}
         <span
           data-testid="trend-value"
-          aria-label={`Trend: ${absoluteDifference} (${relativeDifference}) compared to previous value of ${previousConverted}`}
-          title={`Previous value: ${previousConverted}`}>
+          aria-label={translate('Trend: {difference} ({relative}) compared to previous value of {previous}', {
+            difference: absoluteDifference,
+            relative: relativeDifference,
+            previous: previousConverted,
+          })}
+          title={translate('Previous value: {previous}', { previous: previousConverted })}>
           {absoluteDifference} / {relativeDifference}
         </span>
       </TextContainer>

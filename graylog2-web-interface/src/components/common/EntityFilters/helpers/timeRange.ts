@@ -26,6 +26,7 @@ import {
   normalizeFromSearchBarForBackend,
 } from 'views/logic/queries/NormalizeTimeRange';
 import type { AbsoluteTimeRange, KeywordTimeRange, RelativeTimeRange, TimeRange } from 'views/logic/queries/Query';
+import { translate } from 'i18n/translate';
 import { readableRange } from 'views/logic/queries/TimeRangeToString';
 import { isTypeRelativeWithStartOnly } from 'views/typeGuards/timeRange';
 
@@ -110,20 +111,20 @@ export const parseStringTimerangeFilterValue = (filterValue: string): TimeRange 
 
 const relativeTimeRangeTitle = (timeRange: RelativeTimeRange) => {
   if (isTypeRelativeWithStartOnly(timeRange) && timeRange.range === 0) {
-    return 'All time';
+    return translate('All Time');
   }
 
   const from = isTypeRelativeWithStartOnly(timeRange)
     ? readableRange(timeRange, 'range')
     : readableRange(timeRange, 'from');
-  const until = 'to' in timeRange ? readableRange(timeRange, 'to', 'now') : 'now';
+  const until = 'to' in timeRange ? readableRange(timeRange, 'to', '') : '';
 
-  return `from ${from} until ${until}`;
+  return until ? translate('from {from} until {until}', { from, until }) : translate('from {from} until now', { from });
 };
 
 const absoluteTimeRangeTitle = (timeRange: AbsoluteTimeRange, formatTime: FormatTime) => {
-  const from = timeRange.from ? formatTime(timeRange.from) : 'All time';
-  const until = timeRange.to ? formatTime(timeRange.to) : 'Now';
+  const from = timeRange.from ? formatTime(timeRange.from) : translate('All Time');
+  const until = timeRange.to ? formatTime(timeRange.to) : translate('Now');
 
   return `${from} - ${until}`;
 };

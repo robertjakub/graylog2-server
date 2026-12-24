@@ -22,6 +22,7 @@ import { IconButton, SortableList } from 'components/common';
 import FieldSelect from 'views/components/aggregationwizard/FieldSelect';
 import TextOverflowEllipsis from 'components/common/TextOverflowEllipsis';
 import FieldUnit from 'views/components/aggregationwizard/units/FieldUnit';
+import { translate } from 'i18n/translate';
 
 const ListItemContainer = styled.div`
   display: flex;
@@ -92,7 +93,7 @@ const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
             clearable={false}
             size={selectSize}
             excludedFields={selectedFields.filter((fieldName) => fieldName !== item.id)}
-            ariaLabel="Fields"
+            ariaLabel={translate('Fields')}
             name="add-field-select"
             value={item.id}
             aria-label={`Edit ${item.title} field`}

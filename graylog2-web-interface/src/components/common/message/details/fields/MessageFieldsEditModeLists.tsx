@@ -19,6 +19,7 @@ import React, { useCallback } from 'react';
 import styled, { css } from 'styled-components';
 
 import { SortableList } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import MessageFieldEditModeListItem from './MessageFieldEditModeListItem';
 import type { MessageFieldsListProps, FormattedField } from './types';
@@ -47,6 +48,7 @@ const MessageFieldsEditModeFavoritesList = ({
   onFavoriteToggle,
   reorderFavoriteFields,
 }: MessageFieldsListProps) => {
+  const { t } = useTranslation();
   const customContentRender = useCallback(
     ({ item: { field, value, type } }) => (
       <MessageFieldEditModeListItem
@@ -65,7 +67,7 @@ const MessageFieldsEditModeFavoritesList = ({
 
   return (
     <>
-      <h3>Favorite fields</h3>
+      <h3>{t('Favorite fields')}</h3>
       <Container>
         <SortableList<FormattedField>
           items={fields}
@@ -80,11 +82,12 @@ const MessageFieldsEditModeFavoritesList = ({
 };
 
 const MessageFieldsEditModeRestList = ({ fields, onFavoriteToggle }: MessageFieldsListProps) => {
+  const { t } = useTranslation();
   if (!fields.length) return null;
 
   return (
     <>
-      <h3>Remaining fields</h3>
+      <h3>{t('Remaining fields')}</h3>
       <Container>
         {fields.map(({ field, type, value }) => (
           <ItemContainer key={field}>

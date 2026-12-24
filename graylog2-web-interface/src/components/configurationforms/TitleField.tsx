@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { TextField } from 'components/configurationforms';
+import useTranslation from 'i18n/useTranslation';
 
 import type { TextField as TextFieldType } from './types';
 
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const TitleField = ({ typeName, helpText = '', value = '', onChange = () => {} }: Props) => {
+  const { t } = useTranslation();
   const titleField: TextFieldType = {
     is_optional: false,
     attributes: [],
@@ -44,7 +46,7 @@ const TitleField = ({ typeName, helpText = '', value = '', onChange = () => {} }
     <TextField
       key={`${typeName}-title`}
       typeName={typeName}
-      title="title"
+      title={t('title')}
       field={titleField}
       value={value}
       onChange={(title, newValue) => {

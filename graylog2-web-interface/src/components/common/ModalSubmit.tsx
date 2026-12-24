@@ -25,6 +25,7 @@ import type { IconName } from 'components/common/Icon';
 import Icon from 'components/common/Icon';
 import Spinner from 'components/common/Spinner';
 import ModalButtonToolbar from 'components/common/ModalButtonToolbar';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div<{ $hasLeftCol: boolean }>(
   ({ $hasLeftCol }) =>
@@ -132,10 +133,10 @@ const ModalSubmit = ({ ...props }: Props) => {
             type="button"
             bsSize={bsSize}
             onClick={props.onCancel}
-            title="Cancel"
-            aria-label="Cancel"
+            title={translate('Cancel')}
+            aria-label={translate('Cancel')}
             disabled={props.disabledCancel || submittingAsync}>
-            Cancel
+            {translate('Cancel')}
           </Button>
         )}
         <Button

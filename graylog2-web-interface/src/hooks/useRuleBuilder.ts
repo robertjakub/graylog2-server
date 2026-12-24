@@ -26,6 +26,7 @@ import type { RuleBuilderRule } from 'components/rules/rule-builder/types';
 import { useRule } from 'components/rules/hooks/useRules';
 import useParams from 'routing/useParams';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const saveRuleSourceCode = (sourceCode: string) => {
   sessionStorage.setItem('rule_source_code', sourceCode);
@@ -41,13 +42,13 @@ const createRule = async (rule: RuleBuilderRule) => {
   try {
     const result = await PipelinesRulebuilder.createFromBuilder(rule);
 
-    UserNotification.success(`Rule "${rule.title}" created successfully`);
+    UserNotification.success(translate('Rule "{title}" created successfully', { title: rule.title }));
 
     return result;
   } catch (errorThrown) {
     UserNotification.error(
-      `Creating the Rule Builder Rule failed with status: ${errorThrown}`,
-      'Could not Create the Rule Builder Rule.',
+      translate('Creating the Rule Builder Rule failed with status: {error}', { error: errorThrown }),
+      translate('Could not Create the Rule Builder Rule.'),
     );
 
     return null;
@@ -60,11 +61,11 @@ const updateRule = async (rule: RuleBuilderRule) => {
   try {
     await PipelinesRulebuilder.updateFromBuilder(ruleToUpdate, rule.id);
 
-    UserNotification.success(`Rule "${rule.title}" updated successfully`);
+    UserNotification.success(translate('Rule "{title}" updated successfully', { title: rule.title }));
   } catch (errorThrown) {
     UserNotification.error(
-      `Updating the Rule Builder Rule failed with status: ${errorThrown}`,
-      'Could not Update the Rule Builder Rule.',
+      translate('Updating the Rule Builder Rule failed with status: {error}', { error: errorThrown }),
+      translate('Could not Update the Rule Builder Rule.'),
     );
   }
 };
@@ -94,8 +95,8 @@ const useRuleBuilder = () => {
     queryFn: () =>
       defaultOnError(
         fetchConditionsDict(),
-        'Loading Rule Builder Conditions list failed with status',
-        'Could not load Rule Builder Conditions list.',
+        translate('Loading Rule Builder Conditions list failed with status'),
+        translate('Could not load Rule Builder Conditions list.'),
       ),
 
     placeholderData: keepPreviousData,
@@ -110,8 +111,8 @@ const useRuleBuilder = () => {
     queryFn: () =>
       defaultOnError(
         fetchActionsDict(),
-        'Loading Rule Builder Actions list failed with status',
-        'Could not load Rule Builder Actions list.',
+        translate('Loading Rule Builder Actions list failed with status'),
+        translate('Could not load Rule Builder Actions list.'),
       ),
 
     placeholderData: keepPreviousData,

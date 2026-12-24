@@ -20,6 +20,7 @@ import { SystemIndexSetsTypes } from '@graylog/server-api';
 
 import type { IndexSetFieldTypeJson } from 'components/indices/IndexSetFieldTypes/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type FieldOptions = Array<{ value: string; label: string; disabled: boolean }>;
 export type CurrentTypes = Record<string, string>;
@@ -56,8 +57,8 @@ const useIndexSetFieldTypesAll = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetFieldTypesAll(indexSetId),
-        'Loading index field types failed with status',
-        'Could not load index field types',
+        translate('Loading index field types failed with status'),
+        translate('Could not load index field types'),
       ),
 
     placeholderData: keepPreviousData,

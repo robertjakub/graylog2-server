@@ -17,16 +17,25 @@
 import { ClusterLoadBalancers } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const overrideLoadBalancerStatus = (nodeId: string, status: string): Promise<void> =>
   ClusterLoadBalancers.override(nodeId, status).then(
     () => {
-      UserNotification.success(`Load balancer status successfully changed do '${status}' in node '${nodeId}'`);
+      UserNotification.success(
+        translate('Load balancer status successfully changed do ‘{status}’ in node ‘{nodeId}’', {
+          status: status,
+          nodeId: nodeId,
+        }),
+      );
     },
     (error: unknown) => {
       UserNotification.error(
-        `Changing load balancer status in '${nodeId}' failed: ${error}`,
-        `Could not change load balancer status to '${status}' in node '${nodeId}'`,
+        translate('Changing load balancer status in ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not change load balancer status to ‘{status}’ in node ‘{nodeId}’', {
+          status: status,
+          nodeId: nodeId,
+        }),
       );
     },
   );

@@ -18,6 +18,7 @@
 import UserNotification from 'util/UserNotification';
 import { fetchBlobFile, fetchFile } from 'logic/rest/FetchProvider';
 import type { Method } from 'routing/types';
+import { translate } from 'i18n/translate';
 
 export const createLinkAndDownload = (href: string, fileName: string) => {
   const a = document.createElement('a');
@@ -42,7 +43,10 @@ export const downloadBLOB = (contents: BlobPart, metadata: { fileName: string; c
 };
 
 const errorHandler = (errorThrown: Error) => {
-  UserNotification.error(`Downloading failed with status: ${errorThrown}`, 'Unable to download');
+  UserNotification.error(
+    translate('Downloading failed with status: {error}', { error: errorThrown }),
+    translate('Unable to download'),
+  );
 };
 
 export const fetchTextFile = async <Body>(

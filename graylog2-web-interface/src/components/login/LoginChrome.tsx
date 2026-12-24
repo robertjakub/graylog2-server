@@ -23,9 +23,11 @@ import LoginBox from 'components/login/LoginBox';
 import PlasmaBackground from 'components/login/PlasmaBackground';
 import { Sanitize } from 'components/common';
 import PublicNotifications from 'components/common/PublicNotifications';
+import LanguageSelect from 'components/common/LanguageSelect';
 import defaultBackgroundImage from 'images/auth/login-bg.svg';
 import { Logo } from 'components/navigation/NavigationBrand';
 import AppConfig from 'util/AppConfig';
+import useTranslation from 'i18n/useTranslation';
 import useThemes from 'theme/hooks/useThemes';
 import useCustomLogo from 'brand-customization/useCustomLogo';
 import useProductName from 'brand-customization/useProductName';
@@ -108,6 +110,12 @@ const WelcomeMessage = styled.strong(
   `,
 );
 
+const LanguageSelectContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+`;
+
 const CustomLogo = styled.div`
   svg {
     width: 100%;
@@ -157,6 +165,7 @@ const useShowLogo = () => useMemo(() => AppConfig.branding()?.login?.show_logo ?
 const LoginChrome = ({ children }: Props) => {
   const productName = useProductName();
   const customLoginBackground = useCustomLoginBackground();
+  const { t } = useTranslation();
   const showLogo = useShowLogo();
   const customLogo = useLoginCustomLogo();
   const showPlasma = !customLoginBackground && !customLogo;
@@ -164,8 +173,11 @@ const LoginChrome = ({ children }: Props) => {
   return (
     <LoginContainer>
       <LoginBox>
-        <WelcomeMessage>Welcome to {productName}</WelcomeMessage>
+        <WelcomeMessage>{t('Welcome to {productName}', { productName })}</WelcomeMessage>
         {children}
+        <LanguageSelectContainer>
+          <LanguageSelect showLabel />
+        </LanguageSelectContainer>
       </LoginBox>
       <Background>
         <NotificationsContainer>

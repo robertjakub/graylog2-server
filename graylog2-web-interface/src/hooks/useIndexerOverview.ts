@@ -19,6 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { IndexerOverview as IndexerOverviewAPI } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type IndexRange = {
   index_name?: string;
@@ -77,8 +78,8 @@ const useIndexerOverview = (indexSetId: string) => {
     queryFn: () =>
       defaultOnError(
         fetchIndexerOverview(indexSetId),
-        `Loading indexer overview for index set failed with status`,
-        'Could not load indexer overview.',
+        translate('Loading indexer overview for index set failed with status'),
+        translate('Could not load indexer overview.'),
       ),
 
     notifyOnChangeProps: ['data', 'error'],

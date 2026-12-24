@@ -25,6 +25,7 @@ import { Button, Badge } from 'components/bootstrap';
 import type { BadgeColor } from 'components/bootstrap/Badge';
 import UserNotification from 'util/UserNotification';
 import { SYSTEM_JOBS_QUERY_KEY } from 'components/systemjobs/useSystemJobs';
+import useTranslation from 'i18n/useTranslation';
 
 enum JobStatus {
   Cancelled = 'cancelled',
@@ -80,6 +81,7 @@ type SystemJobProps = {
 };
 
 const SystemJob = ({ job }: SystemJobProps) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const jobIsOver =
     job.job_status === JobStatus.Complete ||
@@ -139,7 +141,7 @@ const SystemJob = ({ job }: SystemJobProps) => {
             onClick={_onAcknowledge()}
             bsSize="xs"
             className="pull-right"
-            title="Acknowledge">
+            title={t('Acknowledge')}>
             <Icon name="close" />
           </AcknowledgeButton>
         )}

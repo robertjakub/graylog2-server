@@ -23,11 +23,9 @@ import usePermissions from 'hooks/usePermissions';
 import isActiveRoute from 'components/navigation/util/isActiveRoute';
 import { NavDropdown } from 'components/bootstrap';
 import NavigationLink from 'components/navigation/NavigationLink';
+import useTranslation from 'i18n/useTranslation';
 import shouldRenderNavigationItem from 'components/navigation/util/shouldRenderNavigationItem';
 import { hoverIndicatorStyles, activeIndicatorStyles } from 'components/common/NavItemStateIndicator';
-
-const renderLinkTitle = (description: string, Badge: PluginNavigation['BadgeComponent'] | undefined) =>
-  Badge ? <Badge text={description} /> : description;
 
 type PluginNavDropdownProps = {
   description: PluginNavigation['description'];
@@ -38,8 +36,9 @@ type PluginNavDropdownProps = {
 
 const PluginNavDropdown = ({ menuItems, description, BadgeComponent, pathname }: PluginNavDropdownProps) => {
   const { isPermitted } = usePermissions();
+  const { t } = useTranslation();
   const activeMenuItem = menuItems.filter(({ path, end }) => path && isActiveRoute(pathname, path, end));
-  const title = activeMenuItem.length > 0 ? `${description} / ${activeMenuItem[0].description}` : description;
+  const title = activeMenuItem.length > 0 ? `${t(description)} / ${t(activeMenuItem[0].description)}` : t(description);
   const accessibleMenuItems = menuItems.filter(
     ({ requiredFeatureFlag, permissions, useCondition }) =>
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -53,7 +52,11 @@ const PluginNavDropdown = ({ menuItems, description, BadgeComponent, pathname }:
   const renderBadge = menuItems.some((menuItem) => menuItem?.BadgeComponent);
 
   return (
-    <NavDropdown key={title} title={title} Badge={renderBadge ? BadgeComponent : undefined} inactiveTitle={description}>
+    <NavDropdown
+      key={title}
+      title={title}
+      Badge={renderBadge ? BadgeComponent : undefined}
+      inactiveTitle={t(description)}>
       {accessibleMenuItems.map((menuItem) => (
         <NavigationLink
           key={menuItem.description}
@@ -110,12 +113,7 @@ const NavigationItem = ({
 
   return (
     <NavListItem>
-      <NavigationLink
-        key={description}
-        description={renderLinkTitle(description, BadgeComponent)}
-        path={path}
-        topLevel
-      />
+      <NavigationLink key={description} description={description} path={path} topLevel Badge={BadgeComponent} />
     </NavListItem>
   );
 };

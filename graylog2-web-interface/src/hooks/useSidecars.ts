@@ -21,6 +21,7 @@ import { Sidecar } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import type { SidecarSummary, SidecarCollectorPairType, ConfigurationSummary } from 'components/sidecars/types';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 const QUERY_KEY = ['sidecars', 'list'] as const;
 
@@ -56,13 +57,15 @@ export const fetchSidecar = (sidecarId: string): Promise<SidecarSummary> => {
   const promise: Promise<SidecarSummary> = Sidecar.get(sidecarId);
 
   promise.catch((error) => {
-    let errorMessage = `Fetching Sidecar failed with status: ${error}`;
+    let errorMessage = translate('Fetching Sidecar failed with status: {error}', { error });
 
     if (error.status === 404) {
-      errorMessage = `Unable to find a sidecar with ID <${sidecarId}>, maybe it was inactive for too long.`;
+      errorMessage = translate('Unable to find a sidecar with ID <{sidecarId}>, maybe it was inactive for too long.', {
+        sidecarId,
+      });
     }
 
-    UserNotification.error(errorMessage, 'Could not retrieve Sidecar');
+    UserNotification.error(errorMessage, translate('Could not retrieve Sidecar'));
   });
 
   return promise;
@@ -88,14 +91,17 @@ export const assignConfigurations = (
 
   promise.then(
     (response) => {
-      UserNotification.success('', `Configuration change for ${sidecars.length} collectors requested`);
+      UserNotification.success(
+        '',
+        translate('Configuration change for {length} collectors requested', { length: sidecars.length }),
+      );
 
       return response;
     },
     (error) => {
       UserNotification.error(
-        `Fetching Sidecar actions failed with status: ${error}`,
-        'Could not retrieve Sidecar actions',
+        translate('Fetching Sidecar actions failed with status: {error}', { error: error }),
+        translate('Could not retrieve Sidecar actions'),
       );
     },
   );
@@ -109,8 +115,10 @@ export const useSidecarsListPaginated = (opts: Partial<PaginationOptions>) =>
     queryFn: () =>
       fetchSidecarsList(opts).catch((error) => {
         UserNotification.error(
-          error.status === 400 ? error.responseMessage : `Fetching Sidecars failed with status: ${error.message}`,
-          'Could not retrieve Sidecars',
+          error.status === 400
+            ? error.responseMessage
+            : translate('Fetching Sidecars failed with status: {error}', { error: error.message }),
+          translate('Could not retrieve Sidecars'),
         );
 
         throw error;

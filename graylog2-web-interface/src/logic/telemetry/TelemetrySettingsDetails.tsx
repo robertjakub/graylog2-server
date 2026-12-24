@@ -21,6 +21,7 @@ import { Spinner, ReadOnlyFormGroup } from 'components/common';
 import useTelemetrySettings from 'logic/telemetry/useTelemetrySettings';
 import TelemetryInfoText from 'logic/telemetry/TelemetryInfoText';
 import AppConfig from 'util/AppConfig';
+import { translate } from 'i18n/translate';
 
 const TelemetrySettingsDetailsComponent = () => {
   const { data: settings } = useTelemetrySettings();
@@ -30,9 +31,9 @@ const TelemetrySettingsDetailsComponent = () => {
   }
 
   return (
-    <SectionComponent title="Telemetry">
+    <SectionComponent title={translate('Telemetry')}>
       <TelemetryInfoText />
-      <ReadOnlyFormGroup label="Telemetry" value={settings.telemetry_enabled ?? false} />
+      <ReadOnlyFormGroup label={translate('Telemetry')} value={settings.telemetry_enabled ?? false} />
     </SectionComponent>
   );
 };

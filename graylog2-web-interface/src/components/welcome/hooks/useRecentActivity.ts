@@ -22,6 +22,7 @@ import { StartPage } from '@graylog/server-api';
 import type { PaginatedRecentActivity, PaginatedResponseRecentActivity, RequestQuery } from 'components/welcome/types';
 import { DEFAULT_PAGINATION } from 'components/welcome/Constants';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const RECENT_ACTIONS_QUERY_KEY = 'recent_actions_query_key';
 
@@ -48,8 +49,8 @@ const useRecentActivity = (pagination: RequestQuery): { data: PaginatedRecentAct
     queryFn: () =>
       defaultOnError(
         fetchRecentActivities(pagination),
-        'Loading recent activity failed with status',
-        'Could not load recent activity',
+        translate('Loading recent activity failed with status'),
+        translate('Could not load recent activity'),
       ),
 
     retry: 0,

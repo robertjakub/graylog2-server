@@ -20,6 +20,7 @@ import { Row, Col, Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import * as ISODurationUtils from 'util/ISODurationUtils';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 /**
  * Expects `this.props.options` to be an array of period/description objects. `[{period: 'PT1S', description: 'yo'}]`
@@ -107,7 +108,7 @@ class TimeRangeOptionsForm extends React.Component<Props> {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="Add description..."
+                  placeholder={translate('Add description...')}
                   value={description}
                   onChange={this._onChange(idx, 'description')}
                 />

@@ -32,6 +32,7 @@ import useUserLayoutPreferences from 'components/common/EntityDataTable/hooks/us
 import type { UrlQueryFilters } from 'components/common/EntityFilters/types';
 import { TABLE_LAYOUT_DEFAULT_FILTERS_KEY_SPLITTER } from 'components/common/EntityDataTable/Constants';
 import FetchError from 'logic/errors/FetchError';
+import { translate } from 'i18n/translate';
 
 const slicingToJSON = (slicing?: SlicingPreferences | null): SlicingPreferencesJSON | null | undefined => {
   if (slicing === null) {
@@ -91,7 +92,9 @@ const useUpdateUserLayoutPreferences = <T>(entityTableId: string, layoutVariant?
   const { mutateAsync } = useMutation({
     mutationFn,
     onError: (error) => {
-      UserNotification.error(`Updating table layout preferences failed with error: ${error}`);
+      UserNotification.error(
+        translate('Updating table layout preferences failed with error: {error}', { error: error }),
+      );
     },
     onSuccess: () => refetch(),
   });
@@ -100,7 +103,9 @@ const useUpdateUserLayoutPreferences = <T>(entityTableId: string, layoutVariant?
     onError: (error) => {
       if (error instanceof FetchError && error.status === 404) return;
 
-      UserNotification.error(`Updating table layout preferences failed with error: ${error}`);
+      UserNotification.error(
+        translate('Updating table layout preferences failed with error: {error}', { error: error }),
+      );
     },
     onSuccess: () => refetch(),
   });

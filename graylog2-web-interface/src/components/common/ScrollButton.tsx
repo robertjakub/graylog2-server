@@ -17,6 +17,8 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
+
 import Icon from './Icon';
 
 const ScrollBtn = styled.button(
@@ -118,7 +120,7 @@ class ScrollButton extends React.Component<
     }
 
     return (
-      <ScrollBtn title="Back to top" type="button" className={position} onClick={this.scrollToTop}>
+      <ScrollBtn title={translate('Back to top')} type="button" className={position} onClick={this.scrollToTop}>
         <ArrowUpIcon name="keyboard_arrow_up" />
       </ScrollBtn>
     );

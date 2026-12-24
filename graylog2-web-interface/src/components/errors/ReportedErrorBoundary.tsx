@@ -33,17 +33,21 @@ import NotFoundPage from 'pages/NotFoundPage';
 import UnauthorizedErrorPage from 'pages/UnauthorizedErrorPage';
 import StreamPermissionErrorPage from 'pages/StreamPermissionErrorPage';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const FallbackErrorPage = ({ reportedError }: { reportedError: ReportedError }) => {
   const productName = useProductName();
+  const { t } = useTranslation();
 
   return (
     <ErrorPage
-      title="Something went wrong"
+      title={t('Something went wrong')}
       description={
         <p>
-          An unknown error has occurred. Please have a look at the following message and the {productName} server log
-          for more information.
+          {t(
+            'An unknown error has occurred. Please have a look at the following message and the {productName} server log for more information.',
+            { productName },
+          )}
         </p>
       }>
       <pre>{JSON.stringify(reportedError)}</pre>

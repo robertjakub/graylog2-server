@@ -18,6 +18,7 @@ import React from 'react';
 import numeral from 'numeral';
 
 import type { TimerMetric } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 type Props = {
   metric: TimerMetric;
@@ -28,37 +29,37 @@ const TimerDetails = ({
   },
 }: Props) => (
   <dl className="metric-def metric-timer">
-    <dt>95th percentile:</dt>
+    <dt>{translate('95th percentile:')}</dt>
     <dd>
       <span>{numeral(timing['95th_percentile']).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>98th percentile:</dt>
+    <dt>{translate('98th percentile:')}</dt>
     <dd>
       <span>{numeral(timing['98th_percentile']).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>99th percentile:</dt>
+    <dt>{translate('99th percentile:')}</dt>
     <dd>
       <span>{numeral(timing['99th_percentile']).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>Standard deviation:</dt>
+    <dt>{translate('Standard deviation:')}</dt>
     <dd>
       <span>{numeral(timing.std_dev).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>Mean:</dt>
+    <dt>{translate('Mean:')}</dt>
     <dd>
       <span>{numeral(timing.mean).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>Minimum:</dt>
+    <dt>{translate('Minimum:')}</dt>
     <dd>
       <span>{numeral(timing.min).format('0,0.[00]')}</span>&#956;s
     </dd>
 
-    <dt>Maximum:</dt>
+    <dt>{translate('Maximum:')}</dt>
     <dd>
       <span>{numeral(timing.max).format('0,0.[00]')}</span>&#956;s
     </dd>

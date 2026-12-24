@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Button, Input, Table } from 'components/bootstrap';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 const StyledDiv = styled.div`
   .form-group {
@@ -95,8 +96,12 @@ class KeyValueTable extends React.Component<
   };
 
   _deleteRow = (key) => () => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Are you sure you want to delete property '${key}'?`)) {
+     
+    if (
+      window.confirm(translate(
+        "Are you sure you want to delete property ‘{key}’?", { key }
+      ))
+    ) {
       const newPairs = ObjectUtils.clone(this.props.pairs);
 
       delete newPairs[key];

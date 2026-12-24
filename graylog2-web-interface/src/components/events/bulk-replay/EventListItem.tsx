@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import IconButton from 'components/common/IconButton';
 import type { Event } from 'components/events/events/types';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type EventListItemProps = {
   event: Event;
@@ -80,6 +81,7 @@ const EventListItem = ({
   className = '',
   isDropdown = false,
 }: EventListItemProps) => {
+  const { t } = useTranslation();
   const _removeItem = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
 
@@ -104,7 +106,7 @@ const EventListItem = ({
         iconType={done ? 'solid' : 'regular'}
         $done={done}
       />
-      <Summary $done={done}>{event?.message ?? <i>Unknown</i>}</Summary>
+      <Summary $done={done}>{event?.message ?? <i>{t('Unknown')}</i>}</Summary>
       {isDropdown ? (
         <Icon name="arrow_drop_down" />
       ) : (

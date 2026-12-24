@@ -18,6 +18,7 @@ import React from 'react';
 
 import { ConfirmDialog } from 'components/common';
 import TelemetryInfoText from 'logic/telemetry/TelemetryInfoText';
+import { translate } from 'i18n/translate';
 
 type Props = {
   show: boolean;
@@ -30,8 +31,8 @@ const TelemetryInfoModal = ({ show, onConfirm }: Props) => (
     onConfirm={onConfirm}
     hideCancelButton={false}
     onCancel={onConfirm}
-    title="Help us improve Graylog"
-    btnConfirmText="Ok">
+    title={translate('Help us improve Graylog')}
+    btnConfirmText={translate('Ok')}>
     <TelemetryInfoText showProfile />
   </ConfirmDialog>
 );

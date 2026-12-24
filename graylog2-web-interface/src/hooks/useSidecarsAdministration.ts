@@ -21,6 +21,7 @@ import { SidecarAdministration } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { SidecarSummary } from 'components/sidecars/types';
+import { translate } from 'i18n/translate';
 
 const QUERY_KEY = ['sidecars', 'administration'] as const;
 
@@ -63,7 +64,7 @@ const useSidecarsAdministration = ({ query = '', page = 1, pageSize = 50, filter
       fetchSidecarsAdministration({ query, page, pageSize, filters }).catch((error) => {
         UserNotification.error(
           error.status === 400 ? error.responseMessage : `Fetching Sidecars failed with status: ${error.message}`,
-          'Could not retrieve Sidecars',
+          translate('Could not retrieve Sidecars'),
         );
 
         throw error;
@@ -101,11 +102,20 @@ export const useSetSidecarAction = () => {
     },
     onSuccess: (_data, { action, collectors }) => {
       const formattedCollectorsCount = Object.keys(collectors).length;
-      UserNotification.success('', `${upperFirst(action)} for ${formattedCollectorsCount} collectors requested`);
+      UserNotification.success(
+        '',
+        translate('{action} for {count} collectors requested', {
+          action: upperFirst(action),
+          count: formattedCollectorsCount,
+        }),
+      );
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
     },
     onError: (error: { message?: string }, { action }) => {
-      UserNotification.error(`Requesting ${action} failed with status: ${error}`, `Could not ${action} collectors`);
+      UserNotification.error(
+        translate('Requesting {action} failed with status: {error}', { action: action, error: error }),
+        translate('Could not {action} collectors', { action: action }),
+      );
     },
   });
 };

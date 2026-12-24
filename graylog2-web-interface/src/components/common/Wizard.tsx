@@ -20,6 +20,7 @@ import type { DefaultTheme } from 'styled-components';
 import styled, { css } from 'styled-components';
 
 import { Button, ButtonToolbar, Col, Nav, Row } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import Icon from './Icon';
 
@@ -498,7 +499,7 @@ class Wizard<StepKey extends BaseStepKey> extends React.Component<Props<StepKey>
             <HorizontalButtonToolbar>
               <Button
                 onClick={this._onPrevious}
-                aria-label="Previous"
+                aria-label={translate('Previous')}
                 bsSize="xsmall"
                 bsStyle="info"
                 disabled={this._disableButton('previous')}>
@@ -506,7 +507,7 @@ class Wizard<StepKey extends BaseStepKey> extends React.Component<Props<StepKey>
               </Button>
               <Button
                 onClick={this._onNext}
-                aria-label="Next"
+                aria-label={translate('Next')}
                 bsSize="xsmall"
                 bsStyle="info"
                 disabled={this._disableButton('next')}>

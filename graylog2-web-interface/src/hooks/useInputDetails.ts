@@ -24,6 +24,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import { defaultOnError } from 'util/conditional/onError';
 
 import './types';
+import { translate } from 'i18n/translate';
 
 /**
  * Map of input-type discriminator → the extra fields that variant carries.
@@ -59,8 +60,8 @@ const createBatcher = (fetcher: InputDetailsFetcher) =>
     fetcher: (ids: Array<string>) =>
       defaultOnError(
         fetcher.fetchDetails(uniq(ids)),
-        'Loading input details failed with status',
-        'Could not load input details',
+        translate('Loading input details failed with status'),
+        translate('Could not load input details'),
       ),
     resolver: (resolved: Array<ResolvedInput>, id: string) => resolved.find((input) => input.id === id) ?? null,
     scheduler: windowScheduler(10),

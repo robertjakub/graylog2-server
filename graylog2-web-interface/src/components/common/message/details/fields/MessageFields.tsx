@@ -21,7 +21,7 @@ import styled, { css } from 'styled-components';
 import MessageFavoriteFieldsContext from 'views/components/contexts/MessageFavoriteFieldsContext';
 import { Icon } from 'components/common';
 import Store from 'logic/local-storage/Store';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import useFormattedFields from './hooks/useFormattedFields';
 import MessageFieldsViewModeList from './MessageFieldsViewModeList';
@@ -56,6 +56,7 @@ const IconSeparator = ({ expanded }: { expanded: boolean }) => (
   <Icon size="xs" name={expanded ? 'collapse_all' : 'expand_all'} type="regular" />
 );
 const Separator = ({ onClick, expanded, restLength }: Props) => {
+  const { t } = useTranslation();
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -70,7 +71,15 @@ const Separator = ({ onClick, expanded, restLength }: Props) => {
     <SeparatorContainer onClick={onClick} role="button" tabIndex={0} onKeyDown={onKeyDown}>
       <Line />
       <IconSeparator expanded={expanded} />
-      <span>{`${expanded ? 'Hide' : 'Show'} ${restLength || ''} remaining ${StringUtils.pluralize(restLength, 'field', 'fields')}`}</span>
+      <span>
+        {restLength
+          ? expanded
+            ? t('{count, plural, one{Hide # remaining field} other{Hide # remaining fields}}', { count: restLength })
+            : t('{count, plural, one{Show # remaining field} other{Show # remaining fields}}', { count: restLength })
+          : expanded
+            ? t('Hide remaining fields')
+            : t('Show remaining fields')}
+      </span>
       <IconSeparator expanded={expanded} />
       <Line />
     </SeparatorContainer>

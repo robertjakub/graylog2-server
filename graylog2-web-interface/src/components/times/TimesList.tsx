@@ -23,8 +23,10 @@ import { Spinner, Timestamp, BrowserTime } from 'components/common';
 import useCurrentUser from 'hooks/useCurrentUser';
 import useSystemInfo from 'hooks/useSystemStore';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const TimesList = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const [time, setTime] = useState(moment());
   const currentUser = useCurrentUser();
@@ -46,12 +48,13 @@ const TimesList = () => {
   return (
     <Row className="content">
       <Col md={12}>
-        <h2>Time configuration</h2>
+        <h2>{t('Time configuration')}</h2>
 
         <p className="description">
-          Dealing with timezones can be confusing. Here you can see the timezone applied to different components of your
-          system. You can check timezone settings of specific {productName} server nodes on their respective detail
-          page.
+          {t(
+            'Dealing with timezones can be confusing. Here you can see the timezone applied to different components of your system. You can check timezone settings of specific',
+          )}{' '}
+          {productName} {t('server nodes on their respective detail page.')}
         </p>
 
         <dl className="system-dl">
@@ -61,11 +64,13 @@ const TimesList = () => {
           <dd>
             <Timestamp dateTime={time} format={timeFormat} />
           </dd>
-          <dt>Your web browser:</dt>
+          <dt>{t('Your web browser:')}</dt>
           <dd>
             <BrowserTime dateTime={time} format={timeFormat} />
           </dd>
-          <dt>{productName} server:</dt>
+          <dt>
+            {productName} {t('server:')}
+          </dt>
           <dd>
             <Timestamp dateTime={time} format={timeFormat} tz={serverTimezone} />
           </dd>

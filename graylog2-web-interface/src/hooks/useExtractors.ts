@@ -20,6 +20,7 @@ import { Extractors } from '@graylog/server-api';
 
 import ExtractorUtils from 'util/ExtractorUtils';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const EXTRACTORS_QUERY_KEY = ['extractors'] as const;
 
@@ -152,8 +153,12 @@ export const createExtractor = (inputId: string, extractor: ExtractorType): Prom
   const promise = Extractors.create(inputId, getExtractorDTO(extractor));
 
   promise.then(
-    () => UserNotification.success(`Extractor ${extractor.title} created successfully`),
-    (error) => UserNotification.error(`Creating extractor failed: ${error}`, 'Could not create extractor'),
+    () => UserNotification.success(translate('Extractor {title} created successfully', { title: extractor.title })),
+    (error) =>
+      UserNotification.error(
+        translate('Creating extractor failed: {error}', { error: error }),
+        translate('Could not create extractor'),
+      ),
   );
 
   return promise;
@@ -163,8 +168,12 @@ export const updateExtractor = (inputId: string, extractor: ExtractorType): Prom
   const promise = Extractors.update(inputId, extractor.id, getExtractorDTO(extractor));
 
   promise.then(
-    () => UserNotification.success(`Extractor "${extractor.title}" updated successfully`),
-    (error) => UserNotification.error(`Updating extractor failed: ${error}`, 'Could not update extractor'),
+    () => UserNotification.success(translate('Extractor "{title}" updated successfully', { title: extractor.title })),
+    (error) =>
+      UserNotification.error(
+        translate('Updating extractor failed: {error}', { error: error }),
+        translate('Could not update extractor'),
+      ),
   );
 
   return promise;
@@ -182,9 +191,12 @@ export const deleteExtractor = (inputId: string, extractor: ExtractorType): Prom
   const promise = Extractors.terminate(inputId, extractor.id);
 
   promise.then(
-    () => UserNotification.success(`Extractor "${extractor.title}" deleted successfully`),
+    () => UserNotification.success(translate('Extractor "{title}" deleted successfully', { title: extractor.title })),
     (error) =>
-      UserNotification.error(`Deleting extractor failed: ${error}`, `Could not delete extractor ${extractor.title}`),
+      UserNotification.error(
+        translate('Deleting extractor failed: {error}', { error: error }),
+        translate('Could not delete extractor {title}', { title: extractor.title }),
+      ),
   );
 
   return promise;
@@ -200,9 +212,12 @@ export const orderExtractors = (inputId: string, orderedExtractors: Array<Extrac
   const promise = Extractors.order(inputId, { order: orderedExtractorsMap });
 
   promise.then(
-    () => UserNotification.success('Extractor positions updated successfully'),
+    () => UserNotification.success(translate('Extractor positions updated successfully')),
     (error) =>
-      UserNotification.error(`Changing extractor positions failed: ${error}`, 'Could not update extractor positions'),
+      UserNotification.error(
+        translate('Changing extractor positions failed: {error}', { error: error }),
+        translate('Could not update extractor positions'),
+      ),
   );
 
   return promise;
@@ -228,13 +243,16 @@ export const importExtractors = async (
 
   if (failedImports === 0) {
     UserNotification.success(
-      `Import results: ${successfulImports} extractor(s) imported.`,
-      'Import operation successful',
+      translate('Import results: {successfulImports} extractor(s) imported.', { successfulImports: successfulImports }),
+      translate('Import operation successful'),
     );
   } else {
     UserNotification.warning(
-      `Import results: ${successfulImports} extractor(s) imported, ${failedImports} error(s).`,
-      'Import operation completed',
+      translate('Import results: {successfulImports} extractor(s) imported, {failedImports} error(s).', {
+        successfulImports: successfulImports,
+        failedImports: failedImports,
+      }),
+      translate('Import operation completed'),
     );
   }
 

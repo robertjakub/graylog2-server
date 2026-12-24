@@ -26,6 +26,7 @@ import useHotkey from 'hooks/useHotkey';
 import type { Options as HotkeyOptions } from 'contexts/HotkeysContext';
 import useDragToScroll from 'components/common/media-preview/useDragToScroll';
 import type { Anchor } from 'components/common/media-preview/zoom';
+import useTranslation from 'i18n/useTranslation';
 import {
   MAX_ZOOM,
   MIN_ZOOM,
@@ -121,6 +122,7 @@ type Props = React.PropsWithChildren<{
 }>;
 
 const ZoomableContent = ({ children = undefined, onClose, actions = undefined }: Props) => {
+  const { t } = useTranslation();
   const [zoom, setZoom] = useState(MIN_ZOOM);
   const viewportRef = useRef<HTMLDivElement>(null);
   const scaledRef = useRef<HTMLDivElement>(null);
@@ -198,27 +200,27 @@ const ZoomableContent = ({ children = undefined, onClose, actions = undefined }:
         {actions}
         <IconButton
           name="zoom_out"
-          title="Zoom out (-)"
-          ariaLabel="Zoom out"
+          title={t('Zoom out (-)')}
+          ariaLabel={t('Zoom out')}
           disabled={!zoomed}
           onClick={() => changeZoom(zoomOut)}
         />
         <Button
           bsStyle="transparent"
           bsSize="xs"
-          title="Reset zoom (0)"
-          aria-label="Reset zoom"
+          title={t('Reset zoom (0)')}
+          aria-label={t('Reset zoom')}
           onClick={() => changeZoom(resetZoom)}>
           {`${Math.round(zoom * 100)}%`}
         </Button>
         <IconButton
           name="zoom_in"
-          title="Zoom in (+)"
-          ariaLabel="Zoom in"
+          title={t('Zoom in (+)')}
+          ariaLabel={t('Zoom in')}
           disabled={!canZoomIn}
           onClick={() => changeZoom(zoomIn)}
         />
-        <IconButton name="close" title="Close preview" onClick={onClose} />
+        <IconButton name="close" title={t('Close preview')} onClick={onClose} />
       </Toolbar>
       {/* Focusable, so the arrow keys scroll it. */}
       <Viewport

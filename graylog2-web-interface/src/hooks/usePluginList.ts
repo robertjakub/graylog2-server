@@ -20,6 +20,7 @@ import { ClusterPlugins } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 type PluginList = {
   pluginList: StubResponse<typeof ClusterPlugins.list> | undefined;
@@ -32,8 +33,8 @@ const usePluginList = (nodeId: string | undefined): PluginList => {
     queryFn: () =>
       defaultOnError(
         ClusterPlugins.list(nodeId),
-        `Getting plugins on node "${nodeId}" failed`,
-        'Could not get plugins',
+        translate('Getting plugins on node "{nodeId}" failed', { nodeId }),
+        translate('Could not get plugins'),
       ),
     enabled: nodeId !== undefined,
   });

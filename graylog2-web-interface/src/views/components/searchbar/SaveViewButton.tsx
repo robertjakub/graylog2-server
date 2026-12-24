@@ -21,6 +21,7 @@ import styled, { css } from 'styled-components';
 import { Icon, Tooltip } from 'components/common';
 import useIsDirty from 'views/hooks/useIsDirty';
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 const StyledIcon = styled(Icon)<{ $isDirty: boolean }>(
   ({ theme, $isDirty }) => css`
     color: ${$isDirty ? theme.colors.variant.dark.warning : 'default'};
@@ -46,7 +47,7 @@ const SaveViewButton = (
     return (
       <Tooltip label={disabledInfo} position="bottom" withArrow>
         <Button aria-label={title} aria-disabled ref={ref} disabled allowClickWhenDisabled>
-          <StyledIcon name="save" type="regular" $isDirty={false} /> Save
+          <StyledIcon name="save" type="regular" $isDirty={false} /> {translate('Save')}
         </Button>
       </Tooltip>
     );
@@ -54,7 +55,8 @@ const SaveViewButton = (
 
   return (
     <Button title={title} ref={ref} onClick={onClick} disabled={disabled}>
-      <StyledIcon name="save" type={isDirty ? 'solid' : 'regular'} $isDirty={!disabled && isDirty} /> Save
+      <StyledIcon name="save" type={isDirty ? 'solid' : 'regular'} $isDirty={!disabled && isDirty} />{' '}
+      {translate('Save')}
     </Button>
   );
 };

@@ -19,14 +19,16 @@ import React, { useContext } from 'react';
 import { ScratchpadContext } from 'contexts/ScratchpadProvider';
 import NavIcon from 'components/navigation/NavIcon';
 import NavigationButton from 'components/navigation/NavigationButton';
+import useTranslation from 'i18n/useTranslation';
 
 const ScratchpadToggle = () => {
   const { toggleScratchpadVisibility } = useContext(ScratchpadContext);
+  const { t } = useTranslation();
 
   return (
     <li role="presentation">
-      <NavigationButton aria-label="Scratchpad" id="scratchpad-toggle" onClick={toggleScratchpadVisibility}>
-        <NavIcon type="scratchpad" title="Scratchpad" />
+      <NavigationButton aria-label={t('Scratchpad')} id="scratchpad-toggle" onClick={toggleScratchpadVisibility}>
+        <NavIcon type="scratchpad" title={t('Scratchpad')} />
       </NavigationButton>
     </li>
   );

@@ -21,6 +21,7 @@ import { Icon, Center } from 'components/common';
 import useReportRenderComplete from 'views/components/widgets/useReportRenderComplete';
 
 import styles from './MessageWidgets.css';
+import { translate } from 'i18n/translate';
 
 type WidgetError = {
   description: string;
@@ -49,7 +50,7 @@ const Row = styled.div`
 
 const ErrorWidget = ({
   errors,
-  title = 'While retrieving data for this widget, the following error(s) occurred:',
+  title,
 }: Props) => {
   // Exports wait for every widget to render, including those that failed.
   useReportRenderComplete();
@@ -59,7 +60,7 @@ const ErrorWidget = ({
       <Icon name="warning" size="3x" className={styles.iconMargin} />
       <Description>
         <Row>
-          <strong>{title}</strong>
+          <strong>{title ?? translate('While retrieving data for this widget, the following error(s) occurred:')}</strong>
         </Row>
         <ErrorList>
           {errors.map((e) => (

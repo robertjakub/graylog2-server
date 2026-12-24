@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import Icon from 'components/common/Icon';
 import DocsHelper from 'util/DocsHelper';
+import { translate } from 'i18n/translate';
 
 import DocumentationLink from './DocumentationLink';
 
@@ -30,10 +31,10 @@ const SourcesList = styled.ul`
 
 const SupportSources = () => (
   <div className="support-sources">
-    <h2>Need help?</h2>
+    <h2>{translate('Need help?')}</h2>
     <p>
       Do not hesitate to consult the Graylog community if your questions are not answered in the{' '}
-      <DocumentationLink page={DocsHelper.PAGES.WELCOME} text="documentation" />.
+      <DocumentationLink page={DocsHelper.PAGES.WELCOME} text={translate('documentation')} />.
     </p>
 
     <SourcesList>
@@ -41,21 +42,21 @@ const SupportSources = () => (
         <Icon name="group" />
         &nbsp;
         <a href="https://www.graylog.org/community-support/" target="_blank" rel="noopener noreferrer">
-          Community support
+          {translate('Community support')}
         </a>
       </li>
       <li>
         <Icon name="bug_report" />
         &nbsp;&nbsp;
         <a href="https://github.com/Graylog2/graylog2-server/issues" target="_blank" rel="noopener noreferrer">
-          Issue tracker
+          {translate('Issue tracker')}
         </a>
       </li>
       <li>
         <Icon name="favorite" />
         &nbsp;
         <a href="https://www.graylog.org/professional-support" target="_blank" rel="noopener noreferrer">
-          Professional support
+          {translate('Professional support')}
         </a>
       </li>
     </SourcesList>

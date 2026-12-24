@@ -22,6 +22,7 @@ import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
 import type { RetentionStrategyConfig, RotationStrategyConfig } from 'components/indices/Types';
 import type { DataTieringConfig, DataTieringFormValues, DataTieringStatus } from 'components/indices/data-tiering';
+import { translate } from 'i18n/translate';
 
 export type IndexSetFieldRestrictionType = { type: 'immutable' | 'hidden' };
 
@@ -112,14 +113,20 @@ export const createIndexSet = (indexSet: IndexSet): Promise<IndexSet> => {
 
   return fetch('POST', url, indexSet).then(
     (response: IndexSet) => {
-      UserNotification.success(`Successfully created index set '${indexSet.title}'`, 'Success');
+      UserNotification.success(
+        translate('Successfully created index set ‘{title}’', { title: indexSet.title }),
+        translate('Success'),
+      );
 
       return response;
     },
     (error) => {
       UserNotification.error(
-        `Creating index set '${indexSet.title}' failed with status: ${_errorMessage(error)}`,
-        'Could not create index set.',
+        translate('Creating index set ‘{title}’ failed with status: {error}', {
+          title: indexSet.title,
+          error: _errorMessage(error),
+        }),
+        translate('Could not create index set.'),
       );
 
       throw error;
@@ -132,14 +139,20 @@ export const updateIndexSet = (indexSet: IndexSet, rotate: boolean = false): Pro
 
   return fetch('PUT', url, indexSet).then(
     (response: IndexSet) => {
-      UserNotification.success(`Successfully updated index set '${indexSet.title}'`, 'Success');
+      UserNotification.success(
+        translate('Successfully updated index set ‘{title}’', { title: indexSet.title }),
+        translate('Success'),
+      );
 
       return response;
     },
     (error) => {
       UserNotification.error(
-        `Updating index set '${indexSet.title}' failed with status: ${_errorMessage(error)}`,
-        'Could not update index set.',
+        translate('Updating index set ‘{title}’ failed with status: {error}', {
+          title: indexSet.title,
+          error: _errorMessage(error),
+        }),
+        translate('Could not update index set.'),
       );
 
       throw error;

@@ -19,6 +19,7 @@ import React from 'react';
 import ErrorPage from 'components/errors/ErrorPage';
 import useProductName from 'brand-customization/useProductName';
 import Center from 'components/common/Center';
+import useTranslation from 'i18n/useTranslation';
 
 type PageErrorOverviewProps = {
   /** Array of errors that prevented the original page to load. */
@@ -32,15 +33,16 @@ type PageErrorOverviewProps = {
  * can't reach the node).
  */
 const PageErrorOverview = ({ error, title = 'Error getting data' }: PageErrorOverviewProps) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const description = (
-    <p>We had trouble fetching some data required to build this page, so here is a picture instead.</p>
+    <p>{t('We had trouble fetching some data required to build this page, so here is a picture instead.')}</p>
   );
 
   return (
     <ErrorPage title={title} description={description} displayPageLayout={false}>
       <pre>{error.toString()}</pre>
-      <Center>Check your {productName} server logs for more information.</Center>
+      <Center>{t('Check your {productName} server logs for more information.', { productName })}</Center>
     </ErrorPage>
   );
 };

@@ -21,6 +21,7 @@ import { Button, Label } from 'components/bootstrap';
 import copyToClipboard from 'util/copyToClipboard';
 import type { TelemetryDebugEntry, TelemetryDebugStatus } from 'logic/telemetry/debug/TelemetryDebugStore';
 import detectPiiSuspect from 'logic/telemetry/debug/piiHeuristics';
+import { translate } from 'i18n/translate';
 
 type Props = {
   entry: TelemetryDebugEntry;
@@ -120,7 +121,7 @@ const TelemetryDebugEntryRow = ({ entry, deltaMs, expanded, onToggle }: Props) =
                   ),
                 )
               }>
-              Copy event as JSON
+              {translate('Copy event as JSON')}
             </Button>
           </td>
         </tr>

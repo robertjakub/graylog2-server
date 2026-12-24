@@ -20,7 +20,7 @@ import React from 'react';
 import type { ListField as ListFieldType } from 'components/configurationforms/types';
 import { MultiSelect } from 'components/common';
 import { Input } from 'components/bootstrap';
-import { optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { fieldDescription, optionableLabel } from 'components/configurationforms/FieldHelpers';
 
 type Props = {
   autoFocus?: boolean;
@@ -49,7 +49,7 @@ const ListField = ({ autoFocus = false, field, onChange, title, typeName, value 
   const selectValue = Array.isArray(value) ? value.join(',') : value;
 
   return (
-    <Input id={`${typeName}-${title}`} label={optionableLabel(field)} help={field.description}>
+    <Input id={`${typeName}-${title}`} label={optionableLabel(field)} help={fieldDescription(field)}>
       <MultiSelect
         inputId={`${typeName}-${title}`}
         name={`configuration[${title}]`}

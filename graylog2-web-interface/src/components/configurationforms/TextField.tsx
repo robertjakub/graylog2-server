@@ -17,8 +17,9 @@
 import React, { useState } from 'react';
 
 import { Button, Input } from 'components/bootstrap';
-import { hasAttribute, optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { fieldDescription, hasAttribute, optionableLabel } from 'components/configurationforms/FieldHelpers';
 import { getValueFromInput } from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 import type { TextField as TextFieldType, EncryptedFieldValue } from './types';
 
@@ -79,7 +80,7 @@ const TextField = ({ field, title, typeName, dirty = false, onChange, value = ''
     if (isResetted) {
       return (
         <Button type="button" onClick={handleUndoReset}>
-          Undo Reset
+          {translate('Undo Reset')}
         </Button>
       );
     }
@@ -104,7 +105,7 @@ const TextField = ({ field, title, typeName, dirty = false, onChange, value = ''
         label={optionableLabel(field)}
         name={`configuration[${title}]`}
         required={isRequired}
-        help={field.description}
+        help={fieldDescription(field)}
         value={getFieldValue()}
         onChange={handleChange}
         autoFocus={autoFocus}
@@ -119,7 +120,7 @@ const TextField = ({ field, title, typeName, dirty = false, onChange, value = ''
       name={`configuration[${title}]`}
       label={optionableLabel(field)}
       required={isRequired}
-      help={field.description}
+      help={fieldDescription(field)}
       value={getFieldValue()}
       readOnly={showReadOnlyEncrypted}
       onChange={handleChange}

@@ -16,6 +16,7 @@
  */
 
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import styled, { css } from 'styled-components';
 
 import MenuItem from './MenuItem';
@@ -28,7 +29,7 @@ const StyledMenuItem = styled(MenuItem)(
 
 type Props = React.ComponentProps<typeof MenuItem>;
 
-const DeleteMenuItem = ({ children = 'Delete', ...props }: Props) => (
+const DeleteMenuItem = ({ children = translate('Delete'), ...props }: Props) => (
   <StyledMenuItem {...props}>{children}</StyledMenuItem>
 );
 

@@ -26,6 +26,7 @@ import useNavItems from 'components/quick-jump/hooks/useNavItems';
 import { PAGE_WEIGHT, BASE_SCORE } from 'components/quick-jump/Constants';
 import type { SearchResultItem } from 'components/quick-jump/Types';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 const compareSearchItems = (result1: SearchResultItem, result2: SearchResultItem) => {
   const scoreDifference = result2.score - result1.score;
@@ -120,8 +121,8 @@ const useQuickJumpSearch = (searchQuery: string) => {
             compareSearchItems,
           );
         })(),
-        'Fetch Entities Search Results failed with status',
-        'Could not Fetch Entity Search Results.',
+        translate('Fetch Entities Search Results failed with status'),
+        translate('Could not Fetch Entity Search Results.'),
       ),
     placeholderData: keepPreviousData,
     refetchOnMount: 'always',

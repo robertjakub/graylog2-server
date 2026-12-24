@@ -27,6 +27,7 @@ import Icon from 'components/common/Icon';
 import Store from 'logic/local-storage/Store';
 import useHotkey from 'hooks/useHotkey';
 import copyToClipboard from 'util/copyToClipboard';
+import useTranslation from 'i18n/useTranslation';
 
 const DEFAULT_SCRATCHDATA = '';
 const TEXTAREA_ID = 'scratchpad-text-content';
@@ -108,6 +109,7 @@ const StatusMessage = styled.span<{ $visible: boolean }>(
 );
 
 const Scratchpad = () => {
+  const { t } = useTranslation();
   const textareaRef = useRef<HTMLTextAreaElement>();
   const statusTimeout = useRef<ReturnType<typeof setTimeout>>();
   const { setScratchpadVisibility, localStorageItem } = useContext(ScratchpadContext);
@@ -210,7 +212,7 @@ const Scratchpad = () => {
 
   return (
     <InteractableModal
-      title="Scratchpad"
+      title={t('Scratchpad')}
       onClose={() => setScratchpadVisibility(false)}
       onDrag={handleDrag}
       onResize={handleSize}
@@ -220,10 +222,12 @@ const Scratchpad = () => {
         {!isSecurityWarningConfirmed && (
           <StyledAlert bsStyle="warning">
             <AlertNote>
-              We recommend you do <strong>not</strong> store any sensitive information, such as passwords, in this area.
+              {t('We recommend you do {not} store any sensitive information, such as passwords, in this area.', {
+                not: <strong>{t('not')}</strong>,
+              })}
             </AlertNote>
             <Button bsStyle="link" bsSize="sm" onClick={handleGotIt}>
-              Got It!
+              {t('Got It!')}
             </Button>
           </StyledAlert>
         )}
@@ -242,8 +246,9 @@ const Scratchpad = () => {
             trigger={['hover', 'focus']}
             overlay={
               <>
-                You can use this space to store personal notes and other information, without leaving your browser
-                window. For example, store timestamps, user IDs, or IP addresses you need in various investigations.
+                {t(
+                  'You can use this space to store personal notes and other information, without leaving your browser window. For example, store timestamps, user IDs, or IP addresses you need in various investigations.',
+                )}
               </>
             }>
             <Button bsStyle="link">
@@ -256,10 +261,10 @@ const Scratchpad = () => {
           </StatusMessage>
 
           <ButtonGroup>
-            <Button id="scratchpad-actions" onClick={copyCallback} title="Copy">
+            <Button id="scratchpad-actions" onClick={copyCallback} title={t('Copy')}>
               <Icon name="content_copy" />
             </Button>
-            <Button onClick={openConfirmClear} title="Clear">
+            <Button onClick={openConfirmClear} title={t('Clear')}>
               <Icon name="delete" />
             </Button>
           </ButtonGroup>
@@ -268,10 +273,10 @@ const Scratchpad = () => {
 
       <BootstrapModalConfirm
         showModal={showModal}
-        title="Are you sure?"
+        title={t('Are you sure?')}
         onConfirm={handleClearText}
         onCancel={handleCancelClear}>
-        This will clear out your Scratchpad content, do you wish to proceed?
+        {t('This will clear out your Scratchpad content, do you wish to proceed?')}
       </BootstrapModalConfirm>
     </InteractableModal>
   );

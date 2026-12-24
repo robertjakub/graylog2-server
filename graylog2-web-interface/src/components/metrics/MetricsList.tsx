@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Metric } from 'components/metrics';
 import type { Metric as MetricType } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 const MetricListWrap = styled.ul(
   ({ theme }) => css`
@@ -90,7 +91,7 @@ class MetricsList extends React.Component<Props> {
         {metrics.length > 0 ? (
           metrics
         ) : (
-          <li>No metrics match the given filter. Please ensure you use a valid regular expression</li>
+          <li>{translate('No metrics match the given filter. Please ensure you use a valid regular expression')}</li>
         )}
       </MetricListWrap>
     );

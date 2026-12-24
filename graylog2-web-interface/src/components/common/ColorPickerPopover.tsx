@@ -19,6 +19,7 @@ import { cloneElement, useCallback, useState, useRef } from 'react';
 
 import ColorPicker from 'components/common/ColorPicker';
 import Popover from 'components/common/Popover';
+import { translate } from 'i18n/translate';
 
 type Props = {
   id: string;
@@ -42,7 +43,7 @@ type Props = {
 const ColorPickerPopover = ({
   id,
   placement = 'bottom',
-  title = 'Pick a color',
+  title,
   triggerNode,
   onChange,
   ...rest
@@ -70,7 +71,7 @@ const ColorPickerPopover = ({
         })}
       </Popover.Target>
 
-      <Popover.Dropdown title={title}>
+      <Popover.Dropdown title={title ?? translate('Pick a color')}>
         <ColorPicker onChange={handleChange} {...rest} />
       </Popover.Dropdown>
     </Popover>

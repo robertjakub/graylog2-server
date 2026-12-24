@@ -18,6 +18,7 @@ import React from 'react';
 
 import useProductName from 'brand-customization/useProductName';
 import useResourceCustomization from 'brand-customization/useResourceCustomization';
+import { translate } from 'i18n/translate';
 
 const MarketplaceLink = ({ prefix = '', suffix = '.' }: { prefix?: React.ReactNode; suffix?: React.ReactNode }) => {
   const productName = useProductName();
@@ -29,7 +30,7 @@ const MarketplaceLink = ({ prefix = '', suffix = '.' }: { prefix?: React.ReactNo
     <>
       {prefix}{' '}
       <a href={url} rel="noopener noreferrer" target="_blank">
-        the {productName} Marketplace
+        {translate('the {product} Marketplace', { product: productName })}
       </a>
       {suffix}
     </>

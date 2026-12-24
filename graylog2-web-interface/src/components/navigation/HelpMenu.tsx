@@ -20,21 +20,23 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import { NavDropdown, MenuItem } from 'components/bootstrap';
 import useHotkeysContext from 'hooks/useHotkeysContext';
 import NavIcon from 'components/navigation/NavIcon';
+import useTranslation from 'i18n/useTranslation';
 import usePermissions from 'hooks/usePermissions';
 
 const HelpMenu = () => {
   const { setShowHotkeysModal } = useHotkeysContext();
+  const { t } = useTranslation();
   const menuItems = usePluginEntities('helpMenu');
   const { isPermitted } = usePermissions();
   const availableMenuItems = menuItems.filter((item) => isPermitted(item.permissions));
 
   return (
-    <NavDropdown title={<NavIcon type="help" />} hoverTitle="Help" noCaret>
+    <NavDropdown title={<NavIcon type="help" />} hoverTitle={t('Help')} noCaret>
       {availableMenuItems.map((item) => {
         if ('externalLink' in item) {
           return (
             <MenuItem key={item.description} component="a" href={item.externalLink} target="_blank" icon="open_in_new">
-              {item.description}
+              {t(item.description)}
             </MenuItem>
           );
         }
@@ -42,7 +44,7 @@ const HelpMenu = () => {
         if ('path' in item) {
           return (
             <MenuItem key={item.description} href={item.path}>
-              {item.description}
+              {t(item.description)}
             </MenuItem>
           );
         }
@@ -52,7 +54,7 @@ const HelpMenu = () => {
             <MenuItem
               key={item.description}
               onClick={() => item.action({ showHotkeysModal: () => setShowHotkeysModal(true) })}>
-              {item.description}
+              {t(item.description)}
             </MenuItem>
           );
         }

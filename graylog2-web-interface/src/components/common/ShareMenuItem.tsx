@@ -19,6 +19,7 @@ import * as React from 'react';
 import { MenuItem } from 'components/bootstrap';
 import SharingDisabledPopover from 'components/permissions/SharingDisabledPopover';
 import HasOwnership from 'components/common/HasOwnership';
+import { translate } from 'i18n/translate';
 
 type Props = {
   /**
@@ -35,7 +36,7 @@ type Props = {
 const ShareMenuItem = ({ entityId, entityType, onClick, disabledInfo = undefined, title = undefined }: Props) => (
   <HasOwnership id={entityId} type={entityType}>
     {({ disabled: hasMissingPermissions }) => (
-      <MenuItem onSelect={onClick} disabled={!!disabledInfo || hasMissingPermissions} title="Share">
+      <MenuItem onSelect={onClick} disabled={!!disabledInfo || hasMissingPermissions} title={translate('Share')}>
         {title ?? 'Share'}{' '}
         {(!!disabledInfo || hasMissingPermissions) && (
           <SharingDisabledPopover type={entityType} description={disabledInfo} />

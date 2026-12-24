@@ -30,6 +30,7 @@ import OperatingSystemIcon from 'components/sidecars/common/OperatingSystemIcon'
 import SidecarSearchForm from 'components/sidecars/common/SidecarSearchForm';
 import StatusIndicator from 'components/sidecars/common/StatusIndicator';
 import commonStyle from 'components/sidecars/common/CommonSidecarStyles.css';
+import useTranslation from 'i18n/useTranslation';
 
 import CollectorsAdministrationActions from './CollectorsAdministrationActions';
 import CollectorsAdministrationFilters from './CollectorsAdministrationFilters';
@@ -145,6 +146,7 @@ const CollectorsAdministration = ({
   onConfigurationChange,
   onProcessAction,
 }: Props) => {
+  const { t } = useTranslation();
   const [showConfigurationModal, setShowConfigurationModal] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const selectAllInput = useRef(null);
@@ -322,7 +324,7 @@ const CollectorsAdministration = ({
             {configAssignments.length > 0 && (
               <IconButton
                 name="edit_square"
-                title="Edit configuration"
+                title={t('Edit configuration')}
                 onClick={() => {
                   setSelected([collectorId]);
                   setShowConfigurationModal(true);

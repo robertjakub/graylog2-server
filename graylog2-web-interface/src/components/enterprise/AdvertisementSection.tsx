@@ -22,6 +22,7 @@ import { Col, Row } from 'components/bootstrap';
 import useProductName from 'brand-customization/useProductName';
 import ProductLink from 'components/enterprise/ProductLink';
 import useClusterNodes from 'hooks/useClusterNodes';
+import { translate } from 'i18n/translate';
 
 const GraylogEnterpriseHeader = styled.h2`
   margin-bottom: 10px;
@@ -38,26 +39,28 @@ const AdvertisementSection = () => {
       <Col md={6}>
         <GraylogEnterpriseHeader>{productName} Enterprise</GraylogEnterpriseHeader>
         <p>
-          Designed to meet the needs of resource-constrained IT Operations and Software Engineering teams, {productName}{' '}
-          Enterprise provides numerous productivity enhancements that will save you thousands of hours per year in
-          collecting and analyzing log data to uncover the root cause of performance, outage, and error issues.
+          {translate(
+            'Designed to meet the needs of resource-constrained IT Operations and Software Engineering teams, {product} Enterprise provides numerous productivity enhancements that will save you thousands of hours per year in collecting and analyzing log data to uncover the root cause of performance, outage, and error issues.',
+            { product: productName },
+          )}
         </p>
         <ProductLinkComponent href="https://go2.graylog.org/request-graylog-operations" clusterId={clusterId}>
-          Request now
+          {translate('Request now')}
         </ProductLinkComponent>
       </Col>
       <Col md={6}>
         <GraylogEnterpriseHeader>{productName} Security</GraylogEnterpriseHeader>
         <p>
-          Extend {productName} Open’s capabilities for detecting, investigating, and responding to cybersecurity threats
-          with security-specific dashboards and alerts, anomaly detection AI/ML engine, integrations with other security
-          tools, SOAR capabilities, and numerous compliance reporting features.
+          {translate(
+            "Extend {product} Open's capabilities for detecting, investigating, and responding to cybersecurity threats with security-specific dashboards and alerts, anomaly detection AI/ML engine, integrations with other security tools, SOAR capabilities, and numerous compliance reporting features.",
+            { product: productName },
+          )}
         </p>
         <ProductLinkComponent
           href="https://go2.graylog.org/request-graylog-security"
           licenseSubject="/license/security"
           clusterId={clusterId}>
-          Request now
+          {translate('Request now')}
         </ProductLinkComponent>
       </Col>
     </Row>

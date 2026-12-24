@@ -20,6 +20,7 @@ import uniq from 'lodash/uniq';
 
 import Select from 'components/common/Select';
 import type { SelectProps } from 'components/common/Select/Select';
+import { translate } from 'i18n/translate';
 
 type TimezoneLabel = { label: string; disabled?: boolean; value: string };
 
@@ -122,7 +123,7 @@ class TimezoneSelect extends React.Component<
         {...otherProps}
         inputId="timezone-select"
         onChange={onChange}
-        placeholder="Pick a time zone"
+        placeholder={translate('Pick a time zone')}
         options={timezones}
         optionRenderer={renderOption}
       />

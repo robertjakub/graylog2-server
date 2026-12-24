@@ -20,22 +20,24 @@ import type { PropsWithChildren } from 'react';
 
 import { MenuItem, DropdownButton } from 'components/bootstrap';
 import type { BsSize } from 'components/bootstrap/types';
+import useTranslation from 'i18n/useTranslation';
 
 import useSelectedEntities from './hooks/useSelectedEntities';
 
 const BulkActionsDropdown = ({ children = undefined, bsSize = 'small' }: PropsWithChildren<{ bsSize?: BsSize }>) => {
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
+  const { t } = useTranslation();
   const cancelEntitySelection = useCallback(() => setSelectedEntities([]), [setSelectedEntities]);
 
   return (
     <DropdownButton
       bsSize={bsSize}
-      title="Bulk actions"
+      title={t('Bulk actions')}
       id="bulk-actions-dropdown"
       disabled={!selectedEntities?.length}>
       {children}
       {Boolean(React.Children.count(children)) && <MenuItem divider />}
-      <MenuItem onClick={cancelEntitySelection}>Cancel selection</MenuItem>
+      <MenuItem onClick={cancelEntitySelection}>{t('Cancel selection')}</MenuItem>
     </DropdownButton>
   );
 };

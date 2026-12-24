@@ -18,7 +18,7 @@ import React from 'react';
 
 import Input from 'components/bootstrap/Input';
 import { getValueFromInput } from 'util/FormsUtils';
-import { optionableLabel } from 'components/configurationforms/FieldHelpers';
+import { fieldDescription, optionableLabel } from 'components/configurationforms/FieldHelpers';
 
 import type { NumberField as NumberFieldType } from './types';
 
@@ -79,7 +79,7 @@ const NumberField = ({ autoFocus = false, field, onChange, title, typeName, valu
       required={isRequired}
       onChange={handleChange}
       value={value || 0}
-      help={field.description}
+      help={fieldDescription(field)}
       {...validationSpecs}
       autoFocus={autoFocus}
     />

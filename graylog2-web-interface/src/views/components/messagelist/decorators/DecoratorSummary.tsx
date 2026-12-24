@@ -21,6 +21,7 @@ import { Alert, DropdownButton, MenuItem, DeleteMenuItem } from 'components/boot
 import { ConfigurationForm, ConfigurationWell } from 'components/configurationforms';
 import type { Decorator } from 'views/logic/widgets/MessagesWidgetConfig';
 import type { DecoratorType } from 'views/components/messagelist/decorators/Types';
+import { translate } from 'i18n/translate';
 
 import InlineForm from './InlineForm';
 import DecoratorStyles from './decoratorStyles.css';
@@ -125,10 +126,14 @@ class DecoratorSummary extends React.Component<Props, State> {
 
     return (
       <SpacedActions>
-        <DropdownButton id={`decorator-${decorator.id}-actions`} bsStyle="default" bsSize="xsmall" title="Actions">
-          <MenuItem onSelect={this._handleEditClick}>Edit</MenuItem>
+        <DropdownButton
+          id={`decorator-${decorator.id}-actions`}
+          bsStyle="default"
+          bsSize="xsmall"
+          title={translate('Actions')}>
+          <MenuItem onSelect={this._handleEditClick}>{translate('Edit')}</MenuItem>
           <MenuItem divider />
-          <DeleteMenuItem onSelect={this._handleDeleteClick}>Delete</DeleteMenuItem>
+          <DeleteMenuItem onSelect={this._handleDeleteClick}>{translate('Delete')}</DeleteMenuItem>
         </DropdownButton>
       </SpacedActions>
     );

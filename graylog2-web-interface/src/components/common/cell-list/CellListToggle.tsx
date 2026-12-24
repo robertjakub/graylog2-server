@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Badge } from 'components/bootstrap';
 import Icon from 'components/common/Icon';
+import { translate } from 'i18n/translate';
 
 // Below the expanded items, the badge stays at the start instead of stretching across the cell.
 const ToggleBadge = styled(Badge)<{ $isExpanded: boolean }>(
@@ -43,7 +44,7 @@ const CellListToggle = ({ isExpanded, hiddenCount, onToggle }: Props) => {
   if (isExpanded) {
     return (
       <ToggleBadge color="gray" size="sm" onClick={onToggle} $isExpanded>
-        Show less
+        {translate('Show less')}
         <Icon name="keyboard_arrow_up" size="sm" />
       </ToggleBadge>
     );

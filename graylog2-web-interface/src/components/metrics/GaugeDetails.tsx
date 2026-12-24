@@ -18,13 +18,14 @@ import React from 'react';
 import numeral from 'numeral';
 
 import type { GaugeMetric } from 'types/metrics';
+import { translate } from 'i18n/translate';
 
 type Props = {
   metric: GaugeMetric;
 };
 const GaugeDetails = ({ metric: { metric: gauge } }: Props) => (
   <dl className="metric-def metric-gauge">
-    <dt>Value:</dt>
+    <dt>{translate('Value:')}</dt>
     <dd>
       <span className="number-format">{numeral(gauge.value).format('0,0')}</span>
     </dd>

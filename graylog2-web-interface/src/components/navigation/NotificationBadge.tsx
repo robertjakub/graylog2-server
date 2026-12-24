@@ -20,7 +20,7 @@ import { Badge } from 'components/bootstrap';
 import usePermissions from 'hooks/usePermissions';
 import useNotificationBadgeCount from 'components/notifications/hooks/useNotificationBadgeCount';
 import Routes from 'routing/Routes';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 import NavBadgeItem from './NavBadgeItem';
 
@@ -30,13 +30,14 @@ const NotificationBadge = () => {
   const { isPermitted } = usePermissions();
   const enabled = isPermitted('notifications:read');
   const { data: count } = useNotificationBadgeCount({ enabled });
+  const { t } = useTranslation();
 
   if (!enabled) return null;
 
   const accessibleLabel =
     count > 0
-      ? `${count} unread system ${StringUtils.pluralize(count, 'notification', 'notifications')}`
-      : 'No unread system notifications';
+      ? t('{count, plural, one{# unread system notification} other{# unread system notifications}}', { count })
+      : t('No unread system notifications');
   const displayedCount = count > MAX_DISPLAYED_COUNT ? `${MAX_DISPLAYED_COUNT}+` : count;
 
   return (

@@ -29,6 +29,7 @@ import useActiveQueryId from 'views/hooks/useActiveQueryId';
 import { DateType, ValuesType } from 'views/logic/aggregationbuilder/Pivot';
 import useFeature from 'hooks/useFeature';
 import { UNIT_FEATURE_FLAG } from 'views/components/visualizations/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const placeholder = (grouping: GroupByFormValues) => {
   if (!grouping.fields?.length) {
@@ -47,13 +48,14 @@ type Props = {
 };
 
 const FieldComponent = ({ groupingIndex }: Props) => {
+  const { t } = useTranslation();
   const fieldTypes = useContext(FieldTypesContext);
   const { setFieldValue, values, errors } = useFormikContext<WidgetConfigFormValues>();
   const unitFeatureEnabled = useFeature(UNIT_FEATURE_FLAG);
   const showFieldUnit = unitFeatureEnabled && values?.visualization?.type === 'table';
   const grouping = values.groupBy.groupings[groupingIndex];
   const activeQueryId = useActiveQueryId();
-  const createSelectPlaceholder = placeholder(grouping);
+  const createSelectPlaceholder = t(placeholder(grouping));
 
   const onChangeSelectedFields = (newFields: Array<string>) => {
     onGroupingFieldsChange({
@@ -82,7 +84,7 @@ const FieldComponent = ({ groupingIndex }: Props) => {
   return (
     <Input
       id="group-by-field-select"
-      label="Fields"
+      label={t('Fields')}
       labelClassName="col-sm-3"
       error={(errors?.groupBy?.groupings?.[groupingIndex] as GroupByError)?.fields}
       wrapperClassName="col-sm-9">

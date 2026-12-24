@@ -26,6 +26,7 @@ import useProfileMutations from 'components/indices/IndexSetFieldTypeProfiles/ho
 import type { IndexSetFieldTypeProfile } from 'components/indices/IndexSetFieldTypeProfiles/types';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
   const { id: profileId, name: profileName, description, customFieldMappings } = profile;
@@ -47,8 +48,12 @@ const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
   };
 
   const onDelete = () => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`You are about to delete profile: "${profileName}". Are you sure?`)) {
+     
+    if (
+      window.confirm(
+        translate('You are about to delete profile: "{profileName}". Are you sure?', { profileName }),
+      )
+    ) {
       deleteProfile(profileId).then(() => {
         deselectEntity(profileId);
       });
@@ -58,10 +63,10 @@ const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
   return (
     <ButtonToolbar>
       <LinkContainer to={Routes.SYSTEM.INDICES.FIELD_TYPE_PROFILES.edit(profileId)}>
-        <Button bsSize="xs">Edit</Button>
+        <Button bsSize="xs">{translate('Edit')}</Button>
       </LinkContainer>
       <MoreActions>
-        <MenuItem onSelect={onDuplicate}>Duplicate</MenuItem>
+        <MenuItem onSelect={onDuplicate}>{translate('Duplicate')}</MenuItem>
         <DeleteMenuItem onSelect={onDelete} />
       </MoreActions>
     </ButtonToolbar>

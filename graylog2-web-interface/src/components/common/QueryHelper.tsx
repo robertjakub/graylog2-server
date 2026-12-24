@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { OverlayTrigger, Icon } from 'components/common';
 import { Table, Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const COMMON_FIELD_MAP = {
   id: (entityName: string) => `Id of the ${entityName}, which is a unique reference.`,
@@ -51,15 +52,15 @@ const row = (field: string, description: string) => (
 const defaultExample = (entityName: string) => (
   <>
     <p>
-      Find all {entityName}s with a description containing security:
+      {translate('Find all {entityName}s with a description containing security:', { entityName })}
       <br />
-      <code>description:security</code>
+      <code>{translate('description:security')}</code>
       <br />
     </p>
     <p>
-      Find a {entityName} with the id 5f4dfb9c69be46153b9a9a7b:
+      {translate('Find a {entityName} with the id 5f4dfb9c69be46153b9a9a7b:', { entityName })}
       <br />
-      <code>id:5f4dfb9c69be46153b9a9a7b</code>
+      <code>{translate('id:5f4dfb9c69be46153b9a9a7b')}</code>
       <br />
     </p>
   </>
@@ -73,13 +74,13 @@ const queryHelpPopover = (
 ) => (
   <>
     <p>
-      <strong>Available search fields</strong>
+      <strong>{translate('Available search fields')}</strong>
     </p>
     <Table condensed>
       <thead>
         <tr>
-          <th>Field</th>
-          <th>Description</th>
+          <th>{translate('Field')}</th>
+          <th>{translate('Description')}</th>
         </tr>
       </thead>
       <tbody>
@@ -88,7 +89,7 @@ const queryHelpPopover = (
       </tbody>
     </Table>
     <p>
-      <strong>Examples</strong>
+      <strong>{translate('Examples')}</strong>
     </p>
     {example || defaultExample(entityName)}
   </>
@@ -105,9 +106,9 @@ const QueryHelper = ({
     rootClose
     placement="right"
     overlay={queryHelpPopover(commonFields, fieldMap, example, entityName)}
-    title="Search Syntax Help"
+    title={translate('Search Syntax Help')}
     width={500}>
-    <QueryHelpButton bsStyle="link" title="Show search syntax help">
+    <QueryHelpButton bsStyle="link" title={translate('Show search syntax help')}>
       <Icon name="help" />
     </QueryHelpButton>
   </OverlayTrigger>

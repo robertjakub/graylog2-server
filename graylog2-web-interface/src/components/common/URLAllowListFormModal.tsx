@@ -27,6 +27,7 @@ import IfPermitted from 'components/common/IfPermitted';
 import generateId from 'logic/generateId';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   newUrlEntry?: string;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const URLAllowListFormModal = ({ newUrlEntry = '', urlType = undefined, onUpdate = () => {} }: Props) => {
+  const { t } = useTranslation();
   const [config, setConfig] = useState<AllowListConfig>({ entries: [], disabled: false });
   const [isValid, setIsValid] = useState<boolean>(false);
   const [newUrlEntryId, setNewUrlEntryId] = useState<string | undefined>();
@@ -111,18 +113,18 @@ const URLAllowListFormModal = ({ newUrlEntry = '', urlType = undefined, onUpdate
       <>
         <IfPermitted permissions="urlallowlist:write">
           <Button bsStyle="info" bsSize="xs" onClick={openModal}>
-            Add to URL allowlist
+            {t('Add to URL allowlist')}
           </Button>
         </IfPermitted>
         <BootstrapModalForm
           show={showConfigModal}
           bsSize="lg"
-          title="Update Allowlist Configuration"
+          title={t('Update Allowlist Configuration')}
           onCancel={closeModal}
           onSubmitForm={saveConfig}
           submitButtonDisabled={!isValid}
-          submitButtonText="Update configuration">
-          <h3>Allowlist URLs</h3>
+          submitButtonText={t('Update configuration')}>
+          <h3>{t('Allowlist URLs')}</h3>
           <UrlAllowListForm
             key={newUrlEntryId}
             urls={entries}

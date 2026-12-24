@@ -19,6 +19,7 @@ import styled from 'styled-components';
 import { Field } from 'formik';
 
 import { Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const DirectionOptions = styled.div`
   display: flex;
@@ -51,7 +52,7 @@ const WidgetModeConfiguration = <Mode extends string>({ name, onChange: onChange
       return (
         <Input
           id="widget-type-configuration"
-          label="Type"
+          label={translate('Type')}
           error={error}
           labelClassName="col-sm-3"
           wrapperClassName="col-sm-9">

@@ -33,6 +33,7 @@ import Table from 'components/bootstrap/Table';
 import MermaidDiagram from 'components/common/markdown/MermaidDiagram';
 import MediaPreview, { PREVIEW_MAX_HEIGHT, PREVIEW_MAX_WIDTH } from 'components/common/MediaPreview';
 import { useTrackMarkdownRender } from 'components/common/markdown/MarkdownRenderTracker';
+import { translate } from 'i18n/translate';
 
 type Props = {
   text: string;
@@ -147,8 +148,9 @@ const Augment: Renderer = ({ html, transformer }) => {
 
 const UnsupportedImageWarning = () => (
   <span>
-    Images are not supported for security reasons. Please enable allowed sources{' '}
-    <Link to={Routes.SYSTEM.configurationsSection('Markdown')}>here</Link>
+    {translate('Images are not supported for security reasons. Please enable allowed sources {here}.', {
+      here: <Link to={Routes.SYSTEM.configurationsSection('Markdown')}>{translate('here')}</Link>,
+    })}
   </span>
 );
 

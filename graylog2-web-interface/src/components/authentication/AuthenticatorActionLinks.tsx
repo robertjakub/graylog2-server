@@ -19,12 +19,13 @@ import * as React from 'react';
 import Routes from 'routing/Routes';
 import { LinkContainer } from 'components/common';
 import { ButtonToolbar, Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const AuthenticatorActionLinks = () => (
   <ButtonToolbar>
     <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.AUTHENTICATORS.EDIT}>
       <Button bsStyle="primary" type="button">
-        Edit Authenticators
+        {translate('Edit Authenticators')}
       </Button>
     </LinkContainer>
   </ButtonToolbar>

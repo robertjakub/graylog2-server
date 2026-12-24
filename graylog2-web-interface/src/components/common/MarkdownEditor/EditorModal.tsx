@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import { Modal } from 'components/bootstrap';
 import { ElementDimensions, ModalSubmit } from 'components/common';
 import MediaPreviewContext from 'components/common/media-preview/MediaPreviewContext';
+import { translate } from 'i18n/translate';
 
 import MDBaseEditor from './BaseEditor';
 import Preview from './Preview';
@@ -64,7 +65,7 @@ function EditorModal({
   return (
     <Modal show={show} onHide={onClose} bsSize="xlarge">
       <Modal.Header>
-        <Modal.Title>Markdown Editor</Modal.Title>
+        <Modal.Title>{translate('Markdown Editor')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {helpBlock}
@@ -93,7 +94,12 @@ function EditorModal({
         </Panes>
       </Modal.Body>
       <Modal.Footer>
-        <ModalSubmit submitButtonText="Done" submitButtonType="button" onSubmit={handleOnDone} onCancel={onClose} />
+        <ModalSubmit
+          submitButtonText={translate('Done')}
+          submitButtonType="button"
+          onSubmit={handleOnDone}
+          onCancel={onClose}
+        />
       </Modal.Footer>
     </Modal>
   );

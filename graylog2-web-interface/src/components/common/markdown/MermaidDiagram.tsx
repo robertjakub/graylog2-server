@@ -24,6 +24,7 @@ import MediaPreview, { PREVIEW_MAX_HEIGHT, PREVIEW_MAX_WIDTH } from 'components/
 import ClipboardIconButton from 'components/common/ClipboardIconButton';
 import { COLOR_SCHEME_DARK } from 'theme/sawmill';
 import { useTrackMarkdownRender } from 'components/common/markdown/MarkdownRenderTracker';
+import useTranslation from 'i18n/useTranslation';
 
 const Diagram = styled.div(
   ({ theme }) => css`
@@ -127,6 +128,7 @@ type Props = {
 type Result = { svg: string; error?: undefined } | { svg?: undefined; error: string };
 
 const MermaidDiagram = ({ source }: Props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const id = `${ID_PREFIX}${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const [result, setResult] = useState<Result>();
@@ -171,7 +173,7 @@ const MermaidDiagram = ({ source }: Props) => {
     return (
       <>
         <LabelReset />
-        <Spinner text="Rendering diagram..." />
+        <Spinner text={t('Rendering diagram...')} />
       </>
     );
   }
@@ -182,7 +184,7 @@ const MermaidDiagram = ({ source }: Props) => {
         <pre>
           <code>{source}</code>
         </pre>
-        <ErrorMessage>This diagram could not be rendered: {result.error}</ErrorMessage>
+        <ErrorMessage>{t('This diagram could not be rendered: {error}', { error: result.error })}</ErrorMessage>
       </div>
     );
   }
@@ -191,10 +193,12 @@ const MermaidDiagram = ({ source }: Props) => {
     <>
       <LabelReset />
       <DiagramPreview
-        title="diagram"
+        title={t('diagram')}
         actions={<ClipboardIconButton text={codeBlockOf(source)} buttonTitle="Copy diagram source" />}
-        preview={<EnlargedDiagram role="img" aria-label="Diagram" dangerouslySetInnerHTML={{ __html: result.svg }} />}>
-        <Diagram role="img" aria-label="Diagram" dangerouslySetInnerHTML={{ __html: result.svg }} />
+        preview={
+          <EnlargedDiagram role="img" aria-label={t('Diagram')} dangerouslySetInnerHTML={{ __html: result.svg }} />
+        }>
+        <Diagram role="img" aria-label={t('Diagram')} dangerouslySetInnerHTML={{ __html: result.svg }} />
       </DiagramPreview>
     </>
   );

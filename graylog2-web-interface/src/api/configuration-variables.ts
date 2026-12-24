@@ -19,14 +19,15 @@ import merge from 'lodash/merge';
 import { SidecarConfigurationVariables } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export const fetchAllConfigurationVariables = () => {
   const promise = SidecarConfigurationVariables.listConfigurationVariables();
 
   promise.catch((error: unknown) => {
     UserNotification.error(
-      `Fetching configuration variables failed with status: ${error}`,
-      'Could not retrieve configuration variables',
+      translate('Fetching configuration variables failed with status: {error}', { error: error }),
+      translate('Could not retrieve configuration variables'),
     );
   });
 
@@ -55,12 +56,20 @@ export const saveConfigurationVariable = (configurationVariable: {
 
   promise.then(
     () => {
-      UserNotification.success(`Configuration variable "${configurationVariable.name}" successfully ${action}`);
+      UserNotification.success(
+        translate('Configuration variable "{name}" successfully {action}', {
+          name: configurationVariable.name,
+          action: action,
+        }),
+      );
     },
     (error: { message?: string }) => {
       UserNotification.error(
-        `Saving variable "${configurationVariable.name}" failed with status: ${error.message}`,
-        'Could not save variable',
+        translate('Saving variable "{name}" failed with status: {error}', {
+          name: configurationVariable.name,
+          error: error.message,
+        }),
+        translate('Could not save variable'),
       );
     },
   );
@@ -73,12 +82,17 @@ export const deleteConfigurationVariable = (configurationVariable: { id: string;
 
   promise.then(
     () => {
-      UserNotification.success(`Configuration variable "${configurationVariable.name}" successfully deleted`);
+      UserNotification.success(
+        translate('Configuration variable "{name}" successfully deleted', { name: configurationVariable.name }),
+      );
     },
     (error: { message?: string }) => {
       UserNotification.error(
-        `Deleting variable "${configurationVariable.name}" failed with status: ${error.message}`,
-        'Could not delete variable',
+        translate('Deleting variable "{name}" failed with status: {error}', {
+          name: configurationVariable.name,
+          error: error.message,
+        }),
+        translate('Could not delete variable'),
       );
     },
   );
@@ -102,8 +116,11 @@ export const validateConfigurationVariable = (
 
   promise.catch((error: { message?: string }) => {
     UserNotification.error(
-      `Validating variable "${configurationVariable.name}" failed with status: ${error.message}`,
-      'Could not validate variable',
+      translate('Validating variable "{name}" failed with status: {error}', {
+        name: configurationVariable.name,
+        error: error.message,
+      }),
+      translate('Could not validate variable'),
     );
   });
 
@@ -114,7 +131,9 @@ export const getConfigurationsForVariable = (configurationVariable: { id: string
   const promise = SidecarConfigurationVariables.getConfigurationVariablesConfigurations(configurationVariable.id);
 
   promise.catch((error: unknown) => {
-    UserNotification.error(`Fetching configurations for this variable failed with status: ${error}`);
+    UserNotification.error(
+      translate('Fetching configurations for this variable failed with status: {error}', { error: error }),
+    );
   });
 
   return promise;

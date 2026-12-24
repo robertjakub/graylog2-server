@@ -54,6 +54,7 @@ import {
   ALPHABETICAL_SORT,
   defaultSortDirectionForMode,
 } from 'components/common/PaginatedEntityTable/slicing/slicingConstants';
+import useTranslation from 'i18n/useTranslation';
 
 import useAssistantEntityListContext from './hooks/useAssistantEntityListContext';
 import { useWithLocalState, useWithURLParams } from './useFiltersAndPagination';
@@ -195,6 +196,7 @@ const PaginatedEntityTableInner = <T extends EntityBase, M = unknown>({
   noColumnReordering = false,
   compactView = false,
 }: PaginatedEntityTableInnerProps<T, M>) => {
+  const { t } = useTranslation();
   const { searchParams, setQuery, onChangeFilters, onChangeSlicingFilter, paginationState } = useTableFilterContext();
   const { mutateAsync: updateTableLayout, resetAsync: resetTableLayout } = useUpdateUserLayoutPreferences(
     tableLayout.entityTableId,
@@ -323,7 +325,7 @@ const PaginatedEntityTableInner = <T extends EntityBase, M = unknown>({
                   onSearch={onSearch}
                   onReset={onSearchReset}
                   query={searchParams.query}
-                  placeholder={searchPlaceholder ?? `Search for ${humanName}`}
+                  placeholder={searchPlaceholder ?? t('Search for {entity}', { entity: t(humanName) })}
                   queryHelpComponent={queryHelpComponent}>
                   {attributes.length > 0 && (
                     <div style={{ marginBottom: 5 }}>
@@ -345,7 +347,7 @@ const PaginatedEntityTableInner = <T extends EntityBase, M = unknown>({
             {MiddleSection ? <MiddleSection searchParams={searchParams} setFilters={onChangeFilters} /> : null}
 
             {isError ? (
-              <FetchErrorAlert message={`Fetching ${humanName} failed`} error={error} />
+              <FetchErrorAlert message={t('Fetching {entity} failed', { entity: t(humanName) })} error={error} />
             ) : (
               <PaginatedList
                 pageSize={layoutConfig.pageSize}
@@ -355,7 +357,7 @@ const PaginatedEntityTableInner = <T extends EntityBase, M = unknown>({
                 useQueryParameter={!withoutURLParams}
                 onChange={onPaginationChange}>
                 {list?.length === 0 ? (
-                  <NoSearchResult>No {humanName} have been found.</NoSearchResult>
+                  <NoSearchResult>{t('No {entity} have been found.', { entity: t(humanName) })}</NoSearchResult>
                 ) : (
                   <EntityDataTable<T, M>
                     entities={list}

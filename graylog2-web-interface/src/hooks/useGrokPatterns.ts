@@ -19,6 +19,7 @@ import { SystemGrok } from '@graylog/server-api';
 import { fetchPlainText } from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export type GrokPattern = {
   id: string;
@@ -36,8 +37,8 @@ type GrokPatternTest = {
 export const loadGrokPatterns = (callback: (patterns: Array<GrokPattern>) => void) => {
   const failCallback = (error) => {
     UserNotification.error(
-      `Loading Grok patterns failed with status: ${error.message}`,
-      'Could not load Grok patterns',
+      translate('Loading Grok patterns failed with status: {error}', { error: error.message }),
+      translate('Could not load Grok patterns'),
     );
   };
 
@@ -65,7 +66,10 @@ export const searchGrokPatternsPaginated = (page: number, perPage: number, query
       },
     }))
     .catch((errorThrown) => {
-      UserNotification.error(`Loading patterns failed with status: ${errorThrown}`, 'Could not load streams');
+      UserNotification.error(
+        translate('Loading patterns failed with status: {error}', { error: errorThrown }),
+        translate('Could not load streams'),
+      );
     });
 
 export const testGrokPattern = (
@@ -109,8 +113,11 @@ export const saveGrokPattern = (pattern: GrokPattern, callback: () => void) => {
     }
 
     UserNotification.error(
-      `Saving Grok pattern "${pattern.name}" failed with status: ${errorMessage}`,
-      'Could not save Grok pattern',
+      translate('Saving Grok pattern "{name}" failed with status: {errorMessage}', {
+        name: pattern.name,
+        errorMessage: errorMessage,
+      }),
+      translate('Could not save Grok pattern'),
     );
   };
 
@@ -129,9 +136,10 @@ export const saveGrokPattern = (pattern: GrokPattern, callback: () => void) => {
   (promise as Promise<any>).then((response) => {
     callback();
     const action = pattern.id === '' ? 'created' : 'updated';
-    const message = `Grok pattern "${pattern.name}" successfully ${action}`;
 
-    UserNotification.success(message);
+    UserNotification.success(
+      translate('Grok pattern "{name}" successfully {action}', { name: pattern.name, action: action }),
+    );
 
     return response;
   }, failCallback);
@@ -140,14 +148,17 @@ export const saveGrokPattern = (pattern: GrokPattern, callback: () => void) => {
 export const deleteGrokPattern = (pattern: GrokPattern, callback: () => void) => {
   const failCallback = (error) => {
     UserNotification.error(
-      `Deleting Grok pattern "${pattern.name}" failed with status: ${error.message}`,
-      'Could not delete Grok pattern',
+      translate('Deleting Grok pattern "{name}" failed with status: {error}', {
+        name: pattern.name,
+        error: error.message,
+      }),
+      translate('Could not delete Grok pattern'),
     );
   };
 
   SystemGrok.removePattern(pattern.id).then((response) => {
     callback();
-    UserNotification.success(`Grok pattern "${pattern.name}" successfully deleted`);
+    UserNotification.success(translate('Grok pattern "{name}" successfully deleted', { name: pattern.name }));
 
     return response;
   }, failCallback);
@@ -168,8 +179,8 @@ export const bulkImportGrokPatterns = (patterns: string, importStrategy: string)
     }
 
     UserNotification.error(
-      `Importing Grok pattern file failed with status: ${errorMessage}`,
-      'Could not load Grok patterns',
+      translate('Importing Grok pattern file failed with status: {errorMessage}', { errorMessage: errorMessage }),
+      translate('Could not load Grok patterns'),
     );
   };
 

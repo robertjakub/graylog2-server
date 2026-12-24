@@ -20,6 +20,7 @@ import { StreamRules } from '@graylog/server-api';
 
 import type { StreamRule, StreamRuleData } from 'logic/streams/types';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 type StreamRuleMutationData = StreamRuleData & Partial<StreamRule>;
 
@@ -44,7 +45,10 @@ const useStreamRuleMutations = () => {
       StreamRules.create(streamId, toStreamRuleData(data)),
     onSuccess: () => invalidateStreamQueries(),
     onError: (error: Error) => {
-      UserNotification.error(`Creating Stream Rule failed with status: ${error}`, 'Could not create Stream Rule');
+      UserNotification.error(
+        translate('Creating Stream Rule failed with status: {error}', { error: error }),
+        translate('Could not create Stream Rule'),
+      );
     },
   });
 
@@ -60,7 +64,10 @@ const useStreamRuleMutations = () => {
     }) => StreamRules.update(streamId, streamRuleId, toStreamRuleData(data)),
     onSuccess: () => invalidateStreamQueries(),
     onError: (error: Error) => {
-      UserNotification.error(`Updating Stream Rule failed with status: ${error}`, 'Could not update Stream Rule');
+      UserNotification.error(
+        translate('Updating Stream Rule failed with status: {error}', { error: error }),
+        translate('Could not update Stream Rule'),
+      );
     },
   });
 
@@ -69,7 +76,10 @@ const useStreamRuleMutations = () => {
       StreamRules.remove(streamId, streamRuleId),
     onSuccess: () => invalidateStreamQueries(),
     onError: (error: Error) => {
-      UserNotification.error(`Deleting Stream Rule failed with status: ${error}`, 'Could not delete Stream Rule');
+      UserNotification.error(
+        translate('Deleting Stream Rule failed with status: {error}', { error: error }),
+        translate('Could not delete Stream Rule'),
+      );
     },
   });
 

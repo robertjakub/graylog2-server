@@ -30,6 +30,7 @@ import MainNavbar from 'components/navigation/MainNavbar';
 import useNavigationCollapse from 'components/navigation/useNavigationCollapse';
 import { FEATURE_FLAG } from 'components/quick-jump/Constants';
 import { NAV_ITEM_HEIGHT, NAVBAR_GAP } from 'theme/constants';
+import { translate } from 'i18n/translate';
 
 import UserMenu from './UserMenu';
 import HelpMenu from './HelpMenu';
@@ -98,7 +99,7 @@ const Navigation = React.memo(({ pathname }: Props) => {
     <Navbar ref={navbarRef} role="navigation">
       {collapsed && <MainNavbar pathname={pathname} collapsed={collapsed} menuRef={menuRef} />}
       <Brand ref={brandRef}>
-        <BrandLink to={Routes.WELCOME} aria-label="Welcome">
+        <BrandLink to={Routes.WELCOME} aria-label={translate('Welcome')}>
           <BrandNavLogo />
         </BrandLink>
       </Brand>

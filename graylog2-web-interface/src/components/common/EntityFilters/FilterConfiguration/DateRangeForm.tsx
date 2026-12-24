@@ -24,6 +24,7 @@ import loadAsync from 'routing/loadAsync';
 import useUserDateTime from 'hooks/useUserDateTime';
 import type { TimeRangePickerFormValues } from 'views/components/time-range-picker/types';
 import useTimeRangeValidation from 'views/components/time-range-picker/useTimeRangeValidation';
+import { translate } from 'i18n/translate';
 
 import { filterValueToTimeRangePickerFormValues, timeRangePickerFormValuesToFilterValue } from '../helpers/timeRange';
 import type { Filter } from '../types';
@@ -71,7 +72,7 @@ const DateRangeForm = ({ filter, onSubmit }: Props) => {
             <TimeRangePickerFormContent limitDuration={0}>
               <ModalSubmit
                 disabledSubmit={!isValid}
-                submitButtonText={`${filter ? 'Update' : 'Create'} filter`}
+                submitButtonText={translate(filter ? 'Update filter' : 'Create filter')}
                 bsSize="small"
                 displayCancel={false}
               />

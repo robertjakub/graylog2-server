@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { DropdownButton } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import type { SizeProp } from './Icon';
 import Icon from './Icon';
@@ -45,7 +46,7 @@ export const MoreActionsMenu = ({
   id = undefined,
   keepMounted = undefined,
   pullRight = undefined,
-  title = 'More Actions',
+  title = translate('More Actions'),
   solid = false,
 }: React.PropsWithChildren<MoreActionsMenuProps>) => (
   <DropdownButton

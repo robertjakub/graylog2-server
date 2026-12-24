@@ -20,6 +20,7 @@ import { useInfiniteLoader } from 'react-window-infinite-loader';
 import styled from 'styled-components';
 
 import { WindowList } from 'components/common/Select/CustomMenuList';
+import { translate } from 'i18n/translate';
 
 const StyledDiv = styled.div`
   display: flex;
@@ -31,7 +32,7 @@ const StyledDiv = styled.div`
 
 const getNoOptionMessage = () => (
   <StyledDiv key="noOptions" className="menu-notice menu-notice--no-options">
-    No Options
+    {translate('No Options')}
   </StyledDiv>
 );
 

@@ -22,6 +22,7 @@ import { fetchStreamingPlainText } from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
 import type { SystemOverview } from 'stores/cluster/types';
+import { translate } from 'i18n/translate';
 
 const SOURCE_URL = '/cluster';
 
@@ -32,8 +33,8 @@ export const fetchNodeJvm = (nodeId: string) => {
 
   promise.catch((error) =>
     UserNotification.error(
-      `Getting JVM information for node '${nodeId}' failed: ${error}`,
-      'Could not get JVM information',
+      translate('Getting JVM information for node ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+      translate('Could not get JVM information'),
     ),
   );
 
@@ -44,7 +45,10 @@ export const fetchThreadDump = (nodeId: string): Promise<string> =>
   Cluster.threadDump(nodeId).then(
     (response) => response.threaddump,
     (error) => {
-      UserNotification.error(`Getting thread dump for node '${nodeId}' failed: ${error}`, 'Could not get thread dump');
+      UserNotification.error(
+        translate('Getting thread dump for node ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not get thread dump'),
+      );
 
       throw error;
     },
@@ -55,8 +59,8 @@ export const fetchProcessBufferDump = (nodeId: string) =>
     (response) => response.processbuffer_dump,
     (error) => {
       UserNotification.error(
-        `Getting process buffer dump for node '${nodeId}' failed: ${error}`,
-        'Could not get process buffer dump',
+        translate('Getting process buffer dump for node ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not get process buffer dump'),
       );
 
       throw error;
@@ -71,8 +75,8 @@ export const fetchSystemLogs = (nodeId: string, limit: number) =>
     (response) => response,
     (error) => {
       UserNotification.error(
-        `Getting system log messages for node '${nodeId}' failed: ${error}`,
-        'Could not get system log messages',
+        translate('Getting system log messages for node ‘{nodeId}’ failed: {error}', { nodeId: nodeId, error: error }),
+        translate('Could not get system log messages'),
       );
 
       throw error;
@@ -114,7 +118,10 @@ const useClusterOverview = () =>
     queryKey: ['cluster', 'overview'],
     queryFn: () =>
       fetchClusterOverview().catch((error) => {
-        UserNotification.error(`Getting cluster overview failed: ${error}`, 'Could not get cluster overview');
+        UserNotification.error(
+          translate('Getting cluster overview failed: {error}', { error: error }),
+          translate('Could not get cluster overview'),
+        );
 
         throw error;
       }),

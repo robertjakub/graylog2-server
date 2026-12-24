@@ -21,6 +21,8 @@ import debounce from 'lodash/debounce';
 
 import Spinner from 'components/common/Spinner';
 import useElementDimensions from 'hooks/useElementDimensions';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import IconButton from './IconButton';
 
@@ -136,7 +138,7 @@ const SearchForm = ({
   focusAfterMount = false,
   children = null,
   className = '',
-  placeholder = 'Enter search query...',
+  placeholder,
   buttonLeftMargin = 5,
   label = null,
   onReset = null,
@@ -146,6 +148,7 @@ const SearchForm = ({
   onQueryChange = undefined,
   query: propsQuery = '',
 }: Props) => {
+  const { t } = useTranslation();
   const [query, setQuery] = useState(propsQuery);
   const [previousPropsQuery, setPreviousPropsQuery] = useState(propsQuery);
   const [isLoading, setIsLoading] = useState(false);
@@ -233,7 +236,7 @@ const SearchForm = ({
               autoFocus={focusAfterMount}
               onChange={onChange}
               value={query}
-              placeholder={placeholder}
+              placeholder={placeholder ?? translate('Enter search query...')}
               type="text"
               $queryWidth={queryWidth}
               $fullWidth={fullWidth}
@@ -245,7 +248,7 @@ const SearchForm = ({
             <InputFeedback ref={inputFeedbackContainer}>
               {isLoading && <Spinner text="" />}
               {query && typeof onReset === 'function' && (
-                <IconButton name="close" title="Reset search" onClick={handleReset} />
+                <IconButton name="close" title={t('Reset search')} onClick={handleReset} />
               )}
               {queryHelpComponent}
             </InputFeedback>

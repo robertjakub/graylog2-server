@@ -22,9 +22,9 @@ import { Alert, Modal, Button } from 'components/bootstrap';
 import StreamLink from 'components/streams/StreamLink';
 import StreamsContext from 'contexts/StreamsContext';
 import MessageFavoriteFieldsContext from 'views/components/contexts/MessageFavoriteFieldsContext';
-import StringUtils from 'util/StringUtils';
 import { ModalSubmit } from 'components/common';
 import { DEFAULT_FIELDS } from 'components/common/message/helpers';
+import useTranslation from 'i18n/useTranslation';
 
 import useMessageFavoriteFieldsForEditing from './hooks/useMessageFavoriteFieldsForEditing';
 import MessageFieldsEditModeLists from './MessageFieldsEditModeLists';
@@ -48,6 +48,7 @@ const StyledAlert = styled(Alert)`
 const resetActionTitle = `Reset to default fields: ${DEFAULT_FIELDS.join(', ')}`;
 
 const MessageFieldsEditModal = ({ toggleEditMode }) => {
+  const { t } = useTranslation();
   const {
     editingFavoriteFields,
     saveEditedFavoriteFields,
@@ -82,14 +83,14 @@ const MessageFieldsEditModal = ({ toggleEditMode }) => {
   return (
     <Modal onHide={_toggleEditMode} show>
       <Modal.Header>
-        <Modal.Title>Favorite fields configuration</Modal.Title>
+        <Modal.Title>{t('Favorite fields configuration')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <ModalContentContainer>
           <FieldsContainer>
             <StyledAlert bsStyle="info">
-              Favorite fields will appear in all streams this message belongs to, including{' '}
-              {StringUtils.pluralize(editableStreams.length, ' stream ', ' streams ')}
+              {t('Favorite fields will appear in all streams this message belongs to, including')}{' '}
+              {t('{count, plural, one{stream} other{streams}}', { count: editableStreams.length })}{' '}
               {editableStreams.map((stream, index) => {
                 const isLast = index === messageStreams.length - 1;
 
@@ -100,7 +101,7 @@ const MessageFieldsEditModal = ({ toggleEditMode }) => {
                   </React.Fragment>
                 );
               })}{' '}
-              in which this message is routed.
+              {t('in which this message is routed.')}
             </StyledAlert>
             <MessageFieldsEditModeLists
               reorderFavoriteFields={reorderFavoriteFields}
@@ -112,10 +113,10 @@ const MessageFieldsEditModal = ({ toggleEditMode }) => {
       </Modal.Body>
       <Modal.Footer>
         <ModalSubmit
-          submitButtonText="Save Configuration"
+          submitButtonText={t('Save Configuration')}
           leftCol={
             <Button bsStyle="link" onClick={_resetFavoriteFields} title={resetActionTitle}>
-              Reset to default
+              {t('Reset to default')}
             </Button>
           }
           onCancel={toggleEditMode}

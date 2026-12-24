@@ -23,6 +23,8 @@ import { Checkbox, DropdownButton, MenuItem, DeleteMenuItem } from 'components/b
 import TextOverflowEllipsis from 'components/common/TextOverflowEllipsis';
 import type { EntityBase, ColumnMetaContext } from 'components/common/EntityDataTable/types';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledDropdownButton = styled(DropdownButton)`
   ~ .dropdown-menu {
@@ -56,8 +58,11 @@ const ColumnTitle = styled(TextOverflowEllipsis)`
   display: inline;
 `;
 
-const colLabel = <Entity extends EntityBase>(column: Column<Entity>) =>
-  (column.columnDef.meta as ColumnMetaContext<Entity>)?.label ?? column.id;
+const colLabel = <Entity extends EntityBase>(column: Column<Entity>) => {
+  const label = (column.columnDef.meta as ColumnMetaContext<Entity>)?.label ?? column.id;
+
+  return typeof label === 'string' ? translate(label) : label;
+};
 
 const ColumnListItem = <Entity extends EntityBase>({ column }: { column: Column<Entity> }) => {
   const isSelected = column.getIsVisible();
@@ -65,7 +70,7 @@ const ColumnListItem = <Entity extends EntityBase>({ column }: { column: Column<
   const label = colLabel<Entity>(column);
 
   return (
-    <MenuItem onSelect={toggleVisibility} title={`${isSelected ? 'Hide' : 'Show'} ${label}`}>
+    <MenuItem onSelect={toggleVisibility} title={isSelected ? translate('Hide {label}', { label }) : translate('Show {label}', { label })}>
       <ListItemInner>
         <ColumnCheckbox checked={isSelected} onChange={toggleVisibility} />
         <ColumnTitle>{label}</ColumnTitle>
@@ -84,28 +89,32 @@ const ColumnsVisibilitySelect = <Entity extends EntityBase>({
   table,
   onResetLayoutPreferences,
   hasColumnLayoutPreferences,
-}: Props<Entity>) => (
-  <StyledDropdownButton
-    title="Columns"
-    withinPortal
-    bsSize="small"
-    pullRight
-    aria-label="Configure visible columns"
-    id="columns-visibility-select"
-    bsStyle="default"
-    closeOnItemClick={false}>
-    {table
-      .getAllLeafColumns()
-      .filter((column) => column.getCanHide())
-      .sort((col1, col2) => defaultCompare(colLabel<Entity>(col1), colLabel<Entity>(col2)))
-      .map((column) => (
-        <ColumnListItem<Entity> column={column} key={column.id} />
-      ))}
-    <MenuItem divider />
-    <DeleteMenuItem disabled={!hasColumnLayoutPreferences} onSelect={onResetLayoutPreferences} closeMenuOnClick>
-      <Icon name="reopen_window" /> Reset all columns
-    </DeleteMenuItem>
-  </StyledDropdownButton>
-);
+}: Props<Entity>) => {
+  const { t } = useTranslation();
+
+  return (
+    <StyledDropdownButton
+      title={t('Columns')}
+      withinPortal
+      bsSize="small"
+      pullRight
+      aria-label={t('Configure visible columns')}
+      id="columns-visibility-select"
+      bsStyle="default"
+      closeOnItemClick={false}>
+      {table
+        .getAllLeafColumns()
+        .filter((column) => column.getCanHide())
+        .sort((col1, col2) => defaultCompare(colLabel<Entity>(col1), colLabel<Entity>(col2)))
+        .map((column) => (
+          <ColumnListItem<Entity> column={column} key={column.id} />
+        ))}
+      <MenuItem divider />
+      <DeleteMenuItem disabled={!hasColumnLayoutPreferences} onSelect={onResetLayoutPreferences} closeMenuOnClick>
+        <Icon name="reopen_window" /> {t('Reset all columns')}
+      </DeleteMenuItem>
+    </StyledDropdownButton>
+  );
+};
 
 export default ColumnsVisibilitySelect;

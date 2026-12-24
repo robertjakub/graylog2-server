@@ -19,6 +19,7 @@ import * as React from 'react';
 import { ModalSubmit } from 'components/common';
 import { Input } from 'components/bootstrap';
 import useLogin from 'components/login/useLogin';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onErrorChange: (message?: string) => void;
@@ -26,6 +27,7 @@ type Props = {
 
 const LoginForm = ({ onErrorChange }: Props) => {
   const { login, isLoading } = useLogin(onErrorChange);
+  const { t } = useTranslation();
 
   const onSignInClicked = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -40,16 +42,16 @@ const LoginForm = ({ onErrorChange }: Props) => {
 
   return (
     <form onSubmit={onSignInClicked}>
-      <Input id="username" type="text" label="Username" autoComplete="username" autoFocus required />
+      <Input id="username" type="text" label={t('Username')} autoComplete="username" autoFocus required />
 
-      <Input id="password" type="password" label="Password" autoComplete="current-password" required />
+      <Input id="password" type="password" label={t('Password')} autoComplete="current-password" required />
 
       <ModalSubmit
         displayCancel={false}
         isSubmitting={isLoading}
         isAsyncSubmit
-        submitLoadingText="Signing in..."
-        submitButtonText="Sign in"
+        submitLoadingText={t('Signing in...')}
+        submitButtonText={t('Sign in')}
       />
     </form>
   );

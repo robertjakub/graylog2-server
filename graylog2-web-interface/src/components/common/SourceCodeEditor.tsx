@@ -29,6 +29,7 @@ import { Button, ButtonGroup, ButtonToolbar } from 'components/bootstrap';
 import PipelineRulesMode from 'components/rules/mode-pipeline';
 import { useRuleFunctionDescriptors } from 'components/rules/hooks/useRules';
 import zIndices from 'theme/z-indices';
+import { translate } from 'i18n/translate';
 
 import ClipboardButton from './ClipboardButton';
 import Icon from './Icon';
@@ -107,9 +108,7 @@ type Props = {
   wrapEnabled?: boolean;
 };
 
-const overlay = (
-  <>Press Ctrl+V (&#8984;V in macOS) or select Edit&thinsp;&rarr;&thinsp;Paste to paste from clipboard.</>
-);
+const overlay = <>{translate('Press Ctrl+V (⌘V in macOS) or select Edit → Paste to paste from clipboard.')}</>;
 
 const SourceCodeEditor = ({
   annotations = [],
@@ -235,7 +234,7 @@ const SourceCodeEditor = ({
                 disabled={readOnly || selectedText === ''}
               />
               <OverlayTrigger placement="top" trigger="click" overlay={overlay} rootClose width={250}>
-                <Button bsStyle="link" bsSize="sm" title="Paste (Ctrl+V / &#8984;V)" disabled={readOnly}>
+                <Button bsStyle="link" bsSize="sm" title={translate('Paste (Ctrl+V / ⌘V)')} disabled={readOnly}>
                   <Icon name="content_copy" />
                 </Button>
               </OverlayTrigger>
@@ -245,7 +244,7 @@ const SourceCodeEditor = ({
                 bsStyle="link"
                 bsSize="sm"
                 onClick={handleUndo}
-                title="Undo (Ctrl+Z / &#8984;Z)"
+                title={translate('Undo (Ctrl+Z / ⌘Z)')}
                 disabled={readOnly || !undoState.hasUndo}>
                 <Icon name="undo" />
               </Button>
@@ -253,7 +252,7 @@ const SourceCodeEditor = ({
                 bsStyle="link"
                 bsSize="sm"
                 onClick={handleRedo}
-                title="Redo (Ctrl+Shift+Z / &#8984;&#8679;Z)"
+                title={translate('Redo (Ctrl+Shift+Z / ⌘⇧Z)')}
                 disabled={readOnly || !undoState.hasRedo}>
                 <Icon name="redo" />
               </Button>

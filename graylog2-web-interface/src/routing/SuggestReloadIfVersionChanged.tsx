@@ -22,6 +22,7 @@ import styled from 'styled-components';
 import Button from 'components/bootstrap/Button';
 import useServerVersion from 'routing/useServerVersion';
 import useProductName from 'brand-customization/useProductName';
+import { translate } from 'i18n/translate';
 
 type Props = {
   reload?: () => void;
@@ -61,14 +62,16 @@ const SuggestReloadIfVersionChanged = ({ reload = defaultReload }: Props) => {
       radius="md"
       position={{ top: 55, right: 20 }}>
       <p>
-        <strong>{productName} Version Changed</strong>
+        <strong>
+          {productName} {translate('Version Changed')}
+        </strong>
       </p>
       <p>
         Your {productName} version has changed from <strong>{version}</strong> to <strong>{newVersion}</strong>.
       </p>
-      <p>Please save your work and reload the page to avoid running into errors.</p>
+      <p>{translate('Please save your work and reload the page to avoid running into errors.')}</p>
       <ButtonContainer>
-        <Button onClick={reload}>Reload now</Button>
+        <Button onClick={reload}>{translate('Reload now')}</Button>
       </ButtonContainer>
     </Dialog>
   ) : null;

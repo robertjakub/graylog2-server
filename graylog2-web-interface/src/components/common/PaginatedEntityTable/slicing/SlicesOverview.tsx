@@ -24,6 +24,7 @@ import { PaginatedList, Spinner } from 'components/common';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import type { SlicingPreferences } from 'components/common/EntityDataTable/types';
+import useTranslation from 'i18n/useTranslation';
 
 import SliceFilters, {
   ALPHABETICAL_SORT,
@@ -137,6 +138,7 @@ const SlicesOverview = ({
   onSlicingPreferencesChange,
   slicingPreferences = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [showEmptySlices, setShowEmptySlices] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [nonEmptyPage, setNonEmptyPage] = useState(1);
@@ -273,11 +275,11 @@ const SlicesOverview = ({
                   bsStyle="link"
                   bsSize="sm"
                   onClick={onToggleEmptySlices}
-                  title={showEmptySlices ? 'Hide empty slices' : 'Show empty slices'}>
-                  {showEmptySlices ? 'Hide empty slices' : 'Show empty slices'} ({emptySliceCount})
+                  title={showEmptySlices ? t('Hide empty slices') : t('Show empty slices')}>
+                  {showEmptySlices ? t('Hide empty slices') : t('Show empty slices')} ({emptySliceCount})
                 </Button>
               ) : (
-                <EmptySlicesLabel>Empty slices (0)</EmptySlicesLabel>
+                <EmptySlicesLabel>{t('Empty slices (0)')}</EmptySlicesLabel>
               )}
             </EmptySlicesHeader>
             {showEmptySlices && visibleEmptySlices.length > 0 && (

@@ -30,6 +30,7 @@ import fetch from 'logic/rest/FetchProvider';
 import ApiRoutes from 'routing/ApiRoutes';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
+import { translate } from 'i18n/translate';
 
 export type NaturalDateResponse = {
   from: string;
@@ -43,8 +44,8 @@ export const testNaturalDate = (keyword: string, userTimezone: string): Promise<
   promise.catch((errorThrown) => {
     if (errorThrown.additional.status !== 422) {
       UserNotification.error(
-        `Loading keyword preview failed with status: ${errorThrown}`,
-        'Could not load keyword preview',
+        translate('Loading keyword preview failed with status: {error}', { error: errorThrown }),
+        translate('Could not load keyword preview'),
       );
     }
   });
@@ -61,8 +62,8 @@ export const testGrok = (pattern: string, namedCapturesOnly: boolean, string: st
 
   promise.catch((errorThrown) => {
     UserNotification.error(
-      `Details: ${errorThrown}`,
-      'We were not able to run the grok extraction. Please check your parameters.',
+      translate('Details: {error}', { error: errorThrown }),
+      translate('We were not able to run the grok extraction. Please check your parameters.'),
     );
   });
 
@@ -105,8 +106,8 @@ export const testJSON = (
 
   promise.catch((errorThrown) => {
     UserNotification.error(
-      `Details: ${errorThrown}`,
-      'We were not able to run the JSON extraction. Please check your parameters.',
+      translate('Details: {error}', { error: errorThrown }),
+      translate('We were not able to run the JSON extraction. Please check your parameters.'),
     );
   });
 
@@ -118,8 +119,8 @@ export const testRegexValidity = (regex: string): Promise<{ is_valid: boolean }>
 
   promise.catch((errorThrown) => {
     UserNotification.error(
-      `Details: ${errorThrown}`,
-      'Could not validate regular expression. Make sure that it is valid.',
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not validate regular expression. Make sure that it is valid.'),
     );
   });
 
@@ -137,7 +138,10 @@ export const urlAllowListCheck = (
   });
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not verify if the url is in the allowlist.');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not verify if the url is in the allowlist.'),
+    );
   });
 
   return promise;
@@ -150,7 +154,10 @@ export const urlAllowListGenerateRegex = (urlTemplate: string, placeholder: stri
   });
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not generate regex.');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not generate regex.'),
+    );
   });
 
   return promise;
@@ -173,7 +180,10 @@ export const testRegex = (
   });
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not try regular expression. Make sure that it is valid.');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not try regular expression. Make sure that it is valid.'),
+    );
   });
 
   return promise;
@@ -203,7 +213,10 @@ export const testRegexReplace = (
   const promise = ToolsRegexReplaceTester.testRegex(payload);
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not try regular expression. Make sure that it is valid.');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not try regular expression. Make sure that it is valid.'),
+    );
   });
 
   return promise;
@@ -220,8 +233,8 @@ export const testSplitAndIndex = (splitBy: string, index: number, string: string
 
   promise.catch((errorThrown) => {
     UserNotification.error(
-      `Details: ${errorThrown}`,
-      'We were not able to run the split and index extraction. Please check your parameters.',
+      translate('Details: {error}', { error: errorThrown }),
+      translate('We were not able to run the split and index extraction. Please check your parameters.'),
     );
   });
 
@@ -239,8 +252,8 @@ export const testSubstring = (beginIndex: number, endIndex: number, string: stri
 
   promise.catch((errorThrown) => {
     UserNotification.error(
-      `Details: ${errorThrown}`,
-      'We were not able to run the substring extraction. Please check index boundaries.',
+      translate('Details: {error}', { error: errorThrown }),
+      translate('We were not able to run the substring extraction. Please check index boundaries.'),
     );
   });
 
@@ -260,7 +273,10 @@ export const testContainsString = (
   });
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not check if field contains the string');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not check if field contains the string'),
+    );
   });
 
   return promise;
@@ -273,7 +289,10 @@ export const testLookupTable = (lookupTableName: string, string: string) => {
   });
 
   promise.catch((errorThrown) => {
-    UserNotification.error(`Details: ${errorThrown}`, 'Could not check if lookup table translates the string');
+    UserNotification.error(
+      translate('Details: {error}', { error: errorThrown }),
+      translate('Could not check if lookup table translates the string'),
+    );
   });
 
   return promise;

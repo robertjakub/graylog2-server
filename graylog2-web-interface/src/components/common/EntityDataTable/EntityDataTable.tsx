@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { useMemo, useState, useCallback, useRef } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -380,7 +381,7 @@ const EntityDataTable = <Entity extends EntityBase, Meta = unknown>({
               <div>{displayBulkAction && <BulkActionsRow bulkActions={actions} />}</div>
               {noColumnReordering && noPageSizeSelect ? null : (
                 <LayoutConfigRow>
-                  Show
+                  {translate('Show')}
                   <ButtonGroup>
                     {displayPageSizeSelect && !noPageSizeSelect && (
                       <PageSizeSelect pageSize={pageSize} showLabel={false} onChange={onPageSizeChange} />

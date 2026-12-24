@@ -20,6 +20,7 @@ import { PipelinesPipelines } from '@graylog/server-api';
 
 import type { PipelineType } from 'components/pipelines/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const PIPELINES_QUERY_KEY = ['pipelines'];
 
@@ -38,7 +39,11 @@ const usePipelines = (
     queryKey: PIPELINES_QUERY_KEY,
 
     queryFn: () =>
-      defaultOnError(PipelinesPipelines.getAll(), 'Loading pipelines failed with status', 'Could not load pipelines'),
+      defaultOnError(
+        PipelinesPipelines.getAll(),
+        translate('Loading pipelines failed with status'),
+        translate('Could not load pipelines'),
+      ),
 
     enabled,
   });

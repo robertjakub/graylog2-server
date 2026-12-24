@@ -25,6 +25,7 @@ import CurrentUser from 'logic/users/CurrentUser';
 import type { Attributes } from 'stores/PaginationTypes';
 import type { Stream, MatchData } from 'logic/streams/types';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 type StreamSummaryResponse = {
   total: number;
@@ -71,7 +72,10 @@ export const fetchStreams = (): Promise<Array<Stream>> =>
   fetch('GET', qualifyUrl('/streams'))
     .then((result: StreamSummaryResponse) => result.streams)
     .catch((errorThrown): never => {
-      UserNotification.error(`Loading streams failed with status: ${errorThrown}`, 'Could not load streams');
+      UserNotification.error(
+        translate('Loading streams failed with status: {error}', { error: errorThrown }),
+        translate('Could not load streams'),
+      );
 
       throw errorThrown;
     });
@@ -108,7 +112,10 @@ export const searchStreamsPaginated = (
 
 export const updateStream = (streamId: string, data: Partial<Stream>): Promise<StubResponse<typeof Streams.update>> =>
   Streams.update(streamId, data).catch((errorThrown): never => {
-    UserNotification.error(`Updating Stream failed with status: ${errorThrown}`, 'Could not update Stream');
+    UserNotification.error(
+      translate('Updating Stream failed with status: {error}', { error: errorThrown }),
+      translate('Could not update Stream'),
+    );
 
     throw errorThrown;
   });
@@ -118,14 +125,20 @@ export const removeStream = (streamId: string): Promise<unknown> =>
 
 export const pauseStream = (streamId: string): Promise<unknown> =>
   Streams.pause(streamId).catch((errorThrown): never => {
-    UserNotification.error(`Pausing Stream failed with status: ${errorThrown}`, 'Could not pause Stream');
+    UserNotification.error(
+      translate('Pausing Stream failed with status: {error}', { error: errorThrown }),
+      translate('Could not pause Stream'),
+    );
 
     throw errorThrown;
   });
 
 export const resumeStream = (streamId: string): Promise<unknown> =>
   Streams.resume(streamId).catch((errorThrown): never => {
-    UserNotification.error(`Resuming Stream failed with status: ${errorThrown}`, 'Could not resume Stream');
+    UserNotification.error(
+      translate('Resuming Stream failed with status: {error}', { error: errorThrown }),
+      translate('Could not resume Stream'),
+    );
 
     throw errorThrown;
   });
@@ -133,7 +146,10 @@ export const resumeStream = (streamId: string): Promise<unknown> =>
 export const cloneStream = (streamId: string, data: CloneStreamRequest): Promise<unknown> =>
   Streams.cloneStream(streamId, data)
     .catch((errorThrown): never => {
-      UserNotification.error(`Cloning Stream failed with status: ${errorThrown}`, 'Could not clone Stream');
+      UserNotification.error(
+        translate('Cloning Stream failed with status: {error}', { error: errorThrown }),
+        translate('Could not clone Stream'),
+      );
 
       throw errorThrown;
     })
@@ -142,8 +158,8 @@ export const cloneStream = (streamId: string, data: CloneStreamRequest): Promise
 export const testMatch = (streamId: string, message: TestMatchMessage): Promise<MatchData> =>
   Streams.testMatch(streamId, message).catch((error: Error): never => {
     UserNotification.error(
-      `Testing stream rules of stream failed with status: ${error.message}`,
-      'Could not test stream rules of stream',
+      translate('Testing stream rules of stream failed with status: {error}', { error: error.message }),
+      translate('Could not test stream rules of stream'),
     );
 
     throw error;

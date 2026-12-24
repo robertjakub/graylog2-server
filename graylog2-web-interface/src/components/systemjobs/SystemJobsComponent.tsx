@@ -21,8 +21,10 @@ import { Col, Row } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
 import useSystemJobs from 'components/systemjobs/useSystemJobs';
+import useTranslation from 'i18n/useTranslation';
 
 const SystemJobsComponent = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const jobs = useSystemJobs();
   const jobList = useMemo(
@@ -37,10 +39,12 @@ const SystemJobsComponent = () => {
   return (
     <Row className="content">
       <Col md={12}>
-        <h2>System jobs</h2>
+        <h2>{t('System jobs')}</h2>
         <p className="description">
-          A system job is a long-running task a {productName} server node executes for maintenance reasons. Some jobs
-          provide progress information or can be stopped.
+          {t(
+            'A system job is a long-running task a {product} server node executes for maintenance reasons. Some jobs provide progress information or can be stopped.',
+            { product: productName },
+          )}
         </p>
 
         <SystemJobsList jobs={jobList} />

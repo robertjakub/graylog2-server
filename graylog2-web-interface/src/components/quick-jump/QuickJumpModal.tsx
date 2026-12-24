@@ -24,6 +24,7 @@ import type { QuickJumpItemProps } from 'components/quick-jump/hooks/useQuickJum
 import useQuickJumpKeyboardNavigation from 'components/quick-jump/hooks/useQuickJumpKeyboardNavigation';
 import Spinner from 'components/common/Spinner';
 import useDebouncedValue from 'hooks/useDebouncedValue';
+import { translate } from 'i18n/translate';
 
 import SearchResultEntry from './SearchResultEntry';
 
@@ -79,11 +80,11 @@ const Description = styled.div(
 const QuickJumpIntro = () => (
   <Explanation>
     <Description>
-      Please enter a search query to search for a page, stream, dashboard, input or other entities.{' '}
+      {translate('Please enter a search query to search for a page, stream, dashboard, input or other entities.')}{' '}
     </Description>
     <Description>
-      To give you a head start, you will find a list of your <strong>last opened</strong> and <strong>favorite</strong>{' '}
-      items below:
+      {translate('To give you a head start, you will find a list of your')} <strong>{translate('last opened')}</strong>{' '}
+      {translate('and')} <strong>{translate('favorite')}</strong> {translate('items below:')}
     </Description>
     <br />
   </Explanation>
@@ -91,7 +92,7 @@ const QuickJumpIntro = () => (
 
 const NoResultsFound = () => (
   <Explanation>
-    <Description>No search results found. Please try different search terms.</Description>
+    <Description>{translate('No search results found. Please try different search terms.')}</Description>
   </Explanation>
 );
 
@@ -130,7 +131,7 @@ const QuickJumpModal = ({ onToggle }: Props) => {
   return (
     <Modal onHide={onHide} show bsSize="large" scrollInContent rootProps={modalProps}>
       <Modal.Header>
-        <Modal.Title>Quick Jump</Modal.Title>
+        <Modal.Title>{translate('Quick Jump')}</Modal.Title>
       </Modal.Header>
 
       <Modal.Body>
@@ -141,7 +142,7 @@ const QuickJumpModal = ({ onToggle }: Props) => {
             id="quick-jump-search"
             type="text"
             onChange={handleSearch}
-            placeholder="Search for pages/dashboards/streams ..."
+            placeholder={translate('Search for pages/dashboards/streams ...')}
             {...searchInputProps}
           />
           <InputFeedback>{isLoading && <Spinner delay={0} text="" />}</InputFeedback>

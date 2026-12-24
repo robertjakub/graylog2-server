@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { LinkContainer } from 'components/common';
 import { NavItem, MenuItem } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 const DropdownOption = styled(MenuItem)(
   ({ theme }) => css`
@@ -43,7 +44,13 @@ type Props = {
 };
 
 const NavigationLink = ({ Badge = undefined, description, path, topLevel = false, ...rest }: Props) => {
-  const title = Badge && typeof description === 'string' ? <Badge text={description} /> : description;
+  const { t } = useTranslation();
+  // Navigation descriptions are stable English identifiers (also used for matching against
+  // plugin-provided items), so they are translated at render time. Unknown ids fall back
+  // to the id itself, i.e. English.
+  const translatedDescription: React.ReactNode = typeof description === 'string' ? t(description) : description;
+  const title =
+    Badge && typeof translatedDescription === 'string' ? <Badge text={translatedDescription} /> : translatedDescription;
 
   return (
     <LinkContainer key={path} to={path} relativeActive {...rest}>

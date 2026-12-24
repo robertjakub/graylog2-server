@@ -24,6 +24,8 @@ import useTableFetchContext from 'components/common/PaginatedEntityTable/useTabl
 import useUserLayoutPreferences from 'components/common/EntityDataTable/hooks/useUserLayoutPreferences';
 import Spinner from 'components/common/Spinner';
 import useLayoutVariant from 'components/common/PaginatedEntityTable/hooks/useLayoutVariant';
+import { translate } from 'i18n/translate';
+import useTranslation from 'i18n/useTranslation';
 
 const Container = styled.div(
   ({ theme }) => css`
@@ -40,8 +42,9 @@ type EventsMetricsProps = React.PropsWithChildren<{
   onExpandToggle: (expanded: boolean) => void;
 }>;
 const EventsMetrics = ({ children = undefined, expanded: initialExpanded, onExpandToggle }: EventsMetricsProps) => {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState<boolean>(initialExpanded);
-  const expandTitle = `${expanded ? 'Collapse' : 'Expand'} Metrics`;
+  const expandTitle = expanded ? t('Collapse Metrics') : t('Expand Metrics');
   const expandIcon = expanded ? 'unfold_less' : 'unfold_more';
   const onClick = useCallback(
     () =>
@@ -57,7 +60,7 @@ const EventsMetrics = ({ children = undefined, expanded: initialExpanded, onExpa
   return (
     <Container>
       <HeadlineContainer>
-        <h2>Metrics</h2>
+        <h2> {translate('Metrics')}</h2>
         <IconButton title={expandTitle} name={expandIcon} onClick={onClick} />
       </HeadlineContainer>
       {expanded ? children : null}

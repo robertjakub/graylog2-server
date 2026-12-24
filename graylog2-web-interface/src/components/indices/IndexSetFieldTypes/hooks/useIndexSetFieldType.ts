@@ -22,6 +22,7 @@ import type { SearchParams } from 'stores/PaginationTypes';
 import FiltersForQueryParams from 'components/common/EntityFilters/FiltersForQueryParams';
 import type { IndexSetFieldTypesQueryData } from 'components/indices/IndexSetFieldTypes/types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -74,8 +75,8 @@ const useIndexSetFieldTypes = (
     queryFn: () =>
       defaultOnError(
         fetchIndexSetFieldTypes(indexSetId, searchParams),
-        'Loading index field types failed with status',
-        'Could not load index field types',
+        translate('Loading index field types failed with status'),
+        translate('Could not load index field types'),
       ),
     placeholderData: keepPreviousData,
     enabled,

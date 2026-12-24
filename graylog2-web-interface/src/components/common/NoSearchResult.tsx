@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   children: React.ReactNode;
@@ -27,8 +28,10 @@ type Props = {
  * Component used to display a simple alert message for a search that returned no matching results.
  * Usage should include utilizing the `children` props to supply the user with a descriptive message.
  */
-const NoSearchResult = ({ children, className = undefined }: Props) => (
-  <Alert className={`${className ?? ''} no-bm`}>{children || 'No data available.'}</Alert>
-);
+const NoSearchResult = ({ children, className = undefined }: Props) => {
+  const { t } = useTranslation();
+
+  return <Alert className={`${className ?? ''} no-bm`}>{children || t('No data available.')}</Alert>;
+};
 
 export default NoSearchResult;

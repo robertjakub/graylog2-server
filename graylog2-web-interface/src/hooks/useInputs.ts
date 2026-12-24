@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import type { Input, ConfiguredInput } from 'components/messageloaders/Types';
 import InputsContext from 'contexts/InputsContext';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 const INPUTS_QUERY_KEY = ['inputs', 'list'] as const;
 
@@ -35,10 +36,13 @@ export const createInput = (input: ConfiguredInput): Promise<{ id: string }> => 
 
   promise.then(
     () => {
-      UserNotification.success(`Input '${input.title}' launched successfully`);
+      UserNotification.success(translate('Input ‘{title}’ launched successfully', { title: input.title }));
     },
     (error) => {
-      UserNotification.error(`Launching input '${input.title}' failed with status: ${error}`, 'Could not launch input');
+      UserNotification.error(
+        translate('Launching input ‘{title}’ failed with status: {error}', { title: input.title, error: error }),
+        translate('Could not launch input'),
+      );
     },
   );
 
@@ -50,10 +54,13 @@ export const updateInput = (id: string, input: ConfiguredInput): Promise<StubRes
 
   promise.then(
     () => {
-      UserNotification.success(`Input '${input.title}' updated successfully`);
+      UserNotification.success(translate('Input ‘{title}’ updated successfully', { title: input.title }));
     },
     (error) => {
-      UserNotification.error(`Updating input '${input.title}' failed with status: ${error}`, 'Could not update input');
+      UserNotification.error(
+        translate('Updating input ‘{title}’ failed with status: {error}', { title: input.title, error: error }),
+        translate('Could not update input'),
+      );
     },
   );
 
@@ -65,10 +72,13 @@ export const deleteInput = (input: Input): Promise<void> => {
 
   promise.then(
     () => {
-      UserNotification.success(`Input '${input.title}' deleted successfully`);
+      UserNotification.success(translate('Input ‘{title}’ deleted successfully', { title: input.title }));
     },
     (error) => {
-      UserNotification.error(`Deleting input '${input.title}' failed with status: ${error}`, 'Could not delete input');
+      UserNotification.error(
+        translate('Deleting input ‘{title}’ failed with status: {error}', { title: input.title, error: error }),
+        translate('Could not delete input'),
+      );
     },
   );
 
@@ -90,7 +100,10 @@ const useInputsList = () =>
     queryKey: INPUTS_QUERY_KEY,
     queryFn: () =>
       fetchInputs().catch((error) => {
-        UserNotification.error(`Fetching Inputs failed with status: ${error}`, 'Could not retrieve Inputs');
+        UserNotification.error(
+          translate('Fetching Inputs failed with status: {error}', { error: error }),
+          translate('Could not retrieve Inputs'),
+        );
 
         throw error;
       }),

@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import IconButton from 'components/common/IconButton';
+import { translate } from 'i18n/translate';
 
 const Header = styled.div(
   ({ theme }) => css`
@@ -62,17 +63,17 @@ const SidebarPanelHeader = ({
   titleId = undefined,
   leading = undefined,
   children = undefined,
-  collapseTitle = 'Collapse sidebar',
+  collapseTitle,
   onCollapse = undefined,
-  closeTitle = 'Close sidebar',
+  closeTitle,
   onClose = undefined,
 }: Props) => (
   <Header>
     {leading}
     <Title id={titleId}>{title}</Title>
     {children}
-    {onCollapse && <IconButton name="right_panel_close" title={collapseTitle} onClick={onCollapse} />}
-    {onClose && <IconButton name="close" title={closeTitle} onClick={onClose} />}
+    {onCollapse && <IconButton name="right_panel_close" title={collapseTitle ?? translate('Collapse sidebar')} onClick={onCollapse} />}
+    {onClose && <IconButton name="close" title={closeTitle ?? translate('Close sidebar')} onClick={onClose} />}
   </Header>
 );
 

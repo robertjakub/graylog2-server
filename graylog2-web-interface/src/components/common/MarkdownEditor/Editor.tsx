@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import { IconButton } from 'components/common';
 import zIndices from 'theme/z-indices';
+import useTranslation from 'i18n/useTranslation';
 
 import MDBaseEditor from './BaseEditor';
 import Preview from './Preview';
@@ -73,6 +74,7 @@ type Props = {
 };
 
 function Editor({ id = undefined, value, height, readOnly = false, onChange, onFullMode = () => {} }: Props) {
+  const { t } = useTranslation();
   const [localValue, setLocalValue] = useState<string>(value);
   const [showPreview, setShowPreview] = useState<boolean>(false);
   const [fullView, setFullView] = useState<boolean>(false);
@@ -117,10 +119,10 @@ function Editor({ id = undefined, value, height, readOnly = false, onChange, onF
         <ExpandIconButton
           data-testid="expand-icon"
           name="expand_content"
-          title="Expand Preview"
+          title={t('Expand Preview')}
           onClick={() => handleOnFullMode(true)}
           size="sm"
-          aria-label="Expand preview"
+          aria-label={t('Expand preview')}
         />
       </div>
       {fullView && (

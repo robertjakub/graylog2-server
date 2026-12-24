@@ -20,6 +20,7 @@ import { SystemIndexSets } from '@graylog/server-api';
 
 import type { IndexSetStats } from 'stores/indices/IndexSetsStore';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchIndexSetStats = (indexSetId: string): Promise<IndexSetStats> =>
   SystemIndexSets.indexSetStatistics(indexSetId);
@@ -31,8 +32,8 @@ const useIndexSetStats = (indexSetId: string) => {
     queryFn: () =>
       defaultOnError(
         fetchIndexSetStats(indexSetId),
-        'Loading index set stats failed with status',
-        'Could not load index set stats.',
+        translate('Loading index set stats failed with status'),
+        translate('Could not load index set stats.'),
       ),
 
     notifyOnChangeProps: ['data', 'error'],

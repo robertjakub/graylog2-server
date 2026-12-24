@@ -21,6 +21,7 @@ import { ClusterInputState } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { INPUT_STATES_QUERY_KEY } from 'hooks/useInputsStates';
+import { translate } from 'i18n/translate';
 
 type PROPS = {
   inputId: string;
@@ -37,12 +38,12 @@ const useInputStateMutations = (input: InputSummary) => {
     mutationFn: startInput,
     onError: (error) => {
       UserNotification.error(
-        `Error starting input '${input.title}': ${error}`,
-        `Input '${input.title}' could not be started`,
+        translate('Error starting input ‘{title}’: {error}', { title: input.title, error: error }),
+        translate('Input ‘{title}’ could not be started', { title: input.title }),
       );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully started.', 'Success!');
+      UserNotification.success(translate('Input has been successfully started.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: INPUT_STATES_QUERY_KEY });
     },
   });
@@ -50,12 +51,12 @@ const useInputStateMutations = (input: InputSummary) => {
     mutationFn: stopInput,
     onError: (error) => {
       UserNotification.error(
-        `Error stopping input '${input.title}': ${error}`,
-        `Input '${input.title}' could not be stopped`,
+        translate('Error stopping input ‘{title}’: {error}', { title: input.title, error: error }),
+        translate('Input ‘{title}’ could not be stopped', { title: input.title }),
       );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully stopped.', 'Success!');
+      UserNotification.success(translate('Input has been successfully stopped.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: INPUT_STATES_QUERY_KEY });
     },
   });
@@ -63,12 +64,12 @@ const useInputStateMutations = (input: InputSummary) => {
     mutationFn: setupInput,
     onError: (error) => {
       UserNotification.error(
-        `Error entering setup mode '${input.title}': ${error}`,
-        `Input '${input.title}' could not set to setup mode`,
+        translate('Error entering setup mode ‘{title}’: {error}', { title: input.title, error: error }),
+        translate('Input ‘{title}’ could not set to setup mode', { title: input.title }),
       );
     },
     onSuccess: () => {
-      UserNotification.success('Input has been successfully deleted.', 'Success!');
+      UserNotification.success(translate('Input has been successfully deleted.'), translate('Success!'));
       queryClient.invalidateQueries({ queryKey: INPUT_STATES_QUERY_KEY });
     },
   });

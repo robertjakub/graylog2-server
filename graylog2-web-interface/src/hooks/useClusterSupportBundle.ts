@@ -24,6 +24,7 @@ import UserNotification from 'util/UserNotification';
 import { qualifyUrl } from 'util/URLUtils';
 import ApiRoutes from 'routing/ApiRoutes';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type BundleFile = {
   size: number;
@@ -42,8 +43,8 @@ const createSupportBundle = async (
     await refetchList();
   } catch (errorThrown) {
     UserNotification.error(
-      `Creating the Support Bundle failed with status: ${errorThrown}`,
-      'Could not create the Support Bundle.',
+      translate('Creating the Support Bundle failed with status: {error}', { error: errorThrown }),
+      translate('Could not create the Support Bundle.'),
     );
   } finally {
     setLoading(false);
@@ -56,8 +57,8 @@ const deleteSupportBundle = async (filename: string, refetchList: () => Promise<
     await refetchList();
   } catch (errorThrown) {
     UserNotification.error(
-      `Deleting the Support Bundle failed with status: ${errorThrown}`,
-      'Could not delete the Support Bundle.',
+      translate('Deleting the Support Bundle failed with status: {error}', { error: errorThrown }),
+      translate('Could not delete the Support Bundle.'),
     );
   }
 };
@@ -67,8 +68,8 @@ const downloadSupportBundle = async (filename: string) => {
     window.open(qualifyUrl(ApiRoutes.ClusterSupportBundleController.download(filename).url), '_self');
   } catch (errorThrown) {
     UserNotification.error(
-      `Downloading the Support Bundle failed with status: ${errorThrown}`,
-      'Could not download the Support Bundle.',
+      translate('Downloading the Support Bundle failed with status: {error}', { error: errorThrown }),
+      translate('Could not download the Support Bundle.'),
     );
   }
 };
@@ -81,8 +82,8 @@ const useClusterSupportBundle = () => {
     queryFn: () =>
       defaultOnError(
         fetchSupportBundleList(),
-        'Loading Support Bundle list failed with status',
-        'Could not load Support Bundle list.',
+        translate('Loading Support Bundle list failed with status'),
+        translate('Could not load Support Bundle list.'),
       ),
 
     placeholderData: keepPreviousData,

@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import { IconButton } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const Title = styled.div(
   ({ theme }) => css`
@@ -46,7 +47,7 @@ type Props = React.PropsWithChildren<{ onBackClick?: (() => void) | false }>;
 
 const PopoverTitle = ({ children = null, onBackClick = false }: Props) => (
   <Title>
-    {onBackClick && <StyledIconButton size="xs" name="arrow_back" title="Back" onClick={onBackClick} />}
+    {onBackClick && <StyledIconButton size="xs" name="arrow_back" title={translate('Back')} onClick={onBackClick} />}
     <StyledLabel>{children}</StyledLabel>
   </Title>
 );

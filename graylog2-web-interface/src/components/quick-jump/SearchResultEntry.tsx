@@ -25,6 +25,7 @@ import { ListGroupItem } from 'components/bootstrap';
 import type { SearchResultItem } from 'components/quick-jump/Types';
 import type { QuickJumpItemProps } from 'components/quick-jump/hooks/useQuickJumpKeyboardNavigation';
 import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledListGroupItem = styled(ListGroupItem)<{ $active?: boolean }>(({ theme, $active }) => {
   const highlightColor = theme.utils.opacify(theme.utils.colorLevel(theme.colors.global.contentBackground, 10), 0.5);
@@ -132,6 +133,7 @@ type Props = {
 };
 
 const SearchResultEntry = ({ item, itemProps, isActive, lastOpened, favorite }: Props) => {
+  const { t } = useTranslation();
   const typeColor = useTypeColor(item.type);
 
   return (
@@ -140,7 +142,7 @@ const SearchResultEntry = ({ item, itemProps, isActive, lastOpened, favorite }: 
       <FullWidthCol>
         <HeaderRow>
           <EntityType>{StringUtils.toTitleCase(item.type, '_')}</EntityType>
-          {lastOpened ? <RecentBadge>Recent</RecentBadge> : null}
+          {lastOpened ? <RecentBadge>{t('Recent')}</RecentBadge> : null}
         </HeaderRow>
 
         <div>

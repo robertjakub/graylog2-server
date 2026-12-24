@@ -32,6 +32,7 @@ import {
 import { timeRangeTitle } from 'components/common/EntityFilters/helpers/timeRange';
 import { defaultOnError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 type CollectionsByAttributeId = {
   [attributeId: string]: string | undefined;
@@ -220,7 +221,11 @@ const useFiltersWithTitle = (
     queryKey: ['entity_titles', payload],
 
     queryFn: () =>
-      defaultOnError(fetchFilterTitles(payload), 'Loading filter titles failed with status', 'Could not load streams'),
+      defaultOnError(
+        fetchFilterTitles(payload),
+        translate('Loading filter titles failed with status'),
+        translate('Could not load streams'),
+      ),
 
     placeholderData: keepPreviousData,
     enabled: enabled && !!payload.entities.length,

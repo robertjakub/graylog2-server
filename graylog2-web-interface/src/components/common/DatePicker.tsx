@@ -21,6 +21,8 @@ import styled, { css } from 'styled-components';
 import 'react-day-picker/style.css';
 
 import { isValidDate, toDateObject, adjustFormat } from 'util/DateTime';
+import { getDateFnsLocale } from 'i18n/dateFnsLocale';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledDayPicker = styled(DayPicker)(
   ({ theme }) => css`
@@ -69,6 +71,7 @@ const DatePicker = ({
   showOutsideDays = false,
   timeZone = 'UTC',
 }: Props) => {
+  const { intl } = useTranslation();
   const selectedDate = useSelectedDate(date);
 
   const modifiers = useMemo(
@@ -94,6 +97,7 @@ const DatePicker = ({
       modifiers={modifiers}
       timeZone={timeZone}
       showOutsideDays={showOutsideDays}
+      locale={getDateFnsLocale(intl.locale)}
     />
   );
 };

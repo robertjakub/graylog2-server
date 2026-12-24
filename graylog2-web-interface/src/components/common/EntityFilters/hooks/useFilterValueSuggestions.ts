@@ -19,6 +19,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { EntitySuggestions } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const DEFAULT_DATA = {
   pagination: {
@@ -100,8 +101,8 @@ const useFilterValueSuggestions = (
           identifierType,
           collectionProperty,
         ),
-        'Loading suggestions for filter failed with status',
-        'Could not load filter suggestions',
+        translate('Loading suggestions for filter failed with status'),
+        translate('Could not load filter suggestions'),
       ),
 
     retry: 0,

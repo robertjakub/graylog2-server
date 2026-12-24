@@ -29,7 +29,7 @@ import type {
 } from 'components/common/EntityDataTable/types';
 import type { ColumnSchema } from 'components/common/EntityDataTable';
 import { CELL_PADDING_HEADER } from 'components/common/EntityDataTable/Constants';
-import { DRAG_HANDLE_DEFAULT_TITLE } from 'components/common/SortableList/DragHandle';
+import useTranslation from 'i18n/useTranslation';
 import DndStylesContext from 'components/common/EntityDataTable/contexts/DndStylesContext';
 import useHeaderSectionObserver from 'components/common/EntityDataTable/hooks/useHeaderSectionObserver';
 import HeaderActionsDropdown from 'components/common/EntityDataTable/HeaderActionsDropdown';
@@ -155,6 +155,7 @@ const AttributeHeader = <Entity extends EntityBase>({
   appSection: string;
 }) => {
   const activeSliceCol = useContext(ActiveSliceColContext);
+  const { t } = useTranslation();
   const colId = ctx.header.column.id;
   const columnMeta = ctx.column.columnDef.meta as ColumnMetaContext<Entity>;
   const isDraggable = Boolean(columnMeta?.enableColumnOrdering);
@@ -174,8 +175,8 @@ const AttributeHeader = <Entity extends EntityBase>({
   const isRightAligned = textAlign === 'right';
   const dragTitle =
     typeof columnLabel === 'string'
-      ? `${DRAG_HANDLE_DEFAULT_TITLE} ${columnLabel.toLocaleLowerCase()}`
-      : DRAG_HANDLE_DEFAULT_TITLE;
+      ? t('Drag or press space to reorder {item}', { item: columnLabel.toLocaleLowerCase() })
+      : t('Drag or press space to reorder');
   const hasHeaderActions = Boolean(canSort || canSlice || canHideColumn);
 
   const onHeaderKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -189,7 +190,12 @@ const AttributeHeader = <Entity extends EntityBase>({
   };
 
   const sliceIndicator = isSliceActive && (
-    <ActiveSliceIcon name="surgical" title={`Slicing by ${columnLabel}`} size="xs" $isRightAligned={isRightAligned} />
+    <ActiveSliceIcon
+      name="surgical"
+      title={t('Slicing by {column}', { column: columnLabel })}
+      size="xs"
+      $isRightAligned={isRightAligned}
+    />
   );
   const sortIndicator = sortDirection && <SortIcon<Entity> column={ctx.header.column} />;
 
@@ -215,7 +221,7 @@ const AttributeHeader = <Entity extends EntityBase>({
     <LeftCol ref={leftRef}>
       <HeaderActionsDropdown
         textAlign={textAlign}
-        label={columnLabel}
+        label={t(columnLabel)}
         activeSort={sortDirection}
         isSliceActive={isSliceActive}
         onChangeSlicing={canSlice ? onChangeSlicing : undefined}
@@ -226,7 +232,7 @@ const AttributeHeader = <Entity extends EntityBase>({
         opened={opened}
         onOpenChange={onOpenChange}
         anchorPosition={anchorPosition}>
-        {columnMeta?.columnRenderer?.renderHeader?.(columnLabel) ?? columnLabel}
+        {columnMeta?.columnRenderer?.renderHeader?.(t(columnLabel)) ?? t(columnLabel)}
       </HeaderActionsDropdown>
     </LeftCol>
   );

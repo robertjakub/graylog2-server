@@ -19,6 +19,7 @@ import React from 'react';
 
 import { getValueFromInput } from 'util/FormsUtils';
 import { Input } from 'components/bootstrap';
+import { fieldDescription } from 'components/configurationforms/FieldHelpers';
 import type { BooleanField as BooleanFieldType } from 'components/configurationforms/types';
 
 type Props = {
@@ -44,7 +45,7 @@ const BooleanField = ({ autoFocus = false, field, onChange, title, typeName, val
       type="checkbox"
       label={field.human_name}
       checked={value}
-      help={field.description}
+      help={fieldDescription(field)}
       onChange={handleChange}
       autoFocus={autoFocus}
     />

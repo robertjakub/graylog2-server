@@ -22,6 +22,7 @@ import { NavItem } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import { itemStateIndicatorContainerSelector } from 'components/common/NavItemStateIndicator';
 import { useGlobalThroughput } from 'hooks/useMetrics';
+import { translate } from 'i18n/translate';
 
 const ThroughputNavItem = styled(NavItem)`
   ${itemStateIndicatorContainerSelector} {
@@ -83,12 +84,16 @@ const GlobalThroughput = (props) => {
     const outputNumeral = NumberUtils.formatNumber(outputVal);
 
     output = (
-      <ContentWrap aria-label={`Throughput: In ${inputNumeral} / Out ${outputNumeral} msg/s`}>
+      <ContentWrap
+        aria-label={translate('Throughput: In {input} / Out {output} messages per second', {
+          input: inputNumeral,
+          output: outputNumeral,
+        })}>
         <ThroughputData $dataIn>
-          <span>{inputNumeral}</span> <i>in</i>
+          <span>{inputNumeral}</span> <i>{translate('in')}</i>
         </ThroughputData>
         <ThroughputData>
-          <span>{outputNumeral}</span> <i>out</i>
+          <span>{outputNumeral}</span> <i>{translate('out')}</i>
         </ThroughputData>
       </ContentWrap>
     );

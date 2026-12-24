@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import type { ColorVariant } from 'theme/sawmill';
 import { Alert, Button, Col, Row } from 'components/bootstrap';
 import Icon from 'components/common/Icon';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledRow = styled(Row)`
   margin-bottom: 0 !important;
@@ -47,6 +48,7 @@ const ErrorAlert = ({
   marginTopBottom = 15,
   runtimeError = false,
 }: Props) => {
+  const { t } = useTranslation();
   const finalBsStyle = runtimeError ? 'danger' : bsStyle;
 
   if (!children) {
@@ -58,7 +60,7 @@ const ErrorAlert = ({
       <Alert bsStyle={finalBsStyle}>
         <StyledRow>
           <Col md={11}>
-            {runtimeError && <h4>Runtime Error</h4>}
+            {runtimeError && <h4>{t('Runtime Error')}</h4>}
             {children}
           </Col>
           <Col md={1}>

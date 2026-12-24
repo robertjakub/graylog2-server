@@ -22,6 +22,7 @@ import { Col, Row, Table, Button } from 'components/bootstrap';
 import type { BundleFile } from 'hooks/useClusterSupportBundle';
 import useClusterSupportBundle from 'hooks/useClusterSupportBundle';
 import ClusterSupportBundleInfo from 'components/loggers/ClusterSupportBundleInfo';
+import useTranslation from 'i18n/useTranslation';
 
 const Header = styled.div`
   display: flex;
@@ -53,6 +54,7 @@ const LoadingSpinner = styled(Spinner)(
 );
 
 const ClusterSupportBundleOverview = () => {
+  const { t } = useTranslation();
   const { list, isCreating, onCreate, onDelete, onDownload } = useClusterSupportBundle();
   const [bundleNameToDelete, setBundleNameToDelete] = useState<string | null>(null);
 
@@ -62,10 +64,10 @@ const ClusterSupportBundleOverview = () => {
       <AlignRightCell>{bundle.size}</AlignRightCell>
       <AlignRightCell>
         <DownloadButton bsSize="xsmall" bsStyle="info" onClick={() => onDownload(bundle.file_name)}>
-          Download
+          {t('Download')}
         </DownloadButton>
         <Button bsSize="xsmall" bsStyle="danger" onClick={() => setBundleNameToDelete(bundle.file_name)}>
-          Delete
+          {t('Delete')}
         </Button>
       </AlignRightCell>
     </tr>
@@ -76,9 +78,9 @@ const ClusterSupportBundleOverview = () => {
       <Row className="content">
         <Col xs={12}>
           <Header>
-            <h2>Cluster Support Bundle</h2>
+            <h2>{t('Cluster Support Bundle')}</h2>
             <Button bsStyle="primary" onClick={onCreate} disabled={isCreating}>
-              Create Support Bundle
+              {t('Create Support Bundle')}
               {isCreating && <LoadingSpinner text="" delay={0} />}
             </Button>
           </Header>
@@ -90,28 +92,26 @@ const ClusterSupportBundleOverview = () => {
               </colgroup>
               <thead>
                 <tr>
-                  <th>Filename</th>
-                  <AlignRightHeadCell>Size</AlignRightHeadCell>
+                  <th>{t('Filename')}</th>
+                  <AlignRightHeadCell>{t('Size')}</AlignRightHeadCell>
                 </tr>
               </thead>
               <tbody>{list.map(renderRow)}</tbody>
             </Table>
           ) : (
-            <NoSearchResult>No Support Bundles have been found.</NoSearchResult>
+            <NoSearchResult>{t('No Support Bundles have been found.')}</NoSearchResult>
           )}
         </Col>
       </Row>
       <ConfirmDialog
-        title="Delete Support Bundle"
+        title={t('Delete Support Bundle')}
         show={Boolean(bundleNameToDelete)}
         onConfirm={() => {
           onDelete(bundleNameToDelete);
           setBundleNameToDelete(null);
         }}
         onCancel={() => setBundleNameToDelete(null)}>
-        <>
-          Are you sure you want to delete <strong>{bundleNameToDelete}</strong>?
-        </>
+        <>{t('Are you sure you want to delete {name}?', { name: bundleNameToDelete })}</>
       </ConfirmDialog>
     </div>
   );

@@ -22,6 +22,7 @@ import UserNotification from 'util/UserNotification';
 import useCurrentUser from 'hooks/useCurrentUser';
 import { CONTENT_STREAM_CONTENT_KEY } from 'components/content-stream/hook/useContentStream';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const CONTENT_STREAM_SETTINGS_KEY = ['content-stream', 'settings'];
 export const CONTENT_STREAM_TAGS_KEY = ['content-stream', 'tags'];
@@ -74,8 +75,8 @@ const useContentStreamSettings = (): {
     queryFn: () =>
       defaultOnError(
         getContentStreamUserSettings(currentUser.username),
-        'Loading content stream config failed with status',
-        'Could not load content stream.',
+        translate('Loading content stream config failed with status'),
+        translate('Could not load content stream.'),
       ),
   });
   const {
@@ -89,8 +90,8 @@ const useContentStreamSettings = (): {
     queryFn: () =>
       defaultOnError(
         getContentStreamTags(),
-        'Loading content stream tag failed with status',
-        'Could not load content stream tags.',
+        translate('Loading content stream tag failed with status'),
+        translate('Could not load content stream tags.'),
       ),
   });
   const { mutateAsync: onSaveContentStreamSetting } = useMutation({
@@ -105,8 +106,8 @@ const useContentStreamSettings = (): {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Enabling content stream failed with status: ${errorThrown}`,
-        'Could not cancel instant archiving jobs',
+        translate('Enabling content stream failed with status: {error}', { error: errorThrown }),
+        translate('Could not cancel instant archiving jobs'),
       );
     },
   });

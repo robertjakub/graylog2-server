@@ -34,6 +34,7 @@ import {
 import type { ContentPackInstallation } from 'components/content-packs/Types';
 import type ContentPackRevisions from 'logic/content-packs/ContentPackRevisions';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   pack: ContentPackInstallation;
@@ -50,6 +51,7 @@ const ContentPackVersionItem = ({
   onDeletePack = () => {},
   onInstall: onInstallProp = () => {},
 }: Props) => {
+  const { t } = useTranslation();
   const [showInstallModal, setShowInstallModal] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [selectedVersion, setSelectedVersion] = useState(contentPackRevisions.latestRevision);
@@ -89,11 +91,11 @@ const ContentPackVersionItem = ({
           <Button bsStyle="primary" bsSize="small" onClick={() => handleDownload()}>
             Download
           </Button>
-          <DropdownButton id={`action-${pack.rev}`} title="Actions" bsSize="small">
-            <MenuItem onClick={() => handleInstall()}>Install</MenuItem>
+          <DropdownButton id={`action-${pack.rev}`} title={t('Actions')} bsSize="small">
+            <MenuItem onClick={() => handleInstall()}>{t('Install')}</MenuItem>
             <LinkContainer
               to={Routes.SYSTEM.CONTENTPACKS.edit(encodeURIComponent(pack.id), encodeURIComponent(pack.rev))}>
-              <MenuItem>Create New From Revision</MenuItem>
+              <MenuItem>{t('Create New From Revision')}</MenuItem>
             </LinkContainer>
             <MenuItem divider />
             <DeleteMenuItem
@@ -107,13 +109,13 @@ const ContentPackVersionItem = ({
       {showInstallModal && (
         <BootstrapModalWrapper showModal={showInstallModal} onHide={onCloseInstallModal} bsSize="large">
           <Modal.Header>
-            <Modal.Title>Install Content Pack</Modal.Title>
+            <Modal.Title>{t('Install Content Pack')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <ContentPackInstall ref={installRef} contentPack={pack} onInstall={onInstallProp} />
           </Modal.Body>
           <Modal.Footer>
-            <ModalSubmit submitButtonText="Install" onSubmit={onInstall} onCancel={onCloseInstallModal} />
+            <ModalSubmit submitButtonText={t('Install')} onSubmit={onInstall} onCancel={onCloseInstallModal} />
           </Modal.Footer>
         </BootstrapModalWrapper>
       )}

@@ -26,6 +26,7 @@ import ContentPackInstall from 'components/content-packs/ContentPackInstall';
 import ContentPackDownloadControl from 'components/content-packs/ContentPackDownloadControl';
 import Routes from 'routing/Routes';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ContentPackInstallation, ContentPackMetadata } from '../Types';
 
@@ -37,6 +38,7 @@ type Props = {
 };
 
 const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstall: onInstallProp }: Props) => {
+  const { t } = useTranslation();
   const [showInstallModal, setShowInstallModal] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const installRef = useRef(null);
@@ -74,7 +76,7 @@ const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstal
           <h3>
             <Link to={Routes.SYSTEM.CONTENTPACKS.show(pack.id)}>{pack.name}</Link>{' '}
             <small>
-              Latest Version: {pack.rev} <ContentPackStatus contentPackId={pack.id} states={states} />
+              {t('Latest Version:')} {pack.rev} <ContentPackStatus contentPackId={pack.id} states={states} />
             </small>
           </h3>
         </Col>
@@ -84,17 +86,17 @@ const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstal
             <Button bsSize="small" onClick={handleInstall}>
               Install
             </Button>
-            <DropdownButton id={`more-actions-${pack.id}`} title="More Actions" bsSize="small" pullRight>
+            <DropdownButton id={`more-actions-${pack.id}`} title={t('More Actions')} bsSize="small" pullRight>
               <LinkContainer to={Routes.SYSTEM.CONTENTPACKS.show(pack.id)}>
-                <MenuItem>Show</MenuItem>
+                <MenuItem>{t('Show')}</MenuItem>
               </LinkContainer>
               <LinkContainer
                 to={Routes.SYSTEM.CONTENTPACKS.edit(encodeURIComponent(pack.id), encodeURIComponent(pack.rev))}>
-                <MenuItem>Create New Version</MenuItem>
+                <MenuItem>{t('Create New Version')}</MenuItem>
               </LinkContainer>
-              <MenuItem onSelect={handleDownload}>Download</MenuItem>
+              <MenuItem onSelect={handleDownload}>{t('Download')}</MenuItem>
               <MenuItem divider />
-              <DeleteMenuItem onSelect={handleDeleteAllVersions}>Delete All Versions</DeleteMenuItem>
+              <DeleteMenuItem onSelect={handleDeleteAllVersions}>{t('Delete All Versions')}</DeleteMenuItem>
             </DropdownButton>
           </ButtonToolbar>
         </Col>
@@ -105,13 +107,13 @@ const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstal
       {showInstallModal && (
         <Modal show={showInstallModal} onHide={onCloseInstallModal} bsSize="large">
           <Modal.Header>
-            <Modal.Title>Install Content Pack</Modal.Title>
+            <Modal.Title>{t('Install Content Pack')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <ContentPackInstall ref={installRef} contentPack={pack} onInstall={onInstallProp} />
           </Modal.Body>
           <Modal.Footer>
-            <ModalSubmit submitButtonText="Install" onSubmit={onInstall} onCancel={onCloseInstallModal} />
+            <ModalSubmit submitButtonText={t('Install')} onSubmit={onInstall} onCancel={onCloseInstallModal} />
           </Modal.Footer>
         </Modal>
       )}

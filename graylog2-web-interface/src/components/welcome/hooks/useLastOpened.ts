@@ -23,6 +23,7 @@ import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import { DEFAULT_PAGINATION } from 'components/welcome/Constants';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const urlPrefix = '/startpage';
 
@@ -41,8 +42,8 @@ const useLastOpened = (pagination: RequestQuery): { data: PaginatedLastOpened; i
     queryFn: () =>
       defaultOnError(
         fetchLastOpen(pagination),
-        'Loading last opened items failed with status',
-        'Could not load last opened items',
+        translate('Loading last opened items failed with status'),
+        translate('Could not load last opened items'),
       ),
 
     retry: 0,

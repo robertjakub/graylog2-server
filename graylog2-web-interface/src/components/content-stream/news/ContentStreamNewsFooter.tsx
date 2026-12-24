@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 
 import ContentStreamNewsContentActions from 'components/content-stream/news/ContentStreamNewsContentActions';
 import { ExternalLink } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const StyledDiv = styled.div(
   ({ theme }: { theme: DefaultTheme }) => css`
@@ -44,7 +45,7 @@ const StyledReadMoreDiv = styled.div`
 const ContentStreamNewsFooter = () => (
   <StyledDiv>
     <StyledReadMoreDiv>
-      <ExternalLink href="https://www.graylog.org/blog/">Read more</ExternalLink>
+      <ExternalLink href="https://www.graylog.org/blog/">{translate('Read more')}</ExternalLink>
     </StyledReadMoreDiv>
     <StyledActionDiv>
       <ContentStreamNewsContentActions />

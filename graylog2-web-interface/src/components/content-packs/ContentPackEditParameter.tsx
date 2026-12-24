@@ -20,6 +20,7 @@ import { Input } from 'components/bootstrap';
 import Select from 'components/common/Select';
 import * as FormsUtils from 'util/FormsUtils';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 import ContentPackUtils from './ContentPackUtils';
 
@@ -223,7 +224,7 @@ class ContentPackEditParameter extends React.Component<
               value={this.state.newParameter.title}
               onChange={this._bindValue}
               bsStyle={this.state.titleError ? 'error' : null}
-              label="Title"
+              label={translate('Title')}
               help={this.state.titleError ? this.state.titleError : 'Give a descriptive title for this content pack.'}
               required
             />
@@ -235,7 +236,7 @@ class ContentPackEditParameter extends React.Component<
               bsStyle={this.state.nameError ? 'error' : null}
               value={this.state.newParameter.name}
               onChange={this._bindValue}
-              label="Name"
+              label={translate('Name')}
               help={
                 this.state.nameError
                   ? this.state.nameError
@@ -251,7 +252,7 @@ class ContentPackEditParameter extends React.Component<
               maxLength={250}
               value={this.state.newParameter.description}
               onChange={this._bindValue}
-              label="Description"
+              label={translate('Description')}
               help={
                 this.state.descrError
                   ? this.state.descrError
@@ -259,7 +260,7 @@ class ContentPackEditParameter extends React.Component<
               }
               required
             />
-            <Input id="type" label="Value Type" help="Give the type of the parameter.">
+            <Input id="type" label={translate('Value Type')} help={translate('Give the type of the parameter.')}>
               <Select
                 inputId="type"
                 name="type"
@@ -279,7 +280,7 @@ class ContentPackEditParameter extends React.Component<
               bsStyle={this.state.defaultValueError ? 'error' : null}
               value={this.state.newParameter.default_value}
               onChange={this._bindValue}
-              label="Default value"
+              label={translate('Default value')}
               help={
                 this.state.defaultValueError
                   ? this.state.defaultValueError

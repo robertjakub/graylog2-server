@@ -24,8 +24,10 @@ import type { FeedItem } from 'components/content-stream/hook/useContentStream';
 import useContentStream from 'components/content-stream/hook/useContentStream';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 const ContentStreamReleasesSection = () => {
+  const { t } = useTranslation();
   const path = 'release-info';
   const { feedList, isLoadingFeed, error } = useContentStream(path);
   const sendTelemetry = useSendTelemetry('content-stream');
@@ -48,8 +50,8 @@ const ContentStreamReleasesSection = () => {
     return (
       <Alert bsStyle="info">
         <p>
-          Unable to load RSS feed at the moment ! You can read more on{' '}
-          <ExternalLink href="https://www.graylog.org/post/tag/release-info">Graylog.org</ExternalLink>.
+          {t('Unable to load RSS feed at the moment ! You can read more on')}{' '}
+          <ExternalLink href="https://www.graylog.org/post/tag/release-info">{t('Graylog.org')}</ExternalLink>.
         </p>
       </Alert>
     );

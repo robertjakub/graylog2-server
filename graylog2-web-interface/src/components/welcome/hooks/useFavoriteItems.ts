@@ -23,6 +23,7 @@ import PaginationURL from 'util/PaginationURL';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const FAVORITE_ITEMS_QUERY_KEY = 'favorite_items_query_key';
 
@@ -39,8 +40,8 @@ const useFavoriteItems = (pagination: RequestQuery): { data: PaginatedFavoriteIt
     queryFn: () =>
       defaultOnError(
         fetchFavoriteItems(pagination),
-        'Loading favorite items failed with status',
-        'Could not load favorite items',
+        translate('Loading favorite items failed with status'),
+        translate('Could not load favorite items'),
       ),
 
     retry: 0,

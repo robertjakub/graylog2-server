@@ -19,6 +19,7 @@ import React from 'react';
 import { Button, Modal, ButtonToolbar } from 'components/bootstrap';
 import { SearchForm, DataTable, Icon } from 'components/common';
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
+import { translate } from 'i18n/translate';
 
 import ContentPackApplyParameter from './ContentPackApplyParameter';
 import ContentPackEntityConfig from './ContentPackEntityConfig';
@@ -32,14 +33,18 @@ const EntityIcon = ({ entity }: EntityIconProps) => {
   if (!entity.fromServer) {
     return (
       <span>
-        <Icon title="Content Pack" name="inventory_2" className={ContentPackEntitiesListStyle.contentPackEntity} />
+        <Icon
+          title={translate('Content Pack')}
+          name="inventory_2"
+          className={ContentPackEntitiesListStyle.contentPackEntity}
+        />
       </span>
     );
   }
 
   return (
     <span>
-      <Icon title="Server" name="dns" />
+      <Icon title={translate('Server')} name="dns" />
     </span>
   );
 };
@@ -130,7 +135,7 @@ class ContentPackEntitiesList extends React.Component<
         onHide={closeModal}
         bsSize="large">
         <Modal.Header>
-          <Modal.Title>Edit</Modal.Title>
+          <Modal.Title>{translate('Edit')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>{applyParamComponent}</Modal.Body>
         <Modal.Footer>
@@ -161,7 +166,7 @@ class ContentPackEntitiesList extends React.Component<
         onHide={closeShowModal}
         bsSize="large">
         <Modal.Header>
-          <Modal.Title>Entity Config</Modal.Title>
+          <Modal.Title>{translate('Entity Config')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>{entityComponent}</Modal.Body>
         <Modal.Footer>
@@ -222,7 +227,7 @@ class ContentPackEntitiesList extends React.Component<
 
     return (
       <div>
-        <h2>Entity list</h2>
+        <h2>{translate('Entity list')}</h2>
         <br />
         <SearchForm
           onSearch={this._filterEntities}

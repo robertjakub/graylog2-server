@@ -21,10 +21,12 @@ import { Carousel, Spinner, ExternalLink } from 'components/common';
 import useContentStream from 'components/content-stream/hook/useContentStream';
 import ContentStreamNewsItem from 'components/content-stream/news/ContentStreamNewsItem';
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 export const CAROUSEL_ID = 'content-stream-news';
 
 const ContentStreamNews = () => {
+  const { t } = useTranslation();
   const { feedList, isLoadingFeed, error } = useContentStream();
 
   if (isLoadingFeed) {
@@ -35,8 +37,8 @@ const ContentStreamNews = () => {
     return (
       <Alert bsStyle="info">
         <p>
-          Unable to load RSS feed at the moment ! You can read more on{' '}
-          <ExternalLink href="https://www.graylog.org/blog/">Graylog</ExternalLink>.
+          {t('Unable to load RSS feed at the moment ! You can read more on')}{' '}
+          <ExternalLink href="https://www.graylog.org/blog/">{t('Graylog')}</ExternalLink>.
         </p>
       </Alert>
     );

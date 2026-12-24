@@ -29,6 +29,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { CarouselProvider } from 'components/common/Carousel';
 import useWelcomeCustomization from 'brand-customization/useWelcomeCustomization';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledNewsSectionComponent = styled(SectionComponent)<{ $enabled: boolean }>(
   ({ $enabled, theme }) => css`
@@ -51,6 +52,7 @@ const StyledReleaseSectionComponent = styled(SectionComponent)<{ $enabled: boole
 );
 
 const ContentStreamSection = () => {
+  const { t } = useTranslation();
   const { isReleaseSectionEnabledForBrand, isNewsSectionEnabledForBrand } = useWelcomeCustomization();
   const { username } = useCurrentUser();
   const sendTelemetry = useSendTelemetry('content-stream');
@@ -114,7 +116,7 @@ const ContentStreamSection = () => {
     <SectionGrid $columns="1fr 1fr 1fr">
       {isNewsSectionEnabledForBrand && (
         <StyledNewsSectionComponent
-          title="News"
+          title={t('News')}
           $enabled={contentStreamEnabled}
           headerActions={<ToggleActionButton onClick={toggleNews} isOpen={contentStreamEnabled} />}>
           {contentStreamEnabled && (
@@ -127,7 +129,7 @@ const ContentStreamSection = () => {
       )}
       {isReleaseSectionEnabledForBrand && (
         <StyledReleaseSectionComponent
-          title="Releases"
+          title={t('Releases')}
           $enabled={releasesSectionEnabled}
           headerActions={<ToggleActionButton onClick={toggleRelease} isOpen={releasesSectionEnabled} />}>
           {releasesSectionEnabled && <ContentStreamReleasesSection />}

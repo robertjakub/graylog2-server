@@ -25,6 +25,7 @@ import ControlledTableList from 'components/common/ControlledTableList';
 import ContentPackListItem from 'components/content-packs/components/ContentPackListItem';
 import { DEFAULT_PAGINATION } from 'stores/PaginationTypes';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ContentPackInstallation, ContentPackMetadata } from './Types';
 
@@ -50,6 +51,7 @@ const ContentPacksList = ({
   onDeletePack = () => {},
   onInstall = () => {},
 }: Props) => {
+  const { t } = useTranslation();
   const [filteredContentPacks, setFilteredContentPacks] = useState(contentPacks);
   const [paginationOption, setPaginationOption] = useState(DEFAULT_PAGINATION);
 
@@ -98,9 +100,9 @@ const ContentPacksList = ({
 
   const noContentMessage =
     contentPacks.length <= 0 ? (
-      <NoEntitiesExist>No content packs found. Please create or upload one</NoEntitiesExist>
+      <NoEntitiesExist>{t('No content packs found. Please create or upload one')}</NoEntitiesExist>
     ) : (
-      <NoSearchResult>No matching content packs have been found</NoSearchResult>
+      <NoSearchResult>{t('No matching content packs have been found')}</NoSearchResult>
     );
 
   const content =
@@ -119,7 +121,7 @@ const ContentPacksList = ({
         <Col md={5}>
           <TypeAheadDataFilter
             id="content-packs-filter"
-            label="Filter"
+            label={t('Filter')}
             data={contentPacks}
             onDataFiltered={filterContentPacks}
             searchInKeys={['name', 'summary']}

@@ -22,6 +22,7 @@ import { DataTable, SearchForm, ModalSubmit, StatusIcon } from 'components/commo
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
 import ContentPackEditParameter from 'components/content-packs/ContentPackEditParameter';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 import ContentPackParameterListStyle from './ContentPackParameterList.css';
 import ContentPackUtils from './ContentPackUtils';
@@ -154,7 +155,7 @@ class ContentPackParameterList extends React.Component<
     const modal = (
       <BootstrapModalWrapper showModal={openModalKey === modalKey} onHide={closeModal} bsSize="large">
         <Modal.Header>
-          <Modal.Title>Parameter</Modal.Title>
+          <Modal.Title> {translate('Parameter')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <ContentPackEditParameter
@@ -177,7 +178,7 @@ class ContentPackParameterList extends React.Component<
 
     return (
       <>
-        <Button bsStyle="info" bsSize={size} title="Edit Modal" onClick={openModal}>
+        <Button bsStyle="info" bsSize={size} title={translate('Edit Modal')} onClick={openModal}>
           {triggerButtonName}
         </Button>
         {modal}
@@ -195,7 +196,7 @@ class ContentPackParameterList extends React.Component<
 
     return (
       <div>
-        <h2>Parameters list</h2>
+        <h2>{translate('Parameters list')}</h2>
         <br />
         {!readOnly && this._parameterModal()}
         {!readOnly && (
@@ -215,7 +216,9 @@ class ContentPackParameterList extends React.Component<
           headers={headers}
           className={ContentPackParameterListStyle.scrollable}
           sortByKey="title"
-          noDataText="To use parameters for content packs, at first a parameter must be created and can then be applied to a entity."
+          noDataText={translate(
+            'To use parameters for content packs, at first a parameter must be created and can then be applied to an entity.',
+          )}
           filterKeys={[]}
           rows={filteredParameters}
           dataRowFormatter={this._parameterRowFormatter}

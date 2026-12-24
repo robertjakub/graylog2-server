@@ -23,6 +23,7 @@ import ValueRefHelper from 'util/ValueRefHelper';
 import type { ContentPackInstallation, ContentPackParameter } from 'components/content-packs/Types';
 import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShareFormGroup';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import { translate } from 'i18n/translate';
 
 import ContentPackUtils from './ContentPackUtils';
 import ContentPackEntitiesList from './ContentPackEntitiesList';
@@ -164,17 +165,17 @@ class ContentPackInstall extends React.Component<ContentPackInstallProps, State>
           maxLength={512}
           value={this.state.comment}
           onChange={this._getComment}
-          label="Install Comment"
+          label={translate('Install Comment')}
           help="This comment will be stored with the content pack installation and can be used to describe the reason for this installation."
         />
         {parameterInputs.length > 0 && (
           <>
-            <strong>Configure Parameter(s):</strong>
+            <strong>{translate('Configure Parameter(s):')}</strong>
             {parameterInputs}
           </>
         )}
         <EntityCreateShareFormGroup
-          description="Search for a User or Team to add as collaborator on entities of this content pack."
+          description={translate('Search for a User or Team to add as collaborator on entities of this content pack.')}
           entityType="content pack"
           entityTitle=""
           onSetEntityShare={this._setShareRequest}

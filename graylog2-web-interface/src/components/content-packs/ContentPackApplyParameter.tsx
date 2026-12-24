@@ -22,6 +22,7 @@ import { Row, Col, Button, Input } from 'components/bootstrap';
 import DataTable from 'components/common/DataTable';
 import Select from 'components/common/Select';
 import ValueReferenceData from 'util/ValueReferenceData';
+import { translate } from 'i18n/translate';
 
 import Style from './ContentPackApplyParameter.css';
 
@@ -147,25 +148,25 @@ class ContentPackApplyParameter extends React.Component<
         <form className="apply-parameter-form" id="apply-parameter-form" onSubmit={this._applyParameter}>
           <Row className={Style.applyParameter}>
             <Col smOffset={1} sm={5}>
-              <Input id="config_key" label="Config Key">
+              <Input id="config_key" label={translate('Config Key')}>
                 <Select
                   inputId="config_key"
-                  aria-label="Config Key"
+                  aria-label={translate('Config Key')}
                   name="config_key"
                   options={configOptions}
                   value={this.state.config_key}
                   onChange={this._updateField('config_key')}
-                  placeholder="Choose Config Key"
+                  placeholder={translate('Choose Config Key')}
                   clearable={false}
                   required
                 />
               </Input>
             </Col>
             <Col sm={5}>
-              <Input id="parameter" label="Parameter">
+              <Input id="parameter" label={translate('Parameter')}>
                 <Select
                   inputId="parameter"
-                  aria-label="Parameter"
+                  aria-label={translate('Parameter')}
                   name="parameter"
                   options={parameterOptions}
                   value={this.state.parameter}

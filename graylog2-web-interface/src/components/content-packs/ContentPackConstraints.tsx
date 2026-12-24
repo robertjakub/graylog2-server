@@ -20,6 +20,7 @@ import { Set } from 'immutable';
 
 import { DataTable, StatusIcon } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 type ContentPackConstraintsProps = {
   constraints?: any | any[];
@@ -27,6 +28,7 @@ type ContentPackConstraintsProps = {
 };
 
 const ContentPackConstraints = ({ constraints = Set(), isFulfilled = false }: ContentPackConstraintsProps) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const headers = useMemo(() => ['Name', 'Type', 'Version', 'Fulfilled'], []);
 
@@ -66,7 +68,7 @@ const ContentPackConstraints = ({ constraints = Set(), isFulfilled = false }: Co
 
   return (
     <div>
-      <h2>Constraints</h2>
+      <h2>{t('Constraints')}</h2>
       <br />
       <br />
       <DataTable

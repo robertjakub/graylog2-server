@@ -18,6 +18,7 @@ import React from 'react';
 
 import { Timestamp } from 'components/common';
 import { Row, Col } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import 'components/content-packs/ContentPackDetails.css';
 import ContentPackInstallEntityList from './ContentPackInstallEntityList';
@@ -32,19 +33,20 @@ type ContentPackInstallViewProps = {
 };
 
 const ContentPackInstallView = ({ install }: ContentPackInstallViewProps) => {
+  const { t } = useTranslation();
   const { comment, created_at: createdAt, created_by: createdBy, entities } = install;
 
   return (
     <div>
       <Row>
         <Col smOffset={1} sm={10}>
-          <h3>General information</h3>
+          <h3>{t('General information')}</h3>
           <dl className="deflist">
-            <dt>Comment:</dt>
+            <dt>{t('Comment:')}</dt>
             <dd>{comment}</dd>
-            <dt>Installed by:</dt>
+            <dt>{t('Installed by:')}</dt>
             <dd>{createdBy}&nbsp;</dd>
-            <dt>Installed at:</dt>
+            <dt>{t('Installed at:')}</dt>
             <dd>
               <Timestamp dateTime={createdAt} />
             </dd>

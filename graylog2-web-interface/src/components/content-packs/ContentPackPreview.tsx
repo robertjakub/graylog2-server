@@ -19,6 +19,7 @@ import React from 'react';
 import { Row, Col, Button } from 'components/bootstrap';
 import ContentPackDetails from 'components/content-packs/ContentPackDetails';
 import ContentPackConstraints from 'components/content-packs/ContentPackConstraints';
+import { translate } from 'i18n/translate';
 
 import ContentPackEntitiesList from './ContentPackEntitiesList';
 import ContentPackParameterList from './ContentPackParameterList';
@@ -46,7 +47,7 @@ class ContentPackPreview extends React.Component<
     return (
       <a download={filename} href={href}>
         <Button id="download" bsStyle="info" onClick={this.props.onSave}>
-          Create and Download
+          {translate('Create and Download')}
         </Button>
       </a>
     );

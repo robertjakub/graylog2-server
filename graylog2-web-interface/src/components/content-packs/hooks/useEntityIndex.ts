@@ -21,6 +21,7 @@ import { SystemCatalog } from '@graylog/server-api';
 
 import EntityIndex from 'logic/content-packs/EntityIndex';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const useEntityIndex = () => {
   const { data: entityIndex, isLoading } = useQuery({
@@ -28,8 +29,8 @@ const useEntityIndex = () => {
     queryFn: () =>
       defaultOnError(
         SystemCatalog.showEntityIndex(),
-        'Loading entity index failed with status',
-        'Could not load entity index',
+        translate('Loading entity index failed with status'),
+        translate('Could not load entity index'),
       ),
     select: (result) =>
       groupBy(

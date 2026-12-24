@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 
 import { BrandIcon, Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import IconCard from './IconCard';
 
@@ -65,7 +66,7 @@ const DataSourceIcons = () => (
         {renderIcon(source)}
       </IconCard>
     ))}
-    <AndMore>And more</AndMore>
+    <AndMore>{translate('And more')}</AndMore>
   </Sources>
 );
 

@@ -20,6 +20,7 @@ import styled from 'styled-components';
 
 import { Alert, Row, Col } from 'components/bootstrap';
 import Store from 'logic/local-storage/Store';
+import { translate } from 'i18n/translate';
 
 const NO_STREAM_ACCESS_DISMISSED_KEY = 'welcome-metrics-no-stream-access-dismissed';
 
@@ -43,7 +44,7 @@ const NoStreamAccessAlert = () => {
     <Row className="content">
       <Col xs={12}>
         <StyledAlert onDismiss={onDismiss}>
-          Once you have access to a stream, your message metrics will show up here.
+          {translate('Once you have access to a stream, your message metrics will show up here.')}
         </StyledAlert>
       </Col>
     </Row>

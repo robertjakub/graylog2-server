@@ -25,6 +25,7 @@ import SectionHeader from 'components/welcome/SectionHeader';
 import VisuallyHidden from 'components/common/VisuallyHidden';
 import useProductName from 'brand-customization/useProductName';
 import usePluginEntities from 'hooks/usePluginEntities';
+import useTranslation from 'i18n/useTranslation';
 
 import LastOpenList from './LastOpenList';
 import FavoriteItemsList from './FavoriteItemsList';
@@ -40,6 +41,7 @@ const StyledSectionComponent = styled(SectionComponent)`
 `;
 
 const Welcome = () => {
+  const { t } = useTranslation();
   const { isAdmin } = usePermissions();
   const onboardingEnabled = useFeature('onboarding_experience');
   const { metricsEnabled } = useWelcomePageConfig();
@@ -49,7 +51,7 @@ const Welcome = () => {
   return (
     <>
       <VisuallyHidden>
-        <h1>Welcome to {productName}!</h1>
+        <h1>{t('Welcome to {productName}!', { productName })}</h1>
       </VisuallyHidden>
       {onboardingEnabled && <OnboardingBanner />}
       {metricsEnabled && <WelcomeMetricsSection />}
@@ -57,23 +59,25 @@ const Welcome = () => {
         <Section key={key} />
       ))}
       <SectionHeader>
-        <h2>Search and Usage</h2>
+        <h2>{t('Search and Usage')}</h2>
       </SectionHeader>
       <SectionGrid $columns="1fr 1fr 1fr">
-        <StyledSectionComponent title="Favorite Items" titleAs="h3">
-          <p className="description">Overview of your favorite saved searches and dashboards.</p>
+        <StyledSectionComponent title={t('Favorite Items')} titleAs="h3">
+          <p className="description">{t('Overview of your favorite saved searches and dashboards.')}</p>
           <FavoriteItemsList />
         </StyledSectionComponent>
-        <StyledSectionComponent title="Recent Activity" titleAs="h3">
+        <StyledSectionComponent title={t('Recent Activity')} titleAs="h3">
           <p className="description">
             {isAdmin
-              ? 'This list includes all actions users performed, like creating or sharing an entity.'
-              : 'Overview of actions you made with entities or somebody else made with entities which relates to you, like creating or sharing an entity.'}
+              ? t('This list includes all actions users performed, like creating or sharing an entity.')
+              : t(
+                  'Overview of actions you made with entities or somebody else made with entities which relates to you, like creating or sharing an entity.',
+                )}
           </p>
           <RecentActivityList />
         </StyledSectionComponent>
-        <StyledSectionComponent title="Last Opened" titleAs="h3">
-          <p className="description">Overview of recently visited saved searches and dashboards.</p>
+        <StyledSectionComponent title={t('Last Opened')} titleAs="h3">
+          <p className="description">{t('Overview of recently visited saved searches and dashboards.')}</p>
           <LastOpenList />
         </StyledSectionComponent>
       </SectionGrid>

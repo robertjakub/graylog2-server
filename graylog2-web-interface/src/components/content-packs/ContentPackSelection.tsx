@@ -26,6 +26,7 @@ import InputDescription from 'components/common/InputDescription';
 import ContentPackSelectionList from 'components/content-packs/ContentPackSelectionList';
 import { switchSource } from 'logic/content-packs/pairEntities';
 import type { EntityPair, EntitySource } from 'logic/content-packs/pairEntities';
+import { translate } from 'i18n/translate';
 
 import style from './ContentPackSelection.css';
 
@@ -279,7 +280,7 @@ class ContentPackSelection extends React.Component<
       <div>
         <Row>
           <Col smOffset={1} lg={8}>
-            <h2>General Information</h2>
+            <h2>{translate('General Information')}</h2>
             <br />
             <form
               className="content-selection-form"
@@ -296,8 +297,8 @@ class ContentPackSelection extends React.Component<
                   value={contentPack.name ?? ''}
                   onChange={this._bindValue}
                   onBlur={() => this._handleTouched('name')}
-                  label="Name"
-                  help="Required. Give a descriptive name for this content pack."
+                  label={translate('Name')}
+                  help={translate('Required. Give a descriptive name for this content pack.')}
                   error={this._error('name')}
                   required
                 />
@@ -309,8 +310,8 @@ class ContentPackSelection extends React.Component<
                   value={contentPack.summary ?? ''}
                   onChange={this._bindValue}
                   onBlur={() => this._handleTouched('summary')}
-                  label="Summary"
-                  help="Required. Give a short summary of the content pack."
+                  label={translate('Summary')}
+                  help={translate('Required. Give a short summary of the content pack.')}
                   error={this._error('summary')}
                   required
                 />
@@ -322,8 +323,8 @@ class ContentPackSelection extends React.Component<
                   onChange={this._bindValue}
                   onBlur={() => this._handleTouched('description')}
                   rows={6}
-                  label="Description"
-                  help="Give a long description of the content pack in markdown."
+                  label={translate('Description')}
+                  help={translate('Give a long description of the content pack in markdown.')}
                 />
                 <Input
                   name="vendor"
@@ -333,8 +334,10 @@ class ContentPackSelection extends React.Component<
                   value={contentPack.vendor ?? ''}
                   onChange={this._bindValue}
                   onBlur={() => this._handleTouched('vendor')}
-                  label="Vendor"
-                  help="Required. Who did this content pack and how can they be reached, e.g. Name and email."
+                  label={translate('Vendor')}
+                  help={translate(
+                    'Required. Who did this content pack and how can they be reached, e.g. Name and email.',
+                  )}
                   error={this._error('vendor')}
                   required
                 />
@@ -347,7 +350,7 @@ class ContentPackSelection extends React.Component<
                   onChange={this._bindValue}
                   onBlur={() => this._handleTouched('url')}
                   label="URL"
-                  help="Where can I find the content pack. e.g. github url"
+                  help={translate('Where can I find the content pack. e.g. github url')}
                   error={this._error('url')}
                 />
               </fieldset>
@@ -356,12 +359,16 @@ class ContentPackSelection extends React.Component<
         </Row>
         <Row>
           <Col smOffset={1} lg={8}>
-            <h2>Content Pack selection</h2>
+            <h2>{translate('Content Pack selection')}</h2>
             {edit && (
               <HelpBlock>
-                For each entity you can select the latest installed version (<Icon name="dns" />) or the older content
-                pack version (<Icon name="archive" className={style.contentPackEntity} />
-                ).
+                {translate(
+                  'For each entity you can select the latest installed version ({latestIcon}) or the older content pack version ({olderIcon}).',
+                  {
+                    latestIcon: <Icon name="dns" />,
+                    olderIcon: <Icon name="archive" className={style.contentPackEntity} />,
+                  },
+                )}
               </HelpBlock>
             )}
           </Col>
@@ -374,12 +381,12 @@ class ContentPackSelection extends React.Component<
               {edit && (
                 <ButtonToolbar>
                   <VersionButton
-                    label="Select latest installed versions"
+                    label={translate('Select latest installed versions')}
                     unavailable={entityPairs.length === 0}
                     onClick={() => this._switchSource('latest')}
                   />
                   <VersionButton
-                    label="Select older content pack versions"
+                    label={translate('Select older content pack versions')}
                     unavailable={entityPairs.length === 0}
                     onClick={() => this._switchSource('older')}
                   />

@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type Props = {
   onClick: () => void;
@@ -36,7 +37,7 @@ const StyledButton = styled(Button)(
 );
 const ToggleActionButton = ({ onClick, isOpen }: Props) => (
   <StyledButton bsStyle="link" onClick={() => onClick()} type="button">
-    {isOpen ? 'Close' : 'Open'}
+    {isOpen ? translate('Close') : translate('Open')}
     <Icon name={isOpen ? 'keyboard_arrow_down' : 'chevron_right'} />
   </StyledButton>
 );

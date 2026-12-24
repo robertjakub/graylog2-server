@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { BootstrapModalWrapper, Modal, Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   show: boolean;
@@ -27,10 +28,10 @@ type Props = {
 const IngestionSetupModal = ({ show, onHide }: Props) => (
   <BootstrapModalWrapper showModal={show} onHide={onHide}>
     <Modal.Header>
-      <Modal.Title>Set up ingestion</Modal.Title>
+      <Modal.Title>{translate('Set up ingestion')}</Modal.Title>
     </Modal.Header>
     <Modal.Body>
-      <p>The guided ingestion setup is coming soon.</p>
+      <p>{translate('The guided ingestion setup is coming soon.')}</p>
     </Modal.Body>
     <Modal.Footer>
       <Button onClick={onHide}>Close</Button>

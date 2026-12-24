@@ -22,6 +22,7 @@ import ContentPackRevisions from 'logic/content-packs/ContentPackRevisions';
 import { onError } from 'util/conditional/onError';
 import UserNotification from 'util/UserNotification';
 import type FetchError from 'logic/errors/FetchError';
+import { translate } from 'i18n/translate';
 
 const fetchContentPackRevisions = async (id: string) => {
   const response = await SystemContentPacks.listContentPackRevisions(id);
@@ -36,7 +37,10 @@ const fetchContentPackRevisions = async (id: string) => {
 };
 
 const defaultErrorHandler = (error: FetchError) =>
-  UserNotification.error(`Error while fetching content pack revisions: ${error}`, 'Unable to fetch content pack');
+  UserNotification.error(
+    translate('Error while fetching content pack revisions: {error}', { error: error }),
+    translate('Unable to fetch content pack'),
+  );
 
 const useContentPackRevisions = (id: string, onFetchError: (e: FetchError) => void = defaultErrorHandler) =>
   useQuery({

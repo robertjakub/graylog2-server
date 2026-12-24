@@ -28,24 +28,40 @@ import useEntityTypeTitle from 'hooks/useEntityTypeTitle';
 import { getValuesFromGRN } from 'logic/permissions/GRN';
 import useHasEntityPermissionByGRN from 'hooks/useHasEntityPermissionByGRN';
 import useShowRouteFromGRN from 'routing/hooks/useShowRouteFromGRN';
+import { translate } from 'i18n/translate';
 
 type Props = { itemGrn: string; activityType: RecentActivityType; itemTitle: string; userName?: string };
+
+const ACTION_PAST_TENSE: Record<RecentActivityType, string> = {
+  create: 'created',
+  update: 'updated',
+  share: 'shared',
+  delete: 'deleted',
+};
 
 const ActionItem = ({ itemGrn, activityType, itemTitle, userName = null }: Props) => {
   const hasReadPermission = useHasEntityPermissionByGRN(itemGrn, 'read');
   const { id: itemId, type: itemType } = getValuesFromGRN(itemGrn);
-  const entityTypeTitle = useEntityTypeTitle(itemType) ?? `(unsupported type ${itemType})`;
+  const entityTypeTitle =
+    useEntityTypeTitle(itemType) ?? translate('(unsupported type {type})', { type: itemType });
   const entityLink = useShowRouteFromGRN(itemGrn);
   const entityTitle = itemTitle || itemId;
   const showLink = activityType !== 'delete' && !!entityLink && hasReadPermission;
 
   return (
     <div>
-      {`${upperFirst(entityTypeTitle)} `}
-      {!showLink ? <i>{entityTitle}</i> : <Link to={entityLink}>{entityTitle}</Link>}
-      {' was '}
-      {`${activityType}d`}
-      {userName ? ` by ${userName}` : ''}
+      {userName
+        ? translate('{entityType} {entity} was {action} by {user}', {
+            entityType: upperFirst(translate(entityTypeTitle)),
+            entity: showLink ? <Link to={entityLink}>{entityTitle}</Link> : <i>{entityTitle}</i>,
+            action: translate(ACTION_PAST_TENSE[activityType]),
+            user: userName,
+          })
+        : translate('{entityType} {entity} was {action}', {
+            entityType: upperFirst(translate(entityTypeTitle)),
+            entity: showLink ? <Link to={entityLink}>{entityTitle}</Link> : <i>{entityTitle}</i>,
+            action: translate(ACTION_PAST_TENSE[activityType]),
+          })}
     </div>
   );
 };
@@ -68,10 +84,11 @@ const RecentActivityList = () => {
   if (recentActivity.length === 0) {
     return (
       <NoSearchResult>
-        There is no recent activity yet.
+        {translate('There is no recent activity yet.')}
         <p>
-          Whenever any other user will update content you have access to, or share new content with you, it will show up
-          here.
+          {translate(
+            'Whenever any other user will update content you have access to, or share new content with you, it will show up here.',
+          )}
         </p>
       </NoSearchResult>
     );

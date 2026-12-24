@@ -23,10 +23,12 @@ import { createContentPack } from 'hooks/useContentPackMutations';
 import useProductName from 'brand-customization/useProductName';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
 
 import style from './ContentPackUploadControls.css';
 
 const ContentPackUploadControls = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const queryClient = useQueryClient();
   const history = useHistory();
@@ -51,7 +53,10 @@ const ContentPackUploadControls = () => {
 
       createContentPack(request as string).then(
         (contentPack) => {
-          UserNotification.success(`Content pack "${contentPack.name}" imported successfully`, 'Success!');
+          UserNotification.success(
+            t('Content pack "{name}" imported successfully', { name: contentPack.name }),
+            t('Success!'),
+          );
           queryClient.invalidateQueries({ queryKey: ['content-packs'] });
           history.push(Routes.SYSTEM.CONTENTPACKS.show(contentPack.id));
         },
@@ -87,14 +92,14 @@ const ContentPackUploadControls = () => {
         onCancel={closeModal}
         show={isOpen}
         onSubmitForm={save}
-        title="Upload Content Pack"
-        submitButtonText="Upload">
+        title={t('Upload Content Pack')}
+        submitButtonText={t('Upload')}>
         <Input
           ref={uploadInputRef}
           id="upload-content-pack"
-          label="Choose File"
+          label={t('Choose File')}
           type="file"
-          help="Choose Content Pack from disk"
+          help={t('Choose Content Pack from disk')}
         />
       </BootstrapModalForm>
     </span>

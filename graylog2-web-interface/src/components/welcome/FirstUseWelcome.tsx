@@ -34,6 +34,7 @@ import DocsHelper from 'util/DocsHelper';
 import PlatformIcons from 'components/collectors/overview/onboarding/PlatformIcons';
 import PreviewBadge from 'components/common/PreviewBadge';
 import PageHeader from 'components/common/PageHeader';
+import useTranslation from 'i18n/useTranslation';
 
 import useDismissOnboarding from './hooks/useDismissOnboarding';
 import DataSourceIcons from './DataSourceIcons';
@@ -87,10 +88,10 @@ type Resource = {
   iconName: IconName;
 };
 
-const buildResources = (productName: string): Resource[] => [
+const buildResources = (): Resource[] => [
   {
     title: 'Collector Documentation',
-    description: `Information on how to install and use ${productName} Collectors.`,
+    description: 'Information on how to install and use {productName} Collectors.',
     link: DocsHelper.PAGES.COLLECTORS,
     iconName: 'menu_book',
   },
@@ -159,6 +160,7 @@ const SourcesBoxActions = styled(BoxActions)(
 );
 
 const FirstUseWelcome = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { isResourceSectionEnabledForBrand } = useOnboardingCustomization();
   const { mutate: dismiss } = useDismissOnboarding();
@@ -169,18 +171,18 @@ const FirstUseWelcome = () => {
     <>
       <ConfirmDialog
         show={showDismissConfirm}
-        title="Dismiss onboarding for everyone?"
-        btnConfirmText="Dismiss for everyone"
+        title={t('Dismiss onboarding for everyone?')}
+        btnConfirmText={t('Dismiss for everyone')}
         onConfirm={() => {
           dismiss();
           setShowDismissConfirm(false);
         }}
         onCancel={() => setShowDismissConfirm(false)}>
-        This turns off the guided onboarding and shows the default welcome page instead for <strong>every user</strong>{' '}
-        of this installation.
+        {t('This turns off the guided onboarding and shows the default welcome page instead for')}{' '}
+        <strong>{t('every user')}</strong> {t('of this installation.')}
       </ConfirmDialog>
       <PageHeader
-        title={`Welcome to ${productName}!`}
+        title={t('Welcome to {productName}!', { productName })}
         topActions={
           <DismissButton
             bsStyle="transparent"
@@ -190,27 +192,31 @@ const FirstUseWelcome = () => {
               });
               setShowDismissConfirm(true);
             }}>
-            <Icon name="close" /> Dismiss onboarding
+            <Icon name="close" /> {t('Dismiss onboarding')}
           </DismissButton>
         }>
-        <span>{productName} connects to dozens of sources; servers, firewalls, cloud apps, and more. </span>
+        <span>
+          {t('{productName} connects to dozens of sources; servers, firewalls, cloud apps, and more.', { productName })}
+        </span>
       </PageHeader>
 
       <Row className={'content'}>
         <Col xs={12}>
-          <ActionsHeadline>Where would you like to start?</ActionsHeadline>
+          <ActionsHeadline>{t('Where would you like to start?')}</ActionsHeadline>
           <Section>
             <StyledSectionBox
-              title="Enroll Collector"
+              title={t('Enroll Collector')}
               titleAs="h3"
               header={
                 <>
-                  Enroll Collector <PreviewBadge />
+                  {t('Enroll Collector')} <PreviewBadge />
                 </>
               }>
               <Description>
-                The {productName} Collector simplifies getting data from your servers. Enroll this lightweight agent
-                once, then manage its configuration centrally from {productName}.
+                {t(
+                  'The {productName} Collector simplifies getting data from your servers. Enroll this lightweight agent once, then manage its configuration centrally from {productName}.',
+                  { productName },
+                )}
               </Description>
               <PlatformIcons />
               <SourcesBoxActions>
@@ -222,16 +228,18 @@ const FirstUseWelcome = () => {
                         app_action_value: 'setup-collector-button',
                       })
                     }>
-                    Enroll Collector
+                    {t('Enroll Collector')}
                   </Button>
                 </LinkContainer>
               </SourcesBoxActions>
             </StyledSectionBox>
             <HideOnCloud>
-              <StyledSectionBox title="Set up Input" titleAs="h3">
+              <StyledSectionBox title={t('Set up Input')} titleAs="h3">
                 <Description>
-                  Inputs are network listeners on your {productName} nodes that receive logs directly from your
-                  infrastructure over protocols like Syslog or GELF.
+                  {t(
+                    'Inputs are network listeners on your {productName} nodes that receive logs directly from your infrastructure over protocols like Syslog or GELF.',
+                    { productName },
+                  )}
                 </Description>
                 <DataSourceIcons />
                 <BoxActions>
@@ -243,7 +251,7 @@ const FirstUseWelcome = () => {
                           app_action_value: 'configure-input-button',
                         })
                       }>
-                      Configure Input
+                      {t('Configure Input')}
                     </Button>
                   </LinkContainer>
                 </BoxActions>
@@ -255,10 +263,10 @@ const FirstUseWelcome = () => {
 
       {isResourceSectionEnabledForBrand && (
         <>
-          <SecondaryHeadline>Resources</SecondaryHeadline>
+          <SecondaryHeadline>{t('Resources')}</SecondaryHeadline>
 
           <Container>
-            {buildResources(productName).map((resource) => (
+            {buildResources().map((resource) => (
               <ResourceTile className="content" key={resource.title}>
                 <StyledResourceCol>
                   <ResourceTileContent>
@@ -266,8 +274,8 @@ const FirstUseWelcome = () => {
                       <Icon name={resource.iconName} />
                     </IconCard>
                     <ResourceTileBody>
-                      <ResourceTitle>{resource.title}</ResourceTitle>
-                      <ResourceDescription>{resource.description}</ResourceDescription>
+                      <ResourceTitle>{t(resource.title)}</ResourceTitle>
+                      <ResourceDescription>{t(resource.description, { productName })}</ResourceDescription>
                       <BoxActions>
                         <ExternalLinkButton
                           href={DocsHelper.toString(resource.link)}
@@ -277,7 +285,7 @@ const FirstUseWelcome = () => {
                               app_action_value: resource.title,
                             })
                           }>
-                          Continue
+                          {t('Continue')}
                         </ExternalLinkButton>
                       </BoxActions>
                     </ResourceTileBody>

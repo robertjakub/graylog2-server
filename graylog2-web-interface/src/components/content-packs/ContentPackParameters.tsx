@@ -19,6 +19,7 @@ import remove from 'lodash/remove';
 
 import { Row, Col, BootstrapModalConfirm } from 'components/bootstrap';
 import ObjectUtils from 'util/ObjectUtils';
+import { translate } from 'i18n/translate';
 
 import ContentPackEntitiesList from './ContentPackEntitiesList';
 import ContentPackParameterList from './ContentPackParameterList';
@@ -118,7 +119,7 @@ class ContentPackParameters extends React.Component<
   _confirmationModal = () => (
     <BootstrapModalConfirm
       showModal={this.state.showParameterModal}
-      title="Confirm deletion"
+      title={translate('Confirm deletion')}
       onConfirm={() => {
         this._deleteParameter(this.state.parameterToDelete);
       }}

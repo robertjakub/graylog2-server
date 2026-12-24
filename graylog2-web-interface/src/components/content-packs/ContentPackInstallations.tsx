@@ -20,6 +20,7 @@ import { DataTable } from 'components/common';
 import { BootstrapModalWrapper, Button, ButtonToolbar, Modal } from 'components/bootstrap';
 import Spinner from 'components/common/Spinner';
 import ContentPackInstallationView from 'components/content-packs/ContentPackInstallView';
+import { translate } from 'i18n/translate';
 
 type ContentPackInstallationsProps = {
   installations?: any[];
@@ -59,7 +60,7 @@ class ContentPackInstallations extends React.Component<
     const installModal = (
       <BootstrapModalWrapper showModal={this.state.showInstallModal} onHide={closeShowModal} bsSize="large">
         <Modal.Header>
-          <Modal.Title>View Installation</Modal.Title>
+          <Modal.Title>{translate('View Installation')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <ContentPackInstallationView install={item} />

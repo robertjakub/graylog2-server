@@ -562,7 +562,7 @@
                         </goals>
                         <configuration>
                             <!--suppress UnresolvedMavenProperty, MavenModelInspection -->
-                            <skip>${opensearch.unpack.compat.skip}</skip>
+                            <skip>${opensearch.unpack.compat.x64.skip}</skip>
                             <url>
                                 ${opensearch.cache.url}/opensearch-${opensearch.compat.version}-${opensearch.distribution.platform}-x64-datanode.tar.gz
                             </url>
@@ -600,7 +600,7 @@
                         </goals>
                         <configuration>
                             <!--suppress UnresolvedMavenProperty, MavenModelInspection -->
-                            <skip>${opensearch.unpack.latest.skip}</skip>
+                            <skip>${opensearch.unpack.latest.x64.skip}</skip>
                             <url>
                                 ${opensearch.cache.url}/opensearch-${opensearch.latest.version}-${opensearch.distribution.platform}-x64-datanode.tar.gz
                             </url>
@@ -780,7 +780,8 @@
                 <artifactId>maven-scripting-plugin</artifactId>
                 <executions>
                     <execution>
-                        <!-- Skip the OpenSearch downloads when both platform dists of a version are already unpacked.
+                        <!-- Skip the OpenSearch downloads when the dists of a version are already unpacked, and skip
+                             the x64 dists entirely on macOS (arm64-only dev machines don't need them).
                              Profile file activation can't be used because it doesn't interpolate project properties. -->
                         <id>check-opensearch-unpack-state</id>
                         <phase>initialize</phase>
@@ -792,14 +793,23 @@
                             <script><![CDATA[
                                 def dir = new File(project.build.directory, 'opensearch')
                                 def props = project.properties
-                                def unpacked = { String version ->
-                                    ['x64', 'aarch64'].every { arch -> new File(dir, 'opensearch-' + version + '-linux-' + arch).isDirectory() }
+                                // CLI -D properties are user properties and don't show up in project.properties,
+                                // so check system properties first to stay consistent with POM interpolation.
+                                def platform = System.getProperty('opensearch.distribution.platform') ?: props.getProperty('opensearch.distribution.platform')
+                                def unpacked = { String version, String arch ->
+                                    new File(dir, 'opensearch-' + version + '-linux-' + arch).isDirectory()
                                 }
-                                def compat = unpacked(props.getProperty('opensearch.compat.version'))
-                                def latest = unpacked(props.getProperty('opensearch.latest.version'))
-                                props.setProperty('opensearch.unpack.compat.skip', String.valueOf(compat))
-                                props.setProperty('opensearch.unpack.latest.skip', String.valueOf(latest))
-                                log.info('OpenSearch unpack skip flags: compat=' + compat + ' latest=' + latest)
+                                def compat = props.getProperty('opensearch.compat.version')
+                                def latest = props.getProperty('opensearch.latest.version')
+                                def compatAarch64 = unpacked(compat, 'aarch64')
+                                def latestAarch64 = unpacked(latest, 'aarch64')
+                                def compatX64 = platform == 'macos' || unpacked(compat, 'x64')
+                                def latestX64 = platform == 'macos' || unpacked(latest, 'x64')
+                                props.setProperty('opensearch.unpack.compat.skip', String.valueOf(compatAarch64))
+                                props.setProperty('opensearch.unpack.latest.skip', String.valueOf(latestAarch64))
+                                props.setProperty('opensearch.unpack.compat.x64.skip', String.valueOf(compatX64))
+                                props.setProperty('opensearch.unpack.latest.x64.skip', String.valueOf(latestX64))
+                                log.info('OpenSearch unpack skip flags: compat(x64=' + compatX64 + ', aarch64=' + compatAarch64 + ') latest(x64=' + latestX64 + ', aarch64=' + latestAarch64 + ')')
                             ]]></script>
                         </configuration>
                     </execution>

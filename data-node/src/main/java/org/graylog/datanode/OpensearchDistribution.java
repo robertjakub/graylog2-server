@@ -21,6 +21,7 @@ import com.google.common.base.Suppliers;
 import org.graylog.datanode.configuration.OpensearchArchitecture;
 
 import javax.annotation.Nullable;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Collections;
@@ -62,7 +63,12 @@ public class OpensearchDistribution {
     }
 
     public Path getOpensearchJavaHome() {
-        return directory.resolve("jdk");
+        final Path bundledJavaHome = directory.resolve("jdk");
+        if (Files.isDirectory(bundledJavaHome)) {
+            return bundledJavaHome;
+        }
+        // Fall back to the JVM that runs Data Node itself when the distribution ships without a bundled JDK.
+        return Path.of(System.getProperty("java.home"));
     }
 
     public OpensearchDistributionProperties distributionProperties() {

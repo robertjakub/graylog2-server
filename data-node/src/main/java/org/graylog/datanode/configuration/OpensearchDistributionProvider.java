@@ -44,6 +44,7 @@ public class OpensearchDistributionProvider implements Provider<OpensearchDistri
     private static final Logger LOG = LoggerFactory.getLogger(OpensearchDistributionProvider.class);
     public static final Pattern FULL_NAME_PATTERN = Pattern.compile("opensearch-(.*)-(.+)-(.+)");
     public static final Pattern SHORT_NAME_PATTERN = Pattern.compile("opensearch-(.*)");
+    private static final Pattern VERSION_IN_NAME_PATTERN = Pattern.compile("opensearch-(\\d+(?:\\.\\d+)+)");
 
     private final Path opensearchDistributionRoot;
     private final OpensearchArchitecture architecture;
@@ -88,8 +89,27 @@ public class OpensearchDistributionProvider implements Provider<OpensearchDistri
 
         // if the base directory points directly to one opensearch distribution, we should return it directly.
         // If the format doesn't fit, we'll look for opensearch distributions in this root directory.
-        final Optional<OpensearchDistribution> distDirectory = parse(rootDistDirectory);
+        final Optional<OpensearchDistribution> distDirectory = parse(rootDistDirectory)
+                .or(() -> detectDirectDistribution(rootDistDirectory));
         return distDirectory.orElseGet(() -> detectInSubdirectory(rootDistDirectory, osArch, selector));
+    }
+
+    /**
+     * Accepts any directory that directly contains the opensearch binary, regardless of its name. This allows
+     * pointing {@code opensearch_location} at immutable or custom locations (e.g. nix store paths or vendored
+     * distributions) whose directory name doesn't follow the {@code opensearch-<version>[-<platform>-<arch>]}
+     * convention. The version is still taken from the directory name, because the Data Node only supports the
+     * versions it ships distribution properties for.
+     */
+    private static Optional<OpensearchDistribution> detectDirectDistribution(Path path) {
+        if (!Files.isRegularFile(path.resolve("bin/opensearch"))) {
+            return Optional.empty();
+        }
+        final Matcher matcher = VERSION_IN_NAME_PATTERN.matcher(path.getFileName().toString());
+        if (!matcher.find()) {
+            throw new IllegalArgumentException(String.format(Locale.ROOT, "Found the opensearch binary in '%s', but cannot determine the OpenSearch version from its name. Please use a directory named 'opensearch-<version>' or a symlink with that name pointing to it.", path.toAbsolutePath()));
+        }
+        return Optional.of(new OpensearchDistribution(path, matcher.group(1)));
     }
 
     private static OpensearchDistribution detectInSubdirectory(Path directory, OpensearchArchitecture arch,

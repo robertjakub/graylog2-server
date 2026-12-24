@@ -22,6 +22,7 @@ import { StreamDestinationsFilters } from '@graylog/server-api';
 import type { PaginatedList, Pagination } from 'stores/PaginationTypes';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 type PaginatedResponse = {
   total: number;
@@ -81,8 +82,8 @@ const useStreamOutputFilters = (
           ...pagination,
           query: destinationType ? `destination_type:${destinationType}` : pagination.query,
         }),
-        'Loading stream output filters failed with status',
-        'Could not load stream output filters',
+        translate('Loading stream output filters failed with status'),
+        translate('Could not load stream output filters'),
       ),
     placeholderData: keepPreviousData,
   });

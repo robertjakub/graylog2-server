@@ -25,6 +25,7 @@ import {
   keyFn,
 } from 'components/streams/StreamDetails/StreamDataRoutingIntake/hooks/useStreamConnectedPipelines';
 import type { StreamConnectedPipeline } from 'components/streams/StreamDetails/StreamDataRoutingIntake/types';
+import { translate } from 'i18n/translate';
 
 import customColumnRenderers from './customColumnRenderers';
 
@@ -43,7 +44,7 @@ export const DEFAULT_LAYOUT = {
 };
 
 const StreamConnectedPipelines = ({ stream }: Props) => (
-  <Section title="Routing from other Streams" collapsible>
+  <Section title={translate('Routing from other Streams')} collapsible>
     <Row>
       <Col md={12}>
         <PaginatedEntityTable<StreamConnectedPipeline>

@@ -25,12 +25,14 @@ import { IfPermitted, Section, Link } from 'components/common';
 import usePipelines from 'hooks/usePipelines';
 import StreamPipelinesConnectionForm from 'components/streams/StreamDetails/StreamPipelinesConnectionForm';
 import type { Stream } from 'logic/streams/types';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const StreamDataRoutingProcessing = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const { id: streamId } = stream;
   const { data: connectedPipelines, isInitialLoading: isLoadingConnectPipelines } =
     usePipelinesConnectedStream(streamId);
@@ -44,7 +46,7 @@ const StreamDataRoutingProcessing = ({ stream }: Props) => {
     <>
       {StreamIlluminateProcessingSection && <StreamIlluminateProcessingSection stream={stream} />}
       <Section
-        title="Pipelines"
+        title={t('Pipelines')}
         actions={
           <IfPermitted permissions={`streams:edit:${streamId}`}>
             <StreamPipelinesConnectionForm
@@ -57,7 +59,7 @@ const StreamDataRoutingProcessing = ({ stream }: Props) => {
         <Table condensed>
           <thead>
             <tr>
-              <th>Pipeline</th>
+              <th>{t('Pipeline')}</th>
             </tr>
           </thead>
           <tbody>
@@ -71,7 +73,7 @@ const StreamDataRoutingProcessing = ({ stream }: Props) => {
               ))}
             {!hasConnectedPipelines && (
               <tr>
-                <td>This stream is not connected to any Pipeline.</td>
+                <td>{t('This stream is not connected to any Pipeline.')}</td>
               </tr>
             )}
           </tbody>

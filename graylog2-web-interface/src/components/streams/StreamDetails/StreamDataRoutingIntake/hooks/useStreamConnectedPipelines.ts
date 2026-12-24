@@ -23,6 +23,7 @@ import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
 import { defaultOnError } from 'util/conditional/onError';
 import type { StreamConnectedPipeline } from 'components/streams/StreamDetails/StreamDataRoutingIntake/types';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -84,8 +85,8 @@ const useStreamConnectedPipelines = (
     queryFn: () =>
       defaultOnError(
         fetchStreamConnectedPipelines(streamId, searchParams),
-        'Loading connected Pipelines failed with status',
-        'Could not load connected Pipelines',
+        translate('Loading connected Pipelines failed with status'),
+        translate('Could not load connected Pipelines'),
       ),
     placeholderData: keepPreviousData,
     enabled,

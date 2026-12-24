@@ -25,8 +25,10 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import useCreateStreamRule from 'components/streamrules/hooks/useCreateStreamRule';
 import StartStreamAfterRuleCreateDialog from 'components/streamrules/StartStreamAfterRuleCreateDialog';
+import useTranslation from 'i18n/useTranslation';
 
 import StreamRuleModal from './StreamRuleModal';
+import { translate } from 'i18n/translate';
 
 type Props = {
   bsSize?: BsSize;
@@ -42,13 +44,14 @@ type Props = {
 const CreateStreamRuleButton = ({
   bsSize = undefined,
   bsStyle = undefined,
-  buttonText = 'Create Rule',
+  buttonText,
   className = undefined,
   disabled = false,
   streamId,
   streamTitle = undefined,
   streamIsPaused = false,
 }: Props) => {
+  const { t } = useTranslation();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const toggleCreateModal = useCallback(() => setShowCreateModal((cur) => !cur), []);
   const sendTelemetry = useSendTelemetry();
@@ -79,14 +82,14 @@ const CreateStreamRuleButton = ({
         disabled={disabled}
         className={className}
         onClick={openCreateStreamRuleModal}>
-        {buttonText}
+        {buttonText ?? translate('Create Rule')}
       </Button>
       {showCreateModal && (
         <StreamRuleModal
           onClose={toggleCreateModal}
-          title="New Stream Rule"
-          submitButtonText="Create Rule"
-          submitLoadingText="Creating Rule..."
+          title={t('New Stream Rule')}
+          submitButtonText={t('Create Rule')}
+          submitLoadingText={t('Creating Rule...')}
           onSubmit={onSaveStreamRule}
         />
       )}

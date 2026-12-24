@@ -25,6 +25,7 @@ import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/ou
 import FilterRuleCreateButton from 'components/streams/StreamDetails/output-filter/FilterRuleCreateButton';
 import { Alert } from 'components/bootstrap';
 import type { PaginatedList as PaginatedListType } from 'stores/PaginationTypes';
+import useTranslation from 'i18n/useTranslation';
 
 import FilterStatusCell from './FilterStatusCell';
 import FilterActions from './FilterActions';
@@ -104,6 +105,7 @@ const FilterRulesList = ({
   onPaginationChange,
   requiredPermissions,
 }: Props) => {
+  const { t } = useTranslation();
   const {
     list: filters,
     pagination: { total },
@@ -111,15 +113,17 @@ const FilterRulesList = ({
 
   return (
     <StyledSectionComponent
-      title="Filter Rules"
+      title={t('Filter Rules')}
       headerActions={
         <IfPermitted permissions={requiredPermissions}>
           <FilterRuleCreateButton destinationType={destinationType} streamId={streamId} />
         </IfPermitted>
       }>
       <Alert bsStyle="default">
-        Messages which meet the criteria of the following filter rule(s) will not be routed to the{' '}
-        {destinationType === 'indexer' ? 'Index Set' : 'Data Lake'}.
+        {t(
+          'Messages which meet the criteria of the following filter rule(s) will not be routed to the {destination}.',
+          { destination: destinationType === 'indexer' ? t('Index Set') : t('Data Lake') },
+        )}
       </Alert>
       <PaginatedList
         totalItems={total}
@@ -134,7 +138,7 @@ const FilterRulesList = ({
           headers={TABLE_HEADERS}
           headerCellFormatter={_headerCellFormatter}
           sortByKey="title"
-          noDataText={<NoSearchResult>No filter have been found.</NoSearchResult>}
+          noDataText={<NoSearchResult>{t('No filter have been found.')}</NoSearchResult>}
           rows={filters.toJS()}
           dataRowFormatter={buildFilterItem(destinationType, requiredPermissions)}
         />

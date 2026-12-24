@@ -33,6 +33,8 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import useQuery from 'routing/useQuery';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { MoreActionsMenu } from 'components/common/MoreActions';
+import { translate } from 'i18n/translate';
+import useTranslation from 'i18n/useTranslation';
 
 import StreamDataRoutingIntake from './StreamDataRoutingIntake';
 import StreamDataRoutingProcessing from './StreamDataRoutingProcessing';
@@ -147,13 +149,14 @@ const ThroughputCol = styled(Col)`
 
 const getPageDescription = (segment: DetailsSegment) => (
   <span>
-    {segment === INTAKE_SEGMENT && INTAKE_DESCRIPTION}
-    {segment === PROCESSING_SEGMENT && PROCESSING_DESCRIPTION}
-    {segment === DESTINATIONS_SEGMENT && DESTINATION_DESCRIPTION}
+    {segment === INTAKE_SEGMENT && translate(INTAKE_DESCRIPTION)}
+    {segment === PROCESSING_SEGMENT && translate(PROCESSING_DESCRIPTION)}
+    {segment === DESTINATIONS_SEGMENT && translate(DESTINATION_DESCRIPTION)}
   </span>
 );
 
 const StreamDetails = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const { segment } = useQuery();
   const [currentSegment, setCurrentSegment] = useState<DetailsSegment>((segment as DetailsSegment) || INTAKE_SEGMENT);
   const DataLakeJobComponent = PluginStore.exports('dataLake')?.[0]?.DataLakeJobs;
@@ -189,9 +192,12 @@ const StreamDetails = ({ stream }: Props) => {
   const onUpdate = useCallback(
     (newStream: Partial<Stream>) =>
       updateStream({ streamId: stream.id, data: newStream }).then(() => {
-        UserNotification.success(`Stream '${newStream.title}' was updated successfully.`, 'Success');
+        UserNotification.success(
+          t('Stream ‘{title}’ was updated successfully.', { title: newStream.title }),
+          t('Success'),
+        );
       }),
-    [stream.id, updateStream],
+    [stream.id, updateStream, t],
   );
 
   return (
@@ -208,7 +214,7 @@ const StreamDetails = ({ stream }: Props) => {
 
             <IfPermitted permissions={`streams:edit:${stream.id}`}>
               <MoreActionsMenu id="stream-actions">
-                <MenuItem onClick={() => toggleUpdateModal()}>Edit</MenuItem>
+                <MenuItem onClick={() => toggleUpdateModal()}>{t('Edit')}</MenuItem>
               </MoreActionsMenu>
             </IfPermitted>
           </LeftCol>
@@ -218,7 +224,7 @@ const StreamDetails = ({ stream }: Props) => {
         <Row className="content no-bm">
           <Col xs={10}>
             <StyledSectionGrid>
-              <h3>Data Routing</h3>
+              <h3>{t('Data Routing')}</h3>
               <MainDetailsRow>
                 <StyledSegmentedControl<DetailsSegment>
                   data={SEGMENTS_DETAILS}
@@ -231,7 +237,7 @@ const StreamDetails = ({ stream }: Props) => {
             <p className="description">{getPageDescription(currentSegment)}</p>
           </Col>
           <ThroughputCol xs={2}>
-            <strong>Throughput</strong>
+            <strong>{t('Throughput')}</strong>
             <ThroughputCell stream={stream} />
           </ThroughputCol>
         </Row>
@@ -244,11 +250,11 @@ const StreamDetails = ({ stream }: Props) => {
         </SegmentContainer>
         {showUpdateModal && (
           <StreamModal
-            title="Editing Stream"
+            title={t('Editing Stream')}
             onSubmit={onUpdate}
             onClose={toggleUpdateModal}
-            submitButtonText="Update stream"
-            submitLoadingText="Updating stream..."
+            submitButtonText={t('Update stream')}
+            submitLoadingText={t('Updating stream...')}
             initialValues={stream}
             indexSets={indexSets}
           />

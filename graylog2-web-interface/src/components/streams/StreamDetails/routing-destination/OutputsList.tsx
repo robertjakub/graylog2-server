@@ -24,6 +24,7 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import type { ConfigurationFormData } from 'components/configurationforms';
 import type { AvailableOutputRequestedConfiguration } from 'components/streams/useAvailableOutputTypes';
+import useTranslation from 'i18n/useTranslation';
 
 import OutputItem from './OutputItem';
 
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const OutputsList = ({ outputs, streamId, getTypeDefinition, isLoadingOutputTypes }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const { updateOutput } = useOutputMutations();
 
@@ -51,7 +53,7 @@ const OutputsList = ({ outputs, streamId, getTypeDefinition, isLoadingOutputType
     <Table condensed>
       <thead>
         <tr>
-          <th colSpan={2}>Name</th>
+          <th colSpan={2}>{t('Name')}</th>
         </tr>
       </thead>
       <tbody>
@@ -68,7 +70,7 @@ const OutputsList = ({ outputs, streamId, getTypeDefinition, isLoadingOutputType
 
         {outputs.length <= 0 && (
           <tr>
-            <td colSpan={2}>No output defined.</td>
+            <td colSpan={2}>{t('No output defined.')}</td>
           </tr>
         )}
       </tbody>

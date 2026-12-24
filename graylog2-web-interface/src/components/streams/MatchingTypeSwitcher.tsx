@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import usePermissions from 'hooks/usePermissions';
 import type { Stream } from 'logic/streams/types';
 import useStreamMutations from 'hooks/useStreamMutations';
+import useTranslation from 'i18n/useTranslation';
 
 const StreamRuleConnector = styled.div(
   ({ theme }) => css`
@@ -55,6 +56,7 @@ type Props = {
 };
 
 const MatchingTypeSwitcher = ({ stream, onChange }: Props) => {
+  const { t } = useTranslation();
   const [matchingType, setMatchingType] = useState<'AND' | 'OR' | undefined>(undefined);
   const { isPermitted } = usePermissions();
   const { updateStream } = useStreamMutations();
@@ -82,7 +84,7 @@ const MatchingTypeSwitcher = ({ stream, onChange }: Props) => {
         <Input
           id="streamrule-and-connector"
           type="radio"
-          label="A message must match all of the following rules"
+          label={t('A message must match all of the following rules')}
           checked={stream.matching_type === 'AND'}
           onChange={() => setMatchingType('AND')}
           disabled={disabled}
@@ -90,7 +92,7 @@ const MatchingTypeSwitcher = ({ stream, onChange }: Props) => {
         <Input
           id="streamrule-or-connector"
           type="radio"
-          label="A message must match at least one of the following rules"
+          label={t('A message must match at least one of the following rules')}
           checked={stream.matching_type === 'OR'}
           onChange={() => setMatchingType('OR')}
           disabled={disabled}
@@ -102,8 +104,9 @@ const MatchingTypeSwitcher = ({ stream, onChange }: Props) => {
           title={`Switch matching type to ${matchingType === 'AND' ? 'ALL' : 'ANY'}`}
           onConfirm={() => handleTypeChange(matchingType)}
           onCancel={() => setMatchingType(undefined)}>
-          You are about to change how rules are applied to this stream, do you want to continue? Changes will take
-          effect immediately.
+          {t(
+            'You are about to change how rules are applied to this stream, do you want to continue? Changes will take effect immediately.',
+          )}
         </ConfirmDialog>
       )}
     </StreamRuleConnector>

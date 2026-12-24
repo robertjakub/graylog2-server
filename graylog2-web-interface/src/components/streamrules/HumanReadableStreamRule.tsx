@@ -22,9 +22,13 @@ import type { StreamRule } from 'logic/streams/types';
 import STREAM_RULE_TYPES from 'logic/streams/streamRuleTypes';
 import useStreamRuleTypes from 'components/streams/hooks/useStreamRuleTypes';
 import type { StubResponse } from 'util/UtilityTypes';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type StreamRuleInputs = StubResponse<typeof StreamRulesInputs.list>['inputs'];
 
+// NOT a catalog message: `<empty>` is ICU *tag* syntax, so react-intl would parse
+// the angle brackets as a rich-text placeholder instead of literal text.
 const EMPTY_TAG = '<empty>';
 
 const formatRuleValue = (inputs: StreamRuleInputs | undefined, streamRule: Partial<StreamRule>) => {
@@ -35,7 +39,8 @@ const formatRuleValue = (inputs: StreamRuleInputs | undefined, streamRule: Parti
       return `${input.title} (${input.name}: ${input.id})`;
     }
 
-    return `<deleted input>: ${streamRule.value})`;
+    // same ICU-tag hazard as EMPTY_TAG, so this stays a plain string too
+    return `<deleted input>: ${streamRule.value}`;
   }
 
   if (streamRule.type !== STREAM_RULE_TYPES.FIELD_PRESENCE) {
@@ -67,19 +72,22 @@ type Props = {
 };
 
 const HumanReadableStreamRule = ({ streamRule, inputs }: Props) => {
+  const { t } = useTranslation();
   const { data: streamRuleTypes } = useStreamRuleTypes();
   const streamRuleType = streamRuleTypes?.find(({ id }) => id === streamRule.type);
-  const negation = streamRule.inverted ? 'not ' : null;
-  const longDesc = streamRuleType ? streamRuleType.long_desc : null;
+  // Negation is part of the message, not a suffix: Polish puts "nie" before the
+  // verb, English after it, so a concatenated "must not" cannot be translated.
+  const verb = streamRule.inverted ? t('must not') : t('must');
+  const longDesc = streamRuleType ? translate(streamRuleType.long_desc) : '';
 
   if (streamRule.type === STREAM_RULE_TYPES.ALWAYS_MATCHES) {
-    return <span>Rule always matches</span>;
+    return <span>{t('Rule always matches')}</span>;
   }
 
   return (
     <span>
-      <em>{formatRuleField(streamRule)}</em> <strong>must {negation}</strong>
-      {longDesc} <em>{formatRuleValue(inputs, streamRule)}</em>
+      <em>{formatRuleField(streamRule)}</em> <strong>{verb}</strong> {longDesc}{' '}
+      <em>{formatRuleValue(inputs, streamRule)}</em>
     </span>
   );
 };

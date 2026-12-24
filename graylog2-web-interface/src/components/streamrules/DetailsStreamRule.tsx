@@ -27,6 +27,7 @@ import useStreamRulesInputs from 'hooks/useStreamRulesInputs';
 import useStreamRuleMutations from 'hooks/useStreamRuleMutations';
 import type { StreamRule as StreamRuleTypeDefinition, Stream, StreamRuleData } from 'logic/streams/types';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 const ActionButtonsWrap = styled.span(
   ({ theme }) => css`
@@ -49,6 +50,7 @@ type Props = {
 };
 
 const DetailsStreamRule = ({ stream, streamRule, onSubmit = () => {}, onDelete = () => {} }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [showStreamRuleForm, setShowStreamRuleForm] = useState(false);
   const [showConfirmDelete, setShowConfirmDelete] = useState(false);
@@ -75,10 +77,14 @@ const DetailsStreamRule = ({ stream, streamRule, onSubmit = () => {}, onDelete =
         bsStyle="default"
         bsSize="xsmall"
         onClick={() => setShowStreamRuleForm(true)}
-        title="Edit stream rule">
+        title={t('Edit stream rule')}>
         <Icon name="edit_square" type="regular" />
       </StyledDeleteButton>
-      <Button bsStyle="danger" bsSize="xsmall" onClick={() => setShowConfirmDelete(true)} title="Delete stream rule">
+      <Button
+        bsStyle="danger"
+        bsSize="xsmall"
+        onClick={() => setShowConfirmDelete(true)}
+        title={t('Delete stream rule')}>
         <Icon name="delete" type="regular" />
       </Button>
     </ActionButtonsWrap>
@@ -99,9 +105,9 @@ const DetailsStreamRule = ({ stream, streamRule, onSubmit = () => {}, onDelete =
         <StreamRuleModal
           initialValues={streamRule}
           onClose={() => setShowStreamRuleForm(false)}
-          title="Edit Stream Rule"
-          submitButtonText="Update Rule"
-          submitLoadingText="Updating Rule..."
+          title={t('Edit Stream Rule')}
+          submitButtonText={t('Update Rule')}
+          submitLoadingText={t('Updating Rule...')}
           onSubmit={_onSubmit}
         />
       )}
@@ -110,9 +116,9 @@ const DetailsStreamRule = ({ stream, streamRule, onSubmit = () => {}, onDelete =
           show={showConfirmDelete}
           onConfirm={onConfirmDelete}
           onCancel={() => setShowConfirmDelete(false)}
-          title="Delete stream rule."
+          title={t('Delete stream rule.')}
           btnConfirmText="Ok">
-          Do you really want to delete this stream rule?
+          {t('Do you really want to delete this stream rule?')}
         </ConfirmDialog>
       )}
     </tr>

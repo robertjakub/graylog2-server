@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { ConfirmDialog } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type Props = {
   show: boolean;
@@ -35,9 +36,9 @@ const StartStreamAfterRuleCreateDialog = ({
 }: Props) => (
   <ConfirmDialog
     show={show}
-    title="Start stream?"
+    title={translate('Start stream?')}
     btnConfirmText="Start Stream"
-    submitLoadingText="Starting Stream..."
+    submitLoadingText={translate('Starting Stream...')}
     isAsyncSubmit
     isSubmitting={isSubmitting}
     onConfirm={onConfirm}

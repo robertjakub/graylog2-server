@@ -20,6 +20,7 @@ import type { Stream, MatchData } from 'logic/streams/types';
 import StreamRule from 'components/streamrules/StreamRule';
 import { Spinner } from 'components/common';
 import { ListGroup, ListGroupItem } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   matchData?: MatchData;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const StreamRuleList = ({ matchData = undefined, onDelete = () => {}, onSubmit = () => {}, stream }: Props) => {
+  const { t } = useTranslation();
   if (!stream) {
     return <Spinner />;
   }
@@ -49,7 +51,7 @@ const StreamRuleList = ({ matchData = undefined, onDelete = () => {}, onSubmit =
           />
         ))}
 
-      {!hasStreamRules && <ListGroupItem>No rules defined.</ListGroupItem>}
+      {!hasStreamRules && <ListGroupItem>{t('No rules defined.')}</ListGroupItem>}
     </ListGroup>
   );
 };

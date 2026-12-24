@@ -22,6 +22,8 @@ import { FormikInput, ModalSubmit } from 'components/common';
 import { formHasErrors, getValueFromInput } from 'util/FormsUtils';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
 import FilterRulesFields from 'components/streams/StreamDetails/output-filter/FilterRulesFields';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   title: string;
@@ -31,6 +33,7 @@ type Props = {
 };
 
 const FilterRuleForm = ({ title, filterRule, onCancel, handleSubmit }: Props) => {
+  const { t } = useTranslation();
   const validate = (values: StreamOutputFilterRule) => {
     const { title: currentTitle, rule } = values;
     let errors = {};
@@ -74,14 +77,26 @@ const FilterRuleForm = ({ title, filterRule, onCancel, handleSubmit }: Props) =>
                 <Modal.Title>{title}</Modal.Title>
               </Modal.Header>
               <Modal.Body>
-                <FormikInput id="title" name="title" label="Title" help="Rule title" error={errors.title} required />
-                <FormikInput id="description" name="description" label="Description" help="Rule description" />
+                <FormikInput
+                  id="title"
+                  name="title"
+                  label={t('Title')}
+                  help={t('Rule title')}
+                  error={errors.title}
+                  required
+                />
+                <FormikInput
+                  id="description"
+                  name="description"
+                  label={t('Description')}
+                  help={t('Rule description')}
+                />
                 <Field name="status">
                   {({ field: { name, value }, meta }) => (
                     <Input
                       id={name}
                       error={meta?.error}
-                      label="Enabled"
+                      label={t('Enabled')}
                       type="checkbox"
                       onChange={onStatusChange}
                       checked={value === 'enabled'}
@@ -89,7 +104,7 @@ const FilterRuleForm = ({ title, filterRule, onCancel, handleSubmit }: Props) =>
                     />
                   )}
                 </Field>
-                <label htmlFor="rule_builder">Rule Builder</label>
+                <label htmlFor="rule_builder">{t('Rule Builder')}</label>
                 {errors?.rule && <p className="text-danger">{errors.rule as React.ReactNode}</p>}
                 <FilterRulesFields type="condition" />
                 <Modal.Footer>
@@ -99,8 +114,8 @@ const FilterRuleForm = ({ title, filterRule, onCancel, handleSubmit }: Props) =>
                     onSubmit={onSubmit}
                     onCancel={onCancel}
                     disabledSubmit={!isValid || values?.rule?.errors?.length > 0}
-                    submitButtonText={values?.id ? 'Update' : 'Create'}
-                    submitLoadingText={values?.id ? 'Updating filter' : 'Saving filter'}
+                    submitButtonText={values?.id ? translate('Update') : translate('Create')}
+                    submitLoadingText={values?.id ? translate('Updating filter') : translate('Saving filter')}
                   />
                 </Modal.Footer>
               </Modal.Body>

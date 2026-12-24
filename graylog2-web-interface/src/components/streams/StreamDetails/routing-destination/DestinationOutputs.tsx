@@ -29,12 +29,14 @@ import SectionCountLabel from 'components/streams/StreamDetails/SectionCountLabe
 import AddOutputButton from 'components/streams/StreamDetails/routing-destination/AddOutputButton';
 import OutputsList from 'components/streams/StreamDetails/routing-destination/OutputsList';
 import DestinationSwitch from 'components/streams/StreamDetails/routing-destination/DestinationSwitch';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const DestinationOutputs = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const { data, isInitialLoading } = useStreamOutputs(stream.id);
   const { data: outputs, isInitialLoading: isLoadingOutput } = useOutputs();
   const { data: availableOutputTypes, isInitialLoading: isLoadingOutputTypes } = useAvailableOutputTypes();
@@ -63,14 +65,14 @@ const DestinationOutputs = ({ stream }: Props) => {
 
   return (
     <Section
-      title="Outputs"
+      title={t('Outputs')}
       collapsible
       defaultClosed
       disableCollapseButton={!hasAssignedOutput}
       headerLeftSection={
         <>
           <DestinationSwitch
-            aria-label="Toggle Output"
+            aria-label={t('Toggle Output')}
             name="toggle-indexset"
             checked={hasAssignedOutput}
             disabled

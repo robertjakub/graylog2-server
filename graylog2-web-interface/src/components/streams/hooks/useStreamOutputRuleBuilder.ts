@@ -28,6 +28,7 @@ import type {
 import { RuleBuilderTypes } from 'components/rules/rule-builder/types';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 type FunctionDescriptor = Awaited<
   ReturnType<typeof StreamDestinationsFiltersBuilder.getConditions>
@@ -102,8 +103,8 @@ const useStreamOutputRuleBuilder = () => {
     queryFn: () =>
       defaultOnError(
         fetchRuleConditions(),
-        'Loading Stream Output Filter Rule Builder Conditions list failed with status',
-        'Could not load Stream Output Filter Rule Builder Conditions list.',
+        translate('Loading Stream Output Filter Rule Builder Conditions list failed with status'),
+        translate('Could not load Stream Output Filter Rule Builder Conditions list.'),
       ),
 
     placeholderData: keepPreviousData,

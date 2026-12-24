@@ -23,6 +23,7 @@ import UserNotification from 'util/UserNotification';
 import useStreamRuleMutations from 'hooks/useStreamRuleMutations';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 type CreateStreamRuleHandler = (streamRuleId: string | undefined | null, streamRule: StreamRuleData) => Promise<void>;
 
@@ -52,7 +53,7 @@ const useCreateStreamRule = ({ streamId, streamIsPaused }: Props): Result => {
       app_pathname: 'streams',
       app_action_value: 'stream-item-rule',
     });
-    UserNotification.success('Stream rule was created successfully.', 'Success');
+    UserNotification.success(translate('Stream rule was created successfully.'), translate('Success'));
     queryClient.invalidateQueries({
       queryKey: ['stream', streamId],
     });

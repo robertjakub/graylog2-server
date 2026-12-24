@@ -20,6 +20,7 @@ import type { Stream } from 'logic/streams/types';
 import { Button } from 'components/bootstrap';
 import { LinkContainer, IfPermitted } from 'components/common';
 import Routes from 'routing/Routes';
+import { translate } from 'i18n/translate';
 
 type Props = {
   stream: Stream;
@@ -29,7 +30,7 @@ const ExpandedDestinationFilterRulesActions = ({ stream }: Props) => (
   <IfPermitted permissions={[`streams:edit:${stream.id}`]}>
     <LinkContainer to={`${Routes.stream_view(stream.id)}?segment=destinations`}>
       <Button bsStyle="link" bsSize="xsmall" disabled={stream.is_default || !stream.is_editable}>
-        Manage Filter Rules
+        {translate('Manage Filter Rules')}
       </Button>
     </LinkContainer>
   </IfPermitted>

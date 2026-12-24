@@ -34,6 +34,7 @@ import type {
   AvailableOutputTypes,
 } from 'components/streams/useAvailableOutputTypes';
 import { Icon } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
@@ -54,6 +55,7 @@ const SegmentedContainer = styled.div(
 type SegmentType = 'create' | 'assign';
 
 const AddOutputButton = ({ stream, getTypeDefinition, assignableOutputs, availableOutputTypes }: Props) => {
+  const { t } = useTranslation();
   const [showAddOutput, setShowAddOutput] = useState(false);
   const sendTelemetry = useSendTelemetry();
   const { addStreamOutput } = useStreamOutputMutation();
@@ -113,13 +115,13 @@ const AddOutputButton = ({ stream, getTypeDefinition, assignableOutputs, availab
 
   return (
     <>
-      <Button bsStyle="default" bsSize="sm" onClick={onShowAddOutput} title="Edit Output">
-        <Icon name="add" size="sm" /> Add output
+      <Button bsStyle="default" bsSize="sm" onClick={onShowAddOutput} title={t('Edit Output')}>
+        <Icon name="add" size="sm" /> {t('Add output')}
       </Button>
       {showAddOutput && (
         <BootstrapModalWrapper showModal onHide={() => setShowAddOutput(false)}>
           <Modal.Header>
-            <Modal.Title>Add output to stream</Modal.Title>
+            <Modal.Title>{t('Add output to stream')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <SegmentedControl<SegmentType> data={SEGMENTS} value={currentSegment} onChange={setCurrentSegment} />

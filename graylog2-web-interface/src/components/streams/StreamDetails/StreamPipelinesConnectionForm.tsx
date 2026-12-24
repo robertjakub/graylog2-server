@@ -27,6 +27,7 @@ import type { PipelineType } from 'components/pipelines/types';
 import useStreamPipelinesConnectionMutation from 'components/streams/hooks/useStreamPipelinesConnections';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   streamId: string;
@@ -43,6 +44,7 @@ const formatPipelines = (pipelines: Array<Partial<PipelineType>>): Array<Formatt
   pipelines.map((s) => ({ value: s.id, label: s.title })).sort((s1, s2) => naturalSort(s1.label, s2.label));
 
 const StreamPipelinesConnectionForm = ({ streamId, pipelines, connectedPipelines }: Props) => {
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState<boolean>(false);
   const { isPermitted } = usePermissions();
   const queryClient = useQueryClient();
@@ -89,30 +91,31 @@ const StreamPipelinesConnectionForm = ({ streamId, pipelines, connectedPipelines
 
   const pipelinesHelp = (
     <span>
-      Select the pipelines you want to connect to this stream, or create one in the{' '}
-      <Link to={Routes.SYSTEM.PIPELINES.OVERVIEW}>Pipelines page</Link>.
+      {t('Select the pipelines you want to connect to this stream, or create one in the {link}.', {
+        link: <Link to={Routes.SYSTEM.PIPELINES.OVERVIEW}>{t('Pipelines page')}</Link>,
+      })}
     </span>
   );
 
   return (
     <>
       <Button disabled={!isPermitted('pipeline_connection:edit')} onClick={openModal} bsStyle="info">
-        Edit pipelines connection
+        {t('Edit pipelines connection')}
       </Button>
       {showModal && (
         <BootstrapModalForm
           show={showModal}
           title={
             <span>
-              Edit connections for <em>stream</em>
+              {t('Edit connections for')} <em>{t('stream')}</em>
             </span>
           }
           onSubmitForm={onSave}
           onCancel={onCancel}
-          submitButtonText="Update connections">
+          submitButtonText={t('Update connections')}>
           <fieldset>
             <FormGroup id="pipelinesConnections">
-              <ControlLabel>Pipelines</ControlLabel>
+              <ControlLabel>{t('Pipelines')}</ControlLabel>
               <SelectableList
                 options={formatPipelines(notConnectedPipelines)}
                 onChange={onPipelineChange}

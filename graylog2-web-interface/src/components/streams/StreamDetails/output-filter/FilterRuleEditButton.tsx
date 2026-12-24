@@ -27,6 +27,7 @@ import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/ou
 import useStreamOutputRuleMutation from 'components/streams/hooks/useStreamOutputRuleMutation';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   filterRule: StreamOutputFilterRule;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const FilterRuleEditButton = ({ streamId, filterRule, destinationType }: Props) => {
+  const { t } = useTranslation();
   const [showForm, setShowForm] = useState(false);
   const { updateStreamOutputRule } = useStreamOutputRuleMutation();
   const sendTelemetry = useSendTelemetry();
@@ -65,12 +67,12 @@ const FilterRuleEditButton = ({ streamId, filterRule, destinationType }: Props) 
 
   return (
     <>
-      <Button bsStyle="default" bsSize="xs" onClick={onClick} title="Edit">
+      <Button bsStyle="default" bsSize="xs" onClick={onClick} title={t('Edit')}>
         <Icon name="edit_square" />
       </Button>
       {showForm && (
         <FilterRuleForm
-          title="Edit Filter Rule"
+          title={t('Edit Filter Rule')}
           filterRule={{ ...filterRule, destination_type: destinationType }}
           onCancel={() => setShowForm(false)}
           handleSubmit={handleSubmit}

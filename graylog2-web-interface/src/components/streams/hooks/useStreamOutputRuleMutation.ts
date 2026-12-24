@@ -20,6 +20,7 @@ import { StreamDestinationsFilters } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
+import { translate } from 'i18n/translate';
 
 type StreamOutputParam = { streamId: string; filterOutputRule: StreamOutputFilterRule };
 
@@ -42,13 +43,16 @@ const useStreamOutputRuleMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Creating stream output filter rule failed with status: ${errorThrown}`,
-        'Could not create stream output filter rule',
+        translate('Creating stream output filter rule failed with status: {error}', { error: errorThrown }),
+        translate('Could not create stream output filter rule'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Stream Output filter rule has been successfully created.', 'Success!');
+      UserNotification.success(
+        translate('Stream Output filter rule has been successfully created.'),
+        translate('Success!'),
+      );
       invalidateStreamQueries();
     },
   });
@@ -57,13 +61,16 @@ const useStreamOutputRuleMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Updating stream output filter rule failed with status: ${errorThrown}`,
-        'Could not update stream output filter rule',
+        translate('Updating stream output filter rule failed with status: {error}', { error: errorThrown }),
+        translate('Could not update stream output filter rule'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Stream Output filter rule has been successfully updated.', 'Success!');
+      UserNotification.success(
+        translate('Stream Output filter rule has been successfully updated.'),
+        translate('Success!'),
+      );
       invalidateStreamQueries();
     },
   });
@@ -72,13 +79,16 @@ const useStreamOutputRuleMutation = () => {
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Deleting stream output filter rule failed with status: ${errorThrown}`,
-        'Could not delete stream output filter rule',
+        translate('Deleting stream output filter rule failed with status: {error}', { error: errorThrown }),
+        translate('Could not delete stream output filter rule'),
       );
     },
 
     onSuccess: () => {
-      UserNotification.success('Stream Output filter rule has been successfully removed.', 'Success!');
+      UserNotification.success(
+        translate('Stream Output filter rule has been successfully removed.'),
+        translate('Success!'),
+      );
       invalidateStreamQueries();
     },
   });

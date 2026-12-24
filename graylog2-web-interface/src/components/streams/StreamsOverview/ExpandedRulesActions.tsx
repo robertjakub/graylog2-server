@@ -24,12 +24,14 @@ import Routes from 'routing/Routes';
 import { LinkContainer, IfPermitted } from 'components/common';
 import useCreateStreamRule from 'components/streamrules/hooks/useCreateStreamRule';
 import StartStreamAfterRuleCreateDialog from 'components/streamrules/StartStreamAfterRuleCreateDialog';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const RulesSectionActions = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const [showAddRuleModal, setShowAddRuleModal] = useState(false);
 
   const isDefaultStream = stream.is_default;
@@ -50,21 +52,21 @@ const RulesSectionActions = ({ stream }: Props) => {
       <IfPermitted permissions={[`streams:edit:${stream.id}`]}>
         <LinkContainer to={Routes.stream_edit(stream.id)}>
           <Button bsStyle="link" bsSize="xsmall" disabled={isDefaultStream || isNotEditable}>
-            Manage Rules
+            {t('Manage Rules')}
           </Button>
         </LinkContainer>
       </IfPermitted>
       <IfPermitted permissions={[`streams:edit:${stream.id}`]}>
         <Button bsStyle="info" bsSize="xsmall" disabled={isDefaultStream || isNotEditable} onClick={toggleAddRuleModal}>
-          Quick Add Rule
+          {t('Quick Add Rule')}
         </Button>
       </IfPermitted>
       {showAddRuleModal && (
         <StreamRuleModal
           onClose={toggleAddRuleModal}
-          title="New Stream Rule"
-          submitButtonText="Create Rule"
-          submitLoadingText="Creating Rule..."
+          title={t('New Stream Rule')}
+          submitButtonText={t('Create Rule')}
+          submitLoadingText={t('Creating Rule...')}
           onSubmit={onCreateStreamRule}
         />
       )}

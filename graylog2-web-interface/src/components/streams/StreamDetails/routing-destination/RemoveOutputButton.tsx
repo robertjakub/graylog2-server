@@ -22,6 +22,7 @@ import { ConfirmDialog, IconButton } from 'components/common';
 import type { Output } from 'hooks/useOutputs';
 import useStreamOutputMutation from 'hooks/useStreamOutputMutations';
 import { keyFn } from 'hooks/useStreamOutputs';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   output: Output;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const RemoveOutputButton = ({ output, streamId }: Props) => {
+  const { t } = useTranslation();
   const [showConfirmRemove, setShowConfirmRemove] = useState(false);
   const { removeStreamOutput } = useStreamOutputMutation();
   const queryClient = useQueryClient();
@@ -44,7 +46,7 @@ const RemoveOutputButton = ({ output, streamId }: Props) => {
       <IconButton
         name="delete"
         iconType="regular"
-        title="Remove Output"
+        title={t('Remove Output')}
         bsStyle="danger"
         onClick={() => setShowConfirmRemove(true)}
       />
@@ -52,8 +54,8 @@ const RemoveOutputButton = ({ output, streamId }: Props) => {
         show={showConfirmRemove}
         onConfirm={onConfirmRemoveOutput}
         onCancel={() => setShowConfirmRemove(false)}
-        title="Remove Output">
-        <p>Do you really want to remove this output from the stream?</p>
+        title={t('Remove Output')}>
+        <p>{t('Do you really want to remove this output from the stream?')}</p>
       </ConfirmDialog>
     </>
   );

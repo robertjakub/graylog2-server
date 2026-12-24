@@ -37,6 +37,8 @@ import useStreamRulesInputs from 'hooks/useStreamRulesInputs';
 import STREAM_RULE_TYPES from 'logic/streams/streamRuleTypes';
 import useStreamRuleTypes from 'components/streams/hooks/useStreamRuleTypes';
 import useResourceCustomization from 'brand-customization/useResourceCustomization';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type FormValues = Partial<Pick<StreamRule, 'type' | 'field' | 'description' | 'value' | 'inverted'>>;
 
@@ -49,15 +51,15 @@ const validate = (values: FormValues) => {
   let errors = {};
 
   if (!values.type) {
-    errors = { ...errors, type: 'Type is required' };
+    errors = { ...errors, type: translate('Type is required') };
   }
 
   if (shouldDisplayValueInput(values.type) && !values.value) {
-    errors = { ...errors, value: 'Value is required' };
+    errors = { ...errors, value: translate('Value is required') };
   }
 
   if (shouldDisplayFieldInput(values.type) && !values.field) {
-    errors = { ...errors, field: 'Field is required' };
+    errors = { ...errors, field: translate('Field is required') };
   }
 
   return errors;
@@ -86,6 +88,7 @@ const StreamRuleModal = ({
     description: '',
   },
 }: Props) => {
+  const { t } = useTranslation();
   const { enabled, url } = useResourceCustomization('stream_rule_matcher_code');
   const { data: inputs } = useStreamRulesInputs();
   const { data: streamRuleTypes } = useStreamRuleTypes();
@@ -100,9 +103,11 @@ const StreamRuleModal = ({
 
   const streamRuleTypesOptions = useMemo(
     () =>
+      // `short_desc` is server-provided and also identifies the matcher, so only
+      // the display label goes through translate().
       streamRuleTypes?.map(({ id, short_desc }) => ({
         value: id,
-        label: short_desc,
+        label: translate(short_desc),
       })),
 
     [streamRuleTypes],
@@ -133,7 +138,7 @@ const StreamRuleModal = ({
                           <TypeAheadFieldInput
                             id={name}
                             onBlur={onBlur}
-                            label="Field"
+                            label={t('Field')}
                             name={name}
                             error={error && touched ? error : undefined}
                             defaultValue={value}
@@ -145,7 +150,7 @@ const StreamRuleModal = ({
 
                     <Field name="type">
                       {({ field: { name, value, onChange, onBlur }, meta: { error, touched } }) => (
-                        <Input label="Type" id="type" error={error && touched ? error : undefined}>
+                        <Input label={t('Type')} id="type" error={error && touched ? error : undefined}>
                           <Select
                             onBlur={onBlur}
                             onChange={(newValue: number) => {
@@ -163,7 +168,7 @@ const StreamRuleModal = ({
                             }}
                             options={streamRuleTypesOptions}
                             inputId={name}
-                            placeholder="Select a type"
+                            placeholder={t('Select a type')}
                             value={value}
                           />
                         </Input>
@@ -174,7 +179,7 @@ const StreamRuleModal = ({
                       (values.type === STREAM_RULE_TYPES.MATCH_INPUT ? (
                         <Field name="value">
                           {({ field: { name, value, onChange, onBlur }, meta: { error, touched } }) => (
-                            <Input id="value" label="Input" error={error && touched ? error : undefined}>
+                            <Input id="value" label={t('Input')} error={error && touched ? error : undefined}>
                               <Select
                                 onBlur={onBlur}
                                 onChange={(newValue: string) => {
@@ -182,23 +187,23 @@ const StreamRuleModal = ({
                                 }}
                                 options={inputOptions}
                                 inputId={name}
-                                placeholder="Select an input"
-                                aria-label="Select an input"
+                                placeholder={t('Select an input')}
+                                aria-label={t('Select an input')}
                                 value={value}
                               />
                             </Input>
                           )}
                         </Field>
                       ) : (
-                        <FormikInput id="value" label="Value" name="value" />
+                        <FormikInput id="value" label={t('Value')} name="value" />
                       ))}
 
-                    <FormikInput id="inverted" label="Inverted" name="inverted" type="checkbox" />
+                    <FormikInput id="inverted" label={t('Inverted')} name="inverted" type="checkbox" />
                     <FormikInput
                       id="description"
                       label={
                         <>
-                          Description <InputOptionalInfo />
+                          {t('Description')} <InputOptionalInfo />
                         </>
                       }
                       name="description"
@@ -206,12 +211,14 @@ const StreamRuleModal = ({
                     />
 
                     <p>
-                      <strong>Result:</strong> <HumanReadableStreamRule streamRule={values} inputs={inputs} />
+                      <strong>{t('Result:')}</strong> <HumanReadableStreamRule streamRule={values} inputs={inputs} />
                     </p>
                   </Col>
                   <Col md={4}>
                     <Well bsSize="small" className="matcher-github">
-                      The server will try to convert to strings or numbers based on the matcher type as well as it can.
+                      {t(
+                        'The server will try to convert to strings or numbers based on the matcher type as well as it can.',
+                      )}
                       {enabled && (
                         <>
                           <br />
@@ -220,16 +227,16 @@ const StreamRuleModal = ({
                           &nbsp;
                           <a href={url} target="_blank" rel="noopener noreferrer">
                             {' '}
-                            Take a look at the matcher code on GitHub
+                            {t('Take a look at the matcher code on GitHub')}
                           </a>
                         </>
                       )}
                       <br />
                       <br />
-                      Regular expressions use Java syntax.{' '}
+                      {t('Regular expressions use Java syntax.')}{' '}
                       <DocumentationLink
                         page={DocsHelper.PAGES.STREAMS}
-                        title="More information"
+                        title={t('More information')}
                         text={<Icon name="lightbulb_circle" type="regular" />}
                       />
                     </Well>

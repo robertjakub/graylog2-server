@@ -19,12 +19,14 @@ import * as React from 'react';
 import type { Stream } from 'logic/streams/types';
 import useStreamDestinationFilterRuleCount from 'components/streams/hooks/useStreamDestinationFilterRuleCount';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const DestinationFilterRulesCell = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const hasFilterRules = !stream.is_default && stream.is_editable;
   const { data: destinationFilterRuleCount } = useStreamDestinationFilterRuleCount(stream.id, hasFilterRules);
 
@@ -42,7 +44,7 @@ const DestinationFilterRulesCell = ({ stream }: Props) => {
       entityId={stream.id}
       section="destination_filters"
       count={filterRuleCount}
-      label="filter rules"
+      label={t('filter rules')}
     />
   );
 };

@@ -38,13 +38,17 @@ import StreamModal from 'components/streams/StreamModal';
 import usePluggableEntitySharedActions from 'hooks/usePluggableEntitySharedActions';
 import useCreateStreamRule from 'components/streamrules/hooks/useCreateStreamRule';
 import StartStreamAfterRuleCreateDialog from 'components/streamrules/StartStreamAfterRuleCreateDialog';
+import useTranslation from 'i18n/useTranslation';
 
-const DefaultStreamHelp = () => (
-  <HoverForHelp displayLeftMargin>Action not available for the default stream</HoverForHelp>
-);
+const DefaultStreamHelp = () => {
+  const { t } = useTranslation();
+
+  return <HoverForHelp displayLeftMargin>{t('Action not available for the default stream')}</HoverForHelp>;
+};
 
 const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array<IndexSet> }) => {
   const currentUser = useCurrentUser();
+  const { t } = useTranslation();
   const { pauseStream, resumeStream, updateStream, removeStream, cloneStream } = useStreamMutations();
   const { deselectEntity } = useSelectedEntities();
   const [showDeleteModal, setDeleteModal] = useState(false);
@@ -80,12 +84,12 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
     }
 
     // eslint-disable-next-line no-alert
-    if (!stream.disabled && window.confirm(`Do you really want to pause stream '${stream.title}'?`)) {
+    if (!stream.disabled && window.confirm(t('Do you really want to pause stream {title}?', { title: stream.title }))) {
       await pauseStream(stream.id).catch(() => {});
     }
 
     setChangingStatus(false);
-  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream]);
+  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream, t]);
 
   const toggleEntityShareModal = useCallback(() => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.STREAMS.STREAM_ITEM_SHARE_MODAL_OPENED, {
@@ -120,13 +124,16 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
     removeStream(stream.id)
       .then(() => {
         deselectEntity(stream.id);
-        UserNotification.success(`Stream '${stream.title}' was deleted successfully.`, 'Success');
+        UserNotification.success(
+          t('Stream ‘{title}’ was deleted successfully.', { title: stream.title }),
+          t('Success'),
+        );
         toggleDeleteModal();
       })
       .catch((error) => {
-        UserNotification.error(`An error occurred while deleting the stream. ${error}`);
+        UserNotification.error(t('An error occurred while deleting the stream. {error}', { error }));
       });
-  }, [deselectEntity, removeStream, sendTelemetry, stream.id, stream.title, toggleDeleteModal]);
+  }, [deselectEntity, removeStream, sendTelemetry, stream.id, stream.title, toggleDeleteModal, t]);
 
   const { onCreateStreamRule, showStartStreamDialog, onCancelStartStreamDialog, onStartStream, isStartingStream } =
     useCreateStreamRule({
@@ -141,9 +148,12 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
           app_pathname: 'streams',
         });
 
-        UserNotification.success(`Stream '${newStream.title}' was updated successfully.`, 'Success');
+        UserNotification.success(
+          t('Stream ‘{title}’ was updated successfully.', { title: newStream.title }),
+          t('Success'),
+        );
       }),
-    [sendTelemetry, stream.id, updateStream],
+    [sendTelemetry, stream.id, updateStream, t],
   );
 
   const onCloneSubmit = useCallback(
@@ -161,10 +171,13 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
           remove_matches_from_default_stream: newStream.remove_matches_from_default_stream,
         },
       }).then(() => {
-        UserNotification.success(`Stream was successfully cloned as '${newStream.title}'.`, 'Success');
+        UserNotification.success(
+          t('Stream was successfully cloned as ‘{title}’.', { title: newStream.title }),
+          t('Success'),
+        );
       });
     },
-    [sendTelemetry, stream.id, cloneStream],
+    [sendTelemetry, stream.id, cloneStream, t],
   );
 
   return (
@@ -173,7 +186,7 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
         <LinkContainer to={Routes.stream_view(stream.id)}>
           <IconButton
             name="call_split"
-            title="Data routing"
+            title={t('Data routing')}
             bsStyle="default"
             disabled={isNotEditable}
             onClick={() => {
@@ -189,21 +202,21 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
         <IfPermitted permissions={[`streams:changestate:${stream.id}`, `streams:edit:${stream.id}`]} anyPermissions>
           <MenuItem onSelect={onToggleStreamStatus} disabled={isDefaultStream || isNotEditable}>
             {changingStatus ? (
-              <span>{stream.disabled ? 'Starting Stream...' : 'Stopping Stream...'}</span>
+              <span>{stream.disabled ? t('Starting Stream...') : t('Stopping Stream...')}</span>
             ) : (
-              <span>{stream.disabled ? 'Start Stream' : 'Stop Stream'}</span>
+              <span>{stream.disabled ? t('Start Stream') : t('Stop Stream')}</span>
             )}
             {isDefaultStream && <DefaultStreamHelp />}
           </MenuItem>
         </IfPermitted>
         <IfPermitted permissions={`streams:edit:${stream.id}`}>
           <MenuItem onSelect={toggleStreamRuleModal} disabled={isDefaultStream}>
-            Quick Add Rule {isDefaultStream && <DefaultStreamHelp />}
+            {t('Quick Add Rule')} {isDefaultStream && <DefaultStreamHelp />}
           </MenuItem>
         </IfPermitted>
         <IfPermitted permissions={`streams:edit:${stream.id}`}>
           <MenuItem onSelect={toggleUpdateModal} disabled={isDefaultStream}>
-            Edit Stream {isDefaultStream && <DefaultStreamHelp />}
+            {t('Edit Stream')} {isDefaultStream && <DefaultStreamHelp />}
           </MenuItem>
         </IfPermitted>
 
@@ -213,16 +226,16 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
 
         <IfPermitted permissions={[`streams:edit:${stream.id}`]}>
           <MenuItem disabled={isDefaultStream || isNotEditable} href={Routes.stream_edit(stream.id)}>
-            Manage Rules {isDefaultStream && <DefaultStreamHelp />}
+            {t('Manage Rules')} {isDefaultStream && <DefaultStreamHelp />}
           </MenuItem>
         </IfPermitted>
         <HideOnCloud>
           <IfPermitted permissions="stream_outputs:read">
-            <MenuItem href={Routes.stream_outputs(stream.id)}>Manage Outputs</MenuItem>
+            <MenuItem href={Routes.stream_outputs(stream.id)}>{t('Manage Outputs')}</MenuItem>
           </IfPermitted>
         </HideOnCloud>
         <IfPermitted permissions={`streams:edit:${stream.id}`}>
-          <MenuItem href={Routes.stream_alerts(stream.id)}>Manage Alerts</MenuItem>
+          <MenuItem href={Routes.stream_alerts(stream.id)}>{t('Manage Alerts')}</MenuItem>
         </IfPermitted>
         {moreActions}
         <IfPermitted permissions={`streams:edit:${stream.id}`}>
@@ -230,49 +243,49 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
         </IfPermitted>
 
         <MenuItem onSelect={handleSetStartpage} disabled={currentUser.readOnly}>
-          Set as Start Page
+          {t('Set as Start Page')}
         </MenuItem>
 
         <IfPermitted permissions={['streams:create', `streams:read:${stream.id}`]}>
           <MenuItem onSelect={toggleCloneModal} disabled={isDefaultStream}>
-            Clone Stream {isDefaultStream && <DefaultStreamHelp />}
+            {t('Clone Stream')} {isDefaultStream && <DefaultStreamHelp />}
           </MenuItem>
         </IfPermitted>
 
         <IfPermitted permissions={`streams:edit:${stream.id}`}>
           <DeleteMenuItem onSelect={toggleDeleteModal} disabled={isDefaultStream}>
-            Delete Stream {isDefaultStream && <DefaultStreamHelp />}
+            {t('Delete Stream')} {isDefaultStream && <DefaultStreamHelp />}
           </DeleteMenuItem>
         </IfPermitted>
       </MoreActions>
       {showUpdateModal && (
         <StreamModal
-          title="Editing Stream"
+          title={t('Editing Stream')}
           onSubmit={onUpdate}
           onClose={toggleUpdateModal}
-          submitButtonText="Update stream"
-          submitLoadingText="Updating stream..."
+          submitButtonText={t('Update stream')}
+          submitLoadingText={t('Updating stream...')}
           initialValues={stream}
           indexSets={indexSets}
         />
       )}
       {showCloneModal && (
         <StreamModal
-          title="Cloning Stream"
+          title={t('Cloning Stream')}
           initialValues={stream}
           onSubmit={onCloneSubmit}
           onClose={toggleCloneModal}
-          submitButtonText="Clone stream"
-          submitLoadingText="Cloning stream..."
+          submitButtonText={t('Clone stream')}
+          submitLoadingText={t('Cloning stream...')}
           indexSets={indexSets}
         />
       )}
       {showStreamRuleModal && (
         <StreamRuleModal
           onClose={toggleStreamRuleModal}
-          title="New Stream Rule"
-          submitButtonText="Create Rule"
-          submitLoadingText="Creating Rule..."
+          title={t('New Stream Rule')}
+          submitButtonText={t('Create Rule')}
+          submitLoadingText={t('Creating Rule...')}
           onSubmit={onCreateStreamRule}
         />
       )}
@@ -281,7 +294,7 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
           entityId={stream.id}
           entityType="stream"
           entityTitle={stream.title}
-          description="Search for a User or Team to add as collaborator on this stream."
+          description={t('Search for a User or Team to add as collaborator on this stream.')}
           onClose={toggleEntityShareModal}
         />
       )}

@@ -21,6 +21,7 @@ import usePermissions from 'hooks/usePermissions';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const IndexSetCell = ({ stream, indexSets }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
 
   if (!isPermitted(['indexsets:read'])) {
@@ -36,7 +38,11 @@ const IndexSetCell = ({ stream, indexSets }: Props) => {
 
   const indexSet = indexSets.find((is) => is.id === stream.index_set_id) || indexSets.find((is) => is.default);
 
-  return indexSet ? <Link to={Routes.SYSTEM.INDEX_SETS.SHOW(indexSet.id)}>{indexSet.title}</Link> : <i>not found</i>;
+  return indexSet ? (
+    <Link to={Routes.SYSTEM.INDEX_SETS.SHOW(indexSet.id)}>{indexSet.title}</Link>
+  ) : (
+    <i>{t('not found')}</i>
+  );
 };
 
 export default IndexSetCell;

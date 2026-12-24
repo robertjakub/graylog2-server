@@ -24,6 +24,7 @@ import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/ou
 import useStreamOutputRuleMutation from 'components/streams/hooks/useStreamOutputRuleMutation';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   streamId: string;
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const FilterDeleteButton = ({ streamId, filterOutputRule }: Props) => {
+  const { t } = useTranslation();
   const [showDialog, setShowDialog] = useState(false);
   const { removeStreamOutputRule } = useStreamOutputRuleMutation();
   const queryClient = useQueryClient();
@@ -56,11 +58,11 @@ const FilterDeleteButton = ({ streamId, filterOutputRule }: Props) => {
 
   return (
     <>
-      <Button bsStyle="danger" bsSize="xsmall" onClick={onDelete} title="View">
+      <Button bsStyle="danger" bsSize="xsmall" onClick={onDelete} title={t('View')}>
         <Icon name="delete" type="regular" />
       </Button>
       {showDialog && (
-        <ConfirmDialog title="Delete Rule" show onConfirm={onConfirmDelete} onCancel={() => setShowDialog(false)}>
+        <ConfirmDialog title={t('Delete Rule')} show onConfirm={onConfirmDelete} onCancel={() => setShowDialog(false)}>
           {`Are you sure you want to delete  ${filterOutputRule.title} rule ?`}
         </ConfirmDialog>
       )}

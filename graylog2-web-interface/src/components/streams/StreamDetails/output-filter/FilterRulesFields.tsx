@@ -26,6 +26,7 @@ import RuleBuilderBlock from 'components/rules/rule-builder/RuleBuilderBlock';
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
 import useStreamOutputRuleBuilder, { fetchValidateRule } from 'components/streams/hooks/useStreamOutputRuleBuilder';
 import generateObjectId from 'logic/generateObjectId';
+import { translate } from 'i18n/translate';
 
 type Props = {
   type: BlockType;
@@ -143,11 +144,13 @@ const FilterRulesFields = ({ type }: Props) => {
           }}
           onCancel={() => setBlockToDelete(null)}>
           <>
-            Are you sure you want to delete{' '}
-            <strong>
-              {blockToDelete.type} N° {blockToDelete.orderIndex + 1}
-            </strong>
-            ?
+            {translate('Are you sure you want to delete {block}?', {
+              block: (
+                <strong>
+                  {blockToDelete.type} N° {blockToDelete.orderIndex + 1}
+                </strong>
+              ),
+            })}
           </>
         </ConfirmDialog>
       )}

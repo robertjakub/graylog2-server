@@ -26,6 +26,7 @@ import { IconButton, IfPermitted } from 'components/common';
 import type { AvailableOutputRequestedConfiguration } from 'components/streams/useAvailableOutputTypes';
 import useQuery from 'routing/useQuery';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   output: Output;
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const EditOutputButton = ({ output, disabled = false, onUpdate, getTypeDefinition }: Props) => {
+  const { t } = useTranslation();
   const [typeDefinition, setTypeDefinition] = useState<AvailableOutputRequestedConfiguration>(undefined);
   const configFormRef = useRef(null);
   const { edit_output: editOutputParam } = useQuery();
@@ -66,16 +68,16 @@ const EditOutputButton = ({ output, disabled = false, onUpdate, getTypeDefinitio
 
   return (
     <IfPermitted permissions={`outputs:edit:${output.id}`}>
-      <IconButton name="edit_square" title="Edit Output" bsStyle="default" disabled={disabled} onClick={onClick} />
+      <IconButton name="edit_square" title={t('Edit Output')} bsStyle="default" disabled={disabled} onClick={onClick} />
       <ConfigurationForm<Output['configuration']>
         ref={configFormRef}
         key={`configuration-form-output-${output.id}`}
         configFields={typeDefinition}
         title={`Editing Output ${output.title}`}
         typeName={output.type}
-        titleHelpText="Select a name of your new output that describes it."
+        titleHelpText={t('Select a name of your new output that describes it.')}
         submitAction={handleUpdate}
-        submitButtonText="Update output"
+        submitButtonText={t('Update output')}
         values={output.configuration}
         titleValue={output.title}
       />

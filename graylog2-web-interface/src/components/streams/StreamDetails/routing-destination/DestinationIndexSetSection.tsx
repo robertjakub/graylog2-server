@@ -36,6 +36,7 @@ import { DEFAULT_PAGINATION } from 'stores/PaginationTypes';
 import useIndexerOverview from 'hooks/useIndexerOverview';
 import useSingleIndexSet from 'components/indices/hooks/useSingleIndexSet';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 import IndexSetOldestMessageCell from './IndexSetOldestMessageCell';
 
@@ -44,6 +45,7 @@ type Props = {
 };
 
 const DestinationIndexSetSection = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const [pagination, setPagination] = useState(DEFAULT_PAGINATION);
   const { data: indexSet, isInitialLoading: isLoadingIndexSet } = useSingleIndexSet(stream.index_set_id);
@@ -79,13 +81,13 @@ const DestinationIndexSetSection = ({ stream }: Props) => {
 
   return (
     <Section
-      title="Index Set"
+      title={t('Index Set')}
       collapsible
       defaultClosed
       headerLeftSection={
         <>
           <DestinationSwitch
-            aria-label="Toggle index set"
+            aria-label={t('Toggle index set')}
             name="toggle-indexset"
             checked
             label={title}
@@ -103,17 +105,18 @@ const DestinationIndexSetSection = ({ stream }: Props) => {
         />
       }>
       <Alert bsStyle="default">
-        Messages routed to the <b>Search Cluster</b> will be searchable and count towards the {productName} License
-        usage. These messages will be stored in the defined Index Set until the retention policy criteria is met. Note:
-        Messages not routed to the <b>Search Cluster</b> will not be searchable.
+        {t(
+          'Messages routed to the {searchCluster} will be searchable and count towards the {product} License usage. These messages will be stored in the defined Index Set until the retention policy criteria is met. Note: Messages not routed to {searchCluster} will not be searchable.',
+          { searchCluster: <b>{t('Search Cluster')}</b>, product: productName },
+        )}
       </Alert>
       <Table>
         <thead>
           <tr>
-            <td>Name</td>
-            <td>Total size</td>
-            <td>Oldest Message (date)</td>
-            <td>Archiving</td>
+            <td>{t('Name')}</td>
+            <td>{t('Total size')}</td>
+            <td>{t('Oldest Message (date)')}</td>
+            <td>{t('Archiving')}</td>
           </tr>
         </thead>
         <tbody>

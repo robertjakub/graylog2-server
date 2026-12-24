@@ -20,6 +20,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import { ConfirmDialog } from 'components/common';
 import useStreamDataLakeHasData from 'components/streams/StreamsOverview/hooks/useStreamDataLakeHasData';
 import useIsStreamDataLakeEnabled from 'components/streams/StreamsOverview/hooks/useIsStreamDataLakeEnabled';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   onDelete: () => void;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const StreamDeleteModal = ({ onDelete, streamId, streamTitle, onCancel }: Props) => {
+  const { t } = useTranslation();
   const DataLakeStreamDeleteWarning = usePluginEntities('dataLake')?.[0]?.DataLakeStreamDeleteWarning;
   const dataLakeState = useStreamDataLakeHasData(streamId, !!DataLakeStreamDeleteWarning);
   const isDataLakeEnabled = !!useIsStreamDataLakeEnabled(streamId, !!DataLakeStreamDeleteWarning);
@@ -43,7 +45,7 @@ const StreamDeleteModal = ({ onDelete, streamId, streamTitle, onCancel }: Props)
       onConfirm={onDelete}
       btnConfirmDisabled={shouldShowWarning}
       onCancel={onCancel}
-      title="Delete Stream">
+      title={t('Delete Stream')}>
       {shouldShowWarning ? (
         <DataLakeStreamDeleteWarning
           streamId={streamId}
@@ -52,7 +54,7 @@ const StreamDeleteModal = ({ onDelete, streamId, streamTitle, onCancel }: Props)
           hasRetrievals={hasRetrievals}
         />
       ) : (
-        `Do you really want to remove stream:  ${streamTitle}?`
+        t('Do you really want to remove stream: {streamTitle}?', { streamTitle })
       )}
     </ConfirmDialog>
   );

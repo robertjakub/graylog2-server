@@ -29,6 +29,7 @@ import UserNotification from 'util/UserNotification';
 import IndexSetSelect from 'components/streams/IndexSetSelect';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 
 type FormValues = Partial<Pick<Stream, 'index_set_id'>>;
 type Props = {
@@ -52,6 +53,7 @@ const validate = (values: FormValues) => {
 };
 
 const IndexSetUpdateForm = ({ initialValues, indexSets, stream }: Props) => {
+  const { t } = useTranslation();
   const { updateStream } = useStreamMutations();
   const { isPermitted } = usePermissions();
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -75,7 +77,10 @@ const IndexSetUpdateForm = ({ initialValues, indexSets, stream }: Props) => {
     // The api fn handles the error toast on rejection, so we only run the success path on resolve.
     updateStream({ streamId: stream.id, data: values })
       .then(() => {
-        UserNotification.success(`IndexSet of stream'${stream.title}' was updated successfully.`, 'Success');
+        UserNotification.success(
+          t('IndexSet of stream‘{title}’ was updated successfully.', { title: stream.title }),
+          t('Success'),
+        );
         setShowModal(false);
       })
       .catch(() => {});
@@ -87,7 +92,7 @@ const IndexSetUpdateForm = ({ initialValues, indexSets, stream }: Props) => {
         disabled={!isPermitted(`streams:edit:${stream.id}`)}
         bsSize="sm"
         onClick={openModal}
-        title="Edit index set">
+        title={t('Edit index set')}>
         <Icon name="add" /> Edit Index Set
       </Button>
 
@@ -97,15 +102,15 @@ const IndexSetUpdateForm = ({ initialValues, indexSets, stream }: Props) => {
             {({ isSubmitting, isValidating }) => (
               <Form>
                 <Modal.Header>
-                  <Modal.Title>Edit Stream IndexSet</Modal.Title>
+                  <Modal.Title>{t('Edit Stream IndexSet')}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <IndexSetSelect indexSets={indexSets} />
                 </Modal.Body>
                 <Modal.Footer>
                   <ModalSubmit
-                    submitButtonText="Update"
-                    submitLoadingText="Saving stream"
+                    submitButtonText={t('Update')}
+                    submitLoadingText={t('Saving stream')}
                     onCancel={onCloseModal}
                     disabledSubmit={isValidating}
                     isSubmitting={isSubmitting}

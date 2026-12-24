@@ -22,6 +22,7 @@ import { StatusIcon, Tooltip } from 'components/common';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { ARCHIVE_RETENTION_STRATEGY } from 'hooks/useIndices';
 import useExcludedArchiveStreams from 'components/streams/hooks/useExcludedArchiveStreams';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 const ArchivingsCell = ({ stream, indexSets }: Props) => {
+  const { t } = useTranslation();
   const excludedStreams = useExcludedArchiveStreams();
 
   // No is_default/is_editable guard: archiving status applies to every stream, unlike the sibling action cells.
@@ -45,7 +47,7 @@ const ArchivingsCell = ({ stream, indexSets }: Props) => {
   }
 
   return (
-    <Tooltip withArrow position="right" label="Archiving is enabled">
+    <Tooltip withArrow position="right" label={t('Archiving is enabled')}>
       <StatusIcon active />
     </Tooltip>
   );

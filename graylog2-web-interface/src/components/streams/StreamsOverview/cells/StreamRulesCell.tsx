@@ -19,12 +19,14 @@ import * as React from 'react';
 
 import type { Stream } from 'logic/streams/types';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const StreamRulesCell = ({ stream }: Props) => {
+  const { t } = useTranslation();
   if (stream.is_default || !stream.is_editable) {
     return null;
   }
@@ -34,7 +36,9 @@ const StreamRulesCell = ({ stream }: Props) => {
     return null;
   }
 
-  return <ExpandedSectionCount entityId={stream.id} section="rules" count={streamRulesCount} label="stream rules" />;
+  return (
+    <ExpandedSectionCount entityId={stream.id} section="rules" count={streamRulesCount} label={t('stream rules')} />
+  );
 };
 
 export default StreamRulesCell;

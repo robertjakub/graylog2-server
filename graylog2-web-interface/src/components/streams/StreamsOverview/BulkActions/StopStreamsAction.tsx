@@ -22,15 +22,19 @@ import { Streams } from '@graylog/server-api';
 import { MenuItem } from 'components/bootstrap';
 import UserNotification from 'util/UserNotification';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
+import useTranslation from 'i18n/useTranslation';
+
+import type { BulkActionVerb } from './BulkActions';
 
 type Props = {
-  descriptor: string;
-  handleFailures: (failures: Array<{ entity_id: string }>, actionPastTense: string) => void;
+  count?: number;
+  handleFailures: (failures: Array<{ entity_id: string }>, actionVerb: BulkActionVerb) => void;
   onSelect?: () => void;
   refetchStreams: () => void;
 };
 
-const StopStreamsAction = ({ handleFailures, refetchStreams, descriptor, onSelect = undefined }: Props) => {
+const StopStreamsAction = ({ handleFailures, refetchStreams, count, onSelect = undefined }: Props) => {
+  const { t } = useTranslation();
   const { selectedEntities } = useSelectedEntities();
   const onStopStreams = useCallback(() => {
     if (typeof onSelect === 'function') {
@@ -40,14 +44,18 @@ const StopStreamsAction = ({ handleFailures, refetchStreams, descriptor, onSelec
     Streams.bulkPause({ entity_ids: selectedEntities })
       .then(({ failures }) => handleFailures(failures, 'stopped'))
       .catch((error) => {
-        UserNotification.error(`An error occurred while stopping streams. ${error}`);
+        UserNotification.error(t('An error occurred while stopping streams. {error}', { error }));
       })
       .finally(() => {
         refetchStreams();
       });
-  }, [handleFailures, onSelect, refetchStreams, selectedEntities]);
+  }, [handleFailures, onSelect, refetchStreams, selectedEntities, t]);
 
-  return <MenuItem onSelect={onStopStreams}>Stop {descriptor}</MenuItem>;
+  return (
+    <MenuItem onSelect={onStopStreams}>
+      {t('Stop {count, plural, one{stream} other{streams}}', { count: count ?? 0 })}
+    </MenuItem>
+  );
 };
 
 export default StopStreamsAction;

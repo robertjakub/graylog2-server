@@ -27,6 +27,7 @@ import useStreamRulesInputs from 'hooks/useStreamRulesInputs';
 import useStreamRuleMutations from 'hooks/useStreamRuleMutations';
 import type { StreamRule as StreamRuleTypeDefinition, Stream, StreamRuleData } from 'logic/streams/types';
 import usePermissions from 'hooks/usePermissions';
+import { translate } from 'i18n/translate';
 
 const ActionButtonsWrap = styled.span`
   margin-right: 6px;
@@ -59,7 +60,7 @@ const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () =
 
     /* TODO: Replace with custom confirmation dialog */
     // eslint-disable-next-line no-alert
-    if (window.confirm('Do you really want to delete this stream rule?')) {
+    if (window.confirm(translate('Do you really want to delete this stream rule?'))) {
       removeStreamRule({ streamId: stream.id, streamRuleId: streamRule.id }).then(() => {
         if (onDelete) {
           onDelete(streamRule.id);
@@ -81,10 +82,10 @@ const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () =
 
   const _formatActionItems = () => (
     <ActionButtonsWrap>
-      <Button bsStyle="link" bsSize="xsmall" onClick={_onDelete} title="Delete stream rule">
+      <Button bsStyle="link" bsSize="xsmall" onClick={_onDelete} title={translate('Delete stream rule')}>
         <Icon name="delete" type="regular" />
       </Button>
-      <Button bsStyle="link" bsSize="xsmall" onClick={_onEdit} title="Edit stream rule">
+      <Button bsStyle="link" bsSize="xsmall" onClick={_onEdit} title={translate('Edit stream rule')}>
         <Icon name="edit_square" />
       </Button>
     </ActionButtonsWrap>
@@ -103,9 +104,9 @@ const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () =
         <StreamRuleModal
           initialValues={streamRule}
           onClose={() => setShowStreamRuleForm(false)}
-          title="Edit Stream Rule"
-          submitButtonText="Update Rule"
-          submitLoadingText="Updating Rule..."
+          title={translate('Edit Stream Rule')}
+          submitButtonText={translate('Update Rule')}
+          submitLoadingText={translate('Updating Rule...')}
           onSubmit={_onSubmit}
         />
       )}

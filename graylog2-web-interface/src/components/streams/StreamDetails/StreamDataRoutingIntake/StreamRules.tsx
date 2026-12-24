@@ -23,12 +23,14 @@ import DetailsStreamRule from 'components/streamrules/DetailsStreamRule';
 import { IfPermitted, Section } from 'components/common';
 import CreateStreamRuleButton from 'components/streamrules/CreateStreamRuleButton';
 import MatchingTypeSwitcher from 'components/streams/MatchingTypeSwitcher';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const StreamRules = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
 
   const hasStreamRules = !!stream.rules?.length;
@@ -44,12 +46,13 @@ const StreamRules = ({ stream }: Props) => {
   return (
     <>
       <Alert bsStyle="default">
-        Stream Rules take effect first in the default processing order, and are used to direct messages from Inputs into
-        Streams. Any message that meets the criteria of the Stream Rule(s) will be directed into this Stream.
+        {t(
+          'Stream Rules take effect first in the default processing order, and are used to direct messages from Inputs into Streams. Any message that meets the criteria of the Stream Rule(s) will be directed into this Stream.',
+        )}
       </Alert>
 
       <Section
-        title="Stream rules"
+        title={t('Stream rules')}
         collapsible
         actions={
           <IfPermitted permissions={`streams:edit:${stream.id}`}>
@@ -66,7 +69,7 @@ const StreamRules = ({ stream }: Props) => {
         <Table condensed>
           <thead>
             <tr>
-              <th colSpan={2}>Rule</th>
+              <th colSpan={2}>{t('Rule')}</th>
             </tr>
           </thead>
           <tbody>
@@ -77,7 +80,7 @@ const StreamRules = ({ stream }: Props) => {
 
             {!hasStreamRules && (
               <tr>
-                <td>No rules defined.</td>
+                <td>{t('No rules defined.')}</td>
               </tr>
             )}
           </tbody>

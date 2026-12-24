@@ -22,6 +22,7 @@ import { DEFAULT_TIMERANGE } from 'views/Constants';
 import SearchLink from 'views/logic/search/SearchLink';
 import { createElasticsearchQueryString } from 'views/logic/queries/Query';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
+import { translate } from 'i18n/translate';
 
 const buildSearchLink = (streamIds: Array<string>) =>
   SearchLink.builder()
@@ -37,7 +38,7 @@ const SearchStreamsAction = () => {
 
   return (
     <MenuItem href={link} target="_blank">
-      Search in streams
+      {translate('Search in streams')}
     </MenuItem>
   );
 };

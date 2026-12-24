@@ -27,10 +27,9 @@ import UserNotification from 'util/UserNotification';
 import { Modal } from 'components/bootstrap';
 import ModalSubmit from 'components/common/ModalSubmit';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 
 type ModalProps = {
-  descriptor: string;
   indexSets: Array<IndexSet>;
   refetchStreams: () => void;
   toggleShowModal: () => void;
@@ -40,22 +39,30 @@ type AssignIndexSetFormValues = {
   index_set_id: string | undefined;
 };
 
-const AssignIndexSetModal = ({ toggleShowModal, indexSets, refetchStreams, descriptor }: ModalProps) => {
+const AssignIndexSetModal = ({ toggleShowModal, indexSets, refetchStreams }: ModalProps) => {
+  const { t } = useTranslation();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
-  const modalTitle = `Assign Index Set To ${selectedEntities.length} ${StringUtils.capitalizeFirstLetter(descriptor)}`;
+  const modalTitle = t('{count, plural, one{Assign Index Set To # Stream} other{Assign Index Set To # Streams}}', {
+    count: selectedEntities.length,
+  });
   const onSubmit = ({ index_set_id: indexSetId }: AssignIndexSetFormValues) =>
     Streams.assignToIndexSet(indexSetId, selectedEntities)
       .then(() => {
         refetchStreams();
         UserNotification.success(
-          `Index set was assigned to ${selectedEntities.length} ${descriptor} successfully.`,
-          'Success',
+          t(
+            '{count, plural, one{Index set was assigned to # stream successfully.} other{Index set was assigned to # streams successfully.}}',
+            {
+              count: selectedEntities.length,
+            },
+          ),
+          t('Success'),
         );
         setSelectedEntities([]);
         toggleShowModal();
       })
       .catch((error: FetchError) => {
-        UserNotification.error(`Assigning index set failed with status: ${error}`, 'Error');
+        UserNotification.error(t('Assigning index set failed with status: {error}', { error }), t('Error'));
       });
 
   const validate = ({ index_set_id }: AssignIndexSetFormValues) => {
@@ -79,13 +86,13 @@ const AssignIndexSetModal = ({ toggleShowModal, indexSets, refetchStreams, descr
             <Modal.Body>
               <IndexSetSelect
                 indexSets={indexSets}
-                help="Messages that match the selected streams will be written to the configured index set."
+                help={t('Messages that match the selected streams will be written to the configured index set.')}
               />
             </Modal.Body>
             <Modal.Footer>
               <ModalSubmit
-                submitButtonText="Assign index set"
-                submitLoadingText="Assigning index set..."
+                submitButtonText={t('Assign index set')}
+                submitLoadingText={t('Assigning index set...')}
                 onCancel={toggleShowModal}
                 disabledSubmit={isValidating}
                 isSubmitting={isSubmitting}

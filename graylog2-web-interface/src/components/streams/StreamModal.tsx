@@ -25,6 +25,7 @@ import { Modal } from 'components/bootstrap';
 import IndexSetSelect from 'components/streams/IndexSetSelect';
 import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShareFormGroup';
 import type { EntityShare, EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation, { type TranslateFunction } from 'i18n/useTranslation';
 
 type FormValues = Partial<
   Pick<Stream, 'title' | 'description' | 'index_set_id' | 'remove_matches_from_default_stream'>
@@ -40,15 +41,15 @@ const prepareInitialValues = (initialValues: FormValues, indexSets: Array<IndexS
   share_request: initialValues.share_request ?? undefined,
 });
 
-const validate = (values: FormValues) => {
+const validate = (values: FormValues, t: TranslateFunction) => {
   let errors = {};
 
   if (!values.title) {
-    errors = { ...errors, title: 'Title is required' };
+    errors = { ...errors, title: t('Title is required') };
   }
 
   if (!values.index_set_id) {
-    errors = { ...errors, index_set_id: 'Index set is required' };
+    errors = { ...errors, index_set_id: t('Index set is required') };
   }
 
   return errors;
@@ -80,43 +81,51 @@ const StreamModal = ({
   indexSets,
   isNew = false,
 }: Props) => {
+  const { t } = useTranslation();
+
   const _initialValues = useMemo(() => prepareInitialValues(initialValues, indexSets), [indexSets, initialValues]);
 
   const _onSubmit = useCallback((values: FormValues) => onSubmit(values).then(() => onClose()), [onClose, onSubmit]);
 
   return (
     <Modal onHide={onClose} show>
-      <Formik<FormValues> initialValues={_initialValues} onSubmit={_onSubmit} validate={validate}>
+      <Formik<FormValues>
+        initialValues={_initialValues}
+        onSubmit={_onSubmit}
+        validate={(values) => validate(values, t)}>
         {({ isSubmitting, isValidating, setFieldValue }) => (
           <Form>
             <Modal.Header>
               <Modal.Title>{modalTitle}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-              <FormikInput label="Title" name="title" id="title" help="A descriptive name of the new stream" />
+              <FormikInput
+                label={t('Title')}
+                name="title"
+                id="title"
+                help={t('A descriptive name of the new stream')}
+              />
               <FormikInput
                 label={
                   <>
-                    Description <InputOptionalInfo />
+                    {t('Description')} <InputOptionalInfo />
                   </>
                 }
                 name="description"
                 id="description"
-                help="What kind of messages are routed into this stream?"
+                help={t('What kind of messages are routed into this stream?')}
               />
               <IndexSetSelect indexSets={indexSets} />
               <FormikInput
-                label={<>Remove matches from &lsquo;Default Stream&rsquo;</>}
-                help={
-                  <span>Don&apos;t assign messages that match this stream to the &lsquo;Default Stream&rsquo;.</span>
-                }
+                label={<>{t('Remove matches from ‘Default Stream’')}</>}
+                help={<span>{t('Don’t assign messages that match this stream to the ‘Default Stream’.')}</span>}
                 name="remove_matches_from_default_stream"
                 id="remove_matches_from_default_stream"
                 type="checkbox"
               />
               {isNew && (
                 <EntityCreateShareFormGroup
-                  description="Search for a User or Team to add as collaborator on this stream."
+                  description={t('Search for a User or Team to add as collaborator on this stream.')}
                   entityType="stream"
                   entityTitle=""
                   onSetEntityShare={(payload) => setFieldValue('share_request', payload)}

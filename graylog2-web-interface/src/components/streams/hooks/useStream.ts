@@ -21,6 +21,7 @@ import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import ApiRoutes from 'routing/ApiRoutes';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const fetchStream = (streamId: string) => {
   const { url } = ApiRoutes.StreamsApiController.get(streamId);
@@ -42,7 +43,12 @@ const useStream = (
 } => {
   const { data, refetch, isFetching, isError } = useQuery({
     queryKey: ['stream', streamId],
-    queryFn: () => defaultOnError(fetchStream(streamId), 'Loading stream failed with status', 'Could not load Stream'),
+    queryFn: () =>
+      defaultOnError(
+        fetchStream(streamId),
+        translate('Loading stream failed with status'),
+        translate('Could not load Stream'),
+      ),
     placeholderData: keepPreviousData,
     enabled,
     refetchInterval,

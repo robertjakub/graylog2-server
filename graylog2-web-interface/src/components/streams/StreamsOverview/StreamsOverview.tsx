@@ -31,6 +31,7 @@ import useSharedWithOthersSection from 'components/permissions/SharedWithOthers/
 import CurrentUser from 'logic/users/CurrentUser';
 import type { SearchParams } from 'stores/PaginationTypes';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
+import useTranslation from 'i18n/useTranslation';
 
 import CustomColumnRenderers from './ColumnRenderers';
 import usePipelineColumn from './hooks/usePipelineColumn';
@@ -47,6 +48,7 @@ type Props = {
 };
 
 const StreamsOverview = ({ indexSets }: Props) => {
+  const { t } = useTranslation();
   const { isPipelineColumnPermitted } = usePipelineColumn();
   const {
     columnRenderers: extensionColumnRenderers,
@@ -102,7 +104,7 @@ const StreamsOverview = ({ indexSets }: Props) => {
       <PaginatedEntityTable<Stream>
         humanName="streams"
         additionalAttributes={additionalAttributes}
-        queryHelpComponent={<QueryHelper entityName="stream" />}
+        queryHelpComponent={<QueryHelper entityName={t('stream')} />}
         entityActions={entityActions}
         tableLayout={activeLayout}
         fetchEntities={fetchEntities}

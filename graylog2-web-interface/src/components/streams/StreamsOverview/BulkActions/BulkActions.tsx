@@ -20,7 +20,6 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { Streams } from '@graylog/server-api';
 
-import StringUtils from 'util/StringUtils';
 import UserNotification from 'util/UserNotification';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { MenuItem, DeleteMenuItem } from 'components/bootstrap';
@@ -28,6 +27,7 @@ import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDr
 import StopStreamsAction from 'components/streams/StreamsOverview/BulkActions/StopStreamsAction';
 import SearchStreamsAction from 'components/streams/StreamsOverview/BulkActions/SearchStreamsAction';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
+import useTranslation from 'i18n/useTranslation';
 import IfPermitted from 'components/common/IfPermitted';
 
 import StartStreamsAction from './StartStreamsAction';
@@ -37,12 +37,29 @@ type Props = {
   indexSets: Array<IndexSet>;
 };
 
+const ACTION_SUCCESS_MESSAGES = {
+  started: '{count, plural, one{# stream was started successfully.} other{# streams were started successfully.}}',
+  stopped: '{count, plural, one{# stream was stopped successfully.} other{# streams were stopped successfully.}}',
+  deleted: '{count, plural, one{# stream was deleted successfully.} other{# streams were deleted successfully.}}',
+} as const;
+
+const ACTION_FAILURE_MESSAGES = {
+  started:
+    '{failedCount} out of {count, plural, one{# selected stream} other{# selected streams}} could not be started.',
+  stopped:
+    '{failedCount} out of {count, plural, one{# selected stream} other{# selected streams}} could not be stopped.',
+  deleted:
+    '{failedCount} out of {count, plural, one{# selected stream} other{# selected streams}} could not be deleted.',
+} as const;
+
+export type BulkActionVerb = keyof typeof ACTION_SUCCESS_MESSAGES;
+
 const BulkActions = ({ indexSets }: Props) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const [showIndexSetModal, setShowIndexSetModal] = useState(false);
   const selectedItemsAmount = selectedEntities?.length;
-  const descriptor = StringUtils.pluralize(selectedItemsAmount, 'stream', 'streams');
   const refetchStreams = useCallback(
     () =>
       queryClient.invalidateQueries({
@@ -56,39 +73,47 @@ const BulkActions = ({ indexSets }: Props) => {
   }, []);
 
   const handleFailures = useCallback(
-    (failures: Array<{ entity_id: string }>, actionPastTense: string) => {
+    (failures: Array<{ entity_id: string }>, actionVerb: BulkActionVerb) => {
       if (failures?.length) {
         const notDeletedStreamIds = failures.map(({ entity_id }) => entity_id);
         setSelectedEntities(notDeletedStreamIds);
         UserNotification.error(
-          `${notDeletedStreamIds.length} out of ${selectedItemsAmount} selected ${descriptor} could not be ${actionPastTense}.`,
+          t(ACTION_FAILURE_MESSAGES[actionVerb], {
+            failedCount: notDeletedStreamIds.length,
+            count: selectedItemsAmount ?? 0,
+          }),
         );
       } else {
         setSelectedEntities([]);
         UserNotification.success(
-          `${selectedItemsAmount} ${descriptor} ${StringUtils.pluralize(selectedItemsAmount, 'was', 'were')} ${actionPastTense} successfully.`,
-          'Success',
+          t(ACTION_SUCCESS_MESSAGES[actionVerb], { count: selectedItemsAmount ?? 0 }),
+          t('Success'),
         );
       }
     },
-    [descriptor, selectedItemsAmount, setSelectedEntities],
+    [selectedItemsAmount, setSelectedEntities, t],
   );
 
   const onDelete = useCallback(() => {
     if (
       // eslint-disable-next-line no-alert
-      window.confirm(`Do you really want to remove ${selectedItemsAmount} ${descriptor}? This action cannot be undone.`)
+      window.confirm(
+        t(
+          'Do you really want to remove {count, plural, one{# stream} other{# streams}}? This action cannot be undone.',
+          { count: selectedItemsAmount ?? 0 },
+        ),
+      )
     ) {
       Streams.bulkDelete({ entity_ids: selectedEntities })
         .then(({ failures }) => handleFailures(failures, 'deleted'))
         .catch((error) => {
-          UserNotification.error(`An error occurred while deleting streams. ${error}`);
+          UserNotification.error(t('An error occurred while deleting streams. {error}', { error }));
         })
         .finally(() => {
           refetchStreams();
         });
     }
-  }, [descriptor, handleFailures, refetchStreams, selectedItemsAmount, selectedEntities]);
+  }, [handleFailures, refetchStreams, selectedItemsAmount, selectedEntities, t]);
 
   return (
     <>
@@ -96,18 +121,25 @@ const BulkActions = ({ indexSets }: Props) => {
         <AssignIndexSetModal
           toggleShowModal={toggleAssignIndexSetModal}
           indexSets={indexSets}
-          descriptor={descriptor}
           refetchStreams={refetchStreams}
         />
       )}
       <BulkActionsDropdown>
         <IfPermitted permissions="indexsets:read">
-          <MenuItem onSelect={toggleAssignIndexSetModal}>Assign index set</MenuItem>
+          <MenuItem onSelect={toggleAssignIndexSetModal}>{t('Assign index set')}</MenuItem>
         </IfPermitted>
         <SearchStreamsAction />
-        <StartStreamsAction handleFailures={handleFailures} refetchStreams={refetchStreams} descriptor={descriptor} />
+        <StartStreamsAction
+          handleFailures={handleFailures}
+          refetchStreams={refetchStreams}
+          count={selectedItemsAmount}
+        />
 
-        <StopStreamsAction handleFailures={handleFailures} refetchStreams={refetchStreams} descriptor={descriptor} />
+        <StopStreamsAction
+          handleFailures={handleFailures}
+          refetchStreams={refetchStreams}
+          count={selectedItemsAmount}
+        />
 
         <DeleteMenuItem onSelect={onDelete} />
       </BulkActionsDropdown>

@@ -20,6 +20,7 @@ import ApiRoutes from 'routing/ApiRoutes';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
 import fetch from 'logic/rest/FetchProvider';
+import { translate } from 'i18n/translate';
 
 export type SaveStreamPipelinesConnectionProps = {
   pipelineIds: Array<string>;
@@ -46,15 +47,15 @@ const useStreamPipelinesConnectionMutation = (): {
       });
 
       UserNotification.success(
-        'Saving stream pipelines connection was successful.',
-        'Saving stream pipeline connection.',
+        translate('Saving stream pipelines connection was successful.'),
+        translate('Saving stream pipeline connection.'),
       );
     },
 
     onError: (errorThrown) => {
       UserNotification.error(
-        `Saving stream pipelines connection failed with status: ${errorThrown}`,
-        'Saving stream pipeline connection.',
+        translate('Saving stream pipelines connection failed with status: {error}', { error: errorThrown }),
+        translate('Saving stream pipeline connection.'),
       );
     },
   });

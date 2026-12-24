@@ -23,17 +23,19 @@ import useStreamMutations from 'hooks/useStreamMutations';
 import type { Stream } from 'logic/streams/types';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   stream: Stream;
 };
 
 const StatusCell = ({ stream }: Props) => {
+  const { t } = useTranslation();
   const { isAnyPermitted } = usePermissions();
   const userHasPermissions = isAnyPermitted([`streams:changestate:${stream.id}`, `streams:edit:${stream.id}`]);
   const disableChange = stream.is_default || !stream.is_editable || !userHasPermissions;
-  const statusLabel = stream.disabled ? 'Paused' : 'Running';
-  const toggleLabel = stream.disabled ? 'Start stream' : 'Pause stream';
+  const statusLabel = stream.disabled ? t('Paused') : t('Running');
+  const toggleLabel = stream.disabled ? t('Start stream') : t('Pause stream');
   const toggleIcon = stream.disabled ? 'play_arrow' : 'pause';
   const title = disableChange ? statusLabel : toggleLabel;
   const sendTelemetry = useSendTelemetry();
@@ -54,10 +56,10 @@ const StatusCell = ({ stream }: Props) => {
     }
 
     // eslint-disable-next-line no-alert
-    if (!stream.disabled && window.confirm(`Do you really want to pause stream '${stream.title}'?`)) {
+    if (!stream.disabled && window.confirm(t('Do you really want to pause stream {title}?', { title: stream.title }))) {
       await pauseStream(stream.id).catch(() => {});
     }
-  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream]);
+  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream, t]);
 
   return (
     <Badge

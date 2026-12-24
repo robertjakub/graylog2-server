@@ -30,6 +30,7 @@ import { testMatch } from 'api/streams';
 import type { Message } from 'views/components/messagelist/Types';
 import useCreateStreamRule from 'components/streamrules/hooks/useCreateStreamRule';
 import StartStreamAfterRuleCreateDialog from 'components/streamrules/StartStreamAfterRuleCreateDialog';
+import useTranslation from 'i18n/useTranslation';
 
 import useStream from '../streams/hooks/useStream';
 
@@ -56,6 +57,7 @@ type Props = {
 };
 
 const StreamRulesEditor = ({ streamId, messageId = '', index = '' }: Props) => {
+  const { t } = useTranslation();
   const [showStreamRuleForm, setShowStreamRuleForm] = useState(false);
   const [message, setMessage] = useState<Message | undefined>();
   const { data: stream, refetch } = useStream(streamId);
@@ -93,7 +95,7 @@ const StreamRulesEditor = ({ streamId, messageId = '', index = '' }: Props) => {
   return (
     <Row className="content">
       <Col md={12} className="streamrule-sample-message">
-        <h2>1. Load a message to test rules</h2>
+        <h2>{t('1. Load a message to test rules')}</h2>
 
         <div className="stream-loader">
           <LoaderTabs messageId={messageId} index={index} onMessageLoaded={onMessageLoaded} />
@@ -103,20 +105,20 @@ const StreamRulesEditor = ({ streamId, messageId = '', index = '' }: Props) => {
 
         <div className="buttons pull-right">
           <Button bsStyle="primary" className="show-stream-rule" onClick={_onAddStreamRule}>
-            Add stream rule
+            {t('Add stream rule')}
           </Button>
           {showStreamRuleForm && (
             <StreamRuleModal
-              title="New Stream Rule"
+              title={t('New Stream Rule')}
               onClose={() => setShowStreamRuleForm(false)}
-              submitButtonText="Create Rule"
-              submitLoadingText="Creating Rule..."
+              submitButtonText={t('Create Rule')}
+              submitLoadingText={t('Creating Rule...')}
               onSubmit={onCreateStreamRule}
             />
           )}
         </div>
 
-        <h2>2. Manage stream rules</h2>
+        <h2>{t('2. Manage stream rules')}</h2>
 
         <MatchingTypeSwitcher stream={stream} onChange={refetch} />
         <Alert bsStyle={styles}>{getMatchMessage(matchData)}</Alert>
@@ -124,7 +126,7 @@ const StreamRulesEditor = ({ streamId, messageId = '', index = '' }: Props) => {
 
         <p>
           <LinkContainer to={Routes.STREAMS}>
-            <Button bsStyle="primary">I&apos;m done!</Button>
+            <Button bsStyle="primary">{t("I'm done!")}</Button>
           </LinkContainer>
         </p>
         <StartStreamAfterRuleCreateDialog

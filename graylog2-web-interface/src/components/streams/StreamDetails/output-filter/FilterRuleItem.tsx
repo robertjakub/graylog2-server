@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import type { StreamOutputFilterRule } from 'components/streams/StreamDetails/output-filter/Types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   rule: StreamOutputFilterRule;
@@ -25,9 +26,9 @@ type Props = {
 const FilterRuleItem = ({ rule }: Props) => (
   <tr>
     <td>{rule.title}</td>
-    <td>enabled</td>
-    <td>throughput</td>
-    <td>errors</td>
+    <td>{translate('enabled')}</td>
+    <td>{translate('throughput')}</td>
+    <td>{translate('errors')}</td>
   </tr>
 );
 

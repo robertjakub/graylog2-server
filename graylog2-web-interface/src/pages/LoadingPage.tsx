@@ -19,17 +19,22 @@ import * as React from 'react';
 import DocumentTitle from 'components/common/DocumentTitle';
 import Spinner from 'components/common/Spinner';
 import LoginChrome from 'components/login/LoginChrome';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   text?: string;
 };
 
-const LoadingPage = ({ text = 'Loading, please wait...' }: Props) => (
-  <DocumentTitle title="Loading...">
-    <LoginChrome>
-      <Spinner text={text} delay={0} />
-    </LoginChrome>
-  </DocumentTitle>
-);
+const LoadingPage = ({ text = undefined }: Props) => {
+  const { t } = useTranslation();
+
+  return (
+    <DocumentTitle title={t('Loading...')}>
+      <LoginChrome>
+        <Spinner text={text ?? t('Loading, please wait...')} delay={0} />
+      </LoginChrome>
+    </DocumentTitle>
+  );
+};
 
 export default LoadingPage;

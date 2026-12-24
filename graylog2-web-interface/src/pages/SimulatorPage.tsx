@@ -22,25 +22,29 @@ import ProcessorSimulator from 'components/simulator/ProcessorSimulator';
 import DocsHelper from 'util/DocsHelper';
 import useAllStreams from 'components/streams/hooks/useAllStreams';
 import PipelinesPageNavigation from 'components/pipelines/PipelinesPageNavigation';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SimulatorPage = () => {
+  const { t } = useTranslation();
   const { data: allStreams } = useAllStreams();
   const streams = useMemo(() => (allStreams ? allStreams.filter((s) => s.is_editable) : undefined), [allStreams]);
 
   const content = !streams ? <Spinner /> : <ProcessorSimulator streams={streams} />;
 
   return (
-    <DocumentTitle title="Simulate processing">
+    <DocumentTitle title={t('Simulate processing')}>
       <PipelinesPageNavigation />
       <PageHeader
-        title="Simulate processing"
+        title={t('Simulate processing')}
         documentationLink={{
-          title: 'Pipelines documentation',
+          title: translate('Pipelines documentation'),
           path: DocsHelper.PAGES.PIPELINE_RULES,
         }}>
         <span>
-          Processing messages can be complex. Use this page to simulate the result of processing an incoming message
-          using your current set of pipelines and rules.
+          {t(
+            'Processing messages can be complex. Use this page to simulate the result of processing an incoming message using your current set of pipelines and rules.',
+          )}
         </span>
       </PageHeader>
 

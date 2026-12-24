@@ -26,8 +26,11 @@ import useParams from 'routing/useParams';
 import EditProfile from 'components/indices/IndexSetFieldTypeProfiles/EditProfile';
 import useHasTypeMappingPermission from 'hooks/useHasTypeMappingPermission';
 import { IndicesPageNavigation } from 'components/indices';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const IndexSetFieldTypeProfileEditPage = () => {
+  const { t } = useTranslation();
   const { profileId } = useParams();
   const { data, isFetching } = useProfile(profileId);
   const { push } = useHistory();
@@ -40,12 +43,12 @@ const IndexSetFieldTypeProfileEditPage = () => {
   }, [hasMappingPermission, push]);
 
   return (
-    <DocumentTitle title="Edit Index Set Field Type Profile">
+    <DocumentTitle title={t('Edit Index Set Field Type Profile')}>
       <IndicesPageNavigation />
       <PageHeader
         title={`Edit  "${data?.name}" Index Set Field Type Profile`}
         documentationLink={{
-          title: 'Index model documentation',
+          title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,
         }}>
         <span>

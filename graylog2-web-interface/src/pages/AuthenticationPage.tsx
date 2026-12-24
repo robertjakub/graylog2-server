@@ -29,6 +29,8 @@ import { PageHeader, Spinner, DocumentTitle } from 'components/common';
 import BackendActionLinks from 'components/authentication/BackendActionLinks';
 import BackendDetails from 'components/authentication/BackendDetails';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const _pageTitle = (activeBackend: AuthenticationBackend | undefined | null, returnString?: boolean) => {
   const pageName = 'Active Authentication Service';
@@ -67,6 +69,7 @@ const useRedirectToAppropriatePage = (
 };
 
 const AuthenticationPage = () => {
+  const { t } = useTranslation();
   const { finishedLoading, activeBackend, backendsTotal } = useActiveBackend();
 
   // Only display this page if there is an active backend
@@ -84,10 +87,10 @@ const AuthenticationPage = () => {
         title={_pageTitle(activeBackend)}
         actions={<BackendActionLinks activeBackend={activeBackend} finishedLoading={finishedLoading} />}
         documentationLink={{
-          title: 'Authentication documentation',
+          title: translate('Authentication documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
 
       {finishedLoading && activeBackend && <BackendDetails authenticationBackend={activeBackend} />}

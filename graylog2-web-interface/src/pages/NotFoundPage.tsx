@@ -19,22 +19,25 @@ import React from 'react';
 import ErrorPage from 'components/errors/ErrorPage';
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   displayPageLayout?: boolean;
 };
 
 const NotFoundPage = ({ displayPageLayout = true }: Props) => {
+  const { t } = useTranslation();
   const description = (
     <>
-      <p>The page you are looking for does not exist (anymore).</p>
+      <p>{t('The page you are looking for does not exist (anymore).')}</p>
       <p>
-        You can head back to the <Link to={Routes.WELCOME}>Main Page</Link> and navigate from there.
+        {t('You can head back to the')} <Link to={Routes.WELCOME}>{t('Main Page')}</Link>{' '}
+        {t('and navigate from there.')}
       </p>
     </>
   );
 
-  return <ErrorPage title="Page not found" description={description} displayPageLayout={displayPageLayout} />;
+  return <ErrorPage title={t('Page not found')} description={description} displayPageLayout={displayPageLayout} />;
 };
 
 export default NotFoundPage;

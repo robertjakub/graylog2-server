@@ -38,8 +38,10 @@ import MarketplaceLink from 'components/support/MarketplaceLink';
 import useEntityIndex from 'components/content-packs/hooks/useEntityIndex';
 import useContentPackInstallations from 'components/content-packs/hooks/useContentPackInstallations';
 import { pairEntities } from 'logic/content-packs/pairEntities';
+import useTranslation from 'i18n/useTranslation';
 
 const EditContentPackPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { entityIndex } = useEntityIndex();
   const { contentPackId, contentPackRev } = useParams<{ contentPackId: string; contentPackRev: string }>();
@@ -189,18 +191,19 @@ const EditContentPackPage = () => {
   };
 
   return (
-    <DocumentTitle title="Content packs">
+    <DocumentTitle title={t('Content packs')}>
       <span>
         <PageHeader
-          title="Edit content pack"
+          title={t('Edit content pack')}
           topActions={
             <LinkContainer to={Routes.SYSTEM.CONTENTPACKS.LIST}>
-              <Button bsStyle="info">Content Packs</Button>
+              <Button bsStyle="info">{t('Content Packs')}</Button>
             </LinkContainer>
           }>
           <span>
-            Content packs accelerate the set up process for a specific data source. A content pack can include
-            inputs/extractors, streams, and dashboards.
+            {t(
+              'Content packs accelerate the set up process for a specific data source. A content pack can include inputs/extractors, streams, and dashboards.',
+            )}
             <br />
             <MarketplaceLink prefix="Find more content packs in" />
           </span>

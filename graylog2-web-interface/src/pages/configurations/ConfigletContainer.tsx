@@ -18,6 +18,7 @@ import * as React from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { Col } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type ErrorFallbackProps = {
   error: {
@@ -29,7 +30,7 @@ type ErrorFallbackProps = {
 const ErrorFallback = ({ error, title }: ErrorFallbackProps) => (
   <>
     <h2>{title}</h2>
-    <p>Something went wrong:</p>
+    <p>{translate('Something went wrong:')}</p>
     <pre>{error.message}</pre>
   </>
 );

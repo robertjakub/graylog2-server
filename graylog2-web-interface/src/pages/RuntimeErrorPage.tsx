@@ -24,17 +24,11 @@ import ErrorPage from 'components/errors/ErrorPage';
 import SupportSources from 'components/support/SupportSources';
 import ClipboardButton from 'components/common/ClipboardButton';
 import useProductName, { DEFAULT_PRODUCT_NAME } from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const ToggleDetails = styled.div`
   font-weight: normal;
 `;
-
-const description = (
-  <>
-    <p>It seems like the page you navigated to contained an error.</p>
-    <p>You can use the navigation to reach other parts of the product, refresh the page or submit an error report.</p>
-  </>
-);
 
 type Props = {
   error: Error;
@@ -46,6 +40,17 @@ const RuntimeErrorPage = ({ error, componentStack }: Props) => {
   const errorDetails = `\n\nStack Trace:\n\n${error.stack}\n\nComponent Stack:\n${componentStack}`;
   const productName = useProductName();
   const isDefaultProduct = productName === DEFAULT_PRODUCT_NAME;
+  const { t } = useTranslation();
+  const description = (
+    <>
+      <p>{t('It seems like the page you navigated to contained an error.')}</p>
+      <p>
+        {t(
+          'You can use the navigation to reach other parts of the product, refresh the page or submit an error report.',
+        )}
+      </p>
+    </>
+  );
 
   const _toggleDetails = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -53,7 +58,7 @@ const RuntimeErrorPage = ({ error, componentStack }: Props) => {
   }, []);
 
   return (
-    <ErrorPage title="Something went wrong." description={description}>
+    <ErrorPage title={t('Something went wrong.')} description={description}>
       {isDefaultProduct && (
         <div className="content" style={{ padding: '2em' }}>
           <SupportSources />
@@ -61,10 +66,10 @@ const RuntimeErrorPage = ({ error, componentStack }: Props) => {
       )}
       <dl>
         <dt>
-          Error:
+          {t('Error:')}
           <ToggleDetails className="pull-right">
             <Button bsStyle="link" tabIndex={0} onClick={_toggleDetails}>
-              {showDetails ? 'Show less' : 'Show more'}
+              {showDetails ? t('Show less') : t('Show more')}
             </Button>
           </ToggleDetails>
         </dt>
@@ -75,7 +80,7 @@ const RuntimeErrorPage = ({ error, componentStack }: Props) => {
                 title={<Icon name="content_copy" />}
                 bsSize="sm"
                 text={`${error.message}\n${errorDetails}`}
-                buttonTitle="Copy error details to clipboard"
+                buttonTitle={t('Copy error details to clipboard')}
               />
             </div>
             {error.message}

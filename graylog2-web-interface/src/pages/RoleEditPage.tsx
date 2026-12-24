@@ -26,6 +26,8 @@ import { Button } from 'components/bootstrap';
 import { loadRole } from 'hooks/useAuthzRoles';
 import DocsHelper from 'util/DocsHelper';
 import type Role from 'logic/roles/Role';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   params: {
@@ -45,6 +47,7 @@ const PageTitle = ({ name }: { name: string | undefined | null }) => (
 );
 
 const RoleEditPage = ({ params }: Props) => {
+  const { t } = useTranslation();
   const [loadedRole, setLoadedRole] = useState<Role | undefined>();
   const roleId = params?.roleId;
 
@@ -59,14 +62,14 @@ const RoleEditPage = ({ params }: Props) => {
         actions={<RoleActionLinks roleId={roleId} />}
         topActions={
           <LinkContainer to={Routes.SYSTEM.AUTHZROLES.OVERVIEW}>
-            <Button bsStyle="info">Roles Overview</Button>
+            <Button bsStyle="info">{t('Roles Overview')}</Button>
           </LinkContainer>
         }
         documentationLink={{
-          title: 'Permissions documentation',
+          title: translate('Permissions documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>You can assign the role to users.</span>
+        <span>{t('You can assign the role to users.')}</span>
       </PageHeader>
       <RoleEdit role={roleId === loadedRole?.id ? loadedRole : undefined} />
     </DocumentTitle>

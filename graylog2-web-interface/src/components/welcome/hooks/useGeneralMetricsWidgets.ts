@@ -30,10 +30,11 @@ import { TIMESTAMP_FIELD } from 'views/Constants';
 import {
   numberWidget,
   messagesTodayLink,
-  OPEN_WELCOME_EMPTY_STATE,
+  openWelcomeEmptyState,
   alertsOrEventsLink,
   type WelcomeWidgetEntry,
 } from 'components/welcome/welcomeWidgetBuilders';
+import useTranslation from 'i18n/useTranslation';
 
 import useMetricsTimeRange from './useMetricsTimeRange';
 import usePermittedAlertsEventsStreams from './usePermittedAlertsEventsStreams';
@@ -47,7 +48,7 @@ const topSourcesWidget = (timeRange: RelativeTimeRangeWithEnd) => ({
     .id(generateId())
     .timerange(timeRange)
     .query(createElasticsearchQueryString(''))
-    .emptyState(OPEN_WELCOME_EMPTY_STATE)
+    .emptyState(openWelcomeEmptyState())
     .config(
       AggregationWidgetConfig.builder()
         .rowPivots([pivotForField(TIMESTAMP_FIELD, new FieldType('date', [], []))])
@@ -110,6 +111,7 @@ const buildEntries = (
 };
 
 const useGeneralMetricsWidgets = (topSourcesOnly: boolean = false) => {
+  const { t } = useTranslation();
   const rangeSeconds = useMetricsTimeRange();
   const permittedAlertsEventsStreams = usePermittedAlertsEventsStreams();
   const timeRange = useMemo<RelativeTimeRangeWithEnd>(() => ({ type: 'relative', from: rangeSeconds }), [rangeSeconds]);
@@ -117,8 +119,12 @@ const useGeneralMetricsWidgets = (topSourcesOnly: boolean = false) => {
   // Building the entries assigns new widget ids, so the result has to be stable to avoid running the search
   // again on every render.
   return useMemo(
-    () => buildEntries(permittedAlertsEventsStreams, timeRange, topSourcesOnly),
-    [permittedAlertsEventsStreams, timeRange, topSourcesOnly],
+    () =>
+      buildEntries(permittedAlertsEventsStreams, timeRange, topSourcesOnly).map((entry) => ({
+        ...entry,
+        title: t(entry.title),
+      })),
+    [permittedAlertsEventsStreams, timeRange, topSourcesOnly, t],
   );
 };
 

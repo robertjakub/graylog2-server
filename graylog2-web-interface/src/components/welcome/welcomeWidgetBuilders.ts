@@ -28,13 +28,17 @@ import AggregationWidgetConfig from 'views/logic/aggregationbuilder/AggregationW
 import Series from 'views/logic/aggregationbuilder/Series';
 import NumberVisualizationConfig from 'views/logic/aggregationbuilder/visualizations/NumberVisualizationConfig';
 import type Widget from 'views/logic/widgets/Widget';
+import { translate } from 'i18n/translate';
 
 export const DEFAULT_TIME_RANGE_SECONDS = 86400;
 
 // The blank line after the title matters: a single newline renders as a soft break, i.e. on the same line.
-export const OPEN_WELCOME_EMPTY_STATE = `**No data available**
+export const openWelcomeEmptyState = (): string => `**${translate('No data available')}**
 
-No data in the last day. Configure an [Input](${Routes.SYSTEM.INPUTS}) or [Collector](${Routes.SYSTEM.COLLECTORS.OVERVIEW}) to start ingesting.`;
+${translate(
+  'No data in the last day. Configure an [Input]({inputUrl}) or [Collector]({collectorUrl}) to start ingesting.',
+  { inputUrl: Routes.SYSTEM.INPUTS, collectorUrl: Routes.SYSTEM.COLLECTORS.OVERVIEW },
+)}`;
 
 export type WelcomeWidgetEntry = {
   title: string;
@@ -64,7 +68,7 @@ export const numberWidget = ({
   queryString = '',
   streams = [],
   link,
-  emptyState = OPEN_WELCOME_EMPTY_STATE,
+  emptyState = openWelcomeEmptyState(),
 }: {
   title: string;
   timeRange: RelativeTimeRangeWithEnd;

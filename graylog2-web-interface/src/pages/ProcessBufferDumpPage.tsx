@@ -22,8 +22,10 @@ import { useProcessBufferDump } from 'hooks/useClusterOverview';
 import { useClusterNode } from 'hooks/useClusterNodes';
 import useParams from 'routing/useParams';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const ProcessBufferDumpPage = () => {
+  const { t } = useTranslation();
   const { nodeId } = useParams<{ nodeId: string }>();
   const { node, isNotFound } = useClusterNode(nodeId);
   const { dump: processbufferDump, isError } = useProcessBufferDump(node ? nodeId : undefined);
@@ -51,7 +53,7 @@ const ProcessBufferDumpPage = () => {
   ) : (
     <Spinner />
   );
-  const content = isError ? <Alert bsStyle="danger">Could not get the process buffer dump.</Alert> : dump;
+  const content = isError ? <Alert bsStyle="danger">{t('Could not get the process buffer dump.')}</Alert> : dump;
 
   return (
     <DocumentTitle title={`Process-buffer dump of node ${node.short_node_id} / ${node.hostname}`}>

@@ -32,6 +32,8 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import SelectIndexSetTemplateProvider from 'components/indices/IndexSetTemplates/contexts/SelectedIndexSetTemplateProvider';
 import useIndicesConfiguration from 'hooks/useIndicesConfiguration';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const _saveConfiguration = (history: HistoryFunction, indexSet: IndexSet) =>
   updateIndexSet(indexSet).then(() => {
@@ -39,6 +41,7 @@ const _saveConfiguration = (history: HistoryFunction, indexSet: IndexSet) =>
   });
 
 const IndexSetConfigurationPage = () => {
+  const { t } = useTranslation();
   const { indexSetId } = useParams();
   const { data: indexSet } = useSingleIndexSet(indexSetId);
   const { retentionStrategies, rotationStrategies, retentionStrategiesContext } = useIndicesConfiguration();
@@ -70,18 +73,19 @@ const IndexSetConfigurationPage = () => {
 
   return (
     <SelectIndexSetTemplateProvider>
-      <DocumentTitle title="Configure Index Set">
+      <DocumentTitle title={t('Configure Index Set')}>
         <IndicesPageNavigation />
         <div>
           <PageHeader
-            title="Configure Index Set"
+            title={t('Configure Index Set')}
             documentationLink={{
-              title: 'Index model documentation',
+              title: translate('Index model documentation'),
               path: DocsHelper.PAGES.INDEX_MODEL,
             }}>
             <span>
-              Modify the current configuration for this index set, allowing you to customize the retention, sharding,
-              and replication of messages coming from one or more streams.
+              {t(
+                'Modify the current configuration for this index set, allowing you to customize the retention, sharding, and replication of messages coming from one or more streams.',
+              )}
             </span>
           </PageHeader>
 
@@ -92,8 +96,8 @@ const IndexSetConfigurationPage = () => {
                 retentionStrategiesContext={retentionStrategiesContext}
                 rotationStrategies={rotationStrategies}
                 retentionStrategies={retentionStrategies}
-                submitButtonText="Update index set"
-                submitLoadingText="Updating index set..."
+                submitButtonText={t('Update index set')}
+                submitLoadingText={t('Updating index set...')}
                 cancelLink={formCancelLink()}
                 onUpdate={saveConfiguration}
               />

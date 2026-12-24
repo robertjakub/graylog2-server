@@ -29,6 +29,7 @@ import useContentPacks from 'components/content-packs/hooks/useContentPacks';
 import MarketplaceLink from 'components/support/MarketplaceLink';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import CreateButton from 'components/common/CreateButton';
+import useTranslation from 'i18n/useTranslation';
 
 const ConfigurationBundles = styled.div(
   ({ theme }) => css`
@@ -39,6 +40,7 @@ const ConfigurationBundles = styled.div(
 );
 
 const ContentPacksPage = () => {
+  const { t } = useTranslation();
   const { data, isInitialLoading, refetch } = useContentPacks();
 
   const _deleteContentPack = useCallback(
@@ -58,28 +60,32 @@ const ContentPacksPage = () => {
               err_message = error.additional.body.message;
             }
 
-            UserNotification.error(`Deleting bundle failed: ${err_message}`, 'Error');
+            UserNotification.error(t('Deleting bundle failed: {error}', { error: err_message }), t('Error'));
           },
         );
       }
     },
-    [refetch],
+    [refetch, t],
   );
 
   const _installContentPack = useCallback(
     (contentPackId: string, contentPackRev: number, parameters: unknown, shareRequest: EntitySharePayload) => {
       installContentPack(contentPackId, contentPackRev, parameters, shareRequest).then(
         () => {
-          UserNotification.success('Content Pack installed successfully.', 'Success');
+          UserNotification.success(t('Content Pack installed successfully.'), t('Success'));
           refetch();
         },
         (error) => {
-          UserNotification.error(`Installing content pack failed with status: ${error}.
-         Could not install Content Pack with ID: ${contentPackId}`);
+          UserNotification.error(
+            t('Installing content pack failed with status: {error}. Could not install Content Pack with ID: {id}', {
+              error,
+              id: contentPackId,
+            }),
+          );
         },
       );
     },
-    [refetch],
+    [refetch, t],
   );
 
   if (isInitialLoading) {
@@ -89,11 +95,11 @@ const ContentPacksPage = () => {
   const { content_packs: contentPacks, content_packs_metadata: contentPackMetadata } = data;
 
   return (
-    <DocumentTitle title="Content Packs">
+    <DocumentTitle title={t('Content Packs')}>
       <span>
         <PageHeader
-          title="Content Packs"
-          topActions={<Button bsStyle="info">Content Packs</Button>}
+          title={t('Content Packs')}
+          topActions={<Button bsStyle="info">{t('Content Packs')}</Button>}
           actions={
             <ButtonToolbar>
               <ContentPackUploadControls />
@@ -101,10 +107,11 @@ const ContentPacksPage = () => {
             </ButtonToolbar>
           }>
           <span>
-            Content Packs accelerate the set up process for a specific data source. A Content Pack can include
-            inputs/extractors, streams, and dashboards.
+            {t(
+              'Content Packs accelerate the set up process for a specific data source. A Content Pack can include inputs/extractors, streams, and dashboards.',
+            )}
             <br />
-            <MarketplaceLink prefix="Find more Content Packs in" />
+            <MarketplaceLink prefix={t('Find more Content Packs in')} />
           </span>
         </PageHeader>
 

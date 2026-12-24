@@ -24,29 +24,33 @@ import Routes from 'routing/Routes';
 import DocsHelper from 'util/DocsHelper';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import useBasicSidecarUser from 'components/sidecars/hooks/useBasicSidecarUser';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SidecarsPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const { data: sidecarUser } = useBasicSidecarUser();
   const canCreateSidecarUserTokens = sidecarUser && isPermitted([`users:tokencreate:${sidecarUser.username}`]);
 
   return (
-    <DocumentTitle title="Sidecars">
+    <DocumentTitle title={t('Sidecars')}>
       <SidecarsPageNavigation />
       <PageHeader
-        title="Sidecars Overview"
+        title={t('Sidecars Overview')}
         documentationLink={{
-          title: 'Sidecar documentation',
+          title: translate('Sidecar documentation'),
           path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
         }}>
         <span>
-          Sidecars can reliably forward contents of log files or Windows EventLog from your servers.
+          {t('Sidecars can reliably forward contents of log files or Windows EventLog from your servers.')}
           {canCreateSidecarUserTokens && (
             <span>
               <br />
-              Do you need an API token for a sidecar?&ensp;
+              {t('Do you need an API token for a sidecar?')}
+              {'\u2002'}
               <Link to={Routes.SYSTEM.USERS.TOKENS.edit(sidecarUser.id)}>
-                Create or reuse a token for the <em>{sidecarUser.username}</em> user
+                {t('Create or reuse a token for the {user} user', { user: <em>{sidecarUser.username}</em> })}
               </Link>
             </span>
           )}

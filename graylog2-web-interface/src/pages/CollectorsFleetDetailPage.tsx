@@ -23,8 +23,10 @@ import { FleetDetail } from 'components/collectors/fleets';
 import { CollectorsPageNavigation } from 'components/collectors/common';
 import { useCollectorsConfig } from 'components/collectors/hooks';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const CollectorsFleetDetailPage = () => {
+  const { t } = useTranslation();
   const { data: config, isLoading } = useCollectorsConfig();
   const { fleetId } = useParams<{ fleetId: string }>();
 
@@ -38,7 +40,7 @@ const CollectorsFleetDetailPage = () => {
   }
 
   return (
-    <DocumentTitle title="Fleet Detail">
+    <DocumentTitle title={t('Fleet Detail')}>
       <CollectorsPageNavigation />
       <Row className="content">
         <Col md={12}>{fleetId && <FleetDetail fleetId={fleetId} />}</Col>

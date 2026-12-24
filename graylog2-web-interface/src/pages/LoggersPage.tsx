@@ -18,14 +18,16 @@ import React from 'react';
 
 import { DocumentTitle, PageHeader } from 'components/common';
 import { LoggerOverview, ClusterSupportBundleOverview } from 'components/loggers';
+import { translate } from 'i18n/translate';
 
 const LoggersPage = () => (
-  <DocumentTitle title="Logging">
+  <DocumentTitle title={translate('Logging')}>
     <span>
-      <PageHeader title="Logging">
+      <PageHeader title={translate('Logging')}>
         <span>
-          This section controls logging of the Graylog architecture and allows you to change log levels on the fly. Note
-          that log levels are reset to their defaults after you restart the affected service.
+          {translate(
+            'This section controls logging of the Graylog architecture and allows you to change log levels on the fly. Note that log levels are reset to their defaults after you restart the affected service.',
+          )}
         </span>
       </PageHeader>
       <LoggerOverview />

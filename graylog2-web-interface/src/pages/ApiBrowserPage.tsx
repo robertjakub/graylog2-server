@@ -24,6 +24,7 @@ import { DocumentTitle } from 'components/common';
 import { createLinkAndDownload } from 'util/FileDownloadUtils';
 import { qualifyUrl } from 'util/URLUtils';
 import PageErrorOverview from 'components/common/PageErrorOverview';
+import { translate } from 'i18n/translate';
 
 const StyledExplorerContainer = styled.div(
   ({ theme }) => css`
@@ -85,7 +86,7 @@ const DownloadSpecSelect = () => (
       justifyContent: 'flex-end',
       gap: '8px',
     }}>
-    <span>Download OpenAPI specification:</span>
+    <span>{translate('Download OpenAPI specification:')}</span>
     <select
       onChange={(e) => {
         const path = e.target.value;
@@ -97,7 +98,7 @@ const DownloadSpecSelect = () => (
         // eslint-disable-next-line no-param-reassign
         e.target.value = '';
       }}>
-      <option value="">Select format</option>
+      <option value="">{translate('Select format')}</option>
       <option value="/openapi.json">JSON</option>
       <option value="/openapi.yaml">YAML</option>
     </select>
@@ -151,18 +152,18 @@ const ApiBrowserPage = () => {
 
   if (!loaded || loadingSpec) {
     return (
-      <DocumentTitle title="API Browser - Loading API Spec">
-        <span>Loading API spec ...</span>
+      <DocumentTitle title={translate('API Browser - Loading API Spec')}>
+        <span>{translate('Loading API spec ...')}</span>
       </DocumentTitle>
     );
   }
 
   if (error) {
-    return <PageErrorOverview title="Fetching API spec failed!" error={error} />;
+    return <PageErrorOverview title={translate('Fetching API spec failed!')} error={error} />;
   }
 
   return (
-    <DocumentTitle title="API Browser">
+    <DocumentTitle title={translate('API Browser')}>
       <StyledExplorerContainer>
         {/* @ts-ignore - openapi-explorer is a web component */}
         <openapi-explorer ref={attachExplorer} server-url="api/" hide-authentication hide-server-selection>

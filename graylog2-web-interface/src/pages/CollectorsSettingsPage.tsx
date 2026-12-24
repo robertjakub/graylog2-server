@@ -21,23 +21,25 @@ import PreviewBadge from 'components/common/PreviewBadge';
 import DocsHelper from 'util/DocsHelper';
 import { CollectorsPageNavigation } from 'components/collectors/common';
 import CollectorsSettings from 'components/collectors/settings/CollectorsSettings';
+import { translate } from 'i18n/translate';
 
 const CollectorsSettingsPage = () => (
-  <DocumentTitle title="Collectors Settings">
+  <DocumentTitle title={translate('Collectors Settings')}>
     <CollectorsPageNavigation />
     <PageHeader
       title={
         <>
-          Collectors Settings <PreviewBadge />
+          {translate('Collectors Settings')} <PreviewBadge />
         </>
       }
       documentationLink={{
-        title: 'Collectors documentation',
+        title: translate('Collectors documentation'),
         path: DocsHelper.PAGES.COLLECTORS,
       }}>
       <span>
-        Configure the endpoints and lifecycle settings for managed collectors. Collectors connect to these endpoints to
-        receive configuration updates and send collected log data.
+        {translate(
+          'Configure the endpoints and lifecycle settings for managed collectors. Collectors connect to these endpoints to receive configuration updates and send collected log data.',
+        )}
       </span>
     </PageHeader>
     <CollectorsSettings />

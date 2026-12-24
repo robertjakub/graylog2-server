@@ -30,10 +30,13 @@ import { getEventDefinition } from 'components/event-definitions/hooks/useEventD
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
 import useHistory from 'routing/useHistory';
 import useQuery from 'routing/useQuery';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import StreamPermissionErrorPage from './StreamPermissionErrorPage';
 
 const EditEventDefinitionPage = () => {
+  const { t } = useTranslation();
   const params = useParams<{ definitionId?: string }>();
   const { step } = useQuery();
   const { isPermitted } = usePermissions();
@@ -91,10 +94,10 @@ const EditEventDefinitionPage = () => {
 
   if (!eventDefinition) {
     return (
-      <DocumentTitle title="Edit Event Definition">
+      <DocumentTitle title={t('Edit Event Definition')}>
         <span>
-          <PageHeader title="Edit Event Definition">
-            <Spinner text="Loading Event Definition..." />
+          <PageHeader title={t('Edit Event Definition')}>
+            <Spinner text={t('Loading Event Definition...')} />
           </PageHeader>
         </span>
       </DocumentTitle>
@@ -107,10 +110,10 @@ const EditEventDefinitionPage = () => {
       <PageHeader
         title={`Edit "${eventDefinition.title}" Event Definition`}
         documentationLink={{
-          title: 'Alerts documentation',
+          title: translate('Alerts documentation'),
           path: DocsHelper.PAGES.ALERTS,
         }}>
-        <span>Event Definitions allow you to create Events from different Conditions and alert on them.</span>
+        <span>{t('Event Definitions allow you to create Events from different Conditions and alert on them.')}</span>
       </PageHeader>
       <Row className="content">
         <Col md={12}>

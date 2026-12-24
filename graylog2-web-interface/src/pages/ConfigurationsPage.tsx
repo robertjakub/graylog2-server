@@ -29,6 +29,7 @@ import 'components/maps/configurations';
 import useLocation from 'routing/useLocation';
 import usePluginEntities from 'hooks/usePluginEntities';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 const SubNavIconClosed = styled(Icon)`
   margin-left: 5px;
@@ -47,6 +48,7 @@ type SectionLinkProps = {
 const SectionLink = ({ name, showCaret }: SectionLinkProps) => {
   const absolutePath = useResolvedPath(name);
   const location = useLocation();
+  const { t } = useTranslation();
 
   const isActive =
     URI(location.pathname).equals(absolutePath.pathname) || location.pathname.startsWith(absolutePath.pathname);
@@ -54,8 +56,10 @@ const SectionLink = ({ name, showCaret }: SectionLinkProps) => {
   return (
     <SectionNavItem className={isActive ? 'active' : undefined}>
       <LinkContainer key={`nav-${name}`} to={name}>
-        <NavItem title={name} withMinHeight={false}>
-          {name}
+        {/* `name` doubles as the route path, so it is translated for display only.
+            Unknown (plugin-provided) ids fall back to themselves. */}
+        <NavItem title={t(name)} withMinHeight={false}>
+          {t(name)}
           {showCaret &&
             (isActive ? <SubNavIconClosed name="arrow_right" /> : <SubNavIconOpen name="arrow_drop_down" />)}
         </NavItem>
@@ -65,6 +69,7 @@ const SectionLink = ({ name, showCaret }: SectionLinkProps) => {
 };
 
 const ConfigurationsPage = () => {
+  const { t } = useTranslation();
   const coreSystemConfigurations = usePluginEntities('coreSystemConfigurations');
   const { isPermitted } = usePermissions();
 
@@ -79,9 +84,9 @@ const ConfigurationsPage = () => {
   );
 
   return (
-    <DocumentTitle title="Configurations">
-      <PageHeader title="Configurations">
-        <span>You can configure system settings for different sub systems on this page.</span>
+    <DocumentTitle title={t('Configurations')}>
+      <PageHeader title={t('Configurations')}>
+        <span>{t('You can configure system settings for different sub systems on this page.')}</span>
       </PageHeader>
 
       <ConfigletRow className="content">

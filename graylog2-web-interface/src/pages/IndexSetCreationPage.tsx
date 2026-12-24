@@ -22,26 +22,30 @@ import { DocumentTitle, PageHeader, IfPermitted } from 'components/common';
 import { CreateIndexSet, IndicesPageNavigation } from 'components/indices';
 import DocsHelper from 'util/DocsHelper';
 import SelectIndexSetTemplateProvider from 'components/indices/IndexSetTemplates/contexts/SelectedIndexSetTemplateProvider';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SelectTemplateButton = ({ onClick }: { onClick: () => void }) => {
+  const { t } = useTranslation();
   const isCloud = AppConfig.isCloud();
   if (isCloud) return null;
 
-  return <Button onClick={onClick}>Select Template</Button>;
+  return <Button onClick={onClick}>{t('Select Template')}</Button>;
 };
 
 const IndexSetCreationPage = () => {
+  const { t } = useTranslation();
   const [showSelectTemplateModal, setShowSelectTemplateModal] = useState<boolean>(true);
 
   return (
     <SelectIndexSetTemplateProvider>
-      <DocumentTitle title="Create Index Set">
+      <DocumentTitle title={t('Create Index Set')}>
         <IndicesPageNavigation />
         <div>
           <PageHeader
-            title="Create Index Set"
+            title={t('Create Index Set')}
             documentationLink={{
-              title: 'Index model documentation',
+              title: translate('Index model documentation'),
               path: DocsHelper.PAGES.INDEX_MODEL,
             }}
             actions={

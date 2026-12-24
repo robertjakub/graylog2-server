@@ -21,9 +21,10 @@ import PageNavigation from 'components/common/PageNavigation';
 import { SystemNotificationsTable } from 'components/notifications';
 import { PAGE_NAV_TITLE } from 'components/system-overview/bindings';
 import { Row } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const SystemNotificationsPage = () => (
-  <DocumentTitle title="System notifications">
+  <DocumentTitle title={translate('System notifications')}>
     <span>
       <Row>
         <PageNavigation page={PAGE_NAV_TITLE} />

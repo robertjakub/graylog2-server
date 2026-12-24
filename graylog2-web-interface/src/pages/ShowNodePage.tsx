@@ -27,8 +27,10 @@ import useParams from 'routing/useParams';
 import usePluginList from 'hooks/usePluginList';
 import useProductName from 'brand-customization/useProductName';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const ShowNodePage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { nodeId } = useParams<{ nodeId: string }>();
   const { data: inputDescriptions } = useInputTypesDescriptions();
@@ -88,10 +90,10 @@ const ShowNodePage = () => {
             This page shows details of a {productName} server node that is active and reachable in your cluster.
             <br />
             {node.is_leader ? (
-              <span>This is the leader node.</span>
+              <span>{t('This is the leader node.')}</span>
             ) : (
               <span>
-                This is <em>not</em> the leader node.
+                This is <em>{t('not')}</em> the leader node.
               </span>
             )}
           </span>

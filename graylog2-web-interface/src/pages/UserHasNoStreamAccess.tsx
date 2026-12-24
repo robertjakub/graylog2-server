@@ -20,16 +20,18 @@ import { DocumentTitle } from 'components/common';
 import { Alert, Row, Col } from 'components/bootstrap';
 import PageHeader from 'components/common/PageHeader';
 import PageContentLayout from 'components/layout/PageContentLayout';
+import { translate } from 'i18n/translate';
 
 const UserHasNoStreamAccess = () => (
-  <DocumentTitle title="No stream permissions.">
+  <DocumentTitle title={translate('No stream permissions.')}>
     <PageContentLayout>
-      <PageHeader title="No stream permissions." />
+      <PageHeader title={translate('No stream permissions.')} />
       <Row className="content">
         <Col md={12}>
           <Alert bsStyle="warning">
-            We cannot start a search right now, because you are not allowed to access any stream. If you feel this is an
-            error, please contact your administrator.
+            {translate(
+              'We cannot start a search right now, because you are not allowed to access any stream. If you feel this is an error, please contact your administrator.',
+            )}
           </Alert>
         </Col>
       </Row>

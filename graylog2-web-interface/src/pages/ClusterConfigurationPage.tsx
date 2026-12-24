@@ -24,8 +24,10 @@ import IndexerClusterHealth from 'components/indexers/IndexerClusterHealth';
 import ClusterConfigurationNodes from 'components/cluster-configuration/ClusterConfigurationNodes';
 import usePermissions from 'hooks/usePermissions';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const ClusterConfigurationPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const { push } = useHistory();
 
@@ -36,15 +38,14 @@ const ClusterConfigurationPage = () => {
   }, [isPermitted, push]);
 
   return (
-    <DocumentTitle title="Cluster Nodes">
+    <DocumentTitle title={t('Cluster Nodes')}>
       <ClusterConfigurationPageNavigation />
       <div>
-        <PageHeader title="Cluster Nodes">
+        <PageHeader title={t('Cluster Nodes')}>
           <span>
-            This page provides a real-time overview of the nodes in your cluster. You can pause message processing at
-            any time. The process buffers will not accept any new messages until you resume it. If the message journal
-            is enabled for a node, which it is by default, incoming messages will be persisted to disk, even when
-            processing is disabled.
+            {t(
+              'This page provides a real-time overview of the nodes in your cluster. You can pause message processing at any time. The process buffers will not accept any new messages until you resume it. If the message journal is enabled for a node, which it is by default, incoming messages will be persisted to disk, even when processing is disabled.',
+            )}
           </span>
         </PageHeader>
         <HideOnCloud>

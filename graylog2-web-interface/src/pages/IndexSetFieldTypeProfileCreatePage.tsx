@@ -24,8 +24,11 @@ import { Col, Row } from 'components/bootstrap';
 import CreateProfile from 'components/indices/IndexSetFieldTypeProfiles/CreateProfile';
 import useHasTypeMappingPermission from 'hooks/useHasTypeMappingPermission';
 import { IndicesPageNavigation } from 'components/indices';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const IndexSetFieldTypeProfileCreatePage = () => {
+  const { t } = useTranslation();
   const { push } = useHistory();
   const hasMappingPermission = useHasTypeMappingPermission();
 
@@ -36,17 +39,18 @@ const IndexSetFieldTypeProfileCreatePage = () => {
   }, [hasMappingPermission, push]);
 
   return (
-    <DocumentTitle title="Create Index Set Field Type Profile">
+    <DocumentTitle title={t('Create Index Set Field Type Profile')}>
       <IndicesPageNavigation />
       <PageHeader
-        title="Create Index Set Field Type Profile"
+        title={t('Create Index Set Field Type Profile')}
         documentationLink={{
-          title: 'Index model documentation',
+          title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,
         }}>
         <span>
-          With index set field type profiles you can bundle up custom field types into profiles. Then you can assign
-          this profile to any index set. On this page you can create a new profile.
+          {t(
+            'With index set field type profiles you can bundle up custom field types into profiles. Then you can assign this profile to any index set. On this page you can create a new profile.',
+          )}
         </span>
       </PageHeader>
       <Row className="content">

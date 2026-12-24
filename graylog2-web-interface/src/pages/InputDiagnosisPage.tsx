@@ -28,6 +28,7 @@ import useProductName from 'brand-customization/useProductName';
 import InputDiagnosisOverviewTab from 'components/inputs/InputDiagnosis/InputDiagnosisOverviewTab';
 import InputDiagnosisRulesTab from 'components/inputs/InputDiagnosis/InputDiagnosisRulesTab';
 import { EditInputButton } from 'components/inputs';
+import useTranslation from 'i18n/useTranslation';
 
 const LeftCol = styled.div(
   ({ theme }) => css`
@@ -99,6 +100,7 @@ const getListeningProtocol = (input?: Input) => {
 };
 
 const InputDiagnosisPage = () => {
+  const { t } = useTranslation();
   const { inputId } = useParams();
   const { input, inputNodeStates, inputMetrics } = useInputDiagnosis(inputId);
   const { push } = useHistory();
@@ -119,9 +121,13 @@ const InputDiagnosisPage = () => {
           <Icon name="arrow_left_alt" size="sm" /> Back
         </Button>
         <LeftCol>
-          <h1>Input Diagnosis: {input?.name}</h1>
+          <h1>{t('Input Diagnosis: {name}', { name: input?.name ?? '' })}</h1>
 
-          <p>Input Diagnosis can be used to test inputs and parsing without writing any data to the search cluster.</p>
+          <p>
+            {t(
+              'Input Diagnosis can be used to test inputs and parsing without writing any data to the search cluster.',
+            )}
+          </p>
         </LeftCol>
       </Header>
       <ControlsRow>

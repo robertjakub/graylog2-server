@@ -20,14 +20,16 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import { Col, Row } from 'components/bootstrap';
 import { IndicesPageNavigation } from 'components/indices';
 import CreateTemplate from 'components/indices/IndexSetTemplates/CreateTemplate';
+import { translate } from 'i18n/translate';
 
 const IndexSetTemplateCreatePage = () => (
-  <DocumentTitle title="Create Index Set Template">
+  <DocumentTitle title={translate('Create Index Set Template')}>
     <IndicesPageNavigation />
-    <PageHeader title="Create Index Set Template">
+    <PageHeader title={translate('Create Index Set Template')}>
       <span>
-        Create a new Index Set Template. This is a set of configuration that can be applied when creating a new Index
-        Set.
+        {translate(
+          'Create a new Index Set Template. This is a set of configuration that can be applied when creating a new Index Set.',
+        )}
       </span>
     </PageHeader>
     <Row className="content">

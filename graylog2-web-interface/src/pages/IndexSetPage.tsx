@@ -35,24 +35,36 @@ import useParams from 'routing/useParams';
 import useSingleIndexSet from 'components/indices/hooks/useSingleIndexSet';
 import useIndexerOverview from 'hooks/useIndexerOverview';
 import { useIndices } from 'hooks/useIndices';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const REFRESH_INTERVAL = 2000;
 
 const ElasticsearchUnavailableInformation = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
     <Row className="content">
       <Col md={8} mdOffset={2}>
         <div className="top-margin">
-          <Alert bsStyle="danger" title="Indices overview unavailable">
+          <Alert bsStyle="danger" title={t('Indices overview unavailable')}>
             <p>
-              We could not get the indices overview information. This usually means there was a problem connecting to
-              the indexer, and <strong>you should ensure the indexer is up and reachable from {productName}</strong>.
+              {t(
+                'We could not get the indices overview information. This usually means there was a problem connecting to the indexer, and {ensure}.',
+                {
+                  ensure: (
+                    <strong>
+                      {t('you should ensure the indexer is up and reachable from {product}', { product: productName })}
+                    </strong>
+                  ),
+                },
+              )}
             </p>
             <p>
-              Messages will continue to be stored in the journal, but searching on them will not be possible until the
-              indexer is reachable again.
+              {t(
+                'Messages will continue to be stored in the journal, but searching on them will not be possible until the indexer is reachable again.',
+              )}
             </p>
           </Alert>
         </div>
@@ -62,6 +74,7 @@ const ElasticsearchUnavailableInformation = () => {
 };
 
 const IndexSetPage = () => {
+  const { t } = useTranslation();
   const { indexSetId } = useParams<{ indexSetId?: string }>();
   const { data: indexSet } = useSingleIndexSet(indexSetId);
   const { data: indexerOverview, error: indexerOverviewError, refetch } = useIndexerOverview(indexSetId);
@@ -86,21 +99,22 @@ const IndexSetPage = () => {
     <PageHeader
       title={`Index Set: ${indexSet.title}`}
       documentationLink={{
-        title: 'Index model documentation',
+        title: translate('Index model documentation'),
         path: DocsHelper.PAGES.INDEX_MODEL,
       }}
       actions={
         <ButtonToolbar>
           <LinkContainer to={Routes.SYSTEM.INDEX_SETS.CONFIGURATION(indexSet.id, 'details')}>
-            <Button bsStyle="info">Edit Index Set</Button>
+            <Button bsStyle="info">{t('Edit Index Set')}</Button>
           </LinkContainer>
           <IndicesMaintenanceDropdown indexSetId={indexSetId} indexSet={indexSet} />
           <IndicesConfigurationDropdown indexSetId={indexSetId} />
         </ButtonToolbar>
       }>
       <span>
-        This is an overview of all indices (message stores) in this index set currently being considered for searches
-        and analysis.
+        {t(
+          'This is an overview of all indices (message stores) in this index set currently being considered for searches and analysis.',
+        )}
       </span>
     </PageHeader>
   );

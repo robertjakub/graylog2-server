@@ -21,18 +21,19 @@ import AuthenticatorsEdit from 'components/authentication/AuthenticatorsEdit';
 import { PageHeader, DocumentTitle } from 'components/common';
 import DocsHelper from 'util/DocsHelper';
 import AuthenticationPageNavigation from 'components/authentication/AuthenticationPageNavigation';
+import { translate } from 'i18n/translate';
 
 const AuthenticatorsEditPage = () => (
-  <DocumentTitle title="Edit Authenticators">
+  <DocumentTitle title={translate('Edit Authenticators')}>
     <AuthenticationPageNavigation />
     <PageHeader
-      title="Edit Authenticators"
+      title={translate('Edit Authenticators')}
       actions={<AuthenticatorActionLinks />}
       documentationLink={{
-        title: 'Authenticators documentation',
+        title: translate('Authenticators documentation'),
         path: DocsHelper.PAGES.AUTHENTICATORS,
       }}>
-      <span>Configure the trusted header authentication.</span>
+      <span>{translate('Configure the trusted header authentication.')}</span>
     </PageHeader>
 
     <AuthenticatorsEdit />

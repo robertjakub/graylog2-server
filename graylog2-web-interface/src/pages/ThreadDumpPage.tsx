@@ -22,8 +22,10 @@ import { DocumentTitle, PageHeader, Spinner, Timestamp } from 'components/common
 import { useThreadDump } from 'hooks/useClusterOverview';
 import { useClusterNode } from 'hooks/useClusterNodes';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const ThreadDumpPage = () => {
+  const { t } = useTranslation();
   const { nodeId } = useParams();
   const { node, isNotFound } = useClusterNode(nodeId);
   const { dump: threadDump, isError } = useThreadDump(node ? nodeId : undefined);
@@ -37,7 +39,7 @@ const ThreadDumpPage = () => {
   }
 
   const content = isError ? (
-    <Alert bsStyle="danger">Could not get the thread dump.</Alert>
+    <Alert bsStyle="danger">{t('Could not get the thread dump.')}</Alert>
   ) : (
     <pre className="threaddump">{threadDump}</pre>
   );

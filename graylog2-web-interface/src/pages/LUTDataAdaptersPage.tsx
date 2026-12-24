@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { Button } from 'components/bootstrap';
 import { DataAdaptersOverview } from 'components/lookup-tables';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
+import { translate } from 'i18n/translate';
 
 function LUTDataAdaptersPage() {
   const { push } = useHistory();
@@ -29,10 +30,10 @@ function LUTDataAdaptersPage() {
     <LUTPageLayout
       documentTitle="Lookup Tables - Data Adapters"
       pageTitle="Data Adapters for Lookup Tables"
-      pageDescription="Data adapters provide the actual values for lookup tables."
+      pageDescription={translate('Data adapters provide the actual values for lookup tables.')}
       actions={
         <Button bsStyle="primary" onClick={() => push(Routes.SYSTEM.LOOKUPTABLES.DATA_ADAPTERS.CREATE)}>
-          Create data adapter
+          {translate('Create data adapter')}
         </Button>
       }>
       <DataAdaptersOverview />

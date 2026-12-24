@@ -22,20 +22,23 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import CollectorsAdministrationContainer from 'components/sidecars/administration/CollectorsAdministrationContainer';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import useQuery from 'routing/useQuery';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SidecarAdministrationPage = () => {
+  const { t } = useTranslation();
   const { node_id: nodeId } = useQuery();
 
   return (
-    <DocumentTitle title="Collectors Administration">
+    <DocumentTitle title={t('Collectors Administration')}>
       <SidecarsPageNavigation />
       <PageHeader
-        title="Collectors Administration"
+        title={t('Collectors Administration')}
         documentationLink={{
-          title: 'Sidecar documentation',
+          title: translate('Sidecar documentation'),
           path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
         }}>
-        <span>Collectors can reliably forward contents of log files or Windows EventLog from your servers.</span>
+        <span>{t('Collectors can reliably forward contents of log files or Windows EventLog from your servers.')}</span>
       </PageHeader>
 
       <Row className="content">

@@ -28,6 +28,8 @@ import ResetMigrationButton from 'components/datanode/migrations/common/ResetMig
 import ClusterConfigurationPageNavigation from 'components/cluster-configuration/ClusterConfigurationPageNavigation';
 import useProductName from 'brand-customization/useProductName';
 import { WIZARD_STEP_LIST_CLASS } from 'components/common/Wizard';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const WizardContainer = styled(Col)`
   .${WIZARD_STEP_LIST_CLASS} > li > button {
@@ -36,6 +38,7 @@ const WizardContainer = styled(Col)`
 `;
 
 const DataNodesMigrationPage = () => {
+  const { t } = useTranslation();
   const { step: currentStep, isLoading } = useMigrationWizardStep();
   const { onTriggerNextState } = useTriggerMigrationState();
   const productName = useProductName();
@@ -47,13 +50,13 @@ const DataNodesMigrationPage = () => {
   }, [currentStep.next_steps, currentStep.state, isLoading, onTriggerNextState]);
 
   return (
-    <DocumentTitle title="Data Node Migration">
+    <DocumentTitle title={t('Data Node Migration')}>
       <ClusterConfigurationPageNavigation />
       <PageHeader
-        title="Data Node Migration"
+        title={t('Data Node Migration')}
         actions={<ResetMigrationButton />}
         documentationLink={{
-          title: 'Data Nodes documentation',
+          title: translate('Data Nodes documentation'),
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
         }}>
         <span>

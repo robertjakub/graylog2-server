@@ -30,10 +30,13 @@ import type { EventNotification } from 'components/event-notifications/hooks/use
 import { getEventNotification } from 'components/event-notifications/hooks/useEventNotifications';
 import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import PageDescription from 'components/event-notifications/PageDescription';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import useHistory from '../routing/useHistory';
 
 const ShowEventDefinitionPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [notification, setNotification] = useState<EventNotification | undefined>();
   const { notificationId } = useParams();
@@ -56,10 +59,10 @@ const ShowEventDefinitionPage = () => {
 
   if (!notification) {
     return (
-      <DocumentTitle title="Notification Details">
+      <DocumentTitle title={t('Notification Details')}>
         <span>
-          <PageHeader title="Notification Details">
-            <Spinner text="Loading Notification information..." />
+          <PageHeader title={t('Notification Details')}>
+            <Spinner text={t('Loading Notification information...')} />
           </PageHeader>
         </span>
       </DocumentTitle>
@@ -73,7 +76,7 @@ const ShowEventDefinitionPage = () => {
         title={`View "${notification.title}" Notification`}
         actions={notification && <EventNotificationActionLinks notificationId={notification.id} />}
         documentationLink={{
-          title: 'Alerts documentation',
+          title: translate('Alerts documentation'),
           path: DocsHelper.PAGES.ALERTS,
         }}>
         <PageDescription />

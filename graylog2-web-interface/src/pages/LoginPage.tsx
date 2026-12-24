@@ -31,6 +31,7 @@ import { LOGIN_INITIALIZING_STATE, LOGIN_INITIALIZED_STATE } from 'logic/authent
 import { validate } from 'logic/session/SessionApi';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 import LoadingPage from './LoadingPage';
 
@@ -69,21 +70,23 @@ type ErrorFallbackProps = {
 const ErrorFallback = ({ error, resetErrorBoundary }: ErrorFallbackProps) => {
   const isCloud = AppConfig.isCloud();
   const productName = useProductName();
+  const { t } = useTranslation();
 
   return (
     <Alert bsStyle="danger">
       {isCloud ? (
-        <p>Error loading login screen, please contact your {productName} account manager.</p>
+        <p>{t('Error loading login screen, please contact your {productName} account manager.', { productName })}</p>
       ) : (
         <>
           <p>
-            Error using active authentication service login. Please check its configuration or contact your{' '}
-            {productName}
-            account manager. Error details:
+            {t(
+              'Error using active authentication service login. Please check its configuration or contact your {productName} account manager. Error details:',
+              { productName },
+            )}
           </p>
           <StyledPre>{error.message}</StyledPre>
           <Button bsStyle="danger" onClick={resetErrorBoundary}>
-            Login with default method
+            {t('Login with default method')}
           </Button>
         </>
       )}
@@ -120,6 +123,7 @@ const LoginPage = () => {
   const [enableExternalBackend, setEnableExternalBackend] = useState(true);
   const [loginFormState, setLoginFormState] = useState(LOGIN_INITIALIZING_STATE);
   const isCloud = AppConfig.isCloud();
+  const { t } = useTranslation();
   const [activeBackend, isBackendDetermined] = useActiveBackend(isCloud);
 
   const registeredLoginComponents = usePluginEntities('loginProviderType');
@@ -177,7 +181,7 @@ const LoginPage = () => {
     hasCustomLogin && enableExternalBackend && !isCloud && loginFormState === LOGIN_INITIALIZED_STATE;
 
   return (
-    <DocumentTitle title="Sign in">
+    <DocumentTitle title={t('Sign in')}>
       <LoginChrome>
         {/* eslint-disable-next-line react-hooks/static-components */}
         <LastError />
@@ -185,7 +189,7 @@ const LoginPage = () => {
         <PluggableLoginForm />
         {shouldDisplayFallbackLink && (
           <StyledButton as="a" onClick={() => setUseFallback(!useFallback)}>
-            {`Login with ${useFallback ? loginComponentTitle : 'default method'}`}
+            {t('Login with {method}', { method: useFallback ? loginComponentTitle : t('default method') })}
           </StyledButton>
         )}
       </LoginChrome>

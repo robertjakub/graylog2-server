@@ -26,8 +26,11 @@ import { fetchSidecar } from 'hooks/useSidecars';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import useParams from 'routing/useParams';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SidecarStatusPage = () => {
+  const { t } = useTranslation();
   const { sidecarId } = useParams<{ sidecarId: string }>();
   const history = useHistory();
   const { data: collectors } = useCollectorsAll();
@@ -45,7 +48,7 @@ const SidecarStatusPage = () => {
 
   if (!sidecar || !collectors) {
     return (
-      <DocumentTitle title="Sidecar status">
+      <DocumentTitle title={t('Sidecar status')}>
         <Spinner />
       </DocumentTitle>
     );
@@ -61,10 +64,10 @@ const SidecarStatusPage = () => {
           </span>
         }
         documentationLink={{
-          title: 'Sidecars documentation',
+          title: translate('Sidecars documentation'),
           path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
         }}>
-        <span>A status overview of the Sidecar.</span>
+        <span>{t('A status overview of the Sidecar.')}</span>
       </PageHeader>
 
       <SidecarStatus sidecar={sidecar} collectors={collectors} />

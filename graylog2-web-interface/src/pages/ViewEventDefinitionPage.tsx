@@ -34,15 +34,18 @@ import {
   isSystemEventDefinition,
 } from 'components/event-definitions/event-definitions-types';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import useTranslation from 'i18n/useTranslation';
 import {
   useEventDefinitionWithContext,
   copyEventDefinition,
   EVENT_DEFINITIONS_QUERY_KEY,
 } from 'components/event-definitions/hooks/useEventDefinitions';
+import { translate } from 'i18n/translate';
 
 import useEventDefinitionDetailSections from './useEventDefinitionDetailSections';
 
 const ViewEventDefinitionPage = () => {
+  const { t } = useTranslation();
   const params = useParams<{ definitionId?: string }>();
   const currentUser = useCurrentUser();
   const [showDialog, setShowDialog] = useState(false);
@@ -101,10 +104,10 @@ const ViewEventDefinitionPage = () => {
 
   if (isFetching || !eventDefinition || !notifications) {
     return (
-      <DocumentTitle title="View Event Definition">
+      <DocumentTitle title={t('View Event Definition')}>
         <span>
-          <PageHeader title="View Event Definition">
-            <Spinner text="Loading Event Definition..." />
+          <PageHeader title={t('View Event Definition')}>
+            <Spinner text={t('Loading Event Definition...')} />
           </PageHeader>
         </span>
       </DocumentTitle>
@@ -121,21 +124,21 @@ const ViewEventDefinitionPage = () => {
             <ButtonToolbar>
               <IfPermitted permissions={`eventdefinitions:edit:${params.definitionId}`}>
                 <Button bsStyle="primary" onClick={onEditEventDefinition}>
-                  Edit Event Definition
+                  {t('Edit Event Definition')}
                 </Button>
               </IfPermitted>
               {!isSystemEventDefinition(eventDefinition) && (
                 <IfPermitted permissions="eventdefinitions:create">
-                  <Button onClick={() => setShowDialog(true)}>Duplicate Event Definition</Button>
+                  <Button onClick={() => setShowDialog(true)}>{t('Duplicate Event Definition')}</Button>
                 </IfPermitted>
               )}
             </ButtonToolbar>
           }
           documentationLink={{
-            title: 'Alerts documentation',
+            title: translate('Alerts documentation'),
             path: DocsHelper.PAGES.ALERTS,
           }}>
-          <span>Event Definitions allow you to create Events from different Conditions and alert on them.</span>
+          <span>{t('Event Definitions allow you to create Events from different Conditions and alert on them.')}</span>
         </PageHeader>
 
         <Row className="content">
@@ -153,7 +156,7 @@ const ViewEventDefinitionPage = () => {
       </DocumentTitle>
       {showDialog && (
         <ConfirmDialog
-          title="Copy Event Definition"
+          title={t('Copy Event Definition')}
           show
           onConfirm={() => handleDuplicateEvent()}
           onCancel={() => setShowDialog(false)}>

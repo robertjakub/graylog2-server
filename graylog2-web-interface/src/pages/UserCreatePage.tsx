@@ -22,22 +22,23 @@ import DocsHelper from 'util/DocsHelper';
 import { Button } from 'components/bootstrap';
 import UserCreate from 'components/users/UserCreate';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
+import { translate } from 'i18n/translate';
 
 const UserCreatePage = () => (
-  <DocumentTitle title="Create New User">
+  <DocumentTitle title={translate('Create New User')}>
     <UsersPageNavigation />
     <PageHeader
-      title="Create New User"
+      title={translate('Create New User')}
       actions={
         <LinkContainer to={Routes.SYSTEM.USERS.CREATE}>
-          <Button bsStyle="primary">Create user</Button>
+          <Button bsStyle="primary">{translate('Create user')}</Button>
         </LinkContainer>
       }
       documentationLink={{
-        title: 'Permissions documentation',
+        title: translate('Permissions documentation'),
         path: DocsHelper.PAGES.USERS_ROLES,
       }}>
-      <span>Use this page to create new users for the web interface or the REST API.</span>
+      <span>{translate('Use this page to create new users for the web interface or the REST API.')}</span>
     </PageHeader>
 
     <UserCreate />

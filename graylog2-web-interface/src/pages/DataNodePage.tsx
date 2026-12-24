@@ -27,6 +27,8 @@ import useDataNode from 'components/datanode/hooks/useDataNode';
 import DataNodeActions from 'components/datanode/DataNodeList/DataNodeActions';
 import DataNodeConfigurationEditor from 'components/datanode/configuration/DataNodeConfigurationEditor';
 import ClusterConfigurationPageNavigation from 'components/cluster-configuration/ClusterConfigurationPageNavigation';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledHorizontalDl = styled.dl(
   ({ theme }) => css`
@@ -53,6 +55,7 @@ const ActionsCol = styled(Col)`
 `;
 
 const DataNodePage = () => {
+  const { t } = useTranslation();
   const { dataNodeId } = useParams();
   const { data: datanode, isInitialLoading, error, refetch } = useDataNode(dataNodeId);
 
@@ -72,20 +75,20 @@ const DataNodePage = () => {
       <PageHeader
         title={`Data Nodes: ${datanode.hostname}`}
         documentationLink={{
-          title: 'Data Nodes documentation',
+          title: translate('Data Nodes documentation'),
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
         }}
       />
       <Row className="content">
         <Col xs={12}>
           <Col xs={9}>
-            <h2>Details:</h2>
+            <h2>{t('Details:')}</h2>
             <StyledHorizontalDl>
-              <dt>Hostname:</dt>
+              <dt>{t('Hostname:')}</dt>
               <dd>{datanode.hostname}</dd>
-              <dt>Transport address:</dt>
+              <dt>{t('Transport address:')}</dt>
               <dd>{datanode.transport_address || '-'}</dd>
-              <dt>Status:</dt>
+              <dt>{t('Status:')}</dt>
               <dd>
                 <Label
                   bsStyle={datanodeDisabled ? 'warning' : 'success'}
@@ -95,12 +98,12 @@ const DataNodePage = () => {
                   {datanode.datanode_status || 'N/A'}
                 </Label>
               </dd>
-              <dt>Certificate valid until:</dt>
+              <dt>{t('Certificate valid until:')}</dt>
               <dd>
                 {datanode.cert_valid_until ? <RelativeTime dateTime={datanode.cert_valid_until} /> : '-'}{' '}
                 <CertRenewalButton nodeId={datanode.node_id} status={datanode.status} />
               </dd>
-              <dt>Datanode version:</dt>
+              <dt>{t('Datanode version:')}</dt>
               <dd>{datanode.datanode_version}</dd>
             </StyledHorizontalDl>
           </Col>
@@ -110,7 +113,7 @@ const DataNodePage = () => {
         </Col>
         {datanode.configuration_warnings?.length > 0 && (
           <Col xs={12}>
-            <Alert bsStyle="warning" title="Configuration warnings">
+            <Alert bsStyle="warning" title={t('Configuration warnings')}>
               <ul>
                 {datanode.configuration_warnings.map((warning) => (
                   <li key={warning}>{warning}</li>
@@ -124,7 +127,7 @@ const DataNodePage = () => {
         <DataNodeConfigurationEditor
           basePath={RoutePaths.SYSTEM.CLUSTER.DATANODE_SHOW(dataNodeId)}
           nodeId={datanode.node_id}>
-          <h2>Configuration</h2>
+          <h2>{t('Configuration')}</h2>
           <p>Configure settings for {datanode.hostname}. Changes apply only to this Data Node.</p>
         </DataNodeConfigurationEditor>
       </IfPermitted>

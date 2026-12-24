@@ -22,6 +22,7 @@ import ProcessingTimelineComponent from 'components/pipelines/ProcessingTimeline
 import DocsHelper from 'util/DocsHelper';
 import PipelinesPageNavigation from 'components/pipelines/PipelinesPageNavigation';
 import CreateButton from 'components/common/CreateButton';
+import { translate } from 'i18n/translate';
 import {
   EnableDebugMetricsButton,
   ProcessingLoadDebugMetricsBanner,
@@ -29,10 +30,10 @@ import {
 } from 'components/pipelines/processing-load';
 
 const PipelinesOverviewPage = () => (
-  <DocumentTitle title="Pipelines">
+  <DocumentTitle title={translate('Pipelines')}>
     <PipelinesPageNavigation />
     <PageHeader
-      title="Pipelines overview"
+      title={translate('Pipelines overview')}
       actions={
         <ButtonToolbar>
           <EnableDebugMetricsButton />
@@ -40,12 +41,13 @@ const PipelinesOverviewPage = () => (
         </ButtonToolbar>
       }
       documentationLink={{
-        title: 'Pipelines documentation',
+        title: translate('Pipelines documentation'),
         path: DocsHelper.PAGES.PIPELINES,
       }}>
       <span>
-        Pipelines let you transform and process messages coming from streams. Pipelines consist of stages where rules
-        are evaluated and applied. Messages can go through one or more stages.
+        {translate(
+          'Pipelines let you transform and process messages coming from streams. Pipelines consist of stages where rules are evaluated and applied. Messages can go through one or more stages.',
+        )}
       </span>
     </PageHeader>
     <Row className="content">

@@ -31,8 +31,11 @@ import useLocation from 'routing/useLocation';
 import { extractErrorMessage } from 'util/extractErrorMessage';
 import useFinishOnboarding from 'components/welcome/hooks/useFinishOnboarding';
 import useOnboardingEligibility from 'components/welcome/hooks/useOnboardingEligibility';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CollectorsOnboardingInstancePage = () => {
+  const { t } = useTranslation();
   const { instanceUid } = useParams<{ instanceUid: string }>();
   const location = useLocation<{ fleetName?: string } | null>();
   // Set by the onboarding wizard's history push; absent on direct visits.
@@ -64,14 +67,19 @@ const CollectorsOnboardingInstancePage = () => {
     if (isLoading) return <Spinner />;
 
     if (error) {
-      return <Alert bsStyle="danger">Could not load collector instance: {extractErrorMessage(error)}</Alert>;
+      return (
+        <Alert bsStyle="danger">
+          {t('Could not load collector instance: {error}', { error: extractErrorMessage(error) })}
+        </Alert>
+      );
     }
 
     if (!instance) {
       return (
         <Alert bsStyle="warning">
-          Collector instance not found. It may have been removed &mdash; see all{' '}
-          <Link to={Routes.SYSTEM.COLLECTORS.INSTANCES}>Instances</Link>.
+          {t('Collector instance not found. It may have been removed — see all {link}.', {
+            link: <Link to={Routes.SYSTEM.COLLECTORS.INSTANCES}>{t('Instances')}</Link>,
+          })}
         </Alert>
       );
     }
@@ -80,7 +88,7 @@ const CollectorsOnboardingInstancePage = () => {
   };
 
   return (
-    <DocumentTitle title="Collector Onboarding">
+    <DocumentTitle title={t('Collector Onboarding')}>
       <CollectorsPageNavigation />
       <PageHeader
         title={
@@ -89,10 +97,10 @@ const CollectorsOnboardingInstancePage = () => {
           </>
         }
         documentationLink={{
-          title: 'Collectors documentation',
+          title: translate('Collectors documentation'),
           path: DocsHelper.PAGES.COLLECTORS,
         }}>
-        <span>Status of your newly connected collector.</span>
+        <span>{t('Status of your newly connected collector.')}</span>
       </PageHeader>
       <Row className="content">
         <Col md={12}>{content()}</Col>

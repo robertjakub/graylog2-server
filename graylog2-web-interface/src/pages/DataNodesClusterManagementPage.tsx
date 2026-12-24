@@ -24,6 +24,7 @@ import DocsHelper from 'util/DocsHelper';
 import ClusterManagementOverview from 'components/datanode/ClusterManagement/ClusterManagementOverview';
 import ClusterConfigurationPageNavigation from 'components/cluster-configuration/ClusterConfigurationPageNavigation';
 import { widgetDragHandleClass, widgetActionsMenuClass } from 'views/components/widgets/Constants';
+import { translate } from 'i18n/translate';
 
 const StyledCol = styled(Col)`
   footer,
@@ -45,17 +46,17 @@ const StyledCol = styled(Col)`
 `;
 
 const DataNodesClusterManagementPage = () => (
-  <DocumentTitle title="Data Node Dashboard">
+  <DocumentTitle title={translate('Data Node Dashboard')}>
     <ClusterConfigurationPageNavigation />
     <PageHeader
-      title="Data Node Dashboard"
+      title={translate('Data Node Dashboard')}
       documentationLink={{
-        title: 'Data Nodes documentation',
+        title: translate('Data Nodes documentation'),
         path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
       }}>
       <span>
-        <ProductName /> Data Nodes offer a better integration with <ProductName /> and simplify future updates. They
-        allow you to index and search through all the messages in your <ProductName /> message database.
+        <ProductName /> {translate('Data Nodes offer a better integration with')} <ProductName /> and simplify future
+        updates. They allow you to index and search through all the messages in your <ProductName /> message database.
       </span>
     </PageHeader>
     <Row className="content">

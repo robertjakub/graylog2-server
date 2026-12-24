@@ -24,26 +24,29 @@ import BackendsOverview from 'components/authentication/BackendsOverview';
 import AuthenticationPageNavigation from 'components/authentication/AuthenticationPageNavigation';
 import BackendActionLinks from 'components/authentication/BackendActionLinks';
 import useActiveBackend from 'components/authentication/useActiveBackend';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const AuthenticationOverviewPage = () => {
+  const { t } = useTranslation();
   const { finishedLoading, activeBackend, backendsTotal } = useActiveBackend();
 
   return (
-    <DocumentTitle title="All Authentication Services">
+    <DocumentTitle title={t('All Authentication Services')}>
       <AuthenticationPageNavigation />
       <PageHeader
-        title="All Authentication Services"
+        title={t('All Authentication Services')}
         actions={<BackendActionLinks activeBackend={activeBackend} finishedLoading={finishedLoading} />}
         documentationLink={{
-          title: 'Authentication documentation',
+          title: translate('Authentication documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
       {!!(backendsTotal && backendsTotal >= 1 && !activeBackend) && (
         <Row className="content">
           <Col xs={12}>
-            <Alert bsStyle="warning">None of the configured authentication services is currently active.</Alert>
+            <Alert bsStyle="warning">{t('None of the configured authentication services is currently active.')}</Alert>
           </Col>
         </Row>
       )}

@@ -23,24 +23,27 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import useActiveBackend from 'components/authentication/useActiveBackend';
 import DocsHelper from 'util/DocsHelper';
 import BackendActionLinks from 'components/authentication/BackendActionLinks';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const AuthenticationCreatePage = () => {
+  const { t } = useTranslation();
   const { finishedLoading, activeBackend } = useActiveBackend();
 
   return (
-    <DocumentTitle title="Create Authentication Service">
+    <DocumentTitle title={t('Create Authentication Service')}>
       <AuthenticationPageNavigation />
       <PageHeader
-        title="Create Authentication Service"
+        title={t('Create Authentication Service')}
         actions={<BackendActionLinks activeBackend={activeBackend} finishedLoading={finishedLoading} />}
         documentationLink={{
-          title: 'Authentication documentation',
+          title: translate('Authentication documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
 
-      <GettingStarted title="Create New Authentication Service" />
+      <GettingStarted title={t('Create New Authentication Service')} />
     </DocumentTitle>
   );
 };

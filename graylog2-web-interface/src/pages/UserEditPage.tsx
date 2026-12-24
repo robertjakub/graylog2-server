@@ -25,6 +25,8 @@ import { PageHeader, DocumentTitle } from 'components/common';
 import UserEdit from 'components/users/UserEdit';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
 import UserActionLinks from 'components/users/navigation/UserActionLinks';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   params: {
@@ -44,6 +46,7 @@ const PageTitle = ({ fullName }: { fullName: string | null | undefined }) => (
 );
 
 const UserEditPage = ({ params }: Props) => {
+  const { t } = useTranslation();
   const userId = params?.userId;
 
   // UserEdit invalidates this query after every user update to reload the user.
@@ -67,10 +70,10 @@ const UserEditPage = ({ params }: Props) => {
         title={<PageTitle fullName={fullName} />}
         actions={<UserActionLinks userId={userId} username={loadedUser?.username ?? ''} userIsReadOnly={readOnly} />}
         documentationLink={{
-          title: 'Permissions documentation',
+          title: translate('Permissions documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>You can change the user details and password here and assign roles and teams.</span>
+        <span>{t('You can change the user details and password here and assign roles and teams.')}</span>
       </PageHeader>
       <UserEdit user={userToEdit} />
     </DocumentTitle>

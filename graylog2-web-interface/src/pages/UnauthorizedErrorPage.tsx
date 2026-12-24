@@ -20,6 +20,7 @@ import type FetchError from 'logic/errors/FetchError';
 import { Icon, ClipboardButton } from 'components/common';
 import ErrorPage from 'components/errors/ErrorPage';
 import withLocation from 'routing/withLocation';
+import useTranslation from 'i18n/useTranslation';
 import type { Location } from 'routing/withLocation';
 
 const createErrorMessageString = (
@@ -45,20 +46,21 @@ const UnauthorizedErrorPage = ({
   displayPageLayout = true,
   location: { pathname },
 }: Props) => {
+  const { t } = useTranslation();
   const errorMessage = error ? (error.message ?? JSON.stringify(error)) : undefined;
   const pageDetails = error
     ? `The permissions check for the following request failed,\nwhile trying to access ${pathname}.`
     : `The permissions check failed while trying to access ${pathname}.`;
   const defaultDescription = (
     <>
-      <p>You do not have the required permissions to view this resource.</p>
-      <p>Please contact your administrator and provide the error details.</p>
+      <p>{t('You do not have the required permissions to view this resource.')}</p>
+      <p>{t('Please contact your administrator and provide the error details.')}</p>
     </>
   );
   const errorMessageString = createErrorMessageString(errorDetails, pageDetails, errorMessage);
 
   return (
-    <ErrorPage title={title} description={description ?? defaultDescription} displayPageLayout={displayPageLayout}>
+    <ErrorPage title={t(title)} description={description ?? defaultDescription} displayPageLayout={displayPageLayout}>
       <dl>
         <dd>
           <pre className="content">
@@ -67,7 +69,7 @@ const UnauthorizedErrorPage = ({
                 title={<Icon name="content_copy" />}
                 bsSize="sm"
                 text={errorMessageString}
-                buttonTitle="Copy error details to clipboard"
+                buttonTitle={t('Copy error details to clipboard')}
               />
             </div>
             {errorDetails && <p>{errorDetails}</p>}

@@ -21,6 +21,7 @@ import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useLocation from 'routing/useLocation';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const PAGE_TITLE_BY_ACTION: Record<string, string> = {
   'git-import': 'Create Event Definitions - Git Import',
@@ -36,6 +37,7 @@ const PLUGIN_KEY_BY_ACTION: Record<
 };
 
 function SigmaEventDefinitionPage() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const pathAction = pathname.split('/').pop() ?? '';
   const pluginKey = PLUGIN_KEY_BY_ACTION[pathAction];
@@ -54,7 +56,7 @@ function SigmaEventDefinitionPage() {
     <DocumentTitle title={pageTitle}>
       <EventsPageNavigation />
       <PageHeader title={pageTitle}>
-        <span>Event Definitions allow you to create Alerts from different Conditions and alert on them.</span>
+        <span>{t('Event Definitions allow you to create Alerts from different Conditions and alert on them.')}</span>
       </PageHeader>
       <PluginComponent />
     </DocumentTitle>

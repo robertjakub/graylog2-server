@@ -25,6 +25,8 @@ import UserDetails from 'components/users/UserDetails';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
 import UserActionLinks from 'components/users/navigation/UserActionLinks';
 import type User from 'logic/users/User';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   params: {
@@ -44,6 +46,7 @@ const PageTitle = ({ fullName }: { fullName: string }) => (
 );
 
 const UserDetailsPage = ({ params }: Props) => {
+  const { t } = useTranslation();
   const [loadedUser, setLoadedUser] = useState<User | undefined>();
   const userId = params?.userId;
 
@@ -64,10 +67,10 @@ const UserDetailsPage = ({ params }: Props) => {
           />
         }
         documentationLink={{
-          title: 'Permissions documentation',
+          title: translate('Permissions documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Overview of details like profile information, settings, teams and roles.</span>
+        <span>{t('Overview of details like profile information, settings, teams and roles.')}</span>
       </PageHeader>
 
       <UserDetails user={userId === loadedUser?.id ? loadedUser : undefined} />

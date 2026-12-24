@@ -26,6 +26,8 @@ import TokenList from 'components/users/TokenList';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
 import UserActionLinks from 'components/users/navigation/UserActionLinks';
 import useBasicUser from 'hooks/useBasicUser';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   params: {
@@ -67,6 +69,7 @@ const _createToken = (tokenName, userId, loadTokens, setCreatingToken, tokenTtl)
 };
 
 const UserEditPage = ({ params }: Props) => {
+  const { t } = useTranslation();
   const [tokens, setTokens] = useState([]);
   const [creatingToken, setCreatingToken] = useState(false);
 
@@ -95,10 +98,10 @@ const UserEditPage = ({ params }: Props) => {
           />
         }
         documentationLink={{
-          title: 'Permissions documentation',
+          title: translate('Permissions documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>You can create new tokens or delete old ones.</span>
+        <span>{t('You can create new tokens or delete old ones.')}</span>
       </PageHeader>
 
       <Row className="content">

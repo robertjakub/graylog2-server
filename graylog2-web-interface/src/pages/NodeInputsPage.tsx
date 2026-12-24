@@ -27,8 +27,10 @@ import { InputsOverview } from 'components/inputs/InputsOveriew';
 import useInputTypes from 'hooks/useInputTypes';
 import useInputTypesDescriptions from 'hooks/useInputTypesDescriptions';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const NodeInputsPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { nodeId } = useParams();
   const { data: inputTypes, isLoading: isLoadingInputTypes } = useInputTypes();
@@ -59,15 +61,18 @@ const NodeInputsPage = () => {
       <div>
         <PageHeader title={title}>
           <span>
-            {productName} nodes accept data via inputs. On this page you can see which inputs are running on this
-            specific node.
+            {t(
+              '{productName} nodes accept data via inputs. On this page you can see which inputs are running on this specific node.',
+              { productName },
+            )}
             <br />
-            You can launch and terminate inputs on your cluster <Link to={Routes.SYSTEM.INPUTS}>here</Link>.
+            {t('You can launch and terminate inputs on your cluster')}{' '}
+            <Link to={Routes.SYSTEM.INPUTS}>{t('here')}</Link>.
           </span>
         </PageHeader>
         <Row className="content">
           <Col md={12}>
-            <h2>Local Inputs</h2>
+            <h2>{t('Local Inputs')}</h2>
             <InputsOverview
               node={node}
               inputTypes={inputTypes}
@@ -78,7 +83,7 @@ const NodeInputsPage = () => {
         </Row>
         <Row className="content">
           <Col md={12}>
-            <h2>Global Inputs</h2>
+            <h2>{t('Global Inputs')}</h2>
             <InputsOverview
               global={true}
               inputTypes={inputTypes}

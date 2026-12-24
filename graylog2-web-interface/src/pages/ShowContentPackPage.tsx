@@ -39,15 +39,19 @@ import useContentPackInstallations from 'components/content-packs/hooks/useConte
 import type FetchError from 'logic/errors/FetchError';
 import MarketplaceLink from 'components/support/MarketplaceLink';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import useTranslation from 'i18n/useTranslation';
 
 import ShowContentPackStyle from './ShowContentPackPage.css';
 
 const ShowContentPackPage = () => {
+  const { t } = useTranslation();
   const history = useHistory();
   const params = useParams<{ contentPackId: string }>();
   const onFetchError = (error: FetchError) => {
     if (error.status === 404) {
-      UserNotification.error(`Cannot find Content Pack with the id ${params.contentPackId} and may have been deleted.`);
+      UserNotification.error(
+        t('Cannot find Content Pack with the id {id} and may have been deleted.', { id: params.contentPackId }),
+      );
     } else {
       UserNotification.error('An internal server error occurred. Please check your logfiles for more information');
     }
@@ -91,7 +95,7 @@ const ShowContentPackPage = () => {
             errMessage = error.responseMessage;
           }
 
-          UserNotification.error(`Deleting content pack failed: ${errMessage}`, 'Error');
+          UserNotification.error(t('Deleting content pack failed: {error}', { error: errMessage }), t('Error'));
         },
       );
     }
@@ -135,12 +139,16 @@ const ShowContentPackPage = () => {
   ) => {
     installContentPack(contentPackId, contentPackRev, parameters, shareRequest).then(
       () => {
-        UserNotification.success('Content Pack installed successfully.', 'Success');
+        UserNotification.success(t('Content Pack installed successfully.'), t('Success'));
         refetchInstallations();
       },
       (error) => {
-        UserNotification.error(`Installing content pack failed with status: ${error}.
-         Could not install content pack with ID: ${contentPackId}`);
+        UserNotification.error(
+          t('Installing content pack failed with status: {error}. Could not install content pack with ID: {id}', {
+            error,
+            id: contentPackId,
+          }),
+        );
       },
     );
   };
@@ -153,20 +161,21 @@ const ShowContentPackPage = () => {
   const { installations } = contentPackInstallations;
 
   return (
-    <DocumentTitle title="Content packs">
+    <DocumentTitle title={t('Content packs')}>
       <span>
         <PageHeader
-          title="Content packs"
+          title={t('Content packs')}
           topActions={
             <ButtonToolbar>
               <LinkContainer to={Routes.SYSTEM.CONTENTPACKS.LIST}>
-                <Button bsStyle="info">Content Packs</Button>
+                <Button bsStyle="info">{t('Content Packs')}</Button>
               </LinkContainer>
             </ButtonToolbar>
           }>
           <span>
-            Content packs accelerate the set up process for a specific data source. A content pack can include
-            inputs/extractors, streams, and dashboards.
+            {t(
+              'Content packs accelerate the set up process for a specific data source. A content pack can include inputs/extractors, streams, and dashboards.',
+            )}
             <br />
             <MarketplaceLink prefix="Find more content packs in" />
           </span>
@@ -177,7 +186,7 @@ const ShowContentPackPage = () => {
             <div id="content-pack-versions">
               <Row className={ShowContentPackStyle.leftRow}>
                 <Col>
-                  <h2>Versions</h2>
+                  <h2>{t('Versions')}</h2>
                   <ContentPackVersions
                     contentPackRevisions={contentPackRevisions}
                     onInstall={_installContentPack}
@@ -188,7 +197,7 @@ const ShowContentPackPage = () => {
               </Row>
               <Row className={ShowContentPackStyle.leftRow}>
                 <Col>
-                  <h2>Installations</h2>
+                  <h2>{t('Installations')}</h2>
                   <ContentPackInstallations installations={installations} onUninstall={_onUninstallContentPackRev} />
                 </Col>
               </Row>
@@ -206,7 +215,7 @@ const ShowContentPackPage = () => {
       </span>
       <BootstrapModalConfirm
         showModal={showModal}
-        title="Do you really want to uninstall this Content Pack?"
+        title={t('Do you really want to uninstall this Content Pack?')}
         onConfirm={_uninstallContentPackRev}
         onCancel={_clearUninstall}>
         <ContentPackInstallEntityList uninstall entities={uninstallEntities} />

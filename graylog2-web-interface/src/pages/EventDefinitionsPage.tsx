@@ -23,6 +23,7 @@ import DocsHelper from 'util/DocsHelper';
 import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import CreateButton from 'components/common/CreateButton';
 import usePluginEntities from 'hooks/usePluginEntities';
+import { translate } from 'i18n/translate';
 
 const CreateButtonWithSigma = () => {
   const importOptionsPlugin = usePluginEntities('eventDefinitions.components.sigmaOptions');
@@ -39,17 +40,19 @@ const CreateButtonWithSigma = () => {
 };
 
 const EventDefinitionsPage = () => (
-  <DocumentTitle title="Event Definitions">
+  <DocumentTitle title={translate('Event Definitions')}>
     <EventsPageNavigation />
     <PageHeader
-      title="Event Definitions"
+      title={translate('Event Definitions')}
       actions={<CreateButtonWithSigma />}
       documentationLink={{
-        title: 'Alerts documentation',
+        title: translate('Alerts documentation'),
         path: DocsHelper.PAGES.ALERTS,
       }}>
       <span>
-        Create new Event Definitions that will allow you to search for different Conditions and alert on them.
+        {translate(
+          'Create new Event Definitions that will allow you to search for different Conditions and alert on them.',
+        )}
       </span>
     </PageHeader>
 

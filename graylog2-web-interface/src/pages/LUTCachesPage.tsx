@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { Button } from 'components/bootstrap';
 import { CachesOverview } from 'components/lookup-tables';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
+import { translate } from 'i18n/translate';
 
 function LUTCachesPage() {
   const { push } = useHistory();
@@ -29,10 +30,10 @@ function LUTCachesPage() {
     <LUTPageLayout
       documentTitle="Lookup Tables - Caches"
       pageTitle="Caches for Lookup Tables"
-      pageDescription="Caches provide the actual values for lookup tables."
+      pageDescription={translate('Caches provide the actual values for lookup tables.')}
       actions={
         <Button bsStyle="primary" onClick={() => push(Routes.SYSTEM.LOOKUPTABLES.CACHES.CREATE)}>
-          Create cache
+          {translate('Create cache')}
         </Button>
       }>
       <CachesOverview />

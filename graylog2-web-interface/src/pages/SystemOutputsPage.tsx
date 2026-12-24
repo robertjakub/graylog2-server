@@ -20,19 +20,24 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import OutputsComponent from 'components/outputs/OutputsComponent';
 import useProductName from 'brand-customization/useProductName';
 import MarketplaceLink from 'components/support/MarketplaceLink';
+import useTranslation from 'i18n/useTranslation';
 
 const SystemOutputsPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
-    <DocumentTitle title="Outputs">
+    <DocumentTitle title={t('Outputs')}>
       <span>
-        <PageHeader title="Outputs in Cluster">
+        <PageHeader title={t('Outputs in Cluster')}>
           <span>
-            {productName} nodes can forward messages via outputs. Launch or terminate as many outputs as you want here{' '}
-            <strong>and then assign them to streams to forward all messages of a stream in real-time.</strong>
+            {t(
+              '{productName} nodes can forward messages via outputs. Launch or terminate as many outputs as you want here',
+              { productName },
+            )}{' '}
+            <strong>{t('and then assign them to streams to forward all messages of a stream in real-time.')}</strong>
             <br />
-            <MarketplaceLink prefix="You can find output plugins in" />
+            <MarketplaceLink prefix={t('You can find output plugins in')} />
           </span>
         </PageHeader>
 

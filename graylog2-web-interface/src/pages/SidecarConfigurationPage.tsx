@@ -22,19 +22,21 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import ConfigurationListContainer from 'components/sidecars/configurations/ConfigurationListContainer';
 import CollectorListContainer from 'components/sidecars/configurations/CollectorListContainer';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
+import { translate } from 'i18n/translate';
 
 const SidecarConfigurationPage = () => (
-  <DocumentTitle title="Collectors Configuration">
+  <DocumentTitle title={translate('Collectors Configuration')}>
     <SidecarsPageNavigation />
     <PageHeader
-      title="Collectors Configuration"
+      title={translate('Collectors Configuration')}
       documentationLink={{
-        title: 'Sidecar documentation',
+        title: translate('Sidecar documentation'),
         path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
       }}>
       <span>
-        The Collector Sidecar runs next to your favourite log collector and configures it for you. Here you can manage
-        the Sidecar configurations.
+        {translate(
+          'The Collector Sidecar runs next to your favourite log collector and configures it for you. Here you can manage the Sidecar configurations.',
+        )}
       </span>
     </PageHeader>
 

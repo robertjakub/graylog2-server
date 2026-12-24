@@ -21,18 +21,19 @@ import { PageHeader, DocumentTitle } from 'components/common';
 import UsersOverview from 'components/users/UsersOverview';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
 import CreateButton from 'components/common/CreateButton';
+import { translate } from 'i18n/translate';
 
 const UsersOverviewPage = () => (
-  <DocumentTitle title="Users Overview">
+  <DocumentTitle title={translate('Users Overview')}>
     <UsersPageNavigation />
     <PageHeader
-      title="Users Overview"
+      title={translate('Users Overview')}
       actions={<CreateButton entityKey="User" />}
       documentationLink={{
-        title: 'Permissions documentation',
+        title: translate('Permissions documentation'),
         path: DocsHelper.PAGES.USERS_ROLES,
       }}>
-      <span>Overview of all registered users.</span>
+      <span>{translate('Overview of all registered users.')}</span>
     </PageHeader>
 
     <UsersOverview />

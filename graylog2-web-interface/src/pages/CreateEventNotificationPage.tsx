@@ -25,8 +25,11 @@ import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import usePermissions from 'hooks/usePermissions';
 import useHistory from 'routing/useHistory';
 import PageDescription from 'components/event-notifications/PageDescription';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CreateEventDefinitionPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const history = useHistory();
 
@@ -35,12 +38,12 @@ const CreateEventDefinitionPage = () => {
   }
 
   return (
-    <DocumentTitle title="New Notification">
+    <DocumentTitle title={t('New Notification')}>
       <EventsPageNavigation />
       <PageHeader
-        title="New Notification"
+        title={t('New Notification')}
         documentationLink={{
-          title: 'Alerts documentation',
+          title: translate('Alerts documentation'),
           path: DocsHelper.PAGES.ALERTS,
         }}>
         <PageDescription />

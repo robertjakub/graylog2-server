@@ -26,8 +26,11 @@ import CreateProfileButton from 'components/indices/IndexSetFieldTypeProfiles/Cr
 import ImportProfileButton from 'components/indices/IndexSetFieldTypeProfiles/ImportProfileButton';
 import { IndicesPageNavigation } from 'components/indices';
 import useHasTypeMappingPermission from 'hooks/useHasTypeMappingPermission';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const IndexSetFieldTypeProfilesPage = () => {
+  const { t } = useTranslation();
   const { push } = useHistory();
   const hasMappingPermission = useHasTypeMappingPermission();
 
@@ -38,12 +41,12 @@ const IndexSetFieldTypeProfilesPage = () => {
   }, [hasMappingPermission, push]);
 
   return (
-    <DocumentTitle title="Index Set Field Type Profiles">
+    <DocumentTitle title={t('Index Set Field Type Profiles')}>
       <IndicesPageNavigation />
       <PageHeader
-        title="Index Set Field Type Profiles"
+        title={t('Index Set Field Type Profiles')}
         documentationLink={{
-          title: 'Index model documentation',
+          title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,
         }}
         actions={
@@ -53,8 +56,9 @@ const IndexSetFieldTypeProfilesPage = () => {
           </ButtonToolbar>
         }>
         <span>
-          With index set field type profiles you can bundle up custom field types into profiles. Then you can assign
-          this profile to any index set. You can view and edit existing profiles or create new ones.
+          {t(
+            'With index set field type profiles you can bundle up custom field types into profiles. Then you can assign this profile to any index set. You can view and edit existing profiles or create new ones.',
+          )}
         </span>
       </PageHeader>
 

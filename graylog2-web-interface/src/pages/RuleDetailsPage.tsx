@@ -25,6 +25,7 @@ import { PipelineRulesProvider } from 'components/rules/RuleContext';
 import { useRule } from 'components/rules/hooks/useRules';
 import usePipelines from 'hooks/usePipelines';
 import type { PipelineType, StageType } from 'components/pipelines/types';
+import useTranslation from 'i18n/useTranslation';
 
 import useHistory from '../routing/useHistory';
 
@@ -33,6 +34,7 @@ function filterPipelines(pipelines: Array<PipelineType> = [], title = '') {
 }
 
 const RuleDetailsPage = () => {
+  const { t } = useTranslation();
   const { ruleId } = useParams<{ ruleId: string }>();
   const isNewRule = ruleId === 'new';
   const { data: pipelines, isInitialLoading: isInitialLoadingPipelines } = usePipelines({ enabled: !isNewRule });
@@ -60,7 +62,7 @@ const RuleDetailsPage = () => {
   const isLoading = !isNewRule && (isInitialLoadingRule || isInitialLoadingPipelines);
 
   if (isLoading) {
-    return <Spinner text="Loading Rule Details..." />;
+    return <Spinner text={t('Loading Rule Details...')} />;
   }
 
   return (

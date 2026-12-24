@@ -38,13 +38,15 @@ import UpgradeMethodSelector, {
 } from 'components/datanode/data-node-upgrade/UpgradeMethodSelector';
 import ClusterHealthInfo from 'components/datanode/data-node-upgrade/ClusterHealthInfo';
 import UpgradeStatusAlert from 'components/datanode/data-node-upgrade/UpgradeStatusAlert';
+import { translate } from 'i18n/translate';
 
 const OPEN_SEARCH_SECTION_STATUSES = ['outdated', 'upgrading', 'unconfirmed'] as const;
 
 const upgradeInstructionsDocumentationMessage = (
   <p>
-    To upgrade your Data Nodes manually, please follow the instructions in the&nbsp;
-    <DocumentationLink text="documentation" page={DocsHelper.PAGES.GRAYLOG_DATA_NODE} />.
+    {translate('To upgrade your Data Nodes manually, please follow the instructions in the {link}.', {
+      link: <DocumentationLink text={translate('documentation')} page={DocsHelper.PAGES.GRAYLOG_DATA_NODE} />,
+    })}
   </p>
 );
 
@@ -79,9 +81,10 @@ const DataNodeUpgradePage = () => {
     <Alert bsStyle="warning">
       <p>
         Once you have completed the manual upgrade of {nodeInProgress ? <b>{nodeInProgress}</b> : 'your Data Node'} on
-        the system, wait until it reconnects and apears in the <b>Upgraded Nodes</b> panel, then click on&nbsp;
+        the system, wait until it reconnects and apears in the <b>{translate('Upgraded Nodes')}</b> panel, then click
+        on&nbsp;
         <Button onClick={confirmNodeUpgrade} bsStyle="link" bsSize="large">
-          <b>Confirm Upgrade</b>
+          <b>{translate('Confirm Upgrade')}</b>
         </Button>
         &nbsp; and continue with next node.
       </p>
@@ -102,17 +105,17 @@ const DataNodeUpgradePage = () => {
     isOpenSearchPhase && OPEN_SEARCH_SECTION_STATUSES.some((status) => status === openSearchStatus);
 
   return (
-    <DocumentTitle title="Data Node Upgrade">
+    <DocumentTitle title={translate('Data Node Upgrade')}>
       <ClusterConfigurationPageNavigation />
       <PageHeader
-        title="Data Node Upgrade"
+        title={translate('Data Node Upgrade')}
         documentationLink={{
-          title: 'Data Nodes documentation',
+          title: translate('Data Nodes documentation'),
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
         }}>
         <span>
-          <ProductName /> Data Nodes offer a better integration with <ProductName /> and simplify future updates. They
-          allow you to index and search through all the messages in your <ProductName /> message database.
+          <ProductName /> {translate('Data Nodes offer a better integration with')} <ProductName /> and simplify future
+          updates. They allow you to index and search through all the messages in your <ProductName /> message database.
         </span>
       </PageHeader>
       {isInitialLoading ? (
@@ -122,7 +125,7 @@ const DataNodeUpgradePage = () => {
           <Col xs={12}>
             {!isOpenSearchPhase && (
               <>
-                <Title order={1}>Select Upgrade Strategy</Title>
+                <Title order={1}>{translate('Select Upgrade Strategy')}</Title>
                 <br />
                 <UpgradeMethodSelector upgradeMethod={upgradeMethod} onChange={setUpgradeMethod} />
                 {!data?.shard_replication_enabled && manualUpgradeAlert(nodeInProgress)}
@@ -137,7 +140,7 @@ const DataNodeUpgradePage = () => {
             )}
             {showOpenSearchUpgradeSection && (
               <>
-                <Title order={1}>Upgrade Data Node</Title>
+                <Title order={1}>{translate('Upgrade Data Node')}</Title>
                 <br />
               </>
             )}
@@ -169,7 +172,7 @@ const DataNodeUpgradePage = () => {
                 onHide={() => setOpenUpgradeConfirmDialog(false)}
                 rootProps={{ lockScroll: false }}>
                 <Modal.Header>
-                  <Modal.Title>Data Node Manual Upgrade</Modal.Title>
+                  <Modal.Title>{translate('Data Node Manual Upgrade')}</Modal.Title>
                 </Modal.Header>
 
                 <Modal.Body>{manualUpgradeAlert(nodeInProgress)}</Modal.Body>

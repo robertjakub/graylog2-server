@@ -22,25 +22,28 @@ import { Col, Row } from 'components/bootstrap';
 import { IndicesPageNavigation } from 'components/indices';
 import EditTemplate from 'components/indices/IndexSetTemplates/EditTemplate';
 import useTemplate from 'components/indices/IndexSetTemplates/hooks/useTemplate';
+import useTranslation from 'i18n/useTranslation';
 
 const IndexSetTemplateEditPage = () => {
+  const { t } = useTranslation();
   const { templateId } = useParams();
   const { data, isFetching, isSuccess, isError } = useTemplate(templateId);
 
   return (
-    <DocumentTitle title="Edit Index Set Template">
+    <DocumentTitle title={t('Edit Index Set Template')}>
       <IndicesPageNavigation />
-      <PageHeader title="Edit Index Set Template">
+      <PageHeader title={t('Edit Index Set Template')}>
         <span>
-          Edit an existing Index Set Template. This is a set of configuration that can be applied when creating a new
-          Index Set.
+          {t(
+            'Edit an existing Index Set Template. This is a set of configuration that can be applied when creating a new Index Set.',
+          )}
         </span>
       </PageHeader>
       <Row className="content">
         <Col md={12}>
           {isFetching && <Spinner />}
           {isSuccess && <EditTemplate template={data} />}
-          {isError && <p>There was an error when loading the template.</p>}
+          {isError && <p>{t('There was an error when loading the template.')}</p>}
         </Col>
       </Row>
     </DocumentTitle>

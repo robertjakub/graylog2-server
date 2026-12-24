@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import useHistory from 'routing/useHistory';
 import Routes from 'routing/Routes';
 import { Button } from 'components/bootstrap';
@@ -29,10 +30,12 @@ function LUTTablesPage() {
     <LUTPageLayout
       documentTitle="Lookup Tables"
       pageTitle="Lookup Tables"
-      pageDescription="Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages."
+      pageDescription={translate(
+        'Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages.',
+      )}
       actions={
         <Button bsStyle="primary" onClick={() => push(Routes.SYSTEM.LOOKUPTABLES.CREATE)}>
-          Create lookup table
+          {translate('Create lookup table')}
         </Button>
       }>
       <LookupTablesOverview />

@@ -15,7 +15,6 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React, { useCallback, useMemo } from 'react';
-import numeral from 'numeral';
 import moment from 'moment';
 
 import { Col, Row } from 'components/bootstrap';
@@ -25,8 +24,11 @@ import { IndexerFailuresList } from 'components/indexers';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
 import useIndexerFailuresCount from 'components/indexers/hooks/useIndexerFailuresCount';
 import useIndexerFailuresList from 'components/indexers/hooks/useIndexerFailuresList';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const IndexerFailuresPage = () => {
+  const { t } = useTranslation();
   const { page, pageSize, setPagination } = usePaginationQueryParameter();
   const since = useMemo(() => moment().subtract(10, 'years').format('YYYY-MM-DDTHH:mm:ss.SSS'), []);
   const { data: total, isLoading: isLoadingCount } = useIndexerFailuresCount(since);
@@ -45,20 +47,25 @@ const IndexerFailuresPage = () => {
   }
 
   return (
-    <DocumentTitle title="Indexer failures">
+    <DocumentTitle title={t('Indexer failures')}>
       <span>
         <PageHeader
-          title="Indexer failures"
+          title={t('Indexer failures')}
           documentationLink={{
-            title: 'Indexer failures documentation',
+            title: translate('Indexer failures documentation'),
             path: DocsHelper.PAGES.INDEXER_FAILURES,
           }}>
           <span>
-            This is a list of message index attempts that failed. A failure means that a message was properly processed
-            but writing it to the indexer cluster failed. Note that the list is capped to a size of 50 MB so it will
-            contain a lot of failure logs but not necessarily all that ever occurred.
+            {t(
+              'This is a list of message index attempts that failed. A failure means that a message was properly processed but writing it to the indexer cluster failed. Note that the list is capped to a size of 50 MB so it will contain a lot of failure logs but not necessarily all that ever occurred.',
+            )}
             <br />
-            Collection containing a total of {numeral(total).format('0,0')} indexer failures.
+            {t(
+              '{total, plural, one{Collection containing a total of # indexer failure.} other{Collection containing a total of # indexer failures.}}',
+              {
+                total: total ?? 0,
+              },
+            )}
           </span>
         </PageHeader>
         <Row className="content">

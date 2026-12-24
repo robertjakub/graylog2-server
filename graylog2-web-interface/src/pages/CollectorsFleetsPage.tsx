@@ -26,8 +26,11 @@ import CollectorsFleets from 'components/collectors/fleets/CollectorsFleets';
 import { useCollectorsConfig } from 'components/collectors/hooks';
 import CreateButton from 'components/common/CreateButton';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CollectorsFleetsPage = () => {
+  const { t } = useTranslation();
   const { data: config, isLoading } = useCollectorsConfig();
 
   if (isLoading) {
@@ -40,7 +43,7 @@ const CollectorsFleetsPage = () => {
   }
 
   return (
-    <DocumentTitle title="Collector Fleets">
+    <DocumentTitle title={t('Collector Fleets')}>
       <CollectorsPageNavigation />
       <PageHeader
         title={
@@ -49,13 +52,14 @@ const CollectorsFleetsPage = () => {
           </>
         }
         documentationLink={{
-          title: 'Collectors documentation',
+          title: translate('Collectors documentation'),
           path: DocsHelper.PAGES.COLLECTORS,
         }}
         actions={<CreateButton entityKey={'Fleet'} />}>
         <span>
-          A fleet is a group of collectors that share the same configuration. All collectors in a fleet collect data
-          from the same sources. Use fleets to organize collectors by environment, team, or purpose.
+          {t(
+            'A fleet is a group of collectors that share the same configuration. All collectors in a fleet collect data from the same sources. Use fleets to organize collectors by environment, team, or purpose.',
+          )}
         </span>
       </PageHeader>
 

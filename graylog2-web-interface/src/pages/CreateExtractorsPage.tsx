@@ -28,6 +28,7 @@ import useParams from 'routing/useParams';
 import useHistory from 'routing/useHistory';
 import useQuery from 'routing/useQuery';
 import useInput from 'hooks/useInput';
+import { translate } from 'i18n/translate';
 
 type QueryParameters = {
   example_index: string;
@@ -65,7 +66,7 @@ const CreateExtractorsPage = () => {
   const stringifiedExampleMessage = StringUtils.stringify(exampleMessage.fields[field]);
 
   return (
-    <DocumentTitle title={`New extractor for input ${input.title}`}>
+    <DocumentTitle title={`{translate('New extractor for input')} ${input.title}`}>
       <div>
         <PageHeader
           title={
@@ -74,12 +75,13 @@ const CreateExtractorsPage = () => {
             </span>
           }
           documentationLink={{
-            title: 'Extractors documentation',
+            title: translate('Extractors documentation'),
             path: DocsHelper.PAGES.EXTRACTORS,
           }}>
           <span>
-            Extractors are applied on every message that is received by an input. Use them to extract and transform any
-            text data into fields that allow you easy filtering and analysis later on.
+            {translate(
+              'Extractors are applied on every message that is received by an input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on.',
+            )}
           </span>
         </PageHeader>
         <EditExtractor

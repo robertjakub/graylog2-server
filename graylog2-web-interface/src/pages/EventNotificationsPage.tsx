@@ -23,15 +23,16 @@ import DocsHelper from 'util/DocsHelper';
 import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import PageDescription from 'components/event-notifications/PageDescription';
 import CreateButton from 'components/common/CreateButton';
+import { translate } from 'i18n/translate';
 
 const EventNotificationsPage = () => (
-  <DocumentTitle title="Notifications">
+  <DocumentTitle title={translate('Notifications')}>
     <EventsPageNavigation />
     <PageHeader
-      title="Notifications"
+      title={translate('Notifications')}
       actions={<CreateButton entityKey="Event Notification" />}
       documentationLink={{
-        title: 'Alerts documentation',
+        title: translate('Alerts documentation'),
         path: DocsHelper.PAGES.ALERTS,
       }}>
       <PageDescription />

@@ -27,8 +27,11 @@ import { fetchInput } from 'hooks/useInputs';
 import universalSearch from 'stores/search/UniversalSearch';
 import useParams from 'routing/useParams';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const EditExtractorsPage = () => {
+  const { t } = useTranslation();
   const history = useHistory();
   const { inputId, extractorId, nodeId } = useParams<{ inputId: string; extractorId: string; nodeId: string }>();
   const { data: extractor } = useExtractor(inputId, extractorId);
@@ -70,16 +73,17 @@ const EditExtractorsPage = () => {
       <PageHeader
         title={
           <span>
-            Edit extractor <em>{extractor.title}</em> for input <em>{input.title}</em>
+            Edit extractor <em>{extractor.title}</em> {t('for input')} <em>{input.title}</em>
           </span>
         }
         documentationLink={{
-          title: 'Extractors documentation',
+          title: translate('Extractors documentation'),
           path: DocsHelper.PAGES.EXTRACTORS,
         }}>
         <span>
-          Extractors are applied on every message that is received by an input. Use them to extract and transform any
-          text data into fields that allow you easy filtering and analysis later on.
+          {t(
+            'Extractors are applied on every message that is received by an input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on.',
+          )}
         </span>
       </PageHeader>
       <EditExtractor

@@ -24,8 +24,10 @@ import HideOnCloud from 'util/conditional/HideOnCloud';
 import useProductName from 'brand-customization/useProductName';
 import AdvertisementSection from 'components/enterprise/AdvertisementSection';
 import usePluggableUpsellWrapper from 'hooks/usePluggableUpsellWrapper';
+import useTranslation from 'i18n/useTranslation';
 
 const EnterprisePage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const UpsellWrapper = usePluggableUpsellWrapper();
 
@@ -33,14 +35,17 @@ const EnterprisePage = () => {
     <DocumentTitle title={`${productName} Enterprise`}>
       <div>
         <PageHeader
-          title={
-            <>
-              <UpsellWrapper>Try</UpsellWrapper> {productName} Enterprise
-            </>
-          }>
+          title={t('Try {product} Enterprise', { product: productName })}>
           <span>
+            {/* Was fragment composition: the link translated, the sentence around it
+                did not, so the page read "Dowiedz się więcej about Graylog Enterprise
+                features." Whole message, link interpolated. */}
             <UpsellWrapper>
-              <EnterpriseProductLink>Learn More</EnterpriseProductLink> about {productName} Enterprise features.
+              {t('Learn more about {product} Enterprise features.', {
+                product: (
+                  <EnterpriseProductLink>{t('Learn More')}</EnterpriseProductLink>
+                ),
+              })}
             </UpsellWrapper>
           </span>
         </PageHeader>

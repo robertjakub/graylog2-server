@@ -27,7 +27,7 @@ import useRenderCompletionCallback from 'views/components/widgets/useRenderCompl
 import EmptyWidgetState from 'views/components/widgets/EmptyWidgetState';
 
 import useGeneralMetricsWidgets from './hooks/useGeneralMetricsWidgets';
-import { numberWidget, OPEN_WELCOME_EMPTY_STATE } from './welcomeWidgetBuilders';
+import { numberWidget, openWelcomeEmptyState } from './welcomeWidgetBuilders';
 
 jest.mock('hooks/useCurrentUser');
 jest.mock('hooks/useSearchConfiguration');
@@ -45,15 +45,15 @@ describe('Open welcome empty state', () => {
   });
 
   it('links to the inputs and collectors overview, separating the title from the text', () => {
-    expect(OPEN_WELCOME_EMPTY_STATE).toContain(`[Input](${Routes.SYSTEM.INPUTS})`);
-    expect(OPEN_WELCOME_EMPTY_STATE).toContain(`[Collector](${Routes.SYSTEM.COLLECTORS.OVERVIEW})`);
-    expect(OPEN_WELCOME_EMPTY_STATE).toMatch(/^\*\*No data available\*\*\n\nNo data in the last day/);
+    expect(openWelcomeEmptyState()).toContain(`[Input](${Routes.SYSTEM.INPUTS})`);
+    expect(openWelcomeEmptyState()).toContain(`[Collector](${Routes.SYSTEM.COLLECTORS.OVERVIEW})`);
+    expect(openWelcomeEmptyState()).toMatch(/^\*\*No data available\*\*\n\nNo data in the last day/);
   });
 
   it('defaults to the welcome text on number widgets, so the security welcome page gets it too', () => {
     const { widget } = numberWidget({ title: 'Messages Today', timeRange: { type: 'relative', from: 86400 } });
 
-    expect(widget.emptyState).toBe(OPEN_WELCOME_EMPTY_STATE);
+    expect(widget.emptyState).toBe(openWelcomeEmptyState());
   });
 
   it.each([false, true])('is set on all general metrics widgets (topSourcesOnly: %s)', (topSourcesOnly) => {
@@ -62,7 +62,7 @@ describe('Open welcome empty state', () => {
     expect(result.current.length).toBeGreaterThan(0);
 
     result.current.forEach(({ widget }) => {
-      expect(widget.emptyState).toBe(OPEN_WELCOME_EMPTY_STATE);
+      expect(widget.emptyState).toBe(openWelcomeEmptyState());
     });
   });
 
@@ -70,7 +70,7 @@ describe('Open welcome empty state', () => {
     const { widget } = numberWidget({
       title: 'Messages Today',
       timeRange: { type: 'relative', from: 86400 },
-      emptyState: OPEN_WELCOME_EMPTY_STATE,
+      emptyState: openWelcomeEmptyState(),
     });
 
     render(<EmptyWidgetState widget={widget}>{null}</EmptyWidgetState>);

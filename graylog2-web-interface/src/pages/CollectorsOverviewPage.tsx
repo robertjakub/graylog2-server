@@ -23,26 +23,31 @@ import PreviewBadge from 'components/common/PreviewBadge';
 import DocsHelper from 'util/DocsHelper';
 import { CollectorsOverview } from 'components/collectors/overview';
 import { CollectorsPageNavigation } from 'components/collectors/common';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CollectorsOverviewPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
-    <DocumentTitle title="Collectors Overview">
+    <DocumentTitle title={t('Collectors Overview')}>
       <CollectorsPageNavigation />
       <PageHeader
         title={
           <>
-            Collectors Overview <PreviewBadge />
+            {t('Collectors Overview')} <PreviewBadge />
           </>
         }
         documentationLink={{
-          title: 'Collectors documentation',
+          title: translate('Collectors documentation'),
           path: DocsHelper.PAGES.COLLECTORS,
         }}>
         <span>
-          Collectors are lightweight services deployed across your infrastructure to collect logs and forward them to{' '}
-          {productName}. They are organized into fleets and configured with sources that define what data to collect.
+          {t(
+            'Collectors are lightweight services deployed across your infrastructure to collect logs and forward them to {productName}. They are organized into fleets and configured with sources that define what data to collect.',
+            { productName },
+          )}
         </span>
       </PageHeader>
       <Row className="content">

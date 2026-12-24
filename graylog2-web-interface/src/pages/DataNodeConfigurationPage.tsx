@@ -22,8 +22,10 @@ import ClusterConfigurationPageNavigation from 'components/cluster-configuration
 import DataNodeConfigurationEditor from 'components/datanode/configuration/DataNodeConfigurationEditor';
 import usePermissions from 'hooks/usePermissions';
 import RoutePaths from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 const DataNodeConfigurationPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
 
   if (!isPermitted('clusterconfigentry:read')) {
@@ -31,10 +33,10 @@ const DataNodeConfigurationPage = () => {
   }
 
   return (
-    <DocumentTitle title="Data Node Configuration">
+    <DocumentTitle title={t('Data Node Configuration')}>
       <ClusterConfigurationPageNavigation />
-      <PageHeader title="Data Node Configuration">
-        <span>Configure OpenSearch settings shared by all Data Nodes.</span>
+      <PageHeader title={t('Data Node Configuration')}>
+        <span>{t('Configure OpenSearch settings shared by all Data Nodes.')}</span>
       </PageHeader>
       <DataNodeConfigurationEditor basePath={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION} />
     </DocumentTitle>

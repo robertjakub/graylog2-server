@@ -31,8 +31,10 @@ import useHistory from 'routing/useHistory';
 import useProductName from 'brand-customization/useProductName';
 import MarketplaceLink from 'components/support/MarketplaceLink';
 import useEntityIndex from 'components/content-packs/hooks/useEntityIndex';
+import useTranslation from 'i18n/useTranslation';
 
 const CreateContentPackPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const history = useHistory();
   const { entityIndex } = useEntityIndex();
@@ -100,18 +102,19 @@ const CreateContentPackPage = () => {
   };
 
   return (
-    <DocumentTitle title="Content packs">
+    <DocumentTitle title={t('Content packs')}>
       <span>
         <PageHeader
-          title="Create content packs"
+          title={t('Create content packs')}
           topActions={
             <LinkContainer to={Routes.SYSTEM.CONTENTPACKS.LIST}>
-              <Button bsStyle="info">Content Packs</Button>
+              <Button bsStyle="info">{t('Content Packs')}</Button>
             </LinkContainer>
           }>
           <span>
-            Content packs accelerate the set up process for a specific data source. A content pack can include
-            inputs/extractors, streams, and dashboards.
+            {t(
+              'Content packs accelerate the set up process for a specific data source. A content pack can include inputs/extractors, streams, and dashboards.',
+            )}
             <br />
             <MarketplaceLink prefix="Find more content packs in" />
           </span>

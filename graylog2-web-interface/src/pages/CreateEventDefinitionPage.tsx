@@ -26,8 +26,11 @@ import DocsHelper from 'util/DocsHelper';
 import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import usePermissions from 'hooks/usePermissions';
 import useQuery from 'routing/useQuery';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CreateEventDefinitionPage = () => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const { push } = useHistory();
 
@@ -65,10 +68,10 @@ const CreateEventDefinitionPage = () => {
       <PageHeader
         title={pageTitle}
         documentationLink={{
-          title: 'Alerts documentation',
+          title: translate('Alerts documentation'),
           path: DocsHelper.PAGES.ALERTS,
         }}>
-        <span>Event Definitions allow you to create Alerts from different Conditions and alert on them.</span>
+        <span>{t('Event Definitions allow you to create Alerts from different Conditions and alert on them.')}</span>
       </PageHeader>
 
       <Row className="content">

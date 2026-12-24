@@ -28,6 +28,8 @@ import BackendDetails from 'components/authentication/BackendDetails';
 import Routes from 'routing/Routes';
 import { Button } from 'components/bootstrap';
 import type AuthenticationBackend from 'logic/authentication/AuthenticationBackend';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   params: {
@@ -51,6 +53,7 @@ const _pageTitle = (authBackendTitle, returnString = false) => {
 };
 
 const AuthenticationBackendDetailsPage = ({ params: { backendId } }: Props) => {
+  const { t } = useTranslation();
   const [authBackend, setAuthBackend] = useState<AuthenticationBackend | undefined>();
 
   useEffect(() => {
@@ -69,15 +72,15 @@ const AuthenticationBackendDetailsPage = ({ params: { backendId } }: Props) => {
         actions={
           <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.BACKENDS.edit(authBackend?.id)}>
             <Button bsStyle="primary" type="button">
-              Edit Service
+              {t('Edit Service')}
             </Button>
           </LinkContainer>
         }
         documentationLink={{
-          title: 'Authentication documentation',
+          title: translate('Authentication documentation'),
           path: DocsHelper.PAGES.USERS_ROLES,
         }}>
-        <span>Configure authentication services of this cluster.</span>
+        <span>{t('Configure authentication services of this cluster.')}</span>
       </PageHeader>
       <BackendDetails authenticationBackend={authBackend} />
     </DocumentTitle>

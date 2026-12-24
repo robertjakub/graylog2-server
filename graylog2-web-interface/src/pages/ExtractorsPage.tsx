@@ -29,10 +29,13 @@ import useClusterNodes, { NODES_REFETCH_INTERVAL, useClusterNode } from 'hooks/u
 import type { NodesById } from 'hooks/useClusterNodes';
 import useParams from 'routing/useParams';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const findLeader = (nodes: NodesById | undefined) => Object.values(nodes ?? {}).find((node) => node.is_leader);
 
 const ExtractorsPage = () => {
+  const { t } = useTranslation();
   const params = useParams<{ inputId: string; nodeId: string }>();
   const { nodes } = useClusterNodes({
     refetchInterval: (currentNodes) => (params.nodeId || findLeader(currentNodes) ? undefined : NODES_REFETCH_INTERVAL),
@@ -62,13 +65,13 @@ const ExtractorsPage = () => {
             </span>
           }
           actions={
-            <DropdownButton bsStyle="info" id="extractor-actions-dropdown" title="Actions" pullRight>
-              <MenuItem href={Routes.import_extractors(node.node_id, input.id)}>Import extractors</MenuItem>
-              <MenuItem href={Routes.export_extractors(node.node_id, input.id)}>Export extractors</MenuItem>
+            <DropdownButton bsStyle="info" id="extractor-actions-dropdown" title={t('Actions')} pullRight>
+              <MenuItem href={Routes.import_extractors(node.node_id, input.id)}>{t('Import extractors')}</MenuItem>
+              <MenuItem href={Routes.export_extractors(node.node_id, input.id)}>{t('Export extractors')}</MenuItem>
             </DropdownButton>
           }
           documentationLink={{
-            title: 'Extractors documentation',
+            title: translate('Extractors documentation'),
             path: DocsHelper.PAGES.EXTRACTORS,
           }}>
           <span>

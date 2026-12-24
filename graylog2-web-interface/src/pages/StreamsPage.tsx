@@ -33,8 +33,11 @@ import Routes from 'routing/Routes';
 import useLocation from 'routing/useLocation';
 import StreamModal from 'components/streams/StreamModal';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StreamsPage = () => {
+  const { t } = useTranslation();
   const {
     data: { indexSets },
     isInitialLoading: isLoadingIndexSets,
@@ -63,17 +66,18 @@ const StreamsPage = () => {
   }
 
   return (
-    <DocumentTitle title="Streams">
+    <DocumentTitle title={t('Streams')}>
       <PageHeader
-        title="Streams"
+        title={t('Streams')}
         documentationLink={{
-          title: 'Streams documentation',
+          title: translate('Streams documentation'),
           path: DocsHelper.PAGES.STREAMS,
         }}
         actions={<CreateButton entityKey="Stream" />}>
         <span>
-          You can route incoming messages into streams by applying rules against them. Messages matching the rules of a
-          stream are routed into it. A message can also be routed into multiple streams.
+          {t(
+            'You can route incoming messages into streams by applying rules against them. Messages matching the rules of a stream are routed into it. A message can also be routed into multiple streams.',
+          )}
         </span>
       </PageHeader>
 
@@ -84,9 +88,9 @@ const StreamsPage = () => {
       </Row>
       {showCreateModal && (
         <StreamModal
-          title="Create stream"
-          submitButtonText="Create stream"
-          submitLoadingText="Creating stream..."
+          title={t('Create stream')}
+          submitButtonText={t('Create stream')}
+          submitLoadingText={t('Creating stream...')}
           indexSets={indexSets}
           onSubmit={onCreate}
           onClose={closeCreateModal}

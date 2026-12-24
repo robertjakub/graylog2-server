@@ -22,6 +22,7 @@ import Routes from 'routing/Routes';
 import { Button, Row, Col } from 'components/bootstrap';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
 import { LookupTableWizard } from 'components/lookup-tables';
+import { translate } from 'i18n/translate';
 
 const FlexContainer = styled.div`
   display: flex;
@@ -51,10 +52,12 @@ function LUTFormPage() {
       <LUTPageLayout
         documentTitle="Lookup Tables Create"
         pageTitle="Lookup Tables Create"
-        pageDescription="Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages."
+        pageDescription={translate(
+          'Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages.',
+        )}
         actions={
           <Button bsStyle="primary" onClick={() => push(Routes.SYSTEM.LOOKUPTABLES.OVERVIEW)}>
-            Back to list
+            {translate('Back to list')}
           </Button>
         }>
         <Row className="content" style={{ flexGrow: 1 }}>

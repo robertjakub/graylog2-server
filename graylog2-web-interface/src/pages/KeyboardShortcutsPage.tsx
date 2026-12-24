@@ -19,11 +19,12 @@ import React from 'react';
 import { DocumentTitle, PageHeader } from 'components/common';
 import { Col, Row } from 'components/bootstrap';
 import KeyboardShortcutsList from 'components/hotkeys/KeyboardShortcutsList';
+import { translate } from 'i18n/translate';
 
 const KeyboardShortcutsPage = () => (
-  <DocumentTitle title="Keyboard Shortcuts">
-    <PageHeader title="Keyboard Shortcuts">
-      <span>A list of all available shortcuts</span>
+  <DocumentTitle title={translate('Keyboard Shortcuts')}>
+    <PageHeader title={translate('Keyboard Shortcuts')}>
+      <span>{translate('A list of all available shortcuts')}</span>
     </PageHeader>
     <Row className="content">
       <Col md={12}>

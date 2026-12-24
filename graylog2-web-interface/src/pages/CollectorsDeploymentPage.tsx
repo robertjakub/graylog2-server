@@ -29,6 +29,8 @@ import useSendCollectorsTelemetry from 'components/collectors/hooks/useSendColle
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { COLOR_SCHEME_LIGHT } from 'theme/constants';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 // Mantine's default --tab-border-color (gray-3 / dark-4) is too high-contrast against the content
 // background. The palette vars don't flip with the color scheme, so pick per theme mode. Mantine
@@ -45,6 +47,7 @@ const SoftBorderTabs = styled(Tabs)(
 );
 
 const CollectorsDeploymentPage = () => {
+  const { t } = useTranslation();
   const { data: config, isLoading } = useCollectorsConfig();
   const tokenCount = useEnrollmentTokenCount();
   const { canDeployCollectors, canViewEnrollmentTokens } = useCollectorPermissions();
@@ -76,28 +79,29 @@ const CollectorsDeploymentPage = () => {
   }
 
   return (
-    <DocumentTitle title="Deploy Collectors">
+    <DocumentTitle title={t('Deploy Collectors')}>
       <CollectorsPageNavigation />
       <PageHeader
         title={
           <>
-            Deploy Collectors <PreviewBadge />
+            {translate('Deploy Collectors')} <PreviewBadge />
           </>
         }
         documentationLink={{
-          title: 'Collectors documentation',
+          title: translate('Collectors documentation'),
           path: DocsHelper.PAGES.COLLECTORS,
         }}>
         <span>
-          Run the command on any number of hosts &mdash; they enroll into the fleet you pick and appear as they check
-          in.
+          {t(
+            'Run the command on any number of hosts — they enroll into the fleet you pick and appear as they check in.',
+          )}
         </span>
       </PageHeader>
       <Row className="content">
         <Col md={12}>
           <SoftBorderTabs defaultValue={canDeployCollectors ? 'deploy' : 'tokens'} onChange={handleTabChange}>
             <Tabs.List>
-              {canDeployCollectors && <Tabs.Tab value="deploy">Deploy</Tabs.Tab>}
+              {canDeployCollectors && <Tabs.Tab value="deploy">{t('Deploy')}</Tabs.Tab>}
               {canViewEnrollmentTokens && (
                 <Tabs.Tab value="tokens">
                   Enrollment tokens
@@ -118,8 +122,9 @@ const CollectorsDeploymentPage = () => {
             {canViewEnrollmentTokens && (
               <Tabs.Panel value="tokens">
                 <p className="description">
-                  Tokens authorize new Collectors to enroll into a fleet. Deleting a token does not affect
-                  already-enrolled Collectors.
+                  {t(
+                    'Tokens authorize new Collectors to enroll into a fleet. Deleting a token does not affect already-enrolled Collectors.',
+                  )}
                 </p>
                 <EnrollmentTokenList />
               </Tabs.Panel>

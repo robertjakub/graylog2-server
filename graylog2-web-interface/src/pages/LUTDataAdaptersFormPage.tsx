@@ -25,6 +25,8 @@ import { Button, Row, Col } from 'components/bootstrap';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
 import { useFetchDataAdapter } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import { DataAdapterFormView } from 'components/lookup-tables';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const FlexContainer = styled.div`
   display: flex;
@@ -39,6 +41,7 @@ const FlexCol = styled(Col)`
 `;
 
 function LUTDataAdaptersFormPage() {
+  const { t } = useTranslation();
   const { adapterIdOrName } = useParams<{ adapterIdOrName: string }>();
   const { dataAdapter, loadingDataAdapter } = useFetchDataAdapter(adapterIdOrName);
   const { push } = useHistory();
@@ -49,16 +52,16 @@ function LUTDataAdaptersFormPage() {
       <LUTPageLayout
         documentTitle="Lookup Tables - Data Adapters Create"
         pageTitle="Create Data Adapters for Lookup Tables"
-        pageDescription="Data adapters provide the actual values for lookup tables."
+        pageDescription={translate('Data adapters provide the actual values for lookup tables.')}
         actions={
           <Button bsStyle="primary" onClick={navigateBack}>
-            Back to list
+            {t('Back to list')}
           </Button>
         }>
         <Row className="content" style={{ flexGrow: 1 }}>
           <FlexCol md={12}>
             {loadingDataAdapter ? (
-              <Spinner text="Loading Data Adapter" />
+              <Spinner text={t('Loading Data Adapter')} />
             ) : (
               <DataAdapterFormView onCancel={navigateBack} saved={navigateBack} adapter={dataAdapter} />
             )}

@@ -22,19 +22,20 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import DocsHelper from 'util/DocsHelper';
 import DataNodeConfiguration from 'components/datanode/DataNodeConfiguration/DataNodeConfiguration';
 import ClusterConfigurationPageNavigation from 'components/cluster-configuration/ClusterConfigurationPageNavigation';
+import { translate } from 'i18n/translate';
 
 const ClusterCertificateManagementPage = () => (
-  <DocumentTitle title="Certificate Management">
+  <DocumentTitle title={translate('Certificate Management')}>
     <ClusterConfigurationPageNavigation />
     <PageHeader
-      title="Certificate Management"
+      title={translate('Certificate Management')}
       documentationLink={{
-        title: 'Data Nodes documentation',
+        title: translate('Data Nodes documentation'),
         path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
       }}>
       <span>
-        <ProductName /> Data Nodes offer a better integration with <ProductName /> and simplify future updates. They
-        allow you to index and search through all the messages in your <ProductName /> message database.
+        <ProductName /> {translate('Data Nodes offer a better integration with')} <ProductName /> and simplify future
+        updates. They allow you to index and search through all the messages in your <ProductName /> message database.
       </span>
     </PageHeader>
     <Row className="content">

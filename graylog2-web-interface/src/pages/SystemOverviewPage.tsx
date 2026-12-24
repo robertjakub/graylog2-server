@@ -27,9 +27,10 @@ import GraylogClusterOverview from 'components/cluster/GraylogClusterOverview';
 import { Row } from 'components/bootstrap';
 import { PAGE_NAV_TITLE } from 'components/system-overview/bindings';
 import HideOnCloud from 'util/conditional/HideOnCloud';
+import { translate } from 'i18n/translate';
 
 const SystemOverviewPage = () => (
-  <DocumentTitle title="System overview">
+  <DocumentTitle title={translate('System overview')}>
     <span>
       <Row>
         <PageNavigation page={PAGE_NAV_TITLE} />

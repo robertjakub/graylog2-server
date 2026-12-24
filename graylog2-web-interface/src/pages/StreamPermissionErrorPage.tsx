@@ -17,6 +17,7 @@
 import React from 'react';
 
 import type FetchError from 'logic/errors/FetchError';
+import useTranslation from 'i18n/useTranslation';
 
 import UnauthorizedErrorPage from './UnauthorizedErrorPage';
 
@@ -26,12 +27,14 @@ type Props = {
 };
 
 const StreamPermissionErrorPage = ({ error, missingStreamIds = [] }: Props) => {
+  const { t } = useTranslation();
   const description = (
     <>
-      <p>This resource includes streams you do not have permissions for.</p>
+      <p>{t('This resource includes streams you do not have permissions for.')}</p>
       <p>
-        Please contact your administrator and provide the error details which include a list of streams you need access
-        to.
+        {t(
+          'Please contact your administrator and provide the error details which include a list of streams you need access to.',
+        )}
       </p>
     </>
   );
@@ -43,7 +46,7 @@ const StreamPermissionErrorPage = ({ error, missingStreamIds = [] }: Props) => {
     <UnauthorizedErrorPage
       error={error}
       description={description}
-      title="Missing Stream Permissions"
+      title={t('Missing Stream Permissions')}
       errorDetails={errorDetails}
     />
   );

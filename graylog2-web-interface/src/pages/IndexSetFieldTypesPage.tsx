@@ -28,6 +28,7 @@ import ChangeFieldTypeButton from 'components/indices/IndexSetFieldTypes/ChangeF
 import useHasTypeMappingPermission from 'hooks/useHasTypeMappingPermission';
 import { IndicesPageNavigation } from 'components/indices';
 import isIndexFieldTypeChangeAllowed from 'components/indices/helpers/isIndexFieldTypeChangeAllowed';
+import { translate } from 'i18n/translate';
 
 const IndexSetFieldTypesPage = () => {
   const { indexSetId } = useParams();
@@ -49,13 +50,14 @@ const IndexSetFieldTypesPage = () => {
       <PageHeader
         title={`Configure ${indexSet ? indexSet.title : 'Index Set'} Field Types`}
         documentationLink={{
-          title: 'Index model documentation',
+          title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,
         }}
         actions={indexFieldTypeChangeAllowed && <ChangeFieldTypeButton indexSetId={indexSetId} />}>
         <span>
-          The data represents field types from 2 last indices and the fields with custom field type. You can modify the
-          current field types configuration for this index set.
+          {translate(
+            'The data represents field types from 2 last indices and the fields with custom field type. You can modify the current field types configuration for this index set.',
+          )}
         </span>
       </PageHeader>
 

@@ -25,12 +25,15 @@ import { fetchConfiguration, fetchConfigurationSidecars } from 'hooks/useCollect
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import DocsHelper from 'util/DocsHelper';
 import useHistory from 'routing/useHistory';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type SidecarEditConfigurationPageProps = {
   params: any;
 };
 
 const SidecarEditConfigurationPage = ({ params }: SidecarEditConfigurationPageProps) => {
+  const { t } = useTranslation();
   const history = useHistory();
   const { configurationId } = params;
 
@@ -56,15 +59,15 @@ const SidecarEditConfigurationPage = ({ params }: SidecarEditConfigurationPagePr
   }
 
   return (
-    <DocumentTitle title="Collector Configuration">
+    <DocumentTitle title={t('Collector Configuration')}>
       <SidecarsPageNavigation />
       <PageHeader
-        title="Collector Configuration"
+        title={t('Collector Configuration')}
         documentationLink={{
-          title: 'Sidecar documentation',
+          title: translate('Sidecar documentation'),
           path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
         }}>
-        <span>Some words about collector configurations.</span>
+        <span>{t('Some words about collector configurations.')}</span>
       </PageHeader>
       <ConfigurationForm configuration={configuration} configurationSidecars={configurationSidecars} />
     </DocumentTitle>

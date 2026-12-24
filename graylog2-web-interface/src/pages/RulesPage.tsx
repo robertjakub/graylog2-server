@@ -33,6 +33,8 @@ import type { RuleType } from 'components/rules/hooks/useRules';
 import { useRulesPaginated, deleteRule, RULES_QUERY_KEY } from 'components/rules/hooks/useRules';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
 import CreateButton from 'components/common/CreateButton';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const Flex = styled.div`
   display: flex;
@@ -53,6 +55,7 @@ const rulesButtonToolbar = (
 );
 
 const RulesPage = () => {
+  const { t } = useTranslation();
   const { page, pageSize: perPage, resetPage, setPagination } = usePaginationQueryParameter();
   const queryClient = useQueryClient();
   const [query, setQuery] = useState('');
@@ -86,7 +89,7 @@ const RulesPage = () => {
       <SearchForm
         query={query}
         onSearch={handleSearch}
-        queryHelpComponent={<QueryHelper entityName="Pipeline Rule" />}
+        queryHelpComponent={<QueryHelper entityName={t('Pipeline Rule')} />}
         wrapperClass="has-bm"
         onReset={() => handleSearch('')}
         topMargin={0}
@@ -100,18 +103,19 @@ const RulesPage = () => {
   );
 
   return (
-    <DocumentTitle title="Pipeline rules">
+    <DocumentTitle title={t('Pipeline rules')}>
       <PipelinesPageNavigation />
       <PageHeader
-        title="Pipeline Rules"
+        title={t('Pipeline Rules')}
         actions={rulesButtonToolbar}
         documentationLink={{
-          title: 'Pipeline rules documentation',
+          title: translate('Pipeline rules documentation'),
           path: DocsHelper.PAGES.PIPELINE_RULES,
         }}>
         <span>
-          Rules are a way of applying changes to messages. A rule consists of a condition and a list of actions. The
-          condition is evaluated against a message, and the actions are executed if the condition is satisfied.
+          {t(
+            'Rules are a way of applying changes to messages. A rule consists of a condition and a list of actions. The condition is evaluated against a message, and the actions are executed if the condition is satisfied.',
+          )}
         </span>
       </PageHeader>
 

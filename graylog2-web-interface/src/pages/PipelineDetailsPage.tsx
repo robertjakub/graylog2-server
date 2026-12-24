@@ -35,6 +35,7 @@ import {
   ProcessingLoadDebugMetricsBanner,
   ProcessingLoadProvider,
 } from 'components/pipelines/processing-load';
+import { translate } from 'i18n/translate';
 
 import PipelinesPageNavigation from '../components/pipelines/PipelinesPageNavigation';
 
@@ -132,15 +133,17 @@ const PipelineDetailsPage = () => {
           title={title}
           actions={<EnableDebugMetricsButton />}
           documentationLink={{
-            title: 'Pipelines documentation',
+            title: translate('Pipelines documentation'),
             path: DocsHelper.PAGES.PIPELINES,
           }}>
           <span>
-            Pipelines let you transform and process messages coming from streams. Pipelines consist of stages where
-            rules are evaluated and applied. Messages can go through one or more stages.
+            {translate(
+              'Pipelines let you transform and process messages coming from streams. Pipelines consist of stages where rules are evaluated and applied. Messages can go through one or more stages.',
+            )}
             <br />
-            After each stage is completed, you can decide if messages matching all or one of the rules continue to the
-            next stage.
+            {translate(
+              'After each stage is completed, you can decide if messages matching all or one of the rules continue to the next stage.',
+            )}
           </span>
         </PageHeader>
 

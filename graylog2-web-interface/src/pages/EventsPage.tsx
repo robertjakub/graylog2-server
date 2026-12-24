@@ -23,6 +23,7 @@ import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
 import EventsPageNavigation from 'components/events/EventsPageNavigation';
 import EventsEntityTable from 'components/events/EventsEntityTable';
 import { Row, Col } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const AlertsOverview = () => {
   const {
@@ -44,17 +45,18 @@ const AlertsOverview = () => {
 };
 
 const EventsPage = () => (
-  <DocumentTitle title="Alerts &amp; Events">
+  <DocumentTitle title={translate('Alerts & Events')}>
     <EventsPageNavigation />
     <PageHeader
-      title="Alerts &amp; Events"
+      title={translate('Alerts & Events')}
       documentationLink={{
-        title: 'Alerts documentation',
+        title: translate('Alerts documentation'),
         path: DocsHelper.PAGES.ALERTS,
       }}>
       <span>
-        Define Events through different conditions. Add Notifications to Events that require your attention to create
-        Alerts.
+        {translate(
+          'Define Events through different conditions. Add Notifications to Events that require your attention to create Alerts.',
+        )}
       </span>
     </PageHeader>
 

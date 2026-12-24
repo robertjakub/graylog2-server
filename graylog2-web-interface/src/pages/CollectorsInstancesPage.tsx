@@ -25,8 +25,11 @@ import { CollectorsPageNavigation } from 'components/collectors/common';
 import CollectorsInstances from 'components/collectors/instances/CollectorsInstances';
 import { useCollectorsConfig } from 'components/collectors/hooks';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const CollectorsInstancesPage = () => {
+  const { t } = useTranslation();
   const { data: config, isLoading } = useCollectorsConfig();
 
   if (isLoading) {
@@ -39,7 +42,7 @@ const CollectorsInstancesPage = () => {
   }
 
   return (
-    <DocumentTitle title="Collector Instances">
+    <DocumentTitle title={t('Collector Instances')}>
       <CollectorsPageNavigation />
       <PageHeader
         title={
@@ -48,12 +51,13 @@ const CollectorsInstancesPage = () => {
           </>
         }
         documentationLink={{
-          title: 'Collectors documentation',
+          title: translate('Collectors documentation'),
           path: DocsHelper.PAGES.COLLECTORS,
         }}>
         <span>
-          A collector instance represents a running collector process on a remote host. Instances enroll into a fleet
-          using an enrollment token and automatically receive their fleet&apos;s source configuration.
+          {t(
+            "A collector instance represents a running collector process on a remote host. Instances enroll into a fleet using an enrollment token and automatically receive their fleet's source configuration.",
+          )}
         </span>
       </PageHeader>
 

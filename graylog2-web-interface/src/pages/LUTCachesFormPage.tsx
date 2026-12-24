@@ -25,6 +25,8 @@ import { Button, Row, Col } from 'components/bootstrap';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
 import { useFetchCache } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import { CacheFormView } from 'components/lookup-tables';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const FlexContainer = styled.div`
   display: flex;
@@ -39,6 +41,7 @@ const FlexCol = styled(Col)`
 `;
 
 function LUTDataAdaptersFormPage() {
+  const { t } = useTranslation();
   const { cacheIdOrName } = useParams<{ cacheIdOrName: string }>();
   const { cache, loadingCache } = useFetchCache(cacheIdOrName);
   const { push } = useHistory();
@@ -49,16 +52,16 @@ function LUTDataAdaptersFormPage() {
       <LUTPageLayout
         documentTitle="Lookup Tables - Caches Create"
         pageTitle="Create Caches for Lookup Tables"
-        pageDescription="Caches provide the actual values for lookup tables."
+        pageDescription={translate('Caches provide the actual values for lookup tables.')}
         actions={
           <Button bsStyle="primary" onClick={navigateBack}>
-            Back to list
+            {t('Back to list')}
           </Button>
         }>
         <Row className="content" style={{ flexGrow: 1 }}>
           <FlexCol md={12}>
             {loadingCache ? (
-              <Spinner text="Loading Cache" />
+              <Spinner text={t('Loading Cache')} />
             ) : (
               <CacheFormView onCancel={navigateBack} saved={navigateBack} cache={cache} />
             )}

@@ -21,6 +21,7 @@ import useHistory from 'routing/useHistory';
 import { Button, Row, Col } from 'components/bootstrap';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
 import { CacheView } from 'components/lookup-tables';
+import { translate } from 'i18n/translate';
 
 const FlexContainer = styled.div`
   display: flex;
@@ -50,10 +51,10 @@ function LUTCacheDetailsPage() {
       <LUTPageLayout
         documentTitle="Lookup Tables - Caches Details"
         pageTitle="Caches Details for Lookup Tables"
-        pageDescription="Caches store values for lookup tables to improve performance."
+        pageDescription={translate('Caches store values for lookup tables to improve performance.')}
         actions={
           <Button bsStyle="primary" onClick={() => goBack()}>
-            Back to list
+            {translate('Back to list')}
           </Button>
         }>
         <Row className="content" style={{ flexGrow: 1 }}>

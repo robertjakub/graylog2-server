@@ -25,12 +25,13 @@ import IndexSetsOverview from 'components/indices/IndexSetsOverview';
 import { IndexerClusterHealth } from 'components/indexers';
 import AllIndicesMaintenanceDropdown from 'components/indices/AllIndicesMaintenanceDropdown';
 import CreateButton from 'components/common/CreateButton';
+import { translate } from 'i18n/translate';
 
 const IndicesPage = () => (
-  <DocumentTitle title="Indices and Index Sets">
+  <DocumentTitle title={translate('Indices and Index Sets')}>
     <IndicesPageNavigation />
     <PageHeader
-      title="Indices & Index Sets"
+      title={translate('Indices & Index Sets')}
       actions={
         <ButtonToolbar>
           <CreateButton entityKey="Index Set" />
@@ -40,13 +41,13 @@ const IndicesPage = () => (
         </ButtonToolbar>
       }
       documentationLink={{
-        title: 'Index model documentation',
+        title: translate('Index model documentation'),
         path: DocsHelper.PAGES.INDEX_MODEL,
       }}>
       <span>
-        A stream writes messages to an index set, which is a configuration for retention, sharding, and replication of
-        the stored data. By configuring index sets, you could, for example, have different retention times for certain
-        streams.
+        {translate(
+          'A stream writes messages to an index set, which is a configuration for retention, sharding, and replication of the stored data. By configuring index sets, you could, for example, have different retention times for certain streams.',
+        )}
       </span>
     </PageHeader>
 

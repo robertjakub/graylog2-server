@@ -26,8 +26,11 @@ import DocsHelper from 'util/DocsHelper';
 import useParams from 'routing/useParams';
 import useHistory from 'routing/useHistory';
 import type { Collector } from 'components/sidecars/types';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const SidecarEditCollectorPage = () => {
+  const { t } = useTranslation();
   const history = useHistory();
   const { collectorId } = useParams();
   const [collector, setCollector] = useState<Collector>();
@@ -52,15 +55,15 @@ const SidecarEditCollectorPage = () => {
   }
 
   return (
-    <DocumentTitle title="Log Collector">
+    <DocumentTitle title={t('Log Collector')}>
       <SidecarsPageNavigation />
       <PageHeader
-        title="Log Collector"
+        title={t('Log Collector')}
         documentationLink={{
-          title: 'Sidecar documentation',
+          title: translate('Sidecar documentation'),
           path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
         }}>
-        <span>Some words about log collectors.</span>
+        <span>{t('Some words about log collectors.')}</span>
       </PageHeader>
 
       <Row className="content">

@@ -21,19 +21,21 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import DocsHelper from 'util/DocsHelper';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import SidecarFailureTrackingListContainer from 'components/sidecars/failure-tracking/SidecarFailureTrackingListContainer';
+import { translate } from 'i18n/translate';
 
 const SidecarFailureTrackingPage = () => (
-  <DocumentTitle title="Sidecars">
+  <DocumentTitle title={translate('Sidecars')}>
     <SidecarsPageNavigation />
     <PageHeader
-      title="Failure Tracking"
+      title={translate('Failure Tracking')}
       documentationLink={{
-        title: 'Sidecar documentation',
+        title: translate('Sidecar documentation'),
         path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
       }}>
       <span>
-        The Sidecar Failure Tracking provides additional useful information about failure reasons, that can help you
-        decrease troubleshooting time and get your collectors back online faster.
+        {translate(
+          'The Sidecar Failure Tracking provides additional useful information about failure reasons, that can help you decrease troubleshooting time and get your collectors back online faster.',
+        )}
       </span>
     </PageHeader>
 

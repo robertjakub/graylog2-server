@@ -27,11 +27,14 @@ import useInputTypes from 'hooks/useInputTypes';
 import Routes from 'routing/Routes';
 import useInputTypesDescriptions from 'hooks/useInputTypesDescriptions';
 import InputsNotifications from 'components/inputs/InputsNotifications';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const isCloud = AppConfig.isCloud();
 export const INPUTS_PAGE_NAV_TITLE = 'Inputs';
 
 const InputsPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { data: inputTypes, isLoading: isLoadingInputTypes } = useInputTypes();
   const { data: inputTypeDescriptions, isLoading: isLoadingInputTypesDescriptions } = useInputTypesDescriptions();
@@ -41,14 +44,14 @@ const InputsPage = () => {
   }
 
   return (
-    <DocumentTitle title="Inputs">
+    <DocumentTitle title={t('Inputs')}>
       <Row>
         <PageNavigation page={INPUTS_PAGE_NAV_TITLE} />
       </Row>
       <PageHeader
-        title="Inputs"
+        title={t('Inputs')}
         documentationLink={{
-          title: 'Inputs documentation',
+          title: translate('Inputs documentation'),
           path: DocsHelper.PAGES.INPUTS,
         }}>
         {isCloud ? (
@@ -60,11 +63,15 @@ const InputsPage = () => {
             </p>
             <p>
               If you are missing an input type on this page&apos;s list of available inputs, you can start the input on
-              a <Link to={Routes.SYSTEM.FORWARDERS}>Forwarder</Link>.
+              a <Link to={Routes.SYSTEM.FORWARDERS}>{t('Forwarder')}</Link>.
             </p>
           </>
         ) : (
-          <span>{productName} nodes accept data via inputs. Launch or terminate as many inputs as you want here.</span>
+          <span>
+            {t('{productName} nodes accept data via inputs. Launch or terminate as many inputs as you want here.', {
+              productName,
+            })}
+          </span>
         )}
       </PageHeader>
       <Row className="content">

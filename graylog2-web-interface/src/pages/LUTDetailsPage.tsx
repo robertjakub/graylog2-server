@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import useHistory from 'routing/useHistory';
 import { Button, Row, Col } from 'components/bootstrap';
 import { LUTPageLayout } from 'components/lookup-tables/layout-componets';
@@ -50,10 +51,12 @@ function LUTDetailsPage() {
       <LUTPageLayout
         documentTitle="Lookup Table Details"
         pageTitle="Lookup Tables Details"
-        pageDescription="Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages."
+        pageDescription={translate(
+          'Lookup tables can be used in extractors, converters and processing pipelines to translate message fields or to enrich messages.',
+        )}
         actions={
           <Button bsStyle="primary" onClick={() => goBack()}>
-            Back to list
+            {translate('Back to list')}
           </Button>
         }>
         <Row className="content" style={{ flexGrow: 1 }}>

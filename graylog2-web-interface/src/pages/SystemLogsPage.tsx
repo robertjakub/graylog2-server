@@ -25,6 +25,7 @@ import Routes from 'routing/Routes';
 import useParams from 'routing/useParams';
 import useHistory from 'routing/useHistory';
 import NotFoundPage from 'pages/NotFoundPage';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledButton = styled(Button)`
   margin-left: 5px;
@@ -32,6 +33,7 @@ const StyledButton = styled(Button)`
 const DEFAULT_LIMIT = 5000;
 
 const SystemLogsPage = () => {
+  const { t } = useTranslation();
   const { nodeId } = useParams();
   const history = useHistory();
   const { node, isNotFound } = useClusterNode(nodeId);
@@ -71,10 +73,10 @@ const SystemLogsPage = () => {
     <Col md={12}>
       <div className="pull-left">
         <Button onClick={() => refetch()} disabled={isReloadingResults}>
-          <small>Reload&nbsp;</small>
+          <small>{t('Reload')}</small>
           <Icon name="sync" spin={isReloadingResults} />
         </Button>
-        <StyledButton onClick={onCancel}>Back</StyledButton>
+        <StyledButton onClick={onCancel}>{t('Back')}</StyledButton>
       </div>
     </Col>
   );

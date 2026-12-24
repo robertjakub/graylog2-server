@@ -27,6 +27,7 @@ import usePluginEntities from 'hooks/usePluginEntities';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
+import { translate } from 'i18n/translate';
 
 import CacheFormFields from './CacheFormFields';
 
@@ -115,8 +116,8 @@ function CacheForm({ type, saved, title, onCancel, create = false, cache }: Prop
               {canModify && (
                 <Row $align="center" $justify="flex-end">
                   <FormSubmit
-                    submitButtonText={create ? 'Create cache' : 'Update cache'}
-                    submitLoadingText={create ? 'Creating cache...' : 'Updating cache...'}
+                    submitButtonText={create ? translate('Create cache') : translate('Update cache')}
+                    submitLoadingText={create ? translate('Creating cache...') : translate('Updating cache...')}
                     isSubmitting={isSubmitting || creatingCache || updatingCache}
                     disabledSubmit={isSubmitting || creatingCache || updatingCache || !isValid}
                     isAsyncSubmit

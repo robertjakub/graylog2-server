@@ -20,17 +20,18 @@ import { DocumentTitle, PageHeader } from 'components/common';
 import ConfigurationForm from 'components/sidecars/configuration-forms/ConfigurationForm';
 import SidecarsPageNavigation from 'components/sidecars/common/SidecarsPageNavigation';
 import DocsHelper from 'util/DocsHelper';
+import { translate } from 'i18n/translate';
 
 const SidecarNewConfigurationPage = () => (
-  <DocumentTitle title="New Collector Configuration">
+  <DocumentTitle title={translate('New Collector Configuration')}>
     <SidecarsPageNavigation />
     <PageHeader
-      title="New Collector Configuration"
+      title={translate('New Collector Configuration')}
       documentationLink={{
-        title: 'Sidecar documentation',
+        title: translate('Sidecar documentation'),
         path: DocsHelper.PAGES.COLLECTOR_SIDECAR,
       }}>
-      <span>Some words about collector configurations.</span>
+      <span>{translate('Some words about collector configurations.')}</span>
     </PageHeader>
     <ConfigurationForm action="create" />
   </DocumentTitle>

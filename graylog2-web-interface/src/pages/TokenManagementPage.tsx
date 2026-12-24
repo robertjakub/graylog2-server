@@ -20,14 +20,16 @@ import { PageHeader, DocumentTitle } from 'components/common';
 import UsersPageNavigation from 'components/users/navigation/UsersPageNavigation';
 import TokenManagement from 'components/users/UsersTokenManagement/TokenManagement';
 import useProductName from 'brand-customization/useProductName';
+import useTranslation from 'i18n/useTranslation';
 
 const TokenManagementPage = () => {
+  const { t } = useTranslation();
   const productName = useProductName();
 
   return (
-    <DocumentTitle title="Token Management">
+    <DocumentTitle title={t('Token Management')}>
       <UsersPageNavigation />
-      <PageHeader title="Token Management">
+      <PageHeader title={t('Token Management')}>
         <span>Access tokens overview configured for {productName}.</span>
       </PageHeader>
 

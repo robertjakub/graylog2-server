@@ -24,8 +24,11 @@ import { DocumentTitle, PageHeader, Spinner } from 'components/common';
 import useQuery from 'routing/useQuery';
 import DocsHelper from 'util/DocsHelper';
 import useStream from 'components/streams/hooks/useStream';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StreamEditPage = () => {
+  const { t } = useTranslation();
   const params = useParams<{ streamId: string }>();
   const query = useQuery() as { index: string; message_id: string };
   const { data: stream } = useStream(params.streamId);
@@ -40,12 +43,13 @@ const StreamEditPage = () => {
         <PageHeader
           title={<span>Rules of Stream &quot;{stream.title}&quot;</span>}
           documentationLink={{
-            title: 'Streams documentation',
+            title: translate('Streams documentation'),
             path: DocsHelper.PAGES.STREAMS,
           }}>
           <span>
-            This screen is dedicated to an easy and comfortable creation and manipulation of stream rules. You can see
-            the effect configured stream rules have on message matching here.
+            {t(
+              'This screen is dedicated to an easy and comfortable creation and manipulation of stream rules. You can see the effect configured stream rules have on message matching here.',
+            )}
           </span>
         </PageHeader>
 
@@ -56,7 +60,7 @@ const StreamEditPage = () => {
         {stream.is_default && (
           <div className="row content">
             <div className="col-md-12">
-              <Alert bsStyle="danger">The default stream cannot be edited.</Alert>
+              <Alert bsStyle="danger">{t('The default stream cannot be edited.')}</Alert>
             </div>
           </div>
         )}

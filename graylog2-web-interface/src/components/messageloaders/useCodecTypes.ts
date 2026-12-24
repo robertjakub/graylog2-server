@@ -20,6 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import { SystemCodecsTypes } from '@graylog/server-api';
 
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 import type { CodecTypes } from './Types';
 
@@ -29,8 +30,8 @@ const useCodecTypes = () => {
     queryFn: () =>
       defaultOnError(
         SystemCodecsTypes.getAll(),
-        'Fetching codec types failed with status',
-        'Could not retrieve codec types',
+        translate('Fetching codec types failed with status'),
+        translate('Could not retrieve codec types'),
       ),
   });
 

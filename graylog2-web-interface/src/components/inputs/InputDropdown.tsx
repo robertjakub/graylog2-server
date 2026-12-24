@@ -23,6 +23,7 @@ import { Button, Input } from 'components/bootstrap';
 import Select from 'components/common/Select';
 import Spinner from 'components/common/Spinner';
 import useInputTypes from 'components/inputs/useInputTypes';
+import useTranslation from 'i18n/useTranslation';
 
 const LoaderContainer = styled.div`
   display: flex;
@@ -60,6 +61,7 @@ const InputDropdown = ({
   preselectedInputId = undefined,
   title,
 }: Props) => {
+  const { t } = useTranslation();
   const inputTypes = useInputTypes();
   const [selectedInput, setSelectedInput] = useState<string | undefined>(preselectedInputId);
   const _onLoadMessage = useCallback(() => onLoadMessage(selectedInput), [onLoadMessage, selectedInput]);
@@ -106,7 +108,7 @@ const InputDropdown = ({
               options={inputs.sort(_sortByTitle).map(formatOption).toArray()}
               value={selectedInput}
               onChange={setSelectedInput}
-              placeholder="Select an Input"
+              placeholder={t('Select an Input')}
               clearable={false}
             />
           </SelectContainer>

@@ -20,6 +20,7 @@ import styled from 'styled-components';
 import { Alert, Col, Row } from 'components/bootstrap';
 import useStreamsByIndexSet from 'components/inputs/InputSetupWizard/hooks/useStreamsByIndexSet';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   selectedIndexSetId?: string;
@@ -32,6 +33,7 @@ const StyledAlert = styled(Alert)`
 `;
 
 const SelectedIndexSetAlert = ({ selectedIndexSetId = undefined, indexSets }: Props) => {
+  const { t } = useTranslation();
   const { data: streamsByIndexSetIdData } = useStreamsByIndexSet(selectedIndexSetId, !!selectedIndexSetId);
 
   const isDefaultIndexSet = () => {
@@ -52,12 +54,12 @@ const SelectedIndexSetAlert = ({ selectedIndexSetId = undefined, indexSets }: Pr
     return (
       <Row>
         <Col md={12}>
-          <StyledAlert title="Default Index Set selected" bsStyle="info">
-            You have selected the Default Index Set.
+          <StyledAlert title={t('Default Index Set selected')} bsStyle="info">
+            {t('You have selected the Default Index Set.')}
             <br />
-            We recommend against this: as the potential recipient of messages of many different formats (any message
-            with no routing, via the Default Stream), the Default Index Set is susceptible to reaching the maximum
-            per-Index field limit of the search backend if used extensively.
+            {t(
+              'We recommend against this: as the potential recipient of messages of many different formats (any message with no routing, via the Default Stream), the Default Index Set is susceptible to reaching the maximum per-Index field limit of the search backend if used extensively.',
+            )}
           </StyledAlert>
         </Col>
       </Row>
@@ -68,13 +70,14 @@ const SelectedIndexSetAlert = ({ selectedIndexSetId = undefined, indexSets }: Pr
     return (
       <Row>
         <Col md={12}>
-          <Alert title="Selected index set already associated with another stream" bsStyle="info">
-            The selected index set is already associated with another stream(s).
+          <Alert title={t('Selected index set already associated with another stream')} bsStyle="info">
+            {t('The selected index set is already associated with another stream(s).')}
             <br />
-            Note that each Index has a unique field limit, defaulting to 1000.
+            {t('Note that each Index has a unique field limit, defaulting to 1000.')}
             <br />
-            For this reason, we recommend that streams be organised by log format across multiple Index Sets where
-            possible.
+            {t(
+              'For this reason, we recommend that streams be organised by log format across multiple Index Sets where possible.',
+            )}
           </Alert>
         </Col>
       </Row>

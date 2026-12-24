@@ -23,6 +23,8 @@ import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { Spinner } from 'components/common';
 import { Table } from 'components/bootstrap';
 import { defaultOnError } from 'util/conditional/onError';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type ExtractorEntry = {
   id: string;
@@ -43,7 +45,11 @@ const useInputExtractors = (inputId: string) =>
   useQuery({
     queryKey: ['input', inputId, 'extractors'],
     queryFn: () =>
-      defaultOnError(fetchExtractors(inputId), 'Loading extractors failed with status', 'Could not load extractors'),
+      defaultOnError(
+        fetchExtractors(inputId),
+        translate('Loading extractors failed with status'),
+        translate('Could not load extractors'),
+      ),
   });
 
 type Props = {
@@ -51,6 +57,7 @@ type Props = {
 };
 
 const ExtractorsSection = ({ input }: Props) => {
+  const { t } = useTranslation();
   const { data, isInitialLoading, isError } = useInputExtractors(input.id);
 
   if (isInitialLoading) {
@@ -58,23 +65,23 @@ const ExtractorsSection = ({ input }: Props) => {
   }
 
   if (isError) {
-    return <p>Could not load extractors.</p>;
+    return <p>{t('Could not load extractors.')}</p>;
   }
 
   const extractors = data?.extractors ?? [];
 
   if (extractors.length === 0) {
-    return <p>This input has no configured extractors.</p>;
+    return <p>{t('This input has no configured extractors.')}</p>;
   }
 
   return (
     <Table bordered condensed>
       <thead>
         <tr>
-          <th>Title</th>
-          <th>Type</th>
-          <th>Source field</th>
-          <th>Target field</th>
+          <th>{t('Title')}</th>
+          <th>{t('Type')}</th>
+          <th>{t('Source field')}</th>
+          <th>{t('Target field')}</th>
         </tr>
       </thead>
       <tbody>

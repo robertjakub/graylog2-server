@@ -22,6 +22,7 @@ import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
 import { defaultOnError } from 'util/conditional/onError';
 import type { InputStreamRule } from 'components/inputs/InputDiagnosis/types';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -82,8 +83,8 @@ const useInputStreamRules = (
     queryFn: () =>
       defaultOnError(
         fetchInputStreamRules(inputId, searchParams),
-        'Loading input stream rules failed with status',
-        'Could not load input stream rules',
+        translate('Loading input stream rules failed with status'),
+        translate('Could not load input stream rules'),
       ),
     placeholderData: keepPreviousData,
     enabled,

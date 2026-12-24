@@ -30,6 +30,7 @@ import CreateStreamForm from 'components/inputs/InputSetupWizard/steps/component
 import useFilteredStreams from 'components/inputs/InputSetupWizard/hooks/useFilteredStreams';
 import usePipelinesConnectedStream from 'hooks/usePipelinesConnectedStream';
 import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
+import useTranslation from 'i18n/useTranslation';
 
 import {
   StepWrapper,
@@ -72,6 +73,7 @@ const StyledAlert = styled(Alert)`
 `;
 
 const SetupRoutingStep = () => {
+  const { t } = useTranslation();
   const [showSelectStream, setShowSelectStream] = useState<boolean>(false);
   const [showCreateStream, setShowCreateStream] = useState<boolean>(false);
   const currentStepName = useMemo(() => INPUT_WIZARD_STEPS.SETUP_ROUTING, []);
@@ -210,9 +212,10 @@ const SetupRoutingStep = () => {
       {selectedStreamId && streamHasConnectedPipelines && (
         <Row>
           <Col md={12}>
-            <StyledAlert bsStyle="warning" title="Pipelines connected to target Stream">
-              We recommending checking the impact of these prior to completing the Input Setup. The target Stream has
-              the following Pipelines connected to it:
+            <StyledAlert bsStyle="warning" title={t('Pipelines connected to target Stream')}>
+              {t(
+                'We recommending checking the impact of these prior to completing the Input Setup. The target Stream has the following Pipelines connected to it:',
+              )}
               <StyledList>
                 {streamPipelinesData.map((pipeline) => (
                   <li key={pipeline.title}>
@@ -231,18 +234,21 @@ const SetupRoutingStep = () => {
           <Row>
             <DescriptionCol md={12}>
               <StyledList>
-                <li>Select a destination Stream to route messages from this input to.</li>
+                <li>{t('Select a destination Stream to route messages from this input to.')}</li>
                 <li>
-                  <strong>We recommend creating a new stream for each new input.</strong> This will help categorise your
-                  messages into a basic schema.
+                  <strong>{t('We recommend creating a new stream for each new input.')}</strong>{' '}
+                  {t('This will help categorise your messages into a basic schema.')}
                 </li>
                 <li>
-                  Messages that are not routed to any Stream will be routed to the <strong>Default Stream</strong>.
+                  {t('Messages that are not routed to any Stream will be routed to the {defaultStream}.', {
+                    defaultStream: <strong>{t('Default Stream')}</strong>,
+                  })}
                 </li>
                 <li>
-                  Pipeline rules can be automatically created and attached to the <strong>Default Stream</strong> by
-                  this Wizard. These rules will be placed in the system managed Default Routing Pipeline, and will be
-                  automatically renamed (or deleted) to accurately reflect the state of this Input.
+                  {t(
+                    'Pipeline rules can be automatically created and attached to the {defaultStream} by this Wizard. These rules will be placed in the system managed Default Routing Pipeline, and will be automatically renamed (or deleted) to accurately reflect the state of this Input.',
+                    { defaultStream: <strong>{t('Default Stream')}</strong> },
+                  )}
                 </li>
               </StyledList>
             </DescriptionCol>
@@ -251,17 +257,17 @@ const SetupRoutingStep = () => {
           <Row>
             {!selectedStreamId && (
               <CreateStreamCol md={6}>
-                <StyledHeading>Route to a new Stream</StyledHeading>
-                <RecommendedTooltip opened withArrow position="bottom" label="Recommended!">
+                <StyledHeading>{t('Route to a new Stream')}</StyledHeading>
+                <RecommendedTooltip opened withArrow position="bottom" label={t('Recommended!')}>
                   <Button onClick={handleCreateStream} bsStyle="primary">
-                    Create Stream
+                    {t('Create Stream')}
                   </Button>
                 </RecommendedTooltip>
               </CreateStreamCol>
             )}
             <ExistingStreamCol md={selectedStreamId ? 12 : 6}>
-              <StyledHeading>Route to an existing Stream</StyledHeading>
-              <Button onClick={handleSelectStream}>Select Stream</Button>
+              <StyledHeading>{t('Route to an existing Stream')}</StyledHeading>
+              <Button onClick={handleSelectStream}>{t('Select Stream')}</Button>
             </ExistingStreamCol>
           </Row>
         </>
@@ -270,7 +276,7 @@ const SetupRoutingStep = () => {
       {showNewStreamSection && (
         <Row>
           <Col md={12}>
-            <StyledHeading>Create new Stream</StyledHeading>
+            <StyledHeading>{t('Create new Stream')}</StyledHeading>
             <CreateStreamForm
               submitForm={submitStreamCreation}
               handleBackClick={handleBackClick}
@@ -284,11 +290,13 @@ const SetupRoutingStep = () => {
         <>
           <Row>
             <DescriptionCol md={12}>
-              <StyledLabel htmlFor="streams">Choose an existing Stream</StyledLabel>
+              <StyledLabel htmlFor="streams">{t('Choose an existing Stream')}</StyledLabel>
               <StyledList>
-                <li>Route messages from this input to an existing stream is selected.</li>
+                <li>{t('Route messages from this input to an existing stream is selected.')}</li>
                 <li>
-                  Pipeline Rules will be created when the <strong>Start Input</strong> button is pressed.
+                  {t('Pipeline Rules will be created when the {startInput} button is pressed.', {
+                    startInput: <strong>{t('Start Input')}</strong>,
+                  })}
                 </li>
               </StyledList>
             </DescriptionCol>
@@ -300,9 +308,9 @@ const SetupRoutingStep = () => {
                   inputId="streams"
                   onChange={handleStreamSelect}
                   options={options}
-                  aria-label="Default Stream"
+                  aria-label={t('Default Stream')}
                   clearable
-                  placeholder="Default Stream"
+                  placeholder={t('Default Stream')}
                   value={selectedStreamId ?? getStepData(stepsData, currentStepName, 'streamId')}
                 />
                 {!isDefaultStream && (
@@ -311,11 +319,7 @@ const SetupRoutingStep = () => {
                     type="checkbox"
                     label="Remove matches from &lsquo;Default Stream&rsquo;"
                     title="Remove matches from &lsquo;Default Stream&rsquo;"
-                    help={
-                      <span>
-                        Don&apos;t assign messages that match this stream to the &lsquo;Default Stream&rsquo;.
-                      </span>
-                    }
+                    help={<span>{t("Don't assign messages that match this stream to the ‘Default Stream’.")}</span>}
                     name="existing_remove_matches_from_default_stream"
                     checked={removeFromDefaultStreamChecked}
                     onChange={handleCheckRemoveFromDefaultStream}
@@ -330,7 +334,7 @@ const SetupRoutingStep = () => {
       {(((hasPreviousStep || hasNextStep) && !showNewStreamSection) || showSelectStreamSection) && (
         <Row>
           <ButtonCol md={12}>
-            {(hasPreviousStep || showSelectStreamSection) && <Button onClick={handleBackClick}>Back</Button>}
+            {(hasPreviousStep || showSelectStreamSection) && <Button onClick={handleBackClick}>{t('Back')}</Button>}
             {hasNextStep && (
               <Button disabled={!isStepValid()} onClick={onNextStep} bsStyle="primary">
                 Next

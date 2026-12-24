@@ -24,6 +24,7 @@ import { Table } from 'components/bootstrap';
 import { formatCount } from 'components/inputs/helpers/InputThroughputUtils';
 import useInputMetrics from 'hooks/useInputMetrics';
 import Routes from 'routing/Routes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   input: InputSummary;
@@ -47,6 +48,7 @@ const MessageCountCell = styled.td`
 `;
 
 const MessagesPerStreamSection = ({ input }: Props) => {
+  const { t } = useTranslation();
   const { metricsByInputId, isInitialLoading, isError } = useInputMetrics([input.id], ['messages_per_stream']);
   const messagesPerStream = metricsByInputId[input.id]?.messages_per_stream;
 
@@ -59,11 +61,11 @@ const MessagesPerStreamSection = ({ input }: Props) => {
   }
 
   if (isError) {
-    return <p>Could not load messages per stream.</p>;
+    return <p>{t('Could not load messages per stream.')}</p>;
   }
 
   if (!messagesPerStream || streamIds.length === 0) {
-    return <p>No streams have received messages from this input in the last 24 hours.</p>;
+    return <p>{t('No streams have received messages from this input in the last 24 hours.')}</p>;
   }
 
   const sortedEntries = Object.entries(messagesPerStream).sort(([, a], [, b]) => b - a);
@@ -76,8 +78,8 @@ const MessagesPerStreamSection = ({ input }: Props) => {
       </colgroup>
       <thead>
         <tr>
-          <th>Stream</th>
-          <MessageCountHeadCell>Messages</MessageCountHeadCell>
+          <th>{t('Stream')}</th>
+          <MessageCountHeadCell>{t('Messages')}</MessageCountHeadCell>
         </tr>
       </thead>
       <tbody>

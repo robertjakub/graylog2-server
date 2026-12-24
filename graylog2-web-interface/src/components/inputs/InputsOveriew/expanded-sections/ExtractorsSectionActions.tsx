@@ -21,6 +21,7 @@ import { Button } from 'components/bootstrap';
 import { IfPermitted, LinkContainer } from 'components/common';
 import Routes from 'routing/Routes';
 import HideOnCloud from 'util/conditional/HideOnCloud';
+import { translate } from 'i18n/translate';
 
 type Props = {
   input: InputSummary;
@@ -36,7 +37,7 @@ const ExtractorsSectionActions = ({ input }: Props) => (
     <IfPermitted permissions={[`inputs:edit:${input.id}`, `input_types:create:${input.type}`]}>
       <LinkContainer to={extractorsLink(input)}>
         <Button bsStyle="link" bsSize="xsmall">
-          Manage extractors
+          {translate('Manage extractors')}
         </Button>
       </LinkContainer>
     </IfPermitted>

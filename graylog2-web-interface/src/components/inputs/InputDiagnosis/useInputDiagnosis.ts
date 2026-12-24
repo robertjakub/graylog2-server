@@ -25,6 +25,7 @@ import useInputsStates from 'hooks/useInputsStates';
 import type { InputStateByNode, InputState } from 'hooks/useInputsStates';
 import type { Input } from 'components/messageloaders/Types';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export type InputDiagnosisMetrics = {
   incomingMessagesTotal: number;
@@ -107,8 +108,8 @@ const useInputDiagnosis = (
     queryFn: () =>
       defaultOnError(
         fetchInputDiagnostics(inputId),
-        'Fetching Input Diagnostics failed with status',
-        'Could not fetch Input Diagnostics',
+        translate('Fetching Input Diagnostics failed with status'),
+        translate('Could not fetch Input Diagnostics'),
       ),
 
     refetchInterval: 5000,

@@ -16,6 +16,7 @@
  */
 
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { PluginStore } from 'graylog-web-plugin/plugin';
@@ -36,6 +37,7 @@ import { KEY_PREFIX } from 'hooks/usePaginatedInputs';
 import useFeature from 'hooks/useFeature';
 import useInput from 'hooks/useInput';
 import { INPUT_SETUP_MODE_FEATURE_FLAG, InputSetupWizard } from 'components/inputs/InputSetupWizard';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledForm = styled.form`
   display: flex;
@@ -52,6 +54,7 @@ const FormGroup = styled.div`
 export const SETUP_WIZARD_INPUT_ID_KEY = 'setup_wizard_input_id';
 
 const CreateInputControl = () => {
+  const { t } = useTranslation();
   const [showConfigurationForm, setShowConfigurationForm] = useState<boolean>(false);
   const [selectedInput, setSelectedInput] = useState<string | undefined>(undefined);
   const [selectedInputDefinition, setSelectedInputDefinition] = useState<InputDescription | undefined>(undefined);
@@ -116,13 +119,13 @@ const CreateInputControl = () => {
     if (inputTypes) {
       const inputTypesIds = Object.keys(inputTypes);
 
-      options = inputTypesIds.map((id) => ({ value: id, label: inputTypes[id] }));
+      options = inputTypesIds.map((id) => ({ value: id, label: translate(inputTypes[id]) }));
 
       options.sort((inputTypeA, inputTypeB) =>
         inputTypeA.label.toLowerCase().localeCompare(inputTypeB.label.toLowerCase()),
       );
     } else {
-      options.push({ value: 'none', label: 'No inputs available', disabled: true });
+      options.push({ value: 'none', label: translate('No inputs available'), disabled: true });
     }
 
     return options;
@@ -200,7 +203,7 @@ const CreateInputControl = () => {
         <StyledForm className="form-inline" onSubmit={handleInputTypeSubmit}>
           <FormGroup>
             <Select
-              placeholder="Select input"
+              placeholder={t('Select input')}
               options={formatSelectOptions()}
               onChange={onInputSelect}
               value={selectedInput}
@@ -208,7 +211,7 @@ const CreateInputControl = () => {
           </FormGroup>
           &nbsp;
           <Button bsStyle="primary" type="submit" disabled={!selectedInput || hasPendingStorageWizard}>
-            Launch new input
+            {t('Launch new input')}
           </Button>
         </StyledForm>
         {selectedInputDefinition &&
@@ -226,7 +229,7 @@ const CreateInputControl = () => {
                     Launch new <em>{inputTypes[selectedInput] ?? ''}</em> input
                   </span>
                 }
-                submitButtonText="Launch Input"
+                submitButtonText={t('Launch Input')}
                 typeName={selectedInput}
                 handleSubmit={createInput}
               />

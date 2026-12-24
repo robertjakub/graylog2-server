@@ -23,6 +23,7 @@ import useInputsStates from 'hooks/useInputsStates';
 import type { InputStates, InputState } from 'hooks/useInputsStates';
 import useInputsList from 'hooks/useInputs';
 import { useQueryParams, ArrayParam, NumberParam, StringParam } from 'routing/QueryParams';
+import useTranslation from 'i18n/useTranslation';
 
 import { RUNTIME_STATUS_FILTER, FAILED_MESSAGE, SETUP_MESSAGE, STOPPED_MESSAGE } from './Constants';
 import NotificationBanner from './NotificationBanner';
@@ -73,6 +74,7 @@ const getNotificationItems = (
 };
 
 const InputsNotifications = () => {
+  const { t } = useTranslation();
   const { data: inputStates, isLoading } = useInputsStates();
   const { data: inputs } = useInputsList();
   const [, setQueryParams] = useQueryParams({
@@ -101,9 +103,9 @@ const InputsNotifications = () => {
         id: 'failed',
         message: (
           <>
-            {FAILED_MESSAGE}{' '}
+            {t(FAILED_MESSAGE)}{' '}
             <Button bsStyle="link" onClick={() => applyRuntimeStatusFilter('FAILED')}>
-              Show failed inputs
+              {t('Show failed inputs')}
             </Button>
             .
           </>
@@ -117,9 +119,9 @@ const InputsNotifications = () => {
         id: 'setup',
         message: (
           <>
-            {SETUP_MESSAGE}{' '}
+            {t(SETUP_MESSAGE)}{' '}
             <Button bsStyle="link" onClick={() => applyRuntimeStatusFilter('SETUP')}>
-              Show inputs in setup mode
+              {t('Show inputs in setup mode')}
             </Button>
             .
           </>
@@ -133,9 +135,9 @@ const InputsNotifications = () => {
         id: 'stopped',
         message: (
           <>
-            {STOPPED_MESSAGE}{' '}
+            {t(STOPPED_MESSAGE)}{' '}
             <Button bsStyle="link" onClick={() => applyRuntimeStatusFilter('NOT_RUNNING')}>
-              Show stopped inputs
+              {t('Show stopped inputs')}
             </Button>
             .
           </>
@@ -146,7 +148,7 @@ const InputsNotifications = () => {
     return item;
   });
 
-  return <NotificationBanner title="Warning" items={items} />;
+  return <NotificationBanner title={t('Warning')} items={items} />;
 };
 
 export default InputsNotifications;

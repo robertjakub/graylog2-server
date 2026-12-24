@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { useState } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -26,6 +27,7 @@ import useInputMutations from 'hooks/useInputMutations';
 import useInputTypesDescriptions from 'hooks/useInputTypesDescriptions';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledButton = styled(Button)(
   ({ theme }) => css`
@@ -38,6 +40,7 @@ type Props = {
 };
 
 const EditInputButton = ({ input }: Props) => {
+  const { t } = useTranslation();
   const [showConfigurationForm, setShowConfigurationForm] = useState<boolean>(false);
   const { data: inputTypeDescriptions } = useInputTypesDescriptions();
   const { updateInput } = useInputMutations();
@@ -64,7 +67,7 @@ const EditInputButton = ({ input }: Props) => {
   return (
     <IfPermitted permissions={[`inputs:edit:${input.id}`, `input_types:create:${input.type}`]}>
       <StyledButton bsStyle="primary" onClick={editInput} disabled={definition === undefined}>
-        Edit input
+        {t('Edit input')}
       </StyledButton>
       {definition && showConfigurationForm && (
         <InputForm
@@ -74,12 +77,12 @@ const EditInputButton = ({ input }: Props) => {
           nodeValue={input.node}
           configFields={definition.requested_configuration as unknown as any}
           description={definition?.description}
-          title={`Editing Input ${input.title}`}
+          title={translate('Editing Input {title}', { title: input.title })}
           titleValue={input.title}
           typeName={input.type}
           includeTitleField
           handleSubmit={handleInputUpdate}
-          submitButtonText="Update input"
+          submitButtonText={t('Update input')}
           values={input.attributes}
         />
       )}

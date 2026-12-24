@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { useState } from 'react';
 
 import { ButtonToolbar, DeleteMenuItem, MenuItem } from 'components/bootstrap';
@@ -35,6 +36,7 @@ import useInputsStates from 'hooks/useInputsStates';
 import useInputMutations from 'hooks/useInputMutations';
 import { INPUT_SETUP_MODE_FEATURE_FLAG, InputSetupWizard } from 'components/inputs/InputSetupWizard';
 import { InputForm, InputStateControl, StaticFieldForm } from 'components/inputs';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   input: Input;
@@ -47,6 +49,7 @@ const GL2_FORWARDER_INPUT = 'gl2_forwarder_input';
 const GL2_SOURCE_INPUT = 'gl2_source_input';
 
 const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) => {
+  const { t } = useTranslation();
   const [showConfirmDeleteDialog, setShowConfirmDeleteDialog] = useState<boolean>(false);
   const [showStaticFieldForm, setShowStaticFieldForm] = useState<boolean>(false);
   const [showConfigurationForm, setShowConfigurationForm] = useState<boolean>(false);
@@ -124,7 +127,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
           to={Routes.search(`${queryField}:${input.id}`, recentMessagesTimeRange())}>
           <IconButton
             name="search"
-            title="Received messages"
+            title={t('Received messages')}
             bsStyle="default"
             size="xsmall"
             onClick={() => {
@@ -149,7 +152,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
       <MoreActions>
         <IfPermitted permissions={[`inputs:edit:${input.id}`, `input_types:create:${input.type}`]}>
           <MenuItem key={`edit-input-${input.id}`} onSelect={editInput} disabled={definition === undefined}>
-            Edit input
+            {t('Edit input')}
           </MenuItem>
           <HideOnCloud>
             <IfPermitted permissions={[`inputs:edit:${input.id}`, `input_types:create:${input.type}`]}>
@@ -166,7 +169,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
                       app_action_value: 'manage-extractors',
                     });
                   }}>
-                  Manage extractors
+                  {t('Manage extractors')}
                 </MenuItem>
               </LinkContainer>
             </IfPermitted>
@@ -179,7 +182,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
                   app_action_value: 'input-diagnosis',
                 });
               }}>
-              Input Diagnosis
+              {t('Input Diagnosis')}
             </MenuItem>
           </LinkContainer>
 
@@ -189,7 +192,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
                 key={`remove-setup-mode-${input.id}`}
                 onSelect={exitInputSetupMode}
                 disabled={definition === undefined}>
-                Exit Setup mode
+                {t('Exit Setup mode')}
               </MenuItem>
             ) : (
               !isInputRunning(inputStates, input.id) && (
@@ -197,7 +200,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
                   key={`setup-mode-${input.id}`}
                   onSelect={enterInputSetupMode}
                   disabled={definition === undefined}>
-                  Enter Setup mode
+                  {t('Enter Setup mode')}
                 </MenuItem>
               )
             ))}
@@ -212,7 +215,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
                   app_action_value: 'show-metrics',
                 });
               }}>
-              Show metrics
+              {t('Show metrics')}
             </MenuItem>
           </LinkContainer>
         )}
@@ -223,7 +226,7 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
             onSelect={() => {
               setShowStaticFieldForm(true);
             }}>
-            Add static field
+            {t('Add static field')}
           </MenuItem>
         </IfPermitted>
 
@@ -232,13 +235,13 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
         </IfPermitted>
         <IfPermitted permissions={['inputs:terminate', `input_types:create:${input.type}`]}>
           <DeleteMenuItem key={`delete-input-${input.id}`} onSelect={onDeleteInput}>
-            Delete input
+            {t('Delete input')}
           </DeleteMenuItem>
         </IfPermitted>
       </MoreActions>
       {showConfirmDeleteDialog && (
-        <ConfirmDialog title="Deleting Input" show onConfirm={handleConfirmDelete} onCancel={cancelDelete}>
-          Do you really want to delete input {input.title}?
+        <ConfirmDialog title={t('Deleting Input')} show onConfirm={handleConfirmDelete} onCancel={cancelDelete}>
+          {t('Do you really want to delete input {title}?', { title: input.title })}
         </ConfirmDialog>
       )}
       {inputSetupFeatureFlagIsEnabled && showWizard && (
@@ -253,12 +256,12 @@ const InputsActions = ({ input, inputTypes: _, inputTypeDescriptions }: Props) =
           nodeValue={input.node}
           configFields={definition.requested_configuration as unknown as any}
           description={definition?.description}
-          title={`Editing Input ${input.title}`}
+          title={translate('Editing Input {title}', { title: input.title })}
           titleValue={input.title}
           typeName={input.type}
           includeTitleField
           handleSubmit={hanleInputUpdate}
-          submitButtonText="Update input"
+          submitButtonText={t('Update input')}
           values={input.attributes}
         />
       )}

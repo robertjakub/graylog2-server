@@ -26,6 +26,7 @@ import UserNotification from 'util/UserNotification';
 import { StaticFieldForm } from 'components/inputs';
 import SectionGrid from 'components/common/Section/SectionGrid';
 import { KEY_PREFIX } from 'hooks/usePaginatedInputs';
+import useTranslation from 'i18n/useTranslation';
 
 const StyledWrapper = styled.div`
   margin-top: ${(props) => props.theme.spacings.md};
@@ -49,6 +50,7 @@ type InputStaticFieldsProps = {
 };
 
 const InputStaticFields = ({ input }: InputStaticFieldsProps) => {
+  const { t } = useTranslation();
   const [showConfirmDelete, setShowConfirmDelete] = useState(false);
   const [showStaticFieldForm, setShowStaticFieldForm] = useState(false);
   const [fieldToDelete, setFieldToDelete] = useState<string | null>(null);
@@ -57,7 +59,12 @@ const InputStaticFields = ({ input }: InputStaticFieldsProps) => {
   const handleDeleteStaticField = () => {
     StaticFields.remove(fieldToDelete, input.id).then(
       () => {
-        UserNotification.success(`Static field '${fieldToDelete}' removed from '${input.title}' successfully`);
+        UserNotification.success(
+          t('Static field ‘{field}’ removed from ‘{input}’ successfully', {
+            field: fieldToDelete,
+            input: input.title,
+          }),
+        );
         setFieldToDelete(null);
         setShowConfirmDelete(false);
         queryClient.invalidateQueries({ queryKey: KEY_PREFIX });
@@ -113,7 +120,7 @@ const InputStaticFields = ({ input }: InputStaticFieldsProps) => {
   return (
     <StyledWrapper>
       <SectionGrid>
-        <h4>Static fields</h4>
+        <h4>{t('Static fields')}</h4>
         <StyledSpan>
           <IfPermitted permissions={[`inputs:edit:${input.id}`, `input_types:create:${input.type}`]}>
             <Button
@@ -123,7 +130,7 @@ const InputStaticFields = ({ input }: InputStaticFieldsProps) => {
               onClick={() => {
                 setShowStaticFieldForm(true);
               }}>
-              Add static field
+              {t('Add static field')}
             </Button>
           </IfPermitted>
         </StyledSpan>
@@ -133,7 +140,7 @@ const InputStaticFields = ({ input }: InputStaticFieldsProps) => {
       </StyledTable>
       {showConfirmDelete && (
         <ConfirmDialog
-          title="Delete static field"
+          title={t('Delete static field')}
           show
           onConfirm={() => handleDeleteStaticField()}
           onCancel={() => setShowConfirmDelete(false)}>

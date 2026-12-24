@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import styled, { css } from 'styled-components';
 
 import type { InputSummary } from 'hooks/usePaginatedInputs';
@@ -58,7 +59,7 @@ const FailuresCell = ({ input }: Props) => {
   return (
     <StyledLink
       to={Routes.SYSTEM.INPUT_DIAGNOSIS(input.id)}
-      title={`Show input diagnosis for ${input.title}`}
+      title={translate('Show input diagnosis for {title}', { title: input.title })}
       $hasFailures={totalFailures > 0}>
       {formatCount(totalFailures)}
     </StyledLink>

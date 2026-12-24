@@ -19,6 +19,7 @@ import * as React from 'react';
 import { Button, Row } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import useInputSetupWizard from 'components/inputs/InputSetupWizard/hooks/useInputSetupWizard';
+import useTranslation from 'i18n/useTranslation';
 
 import { StepWrapper, DescriptionCol, ButtonCol } from './components/StepWrapper';
 
@@ -27,6 +28,7 @@ type Props = {
 };
 
 const InputDiagnosisStep = ({ onClose }: Props) => {
+  const { t } = useTranslation();
   const {
     wizardData: { input },
   } = useInputSetupWizard();
@@ -35,7 +37,7 @@ const InputDiagnosisStep = ({ onClose }: Props) => {
     <StepWrapper>
       <Row>
         <DescriptionCol md={12}>
-          <p>Test inputs and parsing without writing any data to the search cluster.</p>
+          <p>{t('Test inputs and parsing without writing any data to the search cluster.')}</p>
         </DescriptionCol>
       </Row>
       {input?.id && (
@@ -43,12 +45,12 @@ const InputDiagnosisStep = ({ onClose }: Props) => {
           bsSize="xs"
           bsStyle="primary"
           onClick={() => window.open(Routes.SYSTEM.INPUT_DIAGNOSIS(input?.id), '_blank')}>
-          Go to Input Diagnosis
+          {t('Go to Input Diagnosis')}
         </Button>
       )}
       <Row>
         <ButtonCol md={12}>
-          <Button onClick={onClose}>Finish</Button>
+          <Button onClick={onClose}>{t('Finish')}</Button>
         </ButtonCol>
       </Row>
     </StepWrapper>

@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React from 'react';
+import { translate } from 'i18n/translate';
 
 import { OverlayTrigger, LinkToNode, Spinner } from 'components/common';
 import { Badge } from 'components/bootstrap';
@@ -60,10 +61,14 @@ const getBadgeColorForState = (
   }
 };
 
+// State names arrive from the backend lowercase ('running'); the catalog keys
+// them title-cased ('Running'), so translate the title-cased form.
+const getStateLabel = (state: string) => translate(StringUtils.toTitleCase(state));
+
 const getTextForState = (sortedStates, input: InputSummary) =>
-  StringUtils.toTitleCase(
-    input.global ? sortedStates.map((state) => `${state.count} ${state.state}`).join(', ') : sortedStates[0].state,
-  );
+  input.global
+    ? sortedStates.map((state) => `${state.count} ${getStateLabel(state.state)}`).join(', ')
+    : getStateLabel(sortedStates[0].state);
 
 const InputStateBadge = ({ input, inputStates = undefined, nodes, isNodesError = false }: Props) => {
   const isLoading = !inputStates || (input.global && !nodes && !isNodesError);
@@ -102,7 +107,7 @@ const InputStateBadge = ({ input, inputStates = undefined, nodes, isNodesError =
     const popOverText = sorted.map((state) =>
       sortedInputStates[state.state].map((node) => (
         <small key={`${input.id}-state-${state.state}-node-${node}`}>
-          <LinkToNode nodeId={node} />: {StringUtils.toTitleCase(state.state)}
+          <LinkToNode nodeId={node} />: {getStateLabel(state.state)}
           <br />
         </small>
       )),

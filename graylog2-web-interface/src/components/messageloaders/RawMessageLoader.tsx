@@ -34,6 +34,8 @@ import useInputsList, { inputsAsMap } from 'hooks/useInputs';
 import useHistory from 'routing/useHistory';
 import MessageFormatter from 'logic/message/MessageFormatter';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { Input as InputType } from './Types';
 import useCodecTypes from './useCodecTypes';
@@ -48,6 +50,7 @@ type InputSelectProps = {
 };
 
 const ServerInputSelect = ({ inputs, selectedInputId, onInputSelect }: Subtract<InputSelectProps, { show }>) => {
+  const { t } = useTranslation();
   const _formatInputSelectOptions = () => {
     if (!inputs) {
       return [{ value: 'none', label: 'Loading inputs...', disabled: true }];
@@ -76,15 +79,15 @@ const ServerInputSelect = ({ inputs, selectedInputId, onInputSelect }: Subtract<
       name="inputSelect"
       label={
         <>
-          Message input <small>(optional)</small>
+          Message input <small>{t('(optional)')}</small>
         </>
       }
-      help="Select the message input ID that should be assigned to the parsed message.">
+      help={t('Select the message input ID that should be assigned to the parsed message.')}>
       <Select
         inputId="inputSelect"
         name="inputSelect"
-        aria-label="Message input"
-        placeholder="Select input"
+        aria-label={t('Message input')}
+        placeholder={t('Select input')}
         options={_formatInputSelectOptions()}
         onChange={onInputSelect}
         value={selectedInputId}
@@ -94,16 +97,17 @@ const ServerInputSelect = ({ inputs, selectedInputId, onInputSelect }: Subtract<
 };
 
 const ForwarderInputSelect = ({ onInputSelect }: Pick<InputSelectProps, 'onInputSelect'>) => {
+  const { t } = useTranslation();
   const { ForwarderInputDropdown } = useForwarderMessageLoaders();
 
   return (
     <>
       <ForwarderInputDropdown
         onLoadMessage={onInputSelect}
-        label="Forwarder Input selection (optional)"
+        label={t('Forwarder Input selection (optional)')}
         autoLoadMessage
       />
-      <p className="description">Select an Input profile from the list below then select an then select an Input.</p>
+      <p className="description">{t('Select an Input profile from the list below then select an Input.')}</p>
     </>
   );
 };
@@ -114,6 +118,7 @@ const INPUT_TYPE_OPTIONS = [
 ];
 
 const InputSelect = ({ inputs, selectedInputId, onInputSelect, show }: InputSelectProps) => {
+  const { t } = useTranslation();
   const { ForwarderInputDropdown } = useForwarderMessageLoaders();
   const [selectedInputType, setSelectedInputType] = useState<'server' | 'forwarder' | undefined>();
 
@@ -127,18 +132,18 @@ const InputSelect = ({ inputs, selectedInputId, onInputSelect, show }: InputSele
 
   return ForwarderInputDropdown ? (
     <fieldset>
-      <legend>Input selection (optional)</legend>
+      <legend>{t('Input selection (optional)')}</legend>
       <Input
         id="inputTypeSelect"
-        label="Select an Input type (optional)"
-        help="Select the Input type you want to load the message from.">
+        label={t('Select an Input type (optional)')}
+        help={t('Select the Input type you want to load the message from.')}>
         <Select
           inputId="inputTypeSelect"
-          aria-label="Select an Input type (optional)"
+          aria-label={t('Select an Input type (optional)')}
           options={INPUT_TYPE_OPTIONS}
           value={selectedInputType}
           onChange={(newType: 'server' | 'forwarder') => setSelectedInputType(newType)}
-          placeholder="Select an Input type"
+          placeholder={t('Select an Input type')}
           clearable={false}
         />
       </Input>
@@ -187,15 +192,19 @@ const parseRawMessage = (
     (error): undefined => {
       if (error.additional && error.additional.status === 400) {
         UserNotification.error(
-          'Please ensure the selected codec and its configuration are right. ' +
-            'Check your server logs for more information.',
-          'Could not load raw message',
+          translate(
+            'Please ensure the selected codec and its configuration are right. Check your server logs for more information.',
+          ),
+          translate('Could not load raw message'),
         );
 
         return undefined;
       }
 
-      UserNotification.error(`Loading raw message failed with status: ${error}`, 'Could not load raw message');
+      UserNotification.error(
+        translate('Loading raw message failed with status: {error}', { error }),
+        translate('Could not load raw message'),
+      );
 
       return undefined;
     },
@@ -203,6 +212,7 @@ const parseRawMessage = (
 };
 
 const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = undefined }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const { data: codecTypes } = useCodecTypes();
   const [loading, setLoading] = useState<boolean>(false);
@@ -351,7 +361,7 @@ const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = u
               id="message"
               name="message"
               type="textarea"
-              label="Raw message"
+              label={t('Raw message')}
               value={message}
               onChange={_onMessageChange}
               rows={3}
@@ -363,7 +373,7 @@ const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = u
               type="text"
               label={
                 <span>
-                  Source IP address <small>(optional)</small>
+                  {t('Source IP address')} <small>{t('(optional)')}</small>
                 </span>
               }
               help={`Remote IP address to use as message source. ${productName} will use ${DEFAULT_REMOTE_ADDRESS} by default.`}
@@ -378,17 +388,17 @@ const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = u
             show={inputIdSelector}
           />
           <fieldset>
-            <legend>Codec configuration</legend>
+            <legend>{t('Codec configuration')}</legend>
             <Input
               id="codec"
               name="codec"
-              label="Message codec"
-              help="Select the codec that should be used to decode the message."
+              label={t('Message codec')}
+              help={t('Select the codec that should be used to decode the message.')}
               required>
               <Select
                 id="codec"
-                aria-label="Message codec"
-                placeholder="Select codec"
+                aria-label={t('Message codec')}
+                placeholder={t('Select codec')}
                 options={_formatSelectOptions()}
                 onChange={_onCodecSelect}
                 value={codec}
@@ -397,8 +407,8 @@ const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = u
             {codecConfigurationOptions}
           </fieldset>
           <FormSubmit
-            submitButtonText="Load message"
-            submitLoadingText="Loading message..."
+            submitButtonText={t('Load message')}
+            submitLoadingText={t('Loading message...')}
             isSubmitting={loading}
             isAsyncSubmit
             disabledSubmit={_isSubmitDisabled}

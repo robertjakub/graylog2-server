@@ -20,6 +20,7 @@ import { Input } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import Select from 'components/common/Select';
 import useClusterNodes from 'hooks/useClusterNodes';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   global?: boolean;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 const NodeOrGlobalSelect = ({ global = false, node = undefined, onChange }: Props) => {
+  const { t } = useTranslation();
   const { nodes, isError } = useClusterNodes();
   const [globalState, setGlobal] = useState(global);
   const [nodeState, setNode] = useState(node);
@@ -69,14 +71,14 @@ const NodeOrGlobalSelect = ({ global = false, node = undefined, onChange }: Prop
   }));
 
   const nodeSelect = !globalState ? (
-    <Input id="node-select" label="Node" help="On which node should this input start">
+    <Input id="node-select" label={t('Node')} help={t('On which node should this input start')}>
       <Select
         inputId="node-select"
-        aria-label="Node"
+        aria-label={t('Node')}
         options={options}
         value={node}
         onChange={_onChangeNode}
-        placeholder="Select Node"
+        placeholder={t('Select Node')}
         clearable={false}
         required
       />
@@ -88,8 +90,8 @@ const NodeOrGlobalSelect = ({ global = false, node = undefined, onChange }: Prop
       <Input
         id="global-checkbox"
         type="checkbox"
-        label="Global"
-        help="Should this input start on all nodes"
+        label={t('Global')}
+        help={t('Should this input start on all nodes')}
         checked={globalState}
         onChange={_onChangeGlobal}
       />

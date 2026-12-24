@@ -26,6 +26,7 @@ import UserNotification from 'util/UserNotification';
 import type { Message } from 'views/components/messagelist/Types';
 import useForwarderMessageLoaders from 'components/messageloaders/useForwarderMessageLoaders';
 import universalSearch from 'stores/search/UniversalSearch';
+import useTranslation from 'i18n/useTranslation';
 
 import type { Input as InputType } from './Types';
 
@@ -77,13 +78,15 @@ type ForwaderInputSelectProps = {
 };
 
 const ForwarderInputSelect = ({ selectedInputId, onChange, isLoading }: ForwaderInputSelectProps) => {
+  const { t } = useTranslation();
   const { ForwarderInputDropdown } = useForwarderMessageLoaders();
 
   return (
     <fieldset>
       <Description>
-        Select an Input profile from the list below then select an then select an Input and click on &quot;Load
-        message&quot; to load most recent message received by this input within the last hour.
+        {t(
+          'Select an Input profile from the list below, then select an Input and click on "Load message" to load the most recent message received by this input within the last hour.',
+        )}
       </Description>
       <Row>
         <Col md={8}>
@@ -106,6 +109,7 @@ type Props = {
 };
 
 const RecentMessageLoader = ({ inputs = undefined, onMessageLoaded, selectedInputId = undefined }: Props) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
   const { ForwarderInputDropdown } = useForwarderMessageLoaders();
 
@@ -166,7 +170,7 @@ const RecentMessageLoader = ({ inputs = undefined, onMessageLoaded, selectedInpu
       {ForwarderInputDropdown ? (
         <>
           <fieldset>
-            <Description>Select the Input type you want to load the message from.</Description>
+            <Description>{t('Select the Input type you want to load the message from.')}</Description>
             <Input id="inputTypeSelect">
               <InputTypeSelectContainer>
                 <Select
@@ -176,7 +180,7 @@ const RecentMessageLoader = ({ inputs = undefined, onMessageLoaded, selectedInpu
                   value={selectedInputType}
                   disabled={!!selectedInputId}
                   onChange={(newType: 'forwarder' | 'server') => setChosenInputType(newType)}
-                  placeholder="Select an Input type"
+                  placeholder={t('Select an Input type')}
                   clearable={false}
                 />
               </InputTypeSelectContainer>

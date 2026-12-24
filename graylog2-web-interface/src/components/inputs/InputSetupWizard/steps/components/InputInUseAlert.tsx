@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { Link } from 'components/common';
 import { Alert, Row, Col } from 'components/bootstrap';
 import useInputReferences from 'components/inputs/InputSetupWizard/hooks/useInputReferences';
+import useTranslation from 'i18n/useTranslation';
 
 import { StyledList } from './StepWrapper';
 
@@ -39,6 +40,7 @@ const StyledAlert = styled(Alert)`
 `;
 
 const InputInUseAlert = ({ inputId }: Props = { inputId: undefined }) => {
+  const { t } = useTranslation();
   const { data: inputReferencesData, isLoading: isLoadingInputReferences } = useInputReferences(inputId);
 
   if (isLoadingInputReferences) return null;
@@ -48,10 +50,10 @@ const InputInUseAlert = ({ inputId }: Props = { inputId: undefined }) => {
   return (
     <Row>
       <Col md={12}>
-        <StyledAlert bsStyle="danger" title="Input already in use - Message Duplication Risk!">
+        <StyledAlert bsStyle="danger" title={t('Input already in use - Message Duplication Risk!')}>
           {inputReferencesData.stream_refs.length > 0 && (
             <StreamListWrapper>
-              This Input is already referenced within the Stream Rules of the following Streams:
+              {t('This Input is already referenced within the Stream Rules of the following Streams:')}
               <StyledList>
                 {inputReferencesData.stream_refs.map((stream) => (
                   <li key={stream.id}>
@@ -65,7 +67,7 @@ const InputInUseAlert = ({ inputId }: Props = { inputId: undefined }) => {
           )}
           {inputReferencesData.pipeline_refs.length > 0 && (
             <>
-              This Input is already referenced within the Pipeline Rules of the following Pipelines:
+              {t('This Input is already referenced within the Pipeline Rules of the following Pipelines:')}
               <StyledList>
                 {inputReferencesData.pipeline_refs.map((pipeline) => (
                   <li key={pipeline.id}>

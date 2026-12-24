@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
 import { ExternalLink } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const StyledOl = styled.ol(
   ({ theme }) => css`
@@ -36,29 +37,48 @@ const StyledOl = styled.ol(
 
 const GCSSetupInfo = () => (
   <Alert bsStyle="info">
-    <p>To setup a Google Cloud Storage backend, the steps are as follows: </p>
+    <p>{translate('To setup a Google Cloud Storage backend, the steps are as follows:')} </p>
     <StyledOl>
       <li>
-        Create a Google Cloud Storage Bucket with a unique name - see Google&lsquo;s documentation on{' '}
-        <ExternalLink href="https://cloud.google.com/storage/docs/creating-buckets">Buckets</ExternalLink>. The default
-        Standard Storage Class is recommended.
+        {translate(
+          "Create a Google Cloud Storage Bucket with a unique name - see Google's documentation on {link}. The default Standard Storage Class is recommended.",
+          {
+            link: (
+              <ExternalLink href="https://cloud.google.com/storage/docs/creating-buckets">
+                {translate('Buckets')}
+              </ExternalLink>
+            ),
+          },
+        )}
       </li>
       <li>
-        Create a Google Cloud Service Account, with permissions to read/write/delete from that Bucket - see
-        Google&lsquo;s documentation on{' '}
-        <ExternalLink href="https://cloud.google.com/iam/docs/service-account-overview">Service Accounts</ExternalLink>.
+        {translate(
+          "Create a Google Cloud Service Account, with permissions to read/write/delete from that Bucket - see Google's documentation on {link}.",
+          {
+            link: (
+              <ExternalLink href="https://cloud.google.com/iam/docs/service-account-overview">
+                {translate('Service Accounts')}
+              </ExternalLink>
+            ),
+          },
+        )}
       </li>
       <li>
-        Set up Application Default credentials on all Graylog nodes. The method differs depending on how your cluster is
-        hosted - see Google&lsquo;s documentation on{' '}
-        <ExternalLink href="https://cloud.google.com/docs/authentication/provide-credentials-adc#how-to">
-          Setting up Application Default credentials
-        </ExternalLink>
-        .
+        {translate(
+          'Set up Application Default credentials on all Graylog nodes. The method differs depending on how your cluster is hosted - see Google documentation on {link}.',
+          {
+            link: (
+              <ExternalLink href="https://cloud.google.com/docs/authentication/provide-credentials-adc#how-to">
+                {translate('Setting up Application Default credentials')}
+              </ExternalLink>
+            ),
+          },
+        )}
       </li>
       <li>
-        On this page, you are now ready to set up a Google Cloud Storage Backend. You will need to provide the unique
-        name of the Google Cloud storage created during the first step.
+        {translate(
+          'On this page, you are now ready to set up a Google Cloud Storage Backend. You will need to provide the unique name of the Google Cloud storage created during the first step.',
+        )}
       </li>
     </StyledOl>
   </Alert>

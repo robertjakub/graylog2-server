@@ -35,6 +35,7 @@ import StatusColorIndicator from 'components/common/StatusColorIndicator';
 import DiagnosisMessageErrors from 'components/inputs/InputDiagnosis/DiagnosisMessageErrors';
 import { DIAGNOSIS_HELP } from 'components/inputs/InputDiagnosis/Constants';
 import HelpPopoverButton from 'components/common/HelpPopoverButton';
+import { translate } from 'i18n/translate';
 
 export const StyledListGroupItem = styled(ListGroupItem)(
   ({ theme }) => css`
@@ -158,19 +159,19 @@ const NodeListItem = ({
       <NodeListItemContent>
         {nodeId && (
           <NodeDetailsRow>
-            <StyledTitle>Node ID:</StyledTitle>
+            <StyledTitle>{translate('Node ID:')}</StyledTitle>
             <Link to={Routes.SYSTEM.CLUSTER.NODE_SHOW(nodeId)}>{nodeId}</Link>
           </NodeDetailsRow>
         )}
         {detailedMessage && (
           <NodeDetailsRow>
-            <StyledTitle>Message:</StyledTitle>
+            <StyledTitle>{translate('Message:')}</StyledTitle>
             <InputMessage>{detailedMessage}</InputMessage>
           </NodeDetailsRow>
         )}
         {lastFailedAt && (
           <NodeDetailsRow>
-            <StyledTitle>Last failed:</StyledTitle>
+            <StyledTitle>{translate('Last failed:')}</StyledTitle>
             <RelativeTime dateTime={lastFailedAt} />
           </NodeDetailsRow>
         )}
@@ -243,41 +244,45 @@ const InputDiagnosisOverviewTab = ({
   <StyledSectionGrid $columns="1fr 1fr" $rows="1fr 1fr">
     <StyledSectionGrid $columns="1fr" $rows="1fr 1fr">
       <Section
-        title="Information"
+        title={translate('Information')}
         preHeaderSection={<StatusColorIndicator radius="50%" />}
         headerLeftSection={
           <HelpPopoverButton
-            helpText={`This Input Is Listening On:
-                        ${DIAGNOSIS_HELP.INPUT_LISTENING_ON(productName)}
-
-                        This Input is Listening For:
-                        ${DIAGNOSIS_HELP.INPUT_LISTENING_FOR}
-                        `}
+            helpText={translate(
+              'This Input Is Listening On:\n{listeningOn}\n\nThis Input is Listening For:\n{listeningFor}',
+              {
+                listeningOn: DIAGNOSIS_HELP.INPUT_LISTENING_ON(productName),
+                listeningFor: DIAGNOSIS_HELP.INPUT_LISTENING_FOR(),
+              },
+            )}
           />
         }>
-        <StyledP>The address on which the Input is being run.</StyledP>
+        <StyledP>{translate('The address on which the Input is being run.')}</StyledP>
         <StyledListGroup>
           <StyledListGroupItem>
-            <StyledTitle>Input Title:</StyledTitle>
+            <StyledTitle>{translate('Input Title:')}</StyledTitle>
             {input.title}
           </StyledListGroupItem>
           <StyledListGroupItem>
-            <StyledTitle>Input Type:</StyledTitle>
+            <StyledTitle>{translate('Input Type:')}</StyledTitle>
             {input.name}
           </StyledListGroupItem>
           <StyledListGroupItem>
-            <StyledTitle>This Input is running on:</StyledTitle>
+            <StyledTitle>{translate('This Input is running on:')}</StyledTitle>
             {input.global ? `all ${productName} nodes` : <LinkToNode nodeId={input.node} />}
           </StyledListGroupItem>
           {input.attributes?.bind_address && input.attributes?.port && (
             <>
               <StyledListGroupItem>
-                <StyledTitle>This Input is listening on:</StyledTitle>Bind address {input.attributes?.bind_address},
-                Port {input.attributes?.port}.
+                <StyledTitle>{translate('This Input is listening on:')}</StyledTitle>
+                {translate('Bind address {address}, Port {port}.', {
+                  address: input.attributes?.bind_address ?? '',
+                  port: input.attributes?.port ?? '',
+                })}
               </StyledListGroupItem>
               {listeningProtocol && (
                 <StyledListGroupItem>
-                  <StyledTitle>This Input is listening for:</StyledTitle>
+                  <StyledTitle>{translate('This Input is listening for:')}</StyledTitle>
                   {listeningProtocol}
                 </StyledListGroupItem>
               )}
@@ -286,7 +291,7 @@ const InputDiagnosisOverviewTab = ({
         </StyledListGroup>
       </Section>
       <Section
-        title="State"
+        title={translate('State')}
         preHeaderSection={
           <StatusColorIndicator
             radius="50%"
@@ -294,15 +299,17 @@ const InputDiagnosisOverviewTab = ({
             bsStyle={isInputStateDown ? 'danger' : 'success'}
           />
         }
-        headerLeftSection={<HelpPopoverButton helpText={DIAGNOSIS_HELP.INPUT_STATE} />}>
+        headerLeftSection={<HelpPopoverButton helpText={DIAGNOSIS_HELP.INPUT_STATE()} />}>
         <StyledP>
-          Number of {productName} nodes the Input is configured to run, and on how many it is running. If any are not
-          running, click to see any associated error messages.
+          {translate(
+            'Number of {product} nodes the Input is configured to run, and on how many it is running. If any are not running, click to see any associated error messages.',
+            { product: productName },
+          )}
         </StyledP>
         <StyledListGroup>
           {inputMetrics.failedStarts15mCount !== undefined && (
             <StyledListGroupItem>
-              <StyledTitle>Failed starts (last 15min):</StyledTitle>
+              <StyledTitle>{translate('Failed starts (last 15min):')}</StyledTitle>
               {inputMetrics.failedStarts15mCount}
             </StyledListGroupItem>
           )}
@@ -310,73 +317,84 @@ const InputDiagnosisOverviewTab = ({
             <StateListItem key={state} state={state} nodeStates={nodeStates} total={inputNodeStates.total} />
           ))}
           {Object.keys(inputNodeStates.states).length === 0 && (
-            <StyledListGroupItem>Input is not running.</StyledListGroupItem>
+            <StyledListGroupItem>{translate('Input is not running.')}</StyledListGroupItem>
           )}
         </StyledListGroup>
       </Section>
     </StyledSectionGrid>
-    <Section title="Troubleshooting">
+    <Section title={translate('Troubleshooting')}>
       <TroubleshootingContainer>
         <Alert>
           <p>
-            <strong>If Input is in a failed state.</strong>
+            <strong>{translate('If Input is in a failed state.')}</strong>
           </p>
           <StyledList>
             <li>
-              When an Input fails on one or more {productName} nodes, the Message field of the State panel will show a
-              short error message; a full length error message may be found in the {productName} server.log file.
+              {translate(
+                'When an Input fails on one or more {product} nodes, the Message field of the State panel will show a short error message; a full length error message may be found in the {product} server.log file.',
+                { product: productName },
+              )}
             </li>
             <li>
-              An input configured to use a specified port will fail if that port is privileged (and {productName} is not
-              running as root), or already in use by another Input or application.
+              {translate(
+                'An input configured to use a specified port will fail if that port is privileged (and {product} is not running as root), or already in use by another Input or application.',
+                { product: productName },
+              )}
             </li>
-            <li>An input will fail if it is unable to route to the specified IP.</li>
+            <li>{translate('An input will fail if it is unable to route to the specified IP.')}</li>
             <li>
-              An input that requires an internet connection in order to connect to an API will fail if it has no
-              internet connection or else is unable to route to that API.
+              {translate(
+                'An input that requires an internet connection in order to connect to an API will fail if it has no internet connection or else is unable to route to that API.',
+              )}
             </li>
-            <li>A TCP input will fail if it has an invalid or expired certificate.</li>
+            <li>{translate('A TCP input will fail if it has an invalid or expired certificate.')}</li>
             <li>
-              Inputs that connect to an external API (for example, the Microsoft Azure Input) require configuration
-              changes at the source to enable {productName} to collect logs. The steps required will be detailed on the
-              appropriate documentation sub-page for that Input. An input that connects to an external API will fail if
-              incorrectly configured at either the {productName} side, or (as applicable) the side hosting the API.
+              {translate(
+                'Inputs that connect to an external API (for example, the Microsoft Azure Input) require configuration changes at the source to enable {product} to collect logs. The steps required will be detailed on the appropriate documentation sub-page for that Input. An input that connects to an external API will fail if incorrectly configured at either the {product} side, or (as applicable) the side hosting the API.',
+                { product: productName },
+              )}
             </li>
           </StyledList>
           <br />
           <p>
-            <strong>If Input is running on all nodes, but messages are not reaching the Input.</strong>
+            <strong>{translate('If Input is running on all nodes, but messages are not reaching the Input.')}</strong>
           </p>
           <StyledList>
             <li>
-              Check the Network I/O field of the Received Traffic panel. If no traffic is showing here, that suggests a
-              connectivity problem.
+              {translate(
+                'Check the Network I/O field of the Received Traffic panel. If no traffic is showing here, that suggests a connectivity problem.',
+              )}
               <StyledList>
                 <li>
-                  If no traffic is showing, first troubleshoot network connectivity between the {productName} server(s)
-                  and the log source. This may be achieved by running ping, telnet or tracert commands.
+                  {translate(
+                    'If no traffic is showing, first troubleshoot network connectivity between the {product} server(s) and the log source. This may be achieved by running ping, telnet or tracert commands.',
+                    { product: productName },
+                  )}
                 </li>
                 <li>
-                  For Inputs that connect to an external API, check the {productName} server.log file - authentication
-                  failures (invalid logins or permissions to perform the action on the API) will be printed in full
-                  here.
+                  {translate(
+                    'For Inputs that connect to an external API, check the {product} server.log file - authentication failures (invalid logins or permissions to perform the action on the API) will be printed in full here.',
+                    { product: productName },
+                  )}
                 </li>
               </StyledList>
             </li>
 
             <li>
-              If traffic is showing on the Network I/O field of the Received Traffic panel, but no messages have been
-              received, this suggests the messages are not being sent in a format appropriate to the Input.
+              {translate(
+                'If traffic is showing on the Network I/O field of the Received Traffic panel, but no messages have been received, this suggests the messages are not being sent in a format appropriate to the Input.',
+              )}
               <StyledList>
-                <li>TCP input cannot read UDP traffic, and vice versa.</li>
+                <li>{translate('TCP input cannot read UDP traffic, and vice versa.')}</li>
                 <li>
-                  A message with no content will be discarded. This can be monitored via the Empty Messages Discarded
-                  field.
+                  {translate(
+                    'A message with no content will be discarded. This can be monitored via the Empty Messages Discarded field.',
+                  )}
                 </li>
                 <li>
-                  Listener Inputs expect messages in a limited range of formats and may be unable to read messages in
-                  foreign formats. For troubleshooting purposes, the Raw Text Input has the most permissive
-                  requirements.
+                  {translate(
+                    'Listener Inputs expect messages in a limited range of formats and may be unable to read messages in foreign formats. For troubleshooting purposes, the Raw Text Input has the most permissive requirements.',
+                  )}
                 </li>
               </StyledList>
             </li>
@@ -384,16 +402,16 @@ const InputDiagnosisOverviewTab = ({
           <br />
           <p>
             <strong>
-              If Input is running on all nodes, messages are reaching the Input, but some (or all) are showing as
-              Message Errors.
+              {translate(
+                'If Input is running on all nodes, messages are reaching the Input, but some (or all) are showing as Message Errors.',
+              )}
             </strong>
           </p>
           <StyledList>
             <li>
-              On Licensed Enterprise clusters, Failure Processing can be enabled to allow storage of messages that error
-              at each stage - input, processing, and writing to the search cluster, along with details of the failure -
-              see the failure_cause and failure_details fields. Navigate to the Message Error panel and click on the
-              message count to examine individual failed messages.
+              {translate(
+                'On Licensed Enterprise clusters, Failure Processing can be enabled to allow storage of messages that error at each stage - input, processing, and writing to the search cluster, along with details of the failure - see the failure_cause and failure_details fields. Navigate to the Message Error panel and click on the message count to examine individual failed messages.',
+              )}
             </li>
           </StyledList>
         </Alert>
@@ -406,36 +424,37 @@ const InputDiagnosisOverviewTab = ({
         }
         headerLeftSection={
           <HelpPopoverButton
-            helpText={`Empty Messages discarded:
-                ${DIAGNOSIS_HELP.EMPTY_MESSAGES_DISCARDED}
-
-                Network I/O:
-                ${DIAGNOSIS_HELP.NETWORK_IO}`}
+            helpText={translate('Empty Messages discarded:\n{discarded}\n\nNetwork I/O:\n{networkIO}', {
+              discarded: DIAGNOSIS_HELP.EMPTY_MESSAGES_DISCARDED(),
+              networkIO: DIAGNOSIS_HELP.NETWORK_IO(),
+            })}
           />
         }
-        title="Received Traffic">
+        title={translate('Received Traffic')}>
         <StyledP>
-          Messages and network traffic that has reached the input. Note: metrics show the last 15 minutes only.
+          {translate(
+            'Messages and network traffic that has reached the input. Note: metrics show the last 15 minutes only.',
+          )}
         </StyledP>
         {inputMetrics && (
           <StyledListGroup>
             <StyledListGroupItem>
-              <StyledTitle>Total Messages received by Input:</StyledTitle>
+              <StyledTitle>{translate('Total Messages received by Input:')}</StyledTitle>
               {inputMetrics.incomingMessagesTotal} events
             </StyledListGroupItem>
             <StyledListGroupItem>
-              <StyledTitle>Empty Messages discarded:</StyledTitle>
+              <StyledTitle>{translate('Empty Messages discarded:')}</StyledTitle>
               {inputMetrics.emptyMessages}
             </StyledListGroupItem>
             {Number.isInteger(inputMetrics.open_connections) && Number.isInteger(inputMetrics.total_connections) && (
               <StyledListGroupItem>
-                <StyledTitle>Active Connections:</StyledTitle>
+                <StyledTitle>{translate('Active Connections:')}</StyledTitle>
                 {inputMetrics.open_connections}&nbsp; ({inputMetrics.total_connections} total)
               </StyledListGroupItem>
             )}
             {Number.isInteger(inputMetrics.read_bytes_1sec) && Number.isInteger(inputMetrics.read_bytes_total) && (
               <StyledListGroupItem>
-                <StyledTitle>Network I/O:</StyledTitle>
+                <StyledTitle>{translate('Network I/O:')}</StyledTitle>
                 <NetworkStats
                   readBytes1Sec={inputMetrics.read_bytes_1sec}
                   readBytesTotal={inputMetrics.read_bytes_total}
@@ -451,12 +470,13 @@ const InputDiagnosisOverviewTab = ({
     </StyledSectionGrid>
     <Section
       preHeaderSection={<StatusColorIndicator radius="50%" bsStyle={hasReceivedMessage ? 'success' : 'gray'} />}
-      title="Received Message count by Stream"
-      headerLeftSection={<HelpPopoverButton helpText={DIAGNOSIS_HELP.RECEIVED_MESSAGE_COUNT_BY_STREAM} />}
+      title={translate('Received Message count by Stream')}
+      headerLeftSection={<HelpPopoverButton helpText={DIAGNOSIS_HELP.RECEIVED_MESSAGE_COUNT_BY_STREAM()} />}
       actions={<ShowReceivedMessagesButton input={input} />}>
       <StyledP>
-        Messages successfully ingested from this Input in the last 15 minutes. Click on the Stream to inspect the
-        messages.
+        {translate(
+          'Messages successfully ingested from this Input in the last 15 minutes. Click on the Stream to inspect the messages.',
+        )}
       </StyledP>
       {inputMetrics.stream_message_count?.length ? (
         <StyledListGroup>
@@ -474,7 +494,7 @@ const InputDiagnosisOverviewTab = ({
         </StyledListGroup>
       ) : (
         <StyledP>
-          <em>No messages from this Input were routed into Streams in the last 15 minutes.</em>
+          <em>{translate('No messages from this Input were routed into Streams in the last 15 minutes.')}</em>
         </StyledP>
       )}
     </Section>

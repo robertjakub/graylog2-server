@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 
 import type { ColumnRenderers } from 'components/common/EntityDataTable';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
@@ -48,7 +49,9 @@ const customColumnRenderers = ({
   attributes: {
     title: {
       renderCell: (_title: string, input: InputSummary) => (
-        <Link to={Routes.SYSTEM.INPUT_DIAGNOSIS(input.id)} title={`show input diagnosis for ${input.title}`}>
+        <Link
+          to={Routes.SYSTEM.INPUT_DIAGNOSIS(input.id)}
+          title={translate('Show input diagnosis for {title}', { title: input.title })}>
           {input.title}
         </Link>
       ),

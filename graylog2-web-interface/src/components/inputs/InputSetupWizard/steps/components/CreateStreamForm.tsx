@@ -25,6 +25,7 @@ import IndexSetSelect from 'components/streams/IndexSetSelect';
 import useIndexSetsList from 'components/indices/hooks/useIndexSetsList';
 import SelectedIndexSetAlert from 'components/inputs/InputSetupWizard/steps/components/SelectedIndexSetAlert';
 import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
+import useTranslation from 'i18n/useTranslation';
 
 import { ButtonCol, RecommendedTooltip } from './StepWrapper';
 
@@ -65,6 +66,7 @@ const CreateStreamForm = ({
   prevCreatedStream = undefined,
   prevShouldCreateNewPipeline = true,
 }: Props) => {
+  const { t } = useTranslation();
   const [indexSetsRefetchInterval, setIndexSetsRefetchInterval] = useState<false | number>(false);
   const { data: indexSetsData, isSuccess: isIndexSetsSuccess } = useIndexSetsList(
     false,
@@ -76,11 +78,11 @@ const CreateStreamForm = ({
     let errors = {};
 
     if (!values.title) {
-      errors = { ...errors, title: 'Title is required' };
+      errors = { ...errors, title: t('Title is required') };
     }
 
     if (!values.index_set_id) {
-      errors = { ...errors, index_set_id: 'Index set is required' };
+      errors = { ...errors, index_set_id: t('Index set is required') };
     }
 
     return errors;
@@ -109,7 +111,7 @@ const CreateStreamForm = ({
     <Formik<FormValues> initialValues={initialFormValues} onSubmit={submitForm} validate={validate}>
       {({ isValid, isValidating, dirty, values }) => (
         <Form>
-          <FormikInput label="Title" name="title" id="title" help="A descriptive name of the new stream" />
+          <FormikInput label={t('Title')} name="title" id="title" help={t('A descriptive name of the new stream')} />
           <FormikInput
             label={
               <>
@@ -118,38 +120,39 @@ const CreateStreamForm = ({
             }
             name="description"
             id="description"
-            help="What kind of messages are routed into this stream?"
+            help={t('What kind of messages are routed into this stream?')}
           />
           <FormikInput
-            label={<>Remove matches from &lsquo;Default Stream&rsquo;</>}
-            help={<span>Don&apos;t assign messages that match this stream to the &lsquo;Default Stream&rsquo;.</span>}
+            label={t('Remove matches from ‘Default Stream’')}
+            help={<span>{t("Don't assign messages that match this stream to the ‘Default Stream’.")}</span>}
             name="remove_matches_from_default_stream"
             id="remove_matches_from_default_stream"
             type="checkbox"
           />
 
           <FormikInput
-            label={<>Create a new pipeline for this stream</>}
+            label={<>{t('Create a new pipeline for this stream')}</>}
             name="create_new_pipeline"
             id="create_new_pipeline"
             type="checkbox"
           />
-          <SubHeadline>Select Index Set</SubHeadline>
+          <SubHeadline>{t('Select Index Set')}</SubHeadline>
           <SelectedIndexSetAlert indexSets={indexSets} selectedIndexSetId={values.index_set_id} />
           <IndexSetInfoText>
-            Messages that match this stream will be written to the configured Index Set. Index Sets are used to
-            rationally partition data to allow faster searches.
+            {t(
+              'Messages that match this stream will be written to the configured Index Set. Index Sets are used to rationally partition data to allow faster searches.',
+            )}
             <br />
-            We recommend creating a new Index Set for each Input type.
+            {t('We recommend creating a new Index Set for each Input type.')}
           </IndexSetInfoText>
-          <RecommendedTooltip opened withArrow position="right" label="Recommended!">
-            <NewIndexSetButton onClick={handleNewIndexSetClick}>Create a new Index Set</NewIndexSetButton>
+          <RecommendedTooltip opened withArrow position="right" label={t('Recommended!')}>
+            <NewIndexSetButton onClick={handleNewIndexSetClick}>{t('Create a new Index Set')}</NewIndexSetButton>
           </RecommendedTooltip>
-          <IndexSetSelect label="Select Index Set" indexSets={indexSets} />
+          <IndexSetSelect label={t('Select Index Set')} indexSets={indexSets} />
 
           <Row>
             <ButtonCol md={12}>
-              <Button onClick={handleBackClick}>Back</Button>
+              <Button onClick={handleBackClick}>{t('Back')}</Button>
               <Button
                 bsStyle="primary"
                 type="submit"

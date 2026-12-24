@@ -24,6 +24,7 @@ import { fetchStreams } from 'api/streams';
 import useInputsList, { inputsAsMap } from 'hooks/useInputs';
 import type { Message } from 'views/components/messagelist/Types';
 import type { Stream } from 'logic/streams/types';
+import { translate } from 'i18n/translate';
 
 import RawMessageLoader from './RawMessageLoader';
 import RecentMessageLoader from './RecentMessageLoader';
@@ -166,7 +167,7 @@ class LoaderTabs extends React.Component<
         content: (
           <>
             <div style={{ marginTop: 5, marginBottom: 15 }}>
-              Please provide the id and index of the message that you want to load in this form:
+              {translate('Please provide the id and index of the message that you want to load in this form:')}
             </div>
             <MessageLoader
               messageId={messageId}
@@ -187,7 +188,7 @@ class LoaderTabs extends React.Component<
         content: (
           <>
             <div style={{ marginTop: 5, marginBottom: 15 }}>
-              Load a message from text, as if it was sent by a log source.
+              {translate('Load a message from text, as if it was sent by a log source.')}
             </div>
             <RawMessageLoader onMessageLoaded={this.onMessageLoaded} />
           </>

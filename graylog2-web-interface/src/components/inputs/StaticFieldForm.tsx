@@ -24,6 +24,7 @@ import { BootstrapModalForm, Input } from 'components/bootstrap';
 import type { Input as InputType } from 'components/messageloaders/Types';
 import UserNotification from 'util/UserNotification';
 import { KEY_PREFIX } from 'hooks/usePaginatedInputs';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   input: InputType;
@@ -31,6 +32,7 @@ type Props = {
 };
 
 const StaticFieldForm = ({ input, setShowModal }: Props) => {
+  const { t } = useTranslation();
   const [fieldName, setFieldName] = useState<string>('');
   const [fieldValue, setFieldValue] = useState<string>('');
   const queryClient = useQueryClient();
@@ -38,7 +40,9 @@ const StaticFieldForm = ({ input, setShowModal }: Props) => {
   const addStaticField = () => {
     StaticFields.create(input.id, { key: fieldName, value: fieldValue }).then(
       () => {
-        UserNotification.success(`Static field '${fieldName}' added to '${input.title}' successfully`);
+        UserNotification.success(
+          t('Static field ‘{field}’ added to ‘{input}’ successfully', { field: fieldName, input: input.title }),
+        );
         setShowModal(false);
         queryClient.invalidateQueries({ queryKey: KEY_PREFIX });
       },
@@ -66,16 +70,16 @@ const StaticFieldForm = ({ input, setShowModal }: Props) => {
   return (
     <BootstrapModalForm
       show
-      title="Add static field"
-      submitButtonText="Add field"
+      title={t('Add static field')}
+      submitButtonText={t('Add field')}
       onCancel={() => {
         setShowModal(false);
       }}
       onSubmitForm={addStaticField}>
       <p>
-        Define a static field that is added to every message that comes in via this input. The field is not overwritten
-        If the message already has that key. Key must only contain alphanumeric characters or underscores and not be a
-        reserved field.
+        {t(
+          'Define a static field that is added to every message that comes in via this input. The field is not overwritten If the message already has that key. Key must only contain alphanumeric characters or underscores and not be a reserved field.',
+        )}
       </p>
       <Input
         type="text"
@@ -84,10 +88,10 @@ const StaticFieldForm = ({ input, setShowModal }: Props) => {
           handleFieldChange('name', event);
         }}
         id="field-name"
-        label="Field name"
+        label={t('Field name')}
         required
         pattern="[A-Za-z0-9_]*"
-        title="Should consist only of alphanumeric characters and underscores."
+        title={t('Should consist only of alphanumeric characters and underscores.')}
       />
       <Input
         value={fieldValue}
@@ -96,7 +100,7 @@ const StaticFieldForm = ({ input, setShowModal }: Props) => {
         }}
         type="text"
         id="field-value"
-        label="Field value"
+        label={t('Field value')}
         required
       />
     </BootstrapModalForm>

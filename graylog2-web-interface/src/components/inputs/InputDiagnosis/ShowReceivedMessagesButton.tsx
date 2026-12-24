@@ -24,6 +24,7 @@ import recentMessagesTimeRange from 'util/TimeRangeHelper';
 import usePermissions from 'hooks/usePermissions';
 import Routes from 'routing/Routes';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
+import { translate } from 'i18n/translate';
 
 type Props = {
   input: Input;
@@ -49,7 +50,7 @@ const ShowReceivedMessagesButton = ({ input }: Props) => {
               app_action_value: 'show-received-messages',
             });
           }}>
-          Show received messages
+          {translate('Show received messages')}
         </Button>
       </LinkContainer>
     );

@@ -21,6 +21,7 @@ import { SystemInputs } from '@graylog/server-api';
 import type FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
 import { onError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 export const INPUT_REFERENCES = 'streams_by_index_set_id';
 
@@ -53,7 +54,7 @@ const useInputReferences = (
     queryFn: () =>
       onError(fetchInputReferences(inputId), (errorThrown: FetchError) => {
         if (!(errorThrown.status === 404)) {
-          UserNotification.error(`Loading input references failed with: ${errorThrown}`);
+          UserNotification.error(translate('Loading input references failed with: {error}', { error: errorThrown }));
         }
       }),
 

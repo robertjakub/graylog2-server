@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { LinkToNode } from 'components/common';
@@ -27,7 +28,7 @@ type Props = {
 const NodeCell = ({ input }: Props) => {
   const productName = useProductName();
 
-  if (input.global && !input.node) return `All ${productName} Nodes`;
+  if (input.global && !input.node) return translate('All {productName} Nodes', { productName });
 
   return (
     <span>

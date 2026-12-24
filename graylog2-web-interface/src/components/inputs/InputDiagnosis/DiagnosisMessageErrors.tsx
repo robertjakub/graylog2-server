@@ -23,6 +23,8 @@ import { ListGroup, ListGroupItem } from 'components/bootstrap';
 import usePluginEntities from 'hooks/usePluginEntities';
 import useProductName from 'brand-customization/useProductName';
 import HelpPopoverButton from 'components/common/HelpPopoverButton';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { DIAGNOSIS_HELP } from './Constants';
 
@@ -83,6 +85,7 @@ const indicatorStyle = (hasError: boolean, isIncomplete: boolean) => {
 };
 
 const DiagnosisMessageErrors = ({ messageErrors, inputId, isIncomplete = false, isLoading = false }: Props) => {
+  const { t } = useTranslation();
   const productName = useProductName();
   const hasError = Object.keys(messageErrors).some((error) => messageErrors[error] > 0);
   const inputSetupWizards = usePluginEntities('inputSetupWizard');
@@ -97,24 +100,24 @@ const DiagnosisMessageErrors = ({ messageErrors, inputId, isIncomplete = false, 
       preHeaderSection={<StatusColorIndicator radius="50%" bsStyle={indicatorStyle(hasError, isIncomplete)} />}
       headerLeftSection={
         <HelpPopoverButton
-          helpText={`Message Error at Input:
-            ${DIAGNOSIS_HELP.MESSAGE_ERROR_AT_INPUT(productName)}
-
-            Message Failed to Process:
-            ${DIAGNOSIS_HELP.MESSAGE_FAILED_TO_PROCESS}
-
-            Message Errors:
-            ${DIAGNOSIS_HELP.MESSAGE_FAILED_TO_INDEX}
-            `}
+          helpText={translate(
+            'Message Error at Input:\n{errorAtInput}\n\nMessage Failed to Process:\n{failedToProcess}\n\nMessage Errors:\n{failedToIndex}',
+            {
+              errorAtInput: DIAGNOSIS_HELP.MESSAGE_ERROR_AT_INPUT(productName),
+              failedToProcess: DIAGNOSIS_HELP.MESSAGE_FAILED_TO_PROCESS(),
+              failedToIndex: DIAGNOSIS_HELP.MESSAGE_FAILED_TO_INDEX(),
+            },
+          )}
         />
       }
-      title="Message Errors">
+      title={t('Message Errors')}>
       <StyledP>
-        Messages can fail to process at the Input, at the processing pipeline, or when being indexed to the Search
-        Cluster.
+        {t(
+          'Messages can fail to process at the Input, at the processing pipeline, or when being indexed to the Search Cluster.',
+        )}
       </StyledP>
       {isIncomplete && (
-        <StyledP>Some server nodes did not report their error counts, so these counts may be too low.</StyledP>
+        <StyledP>{t('Some server nodes did not report their error counts, so these counts may be too low.')}</StyledP>
       )}
       {isLoading ? (
         <Spinner />
@@ -123,7 +126,7 @@ const DiagnosisMessageErrors = ({ messageErrors, inputId, isIncomplete = false, 
           <StyledListGroupItem>
             <StyledTitle>
               <LinkCompoment failureType="input" inputId={inputId}>
-                Message Error at Input:
+                {t('Message Error at Input:')}
               </LinkCompoment>
             </StyledTitle>
             {messageErrors.failures_inputs_codecs}
@@ -131,7 +134,7 @@ const DiagnosisMessageErrors = ({ messageErrors, inputId, isIncomplete = false, 
           <StyledListGroupItem>
             <StyledTitle>
               <LinkCompoment failureType="processing" inputId={inputId}>
-                Message failed to process:
+                {t('Message failed to process:')}
               </LinkCompoment>
             </StyledTitle>
             {messageErrors.failures_processing}
@@ -139,7 +142,7 @@ const DiagnosisMessageErrors = ({ messageErrors, inputId, isIncomplete = false, 
           <StyledListGroupItem>
             <StyledTitle>
               <LinkCompoment failureType="indexing" inputId={inputId}>
-                Message failed to index:
+                {t('Message failed to index:')}
               </LinkCompoment>
             </StyledTitle>
             {messageErrors.failures_indexing}

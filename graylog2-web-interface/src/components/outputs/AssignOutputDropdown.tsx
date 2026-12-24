@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   outputs: any[];
@@ -55,7 +56,7 @@ class AssignOutputDropdown extends React.Component<Props, { selectedOutput: stri
         <div className="form-inline">
           <select value={selectedOutput} name="outputId" className="form-control" onChange={this._handleUpdate}>
             <option value={this.PLACEHOLDER} disabled>
-              Select existing output
+              {translate('Select existing output')}
             </option>
             {outputs.length > 0 ? (
               outputs.map((output) => (
@@ -64,7 +65,7 @@ class AssignOutputDropdown extends React.Component<Props, { selectedOutput: stri
                 </option>
               ))
             ) : (
-              <option disabled>No outputs available</option>
+              <option disabled>{translate('No outputs available')}</option>
             )}
           </select>
           &nbsp;
@@ -74,7 +75,7 @@ class AssignOutputDropdown extends React.Component<Props, { selectedOutput: stri
             type="button"
             disabled={selectedOutput === this.PLACEHOLDER}
             onClick={this._handleClick}>
-            Assign existing Output
+            {translate('Assign existing Output')}
           </Button>
         </div>
       </div>

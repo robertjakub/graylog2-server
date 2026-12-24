@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { translate } from 'i18n/translate';
 import { useEffect, useState, useRef } from 'react';
 
 import { NodeOrGlobalSelect } from 'components/inputs';
@@ -133,7 +134,7 @@ const InputForm = ({
       submitAction={onSubmit}
       typeName={typeName}
       cancelAction={onCancel}>
-      {description && <Alert bsStyle="info">{description}</Alert>}
+      {description && <Alert bsStyle="info">{translate(description)}</Alert>}
       <HideOnCloud>
         {!AppConfig.globalInputsOnly() && <NodeOrGlobalSelect onChange={handleChange} global={global} node={node} />}
       </HideOnCloud>

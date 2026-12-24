@@ -21,6 +21,7 @@ import { Button } from 'components/bootstrap';
 import { ConfigurationForm, type ConfigurationField } from 'components/configurationforms';
 import type { RefType } from 'components/configurationforms/ConfigurationForm';
 import type { AvailableOutputSummary } from 'components/streams/useAvailableOutputTypes';
+import useTranslation from 'i18n/useTranslation';
 
 const formatOutputType = (type: AvailableOutputSummary, typeName: string) => (
   <option key={typeName} value={typeName}>
@@ -36,6 +37,7 @@ type CreateOutputDropdownProps = {
 const PLACEHOLDER = 'placeholder';
 
 const CreateOutputDropdown = ({ types, getTypeDefinition, onSubmit }: CreateOutputDropdownProps) => {
+  const { t } = useTranslation();
   const configurationForm = useRef<RefType<{}>>();
   const [typeDefinition, setTypeDefinition] = useState<{
     [key: string]: ConfigurationField;
@@ -72,13 +74,13 @@ const CreateOutputDropdown = ({ types, getTypeDefinition, onSubmit }: CreateOutp
           onChange={_onTypeChange}
           className="form-control">
           <option value={PLACEHOLDER} disabled>
-            Select Output Type
+            {t('Select Output Type')}
           </option>
           {outputTypes}
         </select>
         &nbsp;
         <Button bsStyle="primary" disabled={typeName === PLACEHOLDER} onClick={_openModal}>
-          Launch new output
+          {t('Launch new output')}
         </Button>
       </div>
 
@@ -86,10 +88,10 @@ const CreateOutputDropdown = ({ types, getTypeDefinition, onSubmit }: CreateOutp
         ref={configurationForm}
         key="configuration-form-output"
         configFields={typeDefinition}
-        title="Create new Output"
-        titleHelpText="Select a name of your new output that describes it."
+        title={t('Create new Output')}
+        titleHelpText={t('Select a name of your new output that describes it.')}
         typeName={typeName}
-        submitButtonText="Create output"
+        submitButtonText={t('Create output')}
         submitAction={onSubmit}
       />
     </div>

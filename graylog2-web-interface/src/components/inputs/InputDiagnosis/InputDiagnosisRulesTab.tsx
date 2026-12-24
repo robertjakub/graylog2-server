@@ -21,6 +21,7 @@ import { Col, Row } from 'components/bootstrap';
 import { Section, PaginatedEntityTable } from 'components/common';
 import SectionGrid from 'components/common/Section/SectionGrid';
 import type { Sort } from 'stores/PaginationTypes';
+import { translate } from 'i18n/translate';
 
 import { fetchInputPipelineRules, keyFn as pipelineRulesKeyFn } from './hooks/useInputPipelineRules';
 import { fetchInputStreamRules, keyFn as streamRulesKeyFn } from './hooks/useInputStreamRules';
@@ -57,10 +58,11 @@ const StyledSectionGrid = styled(SectionGrid)<{ $rows?: string }>(
 
 const InputDiagnosisRulesTab = ({ inputId }: Props) => (
   <StyledSectionGrid $rows="1fr 1fr">
-    <Section title="Input appears in Pipeline Rules">
+    <Section title={translate('Input appears in Pipeline Rules')}>
       <p>
-        Pipeline rules detailed below explicitly reference this Input (e.g. via from_input, from_forwarder_input, or a
-        match on gl2_source_input/gl2_forwarder_input).
+        {translate(
+          'Pipeline rules detailed below explicitly reference this Input (e.g. via from_input, from_forwarder_input, or a match on gl2_source_input/gl2_forwarder_input).',
+        )}
       </p>
       <Row>
         <Col md={12}>
@@ -79,7 +81,7 @@ const InputDiagnosisRulesTab = ({ inputId }: Props) => (
       </Row>
     </Section>
 
-    <Section title="Input appears in Stream Rules">
+    <Section title={translate('Input appears in Stream Rules')}>
       <p>
         Stream rules detailed below contain a match input function which explicitly targets this Input. Note that Stream
         Rules which may capture messages from this Input without the explicit use of the match input function will not

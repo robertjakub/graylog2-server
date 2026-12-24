@@ -14,10 +14,10 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import numeral from 'numeral';
 
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import type { Metric } from 'types/metrics';
+import { getCurrentLocale } from 'i18n/translate';
 
 export type InputConnectionMetrics = {
   openConnections: number | undefined;
@@ -45,7 +45,7 @@ export const getValueFromMetric = (metric?: Metric): number => {
       return 0;
   }
 };
-export const formatCount = (count: number) => numeral(Math.round(count)).format('0,0');
+export const formatCount = (count: number) => new Intl.NumberFormat(getCurrentLocale()).format(Math.round(count));
 const inputsMeticNames = [
   'incomingMessages',
   'emptyMessages',

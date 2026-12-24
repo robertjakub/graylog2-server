@@ -22,6 +22,7 @@ import type FetchError from 'logic/errors/FetchError';
 import { onError } from 'util/conditional/onError';
 import UserNotification from 'util/UserNotification';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   total: 0,
@@ -42,7 +43,7 @@ const useStreams = (): {
     queryFn: () =>
       onError(Streams.getNoSecurity(), (errorThrown: FetchError) => {
         if (!(errorThrown.status === 404)) {
-          UserNotification.error(`Loading streams failed with: ${errorThrown}`);
+          UserNotification.error(translate('Loading streams failed with: {error}', { error: errorThrown }));
         }
       }),
   });

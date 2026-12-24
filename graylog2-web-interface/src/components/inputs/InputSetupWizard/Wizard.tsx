@@ -23,6 +23,7 @@ import { Wizard as CommonWizard } from 'components/common';
 import { INPUT_WIZARD_STEPS, INPUT_WIZARD_FLOWS } from 'components/inputs/InputSetupWizard/types';
 import { OPEN_FLOW_STEPS } from 'components/inputs/InputSetupWizard/constants';
 import useInputSetupWizard from 'components/inputs/InputSetupWizard/hooks/useInputSetupWizard';
+import useTranslation from 'i18n/useTranslation';
 
 import InputSetupWizardStepsProvider from './contexts/InputSetupWizardStepsProvider';
 import type { WizardData } from './types';
@@ -35,6 +36,7 @@ type Props = {
 };
 
 const Wizard = ({ show, input, onClose }: Props) => {
+  const { t } = useTranslation();
   const { activeStep, setActiveStep, orderedSteps, setOrderedSteps, setWizardData, wizardData } = useInputSetupWizard();
   const EnterpriseWizard = PluginStore.exports('inputSetupWizard').find(
     (plugin) => !!plugin.EnterpriseInputSetupWizard,
@@ -48,24 +50,24 @@ const Wizard = ({ show, input, onClose }: Props) => {
     () => ({
       [INPUT_WIZARD_STEPS.SETUP_ROUTING]: {
         key: INPUT_WIZARD_STEPS.SETUP_ROUTING,
-        title: <>Routing</>,
+        title: <>{t('Routing')}</>,
         component: <SetupRoutingStep />,
         disabled: true,
       },
       [INPUT_WIZARD_STEPS.START_INPUT]: {
         key: INPUT_WIZARD_STEPS.START_INPUT,
-        title: <>Launch</>,
+        title: <>{t('Launch')}</>,
         component: <StartInputStep />,
         disabled: true,
       },
       [INPUT_WIZARD_STEPS.INPUT_DIAGNOSIS]: {
         key: INPUT_WIZARD_STEPS.INPUT_DIAGNOSIS,
-        title: <>Diagnosis</>,
+        title: <>{t('Diagnosis')}</>,
         component: <InputDiagnosisStep onClose={() => onClose()} />,
         disabled: true,
       },
     }),
-    [onClose],
+    [onClose, t],
   );
 
   const setInitialSteps = useCallback(() => {
@@ -86,7 +88,7 @@ const Wizard = ({ show, input, onClose }: Props) => {
 
   return (
     <Modal show onHide={onClose}>
-      <Modal.Header>Input Setup Wizard</Modal.Header>
+      <Modal.Header>{t('Input Setup Wizard')}</Modal.Header>
       <Modal.Body>
         <InputSetupWizardStepsProvider>
           {EnterpriseWizard ? (

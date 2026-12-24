@@ -24,8 +24,10 @@ import {
 } from 'components/inputs/helpers/InputThroughputUtils';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { Connections, NetworkIOStats } from 'components/inputs/InputsOveriew';
+import useTranslation from 'i18n/useTranslation';
 
 const NodeMetricsDetails = ({ input, metrics }: { metrics: Record<string, any>; input: InputSummary }) => {
+  const { t } = useTranslation();
   const calculatedMetricsByNode = calculateInputMetricsByNode(input, metrics);
 
   return (
@@ -60,11 +62,13 @@ const NodeMetricsDetails = ({ input, metrics }: { metrics: Record<string, any>; 
             )}
             {!isNaN(emptyMessages) && (
               <span>
-                Empty messages discarded: {formatCount(emptyMessages)}
+                {t('Empty messages discarded:')} {formatCount(emptyMessages)}
                 <br />
               </span>
             )}
-            {isNaN(writtenBytes1Sec) && isNaN(openConnections) && <span>No metrics available for this node</span>}
+            {isNaN(writtenBytes1Sec) && isNaN(openConnections) && (
+              <span>{t('No metrics available for this node')}</span>
+            )}
           </span>
         );
       })}

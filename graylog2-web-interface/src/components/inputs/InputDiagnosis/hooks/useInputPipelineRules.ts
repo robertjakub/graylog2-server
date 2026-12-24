@@ -22,6 +22,7 @@ import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { PaginatedResponse } from 'components/common/PaginatedEntityTable/useFetchEntities';
 import { defaultOnError } from 'util/conditional/onError';
 import type { InputPipelineRule } from 'components/inputs/InputDiagnosis/types';
+import { translate } from 'i18n/translate';
 
 const INITIAL_DATA = {
   pagination: { total: 0 },
@@ -82,8 +83,8 @@ const useInputPipelineRules = (
     queryFn: () =>
       defaultOnError(
         fetchInputPipelineRules(inputId, searchParams),
-        'Loading input pipeline rules failed with status',
-        'Could not load input pipeline rules',
+        translate('Loading input pipeline rules failed with status'),
+        translate('Could not load input pipeline rules'),
       ),
     placeholderData: keepPreviousData,
     enabled,

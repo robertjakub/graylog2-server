@@ -20,6 +20,7 @@ import { defaultCompare as naturalSort } from 'logic/DefaultCompare';
 import { Col, Row } from 'components/bootstrap';
 import { Spinner, NoEntitiesExist } from 'components/common';
 import Output from 'components/outputs/Output';
+import { translate } from 'i18n/translate';
 
 const sortByTitle = (output1, output2) => naturalSort(output1.title.toLowerCase(), output2.title.toLowerCase());
 
@@ -66,7 +67,7 @@ class OutputList extends React.Component<
       return (
         <Row className="content">
           <Col md={12}>
-            <NoEntitiesExist>No outputs configured.</NoEntitiesExist>
+            <NoEntitiesExist>{translate('No outputs configured.')}</NoEntitiesExist>
           </Col>
         </Row>
       );

@@ -28,12 +28,14 @@ import {
   formatCount,
 } from 'components/inputs/helpers/InputThroughputUtils';
 import { NetworkIOStats, Connections, NodesMetricsDetails } from 'components/inputs/InputsOveriew';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   input: InputSummary;
 };
 
 const ThroughputSection = ({ input }: Props) => {
+  const { t } = useTranslation();
   const metricNames = getMetricNamesForInput(input);
   const { data: metrics, isLoading } = useMetrics(metricNames);
   const [showDetails, setShowDetails] = useState(false);
@@ -60,7 +62,7 @@ const ThroughputSection = ({ input }: Props) => {
 
   return (
     <span>
-      {isNaN(writtenBytes1Sec) && isNaN(openConnections) && <i>No metrics available for this input</i>}
+      {isNaN(writtenBytes1Sec) && isNaN(openConnections) && <i>{t('No metrics available for this input')}</i>}
       {!isNaN(writtenBytes1Sec) && (
         <NetworkIOStats
           readBytes1Sec={readBytes1Sec}
@@ -75,13 +77,13 @@ const ThroughputSection = ({ input }: Props) => {
       )}
       {!isNaN(emptyMessages) && (
         <span>
-          Empty messages discarded: {formatCount(emptyMessages)}
+          {t('Empty messages discarded:')} {formatCount(emptyMessages)}
           <br />
         </span>
       )}
       {!isNaN(writtenBytes1Sec) && input.global && (
         <Button bsStyle="link" onClick={toggleShowDetails}>
-          {showDetails ? 'Hide' : 'Show'} details
+          {showDetails ? t('Hide details') : t('Show details')}
         </Button>
       )}
       <br />

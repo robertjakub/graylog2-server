@@ -22,6 +22,7 @@ import { IfPermitted, Spinner, Icon } from 'components/common';
 import EditOutputButton from 'components/outputs/EditOutputButton';
 import { ConfigurationWell } from 'components/configurationforms';
 import ButtonToolbar from 'components/bootstrap/ButtonToolbar';
+import { translate } from 'i18n/translate';
 
 const NodeRow = styled.div(
   ({ theme }) => css`
@@ -144,7 +145,7 @@ class Output extends React.Component<
 
     const { output } = this.props;
     const contentPack = output.content_pack ? (
-      <span title="Created from content pack">
+      <span title={translate('Created from content pack')}>
         <Icon name="redeem" />
       </span>
     ) : null;
@@ -155,8 +156,9 @@ class Output extends React.Component<
     if (this._typeNotAvailable()) {
       alert = (
         <Alert bsStyle="danger">
-          The plugin required for this output is not loaded. Editing it is not possible. Please load the plugin or
-          delete the output.
+          {translate(
+            'The plugin required for this output is not loaded. Editing it is not possible. Please load the plugin or delete the output.',
+          )}
         </Alert>
       );
     } else {
@@ -177,7 +179,7 @@ class Output extends React.Component<
       deleteFromStreamButton = (
         <IfPermitted permissions="stream_outputs:delete">
           <Button bsStyle="info" onClick={this._onDeleteFromStream}>
-            Delete from stream
+            {translate('Delete from stream')}
           </Button>
         </IfPermitted>
       );
@@ -207,7 +209,7 @@ class Output extends React.Component<
                 {deleteFromStreamButton}
                 <IfPermitted permissions="outputs:terminate">
                   <Button bsStyle="danger" onClick={this._onDeleteGlobally}>
-                    Delete globally
+                    {translate('Delete globally')}
                   </Button>
                 </IfPermitted>
               </NodeRowInfo>

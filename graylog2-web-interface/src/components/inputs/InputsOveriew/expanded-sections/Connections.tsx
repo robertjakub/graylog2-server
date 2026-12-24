@@ -17,11 +17,12 @@
 import * as React from 'react';
 
 import { formatCount } from 'components/inputs/helpers/InputThroughputUtils';
+import { translate } from 'i18n/translate';
 
 const Connections = ({ openConnections, totalConnections }: { openConnections: number; totalConnections: number }) => (
   <span>
-    Active connections: <span className="active">{formatCount(openConnections)} </span>(
-    <span className="total">{formatCount(totalConnections)}</span> total)
+    {translate('Active connections:')} <span className="active">{formatCount(openConnections)} </span>(
+    <span className="total">{formatCount(totalConnections)}</span> {translate('total')})
     <br />
   </span>
 );

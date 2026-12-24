@@ -34,6 +34,7 @@ import { INPUT_WIZARD_STEPS, INPUT_WIZARD_FLOWS } from 'components/inputs/InputS
 import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
 import type { StreamConfiguration } from 'components/inputs/InputSetupWizard/hooks/useSetupInputMutations';
 import ProgressMessage from 'components/inputs/InputSetupWizard/steps/components/ProgressMessage';
+import useTranslation from 'i18n/useTranslation';
 
 import { StepWrapper, DescriptionCol, ButtonCol, StyledHeading } from './components/StepWrapper';
 
@@ -53,6 +54,7 @@ type StepMutations = Array<
 >;
 
 const StartInputStep = () => {
+  const { t } = useTranslation();
   const inputSetupWizards = usePluginEntities('inputSetupWizard');
   const ExtraSetupWizardStep = useMemo(
     () => inputSetupWizards?.find((plugin) => !!plugin.ExtraSetupWizardStep)?.ExtraSetupWizardStep,
@@ -324,7 +326,7 @@ const StartInputStep = () => {
     if (currentStartInputStatus === 'NOT_STARTED' || currentStartInputStatus === 'ROLLED_BACK') {
       return (
         <Button onClick={handleStart} disabled={!isInputStartable()} bsStyle="primary">
-          Start Input
+          {t('Start Input')}
         </Button>
       );
     }
@@ -332,7 +334,7 @@ const StartInputStep = () => {
     if (currentStartInputStatus === 'FAILED' || currentStartInputStatus === 'ROLLING_BACK') {
       return (
         <Button disabled={currentStartInputStatus === 'ROLLING_BACK'} onClick={handleRollback} bsStyle="primary">
-          Rollback Input
+          {t('Rollback Input')}
         </Button>
       );
     }
@@ -340,7 +342,7 @@ const StartInputStep = () => {
     if (hasNextStep) {
       return (
         <Button disabled={currentStartInputStatus === 'RUNNING'} onClick={goToInputDiagnosis} bsStyle="primary">
-          Launch Input Diagnosis
+          {t('Launch Input Diagnosis')}
         </Button>
       );
     }
@@ -352,7 +354,7 @@ const StartInputStep = () => {
     <StepWrapper>
       <Row>
         <DescriptionCol md={12}>
-          <p>Set up and start the Input according to the configuration made.</p>
+          <p>{t('Set up and start the Input according to the configuration made.')}</p>
         </DescriptionCol>
       </Row>
       <Row>
@@ -360,12 +362,12 @@ const StartInputStep = () => {
           {hasBeenStarted &&
             (isRollback ? (
               <>
-                <StyledHeading>Rolling back Input...</StyledHeading>
+                <StyledHeading>{t('Rolling back Input...')}</StyledHeading>
                 {renderProgressMessages(rollBackMutations)}
               </>
             ) : (
               <>
-                <StyledHeading>Setting up Input...</StyledHeading>
+                <StyledHeading>{t('Setting up Input...')}</StyledHeading>
                 {renderProgressMessages(stepMutations)}
                 {currentStartInputStatus && (
                   <ProgressMessage
@@ -380,7 +382,7 @@ const StartInputStep = () => {
             ))}
 
           {!hasBeenStarted && !isInputStartable() && (
-            <p>Your Input is not ready to be setup yet. Please complete the previous steps.</p>
+            <p>{t('Your Input is not ready to be setup yet. Please complete the previous steps.')}</p>
           )}
         </Col>
       </Row>

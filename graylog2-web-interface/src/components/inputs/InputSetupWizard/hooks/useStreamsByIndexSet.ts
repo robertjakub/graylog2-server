@@ -22,6 +22,7 @@ import type FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
 import { onError } from 'util/conditional/onError';
 import type { StubResponse } from 'util/UtilityTypes';
+import { translate } from 'i18n/translate';
 
 export const STREAMS_BY_INDEX_SET_ID = 'streams_by_index_set_id';
 
@@ -40,7 +41,9 @@ const useStreamsByIndexSet = (
     queryFn: () =>
       onError(Streams.getByIndexSet(indexSetId), (errorThrown: FetchError) => {
         if (!(errorThrown.status === 404)) {
-          UserNotification.error(`Loading streams by index set failed with: ${errorThrown}`);
+          UserNotification.error(
+            translate('Loading streams by index set failed with: {error}', { error: errorThrown }),
+          );
         }
       }),
 

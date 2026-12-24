@@ -1,0 +1,1133 @@
+# HISTORY — resolved & done i18n work
+
+Kept as an audit trail. Current state lives in `STATUS.md`; standing terminology
+rules in `GLOSSARY.md`; decisions and open ideas in `IDEAs.md`.
+
+## Resolved open items (1–6)
+
+## Open items
+
+### 1. Chart axis dates render English ("Dec 21") in a Polish UI — RESOLVED (`a0b183cbb3`)
+
+`TrafficGraph.tsx` set `xaxis.tickformat: '%b %d'`. That is a **strftime**
+specifier resolved by `d3-time-format`, a different stack from moment — so
+`moment.locale()` (already wired via `setMomentLocale`) has no effect.
+
+**Registering a d3 locale does not work.** Verified: the mechanism is correct
+in isolation (`gru 21`), but `plotly.js` bundles its **own** copy of
+`d3-time-format` (it is in plotly's dependencies and its `dist`), so the app's
+default locale never reaches Plotly's formatter. An attempt along those lines
+was reverted rather than left as dead code.
+
+**The fix that shipped:** `tickvals` + `ticktext` computed with moment, which
+_is_ locale-aware. `getXTicks()` in `trafficGraphLayout.ts` derives them from
+the **visible** range, fed by `GenericPlot`'s existing `onZoom` — deriving from
+the full data extent instead would leave a zoomed-in chart with no ticks at
+all. Step size widens with the visible span (1/2/7/14/30/90 days) so a year of
+data does not produce hundreds of overlapping labels.
+
+**The trap worth remembering:** `layout`'s `useMemo` dependency array was
+missing `xTicks`. Without it the axis freezes at its first value — neither
+zooming nor switching language redraws it — and both `tsc` and a single render
+test stay green. When adding a memo input, check the memo's dep array.
+
+**Deliberate non-fix:** `hoverformat` is still strftime. Plotly exposes no hook
+to localise tooltips, and dropping the specifier lets milliseconds back in.
+
+### 2. "Natural language" help text — RESOLVED (2026-12-23)
+
+Decision taken: the English source now reads
+`Specify the time frame for the search in natural language (English only).`,
+translated with the caveat in de-DE/pl-PL. Rationale, the backend follow-up
+(Natty language support), and the other recorded decisions live in
+`src/i18n/IDEAs.md`.
+
+### 3. Two untranslated blocks seen visually — RESOLVED (`80778ce314`)
+
+- The **"Utwórz nowe wyjście"** modal body: fixed via a render-site chokepoint
+  in `configurationforms/FieldHelpers.tsx` (`optionableLabel` / `fieldDescription`
+  translate server-provided field labels and descriptions; unknown ids fall
+  through to English). `Writing message:` is a server `default_value` (data),
+  deliberately not translated.
+- The **indexer failures page**: description translated; the count sentence is
+  now an ICU plural with a locale-aware `#`.
+
+### 4. Long-tail strings — RESOLVED (`80778ce314`); new detector in place
+
+All 58 user-facing prose strings found by the regenerated AST scan are wrapped
+(rescan: 0 remaining). The **runtime English-prose sweep** (the runtime sweep, `dev/i18n/sweep.js`,
+15 routes × de-DE/pl-PL) is now the standing detector: LEAK = rendered text
+equals an `en-US` catalog value that *has* a translation; PROSE = English
+function-word heuristic. First run found ~26 distinct LEAK strings plus PROSE
+clusters, all in known bug classes:
+
+- **Constants/bindings rendered raw** (`EntityDataTable/Constants.ts`
+  `MORE_ACTIONS_TITLE`, `sidebarSections.tsx`, `configurations/bindings.ts`,
+  `events/Constants.ts`, view-switch `Default`/`Configuration` labels,
+  `Pagination.tsx` aria labels, `ConfigurationFieldInput.tsx` source/restart
+  descriptions),
+- **Template literals** (`MoveRange`, `WidgetHeader` drag handle,
+  `EditableTitle`, `ActionsCell`, `ConfigurationFieldInput` "About the value
+  for …", `CollectorsOverviewPage` H1 + description, `CreateFilterDropdown`
+  `buttonTitle` — an attribute the AST scan's allowlist misses),
+- **Not fixable in the web UI**: react-aria library strings, server-provided
+  descriptions (stream/index-set/role).
+
+Fixes are the next work item; the sweep writes its report to
+`/tmp/i18n_sweep_report.json` (transient — re-run `yarn i18n:sweep` to refresh).
+
+### 5. fr-FR as fourth Tier-1 locale — RESOLVED (`ed717ac78e`)
+
+**Complete and activated.** All 18 domain catalogs are authored (4,550 keys,
+full key-order and placeholder parity vs en-US) and fr-FR is wired into the
+runtime: `SUPPORTED_LOCALES` + `'Français'` display name, `moment/locale/fr`
++ the `fr` language mapping, and the 18 `fr_*` imports/merge entry in
+`messages/index.ts`.
+
+Two things worth recording for the next locale:
+
+- **`src/@types/moment/locales.d.ts` is part of the plumbing.** moment ships
+  its locale bundles as plain JS with no per-locale typings, and the repo
+  carries hand-written side-effect module declarations for `de`/`pl`. Forgetting
+  `declare module 'moment/locale/fr';` fails `tsc` with `TS2882`.
+- **Existing tests used a soon-to-be-supported locale as the "unsupported"
+  sentinel.** `locales.test.ts` and `AppIntlProvider.test.tsx` used `fr-FR` to
+  mean "not supported", so activating it inverted six assertions. They now use
+  `es-ES`/`ja-JP`. Pick a sentinel that is not on the roadmap.
+
+`messages.test.ts` iterates `SUPPORTED_LOCALES`, so the catalog parity,
+empty-value, domain-file-set and duplicate-key checks now enforce fr-FR
+automatically — no per-locale test edits were needed.
+
+Conventions and terminology: `GLOSSARY.md` §2.5 (signed off 2026-12-23,
+decision 8). Remaining fr work is quality-only — it has never had a human
+reviewer pass, which is the gap no gate can close.
+
+### 6. fr-FR fragment composition produces ungrammatical sentences — RESOLVED
+
+Found by driving the running app in fr-FR (`FavoriteItemsList.tsx`), after all
+four locale gates were green. The empty-state sentence was assembled from four
+fragments plus two shared keys:
+
+```jsx
+{t('Make any')} <Link>{t('Search')}</Link> {t('or')} <Link>{t('Dashboard')}</Link> {t('favorite to show up here.')}
+```
+
+`Search` is a **shared navigation key** whose fr translation is the infinitive
+*Rechercher*, so the sentence rendered "Marquez n'importe quel **Rechercher** ou
+Tableau de bord favori…" — an infinitive used as a noun, plus singular agreement
+across two items of different gender.
+
+This is bug class 13 and it is **not detectable statically**: each fragment was
+individually correct, placeholders interpolated, and react-intl threw nothing.
+It only shows up when the composed sentence is read.
+
+**Fixed** per GLOSSARY decision 9: the composition is collapsed into one whole
+ICU message with the links passed as interpolated elements, reusing the existing
+lowercase entity-noun keys (`search`, `dashboard`) instead of the nav keys.
+`LastOpenList.tsx` had the identical shape and was fixed the same way.
+
+The sweep for the same class found **two more instances**, both fixed:
+
+- `DashboardActions.tsx` composed "…collaborator on this ⟨ViewTypeLabel⟩." from
+  an untranslated enum label. Whole-message keys for both variants already
+  existed in the catalog and were simply not being used.
+- de-DE and pl-PL had **inlined** the `{shareText}` fragment in
+  `4. {share} {shareText} {reuse} by using parameters` rather than interpolating
+  it, so that placeholder never rendered. Both now interpolate.
+
+**Residual, same class:** pl `{reuse}` is nominative (*ponowne użycie*) but the
+surrounding sentence needs the genitive ("przygotuj go do…"), so the
+interpolation cannot inflect. Fixing it means re-wording the sentence, not the
+shared key.
+
+**Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
+a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
+
+## Phase close-out (2026-12-24)
+
+## Phase close-out — where the migration stands
+
+**Catalog.** 5,052 keys x 4 locales (en-US, de-DE, pl-PL, fr-FR) across 18
+domain files; parity, key-order, script-purity and ICU gates all green; full
+jest 930/930.
+
+**Detector suite** (`dev/i18n/`): render sweep, read-only explorer, mutation
+explorer (with guard rails + input self-heal), screenshot sweep (PNG per input
+lifecycle state), dropdown sweep (selects + opened menus), plus the catalog
+gates, termAudit, mixed, sentences and localeCheck. Between them they have
+found every leak class below; none of them can judge translation *quality*.
+
+**LEAK class: closed.** 12 distinct strings at baseline, 5 remain, all
+adjudicated non-bugs (backend data titles, index-type names, the Polish plural
+of `t('Roles')`, dashboard-title cards). The ruling is recorded above; do not
+re-fix them.
+
+**RAW tail: bounded.** Third-party a11y strings (react-aria / table internals —
+override-vs-upstream is a product decision) and open-ended backend sets
+(input-type display names). Everything with a stable string has been keyed.
+
+**Open, in order:** human review passes (fr/de/pl); backend Natty language
+support.
+
+**Resolved 2026-12-24 (items 2-7 of the previous open list):** quality-bar and
+sourcing decision recorded in IDEAs.md; third-party a11y strings left
+untranslated by decision; Natty scoped as a backend follow-up with the interim
+UI caveat; input-type display names keyed (descriptive ones only; product and
+protocol names stay English by the same ruling as Collector/Sidecar);
+dropdown-sweep selector widened and hardened against navigating triggers; the
+dev input is RUNNING again -- after the clean backend restart its start button
+worked, and no recreation was needed.
+
+## 2026-12-23 — button/label sweep + server-provided strings
+
+### New detector: raw button/label scan
+
+Static scan of `src/**` (excluding tests, mocks, fixtures) for button-ish JSX —
+literal children of `*Button|MenuItem|Action|Dropdown|Label` plus `label=` /
+`title=` / `text=` / `caption=` props — cross-referenced against the merged
+catalog. Result: **129 distinct strings, 65 already catalogued (missing `t()`
+call, bug class 5) and 64 never wrapped (RAW)**.
+
+This is now the highest-yield *static* detector for short UI strings; the
+runtime sweep remains the only detector for prose inside composed sentences.
+
+Key extraction must use a real string scanner. A regex that swaps `'`→`"`
+before `JSON.parse` silently corrupts any source string containing an
+apostrophe and produced 4 phantom "missing" keys while hiding 4 real ones.
+
+### Server-provided strings — now keyed
+
+`translate()` falls back to the id, so wrapping a server string is safe even
+when an admin has changed it; the catalog only needs to match the *default*.
+Exact defaults were pulled from the backend rather than guessed:
+
+| source | strings |
+| --- | --- |
+| `LoggersResource.java:80–86` | 4 subsystem descriptions (Loggers page) |
+| `SearchesClusterConfig.java:41–81` | 19 time-range / auto-refresh / surrounding labels |
+
+The time-range and refresh labels are rendered at three chokepoints
+(`RefreshControls`, `TimeRangePresetDropdown`, `SurroundingSearchButton`), all
+now wrapped in `translate()`.
+
+> **Upstream typo:** `SearchesClusterConfig` defines `Period.seconds(2)` as
+> `"2 second"` (missing `s`). The catalog key must match it verbatim, so the
+> key is `2 second` while every translation is grammatically correct.
+
+### Calendar locale
+
+`react-day-picker` renders month captions and weekday names from a date-fns
+`Locale` and defaults to `enUS`. `date-fns` was present only transitively; it
+is now a direct dependency (`^4.1.0`, already resolved in `yarn.lock`, so no
+new resolution) and `i18n/dateFnsLocale.ts` maps the UI locale to it.
+`DatePicker.tsx` is the only `DayPicker` call site, so one chokepoint covers
+every calendar.
+
+### `oxfmt` and the four i18n docs — RESOLVED (`a8ad447ca0`)
+
+The backlog is cleared: `yarn oxfmt src` swept the **177 files** the migration
+had left un-formatted (long single-line `translate('…')` calls wanting a
+trailing-comma wrap) and landed as its own `style:` commit, deliberately kept
+out of the functional ones so they stayed reviewable.
+
+`oxfmt --check src` now reports **exactly four files and nothing else**: the
+`src/i18n/*.md` docs. Those stay out of the formatter's scope on purpose —
+oxfmt's markdown handling pads table cells destructively (it has previously
+doubled GLOSSARY.md from 24KB to 49KB).
+
+**Standing rule:** if you run `oxfmt src` mid-change, `git checkout` the four
+i18n docs afterwards, or the commit picks up a 25KB phantom diff.
+
+A follow-up `style(lint)` commit (`ecd33e9fae`) cleared the lint debt this
+branch had introduced: import order in 27 files, and a genuinely buggy missing
+`t` in four hook dependency arrays (a memo that does not recompute keeps
+rendering the previous locale's `t`). `yarn eslint src` went 131 → 77 errors;
+the remainder are pre-existing and unrelated to i18n.
+
+### Bug classes added
+
+- **14 — module-scope string defaults.** `label = 'Index Set'`,
+  `createSelectPlaceholder = 'Add a field'`, `children = 'Resume startup'` are
+  evaluated before any provider exists, so they can never be translated where
+  they are. Fix is `?? t(…)` inside the component, not at the default site.
+  Three instances found; all three were invisible to every prior detector.
+- **15 — prop-default English.** Same root cause reached through a *prop*
+  default rather than a local constant (`ResumeStartupButton`).
+- **16 — ICU tag syntax in a message value.** `<empty>` and `<deleted input>` look
+  like ordinary punctuation but `<…>` is **ICU tag syntax**: react-intl parses it
+  as a rich-text placeholder, so the brackets never reach the screen and the
+  gate reports a leaked placeholder. Both were reverted to plain constants in
+  `HumanReadableStreamRule.tsx` rather than "fixed" — translating them would need
+  the EN source to change shape. **Rule:** no `<…>` in a message id or value;
+  use square brackets if the delimiter must stay visible.
+
+  This is the one case where the catalog gates *prevented* a shipped bug rather
+  than merely describing one — worth keeping as evidence they earn their place.
+
+
+---
+
+## 2026-12-23 — closing the remaining open items
+
+Everything from the previous "open items" list is now closed except the two
+that need a human (fr/de review) and the `oxfmt` backlog.
+
+### `DIAGNOSIS_HELP` (bug class 14, at scale)
+
+All nine entries were module-load constants or `(productName) =>` template
+literals, so none could be translated where they stood. All nine are now
+`() => translate(...)` (the two product-name ones keep their parameter), and
+the **three help popovers that composed them were rebuilt as single ICU
+messages** with the section headers (`This Input Is Listening On:` etc.)
+inside the message and the bodies interpolated — bug class 13 again.
+
+11 call sites across `InputDiagnosisOverviewTab.tsx` and
+`DiagnosisMessageErrors.tsx`.
+
+### Capability display vs. capability identity
+
+`CapabilitySelect` rendered `capability.title` straight from the server, and
+`_initialCapabilityId` in `GranteesSelector` picks the default by comparing
+`capability.title === 'Viewer'`. Translating the title naively would have
+broken default selection. Fixed by translating **only the display label** and
+keeping `value: capability.id` (and the raw comparison) untouched.
+
+Rule of thumb recorded here: when a server string is *also* used as an
+identity, translate at the render site, never at the source.
+
+### Integration field labels
+
+`FormikInput` passes `label` through to `Input` with no chokepoint, so there
+was no single place to fix. Wrapped `label` / `title` / `placeholder` / `help`
+/ `aria-label` / `buttonContent` / `description` / `header` / `tooltip` /
+`ariaLabel` / `caption` at 35 call sites in `src/integrations` and
+`src/threatintel` (113 wraps), adding the `translate` import where missing.
+
+Two things the mechanical pass got wrong and a human had to catch:
+
+- it wrapped an **example ARN** (`arn:aws:sts::123456789012:assumed-role/…`)
+  used as a placeholder — an example identifier is not prose;
+- it faithfully carried over a **trailing space** baked into two EN source
+  strings (`'Custom Message Template '`), which would have become two separate
+  catalog keys. Stripped at source.
+
+### Verification
+
+- `yarn tsc --noEmit` exit 0
+- `yarn jest src/i18n` 33/33
+- `yarn jest` 930 suites, 5,292 passed, 2 skipped — unchanged
+- missing-key re-derivation reports **0**
+- `yarn eslint` clean on touched files except **3 pre-existing
+  `react-hooks/set-state-in-effect` errors** in `aws/cloudwatch/StepHealthCheck.tsx`
+  and `aws/common/FormWrap.tsx`, which predate this work and are untouched by it.
+
+---
+
+## 2026-12-23 — scanning the neighbourhood of recent fixes
+
+Asked to look around the just-fixed areas for leftovers. The method works — it
+found 19 real strings — but four of the five bugs found were **bugs in the
+scanner**, not in the app. Recording them because a scanner with silent gaps is
+worse than no scanner: it reports "clean".
+
+### Scanner gaps that hid real leaks
+
+1. **A length cap hid the longest strings.** The earlier wrap script capped prop
+   values at 60 chars, which silently skipped every multi-sentence `help=` /
+   `description=`. Long values are exactly where prose leaks live. **No length
+   cap** on prose scanners.
+2. **Character-class gaps.** Each of these skipped real strings without any
+   error: `;` (from `&amp;`), `_` (field names like `full_message_json`), and a
+   **leading digit** (`1-128 alphanumeric characters…`). Build the class from
+   failures, not from imagination — or drop it and filter afterwards.
+3. **Decode entities before matching, not after.** `&amp;` failed the class test
+   before the `&amp;` → `&` rewrite ever ran.
+4. **`group(1)` where the value was `group(2)`.** A detection pass reported
+   `label`, `help`, `placeholder`, `aria-label`, `submitButtonText` as missing
+   *keys* — it had captured the prop **name**. Five phantom findings out of 24.
+
+### Deliberately out of scope
+
+`TeamsNotificationForm.tsx` and `emailNotificationTemplates.ts` build **HTML
+payloads sent to Microsoft Teams / email**, with `<b>Title:</b>`-style labels
+inside template literals. These are not Graylog UI: localising them would
+translate the *recipient's* notification content, which depends on the
+recipient's language, not the operator's. Left alone on purpose — **do not
+"fix" these.** The same reasoning covers example values in adapter docs
+(`<strong>jane</strong>`, `<strong>utf-8</strong>`) and masked placeholders
+(`AK****************`).
+
+### What the sweep actually found
+
+`<dt>` labels in `OTXAdapterSummary` / `WhoisAdapterSummary` /
+`ThreatIntelPluginConfig` / `SidecarStatus`, 11 long help texts in the AWS and
+threat-intel field sets, and a `Volumes &gt; 75% full` that was both an
+undecoded entity and untranslated.
+
+**Lesson for next time:** the `<dt>` / `<h5>` / `<th>` child scan is a cheap
+high-yield detector — those elements are labels by construction, so unlike
+arbitrary JSX text they need almost no prose heuristic to avoid false positives.
+
+---
+
+## 2026-12-23 — the `{cond ? 'A' : 'B'} text` shape
+
+Found on the Sidecar Failure Tracking page (`Hide inactive sidecars` rendered
+fully English). One screenshot exposed **five** instances of the same shape
+across unrelated components:
+
+```jsx
+const showOrHideInactive = onlyActive ? 'Include' : 'Hide';
+<Button>{showOrHideInactive} inactive sidecars</Button>          // SidecarList x2
+title={`${isActive ? 'Hide' : 'Show'} ${label}`}                 // EntityDataTable x2
+{showDetails ? 'Hide' : 'Show'} details                          // ThroughputSection
+hideLabel = 'Hide'                                               // Spoiler (class 14)
+```
+
+The distinguishing feature is that the **translated word is a variable or a
+ternary branch, and the untranslated part is the literal text next to it**. So
+the leak is invisible to any check that looks at the variable, and invisible to
+one that looks at the literal only in isolation.
+
+**Detector — cheap and high yield:**
+
+```
+grep -rnE "\{[a-zA-Z]+[A-Za-z]*\} +[a-z]|'Hide'|'Show'|'Include'" src --include=*.tsx
+```
+
+then filter out anything already inside `translate()`/`t()`. Five hits, all real.
+
+**Fix shape:** collapse to whole messages per branch —
+`cond ? t('Hide {label}', { label }) : t('Show {label}', { label })` — never a
+concatenated prefix. The branch must own the whole sentence, because word order
+differs by language.
+
+### Terminology check that prevented a new inconsistency
+
+Drafted the Polish as *sidecarów* / *nieaktywne sidecary*. The catalog uses
+**`sidecars` 23 times and `sidecarów` zero times** — the English plural is the
+established form, consistent with the C1 invariant-product-name decision.
+Rewrote to match before writing anything.
+
+**Rule:** when adding a term, count the existing forms first —
+`grep -rohE 'sidecarów|sidecars' src/i18n/messages/pl-PL/` — rather than
+picking the form that looks most grammatical in isolation.
+
+---
+
+## 2026-12-23 — the ternary detector was too narrow (corrected)
+
+The `{cond ? 'A' : 'B'}` note added earlier in this session documented the right
+*shape* but shipped a detector scoped to **JSX children and JSX text only**. The
+Pipelines screenshots proved that insufficient — the same defect lives in props
+and in `const` initialisers:
+
+```jsx
+submitButtonText={create ? 'Create pipeline' : 'Update pipeline'}   // prop
+{create ? 'Add new stage' : 'Edit'}                                 // bare expression child
+const pageTitle = isNewPipeline ? 'New pipeline' : `Pipeline ${t}`;  // variable
+label={selectedItems === 0 ? 'Select all' : `${n} selected`}        // template arm
+```
+
+**Corrected detector** — scan *any* line for a string literal in either arm of a
+ternary, skipping lines that already contain `t(`/`translate(`:
+
+```
+(?:\?|:)\s*'([A-Z][^']{2,70})'
+```
+
+Over `src/` (excluding tests/mocks/`.d.ts`) that yields **1,657 distinct
+literals: 335 already in the catalog (missing `t()`) and 1,322 never wrapped.**
+That is the real size of the remaining button/label backlog, and it is far larger
+than the 64-string figure the earlier JSX-only scan reported. Treat any
+"we're nearly done" estimate based on the narrow scan as wrong.
+
+### Table headers: translate at the formatter, not in the array
+
+`ProcessingTimelineComponent` and `StageRules` build `const headers = [...]` and
+render `{header}` raw. The array entries are **also column identities** —
+`if (header === 'Actions')` decides the cell class — so they cannot be
+pre-translated without breaking that comparison.
+
+Fix: leave the array as English keys and wrap at the single render chokepoint,
+`<th>{translate(header)}</th>`. One line translates every column, and identity
+comparison keeps working. **Rule:** when a string is both display text and an
+identity, translate at render (same rule as capability titles and matcher types).
+
+### Enum values are not display text
+
+`types.ts` and `StageForm` contain `'ALL'`, `'EITHER'`, `'PASS'`, `'DEFAULT'`.
+These are **server enum values**; translating them would corrupt the payload.
+`Stage.tsx` is the instructive case — it switches on the raw enum and only the
+*display* arm is translated:
+
+```js
+case 'ALL': matchText = t('all rules'); break;
+```
+
+A blanket "wrap every literal in a ternary" pass would have broken this, which is
+why the 1,322 figure above is a *candidate* list, not a to-fix list.
+
+### Also fixed in this cluster
+
+`SearchForm` placeholder prop default (class 14); `Stage` `Contains N rules`
+suffix (now a plural message); `Throughput:` prefixes; `Pipeline` prose passed as
+`noConnectionsMessage` / `noItemsText` string props; and a `window.confirm`
+delete-pipeline template literal.
+
+`DEFAULT_ROUTING_PIPELINE = 'Default Routing'` is deliberately left alone — it is
+a pipeline **name** used for lookup, not display text.
+
+---
+
+## 2026-12-23 — two scoped detectors: buttons and table headers
+
+The 1,657-candidate ternary sweep is the right *inventory* but the wrong *work
+list*. Splitting it into two narrow, high-precision categories made it
+tractable, and both are worth keeping as standing detectors.
+
+### Buttons — 152 candidates, of which only 24 are actually buttons
+
+The discriminator is **which detector found it**. Scanning by *shape* rather than
+by context produced 152 raw labels, but 128 of those were only ever flagged by
+the generic `action-def` rule — they are **select options and dropdown entries**
+(`ASN database`, `City database`, `Linux`, `Windows`, `Darwin`, `Boolean`), not
+buttons. Restricting to button-specific evidence (`<XxxButton>` children,
+`submitButtonText` / `submitLoadingText` / `buttonContent`, and ternary arms
+inside those) leaves **24**, essentially all real.
+
+**Rule:** a label is a button only if a *button-shaped* context found it. Do not
+promote a generic `name:`/`label:` hit to the button list.
+
+Fixed in this pass (10 files, 31 wraps): `InputStateControl` (Start/Stop/Stopping/
+Starting), `AdapterForm`, `CacheForm`, `FleetFormModal`, `SourceFormModal`,
+`RuleForm` (`Update rule & close`), `FilterRuleForm`, `ChangeFieldTypeModal`,
+`DataNodeConfigurationForm`, `AggregationConditionsFormSummary`.
+
+### Table headers — 42 candidates, ~35 real
+
+Three sub-families, each with its own fix:
+
+| family | example | fix |
+| --- | --- | --- |
+| widget config panels (`visualizations/*/bindings.tsx`) | `Axis Type`, `Color Scale`, `Interpolation` | translate the `title:` at render |
+| node/cluster column toggles | `CPU`, `JVM`, `Memory`, `Storage` | same |
+| `filterLabel` / `noDataText` props | `Filter Users`, `Filter Roles` | wrap the prop |
+
+Two entries are **out of scope**: `emailNotificationTemplates.ts` builds the
+email payload, already ruled out for the same reason as the Teams template.
+
+Not fixed yet — this is the next cluster, and the list is stable.
+
+### A scripting caution worth recording
+
+Wrapping ternary arms mechanically is safe for **props** but corrupted **JSX
+children** twice: a regex that captured `</Tag>` inside its replacement re-emitted
+the closing tag, producing `<<Button …>{expr</Button …>{>`. Both sites were
+repaired and `tsc` caught them immediately.
+
+**Rule:** script the prop case; hand-edit the JSX-child case, or verify with
+`tsc` after every file rather than after the batch. A batch-level `tsc` run tells
+you *that* something broke, not *where*, and by then the next file has already
+been mangled.
+
+---
+
+## 2026-12-23 — entity types were never translated at all
+
+Reported from the "Ostatnio otwarte" widget: the description correctly said
+*…zapisanych wyszukiwań i **paneli**.* but the row label above it read
+**Dashboard**.
+
+`useEntityTypeTitle` returned `lowerCase(type)` — the **raw GRN machine
+identifier** (`dashboard`, `event_definition`, `search_filter`) — with no
+translation step at all. It only *looked* like a word because `EntityListItem`
+applies `text-transform: capitalize`, which upper-cases whatever string it is
+given.
+
+So this was not a missing key. Four of seventeen core entity types happened to
+have catalog entries (`dashboard` → *panel*, `search` → *wyszukiwanie*,
+`stream` → *strumień*, `role` → *rola*) and those entries were **unreachable**,
+because nothing ever called `translate()` on the value.
+
+**Fix:** translate inside the hook. Both consumers (`EntityListItem`,
+`RecentActivityList`) are display-only, so one change covers every call site,
+and unknown ids fall back to themselves via the usual `translate()` behaviour.
+Plugin-supplied titles go through the same path.
+
+Also fixed the two English fallbacks: `?? 'unknown'` and
+`` ?? `(unsupported type ${itemType})` `` → an ICU message.
+
+**13 new keys** for the entity types that had none. Note the underscore ones
+(`event_definition`, `search_filter`, `sigma_rule`, `event_procedure_step`,
+`collection_entities`) previously rendered as `Event_definition` — the keys are
+the machine ids, the values are human-readable, so this is also a spelling fix.
+
+### Detector idea worth keeping
+
+A CSS `text-transform` on a container **hides** untranslated identifiers: the
+capitalisation makes a raw machine string look like intentional UI copy. When
+auditing, treat "looks like a label but is camel/snake_case in the source" as a
+leak, and grep for `lowerCase(`/`toUpperCase(` applied to an identifier near a
+render site.
+
+### Still open in this component
+
+`EntityListItem` renders `` {`${entityTypeTitle} `} `` beside the title link —
+fragment composition (class 13). It reads acceptably as a prefix label in
+Polish, so it was left alone rather than restructured; a whole
+`{entityType} {title}` message would be the correct shape if a reviewer objects.
+
+### Table headers — resolved (follow-up to the detector note above)
+
+The 42-candidate list drained in one pass. The useful discovery is that **two of
+the three families needed no code change at all** — only keys:
+
+| family | render site | change needed |
+| --- | --- | --- |
+| node/cluster column toggles | `ColumnsVisibilitySelect` already does `translate(label)` | **keys only** |
+| table filter boxes | `DataTable` passed `filterLabel` through raw | one wrap |
+| widget config panels | `VisualizationConfigurationOptions.titleForField` | one wrap |
+
+So the "chokepoint" pattern I kept re-deriving was **already established** in
+this codebase — `ExpandedSections.tsx` and `ColumnsVisibilitySelect.tsx` both
+translate at render. Worth grepping for `translate(.*\.title)` before writing a
+new chokepoint; it may already exist.
+
+`titleForField` also carried a `Help for ${field.title}` template literal —
+class 13 — now an ICU message with the *translated* label interpolated.
+
+Two entries stayed out of scope: `emailNotificationTemplates.ts` (email payload).
+
+34 new keys -> **4,854 per locale**.
+
+---
+
+## 2026-12-23 — Alerts & Events page: four leaks, one root cause
+
+Reported from the alerts overview. Tracing it produced a general rule.
+
+### The rule: a translated message with an untranslated *placeholder*
+
+`FilterConfiguration` renders
+
+```jsx
+{translate('Create {attribute} filter', { attribute: attribute.title.toLowerCase() })}
+```
+
+The **message** is translated; the **interpolated value** is the raw English
+attribute title. So the UI showed `Utwórz filtr event definition` — a correct
+Polish sentence with an English hole in it. This is the same shape as `matchText`
+in `Stage.tsx` and the help popovers in `InputDiagnosis`: **the leak moves into
+the placeholder**, which no static scan of message ids can see.
+
+Detector worth adding: grep for `translate(` whose values object interpolates a
+`.title` / `.name` / `.label` property rather than a literal or a translated
+expression.
+
+### The four fixes
+
+| leak | cause | fix |
+| --- | --- | --- |
+| `Create event definition filter` | raw title interpolated | `translate(attribute.title).toLowerCase()` |
+| `Aggregation time range`, `Event Definition` in the dropdown | `CreateFilterDropdown` **already** translates — the keys simply did not exist | 6 new keys |
+| `Priority:`, `Timestamp:` on filter chips | `ActiveFilters` rendered `{attribute.title}:` raw | wrap at the chip |
+| legend `Alerts` | `generateChart` set `name: type` raw — **both** `Alerts` and `Events` keys already existed | `name: translate(type)` |
+
+Two of the four needed **no code change beyond a key** — the chokepoint was
+already there. That is now the fourth time this session, after column toggles,
+`ColumnsVisibilitySelect` and `ExpandedSections`. **Grep for an existing
+`translate()` on the value before writing one.**
+
+### Chart axis, second instance
+
+`EventsHistogram` set `xaxis: { type: 'date' }` with **no** `tickformat`, so
+Plotly auto-formatted and rendered `Dec 17 2026` in a Polish UI. Fixed with the
+same `getXTicks` approach as `TrafficGraph`.
+
+`getXTicks` was generalised for it: it used to bail on an empty `keys` array, but
+a histogram knows only a visible *range*, not data keys. It now resolves the
+bounds first and bails only when there are none.
+
+**Expect more of these.** Any Plotly date axis without an explicit `tickformat`
+or `tickvals` is a candidate. A grep for `type: 'date'` in `*Layout*` / plot
+config objects would enumerate them; this is the second one found, and the first
+was only found because a screenshot happened to show it.
+
+---
+
+## 2026-12-23 — a bug class that mistranslates user content
+
+Found while chasing a dashboard description that turned out not to be a leak at
+all. The text does not exist anywhere in the repo; a direct MongoDB query showed
+it is the `description` field of a dashboard — user content, correctly out of
+scope.
+
+But the same query showed the dashboard's **title** is `Sources`, while the UI
+header read `Źródła kolekcji`. The catalog contains a key `"Sources"`.
+
+### The mechanism
+
+```js
+// DocumentTitle, before
+const resolvedTitle = typeof title === 'string' && title !== '' ? t(title) : `${title}`;
+```
+
+`DocumentTitle` called `t()` on **whatever it was handed**. So any dashboard,
+stream or rule named exactly like a catalog key rendered as that key's
+translation. Name one "Support", "Delete", "Sources" or "Create" and it came back
+mistranslated.
+
+**This is worse than an untranslated string.** A missing translation is visibly
+missing; this is *wrong*, and it silently rewrites user data. It also looks
+correct at a glance — the title is in the right language, just not the one the
+user typed.
+
+### The fix
+
+`DocumentTitle` no longer translates. Callers that mean a UI string pass
+`t('…')` / `translate('…')` themselves.
+
+Audited before changing, which is what made it safe:
+
+| call sites | count | impact |
+| --- | --- | --- |
+| pass `t(…)` | 47 | none |
+| pass `translate(…)` | 38 | none |
+| template literal / variable | 35 | none — see below |
+| raw literal | 1 | the JSDoc example inside the component itself |
+
+**85 of 123 already translated explicitly.** The remaining 35 are template
+literals like `` `Edit User ${fullName}` `` — not catalog keys, so `t()` was
+already a no-op on them — or variables whose callers translate. **Not one site
+depended on the implicit lookup.**
+
+### The general rule
+
+This is the same shape as the entity-type bug, from the other direction. There,
+an untranslated *machine identifier* looked like a word because CSS capitalised
+it. Here, *user content* looked correctly translated because it was translated —
+just wrongly.
+
+**A `translate()` call on a value you did not author is a bug, not a feature.**
+The implicit-`t()`-on-props pattern is a landmine: it is convenient exactly until
+someone passes data through it. Grep for `t(` applied to a prop or variable whose
+origin is user input, not a literal.
+
+## 2026-12-23 — residual LEAK sweep closed (12 → 4, zero new)
+
+The runtime sweep (`dev/i18n/sweep.js`) had been reporting 12 distinct LEAK
+strings across several rounds. This round closed the class: a puppeteer dump
+that walks the **React fiber chain** (`_debugSource` in dev builds) mapped
+every residual styled-class hash to the component that rendered it, turning
+ten grep guesses into ten confirmed fixes.
+
+### Fixed (commits `f94d3385d7`, `6ca828022d`)
+
+| Sweep text | Site | Shape of the bug |
+| --- | --- | --- |
+| `Edit`, `Enabled` | Roles/Users `ActionsCell`, event-definition `StatusCell` | raw button text + raw title templates next to translated siblings |
+| `Show` | `EntityDataTable` layout-config row | raw text node in front of the page-size/column `ButtonGroup` |
+| `Search` | `NavItem` children + datanode section-nav `title` attribute | nav config strings; the tooltip attribute was missed by text-walking sweeps |
+| `System` | `IndexSetCategoryButtons` card headings | `INDEX_SET_CATEGORY_TITLES` map rendered raw |
+| `Yes` | `StatusIcon` | `title={active ? 'Yes' : 'No'}` on the shared icon |
+| `Shards:` | `IndexerClusterHealthSummary` | JSX sentence with four interpolated counts |
+| `Stage`, `Idle` | `PipelineListItem` | `Stage {usedStage}` — see detection note below |
+| inputs overview group | headers, state badge, node label | RAW class: titles never in the catalog, `toTitleCase` on raw backend state strings, product-name template literal |
+
+### The four that remain — adjudicated, not bugs
+
+- **`Default index set`, `Events`** — `IndexSetCell` renders backend
+  index-set *titles*; the dev database contains sets literally named that.
+  Data, not chrome.
+- **`events`** — index-type name from the backend. Data.
+- **`Role`** (H2, pl-PL) — that is `t('Roles')` rendering its **correct
+  Polish plural**. A translation coincidence the sweep reads as English.
+- **`Sources`** — appeared once `/` entered ROUTES: the welcome page renders
+  quick-link cards whose titles come from data, and the dev instance has a
+  dashboard literally titled "Sources". Data, not chrome.
+
+Do not "fix" these. If a future sweep round flags them again, this is
+the ruling.
+
+### Detection notes for the next sweep
+
+- **Split text nodes:** JSX `Stage {usedStage}` emits `"Stage "` + the number
+  as two text nodes. The sweep's per-node TreeWalker sees `Stage`; matching
+  on concatenated element text does not. When a leak "does not reproduce",
+  suspect split nodes or attributes before suspecting the component.
+- **Attributes:** the sweep also scans `title`, `placeholder`, `aria-label`,
+  `alt`. Two real bugs (`Search` tooltip, `Yes` icon) lived only there.
+- **Catalog-add scripts:** recompute the output path inside the write loop.
+  A stale loop variable once wrote all four locale dicts to `fr-FR` only;
+  the key-order gate caught it, which is exactly what gates are for.
+
+### Final state
+
+LEAK findings per locale: de-DE 5, pl-PL 6, fr-FR 5 — every one one of the
+four adjudicated strings. Catalog at **5,007 keys × 4 locales**; full suite
+930/930.
+
+## 2026-12-23 — mutation explorer: "doing everything" without breaking things
+
+`dev/i18n/explore-mutate.js` goes beyond the read-only explorer: it seeds a
+throwaway stream through the API (title prefixed `sweep-`), then exercises the
+UI a user would: row-actions menu, edit modal, delete confirm, clone, input
+pause/resume — capturing every string of every resulting state (menus, modals,
+confirms, toasts) — and cleans up through the API afterwards.
+
+Guard rails, each earned the hard way:
+
+- **A delete confirm is only ever confirmed when the target's title starts with
+  `sweep-`.** Lockout/crash verbs (password, license, cluster, rolling restart,
+  permissions, roles) are never touched.
+- **Cleanup filters client-side.** A server-side `title:sweep-*` query once
+  mis-parsed (`-` is Lucene NOT) and became a delete-by-guess; the Default
+  Stream was found missing afterwards and was recreated via the API
+  (`index_set_id` of the default index set; `POST /api/streams` takes a
+  `CreateEntityRequest` wrap — a bare `{title}` fails with "entity cannot be
+  null"). Whether any user-created stream was lost in that window is unknown;
+  the client-side filter makes a repeat impossible.
+- **Mutations need the `X-Requested-By` CSRF header** — without it every POST
+  returns 400 "CSRF protection header is missing".
+- **The read-only explorer's blocklist was English-only** and let *Zatrzymaj
+  źródło* through, leaving a dev input stopped. The mutation explorer's row
+  diagnostics surfaced it (a *Uruchom źródło* button means "start", i.e. the
+  input is down); it now self-heals (resumes a stopped input) and explore.js's
+  blocklist carries the Polish verbs. **Lesson: a blocklist in one locale is a
+  blocklist in none.**
+- **Dashboard seeding dropped**: `POST /api/views` rejects the entity with a
+  "state should be: hexString has 24 characters" validation quirk regardless of
+  shape tried. Streams cover the mutation surface; revisit only if a
+  dashboard-specific string ever shows up in a report.
+
+Results of the first real run: the edit-stream modal's strings are all
+translated (the two "RAW" findings were Polish sentences misread by the
+heuristic — see below). Delete-confirm and clone: the confirm flow is now
+verified end-to-end (the Mantine modal root is an empty portal shell, so the
+guard matches on body text naming the `sweep-` entity, then on the verb
+button); the confirm question and its toast are translated.
+
+### Heuristic false positive: Polish *do* vs English *do*
+
+`looksEnglish()` counts English function words; the Polish preposition *do* is
+also an English function word, so fully-Polish sentences ("Nie przypisuj
+wiadomości pasujących do tego strumienia…") were reported as RAW. All three
+sweep scripts now bail out when a string contains Polish diacritics — English
+prose doesn't carry them outside quoted Polish names. The diacritic rule is a
+trade: an English string quoting a diacritic-heavy name would now be missed;
+that is the cheaper error of the two.
+
+## GLOSSARY normalization backlog (done 2026-12-23)
+
+## 5. Normalization backlog — DONE (2026-12-23)
+
+All items were migrated in the 2026-12-23 batches (see git log). Recorded as the
+audit trail of what was normalized and what was deliberately kept:
+
+pl-PL:
+
+- `extractor*` (13 values) → `ekstraktor*` ✓
+- `widget*` (7 values) → `widżet*` ✓
+- `output*` (1 value: `outputów` → `wyjść`) ✓
+- `input*` (12 values) → **no migration**: every hit is an ICU placeholder
+  (`{input}`/`{output}`) or a collector-ingest context that legitimately stays
+  English (§2.1). Three genuine violations fixed separately: `wybierz Input` →
+  `wybierz wejście` (the string's own tail already said *wejście*), and the
+  "If Input is running…" diagnosis string normalized to *wejście* ×2 for
+  consistency with its sibling.
+- `pipeline'ów`/`pipeline'y` apostrophe outliers → **kept** as the documented
+  vowel-final-stem exception (§3); straight quotes normalized to typographic ’.
+- Untranslated values closed: `Actions Output` → `Wyjście akcji`,
+  `Conditions Output` → `Wyjście warunków` (RuleSimulation labels).
+- `Shared via Collections` → `Udostępnione przez Collections` (feature name).
+
+de-DE:
+
+- `Extraktor` (18 values) → `Extractor` ✓ (kept loanword, §2.2)
+- `Index Set` EN form (12 values) → `Index-Set` ✓ (incl. `Default Index-Set`);
+  `Lookup-Tables` EN plural (6 values) → `Lookup-Tabellen` ✓
+- generic `Node` (13 values: auf/für/in/vom Node, `Node-ID`,
+  `{productName}-Node-Metriken`) → `Knoten` ✓; `Data Node` (fixed name) untouched
+- `Alert`/`Alerts` concept (9 values) → `Alarm`/`Alarme` ✓ — incl. the dative
+  plural `in anderen Alarmen`; syslog severities (`Critical-, Alert- und
+  Emergency-Einträge`) and the `Alerts & Events` page name deliberately kept.
+
+fr-FR (authored fresh 2026-12-23, so there is no migration backlog — but the
+authoring guards caught three classes of mistake worth repeating):
+
+- **ASCII `'` in a value is a bug, not a style choice.** An ASCII apostrophe is
+  an ICU escape character, so it silently breaks interpolation. Every fr value
+  uses U+2019; a guard rejects any ASCII `'` outside an explicit allow-list.
+- **Code-like values are exempt** and must keep their ASCII apostrophes — e.g.
+  `datanode.conf`, `elasticsearch_hosts`, `GRAYLOG_PASSWORD_SECRET`,
+  `subsystem == 'com.apple.securityd'`, `echo "YOUR SECRET" | base64`.
+- **EN keys are not internally consistent about apostrophes.** `server.json`
+  uses ASCII (`Don't … 'Default Stream'`) while the identical sentence in
+  `streams.json` is typographic; `indices.json` mixes both. Since message ids
+  *are* the English source string, a fr catalog must match the EN key's exact
+  codepoints — authoring by zipping values against keys read from the file
+  avoids the whole class of error.
+
+Fixed 2026-12-23 (previously listed below as "deliberately NOT migrated" — that
+was wrong, and the catalog contradicted it):
+
+- PL `Message Errors` — **translated, not a product name.** Ruled 2026-12-23:
+  "it's not the product name, keep it translatable." The panel title was already
+  translated (`Błędy wiadomości` / `Meldungsfehler`) while two prose sentences
+  still said *Message Errors* in English, so users were pointed at a label that
+  did not exist. Both locales now agree with their own panel titles.
+- PL `w potoku processingu` → `w pipeline przetwarzania` — the hybrid *potoku*
+  implied *stream*, conflicting with §2.2 where pipeline is a kept loanword.
+- EN source typo "…then select an then select an Input." — fixed at the source
+  (`RawMessageLoader.tsx`) and in all four catalogs, since message ids *are* the
+  English source string.
+- DE informal `kannst du` → formal `können Sie` (§1 requires **Sie** throughout).
+- pl `search` entity-noun key held the imperative *szukaj*, so QueryHelper
+  rendered "Znajdź wszystkie szukaj…"; now the noun *wyszukiwanie*.
+- Five residual pl `pulpit*` forms → `panel*`, completing decision 1.
+
+Observed, deliberately NOT migrated (revisit only on a new ruling):
+
+- PL `Listener Inputs` / `Raw Text Input` — input-category/type names in Input
+  Diagnosis (siblings of kept proper names).
+- PL `garbage collection` — established tech term inside prose.
+- DE `Indices` — English form in the two page titles `Indices & Index Sets` /
+  `Indices und Index Sets` (the `Index Sets` halves are now `Index-Sets`); the
+  "Indices" half is a separate term decision.
+- PL `dane wejściowe` — adjectival "input data" (standard Polish term); kept even
+  though the Input entity is now *źródło* (2026-12-23, decision 6).
+
+## GLOSSARY resolved open questions
+
+### Terminology: three terms were policy-inconsistent — RESOLVED 2026-12-23
+
+Found by the runtime sweep, which flagged them only because *some* locale
+translates them. Ruled by the maintainer: **Reader → EN; Decorators, Routing →
+translate.**
+
+| term | resolution | now |
+|---|---|---|
+| `Reader` | **keep EN** | fr *Lecteur* reverted to `Reader` |
+| `Decorators` | **translate** | de *Decoratoren*, pl *Dekoratory*, fr *Décorateurs* |
+| `Routing` | **translate** | fr *Routage*; de/pl unchanged — see below |
+
+**`Reader` is a role identifier, not prose** — confirmed in the source, which is
+why EN is the only correct answer. It is compared against the API value
+(`role.name === 'Reader'`) and rendered inside `<code>` (`<code>{translate('Reader')}</code>`).
+Translating it desyncs the interface from the API: a user reading *Lecteur* is
+looking for a role the server calls `Reader`.
+
+**`Routing` needed no catalog change.** *Routage* was already correct in fr, and in
+de and pl the established native term **is** “Routing” — there is no ordinary
+German or Polish alternative in this domain, so “translate” is already satisfied.
+The reason it appeared leaked was not terminology at all: two view-button files
+never called `t()`. `StreamViewButtons.tsx` already did; `IndexSetViewButtons.tsx`
+did not, and now maps its `SEGMENTS` labels through `t()` — which also fixes the
+`Default` and `Configuration` labels in the same control.
+
+**`Decorators` — the de and fr terms are proposals.** pl *Dekoratory* was already
+established; de *Decoratoren* and fr *Décorateurs* are new and have **not** been
+checked by a native speaker. Both languages more often keep “Decorator” as a
+loanword, so treat these as provisional pending review.
+
+`System` also showed up in the sweep but needs **no** ruling — German and Polish
+simply share the English spelling, so only fr differs and its leak is real.
+
+Note the sweep's structural blind spot: it only fires when a locale's translation
+*differs* from English, so a term kept verbatim is invisible in that locale. fr
+catch these precisely because fr translates them — which is why `Reader` was the
+only one of the three that looked wrong in the first place.
+
+## IDEAs completed items
+
+### Chart axis dates (`TrafficGraph.tsx`) — English months in a de/pl UI
+
+`xaxis.tickformat: '%b %d'` is a strftime specifier resolved by
+`d3-time-format`, which **plotly.js bundles its own copy of** — registering
+the app's d3 locale provably does not reach it (verified and reverted).
+The fix is `tickvals` + `ticktext` computed with moment (which *is*
+locale-aware), recomputed on every `'yaxis.range'`/zoom event so ticks don't
+go stale. Needs a scoped, deliberate change.
+
+### Runtime English-prose sweep
+
+Extract every rendered text node from the live app in `pl-PL`/`de-DE` and flag
+English-looking prose. This is the only detector that would have caught the
+twelve bug classes found by visual inspection (constant-derived labels,
+`.ts` logic strings, bypass branches). Static scans cannot see them.
+
+### GLOSSARY.md — CREATED 2026-12-23 (`src/i18n/GLOSSARY.md`); ALL decisions resolved
+
+Status update: the glossary now exists. The 6 decision points below were dispositioned
+as follows — decisions 3 (translate-list authoritative), 4 (bare loanword inflection) and
+6 (DE Sie + infinitive) are codified as settled. Decisions 1 and 2 were initially
+codified **provisionally per the catalog-dominant tie-break**, then **resolved by the
+maintainer on 2026-12-23 against the provisional codification**: Dashboard (PL) →
+`panel` (56 values migrated) and Lookup Table (PL) → `tabela wyszukiwania` (79 values
+migrated, including the bare-operation *lookup* → *wyszukiwanie* family). The remaining three
+(Collection, DE generic Node, DE Extractor) were resolved the same day: Collections =
+feature name (English) with *kolekcja* for prose; generic Node → *Knoten* (Data Node
+stays fixed); Extractor → English spelling (*Extraktor* normalized). The full §5
+normalization backlog (PL extractor/widget/output + 3 input-consistency fixes; DE
+alert/Index-Set/Lookup-Tables/Node/Extraktor) was migrated in the same batch.
+Historical note: the inflection-safe scan found PL had used `tabela lookup` (≈60 hits)
+with **zero** occurrences of `tabela wyszukiwania` for Lookup Table before the migration.
+
+Proposal: a single `src/i18n/GLOSSARY.md` (not per-language files — the
+terminology table is cross-lingual): per-language style rules → an
+EN|DE|PL terminology table with a policy column → never-translate list →
+forbidden patterns. Optional phase 2: a machine-checkable `terminology`
+module + jest linter that scans the catalog for violations. Enforce only
+after the table is settled — a wrong glossary enforced is worse than none.
+
+A grounding scan of the catalog (2026-12-23) found the proposed rules
+collide with actual dominant usage. Decision points, with recommendations:
+
+1. **Dashboard (PL)** — rule said `panel`; catalog keeps `dashboard`
+   (53 vs 4) incl. 48 inflected forms (`dashboardów`, `dashboardu`,
+   `dashboardy`), and the STATUS convention already says *keep*.
+   → Recommend: keep `dashboard`; drop the "never `dashboardów`" rule for it.
+2. **Lookup Table (PL)** — rule said `tabela wyszukiwania`; catalog uses
+   `tabela lookup` (6 occurrences) and never `tabela wyszukiwania`.
+   → Recommend: adopt `tabela wyszukiwania` going forward + fix the 6
+   (a *new* decision, not "dominant usage").
+3. **Rule-bullet overlap** — one bullet said keep Widget/Extractor/Index
+   Set/Lookup Table/Fleet/Event Definition in English; the other bullet and
+   the catalog translate them (`widżet` 40, `ekstraktor` 32,
+   `zestaw indeksów` 156 vs 8, `flota` 50 vs 0, `definicja zdarzenia` 23 vs 0).
+   → Recommend: the translate-list is authoritative; keep-English is
+   Pipeline, Sidecar, Collector, Forwarder, Asset, Alert, Investigation +
+   fixed names (Data Node, Data Lake, Input Profile, Default Stream);
+   brands (Graylog, MITRE ATT&CK, Sigma, Illuminate, Watchlist, Content Hub)
+   are never-translate as their own class.
+4. **Kept-loanword inflection** — catalog inflects bare (`collector*` 114,
+   `sidecar*` 42, `alert*` 19); apostrophe style (`pipeline'ów`) has 3
+   precedents. → Recommend: bare endings (dominant), and scope the
+   "never English + Polish ending" rule to *translatable* terms only
+   (`input*` 12, `dashboard*` 48, `extractor*` 13, `widget*` 7 are the real
+   violations to fix).
+5. **Collection (PL)** — rule said keep English; catalog leans `kolekcja`
+   (5 vs 1). User call.
+6. **DE** — formal `Sie` (639 vs `du` 12) + infinitive buttons; DE keeps
+   Input/Output as loanwords (Input: 32/32 keys), Node is mixed (`Knoten` 69
+   vs `node` 97), Stream/Dashboard/Pipeline are loanwords; translates
+   Message→Nachricht (282), Event→Ereignis (141),
+   Notification→Benachrichtigung (99). → Recommend: codify per-language.
+
+### fr-FR as the fourth Tier-1 language — DONE (`ed717ac78e`, 2026-12-23)
+
+A scoped-down version of the 12-locale expansion above: **fr-FR** was added as a
+fourth first-class locale (`en-US`, `de-DE`, `pl-PL`, **`fr-FR`**) — full
+catalog, parity tests, render checks, glossary — not a preview locale.
+
+- **Plumbing was trivial, as predicted**, with one surprise: `SUPPORTED_LOCALES`
+  + `LOCALE_DISPLAY_NAMES` ('Français'); `momentLocale.ts` (`moment/locale/fr`
+  + mapping); `messages/index.ts` (18 `fr_*` imports + merge entry).
+  **The surprise:** `src/@types/moment/locales.d.ts` also needs a
+  `declare module 'moment/locale/fr';` line, because moment ships its locale
+  bundles as plain JS with no per-locale typings — without it `tsc` fails with
+  `TS2882`. `normalizeLocale` did resolve `fr`/`fr-CA`/`fr-FR` via subtag
+  fallback unchanged, and `LanguageSelect` plus the parity/layout tests followed
+  `SUPPORTED_LOCALES` automatically, as expected.
+- **Content was the project, and it is complete**: 4,550 values across all 18
+  domains, authored domain-by-domain and verified per domain (key order +
+  placeholder parity vs en-US, no ASCII apostrophes outside a code allow-list,
+  brace balance, every message formatted through real react-intl — one/many/
+  other plural branches, `many` firing at ≥ 10⁶). Final gate: 18,200 messages
+  formatted (4,550 × 4 locales) with `THREW 0` / `LEAKED placeholder 0`.
+- **A trap worth recording:** `locales.test.ts` and `AppIntlProvider.test.tsx`
+  used `fr-FR` as the sentinel for "an unsupported locale", so activating it
+  inverted six assertions. They now use `es-ES`/`ja-JP` — **pick a sentinel that
+  is not on the roadmap.** Conversely, `messages.test.ts` iterates
+  `SUPPORTED_LOCALES`, so the parity, empty-value, domain-file-set and
+  duplicate-key checks began enforcing fr-FR with no test edits at all.
+- **Terminology**: **signed off 2026-12-23** ("as proposed" — GLOSSARY
+  decision 8): the whole §2.5 table stands (vous, infinitive buttons,
+  guillemets « », typographic apostrophes for ICU safety; flux/entrée/sortie/
+  tableau de bord/nœud/événement; Index Set → jeu d'index; Lookup Table → table
+  de lookup; Collector·Sidecar·Pipeline kept EN).
+- **What is left is quality, not plumbing.** The fr catalog has not yet had a
+  human reviewer pass. One real grammar bug surfaced immediately from a browser
+  check — fragment composition reusing shared nav keys as nouns (STATUS.md bug
+  class 13) — and was fixed under GLOSSARY decision 9, which also swept de-DE and
+  pl-PL and found two more instances. A reviewer pass over fr-FR is still the
+  natural next step.
+
+## GLOSSARY loanword inflection measurements (2026-12-23)
+
+### 2.2 Kept English loanwords (all non-English locales unless noted)
+
+Pipeline (DE 105 / PL 105 / FR 105) · Cache (49/38/54) · Extractor (DE 47 only —
+codified 2026-12-23; PL translates to *ekstraktor*).
+
+**Collector, Sidecar and Forwarder moved to §2.3 on 2026-12-23** (decision 11).
+They were listed here as inflected loanwords, but that was wrong: measured across
+all locales, pl-PL was the *only* one that ever declined them.
+
+| term | de-DE inflected | fr-FR inflected | pl-PL inflected |
+|---|---|---|---|
+| Collector | 0 | 0 | **132** in 9 forms |
+| Sidecar | 0 | 0 | **46** in 7 forms |
+| Forwarder | 0 | 0 | 1 |
+
+German and French use only the English singular and the English `-s` plural —
+their apparent extra "forms" are capitalisation alone. Polish alone declined them
+through eight cases. So they are product names treated as invariant by two of
+three locales, and pl-PL was normalized to match.
+
+Counts are occurrences in catalog values across the three translated locales,
+re-measured 2026-12-23 after fr-FR landed; they replace the earlier DE/PL-only
+figures, which were low by roughly a factor of two.
+
+PL inflects these with bare endings (§1); DE keeps them invariant or hyphenates them in
+compounds; **fr keeps them invariant and adds `-s` in the plural** ("des Collectors",
+"des Sidecars") — no hyphenation, no bare endings.
+
+Note the caveat above: the terms in this section are *kept English*, but a kept term
+is only a §2.2 loanword if some locale actually inflects it. Pipeline, Cache and
+Extractor qualify (Extractor via German *Extractoren*); Collector, Sidecar and
+Forwarder did not, and moved to §2.3.
+
+**The §2.2 / §2.3 dividing line is inflection.** A term belongs here if some locale
+actually inflects it, and in §2.3 if none does. Measured 2026-12-23 across all
+4,550 keys × 3 locales:
+
+| inflected | forms seen |
+|---|---|
+| Collector | *collectora, collectory, collectorami, collectorach, collectorze* (86) |
+| Sidecar | *sidecara, sidecary, sidecarze, sidecarach, sidecarem* (34) |
+| Extractor | *Extractoren* (14, DE) |
+| Pipeline | *pipeline'u, pipeline'y, pipeline'ach, pipeline'ów* (§3 vowel-final exception) |
+
+against **zero** inflected occurrences for Content Pack, Security and Enterprise —
+which is why those three moved to §2.3 on 2026-12-23.
+
+`Cache` and `Forwarder` are kept here despite never being inflected: *cache* is a
+generic technical term rather than a product name, and `Forwarder` has only 12
+occurrences, too few to be worth churning. Revisit only on a ruling.
+
+## fr-FR activation (ed717ac78e)
+
+**Activation** — DONE (`ed717ac78e`). The steps were: add `'fr-FR'` to
+`SUPPORTED_LOCALES` + `LOCALE_DISPLAY_NAMES` (`'Français'`); `momentLocale.ts`
++= `moment/locale/fr` + language mapping; `messages/index.ts` += the 18 `fr_*`
+imports and merge entry; the render check's locale list += `'fr-FR'`.
+
+Two additions discovered while activating, both worth repeating for the next
+locale:
+
+- **`src/@types/moment/locales.d.ts`** needs a `declare module 'moment/locale/fr';`
+  line — moment ships locale bundles as plain JS with no per-locale typings, and
+  omitting this fails `tsc` with `TS2882`.
+- **Do not reuse a roadmap locale as the "unsupported" test sentinel.**
+  `locales.test.ts` / `AppIntlProvider.test.tsx` used `fr-FR` to mean "not
+  supported"; activating it inverted six assertions (now `es-ES`/`ja-JP`).
+
+## GLOSSARY §2.3 normalization anecdote (Content Packs)
+
+**Fixed 2026-12-23:** pl rendered the term as *“Pakiety treści … Pakiet treści…*” in one
+`pages.json` value while de and fr both kept “Content Packs” / “Content Pack” and 35
+other pl values kept it English. Corrected to the English term.
+

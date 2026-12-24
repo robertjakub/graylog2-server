@@ -1,0 +1,192 @@
+# i18n migration status
+
+Last updated 2026-12-24. Docs restructured: resolved work and journals live in `HISTORY.md`.
+
+## Current state
+
+|                                         |                                                           |
+| --------------------------------------- | --------------------------------------------------------- |
+| Catalog                                 | **5,056 keys × 4 locales**, split into **18 domain files per locale** under `messages/en-US|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts` |
+| Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
+| Full Jest suite                         | 930 suites, 5,306 passed, 2 skipped (baseline; +3 catalog-layout and +9 catalog-gate tests, covering 4 locales) |
+| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets |
+| Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
+
+Locales: `en-US` (default), `de-DE`, `pl-PL`, `fr-FR`. Stored under
+`LOCALE_PREFERENCE_KEY='locale'` in localStorage; resolution order is
+in-session → server pref → localStorage → browser → en-US.
+
+## How to verify a change
+
+Three gates, run in this order:
+
+```bash
+yarn tsc --noEmit -p tsconfig.json          # must be exit 0
+yarn jest src/i18n                          # catalog gates (parity, render) — fast
+yarn jest                                  # full suite, expect 930 suites / 5,306 passed
+```
+
+The **catalog gates** (`src/i18n/catalogGates.test.ts`, added 2026-12-23) format
+every message through real react-intl in all four locales and check key order,
+placeholder names, brace balance and apostrophes. They run in CI, so a locale
+that drifts now fails the build instead of shipping. See `dev/i18n/README.md`
+for the full inventory and for the scripts that still need a running app.
+
+The render check reports two numbers: `THREW` and `LEAKED placeholder`. Both
+must be 0. This is the strongest automated check available — it is what found 39
+messages whose placeholders never interpolated.
+
+## Conventions
+
+- Message ids **are** the English source string. `translate()` falls back to
+  the id when a key is missing, so arbitrary runtime values pass through
+  untouched — which is why chokepoints can safely translate unknown input.
+- Catalog JSON: 2-space indent, `ensure_ascii=False`, trailing newline,
+  **insertion-ordered within each domain file** (append new keys, never sort).
+  New keys go into the domain file matching their feature area — the mapping
+  table is in `README.md`; multi-area strings go to `common`, chokepoint-only
+  (server-provided) strings to `server`. The verification tooling lives in
+  `dev/i18n/` (see `dev/i18n/README.md`).
+- PL action buttons are imperative; PL yes/no prompts use the
+  "Czy na pewno chcesz …?" family; DE buttons are infinitives; **fr buttons are
+  infinitives** with formal *vous* and « … » guillemets (GLOSSARY §1.4).
+- Terminology & per-language style rules: `src/i18n/GLOSSARY.md` — single source for
+  term choices (translate / keep-English / fixed-name), inflection rules, and a
+  normalization backlog; all 11 decisions in its §6 are resolved.
+- Loanwords kept in PL: `Content Packs`, `Caches`, `pipelines`. (`dashboard` → `panel` and `tabela lookup` → `tabela wyszukiwania` migrated 2026-12-23 per maintainer decision — see GLOSSARY.md §2.1/§6.)
+- Graylog Input is `źródło` in PL (2026-12-23 decision 6 — overrides the earlier
+  `wejście`); Output stays `wyjście`; the collector-ingest input stays English.
+  Collector Source is disambiguated as `źródło kolekcji` on bare labels
+  (2026-12-23 decision 7, option A) — see GLOSSARY.md §2.1/§6.
+- Graylog Input is `entrée` and Output `sortie` in fr-FR (an fr « source » would
+  collide with the message-source field); Stream → `flux`, Dashboard →
+  `tableau de bord`, Index Set → `jeu d'index`, Lookup Table → `table de lookup`.
+  Pipeline, Sidecar, Collector, Forwarder, Content Pack, Cache, Security and
+  Enterprise are kept English (GLOSSARY §2.1–§2.3).
+
+## Deliberately NOT translated
+
+- Shell commands in `<code>` blocks (`StopMessageProcessing.tsx`,
+  `InPlaceMigrationInfo.tsx` — `sudo chown/chmod …`).
+- Number-format patterns: `0,0`, and `basic_auth` / `api_secret` /
+  `lookup_table_name` field values.
+- `emailNotificationTemplates.ts` `<td>` labels — server-rendered HTML mail,
+  outside react-intl's reach.
+
+## Render-site chokepoints
+
+These translate many strings with no call-site changes. **Each one is a place
+where a bypass branch silently skips translation** — see the bug log below.
+
+| File                                                            | What it covers                                          |
+| --------------------------------------------------------------- | ------------------------------------------------------- |
+| `components/common/NavTabs.tsx`                                 | every page-nav / sub-nav tab label                      |
+| `components/common/EntityDataTable/TableHead.tsx`               | string `columnDef.header` values                        |
+| `components/common/DataTable/DataTable.tsx`                     | string table headers                                    |
+| `components/common/EntityDataTable/ColumnsVisibilitySelect.tsx` | column-visibility labels (incl. server-provided titles) |
+| `views/components/visualizations/PlotLegend.tsx`                | chart legend series names                               |
+| `views/components/visualizations/pie/PieVisualization.tsx`      | pie legend labels (overrides the above)                 |
+| `components/events/events/PriorityName.tsx`                     | all priority labels                                     |
+| `views/components/widgets/WidgetHeader.tsx`                     | widget titles                                           |
+| `views/components/sidebar/Sidebar.tsx`                          | sidebar section titles                                  |
+
+## Bug classes found by visual inspection, not by tooling
+
+Thirteen were found by a reviewer looking at a running `pl-PL`/`de-DE` build.
+**None were caught by the AST scan, the missing-key sweep, the entity audit,
+the render check, or the layout comparison.** Recorded here so the same
+classes are checked deliberately next time.
+
+1. **Constant-derived labels** — text built from a constant array and rendered
+   without `t()`. (`NavTabs` badge branch, `TimeUnitInput` units,
+   `RelativeRangeSelect` units from `views/Constants.ts`.)
+2. **Module-level bindings/constants** — titles in `views/bindings.tsx`,
+   `sidebarSections.tsx`, `eventsAttributes.tsx`, rendered raw.
+3. **Strings in `.ts` logic modules** — no JSX, so the prose scan never sees
+   them. (`TimeRangeValidation.ts` had seven.)
+4. **Translated but semantically wrong** — see "Open items" (Natty).
+5. **Adjacent-line slip** — `Until:` left raw one line below a correctly
+   translated `From:` in the same JSX block.
+6. **Fragment concatenation** — `' was '` + verb + `' by '`; word order is
+   English-specific and no key can fix it.
+7. **English morphology in code** — `` `${activityType}d` `` built past tense
+   by appending `d`. Untranslatable by any i18n mechanism.
+8. **A separate formatting stack** — Plotly date axes (see Open items).
+9. **Hardcoded article in JSX** — `the {productName} Marketplace`.
+10. **HTML entities inside message ids** — `&apos;`, `&quot;`, `&lsquo;`,
+    `&rdquo;`, `&mdash;`, `&emsp;`, `&ensp;` rendered literally. Found four
+    times; all fixed. Guard: no catalog key may contain an HTML entity.
+11. **Escaped placeholders** — `'{title}'` in an ICU message, where `'` is an
+    escape character, so the placeholder never substituted. 39 instances.
+12. **False-clean verification** — see "Known tooling limits".
+13. **Shared keys reused as nouns inside a translated sentence** — found by a
+    browser check of the fr-FR build, not by any static gate. A sentence
+    assembled from fragments interpolates a key whose translation is a *verb* in
+    the target language, so the result is ungrammatical while every fragment is
+    individually correct. Resolved — see `HISTORY.md`.
+
+## Known tooling limits
+
+- **The missing-key sweep only sees `translate('literal')` call sites.** It
+  cannot see `translate(variable)`, so dynamically-referenced ids — server
+  data, constants, arrays — were never checked. An earlier "0 missing keys"
+  result was therefore weaker than it looked; `Severity` and `Triggered` were
+  missing the whole time. Anything reachable only via a variable needs manual
+  checking.
+- **No detector exists for "text derived from a constant reaches the screen
+  through a prop."** That single shape produced bugs 1, 2, 3 and 8.
+- **Nothing validates that a translation is _true_.** Every check confirms a
+  string exists and formats; none can tell whether the claim it makes holds.
+- **A code change to `translate(someVariable)` is invisible to every gate.**
+  Proven 2026-12-23: the `ViewTitle` fix routed the breadcrumb through
+  `translate(UNSAVED_VIEW_MESSAGES[type])`, but the `Unsaved Search` /
+  `Unsaved Dashboard` keys were never added to the catalogs. The render check
+  only iterates catalog *entries*, the missing-key sweep only sees literal
+  `translate('…')` call sites, and `t()`/`translate()` fall back to the id — so
+  the breadcrumb silently rendered English in all three translated locales while
+  tsc, jest and the render check all stayed green. **Caught only by rendering the
+  composed sentence and reading it.** When introducing a `translate()` call whose
+  id is not a literal, add the catalog keys in the same change and verify by
+  rendering.
+
+## Known-flaky test (not i18n related)
+
+`src/pages/DataNodeConfigurationPage.test.tsx` — the "selects a unit without a
+suffix on an empty field and saves a bare numeric value" case fails when that
+file runs **alone** (reproduced at `master`, so pre-existing) but passes in the
+full suite. Test-ordering state pollution. Same class as `CreateProfile` and
+`GettingStarted` under stacked parallel runs.
+
+
+## Patterns worth keeping
+
+Each earned the hard way:
+
+1. Translate at the render site; key backend strings exactly.
+2. Never translate user content. Filter chips translate only backend-defined
+   option values; `DocumentTitle` must never call `translate()` on props.
+3. Interpolated backend strings: anchored regex + exact-suffix guard, rebuilt
+   from parts (the port-help case) — never key a moving target.
+4. A half-translated string (English template + localized interpolation) means
+   the *template* key is missing, not the interpolation.
+5. A blocklist in one locale is a blocklist in none (the stopped-input
+   incident); detector scripts that click things must know every shipped
+   language's verbs.
+6. Never delete by a guessed server-side query; cleanups filter client-side.
+7. Text-only sweeps miss split text nodes (`Stage {n}`) and `title`
+   attributes; open dropdowns and read attributes when auditing.
+
+## Open items
+
+1. **Human review passes for `de-DE`, `pl-PL`, `fr-FR`** — the quality-bar decision.
+   Kits: `src/i18n/REVIEW-{de-DE,pl-PL,fr-FR}.md` (packet) and matching
+   `-worksheet.md`. Until signed, the three locales are gate-verified but not
+   review-verified.
+2. **Natty language support** (backend queue) — natural-language date ranges stay
+   English-only behind a translated caveat; see `IDEAs.md`.
+
+## History & review kits
+
+- Resolved work, journals and adjudications live in `HISTORY.md`.
+- Per-locale review packets and worksheets: `REVIEW-*.md`.
+

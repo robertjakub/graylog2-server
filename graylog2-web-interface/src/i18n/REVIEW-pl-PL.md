@@ -1,0 +1,242 @@
+# pl-PL review packet
+
+Generated 2026-12-24 from the i18n tooling. This is the first execution of the
+quality-bar decision (IDEAs.md, "Quality bar & sourcing"): a native-speaker
+review must complete before pl-PL is advertised as supported.
+
+**How to use this packet.** Section 2 lists strings that are NOT bugs -- do not
+re-flag them. Section 3 is the actual work list: for each English source term,
+the catalog currently mixes Polish variants; pick the canonical form (or confirm
+the mix is deliberate). Section 4 lists what is knowingly untranslated. Sign-off
+means: section 3 dispositions recorded, plus a spot-check of the high-traffic
+pages (search, streams, inputs, system configurations) for wrong-but-well-formed
+translations -- the one failure class no gate can catch.
+
+## 1. Gate results (mechanical, all green)
+
+- Catalog: 5056 keys x 4 locales (en-US, de-DE, pl-PL, fr-FR), 18 domain files.
+- Catalog gates: 35/35 jest tests (key order, placeholder parity, script purity,
+  ICU validity, render-through-react-intl).
+- Full suite: 930/930 jest suites.
+- Render sweep: LEAK class closed -- 5 distinct strings remain, all adjudicated
+  in section 2. RAW tail: third-party a11y strings + open-ended backend sets
+  (section 4).
+- Dropdown sweep: 0 findings after fixes (16 routes, menus opened).
+- Screenshot sweep: only finding is the third-party drag-and-drop announcement.
+
+## 2. Adjudicated non-bugs -- do NOT re-flag
+
+| String | Why it is correct |
+| --- | --- |
+| `Default index set`, `Events` | Backend index-set *titles* from data; the dev database contains sets literally named that. |
+| `events` | Index-type name from the backend (data). |
+| `Role` (H2, pl-PL) | `t('Roles')` rendering its correct Polish plural. |
+| `Sources` | Dashboard title from data (welcome-page quick-link card). |
+| `To pick up a draggable item...` | Third-party (react-aria/table) a11y string; left untranslated by decision. |
+
+Patterns that produced these (STATUS.md, "Patterns worth keeping"): translate at
+the render site and key backend strings exactly; never translate user content;
+a half-translated string means the *template* key is missing; interpolated
+backend strings are rebuilt from parts with an exact-suffix guard.
+
+## 3. Terminology shortlist (the work list)
+
+`termAudit.js` groups catalog messages by English source term and lists the
+Polish variants in use. Where a term shows several forms, the reviewer must pick
+the canonical form (or record why the mix is deliberate, e.g. grammatical case).
+Glossary ruling C1 applies: Collector, Sidecar and Forwarder are invariant
+product names in every locale -- pl-PL does not decline them.
+
+18 terms flagged; the heaviest by message count:
+
+| Term | Messages | Variants seen (top) |
+| --- | --- | --- |
+| failed | 327 | nieudany/nieudane family |
+| error | 259 | błąd/błędy family |
+| field | 159 | pole/pola family |
+| node | 140 | węzeł family vs Data Node (product) |
+| lookup | 100 | lookup (loanword) vs wyszukiwanie (glossary: tabela wyszukiwania) |
+| data node | 87 | Data Node (product) -- check declensions |
+| delete | 79 | usuń family vs delete |
+| remove | 38 | usuń family -- check delete/remove consistency |
+| view | 30 | widok family vs panel (glossary: Dashboard -> panel) |
+
+Full per-term output: appendix below.
+
+## 4. Knowingly untranslated (do not flag)
+
+- Third-party a11y strings (react-aria / table internals): "To pick up a
+  draggable item...", "Sort title descending" -- override points are
+  library-internal; upstream contribution is the correct path (decision
+  recorded in IDEAs.md).
+- Product and protocol names: Collector, Sidecar, Forwarder, Data Node, Beats,
+  CEF, GELF, Syslog, Kafka, AMQP, AWS, Palo Alto, OpenTelemetry, TCP/UDP --
+  English in every locale by ruling.
+- Input-type display names that are product names ("Beats", "GELF Kafka"...);
+  only descriptive ones were translated ("JSON path value from HTTP API").
+- Natural-language date ranges: the backend parser (Natty) is English-only; the
+  UI caveat says so. Backend follow-up recorded in IDEAs.md.
+- Backend-provided strings with interpolated values that could not be keyed
+  stably (none remain open; the port-help case is rebuilt from parts).
+
+## 5. Sign-off criteria
+
+1. Every term in section 3 has a recorded disposition (canonical form, or
+   "mix deliberate because ...").
+2. Spot-check of search / streams / inputs / system configurations found no
+   wrong-but-well-formed translation (the class gates cannot catch).
+3. Section 4 items confirmed as acceptable for a supported-locale advertise.
+4. STATUS.md updated: pl-PL moves from "review pending" to "reviewed".
+
+## Appendix: termAudit.js output (pl-PL)
+
+```
+
+? "pause"  (8 messages)
+       8  wstrzymać/wstrzymaj
+       5  wiadomości
+       5  przetwarzanie/przetwarzania/przegląd
+       3  strumień/strumienia
+       3  przyjmą/przychodzące/przy
+       2  udało
+
+? "resume"  (11 messages)
+       8  wznowić/wznowisz
+       5  wiadomości
+       5  przetwarzanie/przetwarzania/przegląd
+       4  udało
+       4  product
+       4  uruchamianie/uruchamiania
+
+? "node"  (140 messages)
+      91  węzła/węzłów/węzły
+      80  danych/danymi
+      72  node/nodes/nodeid
+      67  data/datanodeid/datanode
+      32  przez/przetwarzania/przed
+      26  udało
+
+? "role"  (21 messages)
+       9  rolę
+       9  rolename/role/roleid
+       9  przypisać/przyznawać/przyznaje
+       7  użytkownikom/użytkowników/użytkownik
+       6  roli
+       5  rola
+
+? "field"  (159 messages)
+      79  pola/polach
+      58  indeksów/indeksu/indeks
+      51  profil/profilu/profile
+      45  pole/polem
+      38  typu
+      31  zestawu/zestawów/zestaw
+
+? "delete"  (79 messages)
+      53  usunąć/usunie/usunięte
+      33  usuń
+      21  pewno
+      19  chcesz
+      18  udało
+      17  indeksów/indeks/index
+
+? "remove"  (38 messages)
+      29  usunąć/usunięcie
+      20  usuń
+      17  pewno
+      17  chcesz
+      10  strumieni/strumienie/strumień
+       6  wyjścia/wyjście/wyjść
+
+? "view"  (30 messages)
+      13  widoku/widok/widoczne
+       9  możesz/może
+       8  wyświetl/wyświetlić
+       8  wiadomości/wiadomość
+       7  indeksów/indeksie
+       6  zestawów/zestawu
+
+? "error"  (259 messages)
+     215  error/erroratinput
+     143  status/statusem/statusu
+     142  udało
+      63  powiodło/powiodła/powiadomienia
+      45  błąd
+      37  błędem/błędu/błędów
+
+? "failed"  (327 messages)
+     235  udało
+     193  error/errormessage/erroratinput
+     152  status/statusem/statystyk
+     108  wczytać/wczytywanie
+      91  powiodło/powiodła/powiadomienia
+      35  indeksów/indeksera/indeksowania
+
+? "active"  (29 messages)
+      21  aktywny/aktywnego/aktywne
+      19  indeksów/index/indeksu
+      10  uwierzytelniania
+      10  usługi/usługę/usług
+       9  active
+       8  directory
+
+? "inactive"  (7 messages)
+       7  nieaktywne/nieaktywności/nieaktywny
+       6  sidecars/sidecar/sidecarid
+       3  czas
+       2  którym
+       2  próg
+       1  znaleziono
+
+? "buffer"  (8 messages)
+       8  bufora/bufor
+       5  procesu
+       4  zrzutu/zrzut
+       2  udało
+       2  pobrać
+       2  pobieranie/pobierz
+
+? "adapter"  (41 messages)
+      42  adaptera/adapter/adapterów
+      31  danych
+       8  klucz/klucza/kluczy
+       5  żądania/żądać
+       5  adresów/adresu
+       5  używany/używasz/używa
+
+? "lookup"  (100 messages)
+     103  wyszukiwania/wyszukiwanie/wyszukać
+      66  tabeli/tabelę/tabel
+      20  klucz/klucza/kluczu
+      19  wartości/wartość/wartością
+      18  maili/mail/maila
+      17  wynik/wyników/wyniku
+
+? "alert"  (11 messages)
+      11  zdarzeń/zdarzenia/zdarzenie
+      10  alertów/alert/alerty
+       9  powiadomienia/powiadomień/powiadomienie
+       4  definicje/definicji
+       4  tworzyć/tworzenia
+       4  podstawie/podsumowań
+
+? "content pack"  (26 messages)
+      30  pack/packa/packs
+      29  content
+       5  zainstalować/zainstaluj/zainstalowaną
+       4  error
+       4  źródła
+       4  wersję/wersje/wersji
+
+? "data node"  (87 messages)
+      76  danych/danymi
+      63  data/datanodeid/datanode
+      59  węzła/węzłów/węzły
+      58  node/nodes
+      20  udało
+      20  uruchomić/uruchamianie/uruchamiasz
+
+18 term(s) with competing pl-PL renderings — needs a native to pick.
+A high count here is NOT automatically a bug: plurals, declensions and
+genuine synonym pairs all look like this. It is a shortlist, not a verdict.
+```

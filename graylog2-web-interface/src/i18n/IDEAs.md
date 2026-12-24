@@ -1,0 +1,188 @@
+# i18n ideas & decisions log
+
+Durable notes for the react-intl migration (`en-US`, `de-DE`, `pl-PL`).
+Companion to `STATUS.md` (state + gates) — this file records *decisions taken*
+and *ideas not yet acted on*.
+
+## Decisions
+
+### Natural-language time range is English-only (2026-12-23)
+
+The keyword time-range tab parses free text like "last week since monday"
+through `com.joestelmach.natty` on the backend (`NaturalDateParser.java` via
+`NaturalDateTesterResource`). Natty has **no Polish or German grammar support** —
+only English dates are parsed.
+
+Decision: state the limitation in the UI instead of implying the feature works
+in every locale. The English source of the help text was amended to
+`Specify the time frame for the search in natural language (English only).`
+and translated with the caveat in `de-DE` / `pl-PL`.
+
+- Follow-up (backend, out of scope for the web UI): add Natty language support
+  or swap the parser for a locale-aware one, then drop the caveat.
+
+### Polish number formatting follows the selected locale
+
+`util/NumberFormatting.ts` and `InputThroughputUtils.formatCount` use
+`getCurrentLocale()` from `i18n/translate.ts` instead of the browser locale,
+so `1,234,567` renders as `1.234.567` (de) / `1 234 567` (pl) regardless of
+the OS setting. ICU `#` in plural messages gets the same treatment for free.
+
+### Server-provided strings are translated at render-site chokepoints
+
+Field labels/descriptions from the server (`requested_configuration` of input
+and output types) go through `configurationforms/FieldHelpers.tsx`
+(`optionableLabel`, `fieldDescription`) and `EntityDataTable/TableHead.tsx`.
+Unknown ids fall through to the English source via `translate()`'s id
+fallback, so chokepoints are safe for arbitrary server data. New server-provided
+text only needs catalog keys for the locales we ship, not code changes.
+
+## Ideas / open work
+
+
+
+### Dialog-render tests
+
+`StreamDeleteModal.test.tsx` is the worked-out pattern (render in
+`AppIntlProvider`, force locale via localStorage, assert against
+`document.body.textContent`, check for leaked `{placeholder}`). Extending it
+to token delete, template delete, and index-set operations is mechanical.
+
+### Natty language support (backend)
+
+See decision above — tracked here so the UI caveat can be removed once the
+backend parser supports more locales.
+
+
+### Locale tiers — roadmap (2026-12-24, maintainer-approved)
+
+Tier 1 is fixed and shipped: **en-US** (source), **de-DE**, **pl-PL**, **fr-FR**.
+Tiers are order-of-attack, not cost: a cheap locale in a low tier waits, an
+expensive one in a high tier needs its gate first.
+
+- **Tier 2 — no engineering gate, clear demand:** en-GB, es, pt-BR, nl, tr, ro
+- **Tier 3 — engineering gate (CJK fonts/line-break; Cyrillic), derived-on-demand
+  or conditional:** ja, ko, uk, it, pt-PT (derived), ru (conditional)
+- **Tier 4 — separate catalogs / political-compliance decisions:** zh-CN, zh-TW
+- **Tier 5 — engineering gates beyond catalog work:** ar, he, fa (RTL); hi, id
+
+**Adjustments applied 2026-12-24 (maintainer):** pt-BR up from Tier 3 (Latin
+script, simple plurals, BR market size); it down to Tier 3 (weaker ops-tool
+UI-demand evidence); **nl, tr, ro added to Tier 2** on market evidence; pt-PT
+added in Tier 3 as a *derived* catalog (like en-GB), on demand only;
+**ru skipped** — political and market-policy decision — but it can be added to
+Tier 3 **if the product owner asks for it**.
+
+Notes per tier:
+
+- **en-GB** is a *derived* catalog (spelling + date order only; terminology = the
+  en-US column): the cheapest locale on the roadmap, pull-forwardable as a quick
+  win at any time.
+- **es**: pick neutral / Latin-American wording or tag it `es-419`; the locale
+  fallback already maps `es-419 → es`.
+- **pt-BR before pt-PT** (BR market size + SaaS localisation norms); pt-PT is a
+  derived catalog off pt-BR, on demand only.
+- **CJK (ja/ko/zh)**: single plural category, no spaces between words, font and
+  line-break QA is the gate; **zh-TW cannot be derived from zh-CN** — two
+  independent catalogs (幹/干/乾, 發/発/发).
+- **Nordics (sv/fi/no) deliberately skipped** — high English proficiency, weak
+  UI demand.
+- **Tier 5 gate — RTL mirroring:** ar/he/fa require layout mirroring
+  (direction, icons, sliders, charts) as prerequisite engineering — far bigger
+  than a catalog. **Nobody budgets these as catalog-only work.**
+- **Tier 5 gate — complex script:** hi needs Devanagari shaping and line-break
+  QA; id is Latin script (catalog-only once requested) but carries no demand
+  evidence yet — which is why both sit in the last tier.
+
+Supersedes the locale *list* in "Multi-locale expansion" below; the feasibility
+analysis there still stands.
+
+### Multi-locale expansion to 12 languages — POSTPONED (2026-12-23)
+
+Proposal: support en, de, es, fr, it, ja, pl, ko, pt-BR, uk, zh-CN, zh-TW
+(9 new on top of the shipped en-US/de-DE/pl-PL). User decision: postpone;
+recorded so the feasibility analysis is not lost. The locale list itself is
+superseded by "Locale tiers" above.
+
+**Feasibility (verified against the codebase):** the plumbing scales
+almost for free — `SUPPORTED_LOCALES` is a plain array; no hardcoded locale
+lists found outside `src/i18n/` (grep spot-check); TypeScript enforces a
+catalog + display name per locale (`Record<SupportedLocale, …>` makes a
+half-added language a compile error); `LanguageSelect` adapts automatically;
+`normalizeLocale`'s language-subtag fallback already covers `es-419→es`,
+`pt-PT→pt-BR`, `uk-UA→uk`, `ko-KR→ko`. The cost is content + QA, not code:
+~41k translations (9 × 4,550 keys); bundle grows ~1.35 MB → ~5.4 MB of
+JSON (all locales bundle even though one renders — wants per-locale
+lazy-loading; the domain split, `e2825b2861`, is the prerequisite and is
+done); plural categories differ per locale (pl/uk: one/few/many/other;
+es/fr/it/pt ≈ 2–3; ja/ko/zh: single category — render check catches
+mismatches).
+
+**Landmines specific to this list:**
+
+- zh-CN vs zh-TW are two independent catalogs (Traditional cannot be
+derived from Simplified: 幹/干/乾, 發/髮/发), and the current subtag
+  fallback mis-routes `zh-HK`/`zh-MO`/bare-`zh` Traditional users to
+  Simplified → `normalizeLocale` needs region-aware zh handling.
+- CJK: verify the theme font stack renders ja/ko/zh (tofu risk); these
+  scripts have no spaces → line-breaking/overflow QA does not transfer
+  from the de-DE clipping test. Korean honorifics are a style-guide
+  problem, not just translation.
+- None of the 12 are RTL → no RTL layout work.
+- The chart-axis fix (above) should land *first*: `%b %d` would show
+  English month names in 11 of 12 locales.
+
+**Phasing if revived:**
+
+0. Decide sourcing & quality bar per language (MT+review vs community vs
+   professional) — the gating decision. Unreviewed MT for ja/ko/zh/uk risks
+   repeating the Natty lesson (a polished translation implying quality or
+   functionality that isn't there is worse than English).
+1. Scaling infra: per-locale lazy-loaded catalogs; moment locale imports
+   for all 12 (`momentLocale.ts` currently imports de/pl only);
+   region-aware `normalizeLocale` (zh); CJK font fallback; chart-axis fix.
+2. Waves by risk: es/fr/it/pt-BR (Latin script, MT+review viable) →
+   uk (Slavic plurals, still Latin) → ja/ko/zh-CN/zh-TW (scripts, fonts,
+   register).
+
+**Interactions:** the glossary becomes per-language structured data at 12
+locales (a 12-column table doesn't fit in one MD file); the runtime
+sweep's English-prose heuristic needs non-Latin-script handling (detecting
+Latin characters inside CJK/Cyrillic text works, the function-word list
+does not).
+
+## Decisions recorded 2026-12-24 (maintainer: proceed with all open items)
+
+### Quality bar & sourcing (phasing step 0) — RESOLVED
+
+- Tier-1 locales (en-US, de-DE, pl-PL, fr-FR): catalogs are MT-assisted and
+  gate-verified (parity, script purity, ICU, render sweep). Quality bar: a
+  native-speaker review pass must complete before a locale is advertised as
+  supported; shortlists come from `termAudit.js` plus the adjudicated
+  non-bugs list in STATUS.md.
+- Future Tier-1 locales: same pipeline (MT + gates + human review).
+  Professional translation only when a locale carries revenue-critical
+  surface and budget exists.
+- Community sourcing: out of scope; there is no community channel yet.
+
+### Third-party a11y strings — RESOLVED (leave as-is)
+
+react-aria / table-library announcements ("To pick up a draggable item...",
+"Sort title descending") stay untranslated in-product. Override points live
+inside library internals and would be fragile across upgrades; the correct
+path is an upstream contribution, which is out of scope here. They remain in
+the RAW tail by decision, not by oversight.
+
+### Natty language support — SCOPED follow-up (backend)
+
+`NaturalDateParser.java` uses `com.joestelmach.natty`, whose grammars are
+English-only; pl/de natural-language ranges mis-parse silently. Options, in
+preference order:
+
+1. Contribute pl/de grammar files upstream (cleanest, slowest).
+2. Interim (current): the UI caveat tells users natural-language dates are
+   English-only; keep it until (1) lands.
+3. Do NOT swap parsers mid-release: date parsing is load-bearing for every
+   time-range control.
+
+Recorded as a backend-team item; no web-UI action until the parser changes.

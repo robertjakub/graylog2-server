@@ -25,6 +25,7 @@ import Spinner from 'components/common/Spinner';
 import { Section } from 'preflight/components/common';
 import useServerAvailability from 'preflight/hooks/useServerAvailability';
 import reloadPage from 'preflight/components/reloadPage';
+import { translate } from 'i18n/translate';
 
 const P = styled.p`
   max-width: 700px;
@@ -41,16 +42,17 @@ const WaitingForStartup = () => {
   }, [serverIsAvailable]);
 
   return (
-    <Section title="Configuration successful">
+    <Section title={translate('Configuration successful')}>
       <P>
-        The {productName} server is currently starting. Depending on your setup it may take a few minutes. This page
-        will automatically refresh once the {productName} server is reachable. You can always refresh manually, please
-        be aware that this page will not be visible afterwards.
+        {translate(
+          'The {product} server is currently starting. Depending on your setup it may take a few minutes. This page will automatically refresh once the {product} server is reachable. You can always refresh manually, please be aware that this page will not be visible afterwards.',
+          { product: productName },
+        )}
       </P>
 
       <Space h="md" />
       <b>
-        <Spinner delay={0} text={`Waiting for ${productName} server ...`} />
+        <Spinner delay={0} text={translate('Waiting for {product} server ...', { product: productName })} />
       </b>
     </Section>
   );

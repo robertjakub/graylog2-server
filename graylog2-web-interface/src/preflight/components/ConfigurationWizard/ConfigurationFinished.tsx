@@ -19,6 +19,7 @@ import * as React from 'react';
 import { Title, Space } from 'preflight/components/common';
 import Button from 'components/bootstrap/Button';
 import ResumeStartupButton from 'preflight/components/ResumeStartupButton';
+import { translate } from 'i18n/translate';
 
 type Props = {
   isSkippingProvisioning: boolean;
@@ -33,19 +34,24 @@ const ConfigurationFinished = ({
 }: Props) => {
   const description = isSkippingProvisioning ? (
     <>
-      You&apos;ve finished the configuration successfully. You can still{' '}
-      <Button onClick={() => setIsSkippingProvisioning(false)} bsSize="xs">
-        go back
-      </Button>{' '}
-      to provision the certificates.
+      {translate(
+        "You've finished the configuration successfully. You can still {goBack} to provision the certificates.",
+        {
+          goBack: (
+            <Button onClick={() => setIsSkippingProvisioning(false)} bsSize="xs">
+              {translate('go back')}
+            </Button>
+          ),
+        },
+      )}
     </>
   ) : (
-    'The provisioning has been successful and all data nodes are secured and reachable.'
+    translate('The provisioning has been successful and all data nodes are secured and reachable.')
   );
 
   return (
     <div>
-      <Title order={3}>Configuration finished</Title>
+      <Title order={3}>{translate('Configuration finished')}</Title>
       <p>{description}</p>
       <Space h="md" />
       <ResumeStartupButton setIsWaitingForStartup={setIsWaitingForStartup} />

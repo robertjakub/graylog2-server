@@ -24,6 +24,7 @@ import Spinner from 'components/common/Spinner';
 import Alert from 'components/bootstrap/Alert';
 import useDataNodes from 'preflight/hooks/useDataNodes';
 import DataNodeBadge from 'components/datanode/DataNodeList/DataNodeBadge';
+import { translate } from 'i18n/translate';
 
 const P = styled.p`
   max-width: 700px;
@@ -48,11 +49,13 @@ const DataNodesOverview = () => {
   return (
     <>
       <P>
-        <ProductName /> data nodes offer a better integration with <ProductName /> and simplify future updates. Once a{' '}
-        <ProductName /> data node is running and you configured the certificate authority, you can resume startup.
+        {translate(
+          '{product} data nodes offer a better integration with {product} and simplify future updates. Once a {product} data node is running and you configured the certificate authority, you can resume startup.',
+          { product: <ProductName /> },
+        )}
       </P>
       <P>
-        These are the data nodes which are currently registered. The list is constantly updated.{' '}
+        {translate('These are the data nodes which are currently registered. The list is constantly updated.')}{' '}
         {isFetchingDataNodes && <Spinner text="" />}
       </P>
       {!!dataNodes.length && (
@@ -62,16 +65,18 @@ const DataNodesOverview = () => {
             {dataNodes.map(({ hostname, transport_address, short_node_id, status, error_msg }) => (
               <List.Item key={short_node_id}>
                 <DataNodeBadge status={status} nodeId={short_node_id} transportAddress={transport_address} />
-                <span title="Transport address">{transport_address}</span>
+                <span title={translate('Transport address')}>{transport_address}</span>
                 {' – '}
-                <span title="Hostname">{hostname}</span>
+                <span title={translate('Hostname')}>{hostname}</span>
                 {error_msg && <Error message={error_msg} />}
               </List.Item>
             ))}
           </List>
         </>
       )}
-      {!dataNodes.length && !isInitialLoadingDataNodes && <Alert bsStyle="info">No data nodes have been found.</Alert>}
+      {!dataNodes.length && !isInitialLoadingDataNodes && (
+        <Alert bsStyle="info">{translate('No data nodes have been found.')}</Alert>
+      )}
       <Space h="md" />
     </>
   );

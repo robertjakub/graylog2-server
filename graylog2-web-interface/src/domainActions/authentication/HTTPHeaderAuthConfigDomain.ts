@@ -20,11 +20,12 @@ import type { HTTPHeaderAuthConfigJSON } from 'logic/authentication/HTTPHeaderAu
 import HTTPHeaderAuthConfig from 'logic/authentication/HTTPHeaderAuthConfig';
 import UserNotification from 'util/UserNotification';
 import { defaultOnError } from 'util/conditional/onError';
+import { translate } from 'i18n/translate';
 
 const load = (): Promise<HTTPHeaderAuthConfig> =>
   defaultOnError(
     SystemAuthenticationHTTPHeaderAuthConfig.getConfig().then(HTTPHeaderAuthConfig.fromJSON),
-    'Loading HTTP header authentication config failed',
+    translate('Loading HTTP header authentication config failed'),
   );
 
 const update = (payload: HTTPHeaderAuthConfigJSON): Promise<HTTPHeaderAuthConfig> => {
@@ -32,12 +33,14 @@ const update = (payload: HTTPHeaderAuthConfigJSON): Promise<HTTPHeaderAuthConfig
 
   return promise
     .then((result) => {
-      UserNotification.success('Successfully updated HTTP header authentication config');
+      UserNotification.success(translate('Successfully updated HTTP header authentication config'));
 
       return result;
     })
     .catch((error) => {
-      UserNotification.error(`Updating HTTP header authentication config failed with status: ${error}`);
+      UserNotification.error(
+        translate('Updating HTTP header authentication config failed with status: {error}', { error: error }),
+      );
       throw error;
     });
 };

@@ -23,6 +23,7 @@ import Section from 'preflight/components/common/Section';
 import DataNodesOverview from 'preflight/components/Setup/DataNodesOverview';
 import DocumentationLink from 'components/support/DocumentationLink';
 import ConfigurationWizard from 'preflight/components/ConfigurationWizard';
+import { translate } from 'i18n/translate';
 
 const P = styled.p`
   max-width: 700px;
@@ -37,22 +38,32 @@ const Setup = ({ setIsWaitingForStartup }: Props) => {
 
   return (
     <>
-      <Section title="Welcome!" titleOrder={1} dataTestid="welcome-section">
+      <Section title={translate('Welcome!')} titleOrder={1} dataTestid="welcome-section">
         <P>
-          It looks like you are starting {productName} for the first time and have not configured a data node.
+          {translate(
+            'It looks like you are starting {product} for the first time and have not configured a data node.',
+            { product: productName },
+          )}
           <br />
-          Data nodes allow you to index and search through all the messages in your {productName} message database.
+          {translate(
+            'Data nodes allow you to index and search through all the messages in your {product} message database.',
+            { product: productName },
+          )}
         </P>
         <P>
-          You can either implement a{' '}
-          <DocumentationLink page={DocsHelper.PAGES.GRAYLOG_DATA_NODE} text={`${productName} data node`} />{' '}
-          (recommended) or you can configure an{' '}
-          <DocumentationLink page={DocsHelper.PAGES.OPEN_SEARCH_SETUP} text="OpenSearch" /> node manually. For the
-          manual OpenSearch configuration you need to adjust the {productName} configuration and restart the{' '}
-          {productName} server. After the restart this page will not show up again.
+          {translate(
+            'You can either implement a {dataNodeLink} (recommended) or you can configure an {openSearchLink} node manually. For the manual OpenSearch configuration you need to adjust the {product} configuration and restart the {product} server. After the restart this page will not show up again.',
+            {
+              dataNodeLink: (
+                <DocumentationLink page={DocsHelper.PAGES.GRAYLOG_DATA_NODE} text={`${productName} data node`} />
+              ),
+              openSearchLink: <DocumentationLink page={DocsHelper.PAGES.OPEN_SEARCH_SETUP} text="OpenSearch" />,
+              product: productName,
+            },
+          )}
         </P>
       </Section>
-      <Section title={`${productName} Data Nodes`} titleOrder={2}>
+      <Section title={translate('{product} Data Nodes', { product: productName })} titleOrder={2}>
         <DataNodesOverview />
         <ConfigurationWizard setIsWaitingForStartup={setIsWaitingForStartup} />
       </Section>

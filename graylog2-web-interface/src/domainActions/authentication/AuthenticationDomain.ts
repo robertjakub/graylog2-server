@@ -27,23 +27,30 @@ import {
   loadAuthBackendUsersPaginated,
   loadActiveAuthBackendType,
 } from 'hooks/useAuthentication';
+import { translate } from 'i18n/translate';
 
 import notifyingAction from '../notifyingAction';
 
 const create = notifyingAction({
   action: createAuthBackend,
   success: (authBackend) => ({
-    message: `Authentication service "${authBackend.title} was created successfully`,
+    message: translate('Authentication service "{title}" was created successfully', { title: authBackend.title }),
   }),
   error: (error, authBackend) => ({
-    message: `Creating authentication service "${authBackend.title}" failed with status: ${error}`,
+    message: translate('Creating authentication service "{title}" failed with status: {error}', {
+      title: authBackend.title,
+      error: error,
+    }),
   }),
 });
 
 const load = notifyingAction({
   action: loadAuthBackend,
   error: (error, authBackendId) => ({
-    message: `Loading authentication service with id "${authBackendId}" failed with status: ${error}`,
+    message: translate('Loading authentication service with id "{authBackendId}" failed with status: {error}', {
+      authBackendId: authBackendId,
+      error: error,
+    }),
   }),
   notFoundRedirect: true,
 });
@@ -51,72 +58,86 @@ const load = notifyingAction({
 const loadActive = notifyingAction({
   action: loadActiveAuthBackend,
   error: (error) => ({
-    message: `Loading active authentication service failed with status: ${error}`,
+    message: translate('Loading active authentication service failed with status: {error}', { error: error }),
   }),
 });
 
 const update = notifyingAction({
   action: updateAuthBackend,
   success: (_authBackendId, authBackend) => ({
-    message: `Authentication service "${authBackend.title}" was updated successfully`,
+    message: translate('Authentication service "{title}" was updated successfully', { title: authBackend.title }),
   }),
   error: (error, _authBackendId, authBackend) => ({
-    message: `Updating authentication service "${authBackend.title}" failed with status: ${error}`,
+    message: translate('Updating authentication service "{title}" failed with status: {error}', {
+      title: authBackend.title,
+      error: error,
+    }),
   }),
 });
 
 const deleteBackend = notifyingAction({
   action: (backendId: string, _authBackendTitle: string) => deleteAuthBackend(backendId),
   success: (_authBackendId, authBackendTitle) => ({
-    message: `Authentication service "${authBackendTitle} was deleted successfully`,
+    message: translate('Authentication service "{authBackendTitle}" was deleted successfully', { authBackendTitle }),
   }),
   error: (error, _authBackendId, authBackendTitle) => ({
-    message: `Deleting authentication service "${authBackendTitle}" failed with status: ${error}`,
+    message: translate('Deleting authentication service "{authBackendTitle}" failed with status: {error}', {
+      authBackendTitle: authBackendTitle,
+      error: error,
+    }),
   }),
 });
 
 const testConnection = notifyingAction({
   action: testAuthConnection,
   error: (error) => ({
-    message: `Connection test failed with status: ${error}`,
+    message: translate('Connection test failed with status: {error}', { error: error }),
   }),
 });
 
 const testLogin = notifyingAction({
   action: testAuthLogin,
   error: (error) => ({
-    message: `Login test failed with status: ${error}`,
+    message: translate('Login test failed with status: {error}', { error: error }),
   }),
 });
 
 const setActiveBackend = notifyingAction({
   action: (backendId: string, _authBackendTitle: string) => setActiveAuthBackend(backendId),
   success: (authBackendId, authBackendTitle) => ({
-    message: `Authentication service "${authBackendTitle} was ${authBackendId ? 'activated' : 'deactivated'} successfully`,
+    message: authBackendId
+      ? translate('Authentication service "{authBackendTitle}" was activated successfully', { authBackendTitle })
+      : translate('Authentication service "{authBackendTitle}" was deactivated successfully', { authBackendTitle }),
   }),
   error: (error, _authBackendId, authBackendTitle) => ({
-    message: `Activating authentication service "${authBackendTitle}" failed with status: ${error}`,
+    message: translate('Activating authentication service "{authBackendTitle}" failed with status: {error}', {
+      authBackendTitle: authBackendTitle,
+      error: error,
+    }),
   }),
 });
 
 const loadBackendsPaginated = notifyingAction({
   action: loadAuthBackendsPaginated,
   error: (error) => ({
-    message: `Loading authentication services failed with status: ${error}`,
+    message: translate('Loading authentication services failed with status: {error}', { error: error }),
   }),
 });
 
 const loadUsersPaginated = notifyingAction({
   action: loadAuthBackendUsersPaginated,
   error: (authBackendId, error) => ({
-    message: `Loading synchronized users for authentication service with id "${authBackendId}" failed with status: ${error}`,
+    message: translate(
+      'Loading synchronized users for authentication service with id "{authBackendId}" failed with status: {error}',
+      { authBackendId: authBackendId, error: error },
+    ),
   }),
 });
 
 const loadActiveBackendType = notifyingAction({
   action: loadActiveAuthBackendType,
   error: (error) => ({
-    message: `Loading active authentication service type failed with status: ${error}`,
+    message: translate('Loading active authentication service type failed with status: {error}', { error: error }),
   }),
 });
 

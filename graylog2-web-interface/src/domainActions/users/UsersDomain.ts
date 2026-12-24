@@ -28,23 +28,31 @@ import {
   loadUsersPaginated,
   setUserStatus,
 } from 'hooks/useUsers';
+import { translate } from 'i18n/translate';
 
 import notifyingAction from '../notifyingAction';
 
 const create = notifyingAction({
   action: createUser,
   success: (user) => ({
-    message: `User "${user?.first_name} ${user?.last_name}" was created successfully`,
+    message: translate('User "{first_name} {last_name}" was created successfully', {
+      first_name: user?.first_name,
+      last_name: user?.last_name,
+    }),
   }),
   error: (error, user) => ({
-    message: `Creating user "${user?.first_name} ${user?.last_name}" failed with status: ${error}`,
+    message: translate('Creating user "{first_name} {last_name}" failed with status: {error}', {
+      first_name: user?.first_name,
+      last_name: user?.last_name,
+      error: error,
+    }),
   }),
 });
 
 const load = notifyingAction({
   action: loadUser,
   error: (error, userId) => ({
-    message: `Loading user with id "${userId}" failed with status: ${error}`,
+    message: translate('Loading user with id "{userId}" failed with status: {error}', { userId: userId, error: error }),
   }),
   notFoundRedirect: true,
 });
@@ -52,7 +60,10 @@ const load = notifyingAction({
 const loadByUsername = notifyingAction({
   action: loadUserByUsername,
   error: (error, username) => ({
-    message: `Loading user with username "${username}" failed with status: ${error}`,
+    message: translate('Loading user with username "{username}" failed with status: {error}', {
+      username: username,
+      error: error,
+    }),
   }),
   notFoundRedirect: true,
 });
@@ -60,74 +71,92 @@ const loadByUsername = notifyingAction({
 const update = notifyingAction({
   action: (userId: string, request: UserUpdate, _fullName: string) => updateUser(userId, request),
   success: (_userId, _payload, fullName) => ({
-    message: `User "${fullName}" was updated successfully`,
+    message: translate('User "{fullName}" was updated successfully', { fullName: fullName }),
   }),
   error: (error, _userId, _payload, fullName) => ({
-    message: `Updating user "${fullName}" failed with status: ${error}`,
+    message: translate('Updating user "{fullName}" failed with status: {error}', { fullName: fullName, error: error }),
   }),
 });
 
 const deleteAction = notifyingAction({
   action: (userId: string, _fullName: string) => deleteUser(userId),
   success: (_userId, fullName) => ({
-    message: `User "${fullName}" was deleted successfully`,
+    message: translate('User "{fullName}" was deleted successfully', { fullName: fullName }),
   }),
   error: (error, _userId, fullName) => ({
-    message: `Deleting user "${fullName}" failed with status: ${error}`,
+    message: translate('Deleting user "{fullName}" failed with status: {error}', { fullName: fullName, error: error }),
   }),
 });
 
 const changePassword = notifyingAction({
   action: changeUserPassword,
   success: () => ({
-    message: 'Password was changed successfully ',
+    message: translate('Password was changed successfully'),
   }),
   error: (error, userId) => ({
-    message: `Changing password for user with id "${userId}" failed with status: ${error}`,
+    message: translate('Changing password for user with id "{userId}" failed with status: {error}', {
+      userId: userId,
+      error: error,
+    }),
   }),
 });
 
 const createToken = notifyingAction({
   action: createUserToken,
   success: (_userId, tokenName) => ({
-    message: `Token "${tokenName}" created successfully`,
+    message: translate('Token "{tokenName}" created successfully', { tokenName: tokenName }),
   }),
   error: (error, userId, tokenName) => ({
-    message: `Creating token "${tokenName}" for user with id "${userId}" failed with status: ${error}`,
+    message: translate('Creating token "{tokenName}" for user with id "{userId}" failed with status: {error}', {
+      tokenName: tokenName,
+      userId: userId,
+      error: error,
+    }),
   }),
 });
 
 const loadTokens = notifyingAction({
   action: loadUserTokens,
   error: (error, userId) => ({
-    message: `Loading tokens for user with id "${userId}" failed with status: ${error}`,
+    message: translate('Loading tokens for user with id "{userId}" failed with status: {error}', {
+      userId: userId,
+      error: error,
+    }),
   }),
 });
 
 const deleteToken = notifyingAction({
   action: (userId: string, tokenId: string, _tokenName: string) => deleteUserToken(userId, tokenId),
   success: (_userId, _tokenId, tokenName) => ({
-    message: `Token "${tokenName}" deleted successfully`,
+    message: translate('Token "{tokenName}" deleted successfully', { tokenName: tokenName }),
   }),
   error: (error, userId, _tokenId, tokenName) => ({
-    message: `Deleting token "${tokenName}" for user with id "${userId}" failed with status: ${error}`,
+    message: translate('Deleting token "{tokenName}" for user with id "{userId}" failed with status: {error}', {
+      tokenName: tokenName,
+      userId: userId,
+      error: error,
+    }),
   }),
 });
 
 const loadUsersPaginatedAction = notifyingAction({
   action: loadUsersPaginated,
   error: (error) => ({
-    message: `Loading users failed with status: ${error}`,
+    message: translate('Loading users failed with status: {error}', { error: error }),
   }),
 });
 
 const setStatus = notifyingAction({
   action: setUserStatus,
   success: (userId, accountStatus) => ({
-    message: `User "${userId}" was set to ${accountStatus}`,
+    message: translate('User "{userId}" was set to {accountStatus}', { userId: userId, accountStatus: accountStatus }),
   }),
   error: (error, userId, accountStatus) => ({
-    message: `Updating user ("${userId}") to ${accountStatus} failed with status: ${error}`,
+    message: translate('Updating user ("{userId}") to {accountStatus} failed with status: {error}', {
+      userId: userId,
+      accountStatus: accountStatus,
+      error: error,
+    }),
   }),
 });
 

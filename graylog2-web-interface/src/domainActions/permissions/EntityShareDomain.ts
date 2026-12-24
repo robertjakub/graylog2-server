@@ -24,6 +24,7 @@ import {
 } from 'api/entity-share';
 import type { GRN } from 'logic/permissions/types';
 import type { EntityCreateSharePayload, EntitySharePayload } from 'actions/permissions/EntityShareActions';
+import { translate } from 'i18n/translate';
 
 import notifyingAction from '../notifyingAction';
 
@@ -31,7 +32,11 @@ const prepare = notifyingAction({
   action: (_entityType: string, _entityTitle: string, entityGRN: GRN, payload?: Optional<EntitySharePayload>) =>
     prepareEntityShare(entityGRN, payload),
   error: (error, entityType, entityName) => ({
-    message: `Preparing shares for ${entityType} "${entityName}" failed with status: ${error}`,
+    message: translate('Preparing shares for {entityType} "{entityName}" failed with status: {error}', {
+      entityType: entityType,
+      entityName: entityName,
+      error: error,
+    }),
   }),
 });
 
@@ -39,7 +44,11 @@ const prepareCreate = notifyingAction({
   action: (_entityType: string, _entityTitle: string, payload?: EntityCreateSharePayload) =>
     prepareEntityCreateShare(payload),
   error: (error, entityType, entityName) => ({
-    message: `Preparing shares for ${entityType} "${entityName}" failed with status: ${error}`,
+    message: translate('Preparing shares for {entityType} "{entityName}" failed with status: {error}', {
+      entityType: entityType,
+      entityName: entityName,
+      error: error,
+    }),
   }),
 });
 
@@ -47,17 +56,27 @@ const update = notifyingAction({
   action: (_entityType: string, _entityTitle: string, entityGRN: GRN, payload: EntitySharePayload) =>
     updateEntityShare(entityGRN, payload),
   error: (error, entityType, entityName) => ({
-    message: `Updating shares for ${entityType} "${entityName}" failed with status: ${error}`,
+    message: translate('Updating shares for {entityType} "{entityName}" failed with status: {error}', {
+      entityType: entityType,
+      entityName: entityName,
+      error: error,
+    }),
   }),
   success: (entityType, entityName) => ({
-    message: `Shares for ${entityType} "${entityName}" updated successfully`,
+    message: translate('Shares for {entityType} "{entityName}" updated successfully', {
+      entityType: entityType,
+      entityName: entityName,
+    }),
   }),
 });
 
 const loadUserSharesPaginatedAction = notifyingAction({
   action: (userId: string, pagination) => loadUserSharesPaginated(userId, pagination),
   error: (error, userId) => ({
-    message: `Loading entities which got shared for user with id "${userId}" failed with status: ${error}`,
+    message: translate('Loading entities which got shared for user with id "{userId}" failed with status: {error}', {
+      userId: userId,
+      error: error,
+    }),
   }),
 });
 

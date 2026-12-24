@@ -24,6 +24,7 @@ import Icon from 'components/common/Icon';
 import DocsHelper from 'util/DocsHelper';
 import useResourceCustomization from 'brand-customization/useResourceCustomization';
 import MenuItem from 'components/bootstrap/menuitem/MenuItem';
+import { translate } from 'i18n/translate';
 
 const StyledButton = styled(Button)(
   ({ theme }) => css`
@@ -41,32 +42,32 @@ const HelpMenu = () => {
       <Menu.Target>
         <StyledButton>
           <Text fw={500} size="sm" mr={3}>
-            Get Help
+            {translate('Get Help')}
           </Text>
           <Icon name="keyboard_arrow_down" />
         </StyledButton>
       </Menu.Target>
       <Menu.Dropdown>
         <MenuItem component="a" href={DocsHelper.versionedDocsHomePage()} target="_blank" icon="open_in_new">
-          Documentation
+          {translate('Documentation')}
         </MenuItem>
         <MenuItem
           component="a"
           href={DocsHelper.toString(DocsHelper.PAGES.CHANGELOG)}
           target="_blank"
           icon="open_in_new">
-          Changelogs
+          {translate('Changelogs')}
         </MenuItem>
         <MenuItem
           component="a"
           href={DocsHelper.toString(DocsHelper.PAGES.OPERATIONS_CHANGELOG)}
           target="_blank"
           icon="open_in_new">
-          Operations changelogs
+          {translate('Operations changelogs')}
         </MenuItem>
         {enabled && (
           <MenuItem component="a" href={url} target="_blank" icon="open_in_new">
-            Support
+            {translate('Support')}
           </MenuItem>
         )}
       </Menu.Dropdown>

@@ -19,6 +19,7 @@ import * as React from 'react';
 
 import Alert from 'components/bootstrap/Alert';
 import isSecureConnection from 'preflight/util/IsSecureConnection';
+import { translate } from 'i18n/translate';
 
 type Props = {
   renderIfSecure?: React.ReactElement;
@@ -34,10 +35,18 @@ const UnsecureConnectionAlert = ({ renderIfSecure = undefined }: Props) => {
   return (
     <Alert bsStyle="warning">
       {connectionIsSecure === 'NO' && (
-        <>Your connection is not secure. Please be aware the information will be sent to the server unencrypted.</>
+        <>
+          {translate(
+            'Your connection is not secure. Please be aware the information will be sent to the server unencrypted.',
+          )}
+        </>
       )}
       {connectionIsSecure === 'MAYBE' && (
-        <>Your connection may not be secure. Please be aware the information may be sent to the server unencrypted.</>
+        <>
+          {translate(
+            'Your connection may not be secure. Please be aware the information may be sent to the server unencrypted.',
+          )}
+        </>
       )}
     </Alert>
   );

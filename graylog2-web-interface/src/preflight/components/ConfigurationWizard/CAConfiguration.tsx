@@ -19,6 +19,7 @@ import styled, { css } from 'styled-components';
 
 import Tabs from 'components/bootstrap/Tabs';
 import { Title, Space } from 'preflight/components/common';
+import { translate } from 'i18n/translate';
 
 import CACreateForm from './CACreateForm';
 import CAUpload from './CAUpload';
@@ -33,17 +34,17 @@ const StyledTabs = styled(Tabs)(
 
 const CAConfiguration = () => (
   <>
-    <Title order={3}>Configure Certificate Authority</Title>
+    <Title order={3}>{translate('Configure Certificate Authority')}</Title>
     <p>
-      In this first step you can either upload or create a new certificate authority.
+      {translate('In this first step you can either upload or create a new certificate authority.')}
       <br />
-      Using it we can provision your data nodes with certificates easily.
+      {translate('Using it we can provision your data nodes with certificates easily.')}
     </p>
     <Space h="md" />
     <StyledTabs defaultValue="create">
       <Tabs.List>
-        <Tabs.Tab value="create">Create new CA</Tabs.Tab>
-        <Tabs.Tab value="upload">Upload CA</Tabs.Tab>
+        <Tabs.Tab value="create">{translate('Create new CA')}</Tabs.Tab>
+        <Tabs.Tab value="upload">{translate('Upload CA')}</Tabs.Tab>
       </Tabs.List>
 
       <Tabs.Panel value="upload" pt="xs">

@@ -25,6 +25,7 @@ import Button from 'components/bootstrap/Button';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 import { QUERY_KEY as DATA_NODES_CA_QUERY_KEY } from 'preflight/hooks/useDataNodesCA';
 
 type FormValues = {};
@@ -33,18 +34,19 @@ const createCA = (caData: FormValues) => fetch('POST', qualifyUrl('/api/ca/creat
 
 const CACreateForm = () => {
   const productName = useProductName();
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
 
   const { mutateAsync: onCreateCA } = useMutation({
     mutationFn: createCA,
 
     onSuccess: () => {
-      UserNotification.success('CA created successfully');
+      UserNotification.success(t('CA created successfully'));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_CA_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`CA creation failed with error: ${error}`);
+      UserNotification.error(t('CA creation failed with error: {error}', { error }));
     },
   });
 
@@ -53,8 +55,10 @@ const CACreateForm = () => {
   return (
     <div>
       <p>
-        Here you can quickly create a new certificate authority. All you need to do is to click on the &ldquo;Create
-        CA&rdquo; button. The CA should only be used to secure your {productName} data nodes.
+        {t(
+          'Here you can quickly create a new certificate authority. All you need to do is to click on the “Create CA” button. The CA should only be used to secure your {product} data nodes.',
+          { product: productName },
+        )}
       </p>
       <Space h="xs" />
       <Formik
@@ -62,10 +66,15 @@ const CACreateForm = () => {
         onSubmit={(formValues: FormValues) => onSubmit(formValues)}>
         {({ isSubmitting, isValid }) => (
           <Form>
-            <FormikInput placeholder="Organization Name" name="organization" label="Organization Name" required />
+            <FormikInput
+              placeholder={t('Organization Name')}
+              name="organization"
+              label={t('Organization Name')}
+              required
+            />
             <Space h="md" />
             <Button bsStyle="info" disabled={isSubmitting || !isValid} type="submit">
-              {isSubmitting ? 'Creating CA...' : 'Create CA'}
+              {isSubmitting ? t('Creating CA...') : t('Create CA')}
             </Button>
           </Form>
         )}

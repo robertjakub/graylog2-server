@@ -23,12 +23,14 @@ import { Formik, Form, Field } from 'formik';
 import Icon from 'components/common/Icon';
 import { fetchMultiPartFormData } from 'logic/rest/FetchProvider';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 import { Input, FormikInput, Space } from 'preflight/components/common';
 import Button from 'components/bootstrap/Button';
 import { qualifyUrl } from 'util/URLUtils';
 import { QUERY_KEY as DATA_NODES_CA_QUERY_KEY } from 'preflight/hooks/useDataNodesCA';
 import UnsecureConnectionAlert from 'preflight/components/ConfigurationWizard/UnsecureConnectionAlert';
 import Dropzone from 'components/common/Dropzone';
+import { translate } from 'i18n/translate';
 
 type FormValues = {
   files?: Array<File>;
@@ -80,11 +82,11 @@ const validate = (formValues: FormValues) => {
   let errors = {};
 
   if (!formValues.files?.length) {
-    errors = { ...errors, files: 'Please upload a file.' };
+    errors = { ...errors, files: translate('Please upload a file.') };
   }
 
   if (formValues.files?.length > 1) {
-    errors = { ...errors, files: 'Please upload only a single file.' };
+    errors = { ...errors, files: translate('Please upload only a single file.') };
   }
 
   return errors;
@@ -96,20 +98,21 @@ const Explanation = styled.p`
 
 const CAUpload = () => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const onRejectUpload = useCallback(() => {
-    UserNotification.error('CA upload failed');
-  }, []);
+    UserNotification.error(t('CA upload failed'));
+  }, [t]);
 
   const { mutateAsync: onProcessUpload, isPending: isLoading } = useMutation({
     mutationFn: submitUpload,
 
     onSuccess: () => {
-      UserNotification.success('CA uploaded successfully');
+      UserNotification.success(t('CA uploaded successfully'));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_CA_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`CA upload failed with error: ${error}`);
+      UserNotification.error(t('CA upload failed with error: {error}', { error }));
     },
   });
 
@@ -123,15 +126,15 @@ const CAUpload = () => {
       {({ isSubmitting, isValid }) => (
         <Form>
           <Explanation>
-            Here you can upload your existing CA. You need to upload a single file containing both private key
-            (encrypted or unencrypted), the CA certificate as well as any intermediate certificates. The file can be in
-            PEM or in PKCS#12 format. If your private key is encrypted, you also need to supply its password.
+            {t(
+              'Here you can upload your existing CA. You need to upload a single file containing both private key (encrypted or unencrypted), the CA certificate as well as any intermediate certificates. The file can be in PEM or in PKCS#12 format. If your private key is encrypted, you also need to supply its password.',
+            )}
           </Explanation>
           <Field name="files">
             {({ field: { name, onChange, value }, meta: { error } }) => (
               <>
                 <Input.Label required htmlFor="ca-dropzone">
-                  Certificate Authority
+                  {t('Certificate Authority')}
                 </Input.Label>
                 <CADropzone
                   onDrop={(files) => onChange({ target: { name, value: files } })}
@@ -148,7 +151,7 @@ const CAUpload = () => {
                     <Dropzone.Idle>
                       <Icon name="draft" type="regular" size="2x" />
                     </Dropzone.Idle>
-                    <div>Drag CA here or click to select file</div>
+                    <div>{t('Drag CA here or click to select file')}</div>
                   </DropzoneInner>
                 </CADropzone>
                 <Files>
@@ -172,10 +175,10 @@ const CAUpload = () => {
             )}
           </Field>
 
-          <FormikInput placeholder="Password" name="password" type="password" label="Password" />
+          <FormikInput placeholder={t('Password')} name="password" type="password" label={t('Password')} />
           <UnsecureConnectionAlert renderIfSecure={<Space h="md" />} />
           <Button disabled={!isValid} type="submit" bsStyle="info">
-            {isSubmitting ? 'Uploading CA...' : 'Upload CA'}
+            {isSubmitting ? t('Uploading CA...') : t('Upload CA')}
           </Button>
         </Form>
       )}

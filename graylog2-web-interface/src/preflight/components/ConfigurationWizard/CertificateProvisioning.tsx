@@ -24,6 +24,7 @@ import { Title, Group, Space } from 'preflight/components/common';
 import Alert from 'components/bootstrap/Alert';
 import URLUtils from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 import useDataNodes, { DATA_NODES_OVERVIEW_QUERY_KEY } from 'preflight/hooks/useDataNodes';
 import Button from 'components/bootstrap/Button';
 
@@ -35,6 +36,7 @@ type Props = {
 
 const CertificateProvisioning = ({ onSkipProvisioning }: Props) => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const { data: dataNodes, isInitialLoading } = useDataNodes();
   const [isProvisioning, setIsProvisioning] = useState(false);
 
@@ -42,12 +44,12 @@ const CertificateProvisioning = ({ onSkipProvisioning }: Props) => {
     mutationFn: onProvisionCertificate,
 
     onSuccess: () => {
-      UserNotification.success('Started certificate provisioning successfully');
+      UserNotification.success(t('Started certificate provisioning successfully'));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_OVERVIEW_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`Starting certificate provisioning failed with error: ${error}`);
+      UserNotification.error(t('Starting certificate provisioning failed with error: {error}', { error }));
       queryClient.invalidateQueries({ queryKey: DATA_NODES_OVERVIEW_QUERY_KEY });
       setIsProvisioning(false);
     },
@@ -60,25 +62,25 @@ const CertificateProvisioning = ({ onSkipProvisioning }: Props) => {
 
   return (
     <div>
-      <Title order={3}>Provision certificates</Title>
+      <Title order={3}>{t('Provision certificates')}</Title>
       <p>
-        Certificate authority has been configured successfully.
+        {t('Certificate authority has been configured successfully.')}
         <br />
-        You can now provision certificate for your data nodes.
+        {t('You can now provision certificate for your data nodes.')}
       </p>
       {!dataNodes.length && !isInitialLoading ? (
         <Alert bsStyle="warning">
-          At least one <ProductName /> data node needs to run before the certificate can be provisioned.
+          {t('At least one')} <ProductName /> {t('data node needs to run before the certificate can be provisioned.')}
         </Alert>
       ) : (
         <Space h="sm" />
       )}
       <Group>
         <Button bsStyle="info" onClick={() => onSubmit()} disabled={!dataNodes.length || isProvisioning}>
-          {isProvisioning ? 'Provisioning certificate...' : 'Provision certificate and continue'}
+          {isProvisioning ? t('Provisioning certificate...') : t('Provision certificate and continue')}
         </Button>
         <Button onClick={() => onSkipProvisioning()} disabled={isProvisioning}>
-          Skip provisioning
+          {t('Skip provisioning')}
         </Button>
       </Group>
     </div>

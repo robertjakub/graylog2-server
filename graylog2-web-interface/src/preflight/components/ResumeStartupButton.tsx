@@ -24,6 +24,7 @@ import useDataNodes from 'preflight/hooks/useDataNodes';
 import { qualifyUrl } from 'util/URLUtils';
 import Button from 'components/bootstrap/Button';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   setIsWaitingForStartup: React.Dispatch<React.SetStateAction<boolean>>;
@@ -31,8 +32,9 @@ type Props = {
   compact?: boolean;
 };
 
-const ResumeStartupButton = ({ setIsWaitingForStartup, children = 'Resume startup', compact = false }: Props) => {
+const ResumeStartupButton = ({ setIsWaitingForStartup, children, compact = false }: Props) => {
   const productName = useProductName();
+  const { t } = useTranslation();
   const { data: dataNodes } = useDataNodes();
 
   const onResumeStartup = useCallback(() => {
@@ -40,7 +42,10 @@ const ResumeStartupButton = ({ setIsWaitingForStartup, children = 'Resume startu
       dataNodes?.length ||
       // eslint-disable-next-line no-alert
       window.confirm(
-        `Are you sure you want to resume startup without a running ${productName} data node? This will cause the configuration to fall back to using an Opensearch instance on localhost:9200.`,
+        t(
+          'Are you sure you want to resume startup without a running {product} data node? This will cause the configuration to fall back to using an Opensearch instance on localhost:9200.',
+          { product: productName },
+        ),
       )
     ) {
       const status = dataNodes?.length ? 'finish' : 'skip';
@@ -52,14 +57,17 @@ const ResumeStartupButton = ({ setIsWaitingForStartup, children = 'Resume startu
         .catch((error) => {
           setIsWaitingForStartup(false);
 
-          UserNotification.error(`Resuming startup failed with error: ${error}`, 'Could not resume startup');
+          UserNotification.error(
+            t('Resuming startup failed with error: {error}', { error }),
+            t('Could not resume startup'),
+          );
         });
     }
-  }, [dataNodes?.length, productName, setIsWaitingForStartup]);
+  }, [dataNodes?.length, productName, setIsWaitingForStartup, t]);
 
   return (
     <Button bsStyle="info" bsSize={compact ? 'xs' : 'small'} onClick={onResumeStartup}>
-      {children}
+      {children ?? t('Resume startup')}
     </Button>
   );
 };

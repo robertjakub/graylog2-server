@@ -22,28 +22,35 @@ import Button from 'components/bootstrap/Button';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
 
 const ResumeConfigurationButton = () => {
+  const { t } = useTranslation();
   const [isRestartingConfiguration, setIsRestartingConfiguration] = useState(false);
   const onResumeStartup = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm('Are you sure you want to restart the configuration? All previous changes will be deleted.')) {
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(t('Are you sure you want to restart the configuration? All previous changes will be deleted.'))
+    ) {
       fetch('DELETE', qualifyUrl('/api/startOver'), undefined, false)
         .then(() => {
           setIsRestartingConfiguration(true);
         })
         .catch((error) => {
-          UserNotification.error(`Resuming startup failed with error: ${error}`, 'Could not resume startup');
+          UserNotification.error(
+            t('Resuming startup failed with error: {error}', { error }),
+            t('Could not resume startup'),
+          );
         })
         .finally(() => {
           setIsRestartingConfiguration(false);
         });
     }
-  }, [setIsRestartingConfiguration]);
+  }, [setIsRestartingConfiguration, t]);
 
   return (
     <Button bsSize="xs" bsStyle="danger" onClick={onResumeStartup}>
-      {isRestartingConfiguration ? 'restarting...' : 'restart'}
+      {isRestartingConfiguration ? t('restarting...') : t('restart')}
     </Button>
   );
 };

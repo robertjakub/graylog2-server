@@ -30,6 +30,7 @@ import RenewalPolicyConfiguration from 'preflight/components/ConfigurationWizard
 import type { ConfigurationStep } from 'preflight/types';
 import RestartConfigurationButton from 'preflight/components/RestartConfigurationButton';
 import type FetchError from 'logic/errors/FetchError';
+import { translate } from 'i18n/translate';
 
 import CertificateProvisioning from './CertificateProvisioning';
 import CAConfiguration from './CAConfiguration';
@@ -87,7 +88,10 @@ const FetchErrorsOverview = ({ errors }: FetchErrorsOverviewProps) => (
   <>
     {errors.map(({ entityName, error }) => (
       <Alert bsStyle="danger" key={entityName}>
-        There was an error fetching the {entityName}: {error.message}
+        {translate('There was an error fetching the {entity}: {error}', {
+          entity: entityName,
+          error: error.message,
+        })}
       </Alert>
     ))}
   </>
@@ -139,7 +143,9 @@ const ConfigurationWizard = ({ setIsWaitingForStartup }: Props) => {
           })}
         </List>
         <Space h="md" />
-        You can always <RestartConfigurationButton /> the configuration
+        {translate('You can always {restart} the configuration', {
+          restart: <RestartConfigurationButton />,
+        })}
       </Grid.Col>
       <Grid.Col span={{ base: 12, md: 6, orderMd: 1 }}>
         {activeStepKey === CONFIGURATION_STEPS.CA_CONFIGURATION.key && <CAConfiguration />}

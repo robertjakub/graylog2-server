@@ -23,13 +23,14 @@ import {
   loadRolesForUser,
   loadRolesPaginated,
 } from 'hooks/useAuthzRoles';
+import { translate } from 'i18n/translate';
 
 import notifyingAction from '../notifyingAction';
 
 const load = notifyingAction({
   action: loadRole,
   error: (error, roleId) => ({
-    message: `Loading role with id "${roleId}" failed with status: ${error}`,
+    message: translate('Loading role with id "{roleId}" failed with status: {error}', { roleId: roleId, error: error }),
   }),
   notFoundRedirect: true,
 });
@@ -37,51 +38,60 @@ const load = notifyingAction({
 const deleteAction = notifyingAction({
   action: (roleId: string, _roleName: string) => deleteRole(roleId),
   success: (_roleId, roleName) => ({
-    message: `Role "${roleName}" was deleted successfully`,
+    message: translate('Role "{roleName}" was deleted successfully', { roleName: roleName }),
   }),
   error: (error, _roleId, roleName) => ({
-    message: `Deleting role "${roleName}" failed with status: ${error}`,
+    message: translate('Deleting role "{roleName}" failed with status: {error}', { roleName: roleName, error: error }),
   }),
 });
 
 const addMembers = notifyingAction({
   action: addMembersToRole,
   success: (_roleId, usernames) => ({
-    message: `Users:"${usernames.join(', ')}" were assigned successfully`,
+    message: translate('Users:"{usernames}" were assigned successfully', { usernames: usernames.join(', ') }),
   }),
   error: (error, _roleId, usernames) => ({
-    message: `Assigning users "${usernames.join(', ')}" failed with status: ${error}`,
+    message: translate('Assigning users "{usernames}" failed with status: {error}', {
+      usernames: usernames.join(', '),
+      error: error,
+    }),
   }),
 });
 
 const removeMember = notifyingAction({
   action: removeMemberFromRole,
   success: (_roleId, username) => ({
-    message: `User "${username}" was unassigned successfully`,
+    message: translate('User "{username}" was unassigned successfully', { username: username }),
   }),
   error: (error, _roleId, username) => ({
-    message: `Unassign user "${username}" failed with status: ${error}`,
+    message: translate('Unassign user "{username}" failed with status: {error}', { username: username, error: error }),
   }),
 });
 
 const loadUsersForRoleAction = notifyingAction({
   action: (roleId: string, _roleName: string, pagination) => loadUsersForRole(roleId, pagination),
   error: (error, _roleId, roleName) => ({
-    message: `Loading users for role "${roleName}" failed with status: ${error}`,
+    message: translate('Loading users for role "{roleName}" failed with status: {error}', {
+      roleName: roleName,
+      error: error,
+    }),
   }),
 });
 
 const loadRolesForUserAction = notifyingAction({
   action: loadRolesForUser,
   error: (error, username) => ({
-    message: `Loading roles for user "${username}" failed with status: ${error}`,
+    message: translate('Loading roles for user "{username}" failed with status: {error}', {
+      username: username,
+      error: error,
+    }),
   }),
 });
 
 const loadRolesPaginatedAction = notifyingAction({
   action: loadRolesPaginated,
   error: (error) => ({
-    message: `Loading roles failed with status: ${error}`,
+    message: translate('Loading roles failed with status: {error}', { error: error }),
   }),
 });
 

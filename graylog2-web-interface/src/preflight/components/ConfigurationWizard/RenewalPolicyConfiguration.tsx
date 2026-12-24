@@ -23,6 +23,8 @@ import moment from 'moment';
 import { Title, Space, Group, NumberInput, Input } from 'preflight/components/common';
 import Button from 'components/bootstrap/Button';
 import UserNotification from 'util/UserNotification';
+import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import Select from 'preflight/components/common/Select';
@@ -56,11 +58,12 @@ const validateForm = (formValues: FormValues) => {
   const duration = moment.duration(formValues.lifetime_value, formValues.lifetime_unit);
 
   return duration.subtract(MINIMUM_LIFETIME).asMilliseconds() < 0
-    ? { lifetime_value: `Must be at least ${MINIMUM_LIFETIME.humanize()}` }
+    ? { lifetime_value: translate('Must be at least {lifetime}', { lifetime: MINIMUM_LIFETIME.humanize() }) }
     : {};
 };
 
-const unitOptions = [
+// `value` is the moment duration unit sent to the server; only `label` is display text.
+const UNIT_OPTIONS = [
   { label: 'Hour(s)', value: 'hours' },
   { label: 'Day(s)', value: 'days' },
   { label: 'Month(s)', value: 'months' },
@@ -75,17 +78,18 @@ const defaultFormValues = {
 
 const RenewalPolicyConfiguration = () => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
 
   const { mutateAsync: onCreateRenewalPolicy } = useMutation({
     mutationFn: createPolicy,
 
     onSuccess: () => {
-      UserNotification.success('Renewal policy created successfully');
+      UserNotification.success(t('Renewal policy created successfully'));
       queryClient.invalidateQueries({ queryKey: RENEWAL_POLICY_QUERY_KEY });
     },
 
     onError: (error) => {
-      UserNotification.error(`Renewal policy creation failed with error: ${error}`);
+      UserNotification.error(t('Renewal policy creation failed with error: {error}', { error }));
     },
   });
 
@@ -93,12 +97,15 @@ const RenewalPolicyConfiguration = () => {
 
   return (
     <>
-      <Title order={3}>Configure Renewal Policy</Title>
+      <Title order={3}>{t('Configure Renewal Policy')}</Title>
       <p>
-        In this step you can configure if certificates which are close to expiration should be renewed automatically.
+        {t(
+          'In this step you can configure if certificates which are close to expiration should be renewed automatically.',
+        )}
         <br />
-        If you choose manual renewal, a system notification will show up when the expiration date is near, requiring you
-        to confirm renewal.
+        {t(
+          'If you choose manual renewal, a system notification will show up when the expiration date is near, requiring you to confirm renewal.',
+        )}
       </p>
       <Space h="md" />
       <Formik
@@ -110,16 +117,19 @@ const RenewalPolicyConfiguration = () => {
             <Field name="renewal_policy">
               {({ field: { value, name } }) => (
                 <Select
-                  placeholder="Select Renewal Policy"
-                  data={['Automatic', 'Manual']}
+                  placeholder={t('Select Renewal Policy')}
+                  data={[
+                    { value: 'Automatic', label: t('Automatic') },
+                    { value: 'Manual', label: t('Manual') },
+                  ]}
                   required
                   value={value}
                   onChange={(newPolicy) => setFieldValue(name, newPolicy)}
-                  label="Renewal Policy"
+                  label={t('Renewal Policy')}
                 />
               )}
             </Field>
-            <Input.Label required>Certificate lifetime</Input.Label>
+            <Input.Label required>{t('Certificate lifetime')}</Input.Label>
             <Group>
               <Field name="lifetime_value">
                 {({ field: { name, value } }) => (
@@ -127,7 +137,7 @@ const RenewalPolicyConfiguration = () => {
                     value={value}
                     onChange={(newValue) => setFieldValue(name, newValue)}
                     required
-                    placeholder="Enter lifetime"
+                    placeholder={t('Enter lifetime')}
                     step={1}
                   />
                 )}
@@ -135,8 +145,8 @@ const RenewalPolicyConfiguration = () => {
               <Field name="lifetime_unit">
                 {({ field: { name, value } }) => (
                   <Select
-                    placeholder="Select Unit"
-                    data={unitOptions}
+                    placeholder={t('Select Unit')}
+                    data={UNIT_OPTIONS.map((option) => ({ label: t(option.label), value: option.value }))}
                     required
                     value={value}
                     onChange={(unit) => setFieldValue(name, unit)}
@@ -146,7 +156,7 @@ const RenewalPolicyConfiguration = () => {
             </Group>
             {errors?.lifetime_value && <Input.Error>{errors?.lifetime_value}</Input.Error>}
             <Button disabled={isSubmitting || !isValid} type="submit">
-              {isSubmitting ? 'Creating policy...' : 'Create policy'}
+              {isSubmitting ? t('Creating policy...') : t('Create policy')}
             </Button>
           </StyledForm>
         )}

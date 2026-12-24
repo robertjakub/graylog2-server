@@ -35,7 +35,7 @@ const ExportExtractorsPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Export extractors of ${input.title}`}>
+    <DocumentTitle title={`{translate('Export extractors of')} ${input.title}`}>
       <div>
         <PageHeader
           title={

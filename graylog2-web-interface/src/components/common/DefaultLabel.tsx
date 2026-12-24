@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled from 'styled-components';
 
 import { Label } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const StyledLabel = styled(Label)`
   margin-left: 5px;
@@ -29,7 +30,7 @@ const StyledLabel = styled(Label)`
  */
 const DefaultLabel = () => (
   <StyledLabel bsStyle="primary" bsSize="xsmall">
-    Default
+    {translate('Default')}
   </StyledLabel>
 );
 

@@ -21,6 +21,7 @@ import Routes from 'routing/Routes';
 import { Link } from 'components/common';
 import { Label } from 'components/bootstrap';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
+import { translate } from 'i18n/translate';
 
 const StatusLabel = styled(Label)`
   margin-left: 5px;
@@ -36,12 +37,12 @@ const TitleCell = ({ indexSet }: Props) => (
     <Link to={Routes.SYSTEM.INDEX_SETS.SHOW(indexSet.id)}>{indexSet.title}</Link>
     {indexSet.default && (
       <StatusLabel bsStyle="primary" bsSize="xsmall">
-        Default
+        {translate('Default')}
       </StatusLabel>
     )}
     {!indexSet.writable && (
       <StatusLabel bsStyle="info" bsSize="xsmall">
-        Read only
+        {translate('Read only')}
       </StatusLabel>
     )}
   </span>

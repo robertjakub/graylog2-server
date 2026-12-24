@@ -43,7 +43,7 @@ const ImportExtractorsPage = ({ params }: Props) => {
   }
 
   return (
-    <DocumentTitle title={`Import extractors to ${input.title}`}>
+    <DocumentTitle title={`{translate('Import extractors to')} ${input.title}`}>
       <div>
         <PageHeader
           title={

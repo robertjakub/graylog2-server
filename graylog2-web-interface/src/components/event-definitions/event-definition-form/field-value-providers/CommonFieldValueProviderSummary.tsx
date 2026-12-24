@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 
 import { Table, Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import styles from './CommonFieldValueProviderSummary.css';
 
@@ -42,17 +43,17 @@ const CommonFieldValueProviderSummary = ({ fieldName, config, keys, children }: 
         <Button bsStyle="link" className="btn-text" bsSize="xsmall" onClick={toggleDisplayDetails}>
           <Icon name={`arrow_${displayDetails ? 'drop_down' : 'right'}`} />
           &nbsp;
-          {displayDetails ? 'Less details' : 'More details'}
+          {displayDetails ? translate('Less details') : translate('More details')}
         </Button>
         {displayDetails && (
           <Table condensed className={styles.fixedTable}>
             <tbody>
               <tr>
-                <td>Is Key?</td>
-                <td>{keys.includes(fieldName) ? 'Yes' : 'No'}</td>
+                <td>{translate('Is Key?')}</td>
+                <td>{keys.includes(fieldName) ? translate('Yes') : translate('No')}</td>
               </tr>
               <tr>
-                <td>Data Type</td>
+                <td>{translate('Data Type')}</td>
                 <td>{config.data_type}</td>
               </tr>
               {children}

@@ -22,6 +22,7 @@ import { ButtonToolbar, Button } from 'components/bootstrap';
 import { DataTable } from 'components/common';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import styles from './FieldsList.css';
 
@@ -104,7 +105,7 @@ class FieldsList extends React.Component<
           <ButtonToolbar>
             {}
             <Button bsStyle="danger" bsSize="xsmall" onClick={this.handleRemoveClick(fieldName)}>
-              Remove Field
+              {translate('Remove Field')}
             </Button>
             {}
             <Button bsStyle="primary" bsSize="xsmall" onClick={this.handleEditClick(fieldName)}>
@@ -122,14 +123,14 @@ class FieldsList extends React.Component<
     const fieldNames = Object.keys(fields).sort(naturalSort);
     const addCustomFieldButton = (
       <Button bsStyle="primary" onClick={this.handleAddFieldClick}>
-        Add custom field
+        {translate('Add custom field')}
       </Button>
     );
 
     if (fieldNames.length === 0) {
       return (
         <>
-          <p>This Event does not have any custom Fields yet.</p>
+          <p>{translate('This Event does not have any custom Fields yet.')}</p>
           {addCustomFieldButton}
         </>
       );

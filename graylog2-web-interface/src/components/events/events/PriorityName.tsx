@@ -16,11 +16,12 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import { getPriorityName } from 'logic/alerts/EventDefinitionPriorityEnum';
 
 type Props = {
   priority: number | string;
 };
-const PriorityName = ({ priority }: Props) => <>{getPriorityName(priority)}</>;
+const PriorityName = ({ priority }: Props) => <>{translate(getPriorityName(priority))}</>;
 
 export default PriorityName;

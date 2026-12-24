@@ -27,6 +27,7 @@ import ExpandableSection from 'components/events/ReplaySearchSidebar/ExpandableS
 import EventDefinitionInfoList from 'components/event-definitions/replay-search/EventDefinitionInfoList';
 import ReplaySearchContext from 'components/event-definitions/replay-search/ReplaySearchContext';
 import type { ReplaySearchContextType } from 'components/event-definitions/replay-search/ReplaySearchContext';
+import useTranslation from 'i18n/useTranslation';
 
 const attributesList = [
   {
@@ -57,6 +58,7 @@ const attributesRenderers = {
 };
 
 const GeneralEventSideBar = ({ alertId, definitionId }: EventReplaySideBarDetailsProps) => {
+  const { t } = useTranslation();
   const { data: eventData, isLoading: isLoadingEvent } = useEventById(alertId);
   const resolvedDefinitionId = definitionId ?? eventData?.event_definition_id;
   const { meta, isLoadingEventDefinition } = useEventsAdditionalData({
@@ -78,7 +80,7 @@ const GeneralEventSideBar = ({ alertId, definitionId }: EventReplaySideBarDetail
   return (
     <div>
       {alertId && (
-        <ExpandableSection title="Event Details">
+        <ExpandableSection title={t('Event Details')}>
           <EventDetailsDefinitionList
             event={eventData}
             meta={meta}
@@ -89,7 +91,7 @@ const GeneralEventSideBar = ({ alertId, definitionId }: EventReplaySideBarDetail
       )}
       {resolvedDefinitionId && (
         <ReplaySearchContext.Provider value={replaySearchContext}>
-          <ExpandableSection title="Event Definition Details">
+          <ExpandableSection title={t('Event Definition Details')}>
             <EventDefinitionInfoList />
           </ExpandableSection>
         </ReplaySearchContext.Provider>

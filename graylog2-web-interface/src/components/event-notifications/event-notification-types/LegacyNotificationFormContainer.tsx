@@ -19,19 +19,21 @@ import * as React from 'react';
 import { Spinner } from 'components/common';
 import { useLegacyEventNotificationTypes } from 'components/event-notifications/hooks/useEventNotifications';
 import type { EventNotificationTypes } from 'components/event-notifications/types';
+import useTranslation from 'i18n/useTranslation';
 
 import LegacyNotificationForm from './LegacyNotificationForm';
 
 type LegacyNotificationFormContainerProps = React.ComponentProps<EventNotificationTypes['formComponent']>;
 
 const LegacyNotificationFormContainer = ({ ...props }: LegacyNotificationFormContainerProps) => {
+  const { t } = useTranslation();
   const { data } = useLegacyEventNotificationTypes();
   const allLegacyTypes = data?.types;
 
   if (!allLegacyTypes) {
     return (
       <p>
-        <Spinner text="Loading legacy notification information..." />
+        <Spinner text={t('Loading legacy notification information...')} />
       </p>
     );
   }

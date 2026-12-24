@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Well } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 import CommonNotificationSummary from './CommonNotificationSummary';
 import styles from './EmailNotificationSummary.css';
@@ -36,14 +37,14 @@ const HttpNotificationSummaryV2 = ({ type, notification, definitionNotification 
       </td>
     </tr>
     <tr>
-      <td>Method</td>
+      <td>{translate('Method')}</td>
       <td>
         <code>{notification.config.method}</code>
       </td>
     </tr>
     {notification.config.content_type && (
       <tr>
-        <td>Content Type</td>
+        <td>{translate('Content Type')}</td>
         <td>
           <code>{notification.config.content_type}</code>
         </td>
@@ -51,7 +52,7 @@ const HttpNotificationSummaryV2 = ({ type, notification, definitionNotification 
     )}
     {notification.config.headers && (
       <tr>
-        <td>Headers</td>
+        <td>{translate('Headers')}</td>
         <td>
           <code>{notification.config.headers}</code>
         </td>
@@ -59,7 +60,7 @@ const HttpNotificationSummaryV2 = ({ type, notification, definitionNotification 
     )}
     {notification.config.body_template && (
       <tr>
-        <td>Body Template</td>
+        <td>{translate('Body Template')}</td>
         <td>
           <Well bsSize="small" className={styles.bodyPreview}>
             {notification.config.body_template}

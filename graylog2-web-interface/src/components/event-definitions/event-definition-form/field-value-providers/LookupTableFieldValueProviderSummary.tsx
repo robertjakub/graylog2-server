@@ -18,12 +18,14 @@ import React from 'react';
 import type { FieldValueProvider } from 'graylog-web-plugin/plugin';
 
 import { IfPermitted } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 import CommonFieldValueProviderSummary from './CommonFieldValueProviderSummary';
 
 type Props = React.ComponentProps<FieldValueProvider['summaryComponent']>;
 
 const LookupTableFieldValueProviderSummary = ({ ...props }: Props) => {
+  const { t } = useTranslation();
   const provider = props.config.providers[0];
 
   return (
@@ -31,15 +33,15 @@ const LookupTableFieldValueProviderSummary = ({ ...props }: Props) => {
       <IfPermitted permissions="lookuptables:read">
         <>
           <tr>
-            <td>Value source</td>
-            <td>Lookup Table</td>
+            <td>{t('Value source')}</td>
+            <td>{t('Lookup Table')}</td>
           </tr>
           <tr>
-            <td>Lookup Table</td>
+            <td>{t('Lookup Table')}</td>
             <td>{provider.table_name}</td>
           </tr>
           <tr>
-            <td>Lookup Table Key Field</td>
+            <td>{t('Lookup Table Key Field')}</td>
             <td>{provider.key_field}</td>
           </tr>
         </>

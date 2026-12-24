@@ -24,6 +24,7 @@ import { URLAllowListInput } from 'components/common';
 import { Button, Checkbox, Col, ControlLabel, Input, Row } from 'components/bootstrap';
 import * as FormsUtils from 'util/FormsUtils';
 import type { EventNotificationTypes } from 'components/event-notifications/types';
+import { translate } from 'i18n/translate';
 
 const StyledButton = styled(Button)`
   clear: both;
@@ -143,20 +144,20 @@ class HttpNotificationForm extends React.Component<
           name="skip_tls_verification"
           onChange={this.handleChange}
           checked={config.skip_tls_verification}>
-          Skip TLS verification
+          {translate('Skip TLS verification')}
         </Checkbox>
         <Row>
           <Col md={12}>
             {basic_auth?.keep_value ? (
               <>
-                <ControlLabel>Basic authentication</ControlLabel>
+                <ControlLabel>{translate('Basic authentication')} </ControlLabel>
                 <StyledButton
                   bsStyle="default"
                   type="button"
                   onClick={() => {
                     this.resetSecret('basic_auth');
                   }}>
-                  Reset Secret
+                  {translate('Reset Secret')}
                 </StyledButton>
               </>
             ) : (
@@ -164,7 +165,7 @@ class HttpNotificationForm extends React.Component<
                 id="basicAuth"
                 label={
                   <span>
-                    Basic authentication <small className="text-muted">(Optional)</small>
+                    {translate('Basic authentication')} <small className="text-muted">{translate('(Optional)')}</small>
                   </span>
                 }
                 name="basic_auth"
@@ -179,7 +180,7 @@ class HttpNotificationForm extends React.Component<
                       onClick={() => {
                         this.undoResetSecret('basic_auth');
                       }}>
-                      Undo Reset
+                      {translate('Undo Reset')}
                     </Button>
                   ) : undefined
                 }
@@ -194,7 +195,7 @@ class HttpNotificationForm extends React.Component<
               name="api_key"
               label={
                 <span>
-                  API Key <small className="text-muted">(Optional)</small>
+                  {translate('API Key')} <small className="text-muted">{translate('(Optional)')}</small>
                 </span>
               }
               type="text"
@@ -209,14 +210,14 @@ class HttpNotificationForm extends React.Component<
           <Col md={12}>
             {api_secret?.keep_value ? (
               <>
-                <ControlLabel>API Secret</ControlLabel>
+                <ControlLabel>{translate('API Secret')} </ControlLabel>
                 <StyledButton
                   bsStyle="default"
                   type="button"
                   onClick={() => {
                     this.resetSecret('api_secret');
                   }}>
-                  Reset Secret
+                  {translate('Reset Secret')}
                 </StyledButton>
               </>
             ) : (
@@ -224,7 +225,7 @@ class HttpNotificationForm extends React.Component<
                 id="apiSecret"
                 label={
                   <span>
-                    API Secret <small className="text-muted">(Optional)</small>
+                    {translate('API Secret')} <small className="text-muted">{translate('(Optional)')}</small>
                   </span>
                 }
                 name="api_secret"
@@ -240,7 +241,7 @@ class HttpNotificationForm extends React.Component<
                       onClick={() => {
                         this.undoResetSecret('api_secret');
                       }}>
-                      Undo Reset
+                      {translate('Undo Reset')}
                     </Button>
                   ) : undefined
                 }
@@ -251,7 +252,7 @@ class HttpNotificationForm extends React.Component<
               name="api_key_as_header"
               onChange={this.handleChange}
               checked={config.api_key_as_header}>
-              Send API Key/Secret as Header
+              {translate('Send API Key/Secret as Header')}
             </Checkbox>
           </Col>
         </Row>

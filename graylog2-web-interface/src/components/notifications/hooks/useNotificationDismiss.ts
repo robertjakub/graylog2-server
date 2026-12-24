@@ -21,6 +21,7 @@ import { SystemNotifications } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import type FetchError from 'logic/errors/FetchError';
 import { NOTIFICATIONS_QUERY_KEY, BADGE_COUNT_KEY, TABLE_KEY } from 'components/notifications/constants';
+import { translate } from 'i18n/translate';
 
 const useNotificationDismiss = () => {
   const queryClient = useQueryClient();
@@ -44,7 +45,10 @@ const useNotificationDismiss = () => {
         return;
       }
 
-      UserNotification.error('Failed to dismiss notification. Please try again.', 'Dismiss failed');
+      UserNotification.error(
+        translate('Failed to dismiss notification. Please try again.'),
+        translate('Dismiss failed'),
+      );
     },
   });
 };

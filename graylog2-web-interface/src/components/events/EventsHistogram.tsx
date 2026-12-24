@@ -36,6 +36,9 @@ import { toUTCFromTz } from 'util/DateTime';
 import type { UserDateTimeContextType } from 'contexts/UserDateTimeContext';
 import useOnRefresh from 'components/common/PaginatedEntityTable/useOnRefresh';
 import WidgetContentSkeleton from 'views/components/widgets/WidgetContentSkeleton';
+import { translate } from 'i18n/translate';
+import { getXTicks } from 'components/common/Graph/trafficGraphLayout';
+import useTranslation from 'i18n/useTranslation';
 
 const config = AggregationWidgetConfig.builder()
   .visualization('area')
@@ -66,7 +69,9 @@ const generateChart = (
 
   return {
     type: 'scatter',
-    name: type,
+    // `type` is both the series identity and the legend label; both
+    // catalog keys already exist, they were simply never passed through translate().
+    name: translate(type),
     x,
     y,
     fill: 'tozeroy',
@@ -143,15 +148,22 @@ const EventsGraph = ({
     [alerts, results.buckets.alerts, results.buckets.events, formatTime],
   );
 
+  const { intl } = useTranslation();
+  const [graphFrom, graphTo] = prepareTimeRangeForGraph(timerange, formatTime);
+
   const baseLayout = useMemo(
     () => ({
       ...layout,
       xaxis: {
         ...layout.xaxis,
-        range: prepareTimeRangeForGraph(timerange, formatTime),
+        range: [graphFrom, graphTo] as [string, string],
+        // Plotly's date axis falls back to strftime, which is English-only, so an
+        // unformatted axis rendered "Dec 17 2026" in a translated UI. Compute the
+        // labels with moment instead -- same approach as TrafficGraph.
+        ...getXTicks([], { from: graphFrom, to: graphTo }, intl.locale),
       },
     }),
-    [timerange, formatTime],
+    [timerange, formatTime, graphFrom, graphTo, intl.locale],
   );
 
   return (
@@ -226,7 +238,11 @@ const EventsHistogram = ({
   }
 
   if (isError || !data) {
-    return <Alert bsStyle="danger">Loading events histogram failed: {error?.message ?? 'Unknown error'}</Alert>;
+    return (
+      <Alert bsStyle="danger">
+        {translate('Loading events histogram failed: {error}', { error: error?.message ?? 'Unknown error' })}
+      </Alert>
+    );
   }
 
   return (

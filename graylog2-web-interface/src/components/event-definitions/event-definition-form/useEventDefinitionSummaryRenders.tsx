@@ -29,6 +29,7 @@ import { Alert } from 'components/bootstrap';
 import { MarkdownPreview } from 'components/common/MarkdownEditor';
 import type User from 'logic/users/User';
 import type { EventNotification } from 'components/event-notifications/hooks/useEventNotifications';
+import { translate } from 'i18n/translate';
 
 import commonStyles from '../common/commonStyles.css';
 import type { EventDefinition } from '../event-definitions-types';
@@ -62,7 +63,7 @@ export function useEventProcedureSummaryComponents({
   let Component: ReactElement | null = null;
 
   if (validSecurityLicense) {
-    label = 'Event Procedure Summary';
+    label = translate('Event Procedure Summary');
 
     if (eventProcedureId) {
       const first = pluggableEventProcedureSummary?.[0];
@@ -71,10 +72,10 @@ export function useEventProcedureSummaryComponents({
       Component = PluggableEventProcedureSummary ? (
         <PluggableEventProcedureSummary eventProcedureId={eventProcedureId} key={first?.key} />
       ) : (
-        <p>Event Procedure Summary component is not available.</p>
+        <p>{translate('Event Procedure Summary component is not available.')}</p>
       );
     } else {
-      Component = <p>This Event does not have any Event Procedures.</p>;
+      Component = <p>{translate('This Event does not have any Event Procedures.')}</p>;
     }
   } else {
     label = 'Remediation Steps';
@@ -106,9 +107,7 @@ export function renderCondition(eventDefinition: EventDefinition, definitionId: 
       entityScope: _scope,
     })
   ) : (
-    <p>
-      Condition plugin <em>{config.type}</em> does not provide a summary.
-    </p>
+    <p>{translate('Condition plugin {plugin} does not provide a summary.', { plugin: <em>{config.type}</em> })}</p>
   );
 
   return (
@@ -126,7 +125,7 @@ export function renderField(
   currentUser: User,
 ) {
   if (!config.providers || config.providers.length === 0) {
-    return <span key={fieldName}>No field value provider configured.</span>;
+    return <span key={fieldName}>{translate('No field value provider configured.')}</span>;
   }
 
   const provider = config.providers[0];
@@ -142,7 +141,7 @@ export function renderField(
     })
   ) : (
     <p key={fieldName}>
-      Provider plugin <em>{provider.type}</em> does not provide a summary.
+      {translate('Provider plugin {plugin} does not provide a summary.', { plugin: <em>{provider.type}</em> })}
     </p>
   );
 }
@@ -156,7 +155,7 @@ function renderFieldList(
   return (
     <>
       <dl>
-        <dt>Keys</dt>
+        <dt>{translate('Keys')}</dt>
         <dd>{keys.length > 0 ? keys.join(', ') : 'No Keys configured for Events based on this Definition.'}</dd>
       </dl>
       {fieldNames.sort(naturalSort).map((fieldName) => renderField(fieldName, fields[fieldName], keys, currentUser))}
@@ -173,9 +172,9 @@ export function renderFields(
 
   return (
     <>
-      <h3 className={commonStyles.title}>Fields</h3>
+      <h3 className={commonStyles.title}>{translate('Fields')}</h3>
       {fieldNames.length === 0 ? (
-        <p>No Fields configured for Events based on this Definition.</p>
+        <p>{translate('No Fields configured for Events based on this Definition.')}</p>
       ) : (
         renderFieldList(fieldNames, fields, keys, currentUser)
       )}
@@ -202,13 +201,17 @@ function renderNotification(
       })
     ) : (
       <p>
-        Notification plugin <em>{notification.config.type}</em> does not provide a summary.
+        {translate('Notification plugin {plugin} does not provide a summary.', {
+          plugin: <em>{notification.config.type}</em>,
+        })}
       </p>
     );
   } else {
     content = (
       <p>
-        Could not find information for Notification <em>{definitionNotification.notification_id}</em>.
+        {translate('Could not find information for Notification {notification}.', {
+          notification: <em>{definitionNotification.notification_id}</em>,
+        })}
       </p>
     );
   }
@@ -231,7 +234,7 @@ function renderNotificationSettings(notificationSettings: { grace_period_ms: num
 
   return (
     <>
-      <h4>Settings</h4>
+      <h4>{translate('Settings')}</h4>
       <dl>
         <dd>{formattedGracePeriod}</dd>
         <dd>{formattedBacklogSize}</dd>
@@ -257,7 +260,7 @@ export function renderNotifications(
   const warning =
     notificationsWithMissingPermissions.length > 0 ? (
       <Alert bsStyle="warning">
-        Missing Notifications Permissions for:
+        {translate('Missing Notifications Permissions for:')}
         <br />
         {notificationsWithMissingPermissions.map((n) => n.notification_id).join(', ')}
       </Alert>
@@ -265,10 +268,10 @@ export function renderNotifications(
 
   return (
     <>
-      <h3 className={commonStyles.title}>Notifications</h3>
+      <h3 className={commonStyles.title}>{translate('Notifications')}</h3>
       <span>{warning}</span>
       {effectiveDefinitionNotifications.length === 0 && notificationsWithMissingPermissions.length <= 0 ? (
-        <p>This Event is not configured to trigger any Notifications.</p>
+        <p>{translate('This Event is not configured to trigger any Notifications.')}</p>
       ) : (
         <>
           {renderNotificationSettings(notificationSettings)}

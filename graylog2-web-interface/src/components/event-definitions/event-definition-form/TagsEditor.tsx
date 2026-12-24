@@ -23,6 +23,7 @@ import { EventsDefinitions } from '@graylog/server-api';
 import { FormGroup } from 'components/bootstrap';
 import { InputDescription, Select, useChipInput } from 'components/common';
 import useDebouncedValue from 'hooks/useDebouncedValue';
+import useTranslation from 'i18n/useTranslation';
 
 // Mirror of TagNormalizer on the server. Keep in sync.
 const normalizeTag = (raw: string): string => raw.trim().toLowerCase();
@@ -83,6 +84,7 @@ const validateTag = (tag: string): string | null => {
 };
 
 const TagsEditor = ({ tags, onChange, disabled = false, error = null }: Props) => {
+  const { t } = useTranslation();
   // Mirrors the typed text so suggestions are built before the hook call that needs them.
   const [query, setQuery] = useState('');
   const [debouncedQuery] = useDebouncedValue(query, DEBOUNCE_MS);
@@ -145,13 +147,13 @@ const TagsEditor = ({ tags, onChange, disabled = false, error = null }: Props) =
           },
         } as object)}
         inputId="event-definition-tags"
-        aria-label="Event Definition Tags"
+        aria-label={t('Event Definition Tags')}
         multi
         allowCreate
         options={suggestions}
         isLoading={isFetching}
         disabled={disabled}
-        placeholder="e.g. authentication, brute-force, compliance"
+        placeholder={t('e.g. authentication, brute-force, compliance')}
       />
       <InputDescription error={combinedError} help={HELP_TEXT} />
     </FormGroup>

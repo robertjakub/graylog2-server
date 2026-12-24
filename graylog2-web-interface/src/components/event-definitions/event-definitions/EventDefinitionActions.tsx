@@ -39,6 +39,7 @@ import usePermissions from 'hooks/usePermissions';
 import { MoreActions } from 'components/common/EntityDataTable';
 import usePluggableEntitySharedActions from 'hooks/usePluggableEntitySharedActions';
 import EventDefinitionReplaySearchLink from 'components/event-definitions/replay-search/EventDefinitionReplaySearchLink';
+import { translate } from 'i18n/translate';
 
 import type { EventDefinition } from '../event-definitions-types';
 import {
@@ -108,7 +109,7 @@ const EventDefinitionActions = ({ eventDefinition }: Props) => {
 
   const getDeleteActionTitle = () => {
     if (isSystemEventDefinition(eventDefinition)) {
-      return 'System Event Definition cannot be deleted';
+      return translate('System Event Definition cannot be deleted');
     }
 
     return undefined;
@@ -276,12 +277,14 @@ const EventDefinitionActions = ({ eventDefinition }: Props) => {
           <MoreActions>
             <IfPermitted permissions={`eventdefinitions:edit:${eventDefinition.id}`}>
               <MenuItem onClick={onEditEventDefinition} data-testid="edit-button">
-                Edit
+                {translate('Edit')}
               </MenuItem>
             </IfPermitted>
             <IfPermitted permissions="eventdefinitions:create">
               {!isSystemEventDefinition(eventDefinition) && (
-                <MenuItem onClick={() => handleAction(DIALOG_TYPES.COPY, eventDefinition)}>Duplicate</MenuItem>
+                <MenuItem onClick={() => handleAction(DIALOG_TYPES.COPY, eventDefinition)}>
+                  {translate('Duplicate')}
+                </MenuItem>
               )}
               <MenuItem divider />
             </IfPermitted>
@@ -289,14 +292,16 @@ const EventDefinitionActions = ({ eventDefinition }: Props) => {
               <MenuItem
                 disabled={isSystemEventDefinition(eventDefinition)}
                 title={
-                  isSystemEventDefinition(eventDefinition) ? 'System Event Definition cannot be disabled' : undefined
+                  isSystemEventDefinition(eventDefinition)
+                    ? translate('System Event Definition cannot be disabled')
+                    : undefined
                 }
                 onClick={
                   isSystemEventDefinition(eventDefinition)
                     ? undefined
                     : () => handleAction(isEnabled ? DIALOG_TYPES.DISABLE : DIALOG_TYPES.ENABLE, eventDefinition)
                 }>
-                {isEnabled ? 'Disable' : 'Enable'}
+                {translate(isEnabled ? 'Disable' : 'Enable')}
               </MenuItem>
             </IfPermitted>
             {showActions() && (
@@ -337,7 +342,7 @@ const EventDefinitionActions = ({ eventDefinition }: Props) => {
           show
           isAsyncSubmit
           isSubmitting={isSubmitting}
-          submitLoadingText="Submitting..."
+          submitLoadingText={translate('Submitting...')}
           onConfirm={handleConfirm}
           onCancel={isSubmitting ? undefined : handleClearState}>
           {DIALOG_TEXT[dialogType].dialogBody(currentDefinition.title)}
@@ -349,7 +354,7 @@ const EventDefinitionActions = ({ eventDefinition }: Props) => {
           entityType="event_definition"
           entityTypeTitle="event definition"
           entityTitle={eventDefinition.title}
-          description="Search for a User or Team to add as collaborator on this event definition."
+          description={translate('Search for a User or Team to add as collaborator on this event definition.')}
           onClose={() => setShowEntityShareModal(false)}
         />
       )}

@@ -20,10 +20,12 @@ import { Button } from 'components/bootstrap';
 import { IfPermitted } from 'components/common';
 import type { NotificationType } from 'components/notifications/types';
 import useNotificationDismiss from 'components/notifications/hooks/useNotificationDismiss';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = { row: NotificationType };
 
 const ActionsCell = ({ row }: Props) => {
+  const { t } = useTranslation();
   const { mutate: dismiss, isPending } = useNotificationDismiss();
 
   return (
@@ -33,7 +35,7 @@ const ActionsCell = ({ row }: Props) => {
         bsStyle="default"
         onClick={() => dismiss({ id: row.id })}
         disabled={isPending}
-        aria-label="Dismiss">
+        aria-label={t('Dismiss')}>
         Dismiss
       </Button>
     </IfPermitted>

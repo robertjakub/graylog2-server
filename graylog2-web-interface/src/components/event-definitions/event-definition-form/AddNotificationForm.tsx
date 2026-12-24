@@ -21,6 +21,7 @@ import { Button, ButtonToolbar, Col, ControlLabel, FormGroup, HelpBlock, Row } f
 import EventNotificationFormContainer from 'components/event-notifications/event-notification-form/EventNotificationFormContainer';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import commonStyles from '../common/commonStyles.css';
 
@@ -117,33 +118,34 @@ class AddNotificationForm extends React.Component<
     const { displayNewNotificationForm, selectedNotification } = this.state;
     const doneButton = displayNewNotificationForm ? (
       <Button bsStyle="primary" type="submit" form="new-notification-form">
-        Add notification
+        {translate('Add notification')}
       </Button>
     ) : (
       <Button bsStyle="primary" onClick={this.handleSubmit} disabled={!selectedNotification}>
-        Add notification
+        {translate('Add notification')}
       </Button>
     );
 
     return (
       <Row>
         <Col md={7} lg={6}>
-          <h2 className={commonStyles.title}>Add Notification</h2>
+          <h2 className={commonStyles.title}>{translate('Add Notification')}</h2>
 
           <fieldset>
             <FormGroup controlId="notification-select">
-              <ControlLabel>Choose Notification</ControlLabel>
+              <ControlLabel>{translate('Choose Notification')}</ControlLabel>
               <Select
                 id="notification-select"
-                placeholder="Select Notification"
+                placeholder={translate('Select Notification')}
                 onChange={this.handleSelectNotificationChange}
                 options={this.formatNotifications(notifications)}
                 value={selectedNotification}
                 menuPlacement="bottom"
               />
               <HelpBlock>
-                Select a Notification to use on Alerts of this kind or create a new Notification that you can later use
-                in other Alerts.
+                {translate(
+                  'Select a Notification to use on Alerts of this kind or create a new Notification that you can later use in other Alerts.',
+                )}
               </HelpBlock>
             </FormGroup>
 
@@ -159,7 +161,7 @@ class AddNotificationForm extends React.Component<
 
           <ButtonToolbar>
             {doneButton}
-            <Button onClick={this.handleCancel}>Cancel</Button>
+            <Button onClick={this.handleCancel}>{translate('Cancel')}</Button>
           </ButtonToolbar>
         </Col>
       </Row>

@@ -16,12 +16,15 @@
  */
 import React from 'react';
 
+import useTranslation from 'i18n/useTranslation';
+
 type ExpressionProps = {
   expression?: any;
   series: any[];
 };
 
 const Expression = ({ expression = null, series }: ExpressionProps) => {
+  const { t } = useTranslation();
   if (!expression) {
     return 'No condition configured';
   }
@@ -40,7 +43,7 @@ const Expression = ({ expression = null, series }: ExpressionProps) => {
           {selectedSeries.percentile ? `, ${selectedSeries.percentile}` : null})
         </var>
       ) : (
-        <span>No series selected</span>
+        <span>{t('No series selected')}</span>
       );
     case '&&':
     case '||':

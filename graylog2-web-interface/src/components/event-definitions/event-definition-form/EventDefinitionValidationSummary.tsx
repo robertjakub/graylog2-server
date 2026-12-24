@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Alert, Col, Row } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import commonStyles from '../common/commonStyles.css';
 
@@ -33,6 +34,7 @@ const EventDefinitionValidationSummary = ({
     errors: [],
   },
 }: Props) => {
+  const { t } = useTranslation();
   const fieldsWithErrors = Object.keys(validation.errors);
 
   if (fieldsWithErrors.length === 0) {
@@ -42,8 +44,8 @@ const EventDefinitionValidationSummary = ({
   return (
     <Row>
       <Col md={12}>
-        <Alert bsStyle="danger" className={commonStyles.validationSummary} title="We found some errors!">
-          <p>Please correct the following errors before saving this Event Definition:</p>
+        <Alert bsStyle="danger" className={commonStyles.validationSummary} title={t('We found some errors!')}>
+          <p>{t('Please correct the following errors before saving this Event Definition:')}</p>
           <ul>
             {fieldsWithErrors.map((field) =>
               validation.errors[field].map((error) => {

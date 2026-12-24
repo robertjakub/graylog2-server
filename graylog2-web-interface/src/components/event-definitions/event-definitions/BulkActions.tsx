@@ -23,13 +23,13 @@ import { EventsDefinitions } from '@graylog/server-api';
 import { ConfirmDialog } from 'components/common';
 import UserNotification from 'util/UserNotification';
 import { MenuItem, DeleteMenuItem } from 'components/bootstrap';
-import StringUtils from 'util/StringUtils';
 import formatFailureReasons from 'util/formatFailureReasons';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import { EVENT_DEFINITIONS_QUERY_KEY } from 'components/event-definitions/hooks/useEventDefinitions';
+import { translate } from 'i18n/translate';
 
 const ACTION_TYPES = {
   DELETE: 'delete',
@@ -38,34 +38,73 @@ const ACTION_TYPES = {
 } as const;
 
 type ActionType = (typeof ACTION_TYPES)[keyof typeof ACTION_TYPES];
-type BulkFailure = { entity_id: string; failure_explanation?: string };
-const getDescriptor = (count: number) => StringUtils.pluralize(count, 'event definition', 'event definitions');
+
+const ACTION_TEXT = {
+  [ACTION_TYPES.DELETE]: {
+    dialogTitle: 'Delete Event Definitions',
+    dialogBody: (count: number) =>
+      translate(
+        'Are you sure you want to delete {count, plural, one{# event definition} other{# event definitions}}?',
+        { count },
+      ),
+    bulkAction: EventsDefinitions.bulkDelete,
+  },
+  [ACTION_TYPES.DISABLE]: {
+    dialogTitle: 'Disable Event Definitions',
+    dialogBody: (count: number) =>
+      translate(
+        'Are you sure you want to disable {count, plural, one{# event definition} other{# event definitions}}?',
+        { count },
+      ),
+    bulkAction: EventsDefinitions.bulkUnschedule,
+  },
+  [ACTION_TYPES.ENABLE]: {
+    dialogTitle: 'Enable Event Definitions',
+    dialogBody: (count: number) =>
+      translate(
+        'Are you sure you want to enable {count, plural, one{# event definition} other{# event definitions}}?',
+        { count },
+      ),
+    bulkAction: EventsDefinitions.bulkSchedule,
+  },
+};
+
+const ACTION_SUCCESS_MESSAGES: Record<ActionType, string> = {
+  delete:
+    '{count, plural, one{# event definition was deleted successfully.} other{# event definitions were deleted successfully.}}',
+  disable:
+    '{count, plural, one{# event definition was disabled successfully.} other{# event definitions were disabled successfully.}}',
+  enable:
+    '{count, plural, one{# event definition was enabled successfully.} other{# event definitions were enabled successfully.}}',
+};
+
+const ACTION_FAILURE_MESSAGES: Record<ActionType, string> = {
+  delete:
+    '{failedCount} out of {count, plural, one{# selected event definition} other{# selected event definitions}} could not be deleted.',
+  disable:
+    '{failedCount} out of {count, plural, one{# selected event definition} other{# selected event definitions}} could not be disabled.',
+  enable:
+    '{failedCount} out of {count, plural, one{# selected event definition} other{# selected event definitions}} could not be enabled.',
+};
+
+const ACTION_ERROR_MESSAGES: Record<ActionType, string> = {
+  delete: 'An error occurred while deleting event definitions. {error}',
+  disable: 'An error occurred while disabling event definitions. {error}',
+  enable: 'An error occurred while enabling event definitions. {error}',
+};
 
 // The count sentence, then the reasons. The ticked rows show which definitions failed.
 const getFailureMessage = (failures: Array<BulkFailure>, total: number, actionType: ActionType) => {
-  const countLine = `${failures.length} out of ${total} selected ${getDescriptor(total)} could not be ${actionType}d.`;
+  const countLine = translate(ACTION_FAILURE_MESSAGES[actionType], {
+    failedCount: failures.length,
+    count: total,
+  });
   const reasons = formatFailureReasons(failures.map(({ failure_explanation }) => failure_explanation));
 
   return reasons ? `${countLine} ${reasons}` : countLine;
 };
 
-const ACTION_TEXT = {
-  [ACTION_TYPES.DELETE]: {
-    dialogTitle: 'Delete Event Definitions',
-    dialogBody: (count: number) => `Are you sure you want to delete ${count} ${getDescriptor(count)}?`,
-    bulkAction: EventsDefinitions.bulkDelete,
-  },
-  [ACTION_TYPES.DISABLE]: {
-    dialogTitle: 'Disable Event Definitions',
-    dialogBody: (count: number) => `Are you sure you want to disable ${count} ${getDescriptor(count)}?`,
-    bulkAction: EventsDefinitions.bulkUnschedule,
-  },
-  [ACTION_TYPES.ENABLE]: {
-    dialogTitle: 'Enable Event Definitions',
-    dialogBody: (count: number) => `Are you sure you want to enable ${count} ${getDescriptor(count)}?`,
-    bulkAction: EventsDefinitions.bulkSchedule,
-  },
-};
+type BulkFailure = { entity_id: string; failure_explanation?: string };
 
 const BulkActions = () => {
   const queryClient = useQueryClient();
@@ -124,6 +163,10 @@ const BulkActions = () => {
   };
 
   const onAction = useCallback(() => {
+    if (!actionType) {
+      return;
+    }
+
     ACTION_TEXT[actionType]
       .bulkAction({ entity_ids: selectedEntities })
       .then(({ failures }: { failures: Array<BulkFailure> }) => {
@@ -134,13 +177,13 @@ const BulkActions = () => {
         } else {
           setSelectedEntities([]);
           UserNotification.success(
-            `${selectedItemsAmount} ${getDescriptor(selectedItemsAmount)} ${StringUtils.pluralize(selectedItemsAmount, 'was', 'were')} ${actionType}d successfully.`,
-            'Success',
+            translate(ACTION_SUCCESS_MESSAGES[actionType], { count: selectedItemsAmount ?? 0 }),
+            translate('Success'),
           );
         }
       })
       .catch((error) => {
-        UserNotification.error(`An error occurred while ${actionType} event definition. ${error}`);
+        UserNotification.error(translate(ACTION_ERROR_MESSAGES[actionType], { error }));
       })
       .finally(() => {
         refetchEventDefinitions();
@@ -155,17 +198,17 @@ const BulkActions = () => {
   return (
     <>
       <BulkActionsDropdown>
-        <MenuItem onSelect={() => handleAction(ACTION_TYPES.ENABLE)}>Enable</MenuItem>
-        <MenuItem onSelect={() => handleAction(ACTION_TYPES.DISABLE)}>Disable</MenuItem>
+        <MenuItem onSelect={() => handleAction(ACTION_TYPES.ENABLE)}>{translate('Enable')}</MenuItem>
+        <MenuItem onSelect={() => handleAction(ACTION_TYPES.DISABLE)}>{translate('Disable')}</MenuItem>
         <DeleteMenuItem onSelect={() => handleAction(ACTION_TYPES.DELETE)} />
       </BulkActionsDropdown>
-      {showDialog && (
+      {showDialog && actionType && (
         <ConfirmDialog
-          title={ACTION_TEXT[actionType]?.dialogTitle}
+          title={translate(ACTION_TEXT[actionType].dialogTitle)}
           show
           onConfirm={handleConfirm}
           onCancel={handleClearState}>
-          {ACTION_TEXT[actionType]?.dialogBody(selectedItemsAmount)}
+          {ACTION_TEXT[actionType].dialogBody(selectedItemsAmount ?? 0)}
         </ConfirmDialog>
       )}
     </>

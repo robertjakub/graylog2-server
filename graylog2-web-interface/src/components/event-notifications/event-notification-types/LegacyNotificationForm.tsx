@@ -19,6 +19,7 @@ import React from 'react';
 import { Alert, ControlLabel, FormGroup, HelpBlock } from 'components/bootstrap';
 import { Select } from 'components/common';
 import { ConfigurationFormField } from 'components/configurationforms';
+import { translate } from 'i18n/translate';
 
 import commonStyles from './LegacyNotificationCommonStyles.css';
 
@@ -114,7 +115,9 @@ class LegacyNotificationForm extends React.Component<
     } else if (callbackType) {
       content = (
         <Alert bsStyle="danger" className={commonStyles.legacyNotificationAlert}>
-          Unknown legacy alarm callback type: <strong>{callbackType}</strong> Please make sure the plugin is installed.
+          {translate('Unknown legacy alarm callback type: {type} Please make sure the plugin is installed.', {
+            type: <strong>{callbackType}</strong>,
+          })}
         </Alert>
       );
     }
@@ -125,10 +128,10 @@ class LegacyNotificationForm extends React.Component<
           <FormGroup
             controlId="notification-legacy-select"
             validationState={validation.errors.callback_type ? 'error' : null}>
-            <ControlLabel>Choose Legacy Notification</ControlLabel>
+            <ControlLabel>{translate('Choose Legacy Notification')}</ControlLabel>
             <Select
               id="notification-legacy-select"
-              placeholder="Select Legacy Notification"
+              placeholder={translate('Select Legacy Notification')}
               onChange={this.handleSelectNotificationChange}
               options={formatLegacyTypes(legacyTypes)}
               value={callbackType}
@@ -141,8 +144,9 @@ class LegacyNotificationForm extends React.Component<
         </fieldset>
 
         <Alert bsStyle="danger" className={commonStyles.legacyNotificationAlert}>
-          Legacy alarm callbacks are deprecated and will be removed with the next major release. Please switch to the
-          new notification types as soon as possible!
+          {translate(
+            'Legacy alarm callbacks are deprecated and will be removed with the next major release. Please switch to the new notification types as soon as possible!',
+          )}
         </Alert>
 
         {content}

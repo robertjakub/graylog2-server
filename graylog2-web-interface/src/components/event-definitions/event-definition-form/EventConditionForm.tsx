@@ -25,6 +25,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import usePluginEntities from 'hooks/usePluginEntities';
 import type { EventDefinitionType } from 'components/event-definitions/types';
+import useTranslation from 'i18n/useTranslation';
 
 import styles from './EventConditionForm.css';
 
@@ -67,6 +68,7 @@ const EventConditionForm = ({
   onChange,
   canEdit,
 }: Props) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry('event-definition-condition');
 
   const eventDefinitionTypes = usePluginEntities('eventDefinitionTypes');
@@ -164,20 +166,21 @@ const EventConditionForm = ({
   return (
     <Row>
       <Col md={7} lg={6}>
-        <h2 className={commonStyles.title}>Event Condition</h2>
+        <h2 className={commonStyles.title}>{t('Event Condition')}</h2>
 
         {!canEditCondition ? (
-          <p>The conditions of this event definition type cannot be edited.</p>
+          <p>{t('The conditions of this event definition type cannot be edited.')}</p>
         ) : (
           <>
             <p>
-              Define how Events of this type should be created. You can later use those Events as input on other
-              Conditions, making it possible to build powerful Conditions based on others.
+              {t(
+                'Define how Events of this type should be created. You can later use those Events as input on other Conditions, making it possible to build powerful Conditions based on others.',
+              )}
             </p>
             <FormGroup validationState={validation.errors.config ? 'error' : null}>
-              <ControlLabel htmlFor="event-condition-type-select">Condition Type</ControlLabel>
+              <ControlLabel htmlFor="event-condition-type-select">{t('Condition Type')}</ControlLabel>
               <Select
-                placeholder="Select a Condition Type"
+                placeholder={t('Select a Condition Type')}
                 inputId="event-condition-type-select"
                 options={formattedEventDefinitionTypes}
                 value={eventDefinition.config.type}
@@ -194,7 +197,7 @@ const EventConditionForm = ({
 
       {canEditCondition && !disabledSelect && (
         <Col md={5} lg={5} lgOffset={1}>
-          <Section className={styles.conditionTypesInfo} title="Available Conditions" titleAs="h3">
+          <Section className={styles.conditionTypesInfo} title={t('Available Conditions')} titleAs="h3">
             <ConditionTypeDescriptions eventDefinitionTypes={sortedEventDefinitionTypes} />
           </Section>
         </Col>

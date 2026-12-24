@@ -20,6 +20,7 @@ import type { Event, EventsAdditionalData } from 'components/events/events/types
 import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
 import usePluginEntities from 'hooks/usePluginEntities';
 import { MarkdownPreview } from 'components/common/MarkdownEditor';
+import useTranslation from 'i18n/useTranslation';
 
 type Props<M = EventsAdditionalData> = { event: Event; meta: M; eventDefinitionEventProcedureId: string };
 const RemediationStepRenderer = ({
@@ -29,13 +30,14 @@ const RemediationStepRenderer = ({
   eventDefinitionId: string;
   meta: EventsAdditionalData;
 }) => {
+  const { t } = useTranslation();
   const { context: eventsContext } = meta;
   const eventDefinitionContext = eventsContext?.event_definitions?.[eventDefinitionId];
 
   return eventDefinitionContext?.remediation_steps ? (
     <MarkdownPreview show withFullView noBorder noBackground value={eventDefinitionContext.remediation_steps} />
   ) : (
-    <em>No remediation steps</em>
+    <em>{t('No remediation steps')}</em>
   );
 };
 

@@ -25,6 +25,7 @@ import useMinimumRefreshInterval from 'views/hooks/useMinimumRefreshInterval';
 import RefreshControls from 'components/common/RefreshControls';
 import useDefaultInterval from 'views/hooks/useDefaultIntervalForRefresh';
 import useAutoRefresh from 'views/hooks/useAutoRefresh';
+import { translate } from 'i18n/translate';
 
 import useTableFilterContext from '../../common/PaginatedEntityTable/useTableFilterContext';
 
@@ -89,8 +90,8 @@ const EventsRefreshControls = () => {
       onToggle={onToggle}
       onSelectInterval={onSelectInterval}>
       {isSlicingEnabled && (
-        <HoverForHelp title="Auto refresh unavailable" placement="left" pullRight={false} iconSize="sm">
-          Auto refresh is turned off during slicing to avoid performance issues.
+        <HoverForHelp title={translate('Auto refresh unavailable')} placement="left" pullRight={false} iconSize="sm">
+          {translate('Auto refresh is turned off during slicing to avoid performance issues.')}
         </HoverForHelp>
       )}
     </RefreshControls>

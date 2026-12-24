@@ -37,6 +37,7 @@ import GroupExpression from './AggregationConditionExpressions/GroupExpression';
 import styles from './AggregationConditionExpression.css';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
+import { translate } from 'i18n/translate';
 
 type AggregationConditionExpressionProps = {
   eventDefinition: EventDefinition;
@@ -215,14 +216,14 @@ class AggregationConditionExpression extends React.Component<
               <FormGroup>
                 <div className={renderLabel ? styles.formControlNoLabel : undefined}>
                   <ButtonToolbar>
-                    <Button bsSize="sm" onClick={this.handleDeleteExpression} title="Delete Expression">
+                    <Button bsSize="sm" onClick={this.handleDeleteExpression} title={translate('Delete Expression')}>
                       <Icon name="remove" />
                     </Button>
-                    <Button bsSize="sm" onClick={this.handleAddExpression} title="Add Expression">
+                    <Button bsSize="sm" onClick={this.handleAddExpression} title={translate('Add Expression')}>
                       <Icon name="add" />
                     </Button>
                     <Button bsSize="sm" onClick={this.handleAddGroup}>
-                      Add Group
+                      {translate('Add Group')}
                     </Button>
                   </ButtonToolbar>
                 </div>
@@ -237,7 +238,7 @@ class AggregationConditionExpression extends React.Component<
         <>
           <BooleanOperatorSelector
             initialText="Messages must meet"
-            placeholder="Global boolean operator"
+            placeholder={translate('Global boolean operator')}
             operator={this.getEffectiveGlobalGroupOperator()}
             onOperatorChange={this.handleOperatorChange}
           />

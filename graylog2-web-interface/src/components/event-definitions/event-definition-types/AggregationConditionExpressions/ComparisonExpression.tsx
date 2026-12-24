@@ -20,6 +20,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import { Col, ControlLabel, FormGroup, HelpBlock, Row } from 'components/bootstrap';
 import { Select } from 'components/common';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
+import useTranslation from 'i18n/useTranslation';
 
 import AggregationConditionExpression from '../AggregationConditionExpression';
 
@@ -45,6 +46,7 @@ const ComparisonExpression = ({
   validation = {},
   ...props
 }: ComparisonExpressionProps) => {
+  const { t } = useTranslation();
   const handleExpressionOperatorChange = (nextOperator) => {
     const nextExpression = cloneDeep(expression);
 
@@ -69,7 +71,7 @@ const ComparisonExpression = ({
             {renderLabel && <ControlLabel>Is</ControlLabel>}
             <Select
               id="aggregation-condition"
-              placeholder="Select Condition"
+              placeholder={t('Select Condition')}
               onChange={handleExpressionOperatorChange}
               options={[
                 { label: '<', value: '<' },

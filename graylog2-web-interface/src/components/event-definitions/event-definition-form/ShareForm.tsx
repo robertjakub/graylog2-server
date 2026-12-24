@@ -20,6 +20,7 @@ import { Col, Row } from 'components/bootstrap';
 import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShareFormGroup';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { createGRN } from 'logic/permissions/GRN';
+import useTranslation from 'i18n/useTranslation';
 
 import commonStyles from '../common/commonStyles.css';
 import type { EventDefinition } from '../event-definitions-types';
@@ -30,6 +31,7 @@ type Props = {
 };
 
 const ShareForm = ({ onChange, eventDefinition }: Props) => {
+  const { t } = useTranslation();
   const handleEntityShareSet = (entityShare?: EntitySharePayload) => onChange('share_request', entityShare);
   const streamDependenciesGRN =
     eventDefinition?.config?.streams?.map((streamId) => createGRN('stream', streamId)) || [];
@@ -44,7 +46,7 @@ const ShareForm = ({ onChange, eventDefinition }: Props) => {
           Share <small>(optional)</small>
         </h2>
         <EntityCreateShareFormGroup
-          description="Search for a User or Team to add as collaborator on this event definition."
+          description={t('Search for a User or Team to add as collaborator on this event definition.')}
           onSetEntityShare={handleEntityShareSet}
           entityType="event_definition"
           entityTitle=""

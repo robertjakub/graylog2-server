@@ -34,6 +34,7 @@ import RemediationSteps from 'components/events/ReplaySearchSidebar/RemediationS
 import ChipsCell from 'components/common/ChipsCell';
 import useAppendTagFilter from 'components/events/useAppendTagFilter';
 import { COLUMN_WIDTH } from 'components/common/EntityDataTable/Constants';
+import { translate } from 'i18n/translate';
 
 const EventDefinitionRenderer = ({
   eventDefinitionId,
@@ -61,11 +62,15 @@ export const EventDefinitionTypeRenderer = ({ type }: { type: string }) => {
 };
 
 const FieldsRenderer = ({ fields }: { fields: { [fieldName: string]: string } }) =>
-  isEmpty(fields) ? <em>No additional Fields added to this Event.</em> : <ExpandableFieldsCellList fields={fields} />;
+  isEmpty(fields) ? (
+    <em>{translate('No additional Fields added to this Event.')}</em>
+  ) : (
+    <ExpandableFieldsCellList fields={fields} />
+  );
 
 const GroupByFieldsRenderer = ({ groupByFields }: { groupByFields: Record<string, string> }) =>
   isEmpty(groupByFields) ? (
-    <em>No group-by fields on this Event.</em>
+    <em>{translate('No group-by fields on this Event.')}</em>
   ) : (
     <ExpandableFieldsCellList fields={groupByFields} />
   );
@@ -94,7 +99,7 @@ const TimeRangeRenderer = ({ eventData }: { eventData: Event }) =>
       <Timestamp dateTime={new Date(eventData.timerange_end)} />
     </div>
   ) : (
-    <em>No time range</em>
+    <em>{translate('No time range')}</em>
   );
 
 export const TagsRenderer = ({
@@ -127,7 +132,7 @@ export const getGeneralEventAttributeRenderers = <T extends EntityBase, M = unkn
     renderCell: (message: string, event) => <MessageRenderer message={message} eventId={event.id} />,
   },
   key: {
-    renderCell: (key: string) => <span>{key || <em>No Key set for this Event.</em>}</span>,
+    renderCell: (key: string) => <span>{key || <em>{translate('No Key set for this Event.')}</em>}</span>,
     staticWidth: 200,
   },
   event_id: {

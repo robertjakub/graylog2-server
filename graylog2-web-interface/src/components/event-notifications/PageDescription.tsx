@@ -16,11 +16,13 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
+
 const PageDescription = () => (
   <span>
-    Notifications alert you of any configured Event when they occur. Notifications can be sent directly to you or to
-    other systems you use for that purpose. Remember to assign Notifications while creating or editing an Event
-    Definition.
+    {translate(
+      'Notifications alert you of any configured Event when they occur. Notifications can be sent directly to you or to other systems you use for that purpose. Remember to assign Notifications while creating or editing an Event Definition.',
+    )}
   </span>
 );
 

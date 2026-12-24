@@ -26,6 +26,7 @@ import {
   clearNotificationQueue,
   EVENT_DEFINITIONS_QUERY_KEY,
 } from 'components/event-definitions/hooks/useEventDefinitions';
+import { translate } from 'i18n/translate';
 
 import getHeldBackReason from './getHeldBackReason';
 
@@ -63,7 +64,7 @@ const getTimeRange = (scheduler: Scheduler) => {
 
   return (
     <>
-      <DetailTitle>Next time range:</DetailTitle>
+      <DetailTitle>{translate('Next time range:')}</DetailTitle>
       <DetailValue>
         <Timestamp dateTime={from} /> <Icon name="arrow_circle_right" /> <Timestamp dateTime={to} />
       </DetailValue>
@@ -89,7 +90,7 @@ const detailsPopover = (scheduler: Scheduler, clearNotifications: () => void) =>
 
   return (
     <dl>
-      <DetailTitle>Status:</DetailTitle>
+      <DetailTitle>{translate('Status:')}</DetailTitle>
       <DetailValue>{scheduler.status}</DetailValue>
       {heldBack && (
         <>
@@ -99,7 +100,7 @@ const detailsPopover = (scheduler: Scheduler, clearNotifications: () => void) =>
       )}
       {scheduler.triggered_at && (
         <>
-          <DetailTitle>Last execution:</DetailTitle>
+          <DetailTitle>{translate('Last execution:')}</DetailTitle>
           <DetailValue>
             <Timestamp dateTime={scheduler.triggered_at} />
           </DetailValue>
@@ -107,14 +108,14 @@ const detailsPopover = (scheduler: Scheduler, clearNotifications: () => void) =>
       )}
       {scheduler.next_time && (
         <>
-          <DetailTitle>Next execution:</DetailTitle>
+          <DetailTitle>{translate('Next execution:')}</DetailTitle>
           <DetailValue>
             <Timestamp dateTime={scheduler.next_time} />
           </DetailValue>
         </>
       )}
       {getTimeRange(scheduler)}
-      <DetailTitle>Queued notifications:</DetailTitle>
+      <DetailTitle>{translate('Queued notifications:')}</DetailTitle>
       <DetailValue>
         {scheduler.queued_notifications}
         {scheduler.queued_notifications > 0 && (
@@ -173,12 +174,16 @@ const SchedulingCell = ({ definition }: Props) => {
   const queryClient = useQueryClient();
 
   if (!definition?.config?.search_within_ms && !definition?.config?.execute_every_ms) {
-    return <>Not Scheduled.</>;
+    return <>{translate('Not Scheduled.')}</>;
   }
 
   const clearNotifications = (eventDefinition: EventDefinition) => () => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Are you sure you want to clear queued notifications for "${eventDefinition.title}"?`)) {
+     
+    if (
+      window.confirm(
+        translate('Are you sure you want to clear queued notifications for "{title}"?', { title: eventDefinition.title }),
+      )
+    ) {
       clearNotificationQueue(eventDefinition).then(
         () => queryClient.invalidateQueries({ queryKey: EVENT_DEFINITIONS_QUERY_KEY }),
         () => {

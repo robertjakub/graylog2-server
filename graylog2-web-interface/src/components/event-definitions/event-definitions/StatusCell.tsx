@@ -26,6 +26,7 @@ import {
 import { Badge, BootstrapModalConfirm } from 'components/bootstrap';
 import { Stack } from 'components/common';
 import usePermissions from 'hooks/usePermissions';
+import { translate } from 'i18n/translate';
 
 import getHeldBackReason from './getHeldBackReason';
 
@@ -51,7 +52,7 @@ const StatusCell = ({ eventDefinition }: Props) => {
   const { isPermitted } = usePermissions();
   const disableChange =
     isSystemEventDefinition(eventDefinition) || !isPermitted(`eventdefinitions:edit:${eventDefinition.id}`);
-  const description = isEnabled ? 'Enabled' : 'Disabled';
+  const description = translate(isEnabled ? 'Enabled' : 'Disabled');
   const title = _title(!isEnabled, disableChange, description);
   const toggleIcon = isEnabled ? 'pause' : 'play_arrow';
   const heldBack = isEnabled ? getHeldBackReason(eventDefinition.scheduler) : undefined;
@@ -92,7 +93,7 @@ const StatusCell = ({ eventDefinition }: Props) => {
       {showConfirmDisableModal && (
         <BootstrapModalConfirm
           showModal
-          title="Disable event definition"
+          title={translate('Disable event definition')}
           onConfirm={handleConfirmDisable}
           onCancel={() => setShowConfirmDisableModal(false)}>
           {`Do you really want to disable event definition '${eventDefinition.title}'?`}

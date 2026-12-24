@@ -21,6 +21,7 @@ import { Alert, Row } from 'components/bootstrap';
 import { emptyComparisonExpressionConfig } from 'logic/alerts/AggregationExpressionConfig';
 import validateExpression from 'logic/alerts/AggregationExpressionValidation';
 import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
+import { translate } from 'i18n/translate';
 
 import AggregationConditionExpression from './AggregationConditionExpression';
 import AggregationConditionsFormSummary from './AggregationConditionsFormSummary';
@@ -115,9 +116,9 @@ class AggregationConditionsForm extends React.Component<
 
     return (
       <>
-        <h3 className={commonStyles.title}>Create Events for Definition</h3>
+        <h3 className={commonStyles.title}>{translate('Create Events for Definition')}</h3>
         {validation.errors.conditions && (
-          <StyledAlert bsStyle="danger" title="Errors found">
+          <StyledAlert bsStyle="danger" title={translate('Errors found')}>
             <p>{validation?.errors?.conditions[0]}</p>
           </StyledAlert>
         )}

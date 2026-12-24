@@ -23,6 +23,7 @@ import { getPriorityName } from 'logic/alerts/EventDefinitionPriorityEnum';
 import type User from 'logic/users/User';
 import usePermissions from 'hooks/usePermissions';
 import type { EventNotification } from 'components/event-notifications/hooks/useEventNotifications';
+import useTranslation from 'i18n/useTranslation';
 
 import EventDefinitionValidationSummary from './EventDefinitionValidationSummary';
 import styles from './EventDefinitionSummary.css';
@@ -56,6 +57,7 @@ const EventDefinitionSummary = ({
   validation = { errors: {} },
   currentUser,
 }: Props) => {
+  const { t } = useTranslation();
   const { isPermitted } = usePermissions();
   const [showValidation, setShowValidation] = useState<boolean>(false);
   const { label: eventProcedureSummaryLabel, Component: EventProcedureSummaryComponent } =
@@ -78,22 +80,22 @@ const EventDefinitionSummary = ({
 
   const renderDetails = () => (
     <>
-      <h3 className={commonStyles.title}>Details</h3>
+      <h3 className={commonStyles.title}>{t('Details')}</h3>
       <dl>
-        <dt>Title</dt>
-        <dd>{eventDefinition.title || 'No title given'}</dd>
-        <dt>Description</dt>
-        <dd>{eventDefinition.description || 'No description given'}</dd>
-        <dt>Priority</dt>
+        <dt>{t('Title')}</dt>
+        <dd>{eventDefinition.title || t('No title given')}</dd>
+        <dt>{t('Description')}</dt>
+        <dd>{eventDefinition.description || t('No description given')}</dd>
+        <dt>{t('Priority')}</dt>
         <dd>{getPriorityName(eventDefinition.priority)}</dd>
-        <dt>Tags</dt>
+        <dt>{t('Tags')}</dt>
         <dd>
-          <TagList tags={eventDefinition.tags} emptyFallback={<em>No tags</em>} />
+          <TagList tags={eventDefinition.tags} emptyFallback={<em>{t('No tags')}</em>} />
         </dd>
         {techniquesSummaryComponent}
         {eventDefinition.event_summary_template && (
           <>
-            <dt>Event Summary Template</dt>
+            <dt>{t('Event Summary Template')}</dt>
             <dd>{eventDefinition.event_summary_template}</dd>
           </>
         )}
@@ -112,7 +114,7 @@ const EventDefinitionSummary = ({
   return (
     <Row className={styles.eventSummary}>
       <Col md={12}>
-        <h2 className={commonStyles.title}>Event Summary</h2>
+        <h2 className={commonStyles.title}>{t('Event Summary')}</h2>
         {showValidation && <EventDefinitionValidationSummary validation={validation} />}
         <Row>
           <Col md={5}>{renderDetails()}</Col>

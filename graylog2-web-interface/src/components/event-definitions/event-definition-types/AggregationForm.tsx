@@ -25,6 +25,7 @@ import { ALL_MESSAGES_TIMERANGE } from 'views/Constants';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { defaultCompare } from 'logic/DefaultCompare';
+import { translate } from 'i18n/translate';
 
 import AggregationConditionsForm from './AggregationConditionsForm';
 
@@ -80,7 +81,7 @@ const AggregationForm = ({ aggregationFunctions, eventDefinition, validation, on
 
   return (
     <fieldset>
-      <h2 className={commonStyles.title}>Aggregation</h2>
+      <h2 className={commonStyles.title}>{translate('Aggregation')}</h2>
       <p>
         Summarize log messages matching the Filter defined above by using a function. You can optionally group the
         Filter results by identical field values.
@@ -89,7 +90,7 @@ const AggregationForm = ({ aggregationFunctions, eventDefinition, validation, on
         <Col lg={7}>
           <FormGroup controlId="group-by">
             <ControlLabel>
-              Group by Field(s) <small className="text-muted">(Optional)</small>
+              {translate('Group by Field(s)')} <small className="text-muted">(Optional)</small>
             </ControlLabel>
             <MultiSelect
               id="group-by"
@@ -100,7 +101,7 @@ const AggregationForm = ({ aggregationFunctions, eventDefinition, validation, on
               allowCreate
             />
             <HelpBlock>
-              Select fields to group filter results when they have identical values. <b>Example:</b>
+              Select fields to group filter results when they have identical values. <b>{translate('Example:')}</b>
               <br />
               Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered
               when there are more than 5 failed log-in attempts overall. Now, add <code>username</code> as Group by

@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
 import { Section } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import styles from './FilterPreview.css';
 
@@ -31,7 +32,7 @@ type Props = React.PropsWithChildren<{
   hasError?: boolean;
 }>;
 const FilterPreviewResults = ({ children = undefined, hasError = false }: Props) => (
-  <Section className={styles.filterPreview} title="Filter Preview" titleAs="h3">
+  <Section className={styles.filterPreview} title={translate('Filter Preview')} titleAs="h3">
     {hasError ? <Alert bsStyle="danger">{children}</Alert> : <Content>{children}</Content>}
   </Section>
 );

@@ -22,12 +22,14 @@ import type { Event } from 'components/events/events/types';
 import useEventBulkActions from 'components/events/events/hooks/useEventBulkActions';
 import usePermissions from 'hooks/usePermissions';
 import useReplayBulkAction from 'components/events/events/hooks/useReplayBulkAction';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   selectedEntitiesData: { [eventId: string]: Event };
 };
 
 const BulkActions = ({ selectedEntitiesData }: Props) => {
+  const { t } = useTranslation();
   const events = Object.values(selectedEntitiesData);
   const { actions, pluggableActionModals } = useEventBulkActions(events);
   const { isPermitted } = usePermissions();
@@ -40,7 +42,7 @@ const BulkActions = ({ selectedEntitiesData }: Props) => {
   return (
     <>
       <BulkActionsDropdown>
-        {replayableEvents.length > 0 && <MenuItem onClick={onReplaySearchClick}>Replay Search</MenuItem>}
+        {replayableEvents.length > 0 && <MenuItem onClick={onReplaySearchClick}>{t('Replay Search')}</MenuItem>}
         {actions}
       </BulkActionsDropdown>
       {pluggableActionModals}

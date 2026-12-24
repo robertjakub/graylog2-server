@@ -21,6 +21,7 @@ import { ReadOnlyFormGroup } from 'components/common';
 import { Alert } from 'components/bootstrap';
 import SectionComponent from 'components/common/Section/SectionComponent';
 import type { EventNotification } from 'components/event-notifications/hooks/useEventNotifications';
+import useTranslation from 'i18n/useTranslation';
 
 const _getNotificationPlugin = (type: string) => {
   if (type === undefined) {
@@ -35,18 +36,19 @@ type EventNotificationDetailsProps = {
 };
 
 const EventNotificationDetails = ({ notification }: EventNotificationDetailsProps) => {
+  const { t } = useTranslation();
   const notificationPlugin = _getNotificationPlugin(notification.config.type);
   const DetailsComponent = notificationPlugin?.detailsComponent;
 
   return (
-    <SectionComponent title="Details">
-      <ReadOnlyFormGroup label="Title" value={notification.title} />
-      <ReadOnlyFormGroup label="Description" value={notification.description} />
-      <ReadOnlyFormGroup label="Notification Type" value={notification.config.type} />
+    <SectionComponent title={t('Details')}>
+      <ReadOnlyFormGroup label={t('Title')} value={notification.title} />
+      <ReadOnlyFormGroup label={t('Description')} value={notification.description} />
+      <ReadOnlyFormGroup label={t('Notification Type')} value={notification.config.type} />
       {DetailsComponent ? (
         <DetailsComponent notification={notification} />
       ) : (
-        <Alert bsStyle="danger">Notification type not supported</Alert>
+        <Alert bsStyle="danger">{t('Notification type not supported')}</Alert>
       )}
     </SectionComponent>
   );

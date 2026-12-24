@@ -33,6 +33,7 @@ import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSele
 import { MoreActions } from 'components/common/EntityDataTable';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import usePluggableEntitySharedActions from 'hooks/usePluggableEntitySharedActions';
+import { translate } from 'i18n/translate';
 
 type Props = {
   isTestLoading: boolean;
@@ -93,7 +94,7 @@ const EventNotificationActions = ({ isTestLoading, notification, onTest }: Props
         <MoreActions>
           <IfPermitted permissions={`eventnotifications:edit:${notification.id}`}>
             <LinkContainer to={Routes.ALERTS.NOTIFICATIONS.edit(notification.id)}>
-              <MenuItem>Edit</MenuItem>
+              <MenuItem>{translate('Edit')}</MenuItem>
             </LinkContainer>
           </IfPermitted>
           <IfPermitted
@@ -113,7 +114,11 @@ const EventNotificationActions = ({ isTestLoading, notification, onTest }: Props
         </MoreActions>
       </ButtonToolbar>
       {showDialog && (
-        <ConfirmDialog title="Delete Notification" show onConfirm={handleDelete} onCancel={handleClearState}>
+        <ConfirmDialog
+          title={translate('Delete Notification')}
+          show
+          onConfirm={handleDelete}
+          onCancel={handleClearState}>
           {`Are you sure you want to delete "${notification.title}"`}
         </ConfirmDialog>
       )}
@@ -121,7 +126,7 @@ const EventNotificationActions = ({ isTestLoading, notification, onTest }: Props
         <EntityShareModal
           entityId={notification.id}
           entityType="notification"
-          description="Search for a user or team to add as collaborator on this notification."
+          description={translate('Search for a user or team to add as collaborator on this notification.')}
           entityTitle={notification.title}
           onClose={() => setShowShareNotification(undefined)}
         />

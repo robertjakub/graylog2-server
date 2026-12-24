@@ -21,6 +21,7 @@ import Select from 'components/common/Select';
 import usePluginEntities from 'hooks/usePluginEntities';
 import type Parameter from 'views/logic/parameters/Parameter';
 import type { ParameterJson } from 'views/logic/parameters/Parameter';
+import { translate } from 'i18n/translate';
 
 type Props = {
   queryParameters: Array<ParameterJson>;
@@ -119,12 +120,12 @@ const EditQueryParameterModal = ({ queryParameters, onChange, queryParameter: in
       <BootstrapModalForm
         show={showModal}
         title={`Declare Query Parameter "${initialParameter.name}"`}
-        data-telemetry-title="Declare Query Parameter"
+        data-telemetry-title={translate('Declare Query Parameter')}
         onSubmitForm={handleSave}
         onCancel={handleClose}
-        submitButtonText="Save">
+        submitButtonText={translate('Save')}>
         {parameterTypes.length > 1 && (
-          <Input id={`parameter-type-${initialParameter.name}`} label="Type">
+          <Input id={`parameter-type-${initialParameter.name}`} label={translate('Type')}>
             <Select
               inputId={`parameter-type-${initialParameter.name}`}
               options={parameterTypes.map(({ type, title }) => ({ label: title, value: type }))}

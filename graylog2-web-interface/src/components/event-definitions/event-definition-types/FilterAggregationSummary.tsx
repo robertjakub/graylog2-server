@@ -35,6 +35,7 @@ import streamCategoryName from 'logic/streams/streamCategoryName';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
 import type { ParameterJson } from 'views/logic/parameters/Parameter';
 import StreamsContext from 'contexts/StreamsContext';
+import { translate } from 'i18n/translate';
 
 import AggregationConditionSummary from './AggregationConditionSummary';
 import { TIME_UNITS } from './FilterForm';
@@ -83,7 +84,11 @@ const QueryParameters = ({ queryParameters }: { queryParameters: Array<Parameter
       .map((p) => p.name)
       .join(', ');
 
-    return <Alert bsStyle="danger">There are undeclared query parameters: {undeclaredParameters}</Alert>;
+    return (
+      <Alert bsStyle="danger">
+        {translate('There are undeclared query parameters:')} {undeclaredParameters}
+      </Alert>
+    );
   }
 
   return <dd>{queryParameters.map((p) => p.name).join(', ')}</dd>;
@@ -96,7 +101,7 @@ type Props = {
 
 const SearchFilters = ({ filters }: { filters: EventDefinition['config']['filters'] }) => {
   if (!filters || filters?.length === 0) {
-    return <dd>No filters configured</dd>;
+    return <dd>{translate('No filters configured')}</dd>;
   }
 
   return (
@@ -119,13 +124,13 @@ type StreamsProps = {
 
 const Streams = ({ streams, streamIds, streamIdsWithMissingPermission }: StreamsProps) => {
   if ((!streamIds || streamIds?.length === 0) && streamIdsWithMissingPermission?.length <= 0) {
-    return <>No Streams selected, searches in all Streams</>;
+    return <>{translate('No Streams selected, searches in all Streams')}</>;
   }
 
   const warning =
     streamIdsWithMissingPermission?.length > 0 ? (
       <Alert bsStyle="warning">
-        Missing Stream Permissions for:
+        {translate('Missing Stream Permissions for:')}
         <br />
         {streamIdsWithMissingPermission.join(', ')}
       </Alert>
@@ -191,7 +196,7 @@ const FilterAggregationSummary = ({ config, definitionId = undefined }: Props) =
 
     return (
       <>
-        <dt>Stream Categories</dt>
+        <dt>{translate('Stream Categories')}</dt>
         <dd className={styles.streamList}>{renderedCategories}</dd>
       </>
     );
@@ -199,16 +204,16 @@ const FilterAggregationSummary = ({ config, definitionId = undefined }: Props) =
 
   return (
     <dl>
-      <dt>Type</dt>
+      <dt>{translate('Type')}</dt>
       <dd>{upperFirst(conditionType)}</dd>
-      <dt>Search Query</dt>
+      <dt>{translate('Search Query')}</dt>
       <dd>
         <StyledDataWell>{query || '*'}</StyledDataWell>
       </dd>
       {queryParameters?.length > 0 && <QueryParameters queryParameters={queryParameters} />}
-      <dt>Search Filters</dt>
+      <dt>{translate('Search Filters')}</dt>
       <SearchFilters filters={config.filters} />
-      <dt>Streams</dt>
+      <dt>{translate('Streams')}</dt>
       <dd className={styles.streamList}>
         <Streams
           streams={streams}
@@ -217,52 +222,54 @@ const FilterAggregationSummary = ({ config, definitionId = undefined }: Props) =
         />
       </dd>
       {renderStreamCategories()}
-      <dt>Search within</dt>
+      <dt>{translate('Search within')}</dt>
       <dd>
         {searchWithin.duration} {searchWithin.unit.toLowerCase()}
       </dd>
-      <dt>Use Cron Scheduling</dt>
+      <dt>{translate('Use Cron Scheduling')}</dt>
       <dd>{useCronScheduling ? 'yes' : 'no'}</dd>
       {useCronScheduling ? (
         <>
-          <dt>Cron Expression</dt>
+          <dt>{translate('Cron Expression')}</dt>
           <dd>{cronExpression}</dd>
-          <dt>Cron Description</dt>
+          <dt>{translate('Cron Description')}</dt>
           <dd>{renderCronExpression(cronExpression)}</dd>
-          <dt>Time Zone</dt>
+          <dt>{translate('Time Zone')}</dt>
           <dd>{cronTimezone}</dd>
         </>
       ) : (
         <>
-          <dt>Execute search every</dt>
+          <dt>{translate('Execute search every')}</dt>
           <dd>
             {executeEvery.duration} {executeEvery.unit.toLowerCase()}
           </dd>
         </>
       )}
-      <dt>Enable scheduling</dt>
+      <dt>{translate('Enable scheduling')}</dt>
       <dd>{isScheduled ? 'yes' : 'no'}</dd>
       {conditionType === 'filter' && (
         <>
-          <dt>Event limit</dt>
+          <dt>{translate('Event limit')}</dt>
           <dd>{event_limit}</dd>
         </>
       )}
       {conditionType === 'aggregation' && (
         <>
-          <dt>Group by Field(s)</dt>
+          <dt>{translate('Group by Field(s)')}</dt>
           <dd>{groupBy && groupBy?.length > 0 ? groupBy.join(', ') : 'No Group by configured'}</dd>
-          <dt>Create Events if</dt>
+          <dt>{translate('Create Events if')}</dt>
           <dd>
             {validationResults.isValid ? (
               <AggregationConditionSummary series={series} conditions={conditions} />
             ) : (
-              <Alert bsStyle="danger">Condition is not valid: {validationResults.errors.join(', ')}</Alert>
+              <Alert bsStyle="danger">
+                {translate('Condition is not valid:')} {validationResults.errors.join(', ')}
+              </Alert>
             )}
           </dd>
         </>
       )}
-      <dt>Actions</dt>
+      <dt>{translate('Actions')}</dt>
       <dd>
         <EventDefinitionReplaySearchLink eventDefinitionId={definitionId} />
       </dd>

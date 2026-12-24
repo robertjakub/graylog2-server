@@ -30,6 +30,7 @@ import { Properties, type Property } from 'views/logic/fieldtypes/FieldType';
 import FieldTypeIcon from 'views/components/sidebar/fields/FieldTypeIcon';
 import getSeriesId from 'components/event-definitions/event-definition-types/getSeriesId';
 import type { EventDefinitionSeries } from 'components/event-definitions/event-definitions-types';
+import useTranslation from 'i18n/useTranslation';
 
 const formatFunctions = (functions: Array<string>) =>
   functions.sort(naturalSort).map((fn) => ({ label: `${fn.toLowerCase()}()`, value: fn }));
@@ -91,6 +92,7 @@ const NumberRefExpression = ({
   renderLabel,
   validation = {},
 }: NumberRefExpressionProps) => {
+  const { t } = useTranslation();
   const getSeries = useCallback(
     (seriesId: string): EventDefinitionSeries | undefined =>
       eventDefinition?.config?.series?.find((series: EventDefinitionSeries) => series.id === seriesId),
@@ -211,7 +213,7 @@ const NumberRefExpression = ({
           <Col md={12 / elements}>
             <Select
               className="aggregation-function"
-              placeholder="Select Function"
+              placeholder={t('Select Function')}
               onChange={handleAggregationFunctionChange}
               options={formatFunctions(aggregationFunctions)}
               clearable={false}
@@ -222,7 +224,7 @@ const NumberRefExpression = ({
             <Col md={12 / elements}>
               <Select
                 className="aggregation-function-strategy"
-                placeholder="Select Strategy (Optional)"
+                placeholder={t('Select Strategy (Optional)')}
                 onChange={(newValue) => handleFieldChange('strategy', newValue)}
                 options={percentageStrategyOptions}
                 value={series.strategy}
@@ -233,7 +235,7 @@ const NumberRefExpression = ({
             <Select
               className="aggregation-function-field"
               ignoreAccents={false}
-              placeholder="Select Field (Optional)"
+              placeholder={t('Select Field (Optional)')}
               onChange={handleAggregationFieldChange}
               options={fieldOptions}
               optionRenderer={optionRenderer}
@@ -245,7 +247,7 @@ const NumberRefExpression = ({
             <Col md={12 / elements}>
               <Select
                 className="aggregation-function-percentile"
-                placeholder="Select Percentile"
+                placeholder={t('Select Percentile')}
                 onChange={(newValue) => handleFieldChange('percentile', newValue)}
                 options={percentileOptions}
                 value={series.percentile}

@@ -37,6 +37,7 @@ import FilterPreviewResults from 'components/event-definitions/event-definition-
 import useDebouncedValue from 'hooks/useDebouncedValue';
 import StreamsContext from 'contexts/StreamsContext';
 import type { Stream } from 'logic/streams/types';
+import { translate } from 'i18n/translate';
 
 const EventCountList = styled.ul`
   padding-left: 0;
@@ -70,18 +71,18 @@ const SearchResult = ({
   isFetchingData: boolean;
   searchResult: { messages?: Array<Message> };
 }) => {
-  if (isFetchingData) return <Spinner text="Loading filter preview..." />;
+  if (isFetchingData) return <Spinner text={translate('Loading filter preview...')} />;
 
   if (!searchResult.messages || searchResult.messages.length === 0) {
-    return <p>Could not find any messages with the current search criteria.</p>;
+    return <p>{translate('Could not find any messages with the current search criteria.')}</p>;
   }
 
   return (
     <Table condensed bordered>
       <thead>
         <tr>
-          <th>Timestamp</th>
-          <th>Message</th>
+          <th>{translate('Timestamp')}</th>
+          <th>{translate('Message')}</th>
         </tr>
       </thead>
       <tbody>
@@ -191,20 +192,23 @@ const FilterPreview = ({ config }: FilterPreviewProps) => {
 
   return (
     <Stack gap="md">
-      <Section title="How many Events will Filter & Aggregation create?" titleAs="h3">
+      <Section title={translate('How many Events will Filter & Aggregation create?')} titleAs="h3">
         <p>
-          The Filter & Aggregation Condition will generate different number of Events, depending on how it is
-          configured:
+          {translate(
+            'The Filter & Aggregation Condition will generate different number of Events, depending on how it is configured:',
+          )}
         </p>
         <EventCountList>
           <li>
-            <b>Filter:</b>&emsp;One Event per message matching the filter
+            <b>{translate('Filter:')}</b>&emsp;One Event per message matching the filter
           </li>
           <li>
-            <b>Aggregation without groups:</b>&emsp;One Event every time the aggregation result satisfies the condition
+            <b>{translate('Aggregation without groups:')}</b>&emsp;One Event every time the aggregation result satisfies
+            the condition
           </li>
           <li>
-            <b>Aggregation with groups:</b>&emsp;One Event per group whose aggregation result satisfies the condition
+            <b>{translate('Aggregation with groups:')}</b>&emsp;One Event per group whose aggregation result satisfies
+            the condition
           </li>
         </EventCountList>
       </Section>

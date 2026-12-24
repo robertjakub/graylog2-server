@@ -21,6 +21,7 @@ import type { FieldValueProvider } from 'graylog-web-plugin/plugin';
 import { ExternalLink } from 'components/common';
 import { Checkbox, Col, FormGroup, HelpBlock, Row, Input } from 'components/bootstrap';
 import * as FormsUtils from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 import TemplateFieldValueProviderPreview from './TemplateFieldValueProviderPreview';
 
@@ -64,9 +65,13 @@ class TemplateFieldValueProviderForm extends React.Component<
 
     const helpText = (
       <span>
-        Type a literal text to set to this Field or use{' '}
-        <ExternalLink href="https://cdn.rawgit.com/DJCordhose/jmte/master/doc/index.html">JMTE syntax</ExternalLink> to
-        add a dynamic Value.
+        {translate('Type a literal text to set to this Field or use {link} to add a dynamic Value.', {
+          link: (
+            <ExternalLink href="https://cdn.rawgit.com/DJCordhose/jmte/master/doc/index.html">
+              {translate('JMTE syntax')}
+            </ExternalLink>
+          ),
+        })}
       </span>
     );
 
@@ -77,7 +82,7 @@ class TemplateFieldValueProviderForm extends React.Component<
             id="template-provider-template"
             name="template"
             type="text"
-            label="Template"
+            label={translate('Template')}
             onChange={this.handleChange}
             value={provider.template || ''}
             bsStyle={validation.errors.template ? 'error' : null}
@@ -90,9 +95,11 @@ class TemplateFieldValueProviderForm extends React.Component<
               name="require_values"
               checked={provider.require_values}
               onChange={this.handleChange}>
-              Require all template values to be set
+              {translate('Require all template values to be set')}
             </Checkbox>
-            <HelpBlock>Check this option to validate that all variables used in the Template have values.</HelpBlock>
+            <HelpBlock>
+              {translate('Check this option to validate that all variables used in the Template have values.')}
+            </HelpBlock>
           </FormGroup>
 
           <FormGroup>
@@ -102,12 +109,12 @@ class TemplateFieldValueProviderForm extends React.Component<
               disabled={provider.require_values}
               checked={provider.exclude_empty_fields ?? true}
               onChange={this.handleChange}>
-              Exclude empty fields
+              {translate('Exclude empty fields')}
             </Checkbox>
             <HelpBlock>
-              Check this option to leave the Field off the Event entirely when the Template renders an empty value. When
-              unchecked, the Field is added to the Event with an empty value. Always on when all Template values are
-              required.
+              {translate(
+                'Check this option to leave the Field off the Event entirely when the Template renders an empty value. When unchecked, the Field is added to the Event with an empty value. Always on when all Template values are required.',
+              )}
             </HelpBlock>
           </FormGroup>
         </Col>

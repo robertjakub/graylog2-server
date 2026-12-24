@@ -23,6 +23,7 @@ import { EventsDefinitions } from '@graylog/server-api';
 
 import UserNotification from 'util/UserNotification';
 import type { EntityShare } from 'actions/permissions/EntityShareActions';
+import { translate } from 'i18n/translate';
 
 import {
   EVENT_DEFINITIONS_QUERY_KEY,
@@ -76,14 +77,14 @@ const useEventDefinitionMutations = ({ showsValidationErrors = false }: Options 
       }
 
       UserNotification.error(
-        `Saving EventDefinition failed with status: ${errorThrown}`,
-        'Could not save EventDefinition',
+        translate('Saving EventDefinition failed with status: {error}', { error: errorThrown }),
+        translate('Could not save EventDefinition'),
       );
     },
     onSuccess: (eventDefinition: EventDefinition) => {
       UserNotification.success(
-        'Event Definition created successfully',
-        `Event Definition "${eventDefinition.title}" was created successfully.`,
+        translate('Event Definition created successfully'),
+        translate('Event Definition "{title}" was created successfully.', { title: eventDefinition.title }),
       );
       invalidateEventDefinitions();
     },

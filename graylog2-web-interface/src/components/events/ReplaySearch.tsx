@@ -26,6 +26,7 @@ import type { EventDefinition } from 'components/event-definitions/event-definit
 import { isSystemEventDefinition } from 'components/event-definitions/event-definitions-types';
 import Center from 'components/common/Center';
 import type View from 'views/logic/views/View';
+import { translate } from 'i18n/translate';
 
 type ReplaySearchProps = {
   searchPageLayout?: Partial<LayoutState>;
@@ -71,7 +72,11 @@ export const LoadingBarrier = ({ children, eventDefinition }) => {
   const canReplay = canReplayEvent(eventDefinition);
   if (canReplay === true) return children;
 
-  return <Center>Cannot replay this event: {canReplay} Please select a different one.</Center>;
+  return (
+    <Center>
+      {translate('Cannot replay this event: {reason} Please select a different one.', { reason: canReplay })}
+    </Center>
+  );
 };
 
 export default ReplaySearch;

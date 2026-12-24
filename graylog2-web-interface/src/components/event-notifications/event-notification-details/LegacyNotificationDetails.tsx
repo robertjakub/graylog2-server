@@ -19,6 +19,7 @@ import * as React from 'react';
 import { ReadOnlyFormGroup, Spinner } from 'components/common';
 import { Alert, Well } from 'components/bootstrap';
 import { useLegacyEventNotificationTypes } from 'components/event-notifications/hooks/useEventNotifications';
+import { translate } from 'i18n/translate';
 
 import emailStyles from '../event-notification-types/EmailNotificationSummary.css';
 import notificationStyles from '../event-notification-types/LegacyNotificationCommonStyles.css';
@@ -37,7 +38,7 @@ const LegacyNotificationDetails = ({ notification }: LegacyNotificationDetailsPr
   if (!legacyTypes) {
     return (
       <p>
-        <Spinner text="Loading legacy notification information..." />
+        <Spinner text={translate('Loading legacy notification information...')} />
       </p>
     );
   }
@@ -46,8 +47,10 @@ const LegacyNotificationDetails = ({ notification }: LegacyNotificationDetailsPr
     <>
       {!typeData && (
         <Alert bsStyle="danger" className={notificationStyles.legacyNotificationAlert}>
-          Error in {notification.title || 'Legacy Alarm Callback'}: Unknown type <code>{callbackType}</code>, please
-          ensure the plugin is installed.
+          {translate('Error in {title}: Unknown type {type}, please ensure the plugin is installed.', {
+            title: notification.title || translate('Legacy Alarm Callback'),
+            type: <code>{callbackType}</code>,
+          })}
         </Alert>
       )}
       {typeData &&
@@ -59,7 +62,7 @@ const LegacyNotificationDetails = ({ notification }: LegacyNotificationDetailsPr
                 label={value.human_name}
                 value={
                   <Well bsSize="small" className={emailStyles.bodyPreview}>
-                    {configurationValues[key] || <em>Empty body</em>}
+                    {configurationValues[key] || <em>{translate('Empty body')}</em>}
                   </Well>
                 }
               />

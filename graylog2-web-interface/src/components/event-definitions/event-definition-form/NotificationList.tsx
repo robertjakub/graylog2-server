@@ -19,6 +19,7 @@ import { PluginStore } from 'graylog-web-plugin/plugin';
 
 import { Button } from 'components/bootstrap';
 import { DataTable } from 'components/common';
+import { translate } from 'i18n/translate';
 
 const getNotificationPlugin = (type) => {
   if (type === undefined) {
@@ -53,7 +54,7 @@ class NotificationList extends React.Component<
       return (
         <tr>
           <td colSpan={2}>
-            Could not find information for Notification <em>{notification.title}</em>
+            {translate('Could not find information for Notification')} <em>{notification.title}</em>
           </td>
           <td className="actions">
             <Button bsStyle="danger" bsSize="xsmall" onClick={this.handleRemoveClick(notification.title)}>
@@ -91,14 +92,14 @@ class NotificationList extends React.Component<
     );
     const addNotificationButton = (
       <Button bsStyle="primary" onClick={onAddNotificationClick}>
-        Add notification
+        {translate('Add notification')}
       </Button>
     );
 
     if (definitionNotifications.length === 0) {
       return (
         <>
-          <p>This Event is not configured to trigger any Notifications yet.</p>
+          <p>{translate('This Event is not configured to trigger any Notifications yet.')}</p>
           {addNotificationButton}
         </>
       );

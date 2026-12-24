@@ -34,6 +34,7 @@ import useScopePermissions from 'hooks/useScopePermissions';
 import { useEventNotifications } from 'components/event-notifications/hooks/useEventNotifications';
 import useClusterConfig from 'hooks/useClusterConfig';
 import { ConfigurationType } from 'components/configurations/ConfigurationTypes';
+import useTranslation from 'i18n/useTranslation';
 
 import useEventDefinitionSteps, { INITIAL_EVENT_DEFINITION } from './useEventDefinitionCommonSteps';
 import EventDetailsForm from './EventDetailsForm';
@@ -79,6 +80,7 @@ const EventDefinitionFormContainer = ({
   onEventDefinitionChange = () => {},
   onSubmit = undefined,
 }: Props) => {
+  const { t } = useTranslation();
   const [activeStep, setActiveStep] = useState(initialStep);
   const { configFromLocalStorage, detailsFromLocalStorage, hasLocalStorageConfig } =
     useEventDefinitionConfigFromLocalStorage();
@@ -264,7 +266,10 @@ const EventDefinitionFormContainer = ({
       } catch (error) {
         // A synchronous throw never reaches the promise handlers, so reset the form here.
         setIsSubmitting(false);
-        UserNotification.error(`Updating event definition failed: ${error}`, 'Could not update event definition');
+        UserNotification.error(
+          t('Updating event definition failed: {error}', { error }),
+          t('Could not update event definition'),
+        );
       }
     }
   };
@@ -291,7 +296,7 @@ const EventDefinitionFormContainer = ({
   };
 
   if (isLoading || loadingScopePermissions) {
-    return <Spinner text="Loading Event information..." />;
+    return <Spinner text={t('Loading Event information...')} />;
   }
 
   return (

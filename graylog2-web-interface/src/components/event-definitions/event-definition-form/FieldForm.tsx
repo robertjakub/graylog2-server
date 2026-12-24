@@ -34,6 +34,7 @@ import EventKeyHelpPopover from 'components/event-definitions/common/EventKeyHel
 import * as FormsUtils from 'util/FormsUtils';
 import withTelemetry from 'logic/telemetry/withTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import commonStyles from '../common/commonStyles.css';
 
@@ -224,7 +225,7 @@ class FieldForm extends React.Component<
         currentUser: currentUser,
       })
     ) : (
-      <div>Selected provider is not available.</div>
+      <div>{translate('Selected provider is not available.')}</div>
     );
   };
 
@@ -241,7 +242,7 @@ class FieldForm extends React.Component<
           <Input
             id="field-name"
             name="name"
-            label="Name"
+            label={translate('Name')}
             type="text"
             value={fieldName}
             onChange={this.handleFieldNameChange}
@@ -252,8 +253,13 @@ class FieldForm extends React.Component<
 
           <FormGroup validationState={validation.errors.key_position ? 'error' : null}>
             <ControlLabel>
-              Use Field as Event Key&emsp;
-              <HoverForHelp title="More about Event Keys" trigger={['click', 'hover']} placement="right" width={400}>
+              {translate('Use Field as Event Key')}
+              {'\u2003'}
+              <HoverForHelp
+                title={translate('More about Event Keys')}
+                trigger={['click', 'hover']}
+                placement="right"
+                width={400}>
                 <EventKeyHelpPopover />
               </HoverForHelp>
             </ControlLabel>
@@ -263,7 +269,7 @@ class FieldForm extends React.Component<
                   id="is-key"
                   name="is-key"
                   type="checkbox"
-                  aria-label="Use Field as Event Key"
+                  aria-label={translate('Use Field as Event Key')}
                   onChange={this.toggleKey}
                   checked={isKey}
                 />
@@ -283,18 +289,18 @@ class FieldForm extends React.Component<
           </FormGroup>
 
           <FormGroup>
-            <ControlLabel>Field Data Type</ControlLabel>
-            <p>String</p>
+            <ControlLabel>{translate('Field Data Type')}</ControlLabel>
+            <p>{translate('String')}</p>
           </FormGroup>
 
           <FormGroup
             controlId="event-field-provider"
             validationState={validation.errors['config.providers[0].type'] ? 'error' : null}>
-            <ControlLabel>Set Value From</ControlLabel>
+            <ControlLabel>{translate('Set Value From')}</ControlLabel>
             <Select
               name="event-field-provider"
               ignoreAccents={false}
-              placeholder="Select Value Source"
+              placeholder={translate('Select Value Source')}
               onChange={this.handleProviderTypeChange}
               options={formatFieldValueProviders()}
               value={getConfigProviderType(config, '')}
@@ -313,7 +319,7 @@ class FieldForm extends React.Component<
             <Button bsStyle="primary" onClick={this.handleSubmit}>
               {isEditingField ? 'Update custom field' : 'Add custom field'}
             </Button>
-            <Button onClick={this.handleCancel}>Cancel</Button>
+            <Button onClick={this.handleCancel}>{translate('Cancel')}</Button>
           </ButtonToolbar>
         </Col>
       </Row>

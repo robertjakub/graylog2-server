@@ -34,6 +34,7 @@ import EventDefinitionTagsFilter from 'components/event-definitions/EventDefinit
 import EventDefinitionTypeFilter from 'components/event-definitions/EventDefinitionTypeFilter';
 import type { Attribute, SearchParams } from 'stores/PaginationTypes';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
+import { translate } from 'i18n/translate';
 
 type Options = {
   enabled: boolean;
@@ -196,8 +197,10 @@ export const getEventDefinition = (
     (error: { status?: number }) => {
       if (error.status === 404) {
         UserNotification.error(
-          `Unable to find Event Definition with id <${eventDefinitionId}>, please ensure it wasn't deleted.`,
-          'Could not retrieve Event Definition',
+          translate("Unable to find Event Definition with id <{eventDefinitionId}>, please ensure it wasn't deleted.", {
+            eventDefinitionId: eventDefinitionId,
+          }),
+          translate('Could not retrieve Event Definition'),
         );
       }
 
@@ -209,8 +212,8 @@ export const copyEventDefinition = (eventDefinition: EventDefinition): Promise<E
   EventsDefinitions.duplicate(encodeURIComponent(eventDefinition.id)).then(
     (response) => {
       UserNotification.success(
-        'Event Definition duplicated successfully',
-        `Event Definition "${response.title}" was created successfully.`,
+        translate('Event Definition duplicated successfully'),
+        translate('Event Definition "{title}" was created successfully.', { title: response.title }),
       );
 
       return response;
@@ -218,8 +221,11 @@ export const copyEventDefinition = (eventDefinition: EventDefinition): Promise<E
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Duplicating Event Definition "${eventDefinition.title}" failed with status: ${error}`,
-          'Could not duplicate Event Definition',
+          translate('Duplicating Event Definition "{title}" failed with status: {error}', {
+            title: eventDefinition.title,
+            error: error,
+          }),
+          translate('Could not duplicate Event Definition'),
         );
       }
 
@@ -240,8 +246,8 @@ export const updateEventDefinition = (
   ).then(
     (response: unknown) => {
       UserNotification.success(
-        'Event Definition updated successfully',
-        `Event Definition "${eventDefinition.title}" was updated successfully.`,
+        translate('Event Definition updated successfully'),
+        translate('Event Definition "{title}" was updated successfully.', { title: eventDefinition.title }),
       );
 
       return response;
@@ -249,8 +255,11 @@ export const updateEventDefinition = (
     (error: SubmitError) => {
       if (!isValidationFailure(error)) {
         UserNotification.error(
-          `Updating Event Definition "${eventDefinition.title}" failed with status: ${error}`,
-          'Could not update Event Definition',
+          translate('Updating Event Definition "{title}" failed with status: {error}', {
+            title: eventDefinition.title,
+            error: error,
+          }),
+          translate('Could not update Event Definition'),
         );
       }
 
@@ -266,8 +275,8 @@ export const enableEventDefinition = (eventDefinition: EventDefinition): Promise
   EventsDefinitions.schedule(encodeURIComponent(eventDefinition.id)).then(
     (response: unknown) => {
       UserNotification.success(
-        'Event Definition successfully enabled',
-        `Event Definition "${eventDefinition.title}" was successfully enabled.`,
+        translate('Event Definition successfully enabled'),
+        translate('Event Definition "{title}" was successfully enabled.', { title: eventDefinition.title }),
       );
 
       return response;
@@ -275,8 +284,11 @@ export const enableEventDefinition = (eventDefinition: EventDefinition): Promise
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Enabling Event Definition "${eventDefinition.title}" failed with status: ${error}`,
-          'Could not enable Event Definition',
+          translate('Enabling Event Definition "{title}" failed with status: {error}', {
+            title: eventDefinition.title,
+            error: error,
+          }),
+          translate('Could not enable Event Definition'),
         );
       }
 
@@ -288,8 +300,8 @@ export const disableEventDefinition = (eventDefinition: EventDefinition): Promis
   EventsDefinitions.unschedule(encodeURIComponent(eventDefinition.id)).then(
     (response: unknown) => {
       UserNotification.success(
-        'Event Definition successfully disabled',
-        `Event Definition "${eventDefinition.title}" was successfully disabled.`,
+        translate('Event Definition successfully disabled'),
+        translate('Event Definition "{title}" was successfully disabled.', { title: eventDefinition.title }),
       );
 
       return response;
@@ -297,8 +309,11 @@ export const disableEventDefinition = (eventDefinition: EventDefinition): Promis
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Disabling Event Definition "${eventDefinition.title}" failed with status: ${error}`,
-          'Could not disable Event Definition',
+          translate('Disabling Event Definition "{title}" failed with status: {error}', {
+            title: eventDefinition.title,
+            error: error,
+          }),
+          translate('Could not disable Event Definition'),
         );
       }
 
@@ -309,15 +324,18 @@ export const disableEventDefinition = (eventDefinition: EventDefinition): Promis
 export const clearNotificationQueue = (eventDefinition: EventDefinition): Promise<unknown> =>
   EventsDefinitions.clearNotificationQueue(encodeURIComponent(eventDefinition.id)).then(
     (response: unknown) => {
-      UserNotification.success('Queued notifications cleared.', 'Queued notifications were successfully cleared.');
+      UserNotification.success(
+        translate('Queued notifications cleared.'),
+        translate('Queued notifications were successfully cleared.'),
+      );
 
       return response;
     },
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Clearing queued notifications failed with status: ${error}`,
-          'Could not clear queued notifications',
+          translate('Clearing queued notifications failed with status: {error}', { error: error }),
+          translate('Could not clear queued notifications'),
         );
       }
 
@@ -342,8 +360,8 @@ export const useEventDefinitionWithContext = (eventDefinitionId: string, enabled
     queryFn: () =>
       defaultOnError(
         getEventDefinition(eventDefinitionId),
-        'Loading Event Definition failed with status',
-        'Could not load Event definition',
+        translate('Loading Event Definition failed with status'),
+        translate('Could not load Event definition'),
       ),
     retry: false,
   });
@@ -369,8 +387,8 @@ const useEventDefinitions = (searchParams: SearchParams, { enabled }: Options = 
     queryFn: () =>
       defaultOnError(
         fetchEventDefinitions(searchParams),
-        'Loading Event Definitions failed with status',
-        'Could not load Event definition',
+        translate('Loading Event Definitions failed with status'),
+        translate('Could not load Event definition'),
       ),
     placeholderData: keepPreviousData,
     retry: false,
@@ -394,8 +412,8 @@ export function useGetEntityTypes() {
     queryFn: () =>
       defaultOnError(
         EventsEntityTypes.all(),
-        'Loading event definition entity types failed with status',
-        'Could not load event definition entity types',
+        translate('Loading event definition entity types failed with status'),
+        translate('Could not load event definition entity types'),
       ),
   });
 

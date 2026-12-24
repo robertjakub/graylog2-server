@@ -17,27 +17,30 @@
 import React from 'react';
 
 import { Section } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import styles from './TemplateFieldValueProviderPreview.css';
 
 const TemplateFieldValueProviderPreview = () => (
-  <Section className={styles.templatePreview} title="Available Fields in Template" titleAs="h3">
+  <Section className={styles.templatePreview} title={translate('Available Fields in Template')} titleAs="h3">
     <p>
-      It is possible to enrich generated Events with dynamic values. You can access Fields from the Event context{' '}
-      {/* eslint-disable-next-line no-template-curly-in-string */}
-      with <code>{'${source.<fieldName>}'}</code>.
-      <br />
-      Available Fields in the Template depend on the condition that created the Event:
+      {translate(
+        'It is possible to enrich generated Events with dynamic values. You can access Fields from the Event context with {fieldExample}. Available Fields in the Template depend on the condition that created the Event:',
+        {
+          // eslint-disable-next-line no-template-curly-in-string
+          fieldExample: <code>{'${source.<fieldName>}'}</code>,
+        },
+      )}
     </p>
     <ul>
       <li>
-        <b>Filter:</b> All Fields in the original log message
+        <b>{translate('Filter:')}</b> {translate('All Fields in the original log message')}
       </li>
       <li>
-        <b>Aggregation:</b> Fields set in Group By with their original names
+        <b>{translate('Aggregation:')}</b> {translate('Fields set in Group By with their original names')}
       </li>
       <li>
-        <b>Correlation:</b> All Fields in the last matched and non-negated Event
+        <b>{translate('Correlation:')}</b> {translate('All Fields in the last matched and non-negated Event')}
       </li>
     </ul>
   </Section>

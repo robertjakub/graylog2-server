@@ -23,12 +23,13 @@ import ColumnRenderers from 'components/events/events/ColumnRenderers';
 import EventFields from 'components/events/events/EventFields';
 import ChipsCell from 'components/common/ChipsCell';
 import useAppendTagFilter from 'components/events/useAppendTagFilter';
+import { translate } from 'i18n/translate';
 
 const TagsDetails = ({ tags, interactive }: { tags: ReadonlyArray<string> | undefined; interactive: boolean }) => {
   const onTagClick = useAppendTagFilter();
 
   if (!tags?.length) {
-    return <em>No tags</em>;
+    return <em>{translate('No tags')}</em>;
   }
 
   if (!interactive) {
@@ -57,11 +58,19 @@ export const getEventDetailsRenderers = <T extends EntityBase, M = unknown>({
   },
   fields: {
     renderCell: (fields: Record<string, string>) =>
-      isEmpty(fields) ? <em>No additional Fields added to this Event.</em> : <EventFields fields={fields} />,
+      isEmpty(fields) ? (
+        <em>{translate('No additional Fields added to this Event.')}</em>
+      ) : (
+        <EventFields fields={fields} />
+      ),
   },
   group_by_fields: {
     renderCell: (groupByFields: Record<string, string>) =>
-      isEmpty(groupByFields) ? <em>No group-by fields on this Event.</em> : <EventFields fields={groupByFields} />,
+      isEmpty(groupByFields) ? (
+        <em>{translate('No group-by fields on this Event.')}</em>
+      ) : (
+        <EventFields fields={groupByFields} />
+      ),
   },
   tags: {
     renderCell: (tags: Array<string>) => <TagsDetails tags={tags} interactive={interactiveTags} />,

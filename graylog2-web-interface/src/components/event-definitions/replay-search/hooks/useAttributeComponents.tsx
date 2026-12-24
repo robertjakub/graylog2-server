@@ -27,6 +27,7 @@ import SidebarNavigationLink from 'components/layout/RightSidebar/SidebarNavigat
 import SidebarEventDefinitionDetails from 'components/event-definitions/SidebarEventDefinitionDetails';
 import Routes from 'routing/Routes';
 import Link from 'components/common/Link';
+import { translate } from 'i18n/translate';
 
 import useAlertAndEventDefinitionData from './useAlertAndEventDefinitionData';
 
@@ -80,8 +81,10 @@ const useAttributeComponents = (): Array<AttributeComponent> => {
           <>
             <AlertTimestamp dateTime={eventDefinition.updated_at} />
             <HoverForHelp displayLeftMargin iconSize="xs">
-              Event definition <i>{eventDefinition.title}</i> was edited after this event happened. Some of aggregations
-              widgets might not be representative for this event.
+              {translate(
+                'Event definition {definition} was edited after this event happened. Some of aggregations widgets might not be representative for this event.',
+                { definition: <i>{eventDefinition.title}</i> },
+              )}
             </HoverForHelp>
           </>
         ),

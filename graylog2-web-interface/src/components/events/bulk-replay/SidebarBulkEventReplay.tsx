@@ -26,6 +26,7 @@ import useEventBulkActions from 'components/events/events/hooks/useEventBulkActi
 import { Alert } from 'components/bootstrap';
 import DropdownButton from 'components/bootstrap/DropdownButton';
 import useSessionInitialEventIds from 'components/events/bulk-replay/hooks/useSessionInitialEventIds';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div`
   display: flex;
@@ -63,7 +64,7 @@ const ActionsBar = styled(ButtonToolbar)`
 
 const RemainingBulkActions = ({ completed, actions }: RemainingBulkActionsProps) => (
   <DropdownButton
-    title="Bulk actions"
+    title={translate('Bulk actions')}
     bsStyle={completed ? 'success' : 'default'}
     id="bulk-actions-dropdown"
     bsSize="xs">
@@ -86,13 +87,12 @@ const SidebarBulkEventReplay = () => {
     <Container>
       <EventsListSidebar>
         <p>
-          The following list contains all of the events/alerts you selected in the previous step, allowing you to review
-          the replayed search for each of them.
+          {translate(
+            'The following list contains all of the events/alerts you selected in the previous step, allowing you to review the replayed search for each of them.',
+          )}
         </p>
         <Row>
-          <i>
-            Review of {completed}/{total} events completed.
-          </i>
+          <i>{translate('Review of {completed}/{total} events completed.', { completed, total })}</i>
           {actions && (
             <ActionsBar>
               <RemainingBulkActions actions={actions} completed={total > 0 && total === completed} />
@@ -101,7 +101,9 @@ const SidebarBulkEventReplay = () => {
         </Row>
         {total === completed && (
           <Alert bsStyle="info">
-            You have reviewed all events. You can now select a bulk action to apply to all events listed below.
+            {translate(
+              'You have reviewed all events. You can now select a bulk action to apply to all events listed below.',
+            )}
           </Alert>
         )}
         <StyledList>

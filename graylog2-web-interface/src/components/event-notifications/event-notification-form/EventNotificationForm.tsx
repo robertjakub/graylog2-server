@@ -27,6 +27,7 @@ import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShare
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import type { EventNotification } from 'components/event-notifications/hooks/useEventNotifications';
 import usePermissions from 'hooks/usePermissions';
+import useTranslation from 'i18n/useTranslation';
 
 import notificationTypeOptions from './notificationTypeOptions';
 
@@ -67,6 +68,7 @@ const EventNotificationForm = ({
   onChange,
   onTest,
 }: EventNotificationFormProps) => {
+  const { t } = useTranslation();
   const sendTelemetry = useSendTelemetry();
   const [isSubmitEnabled, setIsSubmitEnabled] = useState(true);
   const { isPermitted } = usePermissions();
@@ -138,7 +140,7 @@ const EventNotificationForm = ({
     : null;
 
   const isNew = action === 'create';
-  const testButtonText = testResult.isLoading ? <Spinner text="Testing..." /> : 'Execute Test Notification';
+  const testButtonText = testResult.isLoading ? <Spinner text={t('Testing...')} /> : 'Execute Test Notification';
 
   return (
     <Row>
@@ -147,7 +149,7 @@ const EventNotificationForm = ({
           <Input
             id="notification-title"
             name="title"
-            label="Title"
+            label={t('Title')}
             type="text"
             bsStyle={validation.errors.title ? 'error' : null}
             help={validation?.errors?.title?.[0] ?? 'Title to identify this Notification.'}
@@ -162,18 +164,18 @@ const EventNotificationForm = ({
             name="description"
             label={
               <span>
-                Description <small className="text-muted">(Optional)</small>
+                {t('Description')} <small className="text-muted">{t('(Optional)')}</small>
               </span>
             }
             type="textarea"
-            help="Longer description for this Notification."
+            help={t('Longer description for this Notification.')}
             value={notification.description}
             onChange={handleChange}
             rows={2}
           />
 
           <FormGroup controlId="notification-type" validationState={validation.errors.config ? 'error' : null}>
-            <ControlLabel>Notification Type</ControlLabel>
+            <ControlLabel>{t('Notification Type')}</ControlLabel>
             <Select
               id="notification-type"
               options={notificationTypeOptions(
@@ -195,7 +197,7 @@ const EventNotificationForm = ({
           {notificationFormComponent && (
             <FormGroup>
               <ControlLabel>
-                Test Notification <small className="text-muted">(Optional)</small>
+                {t('Test Notification')} <small className="text-muted">{t('(Optional)')}</small>
               </ControlLabel>
               <div>
                 <Button bsStyle="info" bsSize="small" disabled={testResult.isLoading} onClick={handleTestTrigger}>
@@ -209,12 +211,12 @@ const EventNotificationForm = ({
                   {testResult.message}
                 </Alert>
               )}
-              <HelpBlock>Execute this Notification with a test Alert.</HelpBlock>
+              <HelpBlock>{t('Execute this Notification with a test Alert.')}</HelpBlock>
             </FormGroup>
           )}
           {isNew && (
             <EntityCreateShareFormGroup
-              description="Search for a User or Team to add as collaborator on this notification."
+              description={t('Search for a User or Team to add as collaborator on this notification.')}
               entityType="notification"
               entityTitle=""
               onSetEntityShare={handleEntityShareChange}

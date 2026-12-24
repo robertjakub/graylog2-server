@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import { OverlayTrigger, Icon, ExternalLink } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 
 const QueryHelpButton = styled(Button)`
   padding: 6px;
@@ -39,21 +40,25 @@ const ExampleWrapper = styled.div`
 `;
 
 function Overlay() {
+  const { t } = useTranslation();
   const getStringVariable = (content: string) => <code>$&#123;{content}&#125;</code>;
 
   return (
     <div>
       <p>
-        Use a template to customize the description shown on the Alerts & Events page when an event is created.
-        Templates use{' '}
-        {
-          <ExternalLink href="https://www.tinymediamanager.org/docs/jmte" target="_blank">
-            JMTE
-          </ExternalLink>
-        }{' '}
-        substitution - variables wrapped in {getStringVariable('...')}.
+        {t(
+          'Use a template to customize the description shown on the Alerts & Events page when an event is created. Templates use {link} substitution - variables wrapped in {variable}.',
+          {
+            link: (
+              <ExternalLink href="https://www.tinymediamanager.org/docs/jmte" target="_blank">
+                JMTE
+              </ExternalLink>
+            ),
+            variable: getStringVariable('...'),
+          },
+        )}
       </p>
-      <strong>Event Definition Variables</strong>
+      <strong>{t('Event Definition Variables')}</strong>
       <ExampleWrapper>
         {getStringVariable('event_definition_id')}
         <br />
@@ -63,17 +68,23 @@ function Overlay() {
         <br />
         {getStringVariable('event_definition_description')}
       </ExampleWrapper>
-      <strong>Custom Fields</strong>
+      <strong>{t('Custom Fields')}</strong>
       <p>
-        Custom fields defined on the event definition are available under <code>fields</code>.
+        {t('Custom fields defined on the event definition are available under {fields}.', {
+          fields: <code>fields</code>,
+        })}
       </p>
       <ExampleWrapper>{getStringVariable('fields.my_custom_field')}</ExampleWrapper>
-      <strong>Source Context</strong>
+      <strong>{t('Source Context')}</strong>
       <p>
-        The <code>source</code> variable contains context from the triggering data. Its contents depend on the event
-        definition type:
+        {t(
+          'The {source} variable contains context from the triggering data. Its contents depend on the event definition type:',
+          {
+            source: <code>source</code>,
+          },
+        )}
       </p>
-      <p>Filter events: original log message fields.</p>
+      <p>{t('Filter events: original log message fields.')}</p>
       <ExampleWrapper>
         {getStringVariable('source.source')} (hostname)
         <br />
@@ -83,7 +94,7 @@ function Overlay() {
         <br />
         {getStringVariable('source.some_extracted_field')}
       </ExampleWrapper>
-      <p>Aggregation events: group-by values and aggregation results.</p>
+      <p>{t('Aggregation events: group-by values and aggregation results.')}</p>
       <ExampleWrapper>
         {getStringVariable('source.username')} (group-by field)
         <br />
@@ -91,12 +102,12 @@ function Overlay() {
         <br />
         {getStringVariable('source.aggregation_key')}
       </ExampleWrapper>
-      <strong>Examples</strong>
-      <p>Filter on a specific log message:</p>
+      <strong>{t('Examples')}</strong>
+      <p>{t('Filter on a specific log message:')}</p>
       <ExampleWrapper>
         Error on {getStringVariable('source.source')}: {getStringVariable('source.message')}
       </ExampleWrapper>
-      <p>Aggregation of failed login count per user:</p>
+      <p>{t('Aggregation of failed login count per user:')}</p>
       <ExampleWrapper>
         {getStringVariable('fields.user')} failed to login {getStringVariable('source.aggregation_value_count')} times
       </ExampleWrapper>
@@ -105,15 +116,20 @@ function Overlay() {
 }
 
 function EventSummaryTemplateHelp() {
+  const { t } = useTranslation();
+
   return (
     <OverlayTrigger
       trigger="click"
       rootClose
       placement="right"
-      title="Event Summary Template"
+      title={t('Event Summary Template')}
       width={500}
       overlay={<Overlay />}>
-      <QueryHelpButton bsStyle="link" title="Summary Template Help" aria-label="Show event summary template help">
+      <QueryHelpButton
+        bsStyle="link"
+        title={t('Summary Template Help')}
+        aria-label={t('Show event summary template help')}>
         <Icon name="help" />
       </QueryHelpButton>
     </OverlayTrigger>

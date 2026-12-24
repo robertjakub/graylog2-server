@@ -24,6 +24,7 @@ import * as FormsUtils from 'util/FormsUtils';
 import type { EventNotificationTypes } from 'components/event-notifications/types';
 import DocsHelper from 'util/DocsHelper';
 import DocumentationLink from 'components/support/DocumentationLink';
+import { translate } from 'i18n/translate';
 
 import { DEFAULT_JSON_TEMPLATE, DEFAULT_FORM_PARAM_TEMPLATE, DEFAULT_PLAIN_TEXT_TEMPLATE } from './templates';
 
@@ -204,8 +205,12 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
     ];
     const helpElement = (
       <p>
-        Custom POST/PUT body. See <DocumentationLink page={DocsHelper.PAGES.ALERTS} text="docs " /> for more details. An
-        empty POST/PUT body will send the full event details.
+        {translate(
+          'Custom POST/PUT body. See {link} for more details. An empty POST/PUT body will send the full event details.',
+          {
+            link: <DocumentationLink page={DocsHelper.PAGES.ALERTS} text={translate('docs')} />,
+          },
+        )}
       </p>
     );
 
@@ -225,20 +230,20 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
           name="skip_tls_verification"
           onChange={this.handleChange}
           checked={config.skip_tls_verification}>
-          Skip TLS verification
+          {translate('Skip TLS verification')}
         </Checkbox>
         <Row>
           <Col md={12}>
             {basic_auth?.keep_value ? (
               <>
-                <ControlLabel>Basic authentication</ControlLabel>
+                <ControlLabel>{translate('Basic authentication')} </ControlLabel>
                 <StyledButton
                   bsStyle="default"
                   type="button"
                   onClick={() => {
                     this.resetSecret('basic_auth');
                   }}>
-                  Reset Secret
+                  {translate('Reset Secret')}
                 </StyledButton>
               </>
             ) : (
@@ -261,7 +266,7 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
                       onClick={() => {
                         this.undoResetSecret('basic_auth');
                       }}>
-                      Undo Reset
+                      {translate('Undo Reset')}
                     </Button>
                   ) : undefined
                 }
@@ -290,20 +295,20 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
               name="api_key_as_header"
               onChange={this.handleChange}
               checked={config.api_key_as_header}>
-              Send API Key/Secret as Header
+              {translate('Send API Key/Secret as Header')}
             </Checkbox>
           </Col>
           <Col md={6}>
             {api_secret?.keep_value ? (
               <>
-                <ControlLabel>API Secret</ControlLabel>
+                <ControlLabel>{translate('API Secret')} </ControlLabel>
                 <StyledButton
                   bsStyle="default"
                   type="button"
                   onClick={() => {
                     this.resetSecret('api_secret');
                   }}>
-                  Reset Secret
+                  {translate('Reset Secret')}
                 </StyledButton>
               </>
             ) : (
@@ -327,7 +332,7 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
                       onClick={() => {
                         this.undoResetSecret('api_secret');
                       }}>
-                      Undo Reset
+                      {translate('Undo Reset')}
                     </Button>
                   ) : undefined
                 }
@@ -357,7 +362,10 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
         </Row>
         <Row>
           <Col md={4}>
-            <Input help="HTTP method used for the notification" id="notification-method" label="HTTP Method">
+            <Input
+              help={translate('HTTP method used for the notification')}
+              id="notification-method"
+              label={translate('HTTP Method')}>
               <Select
                 id="method"
                 name="method"
@@ -370,9 +378,9 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
           </Col>
           <Col md={4}>
             <Input
-              help="HTTP content type used for POST/PUT notifications"
+              help={translate('HTTP content type used for POST/PUT notifications')}
               id="notification-content-type"
-              label="Content Type">
+              label={translate('Content Type')}>
               <Select
                 id="content-type"
                 name="content-type"
@@ -387,8 +395,8 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
           <Col md={4}>
             <Input
               id="notification-time-zone"
-              help="Time zone used for timestamps in the notification body"
-              label={<>Time zone for date/time values</>}>
+              help={translate('Time zone used for timestamps in the notification body')}
+              label={<>{translate('Time zone for date/time values')}</>}>
               <TimezoneSelect
                 className="timezone-select"
                 name="time_zone"
@@ -406,7 +414,7 @@ class HttpNotificationFormV2 extends React.Component<Props, any> {
               <FormGroup
                 controlId="notification-body-template"
                 validationState={validation.errors.body_template ? 'error' : null}>
-                <ControlLabel>Body Template</ControlLabel>
+                <ControlLabel>{translate('Body Template')}</ControlLabel>
                 <SourceCodeEditor
                   id="notification-body-template"
                   mode="text"

@@ -32,6 +32,7 @@ import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
 import * as FormsUtils from 'util/FormsUtils';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import EventSummaryTemplateHelp from './EventSummaryTemplateHelp';
 
@@ -124,13 +125,13 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
   return (
     <Row>
       <Col md={12} lg={6}>
-        <h2 className={commonStyles.title}>Event Details</h2>
+        <h2 className={commonStyles.title}>{translate('Event Details')}</h2>
         <fieldset>
           <StyledRow>
             <Input
               id="event-definition-title"
               name="title"
-              label="Title"
+              label={translate('Title')}
               type="text"
               bsStyle={validation.errors.title ? 'error' : null}
               help={validation?.errors?.title?.[0] ?? 'Title for this Event Definition.'}
@@ -141,7 +142,7 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
             />
 
             <FormGroup controlId="event-definition-priority">
-              <ControlLabel>Priority</ControlLabel>
+              <ControlLabel>{translate('Priority')}</ControlLabel>
               <Select
                 options={priorityOptions}
                 value={toString(eventDefinition.priority)}
@@ -150,7 +151,7 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
                 disabled={readOnly}
                 required
               />
-              <HelpBlock>Choose the priority for Events created from this Definition.</HelpBlock>
+              <HelpBlock>{translate('Choose the priority for Events created from this Definition.')}</HelpBlock>
             </FormGroup>
           </StyledRow>
 
@@ -158,9 +159,9 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
             <Input
               id="event-definition-event-summary-template"
               name="event_summary_template"
-              label="Event Summary Template"
+              label={translate('Event Summary Template')}
               type="text"
-              help="Template used to generate the Event and Alert summaries."
+              help={translate('Template used to generate the Event and Alert summaries.')}
               value={eventDefinition.event_summary_template}
               onChange={handleChange}
               readOnly={readOnly}
@@ -179,7 +180,7 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
               </span>
             }
             type="textarea"
-            help="Longer description for this Event Definition."
+            help={translate('Longer description for this Event Definition.')}
             value={eventDefinition.description}
             onChange={handleChange}
             readOnly={readOnly}
@@ -205,7 +206,7 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
                   onChange={(newValue) => onChange('remediation_steps', newValue)}
                 />
               )}
-              <HelpBlock>Steps to remediate this Event. Markdown formatting is supported.</HelpBlock>
+              <HelpBlock>{translate('Steps to remediate this Event. Markdown formatting is supported.')}</HelpBlock>
             </FormGroup>
           )}
           {validSecurityLicense && showAddEventProcedureForm && (
@@ -225,7 +226,7 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
           )}
           {showEventProcedureSummary && (
             <Col>
-              <ControlLabel>Event Procedure Summary</ControlLabel>
+              <ControlLabel>{translate('Event Procedure Summary')}</ControlLabel>
               <PluggableEventProcedureSummary
                 eventProcedureId={eventDefinitionEventProcedure}
                 canEdit={!readOnly}
@@ -237,10 +238,10 @@ const EventDetailsForm = ({ eventDefinition, eventDefinitionEventProcedure, vali
           )}
           {showAddNewEventProcedure && (
             <>
-              <ControlLabel>Event Procedure Summary</ControlLabel>
-              <p>This Event Definition does not have any Event Procedures yet.</p>
+              <ControlLabel>{translate('Event Procedure Summary')}</ControlLabel>
+              <p>{translate('This Event Definition does not have any Event Procedures yet.')}</p>
               <Button bsStyle="primary" onClick={() => setShowAddEventProcedureForm(true)}>
-                Add Event Procedure
+                {translate('Add Event Procedure')}
               </Button>
             </>
           )}

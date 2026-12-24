@@ -18,12 +18,13 @@
 import * as React from 'react';
 
 import { Label } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   isAlert: boolean;
 };
 
 const EventTypeLabel = ({ isAlert }: Props) =>
-  isAlert ? <Label bsStyle="warning">Alert</Label> : <Label bsStyle="info">Event</Label>;
+  isAlert ? <Label bsStyle="warning">{translate('Alert')}</Label> : <Label bsStyle="info">{translate('Event')}</Label>;
 
 export default EventTypeLabel;

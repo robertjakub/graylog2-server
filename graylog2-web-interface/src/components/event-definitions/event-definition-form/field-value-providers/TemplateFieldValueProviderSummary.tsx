@@ -15,33 +15,37 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React from 'react';
+import { translate } from 'i18n/translate';
 import type { FieldValueProvider } from 'graylog-web-plugin/plugin';
+
+import useTranslation from 'i18n/useTranslation';
 
 import CommonFieldValueProviderSummary from './CommonFieldValueProviderSummary';
 
 type Props = React.ComponentProps<FieldValueProvider['summaryComponent']>;
 
 const TemplateFieldValueProviderSummary = ({ ...props }: Props) => {
+  const { t } = useTranslation();
   const { config } = props;
 
   return (
     <CommonFieldValueProviderSummary {...props}>
       <>
         <tr>
-          <td>Value source</td>
-          <td>Template</td>
+          <td>{t('Value source')}</td>
+          <td>{t('Template')}</td>
         </tr>
         <tr>
-          <td>Template</td>
+          <td>{t('Template')}</td>
           <td>{config.providers[0].template}</td>
         </tr>
         <tr>
-          <td>Validate that all Template values are set</td>
-          <td>{config.providers[0].require_values ? 'Yes' : 'No'}</td>
+          <td>{t('Validate that all Template values are set')}</td>
+          <td>{config.providers[0].require_values ? translate('Yes') : translate('No')}</td>
         </tr>
         <tr>
-          <td>Exclude empty fields</td>
-          <td>{config.providers[0].exclude_empty_fields ? 'Yes' : 'No'}</td>
+          <td>{t('Exclude empty fields')}</td>
+          <td>{config.providers[0].exclude_empty_fields ? translate('Yes') : translate('No')}</td>
         </tr>
       </>
     </CommonFieldValueProviderSummary>

@@ -27,6 +27,7 @@ import CancellablePromise from 'logic/rest/CancellablePromise';
 import { defaultOnError } from 'util/conditional/onError';
 import type { SearchParams } from 'stores/PaginationTypes';
 import type { EntityShare } from 'actions/permissions/EntityShareActions';
+import { translate } from 'i18n/translate';
 
 export type TestResult = {
   isLoading: boolean;
@@ -115,8 +116,10 @@ export const getEventNotification = (notificationId: string): Promise<EventNotif
     (error: { status?: number }) => {
       if (error.status === 404) {
         UserNotification.error(
-          `Unable to find Event Notification with id <${notificationId}>, please ensure it wasn't deleted.`,
-          'Could not retrieve Event Notification',
+          translate("Unable to find Event Notification with id <{notificationId}>, please ensure it wasn't deleted.", {
+            notificationId: notificationId,
+          }),
+          translate('Could not retrieve Event Notification'),
         );
       }
 
@@ -138,8 +141,8 @@ export const createEventNotification = (notification: EventNotification & Entity
   }).then(
     (response: unknown) => {
       UserNotification.success(
-        'Notification created successfully',
-        `Notification "${notification.title}" was created successfully.`,
+        translate('Notification created successfully'),
+        translate('Notification "{title}" was created successfully.', { title: notification.title }),
       );
 
       return response;
@@ -147,8 +150,11 @@ export const createEventNotification = (notification: EventNotification & Entity
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Creating Notification "${notification.title}" failed with status: ${error}`,
-          'Could not save Notification',
+          translate('Creating Notification "{title}" failed with status: {error}', {
+            title: notification.title,
+            error: error,
+          }),
+          translate('Could not save Notification'),
         );
       }
 
@@ -161,8 +167,8 @@ export const updateEventNotification = (notificationId: string, notification: Ev
   EventsNotifications.update(encodeURIComponent(notificationId), notification).then(
     (response: unknown) => {
       UserNotification.success(
-        'Notification updated successfully',
-        `Notification "${notification.title}" was updated successfully.`,
+        translate('Notification updated successfully'),
+        translate('Notification "{title}" was updated successfully.', { title: notification.title }),
       );
 
       return response;
@@ -170,8 +176,11 @@ export const updateEventNotification = (notificationId: string, notification: Ev
     (error: SubmitError) => {
       if (error.status !== 400 || !error.additional.body || !error.additional.body.failed) {
         UserNotification.error(
-          `Updating Notification "${notification.title}" failed with status: ${error}`,
-          'Could not update Notification',
+          translate('Updating Notification "{title}" failed with status: {error}', {
+            title: notification.title,
+            error: error,
+          }),
+          translate('Could not update Notification'),
         );
       }
 
@@ -183,16 +192,19 @@ export const deleteEventNotification = (notification: EventNotification): Promis
   EventsNotifications.remove(encodeURIComponent(notification.id)).then(
     (response: unknown) => {
       UserNotification.success(
-        'Notification deleted successfully',
-        `Notification "${notification.title}" was deleted successfully.`,
+        translate('Notification deleted successfully'),
+        translate('Notification "{title}" was deleted successfully.', { title: notification.title }),
       );
 
       return response;
     },
     (error: SubmitError) => {
       UserNotification.error(
-        `Deleting Notification "${notification.title}" failed with status: ${error}`,
-        'Could not delete Notification',
+        translate('Deleting Notification "{title}" failed with status: {error}', {
+          title: notification.title,
+          error: error,
+        }),
+        translate('Could not delete Notification'),
       );
 
       throw error;
@@ -235,8 +247,8 @@ export const useEventNotificationsPaginated = (
     queryFn: () =>
       defaultOnError(
         fetchEventNotifications(searchParams),
-        'Loading event notifications failed with status',
-        'Could not load event notifications',
+        translate('Loading event notifications failed with status'),
+        translate('Could not load event notifications'),
       ),
     placeholderData: keepPreviousData,
     retry: false,
@@ -274,8 +286,8 @@ export const useEventNotification = (notificationId: string) =>
     queryFn: () =>
       defaultOnError(
         getEventNotification(notificationId),
-        'Loading event notification failed with status',
-        'Could not load event notification',
+        translate('Loading event notification failed with status'),
+        translate('Could not load event notification'),
       ),
     retry: false,
   });

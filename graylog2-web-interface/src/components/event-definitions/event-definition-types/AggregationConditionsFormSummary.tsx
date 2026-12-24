@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Button } from 'components/bootstrap';
 import { Icon, Section } from 'components/common';
+import { translate } from 'i18n/translate';
 
 import AggregationConditionSummary from './AggregationConditionSummary';
 
@@ -43,7 +44,7 @@ const AggregationConditionsFormSummary = ({
   toggleShowValidation,
 }: AggregationConditionsFormSummaryProps) => (
   <div>
-    <Section title="Condition summary" titleAs="h3">
+    <Section title={translate('Condition summary')} titleAs="h3">
       {expressionValidation.isValid ? (
         <p className="text-success">
           <Icon name="check_box" />
@@ -54,11 +55,11 @@ const AggregationConditionsFormSummary = ({
           <Icon name="warning" />
           &nbsp;Condition is not valid
           <StyledButton bsSize="xsmall" onClick={toggleShowValidation}>
-            {showInlineValidation ? 'Hide errors' : 'Show errors'}
+            {showInlineValidation ? translate('Hide errors') : translate('Show errors')}
           </StyledButton>
         </p>
       )}
-      <b>Preview:</b> <AggregationConditionSummary series={series} conditions={conditions} />
+      <b>{translate('Preview:')}</b> <AggregationConditionSummary series={series} conditions={conditions} />
     </Section>
   </div>
 );

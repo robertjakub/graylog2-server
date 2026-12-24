@@ -35,6 +35,7 @@ import EntityShareModal from 'components/permissions/EntityShareModal';
 import { Col, DropdownButton, MenuItem, Row, Button, DeleteMenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import EventNotificationLink from 'components/event-notifications/event-notifications/EventNotificationLink';
+import { translate } from 'i18n/translate';
 
 import styles from './EventNotifications.css';
 
@@ -45,12 +46,13 @@ const renderEmptyContent = () => (
     <Col md={4} mdOffset={4}>
       <EmptyEntity>
         <p>
-          Configure Event Notifications that can alert you when an Event occurs. You can also use Notifications to
-          integrate Alerts with an external alerting system you use.
+          {translate(
+            'Configure Event Notifications that can alert you when an Event occurs. You can also use Notifications to integrate Alerts with an external alerting system you use.',
+          )}
         </p>
         <IfPermitted permissions="eventnotifications:create">
           <LinkContainer to={Routes.ALERTS.NOTIFICATIONS.CREATE}>
-            <Button bsStyle="primary">Get Started!</Button>
+            <Button bsStyle="primary">{translate('Get Started!')}</Button>
           </LinkContainer>
         </IfPermitted>
       </EmptyEntity>
@@ -108,10 +110,10 @@ class EventNotifications extends React.Component<
         testResult.id === notification.id ? (
           <Col md={12}>
             {testResult.isLoading ? (
-              <Spinner text="Testing Notification..." />
+              <Spinner text={translate('Testing Notification...')} />
             ) : (
               <p className={testResult.error ? 'text-danger' : 'text-success'}>
-                <b>{testResult.error ? 'Error' : 'Success'}:</b> {testResult.message}
+                <b>{testResult.error ? translate('Error') : translate('Success')}:</b> {testResult.message}
               </p>
             )}
           </Col>
@@ -122,7 +124,7 @@ class EventNotifications extends React.Component<
           key={`event-definition-${notification.id}`}
           title={<EventNotificationLink id={notification.id} title={notification.title} />}
           titleSuffix={plugin?.displayName || notification.config.type}
-          description={notification.description || <em>No description given</em>}
+          description={notification.description || <em>{translate('No description given')}</em>}
           actions={actions}
           contentRow={content}
         />
@@ -150,7 +152,7 @@ class EventNotifications extends React.Component<
         <IfPermitted
           permissions={[`eventnotifications:edit:${notification.id}`, `eventnotifications:delete:${notification.id}`]}
           anyPermissions>
-          <DropdownButton id={`more-dropdown-${notification.id}`} title="More" pullRight>
+          <DropdownButton id={`more-dropdown-${notification.id}`} title={translate('More')} pullRight>
             <IfPermitted permissions={`eventnotifications:edit:${notification.id}`}>
               <MenuItem disabled={isTestLoading} onClick={onTest(notification)}>
                 {isTestLoading ? 'Testing...' : 'Test Notification'}
@@ -184,7 +186,7 @@ class EventNotifications extends React.Component<
               query={query}
               onSearch={onQueryChange}
               onReset={onQueryChange}
-              placeholder="Find Notifications"
+              placeholder={translate('Find Notifications')}
               wrapperClass={styles.inline}
               queryHelpComponent={<QueryHelper entityName="notification" />}
               topMargin={0}
@@ -202,7 +204,7 @@ class EventNotifications extends React.Component<
           <EntityShareModal
             entityId={notificationToShare.id}
             entityType="notification"
-            description="Search for a User or Team to add as collaborator on this notification."
+            description={translate('Search for a User or Team to add as collaborator on this notification.')}
             entityTitle={notificationToShare.title}
             onClose={() => setNotificationToShare(undefined)}
           />

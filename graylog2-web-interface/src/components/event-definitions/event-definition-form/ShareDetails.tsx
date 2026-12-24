@@ -32,6 +32,7 @@ import {
 } from 'components/permissions/CommonStyledComponents';
 import { PageSizeSelect, Pagination } from 'components/common';
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 type Props = {
   shareState?: EntitySharePayload;
@@ -81,6 +82,7 @@ const getPaginatedGrantees = (selectedGrantees: SelectedGrantees, pageSize: numb
 };
 
 const ShareDetails = ({ shareState = null, entityId = undefined }: Props) => {
+  const { t } = useTranslation();
   const entityGRN = entityId ? createGRN('event_definition', entityId) : null;
   const { data: entityShareState } = useEntityShareState(entityGRN);
 
@@ -106,8 +108,8 @@ const ShareDetails = ({ shareState = null, entityId = undefined }: Props) => {
 
   return (
     <>
-      <h3>Share</h3>
-      <p>Collaborators</p>
+      <h3>{t('Share')}</h3>
+      <p>{t('Collaborators')}</p>
       {showPageSizeSelect && (
         <StyledPageSizeSelect onChange={(newPageSize) => setPageSize(newPageSize)} pageSize={pageSize} />
       )}
@@ -130,7 +132,7 @@ const ShareDetails = ({ shareState = null, entityId = undefined }: Props) => {
             .toArray()}
         </List>
       ) : (
-        <Alert>This Event definition has no collaborators.</Alert>
+        <Alert>{t('This Event definition has no collaborators.')}</Alert>
       )}
       <PaginationWrapper>
         <StyledPagination totalPages={totalPages} currentPage={currentPage} onChange={setCurrentPage} />

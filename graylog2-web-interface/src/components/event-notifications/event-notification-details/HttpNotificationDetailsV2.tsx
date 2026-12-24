@@ -19,6 +19,7 @@ import * as React from 'react';
 import { ReadOnlyFormGroup } from 'components/common';
 import type { HttpEventNotificationV2 } from 'components/event-notifications/types';
 import { Well } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import styles from '../event-notification-types/EmailNotificationSummary.css';
 
@@ -27,6 +28,7 @@ type Props = {
 };
 
 const HttpNotificationDetailsV2 = ({ notification }: Props) => {
+  const { t } = useTranslation();
   const apiKeySet: boolean = notification.config.api_secret?.is_set;
   const apiSentAs: string = notification.config.api_key_as_header ? 'Header' : 'Query Parameter';
 
@@ -34,21 +36,23 @@ const HttpNotificationDetailsV2 = ({ notification }: Props) => {
     <>
       <ReadOnlyFormGroup label="URL" value={notification.config.url} />
       <ReadOnlyFormGroup
-        label="Basic Authentication"
+        label={t('Basic Authentication')}
         value={notification.config.basic_auth?.is_set ? '******' : null}
       />
-      <ReadOnlyFormGroup label="API Key/Secret Sent As" value={apiKeySet ? apiSentAs : null} />
-      <ReadOnlyFormGroup label="API Key" value={notification.config.api_key} />
-      <ReadOnlyFormGroup label="API Secret" value={apiKeySet ? '******' : null} />
-      <ReadOnlyFormGroup label="Method" value={notification.config.method} />
-      {notification.config.time_zone && <ReadOnlyFormGroup label="Time Zone" value={notification.config.time_zone} />}
-      {notification.config.content_type && (
-        <ReadOnlyFormGroup label="Content Type" value={notification.config.content_type} />
+      <ReadOnlyFormGroup label={t('API Key/Secret Sent As')} value={apiKeySet ? apiSentAs : null} />
+      <ReadOnlyFormGroup label={t('API Key')} value={notification.config.api_key} />
+      <ReadOnlyFormGroup label={t('API Secret')} value={apiKeySet ? '******' : null} />
+      <ReadOnlyFormGroup label={t('Method')} value={notification.config.method} />
+      {notification.config.time_zone && (
+        <ReadOnlyFormGroup label={t('Time Zone')} value={notification.config.time_zone} />
       )}
-      {notification.config.headers && <ReadOnlyFormGroup label="Headers" value={notification.config.headers} />}
+      {notification.config.content_type && (
+        <ReadOnlyFormGroup label={t('Content Type')} value={notification.config.content_type} />
+      )}
+      {notification.config.headers && <ReadOnlyFormGroup label={t('Headers')} value={notification.config.headers} />}
       {notification.config.body_template && (
         <ReadOnlyFormGroup
-          label="Body Template"
+          label={t('Body Template')}
           value={
             <Well bsSize="small" className={styles.bodyPreview}>
               {notification.config.body_template}

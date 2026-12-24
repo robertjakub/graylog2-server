@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
-const NoAttributeProvided = () => <i>Not provided</i>;
+import { translate } from 'i18n/translate';
+
+const NoAttributeProvided = () => <i>{translate('Not provided')}</i>;
 
 export default NoAttributeProvided;

@@ -26,6 +26,7 @@ import type { SelectedEventsData } from 'contexts/EventReplaySelectedContext';
 import type { LayoutState } from 'views/components/contexts/SearchPageLayoutContext';
 import sidebarSections, { type SidebarSection } from 'views/components/sidebar/sidebarSections';
 import SidebarBulkEventReplay from 'components/events/bulk-replay/SidebarBulkEventReplay';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div`
   display: flex;
@@ -82,7 +83,7 @@ const ReplayedSearch = ({
       <AlertWrapper bsStyle="info">
         You have removed all events from the list. You can now return back by clicking{' '}
         <Button bsStyle="link" onClick={onReturnClick}>
-          Back to events
+          {translate('Back to events')}
         </Button>{' '}
       </AlertWrapper>
     );

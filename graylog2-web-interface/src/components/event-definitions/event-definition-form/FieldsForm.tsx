@@ -24,6 +24,7 @@ import { Alert, Col, Row } from 'components/bootstrap';
 import EventKeyHelpPopover from 'components/event-definitions/common/EventKeyHelpPopover';
 import type User from 'logic/users/User';
 import HoverForHelp from 'components/common/HoverForHelp';
+import { translate } from 'i18n/translate';
 
 import FieldForm from './FieldForm';
 import FieldsList from './FieldsList';
@@ -120,8 +121,9 @@ const FieldsForm = ({ currentUser, eventDefinition, validation, onChange, canEdi
           Tags <small>(optional)</small>
         </h2>
         <p>
-          Attach labels to this Event Definition. Tags propagate onto every Event it produces and make filtering and
-          grouping easier on the Alerts &amp; Events list.
+          {translate(
+            'Attach labels to this Event Definition. Tags propagate onto every Event it produces and make filtering and grouping easier on the Alerts & Events list.',
+          )}
         </p>
         <TagsEditor
           tags={eventDefinition.tags ?? []}
@@ -152,17 +154,21 @@ const FieldsForm = ({ currentUser, eventDefinition, validation, onChange, canEdi
         </h2>
 
         {!canEditCondition ? (
-          <p>The event fields of this event definition type cannot be edited.</p>
+          <p>{translate('The event fields of this event definition type cannot be edited.')}</p>
         ) : (
           <>
             <p>
-              Include additional information in Events generated from this Event Definition by adding custom Fields.
-              That can help you search Events or having more context when receiving Notifications.
+              {translate(
+                'Include additional information in Events generated from this Event Definition by adding custom Fields. That can help you search Events or having more context when receiving Notifications.',
+              )}
             </p>
 
             {errors.length > 0 && (
-              <Alert bsStyle="danger" className={commonStyles.validationSummary} title="Fields with errors">
-                <p>Please correct the following errors before saving this Event Definition:</p>
+              <Alert
+                bsStyle="danger"
+                className={commonStyles.validationSummary}
+                title={translate('Fields with errors')}>
+                <p>{translate('Please correct the following errors before saving this Event Definition:')}</p>
                 <ul>
                   {errors.map((error) => (
                     <li key={error}>{error}</li>
@@ -176,7 +182,7 @@ const FieldsForm = ({ currentUser, eventDefinition, validation, onChange, canEdi
                 <dt>
                   Keys
                   <HoverForHelp
-                    title="More about Event Keys"
+                    title={translate('More about Event Keys')}
                     trigger={['click', 'hover']}
                     placement="right"
                     width={400}>

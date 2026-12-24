@@ -60,6 +60,7 @@ import StreamsAndCategoriesFilter from 'views/components/common/StreamsAndCatego
 import ViewsQueryInput from 'views/components/searchbar/ViewsQueryInput';
 import QueryValidationDisplay from 'views/components/searchbar/queryvalidation/QueryValidationDisplay';
 import useScopePermissions from 'hooks/useScopePermissions';
+import { translate } from 'i18n/translate';
 
 import EditQueryParameterModal from '../event-definition-form/EditQueryParameterModal';
 import commonStyles from '../common/commonStyles.css';
@@ -134,7 +135,11 @@ const QueryParameters = ({ eventDefinition, onChange, validation, userCanViewLoo
   );
 
   if (!userCanViewLookupTables) {
-    return <Alert bsStyle="info">This account lacks permission to declare Query Parameters from Lookup Tables.</Alert>;
+    return (
+      <Alert bsStyle="info">
+        {translate('This account lacks permission to declare Query Parameters from Lookup Tables.')}
+      </Alert>
+    );
   }
 
   const parameterButtons = queryParameters.map((queryParam) => {
@@ -167,7 +172,7 @@ const QueryParameters = ({ eventDefinition, onChange, validation, userCanViewLoo
 
   return (
     <FormGroup validationState={validation.errors.query_parameters ? 'error' : null}>
-      <ControlLabel>Query Parameters</ControlLabel>
+      <ControlLabel>{translate('Query Parameters')}</ControlLabel>
       <Alert bsStyle={hasEmbryonicParameters ? 'danger' : 'info'}>
         <ButtonToolbar>{parameterButtons}</ButtonToolbar>
       </Alert>
@@ -519,11 +524,11 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
 
   return (
     <fieldset>
-      <h2 className={commonStyles.title}>Filter</h2>
-      <p>Add information to filter the log messages that are relevant for this Event Definition.</p>
+      <h2 className={commonStyles.title}>{translate('Filter')}</h2>
+      <p>{translate('Add information to filter the log messages that are relevant for this Event Definition.')}</p>
       {onlyFilters || (
         <FormGroup controlId="query-string">
-          <ControlLabel>Search Query</ControlLabel>
+          <ControlLabel>{translate('Search Query')}</ControlLabel>
           <InputRow>
             <ViewsQueryInput
               inputId="filter-query"
@@ -541,8 +546,10 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
             <QueryValidationDisplay />
           </InputRow>
           <HelpBlock>
-            Search query that Messages should match. You can use the same syntax as in the Search page, including
-            declaring Query Parameters from Lookup Tables by using the <code>$newParameter$</code> syntax.
+            {translate(
+              'Search query that Messages should match. You can use the same syntax as in the Search page, including declaring Query Parameters from Lookup Tables by using the {syntax} syntax.',
+              { syntax: <code>$newParameter$</code> },
+            )}
           </HelpBlock>
         </FormGroup>
       )}
@@ -567,7 +574,7 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
       {!searchFiltersHidden && (
         <FormGroup controlId="search-filters">
           <ControlLabel>
-            Search Filters <small className="text-muted">(Optional)</small>
+            {translate('Search Filters')} <small className="text-muted">(Optional)</small>
           </ControlLabel>
           <div style={{ margin: '16px 0' }}>
             <SearchFiltersFormControls
@@ -594,19 +601,22 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
               value={currentSelection}
               streams={streamsAndCategories}
             />
-            <HelpBlock>Select streams the search should include.</HelpBlock>
+            <HelpBlock>{translate('Select streams the search should include.')}</HelpBlock>
           </FormGroup>
           {isSearchingWarmTier(warmTierRanges) && (
-            <Alert bsStyle="danger" title="Warm Tier Warning">
-              The selected time range will include data stored in the Warm Tier. Events that must frequently retrieve
-              data from the Warm Tier may cause performance problems. A value for{' '}
-              <strong>Search within the last</strong> exceeding the following duration will fall into the Warm Tier:{' '}
-              <WarmTierTimeStamp />.
+            <Alert bsStyle="danger" title={translate('Warm Tier Warning')}>
+              {translate(
+                'The selected time range will include data stored in the Warm Tier. Events that must frequently retrieve data from the Warm Tier may cause performance problems. A value for {label} exceeding the following duration will fall into the Warm Tier: {timestamp}.',
+                {
+                  label: <strong>{translate('Search within the last')}</strong>,
+                  timestamp: <WarmTierTimeStamp />,
+                },
+              )}
             </Alert>
           )}
           <FormGroup controlId="search-within" validationState={validation.errors.search_within_ms ? 'error' : null}>
             <TimeUnitInput
-              label="Search within the last"
+              label={translate('Search within the last')}
               update={handleTimeRangeChange('search_within_ms')}
               value={searchWithinMsDuration}
               unit={searchWithinMsUnit}
@@ -620,8 +630,8 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
             id="is-cron-checkbox"
             type="checkbox"
             name="use_cron_scheduling"
-            label="Use Cron Scheduling"
-            help="Schedule this event with a Quartz cron expression"
+            label={translate('Use Cron Scheduling')}
+            help={translate('Schedule this event with a Quartz cron expression')}
             checked={eventDefinition.config.use_cron_scheduling ?? false}
             onChange={handleUseCronSchedulingChange}
           />
@@ -633,7 +643,7 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
                 <Input
                   id="cron-expression"
                   name="cron_expression"
-                  label="Cron Expression"
+                  label={translate('Cron Expression')}
                   type="text"
                   help={
                     <span>
@@ -647,7 +657,7 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
                 {validation.errors.cron_expression && <HelpBlock>{validation.errors.cron_expression[0]}</HelpBlock>}
               </FormGroup>
               <FormGroup>
-                <ControlLabel>Cron Time Zone</ControlLabel>
+                <ControlLabel>{translate('Cron Time Zone')}</ControlLabel>
                 <TimezoneSelect
                   value={currentConfig.cron_timezone ?? userTimezone}
                   name="cron_timezone"
@@ -659,7 +669,7 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
           ) : (
             <FormGroup controlId="execute-every" validationState={validation.errors.execute_every_ms ? 'error' : null}>
               <TimeUnitInput
-                label="Execute search every"
+                label={translate('Execute search every')}
                 update={handleTimeRangeChange('execute_every_ms')}
                 value={executeEveryMsDuration}
                 unit={executeEveryMsUnit}
@@ -674,8 +684,8 @@ const FilterForm = ({ eventDefinition, onChange, streams, validation }: Props) =
             id="schedule-checkbox"
             type="checkbox"
             name="_is_scheduled"
-            label="Enable"
-            help="Should this event definition be executed automatically?"
+            label={translate('Enable')}
+            help={translate('Should this event definition be executed automatically?')}
             checked={eventDefinition.config._is_scheduled ?? true}
             onChange={handleEnabledChange}
           />

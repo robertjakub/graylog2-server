@@ -25,6 +25,7 @@ import { getValueFromInput } from 'util/FormsUtils';
 import HideOnCloud from 'util/conditional/HideOnCloud';
 import usePluggableLicenseCheck from 'hooks/usePluggableLicenseCheck';
 import usePluginEntities from 'hooks/usePluginEntities';
+import { translate } from 'i18n/translate';
 import {
   DEFAULT_BODY_TEMPLATE,
   DEFAULT_HTML_BODY_TEMPLATE,
@@ -48,7 +49,7 @@ const EventProcedureCheckbox = ({ checked, onChange }) => {
         type="checkbox"
         id="include_event_procedure"
         name="include_event_procedure"
-        label="Include Event Procedure in Email Body"
+        label={translate('Include Event Procedure in Email Body')}
         onChange={onChange}
         checked={checked}
       />
@@ -342,7 +343,7 @@ class EmailNotificationForm extends React.Component<
           id="notification-email-recipients"
           value={Array.isArray(config.email_recipients) ? config.email_recipients.join(',') : ''}
           addLabelText='Add email "{label}"?'
-          placeholder="Type email address"
+          placeholder={translate('Type email address')}
           options={[]}
           onChange={this.handleRecipientsChange('email_recipients')}
           allowCreate
@@ -361,7 +362,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="recipients-table-key"
         name="recipients_lut_key"
-        label="Recipients Lookup Table Key"
+        label={translate('Recipients Lookup Table Key')}
         type="text"
         placeholder={LOOKUP_KEY_PLACEHOLDER_TEXT}
         bsStyle={validation.errors.recipients_lut_key ? 'error' : null}
@@ -401,7 +402,7 @@ class EmailNotificationForm extends React.Component<
           id="notification-cc-email"
           value={Array.isArray(config.cc_emails) ? config.cc_emails.join(',') : ''}
           addLabelText='Add email "{label}"?'
-          placeholder="Type email address"
+          placeholder={translate('Type email address')}
           options={[]}
           onChange={this.handleRecipientsChange('cc_emails')}
           allowCreate
@@ -421,7 +422,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="cc-emails-table-key"
         name="cc_emails_lut_key"
-        label="CC Emails Lookup Table Key"
+        label={translate('CC Emails Lookup Table Key')}
         type="text"
         placeholder={LOOKUP_KEY_PLACEHOLDER_TEXT}
         bsStyle={validation.errors.cc_emails_lut_key ? 'error' : null}
@@ -460,7 +461,7 @@ class EmailNotificationForm extends React.Component<
           id="notification-bcc-email"
           value={Array.isArray(config.bcc_emails) ? config.bcc_emails.join(',') : ''}
           addLabelText='Add email "{label}"?'
-          placeholder="Type email address"
+          placeholder={translate('Type email address')}
           options={[]}
           onChange={this.handleRecipientsChange('bcc_emails')}
           allowCreate
@@ -480,7 +481,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="bcc-emails-table-key"
         name="bcc_emails_lut_key"
-        label="BCC Emails Lookup Table Key"
+        label={translate('BCC Emails Lookup Table Key')}
         type="text"
         placeholder={LOOKUP_KEY_PLACEHOLDER_TEXT}
         bsStyle={validation.errors.bcc_emails_lut_key ? 'error' : null}
@@ -539,7 +540,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="sender-lookup-table-key"
         name="sender_lut_key"
-        label="Sender Lookup Table Key"
+        label={translate('Sender Lookup Table Key')}
         type="text"
         placeholder={LOOKUP_KEY_PLACEHOLDER_TEXT}
         bsStyle={validation.errors.sender_lut_key ? 'error' : null}
@@ -573,7 +574,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="notification-replyto"
         name="reply_to"
-        label="Reply-To (Optional)"
+        label={translate('Reply-To (Optional)')}
         type="text"
         bsStyle={validation.errors.replyto ? 'error' : null}
         help={validation?.errors?.reply_to?.[0] || 'The email address that recipients should use for replies.'}
@@ -590,7 +591,7 @@ class EmailNotificationForm extends React.Component<
       <Input
         id="reply-to-lookup-table-key"
         name="reply_to_lut_key"
-        label="Reply To Lookup Table Key"
+        label={translate('Reply To Lookup Table Key')}
         type="text"
         placeholder={LOOKUP_KEY_PLACEHOLDER_TEXT}
         bsStyle={validation.errors.reply_to_lut_key ? 'error' : null}
@@ -626,7 +627,7 @@ class EmailNotificationForm extends React.Component<
         <Input
           id="notification-subject"
           name="subject"
-          label="Subject"
+          label={translate('Subject')}
           type="text"
           bsStyle={validation.errors.subject ? 'error' : null}
           help={validation?.errors?.subject?.[0] || 'The subject that should be used for the email notification.'}
@@ -639,7 +640,7 @@ class EmailNotificationForm extends React.Component<
             type="checkbox"
             id="single_email"
             name="single_email"
-            label="Send notification as a single email to all recipients."
+            label={translate('Send notification as a single email to all recipients.')}
             onChange={this.handleChange}
             checked={config.single_email}
           />
@@ -650,7 +651,7 @@ class EmailNotificationForm extends React.Component<
             type="checkbox"
             id="lookup_reply_to_email"
             name="lookup_reply_to_email"
-            label="Use lookup table for Reply To email"
+            label={translate('Use lookup table for Reply To email')}
             onChange={this.handleUseReplyToLookupChange}
             checked={config.lookup_reply_to_email}
           />
@@ -662,7 +663,7 @@ class EmailNotificationForm extends React.Component<
               type="checkbox"
               id="lookup_sender_email"
               name="lookup_sender_email"
-              label="Use lookup table for Sender email"
+              label={translate('Use lookup table for Sender email')}
               onChange={this.handleUseSenderLookupChange}
               checked={config.lookup_sender_email}
             />
@@ -691,7 +692,7 @@ class EmailNotificationForm extends React.Component<
             type="checkbox"
             id="lookup_recipient_emails"
             name="lookup_recipient_emails"
-            label="Use lookup table for Email Recipients"
+            label={translate('Use lookup table for Email Recipients')}
             onChange={this.handleUseRecipientLookupChange}
             checked={config.lookup_recipient_emails}
           />
@@ -717,7 +718,7 @@ class EmailNotificationForm extends React.Component<
             type="checkbox"
             id="lookup_cc_emails"
             name="lookup_cc_emails"
-            label="Use lookup table for CC Emails"
+            label={translate('Use lookup table for CC Emails')}
             onChange={this.handleUseCcLookupChange}
             checked={config.lookup_cc_emails}
           />
@@ -743,7 +744,7 @@ class EmailNotificationForm extends React.Component<
             type="checkbox"
             id="lookup_bcc_emails"
             name="lookup_bcc_emails"
-            label="Use lookup table for BCC Emails"
+            label={translate('Use lookup table for BCC Emails')}
             onChange={this.handleUseBccLookupChange}
             checked={config.lookup_bcc_emails}
           />
@@ -751,10 +752,10 @@ class EmailNotificationForm extends React.Component<
 
         <Input
           id="notification-time-zone"
-          help="Time zone used for timestamps in the email body."
+          help={translate('Time zone used for timestamps in the email body.')}
           label={
             <>
-              Time zone for date/time values <small className="text-muted">(Optional)</small>
+              {translate('Time zone for date/time values')} <small className="text-muted">(Optional)</small>
             </>
           }>
           <TimezoneSelect
@@ -765,7 +766,7 @@ class EmailNotificationForm extends React.Component<
           />
         </Input>
         <FormGroup controlId="notification-body-template" validationState={validation.errors.body ? 'error' : null}>
-          <ControlLabel>Body Template</ControlLabel>
+          <ControlLabel>{translate('Body Template')}</ControlLabel>
           <SourceCodeEditor
             id="notification-body-template"
             mode="text"
@@ -777,7 +778,7 @@ class EmailNotificationForm extends React.Component<
           </HelpBlock>
         </FormGroup>
         <FormGroup controlId="notification-body-template" validationState={validation.errors.body ? 'error' : null}>
-          <ControlLabel>HTML Body Template</ControlLabel>
+          <ControlLabel>{translate('HTML Body Template')}</ControlLabel>
           <SourceCodeEditor
             id="notification-html-body-template"
             mode="text"

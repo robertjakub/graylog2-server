@@ -24,6 +24,7 @@ import { ControlLabel, FormGroup, InputGroup } from 'components/bootstrap';
 import { TextInput, TimeUnitInput } from 'components/common';
 import { extractDurationAndUnit } from 'components/common/TimeUnitInput';
 import * as FormsUtils from 'util/FormsUtils';
+import { translate } from 'i18n/translate';
 
 const TIME_UNITS = ['HOURS', 'MINUTES', 'SECONDS'];
 
@@ -104,7 +105,7 @@ class NotificationSettingsForm extends React.Component<
       <Container>
         <FormGroup controlId="grace-period">
           <TimeUnitInput
-            label="Grace Period"
+            label={translate('Grace Period')}
             update={this.handleGracePeriodChange}
             defaultEnabled={gracePeriodDuration !== 0}
             value={gracePeriodDuration}
@@ -113,20 +114,20 @@ class NotificationSettingsForm extends React.Component<
             clearable
           />
           <p>
-            Notifications for alerts are sent every time they occur. Set a Grace Period to control how long to wait
-            before sending Notifications again. Note that Events with keys will have a Grace Period for each different
-            key value.
+            {translate(
+              'Notifications for alerts are sent every time they occur. Set a Grace Period to control how long to wait before sending Notifications again. Note that Events with keys will have a Grace Period for each different key value.',
+            )}
           </p>
         </FormGroup>
 
         <FormGroup>
-          <ControlLabel>Message Backlog</ControlLabel>
+          <ControlLabel>{translate('Message Backlog')}</ControlLabel>
           <InputGroup>
             <InputGroup.Addon>
               <input
                 id="toggle_backlog_size"
                 type="checkbox"
-                aria-label="Toggle message backlog"
+                aria-label={translate('Toggle message backlog')}
                 checked={isBacklogSizeEnabled}
                 onChange={this.toggleBacklogSize}
               />
@@ -140,7 +141,7 @@ class NotificationSettingsForm extends React.Component<
               disabled={!isBacklogSizeEnabled}
             />
           </InputGroup>
-          <p>Number of messages to be included in Notifications.</p>
+          <p>{translate('Number of messages to be included in Notifications.')}</p>
         </FormGroup>
       </Container>
     );

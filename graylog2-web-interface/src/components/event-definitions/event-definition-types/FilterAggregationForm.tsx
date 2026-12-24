@@ -25,6 +25,7 @@ import * as FormsUtils from 'util/FormsUtils';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
 import type { Stream } from 'logic/streams/types';
 import type { EventDefinitionValidation } from 'components/event-definitions/types';
+import { translate } from 'i18n/translate';
 
 import FilterForm from './FilterForm';
 import FilterPreviewContainer from './FilterPreviewContainer';
@@ -129,14 +130,14 @@ const FilterAggregationForm = ({ entityTypes, eventDefinition, streams, validati
 
           {onlyFilters || (
             <FormGroup>
-              <ControlLabel>Create Events for Definition if...</ControlLabel>
+              <ControlLabel>{translate('Create Events for Definition if...')}</ControlLabel>
               <Radio
                 id="filter-type"
                 name="conditionType"
                 value={conditionTypes.FILTER}
                 checked={conditionType === conditionTypes.FILTER}
                 onChange={handleTypeChange}>
-                Filter has results
+                {translate('Filter has results')}
               </Radio>
               <Radio
                 id="aggregation-type"
@@ -144,7 +145,7 @@ const FilterAggregationForm = ({ entityTypes, eventDefinition, streams, validati
                 value={conditionTypes.AGGREGATION}
                 checked={conditionType === conditionTypes.AGGREGATION}
                 onChange={handleTypeChange}>
-                Aggregation of results reaches a threshold
+                {translate('Aggregation of results reaches a threshold')}
               </Radio>
             </FormGroup>
           )}
@@ -154,7 +155,7 @@ const FilterAggregationForm = ({ entityTypes, eventDefinition, streams, validati
                 <Input
                   id="event-limit"
                   name="event_limit"
-                  label="Event Limit"
+                  label={translate('Event Limit')}
                   type="number"
                   bsStyle={validation.errors.event_limit ? 'error' : null}
                   help={

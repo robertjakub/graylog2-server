@@ -18,12 +18,14 @@ import * as React from 'react';
 
 import { ReadOnlyFormGroup } from 'components/common';
 import type { HttpEventNotificationV2 } from 'components/event-notifications/types';
+import useTranslation from 'i18n/useTranslation';
 
 type HttpNotificationDetailsProps = {
   notification: HttpEventNotificationV2;
 };
 
 const HttpNotificationDetails = ({ notification }: HttpNotificationDetailsProps) => {
+  const { t } = useTranslation();
   const apiKeySet = notification.config.api_secret?.is_set;
   const apiSentAs = notification.config.api_key_as_header ? 'Header' : 'Query Parameter';
 
@@ -31,12 +33,12 @@ const HttpNotificationDetails = ({ notification }: HttpNotificationDetailsProps)
     <>
       <ReadOnlyFormGroup label="URL" value={notification.config.url} />
       <ReadOnlyFormGroup
-        label="Basic Authentication"
+        label={t('Basic Authentication')}
         value={notification.config.basic_auth?.is_set ? '******' : null}
       />
-      <ReadOnlyFormGroup label="API Key/Secret Sent As" value={apiKeySet ? apiSentAs : null} />
-      <ReadOnlyFormGroup label="API Key" value={notification.config.api_key} />
-      <ReadOnlyFormGroup label="API Secret" value={apiKeySet ? '******' : null} />
+      <ReadOnlyFormGroup label={t('API Key/Secret Sent As')} value={apiKeySet ? apiSentAs : null} />
+      <ReadOnlyFormGroup label={t('API Key')} value={notification.config.api_key} />
+      <ReadOnlyFormGroup label={t('API Secret')} value={apiKeySet ? '******' : null} />
     </>
   );
 };

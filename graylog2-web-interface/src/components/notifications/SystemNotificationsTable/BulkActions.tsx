@@ -21,6 +21,7 @@ import { IfPermitted } from 'components/common';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import useNotificationBulkDismiss from 'components/notifications/hooks/useNotificationBulkDismiss';
+import { translate } from 'i18n/translate';
 
 const BulkActions = () => {
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
@@ -38,7 +39,7 @@ const BulkActions = () => {
   return (
     <BulkActionsDropdown>
       <IfPermitted permissions="notifications:delete">
-        <MenuItem onSelect={handleBulkDismiss}>Dismiss</MenuItem>
+        <MenuItem onSelect={handleBulkDismiss}>{translate('Dismiss')}</MenuItem>
       </IfPermitted>
     </BulkActionsDropdown>
   );

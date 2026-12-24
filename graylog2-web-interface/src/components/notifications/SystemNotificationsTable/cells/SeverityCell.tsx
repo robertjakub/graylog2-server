@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Badge } from 'components/bootstrap';
 import type { NotificationType } from 'components/notifications/types';
+import { translate } from 'i18n/translate';
 
 const COLOR_BY_SEVERITY: Record<string, 'danger' | 'info' | 'default'> = {
   urgent: 'danger',
@@ -35,7 +36,7 @@ const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slic
 
 const SeverityCell = ({ row }: Props) => (
   <Badge bsStyle={COLOR_BY_SEVERITY[row.severity] ?? 'default'}>
-    {LABEL_BY_SEVERITY[row.severity] ?? capitalize(row.severity)}
+    {translate(LABEL_BY_SEVERITY[row.severity] ?? capitalize(row.severity))}
   </Badge>
 );
 

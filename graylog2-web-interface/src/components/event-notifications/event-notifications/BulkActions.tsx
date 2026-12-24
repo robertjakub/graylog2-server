@@ -24,7 +24,7 @@ import { EventsNotifications } from '@graylog/server-api';
 import type FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
 import { DeleteMenuItem } from 'components/bootstrap';
-import StringUtils from 'util/StringUtils';
+import useTranslation from 'i18n/useTranslation';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
@@ -37,7 +37,7 @@ const BulkActions = () => {
   const sendTelemetry = useSendTelemetry('event-notification-bulk');
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const selectedItemsAmount = selectedEntities?.length;
-  const descriptor = StringUtils.pluralize(selectedItemsAmount, 'event notification', 'event notifications');
+  const { t } = useTranslation();
   const { refetch: refetchEventNotifications } = useTableFetchContext();
 
   const onDelete = useCallback(() => {
@@ -45,8 +45,17 @@ const BulkActions = () => {
       app_action_value: 'bulk-delete-button',
     });
 
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to remove ${selectedItemsAmount} ${descriptor}?`)) {
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(
+        t(
+          '{count, plural, one{Do you really want to remove # event notification?} other{Do you really want to remove # event notifications?}}',
+          {
+            count: selectedItemsAmount,
+          },
+        ),
+      )
+    ) {
       const deleteCalls = selectedEntities.map((notificationId) =>
         EventsNotifications.remove(notificationId).then(() => notificationId),
       );
@@ -76,7 +85,14 @@ const BulkActions = () => {
           }
 
           UserNotification.error(
-            `${notDeletedNotificationIds.length} out of ${selectedEntities} selected ${descriptor} could not be deleted. Status: ${errorMessages.join()}`,
+            t(
+              '{failedCount} out of {count, plural, one{# selected event notification} other{# selected event notifications}} could not be deleted. Status: {status}',
+              {
+                failedCount: notDeletedNotificationIds.length,
+                count: selectedEntities.length,
+                status: errorMessages.join(),
+              },
+            ),
           );
 
           return;
@@ -88,15 +104,20 @@ const BulkActions = () => {
         setSelectedEntities(notDeletedNotificationIds);
         refetchEventNotifications();
         UserNotification.success(
-          `${selectedItemsAmount} ${descriptor} ${StringUtils.pluralize(selectedItemsAmount, 'was', 'were')} deleted successfully.`,
-          'Success',
+          t(
+            '{count, plural, one{# event notification was deleted successfully.} other{# event notifications were deleted successfully.}}',
+            {
+              count: selectedItemsAmount,
+            },
+          ),
+          t('Success'),
         );
       });
     }
   }, [
     sendTelemetry,
     selectedItemsAmount,
-    descriptor,
+    t,
     selectedEntities,
     queryClient,
     setSelectedEntities,

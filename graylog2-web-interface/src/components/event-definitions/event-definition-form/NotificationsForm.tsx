@@ -24,6 +24,7 @@ import Routes from 'routing/Routes';
 import usePermissions from 'hooks/usePermissions';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 
 import AddNotificationForm from './AddNotificationForm';
 import NotificationSettingsForm from './NotificationSettingsForm';
@@ -78,7 +79,7 @@ const NotificationsForm = ({ eventDefinition, notifications, defaults, onChange 
       <Row>
         <Col md={6} lg={5}>
           <Alert bsStyle="warning">
-            Missing Notifications Permissions for: <br /> {missingPermissions.join(', ')}
+            {translate('Missing Notifications Permissions for:')} <br /> {missingPermissions.join(', ')}
           </Alert>
         </Col>
       </Row>
@@ -110,7 +111,9 @@ const NotificationsForm = ({ eventDefinition, notifications, defaults, onChange 
           Notifications <small>(optional)</small>
         </h2>
         <p>
-          Is this Event important enough that requires your attention? Make it an Alert by adding Notifications to it.
+          {translate(
+            'Is this Event important enough that requires your attention? Make it an Alert by adding Notifications to it.',
+          )}
         </p>
 
         <NotificationList

@@ -23,8 +23,9 @@ import GeneralEventDetailsTable from 'components/events/events/GeneralEventDetai
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import sortEventDetailsAttributes from 'components/events/events/sortEventDetailsAttributes';
 import usePermissions from 'hooks/usePermissions';
+import { translate } from 'i18n/translate';
 
-const noDetails = <em>No further details</em>;
+const noDetails = <em>{translate('No further details')}</em>;
 
 type Props = {
   event: Event;

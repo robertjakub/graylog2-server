@@ -963,6 +963,8 @@
   "Terminate output": "Output beenden",
   "Remove output from stream": "Output aus dem Stream entfernen",
   "Delete highlighting": "Hervorhebung löschen",
-  "Unsaved changes": "Nicht gespeicherte Änderungen",
-  "Delete property": "Property löschen"
+  "Delete property": "Property löschen",
+  "Leave page?": "Seite verlassen?",
+  "Delete dashboard": "Dashboard löschen",
+  "Delete dashboard page": "Dashboard-Seite löschen"
 }

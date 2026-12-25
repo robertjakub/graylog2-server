@@ -963,6 +963,8 @@
   "Terminate output": "Terminer la sortie",
   "Remove output from stream": "Supprimer la sortie du flux",
   "Delete highlighting": "Supprimer le surlignage",
-  "Unsaved changes": "Modifications non enregistrées",
-  "Delete property": "Supprimer la propriété"
+  "Delete property": "Supprimer la propriété",
+  "Leave page?": "Quitter la page ?",
+  "Delete dashboard": "Supprimer le tableau de bord",
+  "Delete dashboard page": "Supprimer la page du tableau de bord"
 }

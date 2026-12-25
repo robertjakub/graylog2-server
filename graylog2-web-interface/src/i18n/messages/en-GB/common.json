@@ -963,6 +963,8 @@
   "Terminate output": "Terminate output",
   "Remove output from stream": "Remove output from stream",
   "Delete highlighting": "Delete highlighting",
-  "Unsaved changes": "Unsaved changes",
-  "Delete property": "Delete property"
+  "Delete property": "Delete property",
+  "Leave page?": "Leave page?",
+  "Delete dashboard": "Delete dashboard",
+  "Delete dashboard page": "Delete dashboard page"
 }

@@ -144,6 +144,23 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 5a: views/ mechanical sites
+
+Wave 5a of the native-dialog conversion: saved-search and dashboards
+BulkActions (bulk delete), HighlightingRule (sidebar delete) and
+DecoratorSummary (class component) leave `window.confirm` for controlled
+`ConfirmDialog`s — the two BulkActions mirror wave 3's streams pattern
+(`onDelete` becomes the dialog opener, the bulkDelete chain moves to a
+`_delete…` callback). Four new title keys: `Delete highlighting`
+(common.json), `Delete decorator`, `Delete dashboards`, `Delete saved
+searches` (search.json) ×4 locales, en-GB re-derived. DecoratorSummary has an
+explicit `State` type, so the new flag had to be declared there. Test
+rewrites: the two BulkActions tests and HighlightingRule.test drop
+`useWindowConfirmMock` and assert the dialog message then click its button
+(the BulkActions dialogs label their confirm button `Delete`, so the tests
+click `Delete`, not `Confirm`); HighlightingRule's cancelled/acknowledged
+tests now click Cancel/Confirm in the dialog. Areas 49 suites green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 4b: auth/users/roles/permissions
 
 Wave 4b of the native-dialog conversion: the eight `window.confirm` sites in

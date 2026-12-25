@@ -149,9 +149,13 @@ flow. Batch plan, safest first:
    **DONE 2026-12-25** (sidecars in 4a; collectors had no sites; 4b converted
    the eight auth/users/roles/permissions sites and rewrote the three
    confirm-stubbing tests)
-5. views/ legacy (DataTable, saved-search, dashboards, highlighting,
-   decorators) + common/ (ConfirmLeaveDialog, KeyValueTable — widest blast
-   radius, last)
+5. views/ legacy + common/ — split:
+   - **5a DONE 2026-12-25**: saved-search + dashboards BulkActions,
+     HighlightingRule, DecoratorSummary (3 test rewrites)
+   - **5b NEXT**: SearchActions (confirm in a module helper), DashboardActions
+     (injectable `defaultDashboardDeletionHook`), DataTable ×2 (+ QueryBar and
+     AdaptableQueryTabsConfiguration tests), ConfirmDeletingDashboardPage
+     (logic-module `defaultConfirm`), ConfirmLeaveDialog, KeyValueTable
 
 ### translate(variable) ids are gated (2026-12-25)
 

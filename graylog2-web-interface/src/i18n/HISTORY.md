@@ -144,6 +144,40 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — RightSidebar translates titles at render; two duplicate catalog keys found and a gate added
+
+The last two R2 detector findings were the `RightSidebar` aria-labels. Fixed at the
+render layer rather than the callers: `RightSidebar.tsx` now translates
+`content.title` once with the hook-free `translate()` — the same pattern the views
+sidebar already uses for its section titles — so every caller (pages *and* plugin
+sidebar content) is covered without touching the `SidebarEventDetails` /
+`SidebarEventDefinitionDetails` factories. Both aria-labels became
+`t('{title} sidebar', …)` / `t('{title} sidebar (collapsed)', …)`, and the raw
+`expandTitle`/`closeTitle` props became `t('Expand sidebar')` / `t('Close sidebar')`.
+Six new keys across the four locales, all term-consistent with existing precedents
+(`Dashboard-Seitenleiste`, `Panel boczny…`, `barre latérale`, `Replay-Suche`,
+`Alarm`/`Ereignis`/`zdarzenie`). en-GB re-derived.
+
+Appending the keys exposed **two pre-existing duplicate keys** that `JSON.parse`
+had been silently collapsing (last-occurrence-wins):
+
+- `'Resize {column} column'` in common.json — de/pl had *two different values*
+  (width vs size); kept the last (*Größe*/*rozmiar*, matching the `Resize sidebar`
+  precedent), dropped the first.
+- `'Archiving is enabled'` in streams.json — in **pl-PL the live value was the
+  typo**: parsers kept the last, so the UI rendered `Archiwacja` (missing `z`).
+  Kept the correct first occurrence, which fixes a user-visible typo, and
+  reordered pl streams.json to match the en-US key order.
+
+The existing uniqueness gate only caught *cross-file* duplicates; within-file ones
+were invisible to key-based checks. Added a raw-text scan gate
+(`has no duplicate key within a single domain file`) so this can't recur. Also
+committed a leftover one-line fix in `OTXAdapterDocumentation.tsx` (the last raw
+`<h5>` label there, `HTTP Connection Timeout`).
+
+Detector: 22 → 20. Gates: 40/40 i18n, tsc clean, full jest 945 suites / 5,386
+passed / 2 skipped (+1 = the new gate).
+
 ## 2026-12-25 — allowlist terminology: decided in all three locales, 22 values migrated
 
 The `allowlist` section opened in the three review worksheets (batch 4a) got a

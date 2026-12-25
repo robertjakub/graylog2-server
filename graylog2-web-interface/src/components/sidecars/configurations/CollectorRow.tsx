@@ -15,10 +15,10 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import upperFirst from 'lodash/upperFirst';
 
-import { LinkContainer } from 'components/common';
+import { ConfirmDialog, LinkContainer } from 'components/common';
 import { ButtonToolbar, MenuItem, Button, DeleteMenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import OperatingSystemIcon from 'components/sidecars/common/OperatingSystemIcon';
@@ -37,12 +37,15 @@ type Props = {
 
 const CollectorRow = ({ collector, onClone, onDelete, validateCollector }: Props) => {
   const { t } = useTranslation();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const handleDelete = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('You are about to delete collector "{name}". Are you sure?', { name: collector.name }))) {
-      onDelete(collector);
-    }
-  }, [collector, onDelete, t]);
+    setShowDeleteDialog(true);
+  }, []);
+
+  const _deleteCollector = useCallback(() => {
+    setShowDeleteDialog(false);
+    onDelete(collector);
+  }, [collector, onDelete]);
 
   return (
     <tr>
@@ -62,6 +65,16 @@ const CollectorRow = ({ collector, onClone, onDelete, validateCollector }: Props
             <DeleteMenuItem onSelect={handleDelete} />
           </MoreActions>
         </ButtonToolbar>
+        {showDeleteDialog && (
+          <ConfirmDialog
+            title={t('Delete collector')}
+            show
+            btnConfirmStyle="danger"
+            onConfirm={_deleteCollector}
+            onCancel={() => setShowDeleteDialog(false)}>
+            {t('You are about to delete collector "{name}". Are you sure?', { name: collector.name })}
+          </ConfirmDialog>
+        )}
       </td>
     </tr>
   );

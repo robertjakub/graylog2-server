@@ -16,7 +16,7 @@
  */
 import React from 'react';
 
-import { LinkContainer } from 'components/common';
+import { ConfirmDialog, LinkContainer } from 'components/common';
 import { Button, ButtonToolbar, MenuItem, DeleteMenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import CollectorIndicator from 'components/sidecars/common/CollectorIndicator';
@@ -54,6 +54,7 @@ class ConfigurationRow extends React.Component<
 
     this.state = {
       showModal: false,
+      showDeleteDialog: false,
     };
   }
 
@@ -66,20 +67,20 @@ class ConfigurationRow extends React.Component<
   };
 
   _handleDelete = async () => {
-    const { configuration, onDelete, sendTelemetry } = this.props;
+    const { sendTelemetry } = this.props;
 
     sendTelemetry(TELEMETRY_EVENT_TYPE.SIDECARS.CONFIGURATION_DELETED, {
       app_pathname: 'sidecars',
     });
 
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        translate('You are about to delete configuration "{name}". Are you sure?', { name: configuration.name }),
-      )
-    ) {
-      await onDelete(configuration);
-    }
+    this.setState({ showDeleteDialog: true });
+  };
+
+  _deleteConfiguration = async () => {
+    const { configuration, onDelete } = this.props;
+
+    this.setState({ showDeleteDialog: false });
+    await onDelete(configuration);
   };
 
   render() {
@@ -121,6 +122,18 @@ class ConfigurationRow extends React.Component<
               />
             )}
           </ButtonToolbar>
+        {this.state.showDeleteDialog && (
+          <ConfirmDialog
+            title={translate('Delete configuration')}
+            show
+            btnConfirmStyle="danger"
+            onConfirm={this._deleteConfiguration}
+            onCancel={() => this.setState({ showDeleteDialog: false })}>
+            {translate('You are about to delete configuration "{name}". Are you sure?', {
+              name: configuration.name,
+            })}
+          </ConfirmDialog>
+        )}
         </td>
       </tr>
     );

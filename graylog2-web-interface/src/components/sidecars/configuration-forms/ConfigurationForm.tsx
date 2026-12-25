@@ -20,7 +20,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import debounce from 'lodash/debounce';
 import upperFirst from 'lodash/upperFirst';
 
-import { ColorPickerPopover, FormSubmit, InputDescription, Select, SourceCodeEditor } from 'components/common';
+import { ColorPickerPopover, ConfirmDialog, FormSubmit, InputDescription, Select, SourceCodeEditor } from 'components/common';
 import { Button, Col, ControlLabel, FormGroup, HelpBlock, Row, Input } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import ColorLabel from 'components/sidecars/common/ColorLabel';
@@ -68,6 +68,9 @@ const ConfigurationForm = ({
 
   const { data: collectors = [] } = useCollectorsAll();
   const [formData, setFormData] = useState(initFormData);
+  const [pendingTemplateChange, setPendingTemplateChange] = useState<{ nextId: string; defaultTemplate: any } | undefined>(
+    undefined,
+  );
   const [error, setError] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
   const [showPreviewModal, setShowPreviewModal] = useState(false);
@@ -179,15 +182,31 @@ const ConfigurationForm = ({
     // Start loading the request to get the default template, so it is available asap.
     const defaultTemplate = await _getCollectorDefaultTemplate(nextId);
 
+    if (!formData.template) {
+      const nextFormData = cloneDeep(formData);
+
+      nextFormData.collector_id = nextId;
+      _onTemplateChange(defaultTemplate);
+      nextFormData.template = defaultTemplate;
+
+      _debouncedValidateFormData(nextFormData, true);
+      setFormData(nextFormData);
+    } else {
+      // Ask via the dialog instead of a native confirm; both paths validate and apply below.
+      setPendingTemplateChange({ nextId, defaultTemplate });
+    }
+  };
+
+  const _applyDefaultTemplate = (apply: boolean) => {
+    const { nextId, defaultTemplate } = pendingTemplateChange;
+
+    setPendingTemplateChange(undefined);
+
+    // The dialog blocks interaction, so formData cannot have changed since the ask.
     const nextFormData = cloneDeep(formData);
 
     nextFormData.collector_id = nextId;
-
-    if (
-      !nextFormData.template ||
-      // eslint-disable-next-line no-alert
-      window.confirm(t('Do you want to use the default template for the selected Configuration?'))
-    ) {
+    if (apply) {
       _onTemplateChange(defaultTemplate);
       nextFormData.template = defaultTemplate;
     }
@@ -368,6 +387,15 @@ const ConfigurationForm = ({
             onHide={() => setShowPreviewModal(false)}
             templateString={formData.template}
           />
+          {pendingTemplateChange && (
+            <ConfirmDialog
+              title={t('Use default template')}
+              show
+              onConfirm={() => _applyDefaultTemplate(true)}
+              onCancel={() => _applyDefaultTemplate(false)}>
+              {t('Do you want to use the default template for the selected Configuration?')}
+            </ConfirmDialog>
+          )}
         </div>
       </Col>
       <Col md={6}>

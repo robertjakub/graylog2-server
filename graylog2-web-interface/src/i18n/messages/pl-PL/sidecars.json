@@ -109,5 +109,8 @@
   "Remove {configName}": "Usuń {configName}",
   "Create collector": "Utwórz collector",
   "Update collector": "Zaktualizuj collector",
-  "Create configuration": "Utwórz konfigurację"
+  "Create configuration": "Utwórz konfigurację",
+  "Delete configuration": "Usuń konfigurację",
+  "Delete collector": "Usuń Collector",
+  "Use default template": "Użyj domyślnego szablonu"
 }

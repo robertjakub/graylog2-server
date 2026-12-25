@@ -197,6 +197,17 @@ and `termAudit.js` verify whatever you change.
 | 5 | configuration/configuré/conflits | 19 |  |  |
 | 6 | migration/migrer/migrées | 17 |  |  |
 
+### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+
+**No fr precedent exists** — zero `allowlist` hits in the fr catalog before
+the batch-4a help text, which used the loanword ("la fonctionnalité
+allowlist"). That choice was a judgment call, not catalog-driven.
+
+| # | question | K/N/D | decision |
+|---|----------|-------|----------|
+| 1 | Keep the *allowlist* loanword? |  |  |
+| 2 | Or use *liste d'autorisation* (native, descriptive)? (*liste blanche* is being phased out industry-wide — probably not.) |  |  |
+
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 
 - [ ] `Default index set`, `Events`, `events` — backend data titles / index-type names

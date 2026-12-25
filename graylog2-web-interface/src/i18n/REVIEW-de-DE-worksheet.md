@@ -164,6 +164,20 @@ and `termAudit.js` verify whatever you change.
 | 5 | migration/migriert/migrieren | 17 |  |  |
 | 6 | opensearch | 16 |  |  |
 
+### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+
+The de catalog **mixes two terms**: the *Allowlist* loanword ("Disable
+Allowlist" → "Allowlist deaktivieren", "URL-Allowlist-Konfiguration") and
+*Whitelist* inside the long URL-allowlist help text ("Konfiguration der
+URL-Whitelist", "Whitelists", "Die Whitelist für den administrativen
+Zugang") — pre-existing inconsistency. The new batch-4a help text uses the
+loanword ("Allowlist-Funktionalität").
+
+| # | question | K/N/D | decision |
+|---|----------|-------|----------|
+| 1 | Normalize everything to *Allowlist* (matches the key names; whitelist/blacklist wording is being phased out industry-wide)? |  |  |
+| 2 | Or keep *Whitelist* in the help text? |  |  |
+
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 
 - [ ] `Default index set`, `Events`, `events` — backend data titles / index-type names

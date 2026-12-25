@@ -209,6 +209,20 @@ is termAudit output order; work top to bottom or by the §1 counts in the packet
 | 5 | udało | 20 |  |  |
 | 6 | uruchomić/uruchamianie/uruchamiasz | 20 |  |  |
 
+### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+
+The pl catalog has standardized **allowlist** as a feminine loanword
+(English `allowlist` + `-a`, patterned on *lista*): `konfigurację allowlisty`,
+`Dodaj do allowlisty URL`, `na allowliście` (locative), and even a derived
+verb in `Allowlist URLs` → `Allowlistowane adresy URL`. The new
+UrlAllowList help text follows the noun form (`funkcjonalność allowlisty`).
+
+| # | question | K/N/D | decision |
+|---|----------|-------|----------|
+| 1 | Keep the loanword *allowlista* (consistent with 6+ existing keys)? |  |  |
+| 2 | Or migrate globally to *lista dozwolonych* (more formal/native — GLOSSARY-level change, applies to all keys)? |  |  |
+| 3 | The pre-existing noun/verb inconsistency (`allowlista` vs `Allowlistowane`) — normalize? |  |  |
+
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 
 - [ ] `Default index set`, `Events`, `events` — backend data titles / index-type names

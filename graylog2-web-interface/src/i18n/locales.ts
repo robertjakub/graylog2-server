@@ -20,8 +20,12 @@
  *
  * Add a new language by extending this list, adding a message catalog in `messages/`
  * and a display name in `LOCALE_DISPLAY_NAMES`.
+ *
+ * `en-GB` is a *derived* catalog (see `dev/i18n/deriveCatalog.js`): terminology
+ * identical to `en-US`, British spelling only. `en-US` must stay first — the
+ * catalog gates use it as the parity reference.
  */
-export const SUPPORTED_LOCALES = ['en-US', 'de-DE', 'pl-PL', 'fr-FR'] as const;
+export const SUPPORTED_LOCALES = ['en-US', 'en-GB', 'de-DE', 'pl-PL', 'fr-FR'] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
@@ -43,6 +47,7 @@ export const LOCALE_PREFERENCE_KEY = 'locale';
  */
 export const LOCALE_DISPLAY_NAMES: Record<SupportedLocale, string> = {
   'en-US': 'English',
+  'en-GB': 'English (UK)',
   'de-DE': 'Deutsch',
   'pl-PL': 'Polski',
   'fr-FR': 'Français',
@@ -52,6 +57,10 @@ export const LOCALE_DISPLAY_NAMES: Record<SupportedLocale, string> = {
  * Normalizes an arbitrary locale string (e.g. `en_US`, `DE-de`, `pl`) to one of the
  * supported locales. Matches exact locales first, then falls back to the language
  * subtag (`de-AT` -> `de-DE`). Returns `undefined` for unsupported languages.
+ *
+ * Note for `en-*`: plain `en` and other regional variants (`en-AU`, `en-CA`, …)
+ * fall back to `en-US` (the first `en` locale in the list); only `en-GB` is
+ * matched exactly.
  */
 export const normalizeLocale = (value: unknown): SupportedLocale | undefined => {
   if (typeof value !== 'string') {

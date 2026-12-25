@@ -303,6 +303,7 @@ const COMMON_RANGES: [number, number][] = [
  */
 const LOCALE_SCRIPTS: Record<string, string[]> = {
   'en-US': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
+  'en-GB': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
   'de-DE': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
   'fr-FR': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],
   'pl-PL': ['Latin', 'LatinExtended', 'LatinIPA', 'LatinPhoneticExt', 'LatinSmallForm'],

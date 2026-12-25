@@ -2,12 +2,18 @@
 
 The web interface supports multiple UI languages. Currently shipped:
 
-| Locale  | Language | Status                        |
-| ------- | -------- | ----------------------------- |
-| `en-US` | English  | complete (default / fallback) |
-| `de-DE` | German   | initial                       |
-| `pl-PL` | Polish   | initial                       |
-| `fr-FR` | French   | initial                       |
+| Locale  | Language    | Status                                   |
+| ------- | ----------- | ---------------------------------------- |
+| `en-US` | English     | complete (default / fallback)            |
+| `en-GB` | English (UK)| derived from `en-US` — British spelling  |
+| `de-DE` | German      | initial                                  |
+| `pl-PL` | Polish      | initial                                  |
+| `fr-FR` | French      | initial                                  |
+
+`en-GB` is a *derived* catalog: terminology identical to `en-US`, values carry
+British spelling only. It is regenerated from `en-US` with
+`dev/i18n/deriveCatalog.js` (explicit conversion table, placeholder-safe);
+new `en-US` keys must be re-derived, never hand-edited in `en-GB`.
 
 The implementation is based on [react-intl](https://formatjs.github.io/docs/react-intl/) (FormatJS, ICU MessageFormat).
 
@@ -56,10 +62,12 @@ Why:
 ## Translating a string
 
 1. Wrap the literal: `t('Some message')` (for interpolations use ICU syntax: `t('Hello {name}', { name })`).
-2. Add the English source string as a key to the **same domain file** in **all four** locale
-   directories (`messages/en-US/<domain>.json`, `messages/de-DE/<domain>.json`,
-   `messages/pl-PL/<domain>.json`, `messages/fr-FR/<domain>.json`). The value in
-   `en-US/<domain>.json` is the source string itself.
+2. Add the English source string as a key to the **same domain file** in **every** locale
+   directory (`messages/en-US/<domain>.json`, `messages/en-GB/<domain>.json`,
+   `messages/de-DE/<domain>.json`, `messages/pl-PL/<domain>.json`,
+   `messages/fr-FR/<domain>.json`). The value in
+   `en-US/<domain>.json` is the source string itself. For `en-GB`, re-run
+   `node dev/i18n/deriveCatalog.js en-US en-GB` instead of hand-editing.
 
 ### Which domain file?
 

@@ -34,6 +34,24 @@ import en_pipelines_rules from './en-US/pipelines-rules.json';
 import en_content_packs from './en-US/content-packs.json';
 import en_sidecars from './en-US/sidecars.json';
 import en_preflight from './en-US/preflight.json';
+import enGB_common from './en-GB/common.json';
+import enGB_server from './en-GB/server.json';
+import enGB_search from './en-GB/search.json';
+import enGB_indices from './en-GB/indices.json';
+import enGB_events from './en-GB/events.json';
+import enGB_datanode from './en-GB/datanode.json';
+import enGB_collectors from './en-GB/collectors.json';
+import enGB_integrations from './en-GB/integrations.json';
+import enGB_pages from './en-GB/pages.json';
+import enGB_lookup_tables from './en-GB/lookup-tables.json';
+import enGB_inputs_outputs from './en-GB/inputs-outputs.json';
+import enGB_users_auth from './en-GB/users-auth.json';
+import enGB_system_config from './en-GB/system-config.json';
+import enGB_streams from './en-GB/streams.json';
+import enGB_pipelines_rules from './en-GB/pipelines-rules.json';
+import enGB_content_packs from './en-GB/content-packs.json';
+import enGB_sidecars from './en-GB/sidecars.json';
+import enGB_preflight from './en-GB/preflight.json';
 import de_common from './de-DE/common.json';
 import de_server from './de-DE/server.json';
 import de_search from './de-DE/search.json';
@@ -147,6 +165,26 @@ const messagesByLocale: Record<SupportedLocale, Messages> = {
     'content-packs': en_content_packs,
     sidecars: en_sidecars,
     preflight: en_preflight,
+  }),
+  'en-GB': mergeDomains({
+    common: enGB_common,
+    server: enGB_server,
+    search: enGB_search,
+    indices: enGB_indices,
+    events: enGB_events,
+    datanode: enGB_datanode,
+    collectors: enGB_collectors,
+    integrations: enGB_integrations,
+    pages: enGB_pages,
+    'lookup-tables': enGB_lookup_tables,
+    'inputs-outputs': enGB_inputs_outputs,
+    'users-auth': enGB_users_auth,
+    'system-config': enGB_system_config,
+    streams: enGB_streams,
+    'pipelines-rules': enGB_pipelines_rules,
+    'content-packs': enGB_content_packs,
+    sidecars: enGB_sidecars,
+    preflight: enGB_preflight,
   }),
   'de-DE': mergeDomains({
     common: de_common,

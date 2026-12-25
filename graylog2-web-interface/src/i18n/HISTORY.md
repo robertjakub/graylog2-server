@@ -165,6 +165,57 @@ test query `/Toggle validation/` is a prefix regex and survives any suffix.
 Likely lighter values then: de *Validierungsfehler umschalten*, pl *Przełącz
 błąd walidacji*, fr *Basculer l’erreur de validation* — clearing two ⚠ flags.
 
+## 2026-12-25 — SharedEntitiesOverview i18n batch (manual sweep) + GRNType sync
+
+The permissions "Shared entities" table (User details → Shared entities) leaked
+English in five shapes that are **invisible to the static detectors** — found by
+manual sweep while proposing the parked items:
+
+1. **Entity Type column** rendered the raw backend string (`sigma_rule`, …).
+2. **Capability column** and **filter dropdown labels** rendered `mocked.ts`'s
+   English values ('Owner', 'Saved Search', 'Viewer', …).
+3. **`TABLE_HEADERS`** was a module-level raw English array (R1 scans JSX text,
+   R2 scans display props — a plain array is neither).
+4. **`Found {total} entities … shared with the {entityType}.`** interpolated the
+   raw type key into a translated frame — a Batch-B-class half-translation
+   *inside* `t()` (German rendered "…die mit user geteilt werden").
+5. The filter option lists were built at **module level** — translating them
+   there would freeze the locale at import time.
+
+**Fix** (decision-2 pattern): a shared `SHARED_ENTITY_LABELS` (10 backend
+types) + `CAPABILITY_LABELS` (own/view/manage) map in
+`components/permissions/sharedEntityLabels.ts`, read as indexed `translate()`
+call sites so the **variableIds gate validates every value against the
+catalog**; unknown backend types fall back to the raw string (same graceful
+degradation as `VIEWABLE_ENTITY_KEYS`). Options moved inside the component;
+option *values* stay raw (they are backend query params). `mocked.ts` is
+untouched — the feature is half-stubbed, so the UI layer owns display labels.
+
+9 new keys × 5 locales (`users-auth.json`; 5,289 → 5,298, en-GB re-derived,
+still 24 diffs). Entity nouns reuse the ratified GLOSSARY §2 / decision-2 terms
+(de *Gespeicherte Suche*, pl *Zapisane wyszukiwanie*, fr *Recherche
+enregistrée*, de *Sigma-Regel* ✅ …). New term **Viewer**: de/pl loanword,
+fr *Lecteur* (Google-Docs read-only precedent) — ⚠ provisional. The
+Found-sentence interpolation is grammatically imperfect (pl instrumental case,
+fr/de articles) and en-US now reads "the User" (capitalized label) — all
+queued for native review (`STATUS.md`).
+
+**GRNType sync** (minimal option): added `event_procedure`, `report`,
+`sigma_rule` — the union was missing exactly the backend's three newest
+shareable types; kept `team`/`global` (GRN scope types, not entities) and a
+comment documents the manual-sync source of truth. Type-only change: the
+union's single use is an unchecked cast in `GRN.ts`.
+
+**Detector lesson (variableIds):** its call-site regex scans comments too
+(a documented limit) — an explanatory `translate(MAP[key])` example in the new
+module's header comment created a phantom unresolved constant "MAP" and failed
+the gate on the first run. Reworded the comment; the module now carries a NOTE
+warning about the shape. (The rawStrings gate was unaffected.)
+
+Gates: tsc clean, eslint clean, i18n 6 suites / 42 tests, detector 7/7
+adjudicated (`--strict` exit 0), full jest 946 suites / 5,388 passed / 2
+skipped.
+
 ## 2026-12-25 — rawStrings detector promoted to a CI gate
 
 The raw-string detector is no longer report-only. With the backlog adjudicated and

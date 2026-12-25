@@ -6,7 +6,7 @@ Last updated 2026-12-25. Docs restructured: resolved work and journals live in `
 
 |                                         |                                                           |
 | --------------------------------------- | --------------------------------------------------------- |
-| Catalog                                 | **5,289 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 24 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
+| Catalog                                 | **5,298 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 24 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
 | Full Jest suite                         | 946 suites, 5,388 passed, 2 skipped (measured 2026-12-25 after the raw-string gate; the 945/5,386 figure recorded earlier the same day predates it) |
 | Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `HISTORY.md`); `--strict` CI promotion **done** (gate: `src/i18n/rawStrings.test.ts`, allowlist in the detector) |
@@ -154,6 +154,10 @@ classes are checked deliberately next time.
   **CI-enforced** via `src/i18n/rawStrings.test.ts`; `--strict` exits 1 on
   unadjudicated findings or stale allowlist entries. Constant→prop flows via
   variables remain the variable-id gate's job (`src/i18n/variableIds.test.ts`).
+  Manual sweeps remain the safety net for two shapes no static detector sees:
+  **data-driven labels** (backend enum values rendered in cells) and **values
+  interpolated into translated frames** — both were the SharedEntitiesOverview
+  leaks (2026-12-25, see `HISTORY.md`).
 - **Nothing validates that a translation is _true_.** Every check confirms a
   string exists and formats; none can tell whether the claim it makes holds.
 - **A code change to `translate(someVariable)` is invisible to every gate.**
@@ -220,6 +224,15 @@ Each earned the hard way:
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the
        ratified Von/Bis + Od/Do terms; fr *début*/*fin* ⚠)
      - Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional)
+   - **Permissions UI strings** (SharedEntitiesOverview, 2026-12-25 manual sweep —
+     five leak shapes invisible to the detectors, see `HISTORY.md`):
+     - Entity type + capability labels (9 new keys; entity nouns reuse the
+       ratified GLOSSARY §2 terms, sigma rule ✅) — **Viewer** (de/pl loanword,
+       fr *Lecteur*) ⚠ provisional terminology
+     - "Found {total} entities … shared with the {entityType}." now interpolates
+       the translated label — grammar needs native review: pl instrumental
+       (*z użytkownikiem*), fr article (*avec l'utilisateur*), de article
+       (*mit dem Benutzer*); en-US side effect: capitalized "the User" ⚠
 2. **Natty language support** (backend queue) — natural-language date ranges stay
    English-only behind a translated caveat; see `IDEAs.md`.
 

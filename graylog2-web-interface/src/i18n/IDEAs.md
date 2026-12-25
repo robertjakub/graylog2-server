@@ -49,8 +49,20 @@ text only needs catalog keys for the locales we ship, not code changes.
 token delete, template delete and index-set deletion (2026-12-25, see
 `HISTORY.md`); the writes immediately paid for themselves with three
 prop-level leaks. Stream-rule delete followed the same day (a fourth leak,
-`FilterDeleteButton`); the remaining "extractor/template import" candidates
-turned out to have no confirmation dialogs at all — nothing to test there.
+`FilterDeleteButton`); the "extractor/template import" candidates turned out
+to be one target — extractor delete, which used a raw `window.confirm` (see
+the section below).
+
+### Native `window.confirm` dialogs — recorded follow-up (2026-12-25)
+
+`ExtractorsListItem`'s raw `window.confirm` was converted to `ConfirmDialog`
+(see `HISTORY.md`). **9 call sites remain** — IndexDetails, ClosedIndexDetails,
+ProfileActions, AllIndicesMaintenanceDropdown, StreamRule, StatusCell,
+StreamActions, BulkActions, GrokPatterns. They pass *translated* text (not
+leaks), but native dialogs render their OK/Cancel in the **browser's** language,
+not the app locale, and can't be styled. Converting them is a UX change
+(per-component state, some are bulk/destructive flows) — do it deliberately,
+not in an i18n sweep.
 
 ### translate(variable) ids are gated (2026-12-25)
 

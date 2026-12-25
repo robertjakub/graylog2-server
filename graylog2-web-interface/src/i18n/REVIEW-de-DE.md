@@ -12,7 +12,7 @@ class no gate can catch. The fill-in worksheet is `REVIEW-{loc}-worksheet.md`.
 
 ## 1. Gate results (mechanical, all green)
 
-- Catalog: 5062 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
+- Catalog: 5065 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
   not review-bound — de-DE, pl-PL, fr-FR), 18 domain files.
 - Catalog gates: 39/39 jest tests (key order, placeholder parity, script purity,
   ICU validity, render-through-react-intl, variable-id gate).

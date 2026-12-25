@@ -144,6 +144,40 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — extractor delete: a `window.confirm` leak and the native-dialog follow-up
+
+Re-verifying the "extractor/template import has no confirmation dialog"
+claim (it was right about ConfirmDialog — and wrong about the conclusion):
+`ExtractorsListItem` deleted extractors through a **raw `window.confirm()`
+template literal** — untranslated browser chrome — and its `Details`/`Delete`
+action buttons were raw English. `ImportExtractors` indeed has no dialog
+(paste flow), and the "template import" candidate was a lazy `import()` in
+routing, not a UI feature.
+
+**Fixed:** `window.confirm` → `ConfirmDialog` (the codebase's established
+pattern for destructive confirms), new keys `Delete Extractor` and
+`Really remove extractor "{title}"?` (common, 4 locales + en-GB; pl follows
+the "Czy na pewno usunąć …" short form of the "Really delete index" sibling,
+fr `l’extracteur « … »`, de keeps the invariant *Extractor*). Raw
+`Details`/`Delete` → `translate(…)`. Dialog-render test, 4 locales — which
+also caught that `EntityListItem` renders its actions **twice** (desktop +
+mobile layout, CSS-hidden), so the test must pick among duplicates.
+
+**Also fixed:** `GrokPatterns.tsx` had the same shape — a raw template literal
+inside `window.confirm` (multi-line delete warning). Wrapped in `translate()`
+with a new key (4 locales + en-GB; terminology per catalog: *Grok-Muster* /
+*wzorzec Grok* / *motif Grok*). No test: the component is a paginated class
+component and the fix is mechanical; the render check validates the key.
+
+**Recorded, not done:** the remaining `window.confirm` call sites (9: IndexDetails,
+ClosedIndexDetails, ProfileActions, AllIndicesMaintenanceDropdown, StreamRule,
+StatusCell, StreamActions, BulkActions, GrokPatterns) pass *translated* text,
+so they are not English leaks — but native dialogs render their OK/Cancel in
+the **browser's** language, not the app locale. Converting them to
+`ConfirmDialog` is a UX change, tracked in `IDEAs.md`.
+
+Catalog: 5,062 → **5,065 keys × 5 locales**.
+
 ## 2026-12-25 — stream-rule delete leak (and the re-derivation rule proving itself)
 
 The next dialog-render candidates from `IDEAs.md` turned out to be one target,

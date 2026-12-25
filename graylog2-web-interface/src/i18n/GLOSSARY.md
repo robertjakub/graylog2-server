@@ -77,59 +77,28 @@ All decisions in §6 are resolved.
 
 ## 2. Terminology
 
-> **Consolidated source of truth:** every per-locale term now lives in
+> **Consolidated source of truth:** every per-locale term lives in
 > **`GLOSSARY-table.md`** — the authoritative lookup (term, policy T/K/F, status,
-> traditional forms to avoid). The subsections below are kept as the detailed
-> rationale and methodology; where the two disagree, `GLOSSARY-table.md` (with its
-> decision dates) wins.
+> traditional forms to avoid, declensions). The lookup tables are **not duplicated
+> here**; the subsections below keep only the rationale and methodology, each with a
+> pointer to its table. Where the two disagree, `GLOSSARY-table.md` (with its decision
+> dates) wins.
 
-### 2.1 Core entities — consolidated (all four locales)
+### 2.1 Core entities
 
-One row per concept; **T** translate, **K** keep English, **F** fixed name. Decision
-references point at §6. Counts were dropped from rows: the 2026-12-23 scan figures
-are in `HISTORY.md` and predate later migrations.
-
-| EN | de-DE | pl-PL | fr-FR | Policy & decisions |
-|---|---|---|---|---|
-| Message | Nachricht **T** | wiadomość **T** | message **T** | |
-| Event | Ereignis **T** | zdarzenie **T** | événement **T** | |
-| Notification | Benachrichtigung **T** | powiadomienie **T** | notification **T** | |
-| Stream | Stream **K** | strumień/strumienia **T** | **flux** **T** — invariant: un flux / des flux | DE keeps the loanword; PL never "streamu" |
-| Input | Input **K** | źródło/źródła **T** — ⚠6; collector-ingest `input*` stays EN; adjectival `dane wejściowe` stays | **entrée** **T** — an fr « source » would collide with the Collector-Source field, so fr uses the entrée/sortie pair | ⚠6 overrode the earlier `wejście`; Output pair stays asymmetric |
-| Collector Source | Source **K** | **źródło kolekcji** on bare labels; short *źródło* in fleet/Collectors context — ⚠7; message-field source keeps *Pole źródłowe* / *Źródło wartości* | **source** **K** — fr resolves the Input collision by naming Input *entrée* | |
-| Output | Output **K** ("Ausgabe" once — outlier) | wyjście/wyjścia **T** | **sortie** **T** | |
-| Node (generic) | Knoten **T** — ⚠4; `Node` only inside the fixed name `Data Node`/`Data-Node` | węzeł/węzła/węzłów **T** | **nœud** **T** | |
-| Data Node | Data Node **F** | Data Node **F** | Data Node **F** | fixed; DE compounds hyphenate |
-| Dashboard | Dashboard **K** | panel/panelu/panele/paneli **T** — ⚠1 | **tableau de bord** **T** | |
-| Rule | Regel **T** | reguła/reguł **T** | règle **T** | |
-| Role | Rolle **T** | rola/rolę/ról **T** | rôle **T** | |
-| Report | Bericht **T** | raport **T** | rapport **T** | rare |
-| Widget | Widget **K** | widżet/widżety **T** | widget **K** | per-language asymmetry intentional |
-| Extractor | Extractor **K** — ⚠5 (catalog-dominant 29:18) | ekstraktor/ekstraktory **T** | **extracteur** **T** | DE orthography would prefer `Extraktor`; overruled by the tie-break |
-| Index Set | Index-Set **K** (hyphenated) | zestaw indeksów **T** | **jeu d’index** **T** — ⚠8 | |
-| Event Definition | Ereignisdefinition **T** | definicja zdarzenia **T** | définition d’événement **T** | |
-| Lookup Table | Lookup-Tabelle(n) **K** (hyphenated) | tabela wyszukiwania **T** — ⚠2 | **table de lookup** **T** — ⚠8 | PL distinct from *zapisane wyszukiwania* (saved searches) |
-| Fleet | Flotte **T** | flota/flot **T** | **flotte** **T** | |
-| Collection | Collections (feature) **K** | Collections (feature) **K** / kolekcja (prose) **T** — ⚠3 | Collections (feature) **K** | |
-| Alert | Alarm/Alarme **T**; syslog severities and the `Alerts & Events` page name stay EN | alert **K** | **alerte** **T** | per-language asymmetry intentional |
-| Investigation | Investigation **K** | investigation **K** | Investigation **K** | |
-| Asset | Asset **K** | Asset **K** | Asset **K** | no occurrences yet |
-| Search Cluster | Cluster durchsuchen **T** (label) | Szukaj w klastrze **T** (label) | cluster de recherche **T** | de/pl catalog values are verb-form labels |
-| Throughput | Durchsatz **T** | Przepustowość **T** | débit **T** | |
-| Rule Builder | Regel-Builder **K** | Kreator reguł **T** | éditeur de règles **T** | |
+The consolidated core-entity table — Message, Event, Notification, Stream, Input,
+Collector Source, Output, Node, Data Node, Dashboard, Rule, Role, Report, Widget,
+Extractor, Index Set, Event Definition, Lookup Table, Fleet, Collection, Alert,
+Investigation, Asset, Search Cluster, Throughput, Rule Builder, with EN/de/pl/fr terms,
+**T**/**K**/**F** policy codes and decision refs — is **`GLOSSARY-table.md` §2**. The
+full rationale for each contested term is in §6 below.
 
 ### 2.2 Kept English loanwords (inflection test)
 
-A term belongs here — *kept English but inflected* — if some locale actually
-inflects it; if none does, it is a fixed name in §2.3. The dividing line is
+A term belongs in `GLOSSARY-table.md` §3 — *kept English but inflected* — if some locale
+actually inflects it; if none does, it is a fixed name in §2.3. The dividing line is
 **inflection**, measured across all locales on 2026-12-23 (measurements in
-`HISTORY.md`).
-
-| term | de-DE | pl-PL | fr-FR | notes |
-|---|---|---|---|---|
-| Pipeline | **K** invariant | **K**, vowel-final apostrophe exception (§3.1) | **K** invariant, `-s` plural | generic technical term |
-| Cache | **K** invariant | **K** invariant | **K** invariant | generic technical term, never inflected; kept here despite the test |
-| Extractor | **K**, inflected *Extractoren* | **T** *ekstraktor* | **T** *extracteur* | DE is the only inflecting locale |
+`HISTORY.md`). The table itself (Pipeline, Cache, Extractor) is **`GLOSSARY-table.md` §3**.
 
 **Collector, Sidecar and Forwarder are §2.3 fixed names** (⚠11 / maintainer "C1"),
 not loanwords here: de-DE and fr-FR never decline them and pl-PL was normalized to
@@ -137,12 +106,10 @@ match. `Enterprise`, `Content Pack` and `Security` likewise moved to §2.3 (⚠1
 
 ### 2.3 Fixed names — never translate
 
-Graylog · Enterprise · Data Lake · Data Node · **Default Stream** (yes — even though
-"stream" → strumień in PL, the built-in stream's name stays English) ·
+The fixed-name list — Graylog · Enterprise · Data Lake · Data Node · Default Stream ·
 Input Profile · MITRE ATT&CK · Sigma · Illuminate · Watchlist · Detection Chain ·
-Data Tiering · Content Hub · **Content Pack** · **Security** (scoped — see below) ·
-**Collector** · **Sidecar** · **Forwarder** (⚠11: invariant product names in every
-locale).
+Data Tiering · Content Hub · Content Pack · Security · Collector · Sidecar ·
+Forwarder — is **`GLOSSARY-table.md` §4**. The rationale stays here:
 
 **These are invariant in every locale.** Polish prose reads worse for it —
 *"Wybierz flotę dla tego Collector"* — but that is the cost of matching the brand,
@@ -168,39 +135,26 @@ identifies candidates; the "is it a product name?" question still decides (⚠10
 
 ### 2.4 Never-translate tokens (data, not prose)
 
-Search syntax & query tokens (`status:failing`, `last_seen:<=…`), field names, enum/config
-values (`basic_auth`, `api_secret`, `lookup_table_name`), metric names, the keyword
-`mermaid`, shell commands. These appear unchanged inside pl/de/fr values — that is
-correct, not a leak.
+Search syntax & query tokens (`status:failing`, `last_seen:<=…`), field names,
+enum/config values (`basic_auth`, `api_secret`, `lookup_table_name`), metric names,
+the keyword `mermaid`, shell commands — the full list is **`GLOSSARY-table.md` §5**.
+These appear unchanged inside pl/de/fr values; that is correct, not a leak.
 
 ### 2.5 allowlist / blocklist — per-locale terms (decided 2026-12-25, maintainer)
 
-> **Authoritative lookup table:** `GLOSSARY-table.md` §1 — the allowlist/blocklist
-> family, the traditional forms to avoid, declensions, and the open de asymmetry.
-> This section keeps the rationale; the table is the at-a-glance source of truth.
+The full family — the lookup table, the traditional forms to avoid, declensions, the
+resolved de term (**Blockliste**, table §1.4) and the DNSBL/RBL technical note — is
+**`GLOSSARY-table.md` §1**. The rationale stays here:
 
-The en-US source uses `allowlist` (inclusive-language successor of *whitelist*). Decided
-terms — all native, consistent with the project's translate-when-established principle
-(cf. Input → *źródło*/*entrée*):
-
-| locale | term | forms & notes |
-| --- | --- | --- |
-| de-DE | **Positivliste** | `URL-Positivliste`, `Positivlisten-URLs`, `Konfiguration der Positivliste`; the old `Whitelist` forms are gone with this change. Chosen over the `Allowlist` loanword: native, colour-neutral, established `Positivliste`/`Negativliste` pair. |
-| pl-PL | **lista dozwolonych** | declines: `listy dozwolonych` (gen.), `listę dozwolonych` (acc.), `liście dozwolonych` (loc.); adjective form `dozwolone`/`dozwolonych` for "allowed X" (`Dozwolone adresy URL`); the `allowlista` loanword is gone with this change. |
-| fr-FR | **liste d’autorisation** | plural `listes d’autorisation`; typographic apostrophe (U+2019); adjective form `autorisé`/`autorisées` (`URLs autorisées`); was already the established fr catalog term. |
-
-**blocklist** — the antonym of allowlist, decided the same day from the maintainer's
-terminology table (traditional *blacklist* → modern *blocklist/denylist*):
-
-| locale | term | forms & notes |
-| --- | --- | --- |
-| de-DE | **Blocklist** | loanword kept — the first modern option in the maintainer's table and already the established de term (inflects *Blocklisten-Typ*, *Blockliste*). *Negativliste* would be the symmetric native pair to *Positivliste*; raised as an option, not adopted. |
-| pl-PL | **lista blokowanych** | native, symmetric with *lista dozwolonych*; declines `listy`/`listę blokowanych`. Migrated 2026-12-25 from the *blocklista* loanword and the mixed *blokada*/*blokowana* forms. |
-| fr-FR | **liste de blocage** | native; already the established fr term in every key — no change needed. |
-
-Technical-context note: proper names of DNSBL/RBL-style services keep their traditional
-naming (e.g. *czarna lista IP* on an RBL); the Graylog UI references the abuse.ch feed as
-"blocklist", so the modern term applies throughout.
+The en-US source uses `allowlist` and `blocklist` (the inclusive-language successors
+of *whitelist* and *blacklist*; `denylist` is a synonym of *blocklist*). The decided
+terms follow the project's translate-when-established principle (cf. Input →
+*źródło*/*entrée*): native for pl (*lista dozwolonych* / *lista blokowanych*) and fr
+(*liste d’autorisation* / *liste de blocage*), and for de the native *Positivliste*
+paired with the German compound *Blockliste* (Block + Liste), parallel to
+*Positivliste*/*Negativliste*/*Sperrliste*. The node-status enum values inside the
+aria-label wrappers stay identity (ALIVE/DEAD/THROTTLED, ENABLED/DISABLED) — see
+`GLOSSARY-table.md` §6.
 
 ## 3. Morphology & inflection
 

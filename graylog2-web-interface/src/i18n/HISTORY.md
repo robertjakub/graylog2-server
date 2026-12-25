@@ -144,6 +144,31 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — Batch B decision 2 = 2B + generic fallback: RestrictedAccessTooltip; variableIds detector apostrophe fix
+
+The last permissions Batch B site is implemented as **2B** (per-type keys) + a generic
+fallback, keeping the `capabilityName` prop (maintainer: "maybe there will be others").
+
+- **RestrictedAccessTooltip** — the raw `You don't have permissions to ${capabilityName}
+  this ${entityName}.` becomes a `VIEWABLE_ENTITY_KEYS` map (entity type → en-US sentence
+  key) for the 10 known shareable-entity types × `view` (the only capability wired up),
+  plus a generic `{capability}`/`{entity}` fallback for unknown capabilities/backend types.
+  The prop stays; unknown values degrade to the template (today's behavior). 11 new keys ×
+  5 locales (users-auth.json), en-GB re-derived. The **sigma rule** term (de *Sigma-Regel* /
+  pl *reguła Sigma* / fr *règle Sigma*) is new — provisional, flagged for native review.
+- **variableIds.js bug fix** — reading the map as `translate(VIEWABLE_ENTITY_KEYS[entityName])`
+  made the gate validate the map, which exposed a real bug in `extractStringLiterals`: the
+  three independent per-quote regexes matched the apostrophe inside a double-quoted
+  `"…don't…"` as a single-quote delimiter, pairing it with the next entry's apostrophe and
+  reporting the garbage as a missing id (CI failure). Replaced with a quote-aware single-pass
+  tokenizer — the member set for correctly-quoted code is unchanged (source order only), and
+  templates containing `${}` are still skipped. English ids are full of apostrophes, so this
+  would have kept recurring.
+
+Detector **13 → 12** (R2 6 → 5; the remaining 5 are AbsoluteTimeInput, parked on decisions
+3/4). Gates: tsc clean, eslint clean, variableIds 3/3, 40/40 i18n, full jest 945/5386/2.
+Tracked in `REVIEW-batchB-worksheet.md`.
+
 ## 2026-12-25 — Batch B decision 1 = Option B: ViewHeader + QueryValidationDisplay per-type keys
 
 The next two Batch B runtime-interpolation sites (after RelativeRangeValueInput) are

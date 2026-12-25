@@ -8,9 +8,9 @@ Translations marked **⚠ provisional** need a native speaker's sign-off: tick t
 review queue at the bottom when done, or edit the catalogs directly. The catalog
 gates verify whatever you change.
 
-Batch B was 11 findings; **5 done** (RelativeRangeValueInput, ViewHeader ×3,
-QueryValidationDisplay), **6 pending** structural decisions (AbsoluteTimeInput ×5,
-RestrictedAccessTooltip ×1). Detector total is now **13** (7 non-prose R1 + these 6).
+Batch B was 11 findings; **6 done** (RelativeRangeValueInput, ViewHeader ×3,
+QueryValidationDisplay, RestrictedAccessTooltip), **5 pending** structural decisions
+(AbsoluteTimeInput ×5). Detector total is now **12** (7 non-prose R1 + these 5).
 
 ## Status legend
 
@@ -78,6 +78,44 @@ translated per-state string; the `Toggle validation ${…}` wrapper is gone.
 *informację walidacji* is likewise a little literal. Note: "error explanation" is a
 noun phrase among two state words (Decision 3 flags this; deferred — source kept).
 
+### RestrictedAccessTooltip.tsx:34 — `capabilityName` / `entityName` ✅ (11 keys live: 10 per-type + 1 fallback)
+
+**Decision 2 = 2B (per-type keys) + generic fallback**; `capabilityName` kept (maintainer:
+"maybe there will be others"). The raw template
+`You don't have permissions to ${capabilityName} this ${entityName}.` becomes a
+`VIEWABLE_ENTITY_KEYS` map (entity type → en-US sentence key) for the only capability
+wired up today (`view`) × the 10 known shareable-entity types, plus a generic
+`{capability}`/`{entity}` fallback for unknown capabilities or backend types. The
+`capabilityName` prop stays; unknown verbs/entities degrade to the generic template
+(today's behavior).
+
+The map is read as `translate(VIEWABLE_ENTITY_KEYS[entityName])`, so the **variable-id
+gate validates every value against the catalog** — which surfaced and fixed a detector
+bug: `extractStringLiterals` matched the apostrophe inside a double-quoted `"…don't…"`
+as a single-quote delimiter, pairing it with the next entry's apostrophe and reporting
+garbage as a missing id. It is now quote-aware (single pass). See HISTORY.
+
+| en-US | pl-PL | de-DE | fr-FR | |
+|---|---|---|---|---|
+| You don't have permissions to view this stream. | Nie masz uprawnień, aby wyświetlić ten strumień. | Sie haben keine Berechtigungen, um diesen Stream anzuzeigen. | Vous n’avez pas les permissions pour afficher ce flux. | |
+| You don't have permissions to view this dashboard. | Nie masz uprawnień, aby wyświetlić ten panel. | Sie haben keine Berechtigungen, um dieses Dashboard anzuzeigen. | Vous n’avez pas les permissions pour afficher ce tableau de bord. | |
+| You don't have permissions to view this saved search. | Nie masz uprawnień, aby wyświetlić to zapisane wyszukiwanie. | Sie haben keine Berechtigungen, um diese gespeicherte Suche anzuzeigen. | Vous n’avez pas les permissions pour afficher cette recherche enregistrée. | |
+| You don't have permissions to view this search filter. | Nie masz uprawnień, aby wyświetlić ten filtr wyszukiwania. | Sie haben keine Berechtigungen, um diesen Suchfilter anzuzeigen. | Vous n’avez pas les permissions pour afficher ce filtre de recherche. | |
+| You don't have permissions to view this event definition. | Nie masz uprawnień, aby wyświetlić tę definicję zdarzenia. | Sie haben keine Berechtigungen, um diese Ereignisdefinition anzuzeigen. | Vous n’avez pas les permissions pour afficher cette définition d’événement. | |
+| You don't have permissions to view this event procedure. | Nie masz uprawnień, aby wyświetlić tę procedurę zdarzenia. | Sie haben keine Berechtigungen, um diese Ereignis-Prozedur anzuzeigen. | Vous n’avez pas les permissions pour afficher cette procédure d’événement. | |
+| You don't have permissions to view this notification. | Nie masz uprawnień, aby wyświetlić to powiadomienie. | Sie haben keine Berechtigungen, um diese Benachrichtigung anzuzeigen. | Vous n’avez pas les permissions pour afficher cette notification. | |
+| You don't have permissions to view this report. | Nie masz uprawnień, aby wyświetlić ten raport. | Sie haben keine Berechtigungen, um diesen Bericht anzuzeigen. | Vous n’avez pas les permissions pour afficher ce rapport. | |
+| You don't have permissions to view this sigma rule. | Nie masz uprawnień, aby wyświetlić tę regułę Sigma. | Sie haben keine Berechtigungen, um diese Sigma-Regel anzuzeigen. | Vous n’avez pas les permissions pour afficher cette règle Sigma. | ⚠ new term |
+| You don't have permissions to view this user. | Nie masz uprawnień, aby wyświetlić ten użytkownik. | Sie haben keine Berechtigungen, um diesen Benutzer anzuzeigen. | Vous n’avez pas les permissions pour afficher cet utilisateur. | |
+| You don't have permissions to {capability} this {entity}. | Nie masz uprawnień do {capability} dla {entity}. | Sie haben keine Berechtigungen für {capability} auf {entity}. | Vous n’avez pas les permissions pour {capability} {entity}. | ⚠ fallback |
+
+⚠ **sigma rule** (de *Sigma-Regel*, pl *reguła Sigma*, fr *règle Sigma*) is a new term —
+no prior catalog entry — and the whole batch is provisional: **native review requested**.
+The frames follow the house precedents (pages.json): de *… Berechtigungen, um diese X
+anzuzeigen*, pl *Nie masz uprawnień, aby wyświetlić ten X*, fr *Vous n'avez pas les
+permissions pour afficher ce X*. The generic fallback is deliberately verb-agnostic (it
+holds raw English injections for unknown values). Candidate for GLOSSARY §2 once settled.
+
 ## Pending — blocked on structural decisions
 
 ### AbsoluteTimeInput.tsx:252 / :255 / :258 / :283 / :293 — `range` ∈ {from, to} ⏳
@@ -89,14 +127,6 @@ Blocked on **Decision 3** (source cleanup: the literal `label` suffix — "from 
 **label**" — looks like leftover dev text) + **Decision 1** (from/to mapping). Terms:
 from/to → pl *od* / *do*, de *von* / *bis*, fr *de* / *à* (time-range sense). If
 Decision 1's Option B precedent extends here, this becomes per-from/to keys.
-
-### RestrictedAccessTooltip.tsx:34 — `capabilityName` = "view", `entityName` = noun ⏳
-
-`You don't have permissions to ${capabilityName} this ${entityName}.`
-
-Blocked on **Decision 2** (restructure): the verb **form** and the demonstrative
-**gender** must agree with the entity — de *dieses/diesen/diese … anzuzeigen*,
-pl *tego/tej/to …*, fr *ce/cet/cette …*. No injection can produce these.
 
 ## Decisions log
 
@@ -112,10 +142,14 @@ pl *tego/tej/to …*, fr *ce/cet/cette …*. No injection can produce these.
   (Option A's only casualty), at ~2× the keys. Implemented; the catalog's pre-existing
   `Save search` / `Save dashboard` / `Editing saved search` keys confirm B was the
   intended design. Detector 17 → 13.
-- **Pending — the remaining structural calls:** (2) RestrictedAccessTooltip restructure;
-  (3) en-US source cleanup (`label` suffix, `error explanation`); (4) whether to fold in
-  AbsoluteTimeInput:274's `${range} hour` and extend the Option B precedent to
-  AbsoluteTimeInput's from/to.
+- **2026-12-25 — Decision 2 = 2B (per-type keys) + generic fallback.** RestrictedAccessTooltip
+  keeps its `capabilityName` prop (future capabilities); the 10 known shareable-entity types ×
+  the `view` capability get per-type sentence keys, unknown capabilities/backend types fall
+  through to a generic `{capability}`/`{entity}` template. Implemented; detector 13 → 12. Also
+  fixed the `variableIds.js` `extractStringLiterals` apostrophe bug this exposed.
+- **Pending — the remaining structural calls:** (3) en-US source cleanup (`label` suffix,
+  `error explanation`); (4) whether to fold in AbsoluteTimeInput:274's `${range} hour` and
+  extend the Option B precedent to AbsoluteTimeInput's from/to.
 
 ## Native review queue
 
@@ -124,6 +158,8 @@ pl *tego/tej/to …*, fr *ce/cet/cette …*. No injection can produce these.
       en-US word order; low-risk — reuses GLOSSARY §2 terms).
 - [ ] QueryValidationDisplay — "Toggle validation warning/information/error explanation"
       (de compounds ⚠, pl *informację walidacji* ⚠).
+- [ ] RestrictedAccessTooltip — the 10 "view this …" sentences + the generic fallback;
+      **sigma rule** (de *Sigma-Regel* / pl *reguła Sigma* / fr *règle Sigma*) is a new term ⚠.
 - [ ] *(the pending Batch B strings, once implemented and translated)*
 
 > Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional) is a separate

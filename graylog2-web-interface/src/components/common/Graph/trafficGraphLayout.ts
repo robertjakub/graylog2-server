@@ -162,10 +162,13 @@ const getSubDayXTicks = (from: string, to: string, language: string): XTicksLayo
     tickvals,
     // Mirror Plotly's default two-line tick (time over date), but with the date
     // line computed by moment, so "23 gru 2026" replaces "Dec 23, 2026".
+    // The separator must be `<br>`: Plotly's buildSVGText replaces `\n` with a
+    // plain space (svg_text_utils.js) and only `<br>` becomes a tspan line
+    // break — the same token Plotly's own two-line date ticks inject.
     ticktext: tickvals.map((value) => {
       const tick = moment.utc(value).locale(language);
 
-      return `${tick.format('LTS')}\n${tick.format('ll')}`;
+      return `${tick.format('LTS')}<br>${tick.format('ll')}`;
     }),
   };
 };

@@ -121,7 +121,8 @@ describe('getXTicks', () => {
       expect(tickvals.length).toBeGreaterThanOrEqual(4);
       // Two-line labels like Plotly's default (time over date), with the time in
       // whatever LTS the locale defines (en: "8:23:00 PM", pl: "20:23:00").
-      expect(ticktext.every((text) => /^\d{1,2}:\d{2}:\d{2}( [AP]M)?\n.+/.test(text))).toBe(true);
+      // The separator is `<br>` — Plotly collapses `\n` ticktext into a space.
+      expect(ticktext.every((text) => /^\d{1,2}:\d{2}:\d{2}( [AP]M)?<br>.+/.test(text))).toBe(true);
       expect(tickvals[0]).toBe('2026-12-23T20:23:00.000Z');
     });
 
@@ -136,7 +137,7 @@ describe('getXTicks', () => {
       );
 
       // The point of the whole exercise: "23 gru 2026", never "Dec 23, 2026".
-      expect(ticktext.every((text) => text.includes('\n23 gru 2026'))).toBe(true);
+      expect(ticktext.every((text) => text.includes('<br>23 gru 2026'))).toBe(true);
       expect(ticktext.every((text) => !text.includes('Dec'))).toBe(true);
     });
 
@@ -150,8 +151,8 @@ describe('getXTicks', () => {
         'pl-PL',
       );
 
-      expect(ticktext.some((text) => text.includes('\n23 gru 2026'))).toBe(true);
-      expect(ticktext.some((text) => text.includes('\n24 gru 2026'))).toBe(true);
+      expect(ticktext.some((text) => text.includes('<br>23 gru 2026'))).toBe(true);
+      expect(ticktext.some((text) => text.includes('<br>24 gru 2026'))).toBe(true);
     });
 
     it('parses epoch-millisecond keys, which moment cannot read as strings', () => {

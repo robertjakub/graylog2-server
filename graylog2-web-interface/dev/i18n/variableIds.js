@@ -110,13 +110,43 @@ function unescape(s) {
 }
 
 function extractStringLiterals(text) {
+  // Quote-aware single pass. The old per-quote regexes ran independently, so an
+  // apostrophe inside a double-quoted string (e.g. "You don't …") was read as a
+  // single-quote delimiter and paired with the next entry's apostrophe, reporting
+  // garbage as a missing id. English message ids are full of such apostrophes, so
+  // this must not mis-delimit. Template literals are still skipped when they
+  // contain `$` (i.e. `${…}` interpolation), matching the documented limit; the
+  // member set for correctly-quoted code is unchanged, only the order (source
+  // order now) — gaps are checked against a Set, so order is irrelevant.
   const members = [];
-  const single = /'((?:[^'\\]|\\.)*)'/g;
-  const double = /"((?:[^"\\]|\\.)*)"/g;
-  const template = /`([^`$]*)`/g;
-  for (const re of [single, double, template]) {
-    let m;
-    while ((m = re.exec(text))) members.push(unescape(m[1]));
+  let i = 0;
+  let quote = null;
+  let buf = '';
+  while (i < text.length) {
+    const c = text[i];
+    if (quote) {
+      if (c === '\\') {
+        buf += c + (text[i + 1] ?? '');
+        i += 2;
+        continue;
+      }
+      if (c === quote) {
+        if (quote !== '`' || !buf.includes('$')) members.push(unescape(buf));
+        quote = null;
+        buf = '';
+        i += 1;
+        continue;
+      }
+      buf += c;
+      i += 1;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === '`') {
+      quote = c;
+      i += 1;
+      continue;
+    }
+    i += 1;
   }
   return members;
 }

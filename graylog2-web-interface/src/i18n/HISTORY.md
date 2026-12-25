@@ -144,6 +144,33 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R1 burn-down batch 1: the codemod wrapped 106 labels
+
+`dev/i18n/fixRawLabels.js` — a new AST codemod — wrapped **106 of the 142 R1
+raw JSX labels** across 86 files in `translate('…')`. Design choice that made
+the batch safe: the allowlist is **the catalog itself** — a text node is only
+rewritten when its text is an existing en-US key, so the codemod can never
+invent a key or blindly translate a fragment; everything else is deferred and
+reported (31 unique texts remain, split in `IDEAs.md`: 4 non-prose, ~16
+missing-key, ~11 fragments needing context).
+
+`translate` rather than the `t()` hook everywhere — module-level, no hook scope
+to get wrong (the R3 batch was bitten by exactly that), with `ConfirmDialog`
+precedent. Files missing the import got it added.
+
+Mechanics worth recording: the project's formatter is **oxfmt** (`yarn format`),
+not prettier — `.prettierrc.json` is legacy and `@graylog/prettier-config` is
+not even installed, so `npx prettier` fails on every file; the codemod's raw
+output (double quotes, glued closing tags) was normalized with
+`npx oxfmt <files>` + `eslint --fix`. Post-batch lint leaves exactly the four
+pre-existing findings (KeyValueTable no-alert warning, two jsx-a11y errors on
+untouched radio/textarea controls, QueryTitle setState-in-effect) — verified
+none sit on codemod-touched lines.
+
+Detector after the batch: **R1 142 → 36**, R3 25 → 7 (the R3 batch's fixes
+confirmed), R2 unchanged at 151. No catalog change (5,089 keys) — the batch
+added no keys by design; en-GB untouched.
+
 ## 2026-12-25 — R3 burn-down: the raw-argument native dialogs are translated
 
 Burn-down step 1 of the rawStrings backlog: every `window.confirm`/`confirm`

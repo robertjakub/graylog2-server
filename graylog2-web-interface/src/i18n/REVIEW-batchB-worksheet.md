@@ -8,9 +8,9 @@ Translations marked **⚠ provisional** need a native speaker's sign-off: tick t
 review queue at the bottom when done, or edit the catalogs directly. The catalog
 gates verify whatever you change.
 
-Batch B was 11 findings; **6 done** (RelativeRangeValueInput, ViewHeader ×3,
-QueryValidationDisplay, RestrictedAccessTooltip), **5 pending** structural decisions
-(AbsoluteTimeInput ×5). Detector total is now **12** (7 non-prose R1 + these 5).
+Batch B is **complete**: all 11 findings done (RelativeRangeValueInput, ViewHeader ×3,
+QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 incl. the unflagged
+`:274`). Detector total is now **7** — all R1 non-prose (intentionally left); **R2 is empty**.
 
 ## Status legend
 
@@ -117,17 +117,34 @@ X anzuzeigen*, pl *Nie masz uprawnień, aby wyświetlić ten X*, fr *Vous n'avez
 permissions pour afficher ce X* — and the fallback is deliberately verb-agnostic (it holds
 raw English injections for unknown values). **Native review requested** for the frames.
 
-## Pending — blocked on structural decisions
+### AbsoluteTimeInput.tsx:252 / :255 / :258 / :274 / :283 / :293 — `range` ∈ {from, to} ✅ (6 keys live)
 
-### AbsoluteTimeInput.tsx:252 / :255 / :258 / :283 / :293 — `range` ∈ {from, to} ⏳
+**Decision 3 = drop the `label` suffix** (maintainer: "'label' is strictly some
+leftovers") **+ Decision 4 = fold in `:274` and extend the Option-B precedent** to
+per-side keys. The six raw templates (`${range} hours label` … `${range} seconds`,
+plus the unflagged singular `${range} hour` at `:274`) become a `fieldTitles` map of
+six per-side keys selected by `range === 'to' ? … : …`. Labels and inputs now share
+one key per (unit × side), which also fixes the singular/plural inconsistency
+("hour" vs "minutes"). The `label`-suffixed tooltips described themselves ("from
+hours **label**") — leftover dev text, gone.
 
-`${range} hours label` · `${range} minutes label` · `${range} seconds label` ·
-`${range} minutes` · `${range} seconds` (plus the unflagged `${range} hour` at :274).
+| en-US | pl-PL | de-DE | fr-FR | |
+|---|---|---|---|---|
+| Hours (from) | Godziny (od) | Stunden (von) | Heures (début) | ⚠ |
+| Minutes (from) | Minuty (od) | Minuten (von) | Minutes (début) | ⚠ |
+| Seconds (from) | Sekundy (od) | Sekunden (von) | Secondes (début) | ⚠ |
+| Hours (to) | Godziny (do) | Stunden (bis) | Heures (fin) | ⚠ |
+| Minutes (to) | Minuty (do) | Minuten (bis) | Minutes (fin) | ⚠ |
+| Seconds (to) | Sekundy (do) | Sekunden (bis) | Secondes (fin) | ⚠ |
 
-Blocked on **Decision 3** (source cleanup: the literal `label` suffix — "from hours
-**label**" — looks like leftover dev text) + **Decision 1** (from/to mapping). Terms:
-from/to → pl *od* / *do*, de *von* / *bis*, fr *de* / *à* (time-range sense). If
-Decision 1's Option B precedent extends here, this becomes per-from/to keys.
+Terms follow the established field labels (Od/Do, Von/Bis — GLOSSARY §2 and the
+RelativeRangeValueInput precedent); fr uses *début*/*fin* rather than *de*/*à*
+because "Heures (à)" reads poorly and the sibling *From/To timestamp* keys already
+use *de début*/*de fin*. ⚠ provisional — native review requested (especially fr).
+
+The input `title`s double as accessible names (no `aria-label`), so the test queries
+in `AbsoluteTimeInput.test.tsx` and `AbsoluteCalendar.test.tsx` were updated from
+`/from hour/i` to `/hours \(from\)/i` (and the `to` equivalents) in the same commit.
 
 ## Decisions log
 
@@ -148,9 +165,15 @@ Decision 1's Option B precedent extends here, this becomes per-from/to keys.
   the `view` capability get per-type sentence keys, unknown capabilities/backend types fall
   through to a generic `{capability}`/`{entity}` template. Implemented; detector 13 → 12. Also
   fixed the `variableIds.js` `extractStringLiterals` apostrophe bug this exposed.
-- **Pending — the remaining structural calls:** (3) en-US source cleanup (`label` suffix,
-  `error explanation`); (4) whether to fold in AbsoluteTimeInput:274's `${range} hour` and
-  extend the Option B precedent to AbsoluteTimeInput's from/to.
+- **2026-12-25 — Decision 3 (part) = drop the `label` suffix.** Maintainer: "'label' is
+  strictly some leftovers." The six AbsoluteTimeInput tooltips lose the suffix; en-US keys
+  became `Hours (from)` / `Minutes (from)` / `Seconds (from)` / `Hours (to)` / … The
+  `error explanation` half of Decision 3 (the shipped `Toggle validation error explanation`
+  key) remains deferred — renaming it would churn 5 locales + 1 call site for cosmetics.
+- **2026-12-25 — Decision 4 = fold in `:274`, per-side keys.** The unflagged `${range} hour`
+  at `:274` joined the batch; the Option-B precedent extends to AbsoluteTimeInput (6 keys ×
+  5 locales, `search.json`). Implemented; detector 12 → 7 — **R2 empty**, `--strict` CI
+  promotion unblocked.
 
 ## Native review queue
 
@@ -163,7 +186,8 @@ Decision 1's Option B precedent extends here, this becomes per-from/to keys.
       / pl *reguła Sigma* / fr *règle Sigma*); promoted to GLOSSARY §2.
 - [ ] RestrictedAccessTooltip — the 10 "view this …" sentences + the generic fallback frames
       (provisional; follow the pages.json precedents).
-- [ ] *(the pending Batch B strings, once implemented and translated)*
+- [ ] AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the ratified
+      Von/Bis + Od/Do terms; fr *début*/*fin* ⚠ provisional — native review requested).
 
 > Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional) is a separate
 > backlog fix — also needs native review (tracked in HISTORY).

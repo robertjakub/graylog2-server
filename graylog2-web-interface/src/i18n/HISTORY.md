@@ -144,6 +144,35 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — Batch B closed: AbsoluteTimeInput per-side keys; R2 detector class empty
+
+The last Batch B findings are implemented — **decisions 3 & 4** together. The six raw
+templates in `AbsoluteTimeInput.tsx` (`${range} hours label` … `${range} seconds`, plus
+the unflagged singular `${range} hour` at `:274`) become **six per-side keys** selected by
+`range === 'to' ? … : …` (the Option-B precedent from decision 1, extended): `Hours (from)` /
+`Minutes (from)` / `Seconds (from)` / `Hours (to)` / `Minutes (to)` / `Seconds (to)`, ×5
+locales in `search.json` (5,283 → 5,289 keys; en-GB re-derived, still 24 diffs).
+
+**Decision 3 (part):** the maintainer confirmed the `label` suffix is strictly leftover dev
+text ("'label' is strictly some leftovers") — the tooltips literally said "from hours
+**label**", describing themselves. Gone. The `error explanation` half stays deferred
+(renaming the shipped `Toggle validation error explanation` key would churn 5 locales +
+1 call site for cosmetics).
+
+Translations follow the ratified field-label terms (pl *od*/*do*, de *von*/*bis*);
+fr uses *début*/*fin* ("Heures (à)" reads poorly, and the sibling *From/To timestamp*
+keys already use *de début*/*de fin*). Marked ⚠ provisional — native review requested.
+
+**The a11y coupling worth remembering:** the inputs have no `aria-label`, so their
+`title` *is* the accessible name — and two test files query by it
+(`AbsoluteTimeInput.test.tsx`, `AbsoluteCalendar.test.tsx`: `/from hour/i` →
+`/hours \(from\)/i`). Any future rewording of these titles must update the queries in
+the same commit.
+
+**Detector: 12 → 7. R2 (raw-prop-literal) is empty** — the remaining 7 are all R1
+non-prose (`&nbsp;` spacers, `JSON`/`OS` labels), intentionally left. `--strict` CI
+promotion is unblocked. Batch B worksheet: all 11 findings ✅.
+
 ## 2026-12-25 — sigma rule terminology ratified; promoted to GLOSSARY §2
 
 The maintainer supplied a pl/de/fr terminology table for **sigma rule**: pl *reguła Sigma*

@@ -158,7 +158,17 @@ const AdaptableQueryTabsConfiguration = ({ show, setShow, queriesList, activeQue
         return Promise.resolve();
       }
 
-      if (await ConfirmDeletingDashboardPage(dashboardId, activeQueryId, widgetIds)) {
+      // Page removal is a local draft operation (the configuration is only
+      // saved on submit), so the default confirm proceeds silently; plugin
+      // hooks can still interpose their own confirmation.
+      const confirmed = await ConfirmDeletingDashboardPage(
+        dashboardId,
+        activeQueryId,
+        widgetIds,
+        async () => true,
+      );
+
+      if (confirmed) {
         sendTelemetry(TELEMETRY_EVENT_TYPE.DASHBOARD_ACTION.DASHBOARD_PAGE_CONFIGURATION_PAGE_REMOVED, {
           app_pathname: 'dashboard',
           app_action_value: 'dashboard-page-configuration-remove-page',

@@ -15,9 +15,11 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
-import { useCallback, useContext } from 'react';
+import { useCallback, useContext, useRef, useState } from 'react';
 import type * as Immutable from 'immutable';
 
+import { ConfirmDialog } from 'components/common';
+import useTranslation from 'i18n/useTranslation';
 import DashboardPageContext from 'views/components/contexts/DashboardPageContext';
 import ConfirmDeletingDashboardPage from 'views/logic/views/ConfirmDeletingDashboardPage';
 import useQueryIds from 'views/hooks/useQueryIds';
@@ -38,12 +40,13 @@ const onRemovePage = async (
   queries: Immutable.OrderedSet<string>,
   widgetIds: Immutable.Map<string, Immutable.List<string>>,
   dispatch: ViewsDispatch,
+  defaultConfirm: () => Promise<boolean | null>,
 ) => {
   if (queries.size === 1) {
     return Promise.resolve();
   }
 
-  const result = await ConfirmDeletingDashboardPage(dashboardId, activeQueryId, widgetIds);
+  const result = await ConfirmDeletingDashboardPage(dashboardId, activeQueryId, widgetIds, defaultConfirm);
 
   if (result === true) {
     dispatch(removeQuery(queryId));
@@ -59,6 +62,20 @@ const QueryBar = () => {
   const { setDashboardPage } = useContext(DashboardPageContext);
   const widgetIds = useWidgetIds();
   const dispatch = useViewsDispatch();
+  const { t } = useTranslation();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const deleteResolveRef = useRef<((confirmed: boolean) => void) | undefined>(undefined);
+
+  // The default page-deletion ask lives here as a dialog; the hook chain gets
+  // a promise the dialog settles (confirm deletes, cancel aborts).
+  const _requestDeleteConfirmation = useCallback(
+    () =>
+      new Promise<boolean>((resolve) => {
+        deleteResolveRef.current = resolve;
+        setShowDeleteDialog(true);
+      }),
+    [],
+  );
 
   const onSelectPage = useCallback(
     (pageId: string) => {
@@ -73,8 +90,9 @@ const QueryBar = () => {
   );
 
   const removePage = useCallback(
-    (queryId: string) => onRemovePage(dashboardId, queryId, activeQueryId, queries, widgetIds, dispatch),
-    [dashboardId, activeQueryId, queries, widgetIds, dispatch],
+    (queryId: string) =>
+      onRemovePage(dashboardId, queryId, activeQueryId, queries, widgetIds, dispatch, _requestDeleteConfirmation),
+    [dashboardId, activeQueryId, queries, widgetIds, dispatch, _requestDeleteConfirmation],
   );
 
   const _onTitleChange = useCallback(
@@ -83,14 +101,32 @@ const QueryBar = () => {
   );
 
   return (
-    <QueryTabs
-      queries={queries}
-      titles={queryTitles}
-      dashboardId={dashboardId}
-      onSelect={onSelectPage}
-      onTitleChange={_onTitleChange}
-      onRemove={removePage}
-    />
+    <>
+      <QueryTabs
+        queries={queries}
+        titles={queryTitles}
+        dashboardId={dashboardId}
+        onSelect={onSelectPage}
+        onTitleChange={_onTitleChange}
+        onRemove={removePage}
+      />
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete dashboard page')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={() => {
+            deleteResolveRef.current?.(true);
+            setShowDeleteDialog(false);
+          }}
+          onCancel={() => {
+            deleteResolveRef.current?.(false);
+            setShowDeleteDialog(false);
+          }}>
+          {t('You have unsaved changes in configuration form. This action will rollback them.')}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

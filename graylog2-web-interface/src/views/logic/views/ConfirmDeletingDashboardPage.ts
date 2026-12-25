@@ -19,13 +19,11 @@ import type { List, Map } from 'immutable';
 
 import iterateConfirmationHooks from 'views/hooks/IterateConfirmationHooks';
 
-// eslint-disable-next-line no-alert
-const defaultConfirm = async () => window.confirm('Do you really want to delete this dashboard page?');
-
 const ConfirmDeletingDashboardPage = async (
   dashboardId: string,
   activeQueryId: string,
   widgetIds: Map<string, List<string>>,
+  defaultConfirm: () => Promise<boolean | null>,
 ) => {
   const _widgetIds = widgetIds.map((ids) => ids.toArray()).toObject();
   const deletingDashboardPageHooks = PluginStore.exports('views.hooks.confirmDeletingDashboardPage');

@@ -23,13 +23,20 @@ import type SharedEntity from 'logic/permissions/SharedEntity';
 
 export type GRN = string;
 
+// Known GRN type values. The shareable-entity members mirror the backend's
+// shareable entity types (logic/permissions/mocked.ts `availableEntityTypes`
+// plus 'user'); 'team' and 'global' are GRN scope types, not shareable entities.
+// Kept in sync manually — the variableIds gate does NOT cover this union.
 export type GRNType =
   | 'user'
   | 'team'
   | 'dashboard'
   | 'event_definition'
+  | 'event_procedure'
   | 'notification'
+  | 'report'
   | 'search'
+  | 'sigma_rule'
   | 'stream'
   | 'global'
   | 'search_filter';

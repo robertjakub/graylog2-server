@@ -77,6 +77,12 @@ All decisions in §6 are resolved.
 
 ## 2. Terminology
 
+> **Consolidated source of truth:** every per-locale term now lives in
+> **`GLOSSARY-table.md`** — the authoritative lookup (term, policy T/K/F, status,
+> traditional forms to avoid). The subsections below are kept as the detailed
+> rationale and methodology; where the two disagree, `GLOSSARY-table.md` (with its
+> decision dates) wins.
+
 ### 2.1 Core entities — consolidated (all four locales)
 
 One row per concept; **T** translate, **K** keep English, **F** fixed name. Decision
@@ -439,11 +445,12 @@ untouched.
 
 ## 7. Adding a term
 
-Pick the per-language policy (T/K/F) for **all four locales**, add a row to §2.1 —
-and if some locale would inflect the kept English form, add it to §2.2 or §2.3 per
-the inflection test. If contested, add an entry to §6 rather than deciding silently.
-The future jest linter (IDEAs.md, phase 2) will enforce §2/§3 patterns once this
-table is settled.
+Pick the per-language policy (T/K/F) for **all four locales** and add the row to
+**`GLOSSARY-table.md`** (the consolidated SoT: §2 core entities, §3 loanwords,
+§4 fixed names) — and if some locale would inflect the kept English form, add it to
+§3 per the inflection test. If contested, add an entry to §6 rather than deciding
+silently. The future jest linter (IDEAs.md, phase 2) will enforce these patterns once
+the table is settled.
 
 ## 8. Open questions
 

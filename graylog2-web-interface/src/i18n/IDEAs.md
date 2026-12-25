@@ -104,8 +104,12 @@ gate once findings reach zero or an adjudicated allowlist exists):
    identity) and the **upstream leak** (RightSidebar titles translated at
    render). **R2: 0 findings.** The batch B tracking worksheet was dropped
    after close-out; its native-review queue lives in `STATUS.md` → *Open items*.
-   - Next: adjudicate the non-prose R1 skips (allowlist in `rawStrings.js`,
-     in progress), then promote `rawStrings.js --strict` to a CI gate.
+   - DONE 2026-12-25: the 7 non-prose R1 skips are adjudicated in an
+     `ADJUDICATED` allowlist in `rawStrings.js`, and `--strict` is promoted
+     to a CI gate (`src/i18n/rawStrings.test.ts`). One cosmetic source
+     cleanup remains parked for the native-review pass: the
+     `Toggle validation error explanation` rename (decision C in
+     `HISTORY.md`).
 4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs
    translated; detector sees through ternaries and the `confirmMessage`
    wrapper allowlist). The 46-site `ConfirmDialog` conversion remains the

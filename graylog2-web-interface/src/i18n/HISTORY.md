@@ -144,6 +144,27 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — `Toggle validation error explanation` rename parked for the review pass (decision C)
+
+Investigated the last deferred half of decision 3 (the en-US source cleanup).
+The oddity is real but small: `QueryValidationDisplay`'s error-state tooltip
+key `Toggle validation error explanation` is not parallel with its siblings
+(`… warning`, `… information`), and the distinction it implies does not exist
+— all three states open the same explanations popover, and the popover header
+renders the bare capitalized status ("Error"), so "explanation" is a leftover
+of the pre-migration `Toggle validation ${…}` template. It also makes the
+translations heavy (de *Validierungsfehlererklärung umschalten*, pl
+*Przełącz wyjaśnienie błędu walidacji* — both already ⚠ in the review queue).
+
+**Decision C (maintainer):** don't rename now — bundle it with the native
+review pass, since these three strings are in the review queue anyway. If the
+reviewer signs off on the current wording, nothing changes; if they prefer the
+parallel form, the rename is mechanical: `Toggle validation error` across the
+5 catalogs (in place, key-order gate) + 1 call site + en-GB re-derivation; the
+test query `/Toggle validation/` is a prefix regex and survives any suffix.
+Likely lighter values then: de *Validierungsfehler umschalten*, pl *Przełącz
+błąd walidacji*, fr *Basculer l’erreur de validation* — clearing two ⚠ flags.
+
 ## 2026-12-25 — rawStrings detector promoted to a CI gate
 
 The raw-string detector is no longer report-only. With the backlog adjudicated and

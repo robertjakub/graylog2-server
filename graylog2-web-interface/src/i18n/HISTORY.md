@@ -144,6 +144,54 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R2 batch 4a/4c: the long-forms and the MetricCell vocabulary fix
+
+**Batch 4a — the 9 long-form `help=`/`prefix=` texts** (10 keys; the rotation
+strategy needs two — base and the conditional "max rotation period" variant):
+UrlAllowList, ProcessingConfig (Future Timestamp Normalisation), FieldLimit
+×2, IncreaseFieldLimit, rotation strategy, RawMessageLoader, Throttling,
+ImportExtractors. Terminology taken from catalog precedent: de keeps
+*Allowlist* (per "Disable Allowlist" → "Allowlist deaktivieren") and
+*Grace Period* (identity there), translates Future Timestamp Normalisation
+as *Normalisierung zukünftiger Zeitstempel*; pl uses the loanword
+*allowlista*; fr uses the *allowlist* loanword (flagged for review — no
+fr precedent in the catalog). ImportExtractors' `prefix` carried an embedded
+newline from its multi-line template — normalized to a single space in the
+key (same treatment as the batch-2 double space).
+
+**Batch 4c — the vocabulary checks resolved 1 fix, 4 documented deferrals:**
+
+- **MetricCell: FIXED.** `METRIC_COLUMN_TITLES` ('Indices', 'Documents',
+  'Size on Disk', 'Deflector', 'Fields') were English literals; only 2 of 5
+  were catalog keys, so 3 metric column *headers* were silently falling back
+  to English too (they render through the table chokepoint). Added the 3
+  missing vocabulary keys + the frame key; the retry aria-label now
+  translates the metric via `translate(title)` (dropping the `.toLowerCase()`
+  that would have broken key lookup — 'indices' is not a key, 'Indices' is).
+  The accessible name therefore changes from 'Retry loading indices …' to
+  'Retry loading Indices …' — deliberate: the aria-label should mirror the
+  visible column term; `IndexSetsOverview.test.tsx`'s assertion updated
+  accordingly (the one test the change touched).
+- **LoadBalancerStatusCell: DEFERRED** — interpolates the server-provided
+  enum (`node.lb_status`, e.g. `ALIVE`); a translated frame would only
+  decorate an English data word. Needs the enum-vocabulary decision.
+- **ProcessingStateCell: DEFERRED** — the `ENABLED`/`DISABLED` literals are
+  the *visible badge text*; translating changes the visible case. Design
+  decision, not a mechanical fix.
+- **RightSidebar ×2: DEFERRED — and this check found a new upstream leak:**
+  callers pass **raw English titles** into the sidebar context (e.g.
+  `title: 'Replayed Search'` in `EventReplaySearch.tsx`) — bug class 2
+  (module-level bindings). Keying the `{title} sidebar` frame would mix a
+  translated frame with English data; the proper fix is upstream, at the
+  bindings. Recorded as its own follow-up.
+
+Detector: **R2 25 → 15** (total 22: R1 7 non-prose, R3 0). The 15 remaining
+are exactly the planned deferrals: 11 runtime-English interpolations (batch
+B, awaiting the term-mapping decision) + the 4 above. Catalog: 5,246 →
+**5,260 keys × 5 locales** (14 new, en-GB re-derived). Gates: tsc OK, zero
+lint findings on touched code, full suite 945/5,385 — counts identical
+(ninth en-US transparency hold).
+
 ## 2026-12-25 — R2 batch 3: the feature dirs (52 findings, 62 keys)
 
 Third R2 batch: **52 transformations across 44 files** with **62 new keys ×

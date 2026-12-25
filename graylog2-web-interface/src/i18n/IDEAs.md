@@ -95,28 +95,28 @@ gate once findings reach zero or an adjudicated allowlist exists):
    deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
    The codemod is idempotent and re-runnable; it also catches future R1
    regressions once the allowlist grows.
-3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–3 **DONE**
-   (shared surfaces 28/25 keys; pages+inputs+permissions 46/38 keys;
-   feature dirs 52/62 keys — see `HISTORY.md`). **25 findings remain**, all
-   deferred deliberately:
-   - **Runtime-English interpolation (design decision) — 11:** ViewHeader
-     typeText ×3, AbsoluteTimeInput ×5, RelativeRangeValueInput, QueryValidationDisplay,
-     RestrictedAccessTooltip. Translating the frame around an English
-     interpolation is the half-translated state (bug class 4). Needs a
-     term-mapping decision; first question: the localized term for
-     `view.type` (pl already migrated dashboard → panel).
-   - **Long-form `help=`/`prefix=` texts — 9:** UrlAllowListForm,
-     ProcessingConfigModalForm, FieldLimitSettings ×2, IncreaseFieldLimitDialog,
-     TimeBasedRotationStrategyConfiguration (conditional second sentence),
-     RawMessageLoader, ThrottlingCheckbox, ImportExtractorsPage prefix
-     (normalize its embedded newline). Full strings captured in the batch-3
-     investigation; mechanical once translated.
-   - **Vocabulary check — 5:** LoadBalancerStatusCell + ProcessingStateCell
-     (server/technical enum `ENABLED`/`DISABLED`/`ALIVE` — decide whether the
-     enum gets an identity-key vocabulary), MetricCell (`METRIC_COLUMN_TITLES`
-     constant values), RightSidebar ×2 (upstream `content.title` provenance).
-   - After draining: adjudicate the 4 non-prose R1 skips, then promote
-     `rawStrings.js --strict` to a CI gate.
+3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–3 + 4a/4c
+   **DONE** (shared 28/25k; pages+inputs+permissions 46/38k; feature dirs
+   52/62k; long-forms 9/10k + MetricCell 1/4k — see `HISTORY.md`).
+   **15 findings remain**, all deferred deliberately:
+   - **Runtime-English interpolation (batch B, design decision) — 11:**
+     ViewHeader typeText ×3, AbsoluteTimeInput ×5, RelativeRangeValueInput
+     (`fieldName: 'range'|'from'|'to'`), QueryValidationDisplay (returns the
+     English literals 'warning'/'information'/'error explanation'),
+     RestrictedAccessTooltip (capabilityName verb). Needs the term-mapping
+     decision; first question: the localized term for `view.type` (pl
+     already migrated dashboard → panel).
+   - **Enum vocabulary — 2:** LoadBalancerStatusCell (server enum
+     `node.lb_status`, e.g. ALIVE) and ProcessingStateCell (the
+     `ENABLED`/`DISABLED` literals are visible badge text — translating
+     changes the visible case). Decide the enum vocabulary / badge case.
+   - **Upstream leak (new, found by the RightSidebar check) — 3:**
+     RightSidebar ×2 aria-labels interpolate `content.title`, and callers
+     pass **raw English titles** (`title: 'Replayed Search'` in
+     `EventReplaySearch.tsx` — bug class 2). Fix upstream at the bindings
+     first, then the frames.
+   - After draining: adjudicate the 4 non-prose R1 skips (allowlist in
+     `rawStrings.js`), then promote `rawStrings.js --strict` to a CI gate.
 4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs
    translated; detector sees through ternaries and the `confirmMessage`
    wrapper allowlist). The 46-site `ConfirmDialog` conversion remains the

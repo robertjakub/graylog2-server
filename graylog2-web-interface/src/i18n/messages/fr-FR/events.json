@@ -358,5 +358,7 @@
   "Show full message for: {title}": "Afficher le message complet pour : {title}",
   "Alert/Event Details": "Détails de l’alerte/de l’événement",
   "Definition Details": "Détails de la définition",
-  "Replayed Search": "Recherche rejouée"
+  "Replayed Search": "Recherche rejouée",
+  "Clear queued notifications": "Vider la file de notifications",
+  "Delete event notifications": "Supprimer les notifications d’événements"
 }

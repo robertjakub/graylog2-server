@@ -16,8 +16,9 @@
  */
 
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
+import { ConfirmDialog } from 'components/common';
 import useProductName from 'brand-customization/useProductName';
 import fetch from 'logic/rest/FetchProvider';
 import useDataNodes from 'preflight/hooks/useDataNodes';
@@ -36,39 +37,56 @@ const ResumeStartupButton = ({ setIsWaitingForStartup, children, compact = false
   const productName = useProductName();
   const { t } = useTranslation();
   const { data: dataNodes } = useDataNodes();
+  const [showResumeDialog, setShowResumeDialog] = useState(false);
+
+  const _resumeStartup = useCallback(() => {
+    setShowResumeDialog(false);
+
+    const status = dataNodes?.length ? 'finish' : 'skip';
+
+    fetch('POST', qualifyUrl(`/api/status/${status}-config`), undefined, false)
+      .then(() => {
+        setIsWaitingForStartup(true);
+      })
+      .catch((error) => {
+        setIsWaitingForStartup(false);
+
+        UserNotification.error(
+          t('Resuming startup failed with error: {error}', { error }),
+          t('Could not resume startup'),
+        );
+      });
+  }, [dataNodes?.length, setIsWaitingForStartup, t]);
 
   const onResumeStartup = useCallback(() => {
-    if (
-      dataNodes?.length ||
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        t(
-          'Are you sure you want to resume startup without a running {product} data node? This will cause the configuration to fall back to using an Opensearch instance on localhost:9200.',
-          { product: productName },
-        ),
-      )
-    ) {
-      const status = dataNodes?.length ? 'finish' : 'skip';
+    if (!dataNodes?.length) {
+      setShowResumeDialog(true);
 
-      fetch('POST', qualifyUrl(`/api/status/${status}-config`), undefined, false)
-        .then(() => {
-          setIsWaitingForStartup(true);
-        })
-        .catch((error) => {
-          setIsWaitingForStartup(false);
-
-          UserNotification.error(
-            t('Resuming startup failed with error: {error}', { error }),
-            t('Could not resume startup'),
-          );
-        });
+      return;
     }
-  }, [dataNodes?.length, productName, setIsWaitingForStartup, t]);
+
+    _resumeStartup();
+  }, [dataNodes?.length, _resumeStartup]);
 
   return (
-    <Button bsStyle="info" bsSize={compact ? 'xs' : 'small'} onClick={onResumeStartup}>
-      {children ?? t('Resume startup')}
-    </Button>
+    <>
+      <Button bsStyle="info" bsSize={compact ? 'xs' : 'small'} onClick={onResumeStartup}>
+        {children ?? t('Resume startup')}
+      </Button>
+      {showResumeDialog && (
+        <ConfirmDialog
+          title={t('Resume startup')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_resumeStartup}
+          onCancel={() => setShowResumeDialog(false)}>
+          {t(
+            'Are you sure you want to resume startup without a running {product} data node? This will cause the configuration to fall back to using an Opensearch instance on localhost:9200.',
+            { product: productName },
+          )}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

@@ -147,5 +147,7 @@
   "This rule contains at least one deprecated function:": "Cette règle contient au moins une fonction obsolète :",
   "This pipeline contains at least one deprecated function:": "Ce pipeline contient au moins une fonction obsolète :",
   "Delete condition": "Supprimer la condition",
-  "Delete action": "Supprimer l’action"
+  "Delete action": "Supprimer l’action",
+  "Delete stage": "Supprimer l’étape",
+  "Delete pipeline": "Supprimer le pipeline"
 }

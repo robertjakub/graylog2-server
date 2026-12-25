@@ -16,7 +16,7 @@
  */
 import * as React from 'react';
 import uniq from 'lodash/uniq';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { EventsNotifications } from '@graylog/server-api';
@@ -24,6 +24,7 @@ import { EventsNotifications } from '@graylog/server-api';
 import type FetchError from 'logic/errors/FetchError';
 import UserNotification from 'util/UserNotification';
 import { DeleteMenuItem } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
@@ -39,24 +40,20 @@ const BulkActions = () => {
   const selectedItemsAmount = selectedEntities?.length;
   const { t } = useTranslation();
   const { refetch: refetchEventNotifications } = useTableFetchContext();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const onDelete = useCallback(() => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.NOTIFICATIONS.BULK_ACTION_DELETE_CLICKED, {
       app_action_value: 'bulk-delete-button',
     });
 
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        t(
-          '{count, plural, one{Do you really want to remove # event notification?} other{Do you really want to remove # event notifications?}}',
-          {
-            count: selectedItemsAmount,
-          },
-        ),
-      )
-    ) {
-      const deleteCalls = selectedEntities.map((notificationId) =>
+    setShowDeleteDialog(true);
+  }, [sendTelemetry]);
+
+  const _deleteEventNotifications = useCallback(() => {
+    setShowDeleteDialog(false);
+
+    const deleteCalls = selectedEntities.map((notificationId) =>
         EventsNotifications.remove(notificationId).then(() => notificationId),
       );
 
@@ -113,9 +110,7 @@ const BulkActions = () => {
           t('Success'),
         );
       });
-    }
   }, [
-    sendTelemetry,
     selectedItemsAmount,
     t,
     selectedEntities,
@@ -125,9 +120,27 @@ const BulkActions = () => {
   ]);
 
   return (
-    <BulkActionsDropdown>
-      <DeleteMenuItem onSelect={() => onDelete()} />
-    </BulkActionsDropdown>
+    <>
+      <BulkActionsDropdown>
+        <DeleteMenuItem onSelect={() => onDelete()} />
+      </BulkActionsDropdown>
+    {showDeleteDialog && (
+      <ConfirmDialog
+        title={t('Delete event notifications')}
+        show
+        btnConfirmStyle="danger"
+        btnConfirmText={t('Delete')}
+        onConfirm={_deleteEventNotifications}
+        onCancel={() => setShowDeleteDialog(false)}>
+        {t(
+          '{count, plural, one{Do you really want to remove # event notification?} other{Do you really want to remove # event notifications?}}',
+          {
+            count: selectedItemsAmount,
+          },
+        )}
+      </ConfirmDialog>
+    )}
+    </>
   );
 };
 

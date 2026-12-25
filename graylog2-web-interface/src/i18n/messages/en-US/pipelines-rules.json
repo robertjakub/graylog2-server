@@ -147,5 +147,7 @@
   "This rule contains at least one deprecated function:": "This rule contains at least one deprecated function:",
   "This pipeline contains at least one deprecated function:": "This pipeline contains at least one deprecated function:",
   "Delete condition": "Delete condition",
-  "Delete action": "Delete action"
+  "Delete action": "Delete action",
+  "Delete stage": "Delete stage",
+  "Delete pipeline": "Delete pipeline"
 }

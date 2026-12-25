@@ -14,13 +14,13 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import moment from 'moment';
 import styled, { css } from 'styled-components';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { describeExpression } from 'util/CronUtils';
-import { OverlayTrigger, Icon, Timestamp } from 'components/common';
+import { ConfirmDialog, OverlayTrigger, Icon, Timestamp } from 'components/common';
 import Button from 'components/bootstrap/Button';
 import {
   clearNotificationQueue,
@@ -172,19 +172,21 @@ const SchedulingInfo = ({
 
 const SchedulingCell = ({ definition }: Props) => {
   const queryClient = useQueryClient();
+  const [pendingClearDefinition, setPendingClearDefinition] = useState<EventDefinition | undefined>(undefined);
 
   if (!definition?.config?.search_within_ms && !definition?.config?.execute_every_ms) {
     return <>{translate('Not Scheduled.')}</>;
   }
 
   const clearNotifications = (eventDefinition: EventDefinition) => () => {
-    if (
-      window.confirm(
-        translate('Are you sure you want to clear queued notifications for "{title}"?', {
-          title: eventDefinition.title,
-        }),
-      )
-    ) {
+    setPendingClearDefinition(eventDefinition);
+  };
+
+  const _clearNotificationQueue = () => {
+    const eventDefinition = pendingClearDefinition;
+
+    setPendingClearDefinition(undefined);
+    if (eventDefinition) {
       clearNotificationQueue(eventDefinition).then(
         () => queryClient.invalidateQueries({ queryKey: EVENT_DEFINITIONS_QUERY_KEY }),
         () => {
@@ -206,15 +208,28 @@ const SchedulingCell = ({ definition }: Props) => {
   } = definition;
 
   return (
-    <SchedulingInfo
+    <>
+      <SchedulingInfo
       executeEveryMs={executeEveryMs}
       searchWithinMs={searchWithinMs}
       useCronScheduling={useCronScheduling}
       cronExpression={cronExpression}
       title={title}
       scheduler={scheduler}
-      clearNotifications={clearNotifications(definition)}
-    />
+        clearNotifications={clearNotifications(definition)}
+      />
+      {pendingClearDefinition && (
+        <ConfirmDialog
+          title={translate('Clear queued notifications')}
+          show
+          onConfirm={_clearNotificationQueue}
+          onCancel={() => setPendingClearDefinition(undefined)}>
+          {translate('Are you sure you want to clear queued notifications for "{title}"?', {
+            title: pendingClearDefinition.title,
+          })}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

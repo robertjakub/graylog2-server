@@ -17,7 +17,7 @@
 import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 
-import { DataTable, Spinner, PaginatedList, SearchForm, QueryHelper } from 'components/common';
+import { ConfirmDialog, DataTable, Spinner, PaginatedList, SearchForm, QueryHelper } from 'components/common';
 import useAllStreams from 'components/streams/hooks/useAllStreams';
 import { DEFAULT_PAGINATION } from 'stores/PaginationTypes';
 import usePaginationQueryParameter from 'hooks/usePaginationQueryParameter';
@@ -63,6 +63,7 @@ const ProcessingTimelineComponent = () => {
   const { data: connections } = usePipelineConnections();
   const { page, pageSize: perPage, resetPage, setPagination } = usePaginationQueryParameter();
   const [query, setQuery] = useState('');
+  const [pendingDeletePipeline, setPendingDeletePipeline] = useState<PipelineType | undefined>(undefined);
   const { data: streams } = useAllStreams();
   const { deletePipeline } = usePipelineMutations();
   const { data: paginatedPipelinesData, isInitialLoading: isLoadingPipelines } = usePipelinesPaginated({
@@ -107,16 +108,14 @@ const ProcessingTimelineComponent = () => {
   };
 
   const _deletePipeline = (pipeline: PipelineType) => {
-    // TODO: Replace with ConfirmDialog components
-     
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        translate('Do you really want to delete pipeline "{title}"? This action cannot be undone.', {
-          title: pipeline.title,
-        }),
-      )
-    ) {
+    setPendingDeletePipeline(pipeline);
+  };
+
+  const _deletePipelineConfirmed = () => {
+    const pipeline = pendingDeletePipeline;
+
+    setPendingDeletePipeline(undefined);
+    if (pipeline) {
       deletePipeline({ pipelineId: pipeline.id }).then(() => {
         setPagination({ page: Math.max(DEFAULT_PAGINATION.page, page - 1) });
       });
@@ -155,6 +154,18 @@ const ProcessingTimelineComponent = () => {
           dataRowFormatter={dataRowFormater}
         />
       </StyledPaginatedList>
+    {pendingDeletePipeline && (
+      <ConfirmDialog
+        title={translate('Delete pipeline')}
+        show
+        btnConfirmStyle="danger"
+        onConfirm={_deletePipelineConfirmed}
+        onCancel={() => setPendingDeletePipeline(undefined)}>
+        {translate('Do you really want to delete pipeline "{title}"? This action cannot be undone.', {
+          title: pendingDeletePipeline.title,
+        })}
+      </ConfirmDialog>
+    )}
     </div>
   );
 };

@@ -14,11 +14,11 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import styled from 'styled-components';
 
 import { Row, Col, Alert } from 'components/bootstrap';
-import { EntityList, Spinner } from 'components/common';
+import { ConfirmDialog, EntityList, Spinner } from 'components/common';
 import type { PipelineType, StageType } from 'components/pipelines/types';
 import type { Stream } from 'logic/streams/types';
 import type { PipelineConnectionsType } from 'hooks/usePipelineConnections';
@@ -89,23 +89,25 @@ const Pipeline = ({ pipeline, connections, streams, onConnectionsChange, onStage
     [pipeline, onStagesChange],
   );
 
+  const [pendingDeleteStage, setPendingDeleteStage] = useState<{ stage: number } | undefined>(undefined);
+
   const _deleteStage = useCallback(
     (stage) => () => {
-       
-      if (
-        window.confirm(
-          translate('You are about to delete stage {stage}, are you sure you want to proceed?', {
-            stage: stage.stage,
-          }),
-        )
-      ) {
-        const newStages = pipeline.stages.filter((s) => s.stage !== stage.stage);
-
-        onStagesChange(newStages);
-      }
+      setPendingDeleteStage(stage);
     },
-    [pipeline, onStagesChange],
+    [],
   );
+
+  const _deleteStageConfirmed = useCallback(() => {
+    const stage = pendingDeleteStage;
+
+    setPendingDeleteStage(undefined);
+    if (stage) {
+      const newStages = pipeline.stages.filter((s) => s.stage !== stage.stage);
+
+      onStagesChange(newStages);
+    }
+  }, [pipeline, onStagesChange, pendingDeleteStage]);
 
   const _formatConnectedStreams = (connectedStreams: Stream[]) => {
     const formattedStreams = connectedStreams.map((s) => `"${s.title}"`);
@@ -202,6 +204,18 @@ const Pipeline = ({ pipeline, connections, streams, onConnectionsChange, onStage
         </Col>
       </StyledRow>
       <EntityList bsNoItemsStyle="info" noItemsText={translate('There are no rules on this stage.')} items={formattedStages} />
+    {pendingDeleteStage && (
+      <ConfirmDialog
+        title={translate('Delete stage')}
+        show
+        btnConfirmStyle="danger"
+        onConfirm={_deleteStageConfirmed}
+        onCancel={() => setPendingDeleteStage(undefined)}>
+        {translate('You are about to delete stage {stage}, are you sure you want to proceed?', {
+          stage: pendingDeleteStage.stage,
+        })}
+      </ConfirmDialog>
+    )}
     </div>
   );
 };

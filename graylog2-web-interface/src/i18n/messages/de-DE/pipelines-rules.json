@@ -147,5 +147,7 @@
   "This rule contains at least one deprecated function:": "Diese Regel enthält mindestens eine veraltete Funktion:",
   "This pipeline contains at least one deprecated function:": "Diese Pipeline enthält mindestens eine veraltete Funktion:",
   "Delete condition": "Bedingung löschen",
-  "Delete action": "Aktion löschen"
+  "Delete action": "Aktion löschen",
+  "Delete stage": "Stadium löschen",
+  "Delete pipeline": "Pipeline löschen"
 }

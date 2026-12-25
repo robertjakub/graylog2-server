@@ -147,5 +147,7 @@
   "This rule contains at least one deprecated function:": "Ta reguła zawiera co najmniej jedną przestarzałą funkcję:",
   "This pipeline contains at least one deprecated function:": "Ten pipeline zawiera co najmniej jedną przestarzałą funkcję:",
   "Delete condition": "Usuń warunek",
-  "Delete action": "Usuń akcję"
+  "Delete action": "Usuń akcję",
+  "Delete stage": "Usuń etap",
+  "Delete pipeline": "Usuń pipeline"
 }

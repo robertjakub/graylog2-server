@@ -258,6 +258,28 @@ sweep's English-prose heuristic needs non-Latin-script handling (detecting
 Latin characters inside CJK/Cyrillic text works, the function-word list
 does not).
 
+### Chart hover tooltips show English dates (plotly's vendored d3) — parked (2026-12-25)
+
+The axis ticks are localized (moment-computed `tickvals`/`ticktext`, two lines
+via `<br>` — see `HISTORY.md` "two-line chart ticks"), but the **hover tooltip
+date** ("Dec 25, 2026, 02:00" in a pl-PL UI) still renders English. Root cause
+is in the vendored library, verified against plotly.js 4.3.1 source:
+
+- Hover labels format the x value through `Axes.hoverLabelText`
+  (`components/fx/hover.js`) → d3-time-format, which plotly bundles with a
+  fixed English locale; `xaxis.hoverformat` is a d3 strftime string too.
+- `fullLayout._d3locale` (`plots/plots.js`) only parameterizes **number**
+  separators for text/template strings — it does not touch date hover.
+- `lib/localize.js` translates plotly's own UI strings (modebar etc.), not
+  dates.
+
+The only instance-level lever is a per-trace `hovertemplate` with a moment
+formatted `customdata` date line — but hovertemplate replaces the **entire**
+hover content (value/name lines differ per trace type), so it is fragile and
+would need visual verification on the running UI. Parked as a vendored-library
+limitation; revisit if plotly grows a locale hook for date hovers, or if the
+maintainer accepts the hovertemplate surgery.
+
 ## Decisions recorded 2026-12-24 (maintainer: proceed with all open items)
 
 ### Quality bar & sourcing (phasing step 0) — RESOLVED

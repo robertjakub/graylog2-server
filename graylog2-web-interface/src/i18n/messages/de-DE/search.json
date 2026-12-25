@@ -606,5 +606,11 @@
   "Edit dashboard {title} metadata": "Metadaten des Dashboards {title} bearbeiten",
   "Toggle validation warning": "Validierungswarnung umschalten",
   "Toggle validation information": "Validierungsinformation umschalten",
-  "Toggle validation error explanation": "Validierungsfehlererklärung umschalten"
+  "Toggle validation error explanation": "Validierungsfehlererklärung umschalten",
+  "Hours (from)": "Stunden (von)",
+  "Minutes (from)": "Minuten (von)",
+  "Seconds (from)": "Sekunden (von)",
+  "Hours (to)": "Stunden (bis)",
+  "Minutes (to)": "Minuten (bis)",
+  "Seconds (to)": "Sekunden (bis)"
 }

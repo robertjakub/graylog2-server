@@ -606,5 +606,11 @@
   "Edit dashboard {title} metadata": "Edit dashboard {title} metadata",
   "Toggle validation warning": "Toggle validation warning",
   "Toggle validation information": "Toggle validation information",
-  "Toggle validation error explanation": "Toggle validation error explanation"
+  "Toggle validation error explanation": "Toggle validation error explanation",
+  "Hours (from)": "Hours (from)",
+  "Minutes (from)": "Minutes (from)",
+  "Seconds (from)": "Seconds (from)",
+  "Hours (to)": "Hours (to)",
+  "Minutes (to)": "Minutes (to)",
+  "Seconds (to)": "Seconds (to)"
 }

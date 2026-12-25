@@ -216,6 +216,13 @@ const AbsoluteTimeInput = ({
     toUserTimezone,
   );
 
+  // Per-side keys (no runtime interpolation): `range` is 'from' | 'to' in practice.
+  const fieldTitles = {
+    hours: range === 'to' ? t('Hours (to)') : t('Hours (from)'),
+    minutes: range === 'to' ? t('Minutes (to)') : t('Minutes (from)'),
+    seconds: range === 'to' ? t('Seconds (to)') : t('Seconds (from)'),
+  };
+
   const onChangeSetTime = (event) => {
     setHourIcon(TIME_ICON_MID);
 
@@ -249,13 +256,13 @@ const AbsoluteTimeInput = ({
   return (
     <SetTimeOption>
       <FormGroupGrid>
-        <label htmlFor={`${range}-time-hours`} title={`${range} hours label`}>
+        <label htmlFor={`${range}-time-hours`} title={fieldTitles.hours}>
           HH
         </label>
-        <label htmlFor={`${range}-time-minutes`} title={`${range} minutes label`}>
+        <label htmlFor={`${range}-time-minutes`} title={fieldTitles.minutes}>
           mm
         </label>
-        <label htmlFor={`${range}-time-seconds`} title={`${range} seconds label`}>
+        <label htmlFor={`${range}-time-seconds`} title={fieldTitles.seconds}>
           ss
         </label>
         <GridInputGroup>
@@ -271,7 +278,7 @@ const AbsoluteTimeInput = ({
           <TimeField
             type="number"
             id={`${range}-time-hours`}
-            title={`${range} hour`}
+            title={fieldTitles.hours}
             value={initialDateTime.hours ?? ''}
             onChange={onChangeSetTime}
             onFocus={onFocusSelect}
@@ -280,7 +287,7 @@ const AbsoluteTimeInput = ({
           <TimeField
             type="number"
             id={`${range}-time-minutes`}
-            title={`${range} minutes`}
+            title={fieldTitles.minutes}
             value={initialDateTime.minutes ?? ''}
             onChange={onChangeSetTime}
             disabled={disableMinute}
@@ -290,7 +297,7 @@ const AbsoluteTimeInput = ({
           <TimeField
             type="number"
             id={`${range}-time-seconds`}
-            title={`${range} seconds`}
+            title={fieldTitles.seconds}
             value={initialDateTime.seconds ?? ''}
             onChange={onChangeSetTime}
             disabled={disableSecond}

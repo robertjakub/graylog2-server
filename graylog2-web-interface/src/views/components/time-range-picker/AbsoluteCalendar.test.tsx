@@ -43,9 +43,9 @@ describe('AbsoluteCalendar', () => {
     renderWithForm(<AbsoluteCalendar {...defaultProps} range="from" />);
 
     const monthYear = screen.getByText('May 1955');
-    const inputHour = screen.getByRole('spinbutton', { name: /from hour/i });
-    const inputMinute = screen.getByRole('spinbutton', { name: /from minutes/i });
-    const inputSeconds = screen.getByRole('spinbutton', { name: /from seconds/i });
+    const inputHour = screen.getByRole('spinbutton', { name: /hours \(from\)/i });
+    const inputMinute = screen.getByRole('spinbutton', { name: /minutes \(from\)/i });
+    const inputSeconds = screen.getByRole('spinbutton', { name: /seconds \(from\)/i });
 
     expect(monthYear).not.toBeNull();
     // @ts-ignore
@@ -60,9 +60,9 @@ describe('AbsoluteCalendar', () => {
     renderWithForm(<AbsoluteCalendar {...defaultProps} range="to" startDate={new Date(defaultProps.timeRange.from)} />);
 
     const monthYear = screen.getByText('October 1985');
-    const inputHour = screen.getByRole('spinbutton', { name: /to hour/i });
-    const inputMinute = screen.getByRole('spinbutton', { name: /to minutes/i });
-    const inputSeconds = screen.getByRole('spinbutton', { name: /to seconds/i });
+    const inputHour = screen.getByRole('spinbutton', { name: /hours \(to\)/i });
+    const inputMinute = screen.getByRole('spinbutton', { name: /minutes \(to\)/i });
+    const inputSeconds = screen.getByRole('spinbutton', { name: /seconds \(to\)/i });
 
     expect(monthYear).not.toBeNull();
     // @ts-ignore

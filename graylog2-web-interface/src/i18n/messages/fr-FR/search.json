@@ -606,5 +606,11 @@
   "Edit dashboard {title} metadata": "Modifier les métadonnées du tableau de bord {title}",
   "Toggle validation warning": "Basculer l’avertissement de validation",
   "Toggle validation information": "Basculer l’information de validation",
-  "Toggle validation error explanation": "Basculer l’explication de l’erreur de validation"
+  "Toggle validation error explanation": "Basculer l’explication de l’erreur de validation",
+  "Hours (from)": "Heures (début)",
+  "Minutes (from)": "Minutes (début)",
+  "Seconds (from)": "Secondes (début)",
+  "Hours (to)": "Heures (fin)",
+  "Minutes (to)": "Minutes (fin)",
+  "Seconds (to)": "Secondes (fin)"
 }

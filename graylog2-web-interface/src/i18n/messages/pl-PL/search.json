@@ -606,5 +606,11 @@
   "Edit dashboard {title} metadata": "Edytuj metadane panelu {title}",
   "Toggle validation warning": "Przełącz ostrzeżenie walidacji",
   "Toggle validation information": "Przełącz informację walidacji",
-  "Toggle validation error explanation": "Przełącz wyjaśnienie błędu walidacji"
+  "Toggle validation error explanation": "Przełącz wyjaśnienie błędu walidacji",
+  "Hours (from)": "Godziny (od)",
+  "Minutes (from)": "Minuty (od)",
+  "Seconds (from)": "Sekundy (od)",
+  "Hours (to)": "Godziny (do)",
+  "Minutes (to)": "Minuty (do)",
+  "Seconds (to)": "Sekundy (do)"
 }

@@ -55,7 +55,7 @@ describe('AbsoluteTimeInput', () => {
   it('reset non-numeric inputs to 0', async () => {
     render(<AbsoluteTimeInput {...defaultProps} />);
 
-    const inputHour = screen.getByRole<HTMLInputElement>('spinbutton', { name: /from hour/i });
+    const inputHour = screen.getByRole<HTMLInputElement>('spinbutton', { name: /hours \(from\)/i });
 
     // eslint-disable-next-line testing-library/prefer-user-event
     fireEvent.change(inputHour, { target: { value: '!' } });
@@ -67,7 +67,7 @@ describe('AbsoluteTimeInput', () => {
   it('allows numeric input', async () => {
     render(<AbsoluteTimeInput {...defaultProps} />);
 
-    const inputHour = screen.getByRole('spinbutton', { name: /from hour/i });
+    const inputHour = screen.getByRole('spinbutton', { name: /hours \(from\)/i });
 
     // eslint-disable-next-line testing-library/prefer-user-event
     fireEvent.change(inputHour, { target: { value: '10' } });
@@ -79,9 +79,9 @@ describe('AbsoluteTimeInput', () => {
   it('does not allow numbers over their maximum', async () => {
     render(<AbsoluteTimeInput {...defaultProps} />);
 
-    const inputHour = screen.getByRole<HTMLInputElement>('spinbutton', { name: /from hour/i });
-    const inputMinute = screen.getByRole<HTMLInputElement>('spinbutton', { name: /from minutes/i });
-    const inputSeconds = screen.getByRole<HTMLInputElement>('spinbutton', { name: /from seconds/i });
+    const inputHour = screen.getByRole<HTMLInputElement>('spinbutton', { name: /hours \(from\)/i });
+    const inputMinute = screen.getByRole<HTMLInputElement>('spinbutton', { name: /minutes \(from\)/i });
+    const inputSeconds = screen.getByRole<HTMLInputElement>('spinbutton', { name: /seconds \(from\)/i });
 
     // eslint-disable-next-line testing-library/prefer-user-event
     fireEvent.change(inputHour, { target: { value: '99' } });
@@ -102,7 +102,7 @@ describe('AbsoluteTimeInput', () => {
   it('does not try to parse an empty date', async () => {
     render(<AbsoluteTimeInput {...defaultProps} />);
 
-    const inputHour = screen.getByRole('spinbutton', { name: /from hour/i });
+    const inputHour = screen.getByRole('spinbutton', { name: /hours \(from\)/i });
 
     await userEvent.clear(inputHour);
 

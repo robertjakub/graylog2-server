@@ -144,6 +144,20 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 1: indices/
+
+First wave of the native-dialog conversion (IDEAs.md "Native `window.confirm`
+dialogs — recorded follow-up"): the five `window.confirm` sites in IndexDetails
+(×2), ClosedIndexDetails, ProfileActions and AllIndicesMaintenanceDropdown
+become controlled `ConfirmDialog`s (precedent: ExtractorsListItem) — buttons in
+the app locale instead of the browser's, styled, and testable via the
+dialog-click flow. Titles reuse the existing action labels (`Delete index`,
+`Recalculate index ranges`, `Cleanup & recalculate all index ranges`); the
+destructive ones get `btnConfirmStyle="danger"` per the component's documented
+convention (first use in the codebase). One new key: `Delete profile`
+(common.json ×4 locales, en-GB re-derived). None of the four components had a
+confirm-stubbing test; indices suites 38/38 green, tsc/eslint/detector clean.
+
 ## 2026-12-25 — two-line chart ticks: `<br>`, not `\n`
 
 The sub-day tick labels in `trafficGraphLayout.getXTicks` already intended to

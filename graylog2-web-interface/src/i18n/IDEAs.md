@@ -134,8 +134,10 @@ DashboardsOverview, saved-search, roles, EntityShareModal, UsersOverview do the
 same) — every converted site needs its test rewritten to the dialog-click
 flow. Batch plan, safest first:
 
-1. indices/ (IndexDetails ×2, ClosedIndexDetails, ProfileActions,
-   AllIndicesMaintenanceDropdown) — no confirm-stubbing tests found
+1. ~~indices/ (IndexDetails ×2, ClosedIndexDetails, ProfileActions,
+   AllIndicesMaintenanceDropdown)~~ — **DONE 2026-12-25** (no confirm-stubbing
+   tests found, as expected; delete dialogs use `btnConfirmStyle="danger"` per
+   the component's documented convention — first use in the codebase)
 2. grok/systemjobs/outputs (GrokPatterns class + multi-line message needs a
 display decision for the second sentence)
 3. streams/ (StatusCell, StreamActions, BulkActions + test rewrite)

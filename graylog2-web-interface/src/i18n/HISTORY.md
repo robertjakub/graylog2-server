@@ -144,6 +144,31 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — the raw-string detector: the invisible shape gets a metric
+
+Every prop-level leak found today (six of them: TokenActions, TemplateActions,
+IndexSetDeletionForm, FilterDeleteButton, ExtractorsListItem, GrokPatterns)
+was found by hand or by writing a test — none by tooling. `dev/i18n/rawStrings.js`
+now closes that gap statically: TypeScript-AST scan, three rules — R1 raw JSX
+text in display components, R2 raw string/template literals in display-ish
+props, R3 `window.confirm`/`alert` with non-translated arguments.
+
+**First run: 318 findings** (R1 142 / R2 151 / R3 25) — a backlog the earlier
+"long-tail drained" scan never covered: it evidently filtered single-word
+labels (`<Button>Edit</Button>`) and template literals out of scope. Samples
+verified real by inspection: `Wizard.tsx`'s raw Previous/Next, `FleetActions`'
+raw `Delete` child overriding DeleteMenuItem's translated default,
+`ViewHeader`'s `` title={`Edit ${typeText} … metadata`} ``. R3 also confirmed
+the native-dialog inventory: **46 `window.confirm` sites, not the 9 first
+recorded** (truncated grep — corrected in `IDEAs.md`), of which 25 pass raw
+strings/templates and ~5 are helper-wrapper false positives (`confirmMessage`).
+
+The detector is report-only until the backlog is adjudicated (burn-down plan
+in `IDEAs.md`; `--strict` flips it to a CI gate at zero). Most R1 labels'
+keys already exist; `Reset`/`Add`/`Apply`/`View` need adding. The corrected
+`window.confirm` conversion plan (5 risk-ordered batches, test-stub rewrites
+noted) replaces the earlier 9-site note.
+
 ## 2026-12-25 — extractor delete: a `window.confirm` leak and the native-dialog follow-up
 
 Re-verifying the "extractor/template import has no confirmation dialog"

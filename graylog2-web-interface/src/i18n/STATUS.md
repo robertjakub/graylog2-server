@@ -9,7 +9,7 @@ Last updated 2026-12-25. Docs restructured: resolved work and journals live in `
 | Catalog                                 | **5,065 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 23 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
 | Full Jest suite                         | 945 suites, 5,385 passed, 2 skipped (measured 2026-12-25 after the extractor delete test; the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates the 2026-12-25 changes) |
-| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets |
+| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — 142 raw JSX-text labels + 151 raw prop literals + 25 untranslated native dialogs (the old scan evidently filtered single-word labels and template literals out). Burn-down plan in `IDEAs.md` |
 | Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
 
 Locales: `en-US` (default), `en-GB` (derived), `de-DE`, `pl-PL`, `fr-FR`. Stored under
@@ -143,6 +143,11 @@ classes are checked deliberately next time.
   the id fallback by design and need manual checking.
 - **No detector exists for "text derived from a constant reaches the screen
   through a prop."** That single shape produced bugs 1, 2, 3 and 8.
+  **Partially closed 2026-12-25:** `dev/i18n/rawStrings.js` (TypeScript AST)
+  scans for the raw-string/template/JSX-text shape in display positions
+  (R1/R2/R3). Report-only until the surfaced backlog (IDEAs.md) is adjudicated;
+  `--strict` promotes it to a CI gate. Constant→prop flows via variables remain
+  the variable-id gate's job (`src/i18n/variableIds.test.ts`).
 - **Nothing validates that a translation is _true_.** Every check confirms a
   string exists and formats; none can tell whether the claim it makes holds.
 - **A code change to `translate(someVariable)` is invisible to every gate.**

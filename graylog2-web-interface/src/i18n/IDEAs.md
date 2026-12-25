@@ -53,16 +53,69 @@ prop-level leaks. Stream-rule delete followed the same day (a fourth leak,
 to be one target — extractor delete, which used a raw `window.confirm` (see
 the section below).
 
+### Raw-string backlog surfaced by the new detector (2026-12-25)
+
+`dev/i18n/rawStrings.js` (TypeScript-AST scanner, rules R1/R2/R3 — see
+`dev/i18n/README.md`) ran over `src` for the first time. **318 findings** —
+the shape that produced all six prop-level leaks of 2026-12-25 was never
+gated, and the old "long-tail drained" AST scan evidently filtered single-word
+labels and template literals out of scope:
+
+- **R1 raw-jsx-text: 142** — e.g. `<Button>Edit</Button>`, `<Button>Previous</Button>`
+  (Wizard.tsx, a core shared component), `<DeleteMenuItem>Delete</DeleteMenuItem>`
+  (FleetActions — the raw child *overrides* DeleteMenuItem's translated
+  default). Verified real by inspection. Spread: views/ 42, pages/ 40,
+  components/common/ 25, sidecars/ 24, content-packs/ 16, event-definitions/ 16,
+  indices/ 15, datanode/ 13, streams/ 12, … Most labels' keys already exist
+  (Edit, Close, Delete, Cancel, Next, Previous, Remove, Clear, Show, Details);
+  `Reset`, `Add`, `Apply`, `View` do not.
+- **R2 raw-prop-literal: 151** — dominated by `title` (97), then `aria-label`
+  (15), `submitButtonText` (10), `help` (7). Mix of real leaks
+  (ViewHeader's `` title={`Edit ${typeText} ${view.title} metadata`} ``,
+  MoveWidgetToTabModal's ternary submit button) and borderline a11y helper
+  text (AbsoluteTimeInput's `` title={`${range} hours label`} ``) — needs
+  per-finding adjudication, not a bulk fix.
+- **R3 native-dialog: 25** — `window.confirm`/`alert` whose argument is NOT a
+  `t()`/`translate()` call. ~20 are raw strings/templates (real leaks +
+  native-chrome UX in one fix); ~5 are false positives where a local helper
+  (`confirmMessage(...)`) wraps translate — adjudicate, don't fix.
+
+**Burn-down plan** (the detector is the metric; `--strict` promotes to a CI
+gate once findings reach zero or an adjudicated allowlist exists):
+
+1. R3 real raw-argument dialogs first — converting them to `ConfirmDialog`
+   with proper keys fixes the leak and the native-dialog UX together (see the
+   window.confirm section below for the shared plan).
+2. R1 mechanical batch per directory — wrap in `t()`/`translate()` (respecting
+   each file's convention), add the 4 missing keys, re-derive en-GB.
+3. R2 per-finding review — adjudicate leaks vs a11y helper text, then fix.
+
 ### Native `window.confirm` dialogs — recorded follow-up (2026-12-25)
 
 `ExtractorsListItem`'s raw `window.confirm` was converted to `ConfirmDialog`
-(see `HISTORY.md`). **9 call sites remain** — IndexDetails, ClosedIndexDetails,
-ProfileActions, AllIndicesMaintenanceDropdown, StreamRule, StatusCell,
-StreamActions, BulkActions, GrokPatterns. They pass *translated* text (not
-leaks), but native dialogs render their OK/Cancel in the **browser's** language,
-not the app locale, and can't be styled. Converting them is a UX change
-(per-component state, some are bulk/destructive flows) — do it deliberately,
-not in an i18n sweep.
+(see `HISTORY.md`). **Corrected inventory: 46 call sites, not the 9 first
+recorded** (the initial grep was truncated — see the rawStrings backlog
+above). Of those: 25 pass a raw string/template (the R3 list — convert these
+to `ConfirmDialog` first, they are leaks *and* native chrome), 21 pass
+`t()`/`translate()` text (not leaks, but native dialogs render OK/Cancel in
+the **browser's** language, not the app locale, and can't be styled).
+
+Conversion is a UX change with real regression surface: several tests stub
+`window.confirm` **and assert on it** (e.g. streams `BulkActions.test.tsx`
+expects the exact confirm string; RuleListEntry, HighlightingRule, DataNodePage,
+DashboardsOverview, saved-search, roles, EntityShareModal, UsersOverview do the
+same) — every converted site needs its test rewritten to the dialog-click
+flow. Batch plan, safest first:
+
+1. indices/ (IndexDetails ×2, ClosedIndexDetails, ProfileActions,
+   AllIndicesMaintenanceDropdown) — no confirm-stubbing tests found
+2. grok/systemjobs/outputs (GrokPatterns class + multi-line message needs a
+display decision for the second sentence)
+3. streams/ (StatusCell, StreamActions, BulkActions + test rewrite)
+4. sidecars/, collectors/, authentication/, users/, roles/, permissions/
+5. views/ legacy (DataTable, saved-search, dashboards, highlighting,
+   decorators) + common/ (ConfirmLeaveDialog, KeyValueTable — widest blast
+   radius, last)
 
 ### translate(variable) ids are gated (2026-12-25)
 

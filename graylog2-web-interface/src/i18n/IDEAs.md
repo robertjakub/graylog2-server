@@ -145,10 +145,10 @@ flow. Batch plan, safest first:
 3. ~~streams/ (StatusCell, StreamActions, BulkActions + test rewrite)~~ —
    **DONE 2026-12-25** (BulkActions.test.tsx's two confirm assertions became
    dialog-flow assertions; `useWindowConfirmMock` still lives on for wave 4)
-4. sidecars/ — **DONE 2026-12-25**; collectors/ (no native-dialog sites);
-   authentication/, users/, roles/, permissions/ — **NEXT** (9 sites,
-   3 confirm-stubbing tests: UsersOverview, RolesOverview/ActionsCell,
-   EntityShareModal)
+4. ~~sidecars/, collectors/, authentication/, users/, roles/, permissions/~~ —
+   **DONE 2026-12-25** (sidecars in 4a; collectors had no sites; 4b converted
+   the eight auth/users/roles/permissions sites and rewrote the three
+   confirm-stubbing tests)
 5. views/ legacy (DataTable, saved-search, dashboards, highlighting,
    decorators) + common/ (ConfirmLeaveDialog, KeyValueTable — widest blast
    radius, last)

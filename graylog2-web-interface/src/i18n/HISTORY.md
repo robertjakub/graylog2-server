@@ -144,6 +144,35 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 4b: auth/users/roles/permissions
+
+Wave 4b of the native-dialog conversion: the eight `window.confirm` sites in
+UsersOverview ActionsCell (disable/delete), BackendsOverviewItem ActionsCell
+(activate/deactivate/delete), RolesOverview ActionsCell (delete role),
+EntityShareModal (orphan-grantee ask) and BackendWizard (group-sync removal
+ask) become controlled `ConfirmDialog`s. Eight new title keys (users-auth.json
+×4 locales): Disable/Delete user, Delete role, Activate/Deactivate/Delete
+authentication service, Continue anyway, Remove group synchronization config.
+
+Structural notes: the roles delete helper and the BackendWizard `_onSubmitAll`
+confirm lived in module-level helpers — the roles logic moved into the
+component (message built after the assigned-users check, rendered under
+`pre-line`), and the wizard gate now calls an injected `requestGroupSyncConfirm`
+and re-runs the submit with a `skipGroupSyncConfirm` bypass on confirm, so
+step validation still runs before the ask. EntityShareModal's save body moved
+into `_saveShare` (defined above `_handleSave`) because both the dialog
+confirm and the plain path call it.
+
+Test rewrites (the batch's second and third stub-test passes): UsersOverview
+and RolesOverview assert the dialog message then click its Confirm button;
+the roles multi-line message needs a regex matcher because testing-library
+collapses the `\n\n` before comparing. EntityShareModal's test only asserts
+the dialog appears: clicking Confirm inside a second mantine modal stacked on
+BootstrapModalConfirm hangs `userEvent.click` (focus-trap conflict), and the
+original test never proceeded past the ask anyway. BackendWizard.tsx keeps
+two pre-existing `react-hooks/refs` eslint errors (verified against HEAD);
+this batch adds none. Areas 33/33 green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 4a: sidecars/
 
 Wave 4a of the native-dialog conversion: ConfigurationRow and CollectorRow

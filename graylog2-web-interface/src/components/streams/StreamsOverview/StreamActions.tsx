@@ -17,7 +17,7 @@
 import * as React from 'react';
 import { useState, useCallback } from 'react';
 
-import { ShareButton, IfPermitted, HoverForHelp, LinkContainer, IconButton } from 'components/common';
+import { ConfirmDialog, ShareButton, IfPermitted, HoverForHelp, LinkContainer, IconButton } from 'components/common';
 import { ButtonToolbar, MenuItem, DeleteMenuItem } from 'components/bootstrap';
 import type { Stream } from 'logic/streams/types';
 import useStreamMutations from 'hooks/useStreamMutations';
@@ -57,6 +57,7 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [showCloneModal, setShowCloneModal] = useState(false);
   const [changingStatus, setChangingStatus] = useState(false);
+  const [showPauseDialog, setShowPauseDialog] = useState(false);
   const sendTelemetry = useSendTelemetry();
   const handleSetStartpage = () => setStartpage(currentUser, 'stream', stream.id);
   const { actions: pluggableActions, actionModals: pluggableActionModals } = usePluggableEntitySharedActions<Stream>(
@@ -76,20 +77,23 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
       },
     });
 
-    setChangingStatus(true);
-
     // The api fns handle the error toast on rejection, so we swallow it here to avoid an unhandled rejection.
     if (stream.disabled) {
+      setChangingStatus(true);
       await resumeStream(stream.id).catch(() => {});
+      setChangingStatus(false);
+    } else {
+      setShowPauseDialog(true);
     }
+  }, [sendTelemetry, stream.disabled, stream.id, resumeStream]);
 
-    // eslint-disable-next-line no-alert
-    if (!stream.disabled && window.confirm(t('Do you really want to pause stream {title}?', { title: stream.title }))) {
-      await pauseStream(stream.id).catch(() => {});
-    }
-
+  const _pauseStream = useCallback(async () => {
+    setShowPauseDialog(false);
+    setChangingStatus(true);
+    // The api fns handle the error toast on rejection, so we swallow it here to avoid an unhandled rejection.
+    await pauseStream(stream.id).catch(() => {});
     setChangingStatus(false);
-  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream, t]);
+  }, [pauseStream, stream.id]);
 
   const toggleEntityShareModal = useCallback(() => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.STREAMS.STREAM_ITEM_SHARE_MODAL_OPENED, {
@@ -312,6 +316,15 @@ const StreamActions = ({ stream, indexSets }: { stream: Stream; indexSets: Array
           onCancel={toggleDeleteModal}
           onDelete={onDelete}
         />
+      )}
+      {showPauseDialog && (
+        <ConfirmDialog
+          title={t('Pause stream')}
+          show
+          onConfirm={_pauseStream}
+          onCancel={() => setShowPauseDialog(false)}>
+          {t('Do you really want to pause stream {title}?', { title: stream.title })}
+        </ConfirmDialog>
       )}
       {pluggableActionModals}
     </ButtonToolbar>

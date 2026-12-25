@@ -15,10 +15,11 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 import usePermissions from 'hooks/usePermissions';
 import { Badge } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import useStreamMutations from 'hooks/useStreamMutations';
 import type { Stream } from 'logic/streams/types';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
@@ -40,6 +41,7 @@ const StatusCell = ({ stream }: Props) => {
   const title = disableChange ? statusLabel : toggleLabel;
   const sendTelemetry = useSendTelemetry();
   const { pauseStream, resumeStream } = useStreamMutations();
+  const [showPauseDialog, setShowPauseDialog] = useState(false);
 
   const toggleStreamStatus = useCallback(async () => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.STREAMS.STREAM_ITEM_STATUS_TOGGLED, {
@@ -53,25 +55,39 @@ const StatusCell = ({ stream }: Props) => {
     // The api fns handle the error toast on rejection, so we swallow it here to avoid an unhandled rejection.
     if (stream.disabled) {
       await resumeStream(stream.id).catch(() => {});
+    } else {
+      setShowPauseDialog(true);
     }
+  }, [sendTelemetry, stream.disabled, stream.id, resumeStream]);
 
-    // eslint-disable-next-line no-alert
-    if (!stream.disabled && window.confirm(t('Do you really want to pause stream {title}?', { title: stream.title }))) {
-      await pauseStream(stream.id).catch(() => {});
-    }
-  }, [sendTelemetry, stream.disabled, stream.id, stream.title, resumeStream, pauseStream, t]);
+  const _pauseStream = useCallback(async () => {
+    setShowPauseDialog(false);
+    // The api fns handle the error toast on rejection, so we swallow it here to avoid an unhandled rejection.
+    await pauseStream(stream.id).catch(() => {});
+  }, [pauseStream, stream.id]);
 
   return (
-    <Badge
-      color={stream.disabled ? 'warning' : 'success'}
-      variant="light"
-      dot
-      onClick={disableChange ? undefined : toggleStreamStatus}
-      title={title}
-      aria-label={title}
-      rightIcon={disableChange ? undefined : toggleIcon}>
-      {statusLabel}
-    </Badge>
+    <>
+      <Badge
+        color={stream.disabled ? 'warning' : 'success'}
+        variant="light"
+        dot
+        onClick={disableChange ? undefined : toggleStreamStatus}
+        title={title}
+        aria-label={title}
+        rightIcon={disableChange ? undefined : toggleIcon}>
+        {statusLabel}
+      </Badge>
+      {showPauseDialog && (
+        <ConfirmDialog
+          title={t('Pause stream')}
+          show
+          onConfirm={_pauseStream}
+          onCancel={() => setShowPauseDialog(false)}>
+          {t('Do you really want to pause stream {title}?', { title: stream.title })}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

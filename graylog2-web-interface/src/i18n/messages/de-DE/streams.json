@@ -166,5 +166,6 @@
   "Archiving is disabled": "Archivierung ist deaktiviert",
   "Average processing time: {value} ms (last 15 minutes)": "Durchschnittliche Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
   "Max processing time: {value} ms (last 15 minutes)": "Maximale Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
-  "{count} messages in the last 24 hours": "{count} Nachrichten in den letzten 24 Stunden"
+  "{count} messages in the last 24 hours": "{count} Nachrichten in den letzten 24 Stunden",
+  "Delete streams": "Streams löschen"
 }

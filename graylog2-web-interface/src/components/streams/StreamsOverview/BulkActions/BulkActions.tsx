@@ -23,6 +23,7 @@ import { Streams } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
 import { MenuItem, DeleteMenuItem } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import StopStreamsAction from 'components/streams/StreamsOverview/BulkActions/StopStreamsAction';
 import SearchStreamsAction from 'components/streams/StreamsOverview/BulkActions/SearchStreamsAction';
@@ -59,6 +60,7 @@ const BulkActions = ({ indexSets }: Props) => {
   const queryClient = useQueryClient();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const [showIndexSetModal, setShowIndexSetModal] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const selectedItemsAmount = selectedEntities?.length;
   const refetchStreams = useCallback(
     () =>
@@ -95,25 +97,20 @@ const BulkActions = ({ indexSets }: Props) => {
   );
 
   const onDelete = useCallback(() => {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        t(
-          'Do you really want to remove {count, plural, one{# stream} other{# streams}}? This action cannot be undone.',
-          { count: selectedItemsAmount ?? 0 },
-        ),
-      )
-    ) {
-      Streams.bulkDelete({ entity_ids: selectedEntities })
-        .then(({ failures }) => handleFailures(failures, 'deleted'))
-        .catch((error) => {
-          UserNotification.error(t('An error occurred while deleting streams. {error}', { error }));
-        })
-        .finally(() => {
-          refetchStreams();
-        });
-    }
-  }, [handleFailures, refetchStreams, selectedItemsAmount, selectedEntities, t]);
+    setShowDeleteDialog(true);
+  }, []);
+
+  const _deleteStreams = useCallback(() => {
+    setShowDeleteDialog(false);
+    Streams.bulkDelete({ entity_ids: selectedEntities })
+      .then(({ failures }) => handleFailures(failures, 'deleted'))
+      .catch((error) => {
+        UserNotification.error(t('An error occurred while deleting streams. {error}', { error }));
+      })
+      .finally(() => {
+        refetchStreams();
+      });
+  }, [handleFailures, refetchStreams, selectedEntities, t]);
 
   return (
     <>
@@ -143,6 +140,20 @@ const BulkActions = ({ indexSets }: Props) => {
 
         <DeleteMenuItem onSelect={onDelete} />
       </BulkActionsDropdown>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete streams')}
+          show
+          btnConfirmStyle="danger"
+          btnConfirmText={t('Delete')}
+          onConfirm={_deleteStreams}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {t(
+            'Do you really want to remove {count, plural, one{# stream} other{# streams}}? This action cannot be undone.',
+            { count: selectedItemsAmount ?? 0 },
+          )}
+        </ConfirmDialog>
+      )}
     </>
   );
 };

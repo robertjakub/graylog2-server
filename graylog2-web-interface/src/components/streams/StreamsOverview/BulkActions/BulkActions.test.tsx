@@ -26,7 +26,6 @@ import BulkActions from 'components/streams/StreamsOverview/BulkActions';
 import { indexSets } from 'fixtures/indexSets';
 import { asMock } from 'helpers/mocking';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 jest.mock('logic/rest/FetchProvider', () => jest.fn());
 jest.mock('components/common/EntityDataTable/hooks/useSelectedEntities');
@@ -128,8 +127,6 @@ describe('StreamsOverview BulkActionsRow', () => {
   });
 
   describe('delete action', () => {
-    useWindowConfirmMock();
-
     const deleteStreams = async () => {
       await userEvent.click(await screen.findByRole('menuitem', { name: /delete/i }));
     };
@@ -151,9 +148,11 @@ describe('StreamsOverview BulkActionsRow', () => {
       await openActionsDropdown();
       await deleteStreams();
 
-      expect(window.confirm).toHaveBeenCalledWith(
-        'Do you really want to remove 2 streams? This action cannot be undone.',
-      );
+      // the native confirm is now a styled ConfirmDialog; confirm via its button
+      expect(
+        await screen.findByText('Do you really want to remove 2 streams? This action cannot be undone.'),
+      ).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
       await waitFor(() =>
         expect(Streams.bulkDelete).toHaveBeenCalledWith({ entity_ids: ['stream-id-1', 'stream-id-2'] }),
@@ -185,9 +184,11 @@ describe('StreamsOverview BulkActionsRow', () => {
       await openActionsDropdown();
       await deleteStreams();
 
-      expect(window.confirm).toHaveBeenCalledWith(
-        'Do you really want to remove 2 streams? This action cannot be undone.',
-      );
+      // the native confirm is now a styled ConfirmDialog; confirm via its button
+      expect(
+        await screen.findByText('Do you really want to remove 2 streams? This action cannot be undone.'),
+      ).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
       await waitFor(() =>
         expect(Streams.bulkDelete).toHaveBeenCalledWith({ entity_ids: ['stream-id-1', 'stream-id-2'] }),

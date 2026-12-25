@@ -612,5 +612,6 @@
   "Seconds (from)": "Seconds (from)",
   "Hours (to)": "Hours (to)",
   "Minutes (to)": "Minutes (to)",
-  "Seconds (to)": "Seconds (to)"
+  "Seconds (to)": "Seconds (to)",
+  "Delete grok pattern": "Delete grok pattern"
 }

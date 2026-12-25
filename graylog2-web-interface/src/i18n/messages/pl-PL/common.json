@@ -958,5 +958,8 @@
   "Expand sidebar": "Rozwiń pasek boczny",
   "Load balancer {status}": "Load balancer {status}",
   "Message processing {status}": "Przetwarzanie wiadomości {status}",
-  "Delete profile": "Usuń profil"
+  "Delete profile": "Usuń profil",
+  "Cancel system job": "Anuluj zadanie systemowe",
+  "Terminate output": "Zakończ wyjście",
+  "Remove output from stream": "Usuń wyjście ze strumienia"
 }

@@ -958,5 +958,8 @@
   "Expand sidebar": "Expand sidebar",
   "Load balancer {status}": "Load balancer {status}",
   "Message processing {status}": "Message processing {status}",
-  "Delete profile": "Delete profile"
+  "Delete profile": "Delete profile",
+  "Cancel system job": "Cancel system job",
+  "Terminate output": "Terminate output",
+  "Remove output from stream": "Remove output from stream"
 }

@@ -958,5 +958,8 @@
   "Expand sidebar": "Déployer la barre latérale",
   "Load balancer {status}": "Répartiteur de charge {status}",
   "Message processing {status}": "Traitement des messages {status}",
-  "Delete profile": "Supprimer le profil"
+  "Delete profile": "Supprimer le profil",
+  "Cancel system job": "Annuler la tâche système",
+  "Terminate output": "Terminer la sortie",
+  "Remove output from stream": "Supprimer la sortie du flux"
 }

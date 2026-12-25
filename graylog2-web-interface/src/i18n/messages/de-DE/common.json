@@ -958,5 +958,8 @@
   "Expand sidebar": "Seitenleiste ausklappen",
   "Load balancer {status}": "Load Balancer {status}",
   "Message processing {status}": "Nachrichtenverarbeitung {status}",
-  "Delete profile": "Profil löschen"
+  "Delete profile": "Profil löschen",
+  "Cancel system job": "System-Job abbrechen",
+  "Terminate output": "Output beenden",
+  "Remove output from stream": "Output aus dem Stream entfernen"
 }

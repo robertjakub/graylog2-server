@@ -15,9 +15,10 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { Row, Col } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import { translate } from 'i18n/translate';
 import UserNotification from 'util/UserNotification';
 import Spinner from 'components/common/Spinner';
@@ -115,22 +116,30 @@ const OutputsComponent = ({ streamId = undefined }: Props) => {
     [sendTelemetry, streamId, refetchAll, addStreamOutput],
   );
 
+  const [pendingRemoval, setPendingRemoval] = useState<
+    { outputId: string; streamId?: string; kind: 'terminate' | 'from-stream' } | undefined
+  >(undefined);
+
   const _removeOutputGlobally = useCallback(
     (outputId) => {
       sendTelemetry(TELEMETRY_EVENT_TYPE.OUTPUTS.OUTPUT_GLOBALLY_REMOVED, {
         app_action_value: 'globally-remove-output',
       });
 
-      // eslint-disable-next-line no-alert
-      if (window.confirm(translate('Do you really want to terminate this output?'))) {
-        removeOutput(outputId).then(() => {
-          UserNotification.success('Output was terminated.', 'Success');
-          refetchAll();
-        });
-      }
+      setPendingRemoval({ outputId, kind: 'terminate' });
     },
-    [removeOutput, sendTelemetry, refetchAll],
+    [sendTelemetry],
   );
+
+  const _terminateOutput = useCallback(() => {
+    const { outputId } = pendingRemoval;
+
+    setPendingRemoval(undefined);
+    removeOutput(outputId).then(() => {
+      UserNotification.success('Output was terminated.', 'Success');
+      refetchAll();
+    });
+  }, [pendingRemoval, removeOutput, refetchAll]);
 
   const _removeOutputFromStream = useCallback(
     (outputId: string, _streamId: string) => {
@@ -138,16 +147,20 @@ const OutputsComponent = ({ streamId = undefined }: Props) => {
         app_action_value: 'remove-output-from-stream',
       });
 
-      // eslint-disable-next-line no-alert
-      if (window.confirm(translate('Do you really want to remove this output from the stream?'))) {
-        // The hook handles the success/error toast; swallow rejection to avoid an unhandled rejection.
-        removeStreamOutput({ streamId: _streamId, outputId })
-          .then(() => refetchAll())
-          .catch(() => {});
-      }
+      setPendingRemoval({ outputId, streamId: _streamId, kind: 'from-stream' });
     },
-    [sendTelemetry, refetchAll, removeStreamOutput],
+    [sendTelemetry],
   );
+
+  const _removeOutputFromStreamConfirmed = useCallback(() => {
+    const { outputId, streamId: removalStreamId } = pendingRemoval;
+
+    setPendingRemoval(undefined);
+    // The hook handles the success/error toast; swallow rejection to avoid an unhandled rejection.
+    removeStreamOutput({ streamId: removalStreamId, outputId })
+      .then(() => refetchAll())
+      .catch(() => {});
+  }, [pendingRemoval, removeStreamOutput, refetchAll]);
 
   const _handleOutputUpdate = useCallback(
     (output, deltas) => {
@@ -186,6 +199,22 @@ const OutputsComponent = ({ streamId = undefined }: Props) => {
           onTerminate={_removeOutputGlobally}
           onUpdate={_handleOutputUpdate}
         />
+        {pendingRemoval && (
+          <ConfirmDialog
+            title={
+              pendingRemoval.kind === 'terminate'
+                ? translate('Terminate output')
+                : translate('Remove output from stream')
+            }
+            show
+            btnConfirmStyle={pendingRemoval.kind === 'terminate' ? 'danger' : 'primary'}
+            onConfirm={pendingRemoval.kind === 'terminate' ? _terminateOutput : _removeOutputFromStreamConfirmed}
+            onCancel={() => setPendingRemoval(undefined)}>
+            {pendingRemoval.kind === 'terminate'
+              ? translate('Do you really want to terminate this output?')
+              : translate('Do you really want to remove this output from the stream?')}
+          </ConfirmDialog>
+        )}
       </div>
     );
   }

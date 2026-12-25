@@ -14,13 +14,13 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { ClusterJobs, SystemJobs } from '@graylog/server-api';
 
-import { ProgressBar, LinkToNode, RelativeTime, Icon } from 'components/common';
+import { ConfirmDialog, ProgressBar, LinkToNode, RelativeTime, Icon } from 'components/common';
 import { Button, Badge } from 'components/bootstrap';
 import type { BadgeColor } from 'components/bootstrap/Badge';
 import UserNotification from 'util/UserNotification';
@@ -103,19 +103,22 @@ const SystemJob = ({ job }: SystemJobProps) => {
       });
   };
 
-  const _onCancel = () => (e) => {
-    e.preventDefault();
+  const [showCancelDialog, setShowCancelDialog] = useState(false);
 
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('Are you sure you want to cancel system job "{title}"?', { title: job.info }))) {
-      ClusterJobs.cancelJob(job.id)
-        .then(() => {
-          queryClient.invalidateQueries({ queryKey: SYSTEM_JOBS_QUERY_KEY });
-        })
-        .catch((error) => {
-          UserNotification.error(error.responseMessage, 'Unable to cancel the job');
-        });
-    }
+  const _onCancel = (e) => {
+    e.preventDefault();
+    setShowCancelDialog(true);
+  };
+
+  const _cancelJob = () => {
+    setShowCancelDialog(false);
+    ClusterJobs.cancelJob(job.id)
+      .then(() => {
+        queryClient.invalidateQueries({ queryKey: SYSTEM_JOBS_QUERY_KEY });
+      })
+      .catch((error) => {
+        UserNotification.error(error.responseMessage, 'Unable to cancel the job');
+      });
   };
 
   return (
@@ -132,7 +135,7 @@ const SystemJob = ({ job }: SystemJobProps) => {
           </Badge>
         </span>
         {!jobIsOver && job.is_cancelable ? (
-          <Button type="button" bsSize="xs" bsStyle="primary" className="pull-right" onClick={_onCancel()}>
+          <Button type="button" bsSize="xs" bsStyle="primary" className="pull-right" onClick={_onCancel}>
             {translate('Cancel')}
           </Button>
         ) : (
@@ -150,6 +153,15 @@ const SystemJob = ({ job }: SystemJobProps) => {
 
       {!jobIsOver && job.provides_progress && (
         <StyledProgressBar bars={[{ value: job.percent_complete, bsStyle: 'info', animated: true }]} />
+      )}
+      {showCancelDialog && (
+        <ConfirmDialog
+          title={t('Cancel system job')}
+          show
+          onConfirm={_cancelJob}
+          onCancel={() => setShowCancelDialog(false)}>
+          {t('Are you sure you want to cancel system job "{title}"?', { title: job.info })}
+        </ConfirmDialog>
       )}
     </div>
   );

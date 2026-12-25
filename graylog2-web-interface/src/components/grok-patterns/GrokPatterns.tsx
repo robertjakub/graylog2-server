@@ -17,7 +17,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import { DataTable, IfPermitted, PageHeader, PaginatedList, SearchForm } from 'components/common';
+import { ConfirmDialog, DataTable, IfPermitted, PageHeader, PaginatedList, SearchForm } from 'components/common';
 import { Button, ButtonToolbar, Col, Row } from 'components/bootstrap';
 import EditPatternModal from 'components/grok-patterns/EditPatternModal';
 import BulkLoadPatternModal from 'components/grok-patterns/BulkLoadPatternModal';
@@ -92,6 +92,7 @@ class GrokPatterns extends React.Component<
         total: 0,
         query: '',
       },
+      confirmRemovePattern: null,
     };
   }
 
@@ -172,23 +173,20 @@ class GrokPatterns extends React.Component<
   };
 
   confirmedRemove = (pattern) => {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        translate(
-          'Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.',
-          { name: pattern.name },
-        ),
-      )
-    ) {
-      deleteGrokPattern(pattern, () => {
-        this.props.sendTelemetry(TELEMETRY_EVENT_TYPE.GROK_PATTERN.DELETED, {
-          app_pathname: 'grokpatterns',
-        });
+    this.setState({ confirmRemovePattern: pattern });
+  };
 
-        this.reloadAll();
+  _removeConfirmedPattern = () => {
+    const pattern = this.state.confirmRemovePattern;
+
+    this.setState({ confirmRemovePattern: null });
+    deleteGrokPattern(pattern, () => {
+      this.props.sendTelemetry(TELEMETRY_EVENT_TYPE.GROK_PATTERN.DELETED, {
+        app_pathname: 'grokpatterns',
       });
-    }
+
+      this.reloadAll();
+    });
   };
 
   _patternFormatter = (pattern) => {
@@ -292,6 +290,22 @@ class GrokPatterns extends React.Component<
             </IfPermitted>
           </Col>
         </Row>
+        {this.state.confirmRemovePattern && (
+          <ConfirmDialog
+            title={translate('Delete grok pattern')}
+            show
+            btnConfirmStyle="danger"
+            onConfirm={this._removeConfirmedPattern}
+            onCancel={() => this.setState({ confirmRemovePattern: null })}>
+            {/* pre-line keeps the message's newline as a visual line break */}
+            <div style={{ whiteSpace: 'pre-line' }}>
+              {translate(
+                'Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.',
+                { name: this.state.confirmRemovePattern.name },
+              )}
+            </div>
+          </ConfirmDialog>
+        )}
       </div>
     );
   }

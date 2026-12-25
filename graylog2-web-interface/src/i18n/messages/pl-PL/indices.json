@@ -332,5 +332,14 @@
   "{distribution} cluster": "Klaster {distribution}",
   "Edit field type for {fieldName}": "Edytuj typ pola dla {fieldName}",
   "Search in index set {title}": "Szukaj w zestawie indeksów {title}",
-  "associated streams for {title}": "powiązane strumienie dla {title}"
+  "associated streams for {title}": "powiązane strumienie dla {title}",
+  "{limit} (default)": "{limit} (domyślnie)",
+  "Values from {min} to {max} are allowed. Leave empty to use the default of {default}.": "Dozwolone są wartości od {min} do {max}. Pozostaw puste, aby użyć wartości domyślniej {default}.",
+  "Values from {min} to {max} are allowed.": "Dozwolone są wartości od {min} do {max}.",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours).": "Jak długo indeks jest zapisywany przed rotacją (np. \"P1D\" dla 1 dnia, \"PT6H\" dla 6 godzin).",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours). The max rotation period is set to {duration} by Administrator.": "Jak długo indeks jest zapisywany przed rotacją (np. \"P1D\" dla 1 dnia, \"PT6H\" dla 6 godzin). Maksymalny okres rotacji został ustawiony przez administratora na {duration}.",
+  "Documents": "Dokumenty",
+  "Size on Disk": "Miejsce na dysku",
+  "Deflector": "Deflector",
+  "Retry loading {metric} for index set {indexSet}": "Ponów wczytywanie {metric} dla zestawu indeksów {indexSet}"
 }

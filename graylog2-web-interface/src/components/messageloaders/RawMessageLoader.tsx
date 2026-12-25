@@ -376,7 +376,10 @@ const RawMessageLoader = ({ onMessageLoaded, inputIdSelector = false, inputs = u
                   {t('Source IP address')} <small>{t('(optional)')}</small>
                 </span>
               }
-              help={`Remote IP address to use as message source. ${productName} will use ${DEFAULT_REMOTE_ADDRESS} by default.`}
+              help={translate(
+                'Remote IP address to use as message source. {productName} will use {defaultAddress} by default.',
+                { productName, defaultAddress: DEFAULT_REMOTE_ADDRESS },
+              )}
               value={remoteAddress}
               onChange={_onRemoteAddressChange}
             />

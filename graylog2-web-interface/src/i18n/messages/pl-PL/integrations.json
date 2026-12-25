@@ -301,5 +301,6 @@
   "Verify Stream & Format": "Zweryfikuj strumień i format",
   "HTTP Connection Timeout": "Limit czasu połączenia HTTP",
   "OVERVIEW": "PRZEGLĄD",
-  "Toggle {label} field input": "Przełącz pole wejścia {label}"
+  "Toggle {label} field input": "Przełącz pole wejścia {label}",
+  "If enabled, no new messages will be read from this input until the {productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.": "Jeśli włączone, z tego źródła nie będą odczytywane nowe wiadomości, dopóki serwer {productName} nie nadrobi zaległości wiadomości. Zwykle przydatne dla źródeł czytających z plików lub systemów kolejek wiadomości, takich jak AMQP czy Kafka. Jeśli regularnie odpytujesz system zewnętrzny, np. przez HTTP, zwykle chcesz mieć tę opcję wyłączoną."
 }

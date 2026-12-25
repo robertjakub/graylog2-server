@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 import { Form, Formik } from 'formik';
 
+import { translate } from 'i18n/translate';
 import { getValueFromInput } from 'util/FormsUtils';
 import { useUpdateClusterConfig } from 'hooks/useClusterConfig';
 import { useUpdateMessageProcessorsConfig } from 'components/configurations/message-processors/useMessageProcessorsConfig';
@@ -143,7 +144,10 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
                   placeholder="P2D"
                   label={t('Grace Period')}
                   disabled={!values?.enableFutureTimestampNormalization}
-                  help={`If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the ${productName} system time than the Grace Period interval will be normalised.`}
+                  help={translate(
+                    'If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised.',
+                    { productName },
+                  )}
                   addonAfter={
                     values.enableFutureTimestampNormalization &&
                     ISODurationUtils.formatDuration(values.grace_period, gracePeriodValidator, 'invalid')

@@ -332,5 +332,14 @@
   "{distribution} cluster": "{distribution} cluster",
   "Edit field type for {fieldName}": "Edit field type for {fieldName}",
   "Search in index set {title}": "Search in index set {title}",
-  "associated streams for {title}": "associated streams for {title}"
+  "associated streams for {title}": "associated streams for {title}",
+  "{limit} (default)": "{limit} (default)",
+  "Values from {min} to {max} are allowed. Leave empty to use the default of {default}.": "Values from {min} to {max} are allowed. Leave empty to use the default of {default}.",
+  "Values from {min} to {max} are allowed.": "Values from {min} to {max} are allowed.",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours).": "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours).",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours). The max rotation period is set to {duration} by Administrator.": "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours). The max rotation period is set to {duration} by Administrator.",
+  "Documents": "Documents",
+  "Size on Disk": "Size on Disk",
+  "Deflector": "Deflector",
+  "Retry loading {metric} for index set {indexSet}": "Retry loading {metric} for index set {indexSet}"
 }

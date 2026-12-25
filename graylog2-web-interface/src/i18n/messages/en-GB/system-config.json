@@ -172,5 +172,7 @@
   "Could not update configuration: {configType}": "Could not update configuration: {configType}",
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "The configuration could not be loaded, so it was not saved to avoid overwriting it.",
   "Not required": "Not required",
-  "Enable {name}": "Enable {name}"
+  "Enable {name}": "Enable {name}",
+  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.",
+  "If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised.": "If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised."
 }

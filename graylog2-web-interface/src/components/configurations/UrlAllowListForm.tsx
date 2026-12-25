@@ -20,6 +20,7 @@ import debounce from 'lodash/debounce';
 import map from 'lodash/map';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import Input from 'components/bootstrap/Input';
 // Explicit import to fix eslint import/no-cycle
 import Select from 'components/common/Select';
@@ -270,7 +271,10 @@ const UrlAllowListForm = ({ urls = [], onUpdate = () => {}, disabled = false, ne
         label={t('Disable Allowlist')}
         checked={config.disabled}
         onChange={() => setConfig({ ...config, disabled: !config.disabled })}
-        help={`Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in ${productName} entities, which may pose a security risk.`}
+        help={translate(
+          'Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.',
+          { productName },
+        )}
       />
       <Button bsSize="sm" onClick={(event) => _onAdd(event)}>
         {t('Add Url')}

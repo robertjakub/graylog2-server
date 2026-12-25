@@ -37,7 +37,10 @@ const ThrottlingCheckbox = ({ id, defaultChecked, onChange }: Props) => {
       defaultChecked={defaultChecked}
       onChange={onChange}
       label={translate('Enable Throttling')}
-      help={`If enabled, no new messages will be read from this input until the ${productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.`}
+      help={translate(
+        'If enabled, no new messages will be read from this input until the {productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.',
+        { productName },
+      )}
     />
   );
 };

@@ -106,8 +106,12 @@ const FieldLimitSettings = ({ namePrefix = '', errors = {}, profile = undefined 
             id={limitName}
             name={limitName}
             label={translate('Max field count')}
-            placeholder={`${DEFAULT_FIELD_LIMIT} (default)`}
-            help={`Values from ${DEFAULT_FIELD_LIMIT} to ${MAX_FIELD_LIMIT} are allowed. Leave empty to use the default of ${DEFAULT_FIELD_LIMIT}.`}
+            placeholder={translate('{limit} (default)', { limit: DEFAULT_FIELD_LIMIT })}
+            help={translate('Values from {min} to {max} are allowed. Leave empty to use the default of {default}.', {
+              min: DEFAULT_FIELD_LIMIT,
+              max: MAX_FIELD_LIMIT,
+              default: DEFAULT_FIELD_LIMIT,
+            })}
             error={errors.field_limit}
           />
           <FieldLimitWarning />

@@ -55,8 +55,10 @@ const ImportExtractorsPage = ({ params }: Props) => {
           <span>
             Exported extractors can be imported to an input.{' '}
             <MarketplaceLink
-              prefix={`All you need is the JSON export of extractors from any
-            other ${productName} setup or from`}
+              prefix={translate(
+                'All you need is the JSON export of extractors from any other {productName} setup or from',
+                { productName },
+              )}
             />
           </span>
         </PageHeader>

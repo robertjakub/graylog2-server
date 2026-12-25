@@ -301,5 +301,6 @@
   "Verify Stream & Format": "Vérifier le flux et le format",
   "HTTP Connection Timeout": "Délai d’attente de connexion HTTP",
   "OVERVIEW": "APERÇU",
-  "Toggle {label} field input": "Basculer la saisie du champ {label}"
+  "Toggle {label} field input": "Basculer la saisie du champ {label}",
+  "If enabled, no new messages will be read from this input until the {productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.": "Si activé, aucun nouveau message ne sera lu à partir de cette entrée tant que le serveur {productName} n’aura pas rattrapé sa charge de messages. Généralement utile pour les entrées lisant des fichiers ou des systèmes de files d’attente de messages comme AMQP ou Kafka. Si vous interrogez régulièrement un système externe, par ex. via HTTP, vous voulez normalement laisser cette option désactivée."
 }

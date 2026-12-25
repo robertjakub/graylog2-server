@@ -172,5 +172,7 @@
   "Could not update configuration: {configType}": "Nie udało się zaktualizować konfiguracji: {configType}",
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "Nie udało się załadować konfiguracji, więc nie została zapisana, aby uniknąć jej nadpisania.",
   "Not required": "Niewymagane",
-  "Enable {name}": "Włącz {name}"
+  "Enable {name}": "Włącz {name}",
+  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Wyłącza funkcjonalność allowlisty. Ostrzeżenie: wyłączenie tej opcji pozwoli użytkownikom na wpisywanie dowolnego adresu URL w encjach {productName}, co może stanowić ryzyko bezpieczeństwa.",
+  "If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised.": "Jeśli włączona jest normalizacja przyszłych znaczników czasu, znaczniki czasu określające czas dalszy niż interwał Grace Period przed czasem systemowym {productName} zostaną znormalizowane."
 }

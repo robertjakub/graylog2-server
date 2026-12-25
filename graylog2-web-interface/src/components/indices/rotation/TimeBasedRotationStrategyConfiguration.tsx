@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import moment from 'moment/moment';
 
+import { translate } from 'i18n/translate';
 import type { IndexRotationConfigComponentProps } from 'components/indices/rotation/types';
 import { Input } from 'components/bootstrap';
 import useTranslation from 'i18n/useTranslation';
@@ -99,11 +100,12 @@ const TimeBasedRotationStrategyConfiguration: React.FC<IndexRotationConfigCompon
         label={t('Rotation period (ISO8601 Duration)')}
         value={rotationPeriod}
         onChange={handlePeriodUpdate}
-        help={`How long an index gets written to before it is rotated. (i.e. "P1D" for 1 day, "PT6H" for 6 hours).${
+        help={translate(
           max_rotation_period
-            ? ` The max rotation period is set to ${moment.duration(max_rotation_period).humanize()} by Administrator.`
-            : ''
-        }`}
+            ? 'How long an index gets written to before it is rotated. (i.e. "P1D" for 1 day, "PT6H" for 6 hours). The max rotation period is set to {duration} by Administrator.'
+            : 'How long an index gets written to before it is rotated. (i.e. "P1D" for 1 day, "PT6H" for 6 hours).',
+          { duration: max_rotation_period ? moment.duration(max_rotation_period).humanize() : '' },
+        )}
         addonAfter={formatDuration()}
         bsStyle={validationState()}
         required

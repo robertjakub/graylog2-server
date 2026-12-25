@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
+import { translate } from 'i18n/translate';
 import { Alert, Input } from 'components/bootstrap';
 import BootstrapModalForm from 'components/bootstrap/BootstrapModalForm';
 import type { IndexSet } from 'stores/indices/IndexSetsStore';
@@ -79,7 +80,7 @@ const IncreaseFieldLimitDialog = ({ indexSet, onClose }: Props) => {
           setFieldLimit(event.target.value);
           setFieldError(null);
         }}
-        help={`Values from ${DEFAULT_FIELD_LIMIT} to ${MAX_FIELD_LIMIT} are allowed.`}
+        help={translate('Values from {min} to {max} are allowed.', { min: DEFAULT_FIELD_LIMIT, max: MAX_FIELD_LIMIT })}
         error={fieldError}
         required
         autoFocus

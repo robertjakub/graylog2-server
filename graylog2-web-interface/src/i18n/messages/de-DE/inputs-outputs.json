@@ -240,5 +240,6 @@
   "extractors for {title}": "Extraktoren für {title}",
   "No message count available for input {title}": "Keine Nachrichtenanzahl für Input {title} verfügbar",
   "messages per stream for {title}": "Nachrichten pro Stream für {title}",
-  "Editing Output {title}": "Output {title} wird bearbeitet"
+  "Editing Output {title}": "Output {title} wird bearbeitet",
+  "Remote IP address to use as message source. {productName} will use {defaultAddress} by default.": "Remote-IP-Adresse, die als Nachrichtenquelle verwendet wird. {productName} verwendet standardmäßig {defaultAddress}."
 }

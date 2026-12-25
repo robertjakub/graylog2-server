@@ -240,5 +240,6 @@
   "extractors for {title}": "extractors for {title}",
   "No message count available for input {title}": "No message count available for input {title}",
   "messages per stream for {title}": "messages per stream for {title}",
-  "Editing Output {title}": "Editing Output {title}"
+  "Editing Output {title}": "Editing Output {title}",
+  "Remote IP address to use as message source. {productName} will use {defaultAddress} by default.": "Remote IP address to use as message source. {productName} will use {defaultAddress} by default."
 }

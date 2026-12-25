@@ -332,5 +332,14 @@
   "{distribution} cluster": "Cluster {distribution}",
   "Edit field type for {fieldName}": "Modifier le type de champ pour {fieldName}",
   "Search in index set {title}": "Rechercher dans le jeu d’index {title}",
-  "associated streams for {title}": "flux associés pour {title}"
+  "associated streams for {title}": "flux associés pour {title}",
+  "{limit} (default)": "{limit} (par défaut)",
+  "Values from {min} to {max} are allowed. Leave empty to use the default of {default}.": "Les valeurs de {min} à {max} sont autorisées. Laissez vide pour utiliser la valeur par défaut {default}.",
+  "Values from {min} to {max} are allowed.": "Les valeurs de {min} à {max} sont autorisées.",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours).": "Durée d’écriture d’un index avant sa rotation (par ex. « P1D » pour 1 jour, « PT6H » pour 6 heures).",
+  "How long an index gets written to before it is rotated. (i.e. \"P1D\" for 1 day, \"PT6H\" for 6 hours). The max rotation period is set to {duration} by Administrator.": "Durée d’écriture d’un index avant sa rotation (par ex. « P1D » pour 1 jour, « PT6H » pour 6 heures). La durée de rotation maximale a été définie à {duration} par l’administrateur.",
+  "Documents": "Documents",
+  "Size on Disk": "Espace sur le disque",
+  "Deflector": "Deflector",
+  "Retry loading {metric} for index set {indexSet}": "Recharger {metric} pour le jeu d’index {indexSet}"
 }

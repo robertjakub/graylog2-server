@@ -274,5 +274,6 @@
   "Message {messageId} on {index}": "Nachricht {messageId} in {index}",
   "Sidecar {node_name} status": "Sidecar-Status {node_name}",
   "Rules of Stream {title}": "Regeln des Streams {title}",
-  "{productName} Enterprise": "{productName} Enterprise"
+  "{productName} Enterprise": "{productName} Enterprise",
+  "All you need is the JSON export of extractors from any other {productName} setup or from": "Alles, was Sie benötigen, ist der JSON-Export von Extraktoren aus einer anderen {productName}-Installation oder aus"
 }

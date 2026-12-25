@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import { IconButton, Spinner } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
 
@@ -54,7 +55,10 @@ const MetricCell = <F extends IndexSetMetricField>({ indexSet, field, renderValu
         <IconButton
           name="warning"
           title={t('Could not load metrics. Click to retry')}
-          ariaLabel={`Retry loading ${title.toLowerCase()} for index set ${indexSet.title}`}
+          ariaLabel={translate('Retry loading {metric} for index set {indexSet}', {
+            metric: translate(title),
+            indexSet: indexSet.title,
+          })}
           size="xsmall"
           onClick={() => refetch()}
         />

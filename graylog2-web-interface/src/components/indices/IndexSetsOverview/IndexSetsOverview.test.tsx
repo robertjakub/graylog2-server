@@ -479,7 +479,7 @@ describe('IndexSetsOverview', () => {
 
     await userEvent.click(
       within(await findRow(exampleIndexSet)).getByRole('button', {
-        name: 'Retry loading indices for index set Example Index Set',
+        name: 'Retry loading Indices for index set Example Index Set',
       }),
     );
 

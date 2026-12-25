@@ -14,10 +14,11 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import type { Location } from 'react-router-dom';
+import React from 'react';
 import { useBlocker } from 'react-router-dom';
 import { useCallback, useEffect } from 'react';
 
+import { ConfirmDialog } from 'components/common';
 import AppConfig from 'util/AppConfig';
 import { translate } from 'i18n/translate';
 
@@ -29,17 +30,6 @@ type Props = {
   question?: string;
   ignoredRoutes?: Array<string>;
 };
-
-const locationHasChanged = (
-  currentLocation: Location,
-  newLocation: Location,
-  question: string,
-  ignoredRoutes: Array<string>,
-) =>
-  newLocation.pathname !== currentLocation.pathname && !ignoredRoutes.includes(newLocation.pathname)
-    ? // eslint-disable-next-line no-alert
-      !window.confirm(translate(question))
-    : false;
 
 const ConfirmLeaveDialog = ({ question = 'Are you sure?', ignoredRoutes = [] }: Props) => {
   const handleLeavePage = useCallback(
@@ -64,13 +54,26 @@ const ConfirmLeaveDialog = ({ question = 'Are you sure?', ignoredRoutes = [] }: 
     };
   }, [handleLeavePage]);
 
-  useBlocker(
+  const blocker = useBlocker(
     (history) =>
       !AppConfig.gl2DevMode() &&
-      locationHasChanged(history.currentLocation, history.nextLocation, question, ignoredRoutes),
+      history.nextLocation.pathname !== history.currentLocation.pathname &&
+      !ignoredRoutes.includes(history.nextLocation.pathname),
   );
 
-  return null;
+  if (typeof blocker === 'string') {
+    return null;
+  }
+
+  return (
+    <ConfirmDialog
+      title={translate('Leave page?')}
+      show={blocker.state === 'blocked'}
+      onConfirm={() => blocker.proceed()}
+      onCancel={() => blocker.reset()}>
+      {translate(question)}
+    </ConfirmDialog>
+  );
 };
 
 /** @component */

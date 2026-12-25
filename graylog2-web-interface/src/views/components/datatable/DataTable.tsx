@@ -168,7 +168,7 @@ const DataTable = ({
     [setRowPivotColumnsWidth],
   );
   const [pendingRollback, setPendingRollback] = useState<
-    { updateWidget: () => unknown; resolve: () => void; reject: () => void } | undefined
+    { updateWidget: () => unknown; resolve: (...args: unknown[]) => void; reject: (...args: unknown[]) => void } | undefined
   >(undefined);
 
   const _onSortChange = useCallback(

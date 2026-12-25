@@ -19,7 +19,7 @@ import { PluginStore } from 'graylog-web-plugin/plugin';
 
 import UserNotification from 'util/UserNotification';
 import { translate } from 'i18n/translate';
-import { ShareButton } from 'components/common';
+import { ConfirmDialog, ShareButton } from 'components/common';
 import { MenuItem, DeleteMenuItem } from 'components/bootstrap';
 import type View from 'views/logic/views/View';
 import EntityShareModal from 'components/permissions/EntityShareModal';
@@ -33,10 +33,6 @@ import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import { MoreActions } from 'components/common/EntityDataTable';
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import { deleteView } from 'views/api/views';
-
-const defaultDashboardDeletionHook = async (view: View) =>
-  // eslint-disable-next-line no-alert
-  window.confirm(translate('Are you sure you want to delete "{title}"?', { title: view.title }));
 
 const _extractErrorMessage = (error: FetchError) =>
   error && error.additional && error.additional.body && error.additional.body.message
@@ -81,10 +77,12 @@ const DashboardDeleteAction = ({
   dashboard,
   refetchDashboards,
   hideDelete = false,
+  requestDeleteConfirmation,
 }: {
   dashboard: View;
   refetchDashboards: () => void;
   hideDelete?: boolean;
+  requestDeleteConfirmation: (view: View) => Promise<boolean>;
 }) => {
   const { deselectEntity } = useSelectedEntities();
   const paginationQueryParameter = usePaginationQueryParameter();
@@ -93,7 +91,7 @@ const DashboardDeleteAction = ({
     const pluginDashboardDeletionHooks = PluginStore.exports('views.hooks.confirmDeletingDashboard');
 
     const result = await iterateConfirmationHooks(
-      [...pluginDashboardDeletionHooks, defaultDashboardDeletionHook],
+      [...pluginDashboardDeletionHooks, requestDeleteConfirmation],
       dashboard,
     );
 
@@ -115,13 +113,27 @@ const DashboardDeleteAction = ({
           );
         });
     }
-  }, [dashboard, deselectEntity, refetchDashboards, paginationQueryParameter]);
+  }, [dashboard, deselectEntity, refetchDashboards, paginationQueryParameter, requestDeleteConfirmation]);
 
   return hideDelete ? null : <DeleteMenuItem onClick={onDashboardDelete} />;
 };
 
 const DashboardActions = ({ dashboard, hideDelete = false, hideShare = false }: Props) => {
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const deleteResolveRef = useRef<((confirmed: boolean) => void) | undefined>(undefined);
+
+  // The default deletion ask lives here, outside MoreActions (which unmounts
+  // its children when the menu closes); the hook chain gets a promise the
+  // dialog settles (confirm deletes, cancel aborts).
+  const _requestDeleteConfirmation = useCallback(
+    (_view: View) =>
+      new Promise<boolean>((resolve) => {
+        deleteResolveRef.current = resolve;
+        setShowDeleteDialog(true);
+      }),
+    [],
+  );
   const { actions: pluggableActions, actionModals: pluggableActionModals } = usePluggableDashboardActions(dashboard);
   const { isAnyPermitted } = usePermissions();
   const { refetch } = useTableFetchContext();
@@ -137,6 +149,7 @@ const DashboardActions = ({ dashboard, hideDelete = false, hideShare = false }: 
         refetchDashboards={refetch}
         key="delete-action"
         hideDelete={hideDelete}
+        requestDeleteConfirmation={_requestDeleteConfirmation}
       />
     ) : null,
   ].filter(Boolean);
@@ -152,6 +165,22 @@ const DashboardActions = ({ dashboard, hideDelete = false, hideShare = false }: 
         />
       )}
       <MoreActions>{moreActions}</MoreActions>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete dashboard')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={() => {
+            deleteResolveRef.current?.(true);
+            setShowDeleteDialog(false);
+          }}
+          onCancel={() => {
+            deleteResolveRef.current?.(false);
+            setShowDeleteDialog(false);
+          }}>
+          {translate('Are you sure you want to delete "{title}"?', { title: dashboard.title })}
+        </ConfirmDialog>
+      )}
 
       {showShareModal && (
         <EntityShareModal

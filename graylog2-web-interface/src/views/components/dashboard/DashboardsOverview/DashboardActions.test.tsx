@@ -31,7 +31,6 @@ import { adminUser } from 'fixtures/users';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import type { ContextValue } from 'components/common/PaginatedEntityTable/TableFetchContext';
 import TableFetchContext from 'components/common/PaginatedEntityTable/TableFetchContext';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 import { deleteView } from 'views/api/views';
 
 jest.mock('hooks/useCurrentUser');
@@ -69,8 +68,6 @@ describe('DashboardActions', () => {
     await waitFor(() => menuIsHidden());
   };
 
-  useWindowConfirmMock();
-
   beforeEach(() => {
     asMock(useCurrentUser).mockReturnValue(adminUser);
     asMock(useScopePermissions).mockReturnValue({
@@ -91,27 +88,27 @@ describe('DashboardActions', () => {
   });
 
   it('does not delete dashboard when user clicks cancel', async () => {
-    asMock(window.confirm).mockReturnValue(false);
-
     renderSUT();
 
     await clickDashboardAction('Delete');
 
-    await waitFor(() => expect(window.confirm).toHaveBeenCalledWith('Are you sure you want to delete "Foo"?'));
+    expect(await screen.findByText('Are you sure you want to delete "Foo"?')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(deleteView).not.toHaveBeenCalledWith(expect.objectContaining({ id: 'foo' }));
   });
 
   it('deletes dashboard when user confirms deletion', async () => {
-    asMock(window.confirm).mockReturnValue(true);
-
     renderSUT();
 
     await clickDashboardAction('Delete');
 
-    await waitFor(() => expect(window.confirm).toHaveBeenCalledWith('Are you sure you want to delete "Foo"?'));
+    expect(await screen.findByText('Are you sure you want to delete "Foo"?')).toBeInTheDocument();
 
-    expect(deleteView).toHaveBeenCalledWith(expect.objectContaining({ id: 'foo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+    await waitFor(() => expect(deleteView).toHaveBeenCalledWith(expect.objectContaining({ id: 'foo' })));
   });
 
   it('does not display more actions dropdown when user has no permissions for deletion and there are no pluggable actions', async () => {
@@ -213,15 +210,16 @@ describe('DashboardActions', () => {
 
     it('resorts to default behavior when hook returns `null`', async () => {
       asMock(deletingDashboard).mockReturnValue(null);
-      asMock(window.confirm).mockReturnValue(true);
 
       renderSUT();
 
       await clickDashboardAction('Delete');
 
-      await waitFor(() => expect(deletingDashboard).toHaveBeenCalledWith(simpleDashboard));
+      expect(await screen.findByText('Are you sure you want to delete "Foo"?')).toBeInTheDocument();
 
-      expect(window.confirm).toHaveBeenCalledWith('Are you sure you want to delete "Foo"?');
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await waitFor(() => expect(deletingDashboard).toHaveBeenCalledWith(simpleDashboard));
 
       expect(deleteView).toHaveBeenCalledWith(expect.objectContaining({ id: 'foo' }));
     });
@@ -231,8 +229,6 @@ describe('DashboardActions', () => {
       asMock(deletingDashboard).mockImplementation(() => {
         throw error;
       });
-      asMock(window.confirm).mockReturnValue(true);
-
       renderSUT();
 
       /* eslint-disable no-console */
@@ -247,9 +243,11 @@ describe('DashboardActions', () => {
       console.trace = oldConsoleTrace;
       /* eslint-enable no-console */
 
-      await waitFor(() => expect(deletingDashboard).toHaveBeenCalledWith(simpleDashboard));
+      expect(await screen.findByText('Are you sure you want to delete "Foo"?')).toBeInTheDocument();
 
-      expect(window.confirm).toHaveBeenCalledWith('Are you sure you want to delete "Foo"?');
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await waitFor(() => expect(deletingDashboard).toHaveBeenCalledWith(simpleDashboard));
 
       expect(deleteView).toHaveBeenCalledWith(expect.objectContaining({ id: 'foo' }));
     });

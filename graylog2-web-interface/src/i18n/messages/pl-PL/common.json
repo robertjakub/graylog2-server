@@ -956,6 +956,6 @@
   "{title} sidebar": "{title} — pasek boczny",
   "{title} sidebar (collapsed)": "{title} — pasek boczny (zwinięty)",
   "Expand sidebar": "Rozwiń pasek boczny",
-  "Load balancer {status}": "Balansator obciążenia {status}",
+  "Load balancer {status}": "Load balancer {status}",
   "Message processing {status}": "Przetwarzanie wiadomości {status}"
 }

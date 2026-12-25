@@ -144,6 +144,50 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R2 batch 1: the shared surfaces (28 findings, 25 keys)
+
+First fixes of the R2 backlog, scoped to the shared components
+(`components/common` + `views/components`) per the priority order: **28 of the
+39 shared findings fixed** across 24 files with **25 new keys × 5 locales**
+(catalog 5,146) — the whole-message keys the methodology in `IDEAs.md`
+specced: `Configuration for {title}`, `Resize {column} column`,
+`Sort by {option}`, `Filter {column}`, `Create {entity}`, ternary branches
+as separate keys (`Select/Deselect entity`, `Sort descending/ascending`,
+`Display sidebar as overlay/inline`, `Select type single date/range`,
+`Copy/Move widget`), and the two-sentence sidebar reset tooltip.
+
+**Four fixes needed no new keys** — the catalog already had them, the code
+just wasn't using it: `Slicing by {column}` (ThDragOverlay),
+`Sort descending`/`Sort ascending` (SliceFilters), `Create rule`/`Update
+rule` (HighlightForm — its `submitButtonPrefix` variable became dead and
+was removed), `Copy widget` (MoveWidgetToTabModal). Same lesson as the
+`DashboardActions` fragment fix of 2026-12-24: check the catalog before
+writing a key.
+
+**11 shared findings deferred as a design decision, not an oversight:** they
+interpolate **English runtime values** into the template — ViewHeader's
+typeText (`view.type.toLowerCase()`), AbsoluteTimeInput/RelativeRangeValueInput's
+range/fieldName, QueryValidationDisplay's validation state, RestrictedAccessTooltip's
+capability verb. Translating the frame around an English interpolation is the
+half-translated state (bug class 4), so these need a term-mapping decision
+(first: which localized term for `view.type` — note pl already migrated
+dashboard → panel). Recorded in `IDEAs.md`.
+
+Mechanics: line-targeted transformations (bottom-up per file, asserted
+against the detector's exact snippets), `translate` import added to the nine
+files that had none, oxfmt + eslint --fix afterwards. Lint on the touched
+set: zero findings (the ten "warnings" were eslint ignoring the JSON
+catalog files passed to it). en-GB re-derived.
+
+**The suite caught a logic inversion the type checker could not:** the
+HighlightForm fix rewrote `` `${submitButtonPrefix} rule` `` (prefix =
+`rule ? 'Update' : 'Create'`) as `rule ? 'Create rule' : 'Update rule'` —
+branches swapped, both keys valid, tsc silent. Five HighlightForm tests
+failed on the button name; caught, fixed, green. Lesson: when a transformation
+reorders a conditional's fragments into whole messages, the test run is part
+of the transformation, not a follow-up — and the other five ternary fixes
+were re-verified branch-by-branch against their originals before committing.
+
 ## 2026-12-25 — R3 closed out: the missed leak, the prop-driven dialogs, and a smarter detector
 
 Re-running the detector after the R1 batches caught one leak the R3 pass had

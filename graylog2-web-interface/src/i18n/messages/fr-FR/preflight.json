@@ -116,5 +116,6 @@
   "Create policy": "Créer la politique",
   "Creating policy...": "Création de la politique ...",
   "Enter lifetime": "Saisir la durée de validité",
-  "Select Unit": "Sélectionner l’unité"
+  "Select Unit": "Sélectionner l’unité",
+  "{productName} Data Node": "{productName} Data Node"
 }

@@ -17,6 +17,7 @@
 import styled, { css } from 'styled-components';
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import { Label } from 'components/bootstrap';
 import { HoverForHelp } from 'components/common';
 import usePipelineRulesMetadata from 'components/rules/hooks/usePipelineRulesMetadata';
@@ -87,7 +88,14 @@ const RuleDeprecationInfo = ({ pipelineId = undefined, ruleId = undefined, showF
   return (
     <DeprecatedLabel bsStyle="warning">
       <span>{t('Deprecated Function')}</span>
-      <HoverForHelp trigger="hover" type="info" title={`This ${showFor} contains at least one deprecated function:`}>
+      <HoverForHelp
+        trigger="hover"
+        type="info"
+        title={translate(
+          showFor === 'rule'
+            ? 'This rule contains at least one deprecated function:'
+            : 'This pipeline contains at least one deprecated function:',
+        )}>
         <StyledList>
           {deprecatedFunctions?.map((func) => (
             <li key={func}>{func}</li>

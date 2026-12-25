@@ -246,5 +246,12 @@
   "Collectors that haven't reported within this time are permanently removed.": "Collectors that haven't reported within this time are permanently removed.",
   "The ingest endpoint is system-managed. Collectors connect here automatically.": "The ingest endpoint is system-managed. Collectors connect here automatically.",
   "Ingest endpoints receive log data from collectors via OpenTelemetry (OTLP). The external address that is pushed to managed collectors as their data destination. It must route to a running collector ingest input. This is typically the address of a load balancer or the server itself.": "Ingest endpoints receive log data from collectors via OpenTelemetry (OTLP). The external address that is pushed to managed collectors as their data destination. It must route to a running collector ingest input. This is typically the address of a load balancer or the server itself.",
-  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts."
+  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.",
+  "Reassign instance": "Reassign instance",
+  "Reassign instances": "Reassign instances",
+  "Show all {count} attributes": "Show all {count} attributes",
+  "Showing messages received since {duration}": "Showing messages received since {duration}",
+  "Showing messages received since {duration} - checking every few seconds": "Showing messages received since {duration} - checking every few seconds",
+  "Showing Collector system messages received since {duration}": "Showing Collector system messages received since {duration}",
+  "Showing Collector system messages received since {duration} - checking every few seconds": "Showing Collector system messages received since {duration} - checking every few seconds"
 }

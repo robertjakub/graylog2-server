@@ -103,5 +103,11 @@
   "You are about to delete configuration \"{name}\". Are you sure?": "You are about to delete configuration \"{name}\". Are you sure?",
   "Collector Status": "Collector Status",
   "Log Collectors": "Log Collectors",
-  "Clear all": "Clear all"
+  "Clear all": "Clear all",
+  "{configName} is selected": "{configName} is selected",
+  "Assigned from tags: {tags}": "Assigned from tags: {tags}",
+  "Remove {configName}": "Remove {configName}",
+  "Create collector": "Create collector",
+  "Update collector": "Update collector",
+  "Create configuration": "Create configuration"
 }

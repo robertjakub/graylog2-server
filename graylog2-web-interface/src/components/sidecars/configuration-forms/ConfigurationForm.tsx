@@ -356,7 +356,7 @@ const ConfigurationForm = ({
             <Row>
               <Col md={12}>
                 <FormSubmit
-                  submitButtonText={`${action === 'create' ? 'Create' : 'Update'} configuration`}
+                  submitButtonText={translate(action === 'create' ? 'Create configuration' : 'Update configuration')}
                   disabledSubmit={_hasErrors()}
                   onCancel={_onCancel}
                 />

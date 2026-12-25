@@ -17,6 +17,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Tabs, Alert } from 'components/bootstrap';
 import CACreateForm from 'components/datanode/DataNodeConfiguration/CACreateForm';
 import CAUpload from 'components/datanode/DataNodeConfiguration/CAUpload';
@@ -64,7 +65,12 @@ const CAConfiguration = () => {
           'If your existing cluster uses certificates, by default these will get replaced with the {product} CA and automatically generated certificates during provisioning of the data nodes in the next step. If you want to include your own CA, you can upload an existing certificate. Please see {link} for more information.',
           {
             product: productName,
-            link: <DocumentationLink page="graylog-data-node" text={`${productName} Data Node - Getting Started`} />,
+            link: (
+              <DocumentationLink
+                page="graylog-data-node"
+                text={translate('{productName} Data Node - Getting Started', { productName })}
+              />
+            ),
           },
         )}
       </StyledAlert>

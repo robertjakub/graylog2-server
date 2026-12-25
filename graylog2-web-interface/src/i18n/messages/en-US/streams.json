@@ -160,5 +160,12 @@
   "must": "must",
   "must not": "must not",
   "Are you sure you want to delete the {title} rule?": "Are you sure you want to delete the {title} rule?",
-  "Stream:": "Stream:"
+  "Stream:": "Stream:",
+  "Switch matching type to ALL": "Switch matching type to ALL",
+  "Switch matching type to ANY": "Switch matching type to ANY",
+  "Archiving is enabled": "Archiving is enabled",
+  "Archiving is disabled": "Archiving is disabled",
+  "Average processing time: {value} ms (last 15 minutes)": "Average processing time: {value} ms (last 15 minutes)",
+  "Max processing time: {value} ms (last 15 minutes)": "Max processing time: {value} ms (last 15 minutes)",
+  "{count} messages in the last 24 hours": "{count} messages in the last 24 hours"
 }

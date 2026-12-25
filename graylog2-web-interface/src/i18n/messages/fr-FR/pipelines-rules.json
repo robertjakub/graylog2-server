@@ -143,5 +143,9 @@
   "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.": "Voulez-vous vraiment supprimer le pipeline {title} ? Cette action est irréversible.",
   "Idle": "Inactif",
   "Deprecated": "Obsolète",
-  "Do you really want to delete rule \"{title}\"?": "Voulez-vous vraiment supprimer la règle « {title} » ?"
+  "Do you really want to delete rule \"{title}\"?": "Voulez-vous vraiment supprimer la règle « {title} » ?",
+  "This rule contains at least one deprecated function:": "Cette règle contient au moins une fonction obsolète :",
+  "This pipeline contains at least one deprecated function:": "Ce pipeline contient au moins une fonction obsolète :",
+  "Delete condition": "Supprimer la condition",
+  "Delete action": "Supprimer l’action"
 }

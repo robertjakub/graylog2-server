@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { IconButton } from 'components/common';
 
 const Section = styled.div(
@@ -43,7 +44,7 @@ const ExpandableSection = ({ title, children = null }: React.PropsWithChildren<{
         <h2>{title}</h2>
         <IconButton
           onClick={onToggle}
-          title={`${open ? 'Close' : 'Open'} ${title} section`}
+          title={translate(open ? 'Close {title} section' : 'Open {title} section', { title })}
           name={open ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
         />
       </Header>

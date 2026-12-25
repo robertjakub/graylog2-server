@@ -19,6 +19,7 @@ import * as React from 'react';
 import { useState, useRef, useEffect } from 'react';
 import URI from 'urijs';
 
+import { translate } from 'i18n/translate';
 import type { ConfigurationFormData } from 'components/configurationforms';
 import { ConfigurationForm } from 'components/configurationforms';
 import type { Output } from 'hooks/useOutputs';
@@ -73,7 +74,7 @@ const EditOutputButton = ({ output, disabled = false, onUpdate, getTypeDefinitio
         ref={configFormRef}
         key={`configuration-form-output-${output.id}`}
         configFields={typeDefinition}
-        title={`Editing Output ${output.title}`}
+        title={translate('Editing Output {title}', { title: output.title })}
         typeName={output.type}
         titleHelpText={t('Select a name of your new output that describes it.')}
         submitAction={handleUpdate}

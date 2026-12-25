@@ -98,7 +98,9 @@ const MigrationDatanodeList = ({ showProvisioningState = true }: Props) => {
                     {!datanode.version_compatible && (
                       <Icon
                         name="warning"
-                        title={`This version is incompatible with your current ${productName} version.`}
+                        title={translate('This version is incompatible with your current {productName} version.', {
+                          productName,
+                        })}
                       />
                     )}
                     {datanode.datanode_version}

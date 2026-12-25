@@ -594,5 +594,9 @@
   "Drag handle for {title}": "Ziehelement für {title}",
   "Select type single date": "Typ auswählen: Einzeldatum",
   "Select type range": "Typ auswählen: Zeitraum",
-  "Edit {column} filter": "{column}-Filter bearbeiten"
+  "Edit {column} filter": "{column}-Filter bearbeiten",
+  "Create Grok Pattern {name}": "Grok-Muster {name} erstellen",
+  "Edit Grok Pattern {name}": "Grok-Muster {name} bearbeiten",
+  "Create pattern": "Muster erstellen",
+  "Update pattern": "Muster aktualisieren"
 }

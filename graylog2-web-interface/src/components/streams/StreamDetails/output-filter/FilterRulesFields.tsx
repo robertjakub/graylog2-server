@@ -136,7 +136,7 @@ const FilterRulesFields = ({ type }: Props) => {
       </Section>
       {blockToDelete && (
         <ConfirmDialog
-          title={`Delete ${blockToDelete.type}`}
+          title={translate(blockToDelete.type === 'condition' ? 'Delete condition' : 'Delete action')}
           show
           onConfirm={() => {
             deleteBlock(blockToDelete.orderIndex, blockToDelete.type);

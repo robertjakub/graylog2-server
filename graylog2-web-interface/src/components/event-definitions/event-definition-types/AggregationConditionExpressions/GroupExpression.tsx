@@ -18,6 +18,7 @@ import React from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { ClearFloat } from 'components/common';
 import { replaceBooleanExpressionOperatorInGroup } from 'logic/alerts/AggregationExpressionConfig';
 import type { EventDefinition } from 'components/event-definitions/event-definitions-types';
@@ -63,7 +64,7 @@ const GroupExpression = ({
       <BooleanOperatorSelector
         operator={expression.operator}
         onOperatorChange={handleOperatorChange}
-        placeholder={`Boolean operator group ${level + 1}`}
+        placeholder={translate('Boolean operator group {group}', { group: level + 1 })}
       />
       <ClearFloat />
       <Group>

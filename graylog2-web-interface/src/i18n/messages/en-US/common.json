@@ -948,5 +948,10 @@
   "Filter {column}": "Filter {column}",
   "Toggle {section} section": "Toggle {section} section",
   "{label}. Double-click to reset.": "{label}. Double-click to reset.",
-  "{count} more viewers": "{count} more viewers"
+  "{count} more viewers": "{count} more viewers",
+  "Add {field}": "Add {field}",
+  "Select {field}": "Select {field}",
+  "runtime: {duration}": "runtime: {duration}",
+  "PII suspect: {suspect}": "PII suspect: {suspect}",
+  "Required permissions: {permissions}.": "Required permissions: {permissions}."
 }

@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled from 'styled-components';
 import { PluginStore } from 'graylog-web-plugin/plugin';
 
+import { translate } from 'i18n/translate';
 import { Tooltip, StatusIcon } from 'components/common';
 
 type Props = {
@@ -34,7 +35,10 @@ const IndexSetArchivingCell = ({ isArchivingEnabled, streamId }: Props) => {
 
   return (
     <StyledDiv>
-      <Tooltip withArrow position="right" label={`Archiving is ${isArchivingEnabled ? 'enabled' : 'disabled'}`}>
+      <Tooltip
+        withArrow
+        position="right"
+        label={translate(isArchivingEnabled ? 'Archiving is enabled' : 'Archiving is disabled')}>
         <StatusIcon active={isArchivingEnabled} />
       </Tooltip>
       {StreamIndexSetDataLakeWarning && (

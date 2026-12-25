@@ -60,7 +60,7 @@ const EditOutputButton = ({
           cancelAction={() => onModalClose()}
           key={`configuration-form-output-${output.id}`}
           configFields={typeDefinition}
-          title={`Editing Output ${output.title}`}
+          title={translate('Editing Output {title}', { title: output.title })}
           typeName={output.type}
           titleHelpText={t('Select a name of your new output that describes it.')}
           submitAction={handleSubmit}

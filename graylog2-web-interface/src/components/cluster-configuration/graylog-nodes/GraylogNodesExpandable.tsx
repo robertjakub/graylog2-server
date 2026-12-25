@@ -16,6 +16,7 @@
  */
 import React, { useCallback, useMemo, useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import { PaginatedEntityTable } from 'components/common';
 import type { ColumnSchema } from 'components/common/EntityDataTable';
 import type { FetchOptions } from 'components/common/PaginatedEntityTable/useFetchEntities';
@@ -69,7 +70,7 @@ const GraylogNodesExpandable = ({
 
   return (
     <ClusterNodesSectionWrapper
-      title={`${productName} Nodes`}
+      title={translate('{productName} Nodes', { productName })}
       titleCount={totalGraylogNodes}
       onTitleCountClick={onSelectNodeType ?? null}
       collapsible={collapsible}>

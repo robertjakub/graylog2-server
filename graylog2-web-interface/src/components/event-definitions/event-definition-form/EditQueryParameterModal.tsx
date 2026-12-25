@@ -119,7 +119,7 @@ const EditQueryParameterModal = ({ queryParameters, onChange, queryParameter: in
 
       <BootstrapModalForm
         show={showModal}
-        title={`Declare Query Parameter "${initialParameter.name}"`}
+        title={translate('Declare Query Parameter "{name}"', { name: initialParameter.name })}
         data-telemetry-title={translate('Declare Query Parameter')}
         onSubmitForm={handleSave}
         onCancel={handleClose}

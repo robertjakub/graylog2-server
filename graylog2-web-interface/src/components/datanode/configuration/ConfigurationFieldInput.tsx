@@ -128,7 +128,7 @@ const ConfigurationFieldInput = ({ parameter, canEdit, canDelete, selectedUnit, 
     parameter.set_value != null && canEdit ? (
       <Button
         type="button"
-        aria-label={`Reset value for ${label}`}
+        aria-label={translate('Reset value for {label}', { label })}
         disabled={disabled || !canDelete || isResetPending}
         onClick={resetValue}>
         {translate('Reset value')}
@@ -246,7 +246,7 @@ const ConfigurationFieldInput = ({ parameter, canEdit, canDelete, selectedUnit, 
                     type="button"
                     bsStyle="transparent"
                     bsSize="xsmall"
-                    aria-label={`About the value for ${label}`}>
+                    aria-label={translate('About the value for {label}', { label })}>
                     <Icon name="help" type="regular" />
                   </Button>
                 </Tooltip>

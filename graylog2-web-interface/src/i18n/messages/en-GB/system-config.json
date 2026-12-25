@@ -171,5 +171,6 @@
   "Could not load the Welcome page configuration": "Could not load the Welcome page configuration",
   "Could not update configuration: {configType}": "Could not update configuration: {configType}",
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "The configuration could not be loaded, so it was not saved to avoid overwriting it.",
-  "Not required": "Not required"
+  "Not required": "Not required",
+  "Enable {name}": "Enable {name}"
 }

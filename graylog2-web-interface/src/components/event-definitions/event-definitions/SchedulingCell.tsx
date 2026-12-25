@@ -161,10 +161,10 @@ const SchedulingInfo = ({
         trigger="click"
         rootClose
         placement="left"
-        title={`${title} details.`}
+        title={translate('{title} details.', { title })}
         overlay={detailsPopover(scheduler, clearNotifications)}
         width={500}>
-        <Icon name="info" title={`${title} details.`} bsStyle={'info'} />
+        <Icon name="info" title={translate('{title} details.', { title })} bsStyle={'info'} />
       </DetailsOverlayTrigger>
     </>
   );

@@ -116,5 +116,6 @@
   "Create policy": "Utwórz politykę odnawiania",
   "Creating policy...": "Tworzenie polityki odnawiania...",
   "Enter lifetime": "Wprowadź okres ważności",
-  "Select Unit": "Wybierz jednostkę"
+  "Select Unit": "Wybierz jednostkę",
+  "{productName} Data Node": "{productName} Data Node"
 }

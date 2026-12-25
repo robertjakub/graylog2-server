@@ -239,5 +239,6 @@
   "No extractor count available for input {title}": "Keine Extractor-Anzahl für Input {title} verfügbar",
   "extractors for {title}": "Extraktoren für {title}",
   "No message count available for input {title}": "Keine Nachrichtenanzahl für Input {title} verfügbar",
-  "messages per stream for {title}": "Nachrichten pro Stream für {title}"
+  "messages per stream for {title}": "Nachrichten pro Stream für {title}",
+  "Editing Output {title}": "Output {title} wird bearbeitet"
 }

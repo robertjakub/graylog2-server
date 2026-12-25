@@ -246,5 +246,12 @@
   "Collectors that haven't reported within this time are permanently removed.": "Collectors, die innerhalb dieses Zeitraums nicht gemeldet haben, werden dauerhaft entfernt.",
   "The ingest endpoint is system-managed. Collectors connect here automatically.": "Der Ingest-Endpunkt wird systemverwaltet. Collectors verbinden sich hier automatisch.",
   "Ingest endpoints receive log data from collectors via OpenTelemetry (OTLP). The external address that is pushed to managed collectors as their data destination. It must route to a running collector ingest input. This is typically the address of a load balancer or the server itself.": "Ingest-Endpunkte empfangen Logdaten von Collectors über OpenTelemetry (OTLP). Die externe Adresse, die an verwaltete Collectors als Datenziel übergeben wird. Sie muss an einen laufenden Collector-Ingest-Endpunkt geroutet werden. Dies ist typischerweise die Adresse eines Load Balancers oder des Servers selbst.",
-  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "Der Hostname oder die IP-Adresse, über die sich Collectors verbinden. Muss von den Collector-Hosts aus erreichbar sein."
+  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "Der Hostname oder die IP-Adresse, über die sich Collectors verbinden. Muss von den Collector-Hosts aus erreichbar sein.",
+  "Reassign instance": "Instanz neu zuweisen",
+  "Reassign instances": "Instanzen neu zuweisen",
+  "Show all {count} attributes": "Alle {count} Attribute anzeigen",
+  "Showing messages received since {duration}": "Nachrichten werden angezeigt, die seit {duration} empfangen wurden",
+  "Showing messages received since {duration} - checking every few seconds": "Nachrichten werden angezeigt, die seit {duration} empfangen wurden - wird in kurzen Abständen geprüft",
+  "Showing Collector system messages received since {duration}": "Systemnachrichten des Collectors werden angezeigt, die seit {duration} empfangen wurden",
+  "Showing Collector system messages received since {duration} - checking every few seconds": "Systemnachrichten des Collectors werden angezeigt, die seit {duration} empfangen wurden - wird in kurzen Abständen geprüft"
 }

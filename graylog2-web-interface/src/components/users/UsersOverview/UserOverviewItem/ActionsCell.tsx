@@ -148,7 +148,11 @@ const EditActions = ({
               {translate(accountStatus === 'enabled' ? 'Disable' : 'Enable')}
             </MenuItem>
           )}
-          <DeleteMenuItem id={`delete-user-${id}`} title={`Delete user ${fullName}`} onClick={_deleteUser} />
+          <DeleteMenuItem
+            id={`delete-user-${id}`}
+            title={translate('Delete user {name}', { name: fullName })}
+            onClick={_deleteUser}
+          />
         </IfPermitted>
       </MoreActions>
     </>

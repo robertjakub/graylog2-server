@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { Stream } from 'logic/streams/types';
 import { Spinner } from 'components/common';
 import { useStreamMetricsFor } from 'components/streams/StreamsOverview/StreamMetricsContext';
@@ -37,7 +38,9 @@ const MessageCountCell = ({ stream }: Props) => {
   }
 
   return (
-    <span title={`${metrics.message_count} messages in the last 24 hours`}>{formatCount(metrics.message_count)}</span>
+    <span title={translate('{count} messages in the last 24 hours', { count: metrics.message_count })}>
+      {formatCount(metrics.message_count)}
+    </span>
   );
 };
 

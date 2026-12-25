@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import useHistory from 'routing/useHistory';
 import Routes from 'routing/Routes';
 import { Row, Col, Button } from 'components/bootstrap';
@@ -396,7 +397,7 @@ const RuleBuilder = () => {
         </Row>
         {blockToDelete && (
           <ConfirmDialog
-            title={`Delete ${blockToDelete.type}`}
+            title={translate(blockToDelete.type === 'condition' ? 'Delete condition' : 'Delete action')}
             show
             onConfirm={() => {
               deleteBlock(blockToDelete.orderIndex, blockToDelete.type);

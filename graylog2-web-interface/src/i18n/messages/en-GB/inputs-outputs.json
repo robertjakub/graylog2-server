@@ -239,5 +239,6 @@
   "No extractor count available for input {title}": "No extractor count available for input {title}",
   "extractors for {title}": "extractors for {title}",
   "No message count available for input {title}": "No message count available for input {title}",
-  "messages per stream for {title}": "messages per stream for {title}"
+  "messages per stream for {title}": "messages per stream for {title}",
+  "Editing Output {title}": "Editing Output {title}"
 }

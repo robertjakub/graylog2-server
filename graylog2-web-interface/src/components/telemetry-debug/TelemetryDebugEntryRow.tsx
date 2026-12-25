@@ -79,7 +79,11 @@ const PayloadLine = ({ property, value }: { property: string; value: unknown }) 
   return (
     <div>
       &quot;{property}&quot;:{' '}
-      {suspect ? <SuspectValue title={`PII suspect: ${suspect}`}>{rendered}</SuspectValue> : rendered}
+      {suspect ? (
+        <SuspectValue title={translate('PII suspect: {suspect}', { suspect })}>{rendered}</SuspectValue>
+      ) : (
+        rendered
+      )}
     </div>
   );
 };

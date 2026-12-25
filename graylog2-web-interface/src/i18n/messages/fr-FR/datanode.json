@@ -360,5 +360,11 @@
   "Resume processing": "Reprendre le traitement des messages",
   "Upgraded": "Mis à niveau",
   "Data Nodes found:": "Data Nodes trouvés :",
-  "Discard your unsaved configuration changes?": "Abandonner vos modifications de configuration non enregistrées ?"
+  "Discard your unsaved configuration changes?": "Abandonner vos modifications de configuration non enregistrées ?",
+  "{productName} Nodes": "Nœuds {productName}",
+  "This version is incompatible with your current {productName} version.": "Cette version est incompatible avec votre version actuelle de {productName}.",
+  "Reset value for {label}": "Réinitialiser la valeur pour {label}",
+  "About the value for {label}": "À propos de la valeur pour {label}",
+  "There was an error while estimating your journal throughput: {error}": "Une erreur s’est produite lors de l’estimation du débit du journal : {error}",
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Premiers pas"
 }

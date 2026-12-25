@@ -345,5 +345,15 @@
   "clear": "löschen",
   "Event Fields": "Ereignisfelder",
   "Manage Notifications": "Benachrichtigungen verwalten",
-  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Möchten Sie diese Seite wirklich verlassen und Ihre Änderungen verlieren? Diese Aktion kann nicht rückgängig gemacht werden."
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Möchten Sie diese Seite wirklich verlassen und Ihre Änderungen verlieren? Diese Aktion kann nicht rückgängig gemacht werden.",
+  "Declare Query Parameter \"{name}\"": "Query-Parameter \"{name}\" deklarieren",
+  "Boolean operator group {group}": "Gruppe bool’scher Operatoren {group}",
+  "{title} details.": "Details: {title}.",
+  "Update notification": "Benachrichtigung aktualisieren",
+  "Close {title} section": "{title}-Bereich schließen",
+  "Open {title} section": "{title}-Bereich öffnen",
+  "Mark event \"{id}\" as reviewed": "Event \"{id}\" als überprüft markieren",
+  "Mark event \"{id}\" as not reviewed": "Event \"{id}\" als nicht überprüft markieren",
+  "Remove event \"{id}\" from list": "Event \"{id}\" aus der Liste entfernen",
+  "Show full message for: {title}": "Vollständige Nachricht für: {title} anzeigen"
 }

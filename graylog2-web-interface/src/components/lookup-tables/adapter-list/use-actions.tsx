@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useCallback, useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import useHistory from 'routing/useHistory';
 import Routes from 'routing/Routes';
 import { MenuItem, DeleteMenuItem, BootstrapModalConfirm } from 'components/bootstrap';
@@ -59,7 +60,11 @@ function Actions({ adapter }: ActionsProps) {
 
   return (
     <>
-      <MoreActionsMenu id={adapter.id} size="lg" pullRight title={`More Actions for ${adapter.name}`}>
+      <MoreActionsMenu
+        id={adapter.id}
+        size="lg"
+        pullRight
+        title={translate('More Actions for {name}', { name: adapter.name })}>
         <MenuItem onSelect={handleEdit}>{t('Edit')}</MenuItem>
         <MenuItem divider />
         <DeleteMenuItem onSelect={() => setShowDeleteModal(true)}>{t('Delete')}</DeleteMenuItem>

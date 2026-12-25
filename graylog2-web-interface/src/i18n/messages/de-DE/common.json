@@ -948,5 +948,10 @@
   "Filter {column}": "Nach {column} filtern",
   "Toggle {section} section": "Bereich {section} ein-/ausblenden",
   "{label}. Double-click to reset.": "{label}. Doppelklick zum Zurücksetzen.",
-  "{count} more viewers": "{count} weitere Betrachter"
+  "{count} more viewers": "{count} weitere Betrachter",
+  "Add {field}": "{field} hinzufügen",
+  "Select {field}": "{field} auswählen",
+  "runtime: {duration}": "Laufzeit: {duration}",
+  "PII suspect: {suspect}": "PII-Verdacht: {suspect}",
+  "Required permissions: {permissions}.": "Erforderliche Berechtigungen: {permissions}."
 }

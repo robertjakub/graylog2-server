@@ -300,5 +300,6 @@
   "Verify Connection & Proceed": "Verify Connection & Proceed",
   "Verify Stream & Format": "Verify Stream & Format",
   "HTTP Connection Timeout": "HTTP Connection Timeout",
-  "OVERVIEW": "OVERVIEW"
+  "OVERVIEW": "OVERVIEW",
+  "Toggle {label} field input": "Toggle {label} field input"
 }

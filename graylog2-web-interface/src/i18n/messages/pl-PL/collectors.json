@@ -246,5 +246,12 @@
   "Collectors that haven't reported within this time are permanently removed.": "Collectors, które nie zgłosiły się w tym czasie, są trwale usuwane.",
   "The ingest endpoint is system-managed. Collectors connect here automatically.": "Endpoint ingest jest zarządzany przez system. Collectors łączą się z nim automatycznie.",
   "Ingest endpoints receive log data from collectors via OpenTelemetry (OTLP). The external address that is pushed to managed collectors as their data destination. It must route to a running collector ingest input. This is typically the address of a load balancer or the server itself.": "Endpointy ingest odbierają dane logów od collectors przez OpenTelemetry (OTLP). Zewnętrzny adres przekazywany zarządzanym collectors jako miejsce docelowe danych. Musi prowadzić do działającego inputu ingest collector. Zwykle jest to adres load balancera lub samego serwera.",
-  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "Nazwa hosta lub adres IP, którego będą używać collectors. Musi być osiągalny z hostów collectors."
+  "The hostname or IP address that Collectors will use to connect. Must be reachable from Collector hosts.": "Nazwa hosta lub adres IP, którego będą używać collectors. Musi być osiągalny z hostów collectors.",
+  "Reassign instance": "Przypisz ponownie instancję",
+  "Reassign instances": "Przypisz ponownie instancje",
+  "Show all {count} attributes": "Pokaż wszystkie {count} atrybuty",
+  "Showing messages received since {duration}": "Wyświetlanie wiadomości odebranych od {duration}",
+  "Showing messages received since {duration} - checking every few seconds": "Wyświetlanie wiadomości odebranych od {duration} - sprawdzanie co kilka sekund",
+  "Showing Collector system messages received since {duration}": "Wyświetlanie wiadomości systemowych Collectora odebranych od {duration}",
+  "Showing Collector system messages received since {duration} - checking every few seconds": "Wyświetlanie wiadomości systemowych Collectora odebranych od {duration} - sprawdzanie co kilka sekund"
 }

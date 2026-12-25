@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Input } from 'components/bootstrap';
 import ConfirmDialog from 'components/common/ConfirmDialog';
 import UserNotification from 'util/UserNotification';
@@ -101,7 +102,7 @@ const MatchingTypeSwitcher = ({ stream, onChange }: Props) => {
       {matchingType && (
         <ConfirmDialog
           show
-          title={`Switch matching type to ${matchingType === 'AND' ? 'ALL' : 'ANY'}`}
+          title={translate(matchingType === 'AND' ? 'Switch matching type to ALL' : 'Switch matching type to ANY')}
           onConfirm={() => handleTypeChange(matchingType)}
           onCancel={() => setMatchingType(undefined)}>
           {t(

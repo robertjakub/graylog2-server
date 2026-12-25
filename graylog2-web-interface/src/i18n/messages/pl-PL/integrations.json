@@ -300,5 +300,6 @@
   "Verify Connection & Proceed": "Zweryfikuj połączenie i kontynuuj",
   "Verify Stream & Format": "Zweryfikuj strumień i format",
   "HTTP Connection Timeout": "Limit czasu połączenia HTTP",
-  "OVERVIEW": "PRZEGLĄD"
+  "OVERVIEW": "PRZEGLĄD",
+  "Toggle {label} field input": "Przełącz pole wejścia {label}"
 }

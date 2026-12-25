@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import useExpandedSections from 'components/common/EntityDataTable/hooks/useExpandedSections';
 import type { NotificationType } from 'components/notifications/types';
 
@@ -42,7 +43,7 @@ const TitleCell = ({ row }: Props) => {
     <TitleButton
       type="button"
       onClick={() => toggleSection(row.id, 'body')}
-      aria-label={`Show full message for: ${row.title}`}>
+      aria-label={translate('Show full message for: {title}', { title: row.title })}>
       {row.title}
     </TitleButton>
   );

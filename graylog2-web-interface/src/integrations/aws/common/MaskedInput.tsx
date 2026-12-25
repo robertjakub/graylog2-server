@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Icon } from 'components/common';
 
 import ValidatedInput from './ValidatedInput';
@@ -43,7 +44,9 @@ const MaskedInput = ({ className = undefined, label, ...props }: MaskedInputProp
   const toggleLabel = (
     <LabelWrapper>
       {label}
-      <ToggleMask onClick={() => setMasked(!masked)} aria-description={`Toggle ${label} field input`}>
+      <ToggleMask
+        onClick={() => setMasked(!masked)}
+        aria-description={translate('Toggle {label} field input', { label })}>
         <Icon name={masked ? 'visibility_off' : 'visibility'} />
       </ToggleMask>
     </LabelWrapper>

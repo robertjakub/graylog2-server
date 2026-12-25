@@ -594,5 +594,9 @@
   "Drag handle for {title}": "Drag handle for {title}",
   "Select type single date": "Select type single date",
   "Select type range": "Select type range",
-  "Edit {column} filter": "Edit {column} filter"
+  "Edit {column} filter": "Edit {column} filter",
+  "Create Grok Pattern {name}": "Create Grok Pattern {name}",
+  "Edit Grok Pattern {name}": "Edit Grok Pattern {name}",
+  "Create pattern": "Create pattern",
+  "Update pattern": "Update pattern"
 }

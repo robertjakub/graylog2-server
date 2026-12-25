@@ -242,5 +242,8 @@
   "It is still assigned to {count, plural, one{# user} other{# users}}.": "Il est toujours attribué à {count, plural, one{# utilisateur} other{# utilisateurs}}.",
   "Change the capability for {title}": "Modifier la capacité pour {title}",
   "Remove sharing for {title}": "Supprimer le partage pour {title}",
-  "sharing details ({counts})": "détails de partage ({counts})"
+  "sharing details ({counts})": "détails de partage ({counts})",
+  "Failed to edit authentication service": "Échec de la modification du service d’authentification",
+  "Failed to create authentication service": "Échec de la création du service d’authentification",
+  "Delete user {name}": "Supprimer l’utilisateur {name}"
 }

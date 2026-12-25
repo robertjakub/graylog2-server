@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Link, RelativeTime, SimpleGrid, Spoiler } from 'components/common';
 import Routes from 'routing/Routes';
 import { defaultCompare } from 'logic/DefaultCompare';
@@ -110,7 +111,7 @@ const CollectorFactsSection = ({ instance, fleetName, onFleetLinkClick = undefin
       {attributes.length > 0 && (
         <AttributesSpoiler
           maxHeight={0}
-          showLabel={`Show all ${attributes.length} attributes`}
+          showLabel={translate('Show all {count} attributes', { count: attributes.length })}
           hideLabel="Hide attributes">
           <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md" verticalSpacing="sm">
             {attributes.map(([key, value]) => (

@@ -594,5 +594,9 @@
   "Drag handle for {title}": "Uchwyt przeciągania {title}",
   "Select type single date": "Wybierz typ: pojedyncza data",
   "Select type range": "Wybierz typ: zakres",
-  "Edit {column} filter": "Edytuj filtr {column}"
+  "Edit {column} filter": "Edytuj filtr {column}",
+  "Create Grok Pattern {name}": "Utwórz wzorzec Grok {name}",
+  "Edit Grok Pattern {name}": "Edytuj wzorzec Grok {name}",
+  "Create pattern": "Utwórz wzorzec",
+  "Update pattern": "Zaktualizuj wzorzec"
 }

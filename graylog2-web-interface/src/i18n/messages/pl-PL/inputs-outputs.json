@@ -239,5 +239,6 @@
   "No extractor count available for input {title}": "Brak liczby ekstraktorów dla źródła {title}",
   "extractors for {title}": "ekstraktory dla {title}",
   "No message count available for input {title}": "Brak liczby wiadomości dla źródła {title}",
-  "messages per stream for {title}": "wiadomości na strumień dla {title}"
+  "messages per stream for {title}": "wiadomości na strumień dla {title}",
+  "Editing Output {title}": "Edycja wyjścia {title}"
 }

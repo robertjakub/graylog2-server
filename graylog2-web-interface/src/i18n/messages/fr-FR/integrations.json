@@ -300,5 +300,6 @@
   "Verify Connection & Proceed": "Vérifier la connexion et continuer",
   "Verify Stream & Format": "Vérifier le flux et le format",
   "HTTP Connection Timeout": "Délai d’attente de connexion HTTP",
-  "OVERVIEW": "APERÇU"
+  "OVERVIEW": "APERÇU",
+  "Toggle {label} field input": "Basculer la saisie du champ {label}"
 }

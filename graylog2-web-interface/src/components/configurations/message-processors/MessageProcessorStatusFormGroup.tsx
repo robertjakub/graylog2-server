@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useFormikContext } from 'formik';
 
+import { translate } from 'i18n/translate';
 import type { FormConfig } from 'components/configurations/message-processors/Types';
 import { naturalSortIgnoreCase } from 'util/SortUtils';
 import isProcessorEnabled from 'components/configurations/helpers';
@@ -42,7 +43,7 @@ const MessageProcessorStatusFormGroup = () => {
         <td>
           <input
             type="checkbox"
-            aria-label={`Enable ${processor.name}`}
+            aria-label={translate('Enable {name}', { name: processor.name })}
             checked={enabled}
             onChange={() =>
               setFieldValue('disabled_processors', toggleProcessorStatus(processor.class_name, enabled, formValues))

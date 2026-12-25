@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import { PluginStore } from 'graylog-web-plugin/plugin';
 
+import { translate } from 'i18n/translate';
 import { FormSubmit, Select, Spinner } from 'components/common';
 import { Alert, Button, Col, ControlLabel, FormGroup, HelpBlock, Row, Input } from 'components/bootstrap';
 import { getValueFromInput } from 'util/FormsUtils';
@@ -226,7 +227,7 @@ const EventNotificationForm = ({
           {!embedded && (
             <FormSubmit
               disabledSubmit={!isSubmitEnabled}
-              submitButtonText={`${isNew ? 'Create' : 'Update'} notification`}
+              submitButtonText={translate(isNew ? 'Create notification' : 'Update notification')}
               onCancel={onCancel}
             />
           )}

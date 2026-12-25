@@ -52,7 +52,7 @@ const FieldTypeActions = ({ onSubmitCallback, fieldType, indexSetId }: Props) =>
         role="button"
         bsSize="xsmall"
         disabled={fieldType.isReserved}
-        title={`Edit field type for ${fieldType.fieldName}`}
+        title={translate('Edit field type for {fieldName}', { fieldName: fieldType.fieldName })}
         tabIndex={0}>
         {translate('Edit')}{' '}
         {fieldType.isReserved && (

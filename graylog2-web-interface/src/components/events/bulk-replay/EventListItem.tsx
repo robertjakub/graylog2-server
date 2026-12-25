@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import IconButton from 'components/common/IconButton';
 import type { Event } from 'components/events/events/types';
 import { Icon } from 'components/common';
@@ -101,7 +102,9 @@ const EventListItem = ({
       title={isDropdown ? 'Show Selected Events' : undefined}>
       <CompletedButton
         onClick={_markItemAsDone}
-        title={`Mark event "${event?.id}" as ${done ? 'not' : ''} reviewed`}
+        title={translate(done ? 'Mark event "{id}" as not reviewed' : 'Mark event "{id}" as reviewed', {
+          id: event?.id,
+        })}
         name="verified"
         iconType={done ? 'solid' : 'regular'}
         $done={done}
@@ -110,7 +113,11 @@ const EventListItem = ({
       {isDropdown ? (
         <Icon name="arrow_drop_down" />
       ) : (
-        <IconButton onClick={_removeItem} title={`Remove event "${event?.id}" from list`} name="delete" />
+        <IconButton
+          onClick={_removeItem}
+          title={translate('Remove event "{id}" from list', { id: event?.id })}
+          name="delete"
+        />
       )}
     </StyledItem>
   );

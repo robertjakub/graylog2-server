@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useRef, useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import { ButtonToolbar, MenuItem, DeleteMenuItem } from 'components/bootstrap';
 import { IconButton, IfPermitted, LinkContainer } from 'components/common';
 import { MoreActions } from 'components/common/EntityDataTable';
@@ -67,7 +68,12 @@ const IndexSetActions = ({ indexSet }: Props) => {
     <ButtonToolbar>
       <IfPermitted permissions="searches:relative">
         <LinkContainer to={Routes.search(`_index:${indexSet.index_prefix}_*`, undefined)}>
-          <IconButton name="search" title={`Search in index set ${indexSet.title}`} bsStyle="default" size="xsmall" />
+          <IconButton
+            name="search"
+            title={translate('Search in index set {title}', { title: indexSet.title })}
+            bsStyle="default"
+            size="xsmall"
+          />
         </LinkContainer>
       </IfPermitted>
       <MoreActions>

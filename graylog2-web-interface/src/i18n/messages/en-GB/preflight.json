@@ -116,5 +116,6 @@
   "Create policy": "Create policy",
   "Creating policy...": "Creating policy...",
   "Enter lifetime": "Enter lifetime",
-  "Select Unit": "Select Unit"
+  "Select Unit": "Select Unit",
+  "{productName} Data Node": "{productName} Data Node"
 }

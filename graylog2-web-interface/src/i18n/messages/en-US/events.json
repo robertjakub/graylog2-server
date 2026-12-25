@@ -345,5 +345,15 @@
   "clear": "clear",
   "Event Fields": "Event Fields",
   "Manage Notifications": "Manage Notifications",
-  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Do you really want to abandon this page and lose your changes? This action cannot be undone."
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Do you really want to abandon this page and lose your changes? This action cannot be undone.",
+  "Declare Query Parameter \"{name}\"": "Declare Query Parameter \"{name}\"",
+  "Boolean operator group {group}": "Boolean operator group {group}",
+  "{title} details.": "{title} details.",
+  "Update notification": "Update notification",
+  "Close {title} section": "Close {title} section",
+  "Open {title} section": "Open {title} section",
+  "Mark event \"{id}\" as reviewed": "Mark event \"{id}\" as reviewed",
+  "Mark event \"{id}\" as not reviewed": "Mark event \"{id}\" as not reviewed",
+  "Remove event \"{id}\" from list": "Remove event \"{id}\" from list",
+  "Show full message for: {title}": "Show full message for: {title}"
 }

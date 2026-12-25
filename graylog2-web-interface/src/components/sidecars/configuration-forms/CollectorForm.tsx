@@ -356,7 +356,7 @@ class CollectorForm extends React.Component<
           <Row>
             <Col md={12}>
               <FormSubmit
-                submitButtonText={`${action === 'create' ? 'Create' : 'Update'} collector`}
+                submitButtonText={translate(action === 'create' ? 'Create collector' : 'Update collector')}
                 disabledSubmit={this.hasErrors()}
                 onCancel={this._onCancel}
               />

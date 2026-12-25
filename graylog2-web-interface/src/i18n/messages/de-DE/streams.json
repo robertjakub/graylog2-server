@@ -160,5 +160,12 @@
   "must": "muss",
   "must not": "darf nicht",
   "Are you sure you want to delete the {title} rule?": "Möchten Sie die Regel \"{title}\" wirklich löschen?",
-  "Stream:": "Stream:"
+  "Stream:": "Stream:",
+  "Switch matching type to ALL": "Matching-Typ auf ALL wechseln",
+  "Switch matching type to ANY": "Matching-Typ auf ANY wechseln",
+  "Archiving is enabled": "Archivierung ist aktiviert",
+  "Archiving is disabled": "Archivierung ist deaktiviert",
+  "Average processing time: {value} ms (last 15 minutes)": "Durchschnittliche Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
+  "Max processing time: {value} ms (last 15 minutes)": "Maximale Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
+  "{count} messages in the last 24 hours": "{count} Nachrichten in den letzten 24 Stunden"
 }

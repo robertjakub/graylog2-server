@@ -56,7 +56,9 @@ const SubmitAllError = ({ error, backendId }: { error: FetchError; backendId: st
       <Alert
         bsStyle="danger"
         style={{ wordBreak: 'break-word' }}
-        title={`Failed to ${backendId ? 'edit' : 'create'} authentication service`}>
+        title={translate(
+          backendId ? 'Failed to edit authentication service' : 'Failed to create authentication service',
+        )}>
         {error?.message && (
           <>
             {error.message}

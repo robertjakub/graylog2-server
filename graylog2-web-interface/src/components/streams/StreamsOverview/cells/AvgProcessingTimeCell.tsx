@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { Stream } from 'logic/streams/types';
 import { Spinner } from 'components/common';
 import { useStreamMetricsFor } from 'components/streams/StreamsOverview/StreamMetricsContext';
@@ -39,7 +40,9 @@ const AvgProcessingTimeCell = ({ stream }: Props) => {
   return (
     <ProcessingTimeBadge
       ms={metrics.avg_processing_time_ms}
-      title={`Average processing time: ${metrics.avg_processing_time_ms.toFixed(2)} ms (last 15 minutes)`}
+      title={translate('Average processing time: {value} ms (last 15 minutes)', {
+        value: metrics.avg_processing_time_ms.toFixed(2),
+      })}
     />
   );
 };

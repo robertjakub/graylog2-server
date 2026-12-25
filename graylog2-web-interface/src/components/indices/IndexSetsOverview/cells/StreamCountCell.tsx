@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
 
 import { STREAMS_SECTION } from '../Constants';
@@ -30,7 +31,7 @@ const StreamCountCell = ({ indexSet }: Props) => (
     entityId={indexSet.id}
     section={STREAMS_SECTION}
     count={indexSet.stream_count}
-    label={`associated streams for ${indexSet.title}`}
+    label={translate('associated streams for {title}', { title: indexSet.title })}
   />
 );
 

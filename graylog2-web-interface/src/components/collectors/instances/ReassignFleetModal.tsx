@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useCallback } from 'react';
 import { Formik, Form } from 'formik';
 
+import { translate } from 'i18n/translate';
 import { Modal } from 'components/bootstrap';
 import { Select, Spinner } from 'components/common';
 import ModalSubmit from 'components/common/ModalSubmit';
@@ -148,7 +149,7 @@ const ReassignFleetModal = ({
             </Modal.Body>
             <Modal.Footer>
               <ModalSubmit
-                submitButtonText={`Reassign ${descriptor}`}
+                submitButtonText={translate(instanceCount === 1 ? 'Reassign instance' : 'Reassign instances')}
                 submitLoadingText={t('Reassigning...')}
                 onCancel={onClose}
                 disabledSubmit={!values.fleetId || isValidating}

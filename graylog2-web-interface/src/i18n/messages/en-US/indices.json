@@ -329,5 +329,8 @@
   "Illuminate": "Illuminate",
   "closed": "closed",
   "reopened": "reopened",
-  "{distribution} cluster": "{distribution} cluster"
+  "{distribution} cluster": "{distribution} cluster",
+  "Edit field type for {fieldName}": "Edit field type for {fieldName}",
+  "Search in index set {title}": "Search in index set {title}",
+  "associated streams for {title}": "associated streams for {title}"
 }

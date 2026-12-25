@@ -360,5 +360,11 @@
   "Resume processing": "Wznów przetwarzanie wiadomości",
   "Upgraded": "Zaktualizowany",
   "Data Nodes found:": "Znalezione Data Nodes:",
-  "Discard your unsaved configuration changes?": "Odrzucić niezapisane zmiany konfiguracji?"
+  "Discard your unsaved configuration changes?": "Odrzucić niezapisane zmiany konfiguracji?",
+  "{productName} Nodes": "Węzły {productName}",
+  "This version is incompatible with your current {productName} version.": "Ta wersja jest niekompatybilna z Twoją bieżącą wersją {productName}.",
+  "Reset value for {label}": "Zresetuj wartość dla {label}",
+  "About the value for {label}": "O wartości dla {label}",
+  "There was an error while estimating your journal throughput: {error}": "Wystąpił błąd podczas szacowania przepustowości dziennika: {error}",
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Pierwsze kroki"
 }

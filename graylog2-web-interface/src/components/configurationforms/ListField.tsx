@@ -17,6 +17,7 @@
 
 import React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { ListField as ListFieldType } from 'components/configurationforms/types';
 import { MultiSelect } from 'components/common';
 import { Input } from 'components/bootstrap';
@@ -58,7 +59,7 @@ const ListField = ({ autoFocus = false, field, onChange, title, typeName, value 
         className="list-field-select"
         options={formattedOptions}
         value={selectValue}
-        placeholder={`${allowCreate ? 'Add' : 'Select'} ${field.human_name}`}
+        placeholder={translate(allowCreate ? 'Add {field}' : 'Select {field}', { field: field.human_name })}
         onChange={handleChange}
         allowCreate={allowCreate}
       />

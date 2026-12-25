@@ -300,5 +300,6 @@
   "Verify Connection & Proceed": "Verbindung überprüfen und fortfahren",
   "Verify Stream & Format": "Stream und Format überprüfen",
   "HTTP Connection Timeout": "HTTP-Verbindungs-Timeout",
-  "OVERVIEW": "ÜBERSICHT"
+  "OVERVIEW": "ÜBERSICHT",
+  "Toggle {label} field input": "{label}-Feldeingabe umschalten"
 }

@@ -171,5 +171,6 @@
   "Could not load the Welcome page configuration": "Nie udało się załadować konfiguracji strony powitalnej",
   "Could not update configuration: {configType}": "Nie udało się zaktualizować konfiguracji: {configType}",
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "Nie udało się załadować konfiguracji, więc nie została zapisana, aby uniknąć jej nadpisania.",
-  "Not required": "Niewymagane"
+  "Not required": "Niewymagane",
+  "Enable {name}": "Włącz {name}"
 }

@@ -55,7 +55,10 @@ const Setup = ({ setIsWaitingForStartup }: Props) => {
             'You can either implement a {dataNodeLink} (recommended) or you can configure an {openSearchLink} node manually. For the manual OpenSearch configuration you need to adjust the {product} configuration and restart the {product} server. After the restart this page will not show up again.',
             {
               dataNodeLink: (
-                <DocumentationLink page={DocsHelper.PAGES.GRAYLOG_DATA_NODE} text={`${productName} data node`} />
+                <DocumentationLink
+                  page={DocsHelper.PAGES.GRAYLOG_DATA_NODE}
+                  text={translate('{productName} Data Node', { productName })}
+                />
               ),
               openSearchLink: <DocumentationLink page={DocsHelper.PAGES.OPEN_SEARCH_SETUP} text="OpenSearch" />,
               product: productName,

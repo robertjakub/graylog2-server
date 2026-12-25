@@ -21,6 +21,7 @@ import styled, { css } from 'styled-components';
 import { Grid } from '@mantine/core';
 import moment from 'moment/moment';
 
+import { translate } from 'i18n/translate';
 import { Button } from 'components/bootstrap';
 import { Group, LinkContainer, RelativeTime, Stack } from 'components/common';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
@@ -248,7 +249,12 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
           preview={sourceLogs}
           isLoading={isLoading}
           error={sourceLogsError}
-          caption={`Showing messages received since ${moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize()}${receiving ? '' : ' - checking every few seconds'}`}
+          caption={translate(
+            receiving
+              ? 'Showing messages received since {duration}'
+              : 'Showing messages received since {duration} - checking every few seconds',
+            { duration: moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize() },
+          )}
           onOpenSearch={() => reportNextStep('onboarding-log-preview-search', 'log-preview')}
         />
       ) : (
@@ -258,7 +264,12 @@ const ConnectionSuccess = ({ instance, fleetName }: Props) => {
           preview={selfLogs}
           isLoading={isLoading}
           error={selfLogsError}
-          caption={`Showing Collector system messages received since ${moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize()}${receiving ? '' : ' - checking every few seconds'}`}
+          caption={translate(
+            receiving
+              ? 'Showing Collector system messages received since {duration}'
+              : 'Showing Collector system messages received since {duration} - checking every few seconds',
+            { duration: moment.duration(PREVIEW_RANGE_SECONDS, 'seconds').humanize() },
+          )}
           onOpenSearch={() => reportNextStep('onboarding-log-preview-search', 'log-preview')}
         />
       )}

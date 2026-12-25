@@ -360,5 +360,11 @@
   "Resume processing": "Resume processing",
   "Upgraded": "Upgraded",
   "Data Nodes found:": "Data Nodes found:",
-  "Discard your unsaved configuration changes?": "Discard your unsaved configuration changes?"
+  "Discard your unsaved configuration changes?": "Discard your unsaved configuration changes?",
+  "{productName} Nodes": "{productName} Nodes",
+  "This version is incompatible with your current {productName} version.": "This version is incompatible with your current {productName} version.",
+  "Reset value for {label}": "Reset value for {label}",
+  "About the value for {label}": "About the value for {label}",
+  "There was an error while estimating your journal throughput: {error}": "There was an error while estimating your journal throughput: {error}",
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Getting Started"
 }

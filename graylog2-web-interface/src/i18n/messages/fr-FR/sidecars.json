@@ -103,5 +103,11 @@
   "You are about to delete configuration \"{name}\". Are you sure?": "Vous êtes sur le point de supprimer la configuration « {name} ». En êtes-vous sûr ?",
   "Collector Status": "Statut du Collector",
   "Log Collectors": "Journaux des Collectors",
-  "Clear all": "Tout effacer"
+  "Clear all": "Tout effacer",
+  "{configName} is selected": "{configName} est sélectionné",
+  "Assigned from tags: {tags}": "Assigné depuis des étiquettes : {tags}",
+  "Remove {configName}": "Supprimer {configName}",
+  "Create collector": "Créer le Collector",
+  "Update collector": "Mettre à jour le Collector",
+  "Create configuration": "Créer la configuration"
 }

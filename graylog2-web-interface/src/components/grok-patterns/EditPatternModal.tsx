@@ -183,12 +183,12 @@ class EditPatternModal extends React.Component<
         </Button>
         <BootstrapModalForm
           show={showModal}
-          title={`${create ? 'Create' : 'Edit'} Grok Pattern ${name}`}
+          title={translate(create ? 'Create Grok Pattern {name}' : 'Edit Grok Pattern {name}', { name })}
           data-telemetry-title={`${create ? 'Create' : 'Edit'} Grok Pattern`}
           bsSize="large"
           onSubmitForm={this._save}
           onCancel={this._closeModal}
-          submitButtonText={`${create ? 'Create' : 'Update'} pattern`}>
+          submitButtonText={translate(create ? 'Create pattern' : 'Update pattern')}>
           <fieldset>
             <Input
               type="text"

@@ -206,8 +206,14 @@ const CollectorConfigurationModal = ({
           }
         }}>
         <IconTableCell>
-          {selected && <Icon name="check" title={`${configName} is selected`} />}
-          {partiallySelected && <Icon type="regular" name="radio_button_partial" title={`${configName} is selected`} />}
+          {selected && <Icon name="check" title={translate('{configName} is selected', { configName })} />}
+          {partiallySelected && (
+            <Icon
+              type="regular"
+              name="radio_button_partial"
+              title={translate('{configName} is selected', { configName })}
+            />
+          )}
         </IconTableCell>
         <IconTableCell>
           <ColorLabel color={configuration.color} size="xsmall" />
@@ -219,7 +225,9 @@ const CollectorConfigurationModal = ({
           </SecondaryText>
         </ConfigurationTableCell>
         <IconTableCell>
-          {isAssignedFromTags && <Icon name="lock" title={`Assigned from tags: ${autoAssignedTags.join(', ')}`} />}
+          {isAssignedFromTags && (
+            <Icon name="lock" title={translate('Assigned from tags: {tags}', { tags: autoAssignedTags.join(', ') })} />
+          )}
         </IconTableCell>
         <CollectorTableCell>
           <small>
@@ -232,7 +240,7 @@ const CollectorConfigurationModal = ({
         </CollectorTableCell>
         <UnselectTableCell>
           {(selected || partiallySelected) && !isAssignedFromTags && (
-            <Icon name="close" title={`Remove ${configName}`} />
+            <Icon name="close" title={translate('Remove {configName}', { configName })} />
           )}
         </UnselectTableCell>
       </TableRow>

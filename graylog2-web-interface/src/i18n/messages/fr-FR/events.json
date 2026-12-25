@@ -345,5 +345,15 @@
   "clear": "effacer",
   "Event Fields": "Champs d’événement",
   "Manage Notifications": "Gérer les Notifications",
-  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Voulez-vous vraiment abandonner cette page et perdre vos modifications ? Cette action est irréversible."
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Voulez-vous vraiment abandonner cette page et perdre vos modifications ? Cette action est irréversible.",
+  "Declare Query Parameter \"{name}\"": "Déclarer le paramètre de requête « {name} »",
+  "Boolean operator group {group}": "Groupe d’opérateurs booléens {group}",
+  "{title} details.": "Détails : {title}.",
+  "Update notification": "Mettre à jour la notification",
+  "Close {title} section": "Fermer la section {title}",
+  "Open {title} section": "Ouvrir la section {title}",
+  "Mark event \"{id}\" as reviewed": "Marquer l’événement « {id} » comme examiné",
+  "Mark event \"{id}\" as not reviewed": "Marquer l’événement « {id} » comme non examiné",
+  "Remove event \"{id}\" from list": "Supprimer l’événement « {id} » de la liste",
+  "Show full message for: {title}": "Afficher le message complet pour : {title}"
 }

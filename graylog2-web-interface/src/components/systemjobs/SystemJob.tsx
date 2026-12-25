@@ -126,7 +126,7 @@ const SystemJob = ({ job }: SystemJobProps) => {
           {job.info}
         </span>{' '}
         - on <LinkToNode nodeId={job.node_id} /> <RelativeTime dateTime={job.started_at} />{' '}
-        <span data-toggle="tooltip" title={`runtime: ${job.execution_duration}`}>
+        <span data-toggle="tooltip" title={translate('runtime: {duration}', { duration: job.execution_duration })}>
           <Badge color={BADGE_COLOR_BY_STATUS[mappedJobStatus] ?? 'gray'} variant="light" dot style={{ marginLeft: 4 }}>
             {mappedJobStatus}
           </Badge>

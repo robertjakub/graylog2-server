@@ -360,5 +360,11 @@
   "Resume processing": "Message-Verarbeitung fortsetzen",
   "Upgraded": "Aktualisiert",
   "Data Nodes found:": "Gefundene Data Nodes:",
-  "Discard your unsaved configuration changes?": "Nicht gespeicherte Konfigurationsänderungen verwerfen?"
+  "Discard your unsaved configuration changes?": "Nicht gespeicherte Konfigurationsänderungen verwerfen?",
+  "{productName} Nodes": "{productName}-Knoten",
+  "This version is incompatible with your current {productName} version.": "Diese Version ist nicht mit Ihrer aktuellen {productName}-Version kompatibel.",
+  "Reset value for {label}": "Wert für {label} zurücksetzen",
+  "About the value for {label}": "Über den Wert für {label}",
+  "There was an error while estimating your journal throughput: {error}": "Beim Schätzen des Journal-Durchsatzes ist ein Fehler aufgetreten: {error}",
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Erste Schritte"
 }

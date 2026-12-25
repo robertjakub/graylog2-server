@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Alert } from 'components/bootstrap';
 import type { MigrationStepComponentProps } from 'components/datanode/Types';
 import MigrationStepTriggerButtonToolbar from 'components/datanode/migrations/common/MigrationStepTriggerButtonToolbar';
@@ -60,7 +61,9 @@ const JournalDowntimeWarning = ({ currentStep, onTriggerStep, hideActions }: Mig
       </p>
       {isError && (
         <MigrationError
-          errorMessage={`There was an error while estimating your journal throughput: ${error?.message}`}
+          errorMessage={translate('There was an error while estimating your journal throughput: {error}', {
+            error: error?.message,
+          })}
         />
       )}
       <DownsizeWarning bsStyle="warning">

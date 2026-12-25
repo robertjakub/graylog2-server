@@ -345,5 +345,15 @@
   "clear": "wyczyść",
   "Event Fields": "Pola zdarzeń",
   "Manage Notifications": "Zarządzaj powiadomieniami",
-  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Czy na pewno chcesz opuścić tę stronę i stracić zmiany? Tej akcji nie można cofnąć."
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Czy na pewno chcesz opuścić tę stronę i stracić zmiany? Tej akcji nie można cofnąć.",
+  "Declare Query Parameter \"{name}\"": "Zadeklaruj parametr zapytania \"{name}\"",
+  "Boolean operator group {group}": "Grupa operatorów logicznych {group}",
+  "{title} details.": "Szczegóły: {title}.",
+  "Update notification": "Zaktualizuj powiadomienie",
+  "Close {title} section": "Zamknij sekcję {title}",
+  "Open {title} section": "Otwórz sekcję {title}",
+  "Mark event \"{id}\" as reviewed": "Oznacz zdarzenie \"{id}\" jako sprawdzone",
+  "Mark event \"{id}\" as not reviewed": "Oznacz zdarzenie \"{id}\" jako niesprawdzone",
+  "Remove event \"{id}\" from list": "Usuń zdarzenie \"{id}\" z listy",
+  "Show full message for: {title}": "Pokaż pełną wiadomość dla: {title}"
 }

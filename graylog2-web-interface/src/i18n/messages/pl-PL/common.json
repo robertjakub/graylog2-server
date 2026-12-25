@@ -948,5 +948,10 @@
   "Filter {column}": "Filtruj {column}",
   "Toggle {section} section": "Przełącz sekcję {section}",
   "{label}. Double-click to reset.": "{label}. Kliknij dwukrotnie, aby zresetować.",
-  "{count} more viewers": "{count} inne osoby przeglądające"
+  "{count} more viewers": "{count} inne osoby przeglądające",
+  "Add {field}": "Dodaj {field}",
+  "Select {field}": "Wybierz {field}",
+  "runtime: {duration}": "Czas wykonania: {duration}",
+  "PII suspect: {suspect}": "Podejrzenie PII: {suspect}",
+  "Required permissions: {permissions}.": "Wymagane uprawnienia: {permissions}."
 }

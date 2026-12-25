@@ -17,6 +17,7 @@
 import * as React from 'react';
 import type { Permission } from 'graylog-web-plugin/plugin';
 
+import { translate } from 'i18n/translate';
 import usePermissions from 'hooks/usePermissions';
 import UnauthorizedErrorPage from 'pages/UnauthorizedErrorPage';
 
@@ -35,7 +36,7 @@ const RoutePermissionGuard = ({ children, displayPageLayout = true, permissions 
     return (
       <UnauthorizedErrorPage
         displayPageLayout={displayPageLayout}
-        errorDetails={`Required permissions: ${requiredPermissions}.`}
+        errorDetails={translate('Required permissions: {permissions}.', { permissions: requiredPermissions })}
       />
     );
   }

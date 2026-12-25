@@ -143,5 +143,9 @@
   "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.": "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.",
   "Idle": "Idle",
   "Deprecated": "Deprecated",
-  "Do you really want to delete rule \"{title}\"?": "Do you really want to delete rule \"{title}\"?"
+  "Do you really want to delete rule \"{title}\"?": "Do you really want to delete rule \"{title}\"?",
+  "This rule contains at least one deprecated function:": "This rule contains at least one deprecated function:",
+  "This pipeline contains at least one deprecated function:": "This pipeline contains at least one deprecated function:",
+  "Delete condition": "Delete condition",
+  "Delete action": "Delete action"
 }

@@ -144,6 +144,51 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R3 burn-down: the raw-argument native dialogs are translated
+
+Burn-down step 1 of the rawStrings backlog: every `window.confirm`/`confirm`
+site whose argument was a **raw string or template literal** now goes through
+`t()`/`translate()`. 18 components, 24 new keys (×5 locales), zero behavior
+change.
+
+**Scope refinement found while converting:** `IndexDetails`, `ClosedIndexDetails`,
+`ProfileActions`, `AllIndicesMaintenanceDropdown`, `StreamRule`, `StatusCell`,
+`StreamActions`, streams `BulkActions` were already `t()`-wrapped — they are on
+the 46-site native-dialog list but were never English leaks. The real raw list
+was exactly the detector's R3 set minus the helper false positives.
+
+**Approach: translate in place, not `ConfirmDialog` conversion.** The project's
+defined standard is that *translated* text inside `window.confirm` is
+acceptable (the 21 pre-existing sites); the defect was the English. Wrapping
+fixes the leak at a third of the cost (no dialog state, no title keys, no
+test-flow rewrites) and is transparent in en-US (id = source string), so every
+confirm-stubbing test keeps passing unchanged. The `ConfirmDialog` conversion
+stays recorded as the UX project it is (native OK/Cancel still follow the
+browser language).
+
+Notable shapes fixed:
+
+- ternaries of whole messages (`SystemOverviewDetails` pause/resume — the
+  `{cond ? 'A' : 'B'}` pattern from 2026-12-23, here both arms are keys);
+- `BackendsOverviewItem`'s `confirmMessage(title, action)` helper built the
+  sentence from an `actionName` fragment — now a switch over three
+  whole-message keys (fragment concatenation, bug class 13, inside a helper);
+- `RolesOverview`'s two-part message (role delete + "still assigned to N
+  users") — the second part is now an ICU plural key;
+- `EntityShareModal`'s nested-template fallback ("An entity (name not
+  found)") — two keys, chosen by the ternary;
+- `DataTable` (views legacy) ×2 sites, one shared key.
+
+Two real lint errors were introduced and fixed in the same pass: `useCallback`
+dep arrays missing `t` (CollectorRow, HighlightingRule). Pre-existing lint
+issues left untouched (verified at HEAD): BackendWizard's two `react-hooks/refs`
+errors, SystemOverviewDetails' bare-`confirm` warning, RolesOverview's
+require-default-props warning.
+
+Catalog: 5,065 → **5,089 keys × 5 locales** (en-GB re-derived — the rule kept
+working). R3 detector findings should now be only the ~5 helper false
+positives plus the translated-text sites (which R3 does not flag).
+
 ## 2026-12-25 — the raw-string detector: the invisible shape gets a metric
 
 Every prop-level leak found today (six of them: TokenActions, TemplateActions,

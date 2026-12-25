@@ -83,9 +83,9 @@ labels and template literals out of scope:
 **Burn-down plan** (the detector is the metric; `--strict` promotes to a CI
 gate once findings reach zero or an adjudicated allowlist exists):
 
-1. R3 real raw-argument dialogs first — converting them to `ConfirmDialog`
-   with proper keys fixes the leak and the native-dialog UX together (see the
-   window.confirm section below for the shared plan).
+1. ~~R3 real raw-argument dialogs first~~ — **DONE 2026-12-25**: all raw
+   arguments translated in place (18 components, 24 keys — see `HISTORY.md`).
+   R3 now flags only the helper false positives (`confirmMessage`).
 2. R1 mechanical batch per directory — wrap in `t()`/`translate()` (respecting
    each file's convention), add the 4 missing keys, re-derive en-GB.
 3. R2 per-finding review — adjudicate leaks vs a11y helper text, then fix.
@@ -95,10 +95,12 @@ gate once findings reach zero or an adjudicated allowlist exists):
 `ExtractorsListItem`'s raw `window.confirm` was converted to `ConfirmDialog`
 (see `HISTORY.md`). **Corrected inventory: 46 call sites, not the 9 first
 recorded** (the initial grep was truncated — see the rawStrings backlog
-above). Of those: 25 pass a raw string/template (the R3 list — convert these
-to `ConfirmDialog` first, they are leaks *and* native chrome), 21 pass
-`t()`/`translate()` text (not leaks, but native dialogs render OK/Cancel in
-the **browser's** language, not the app locale, and can't be styled).
+above). Of those: 25 passed a raw string/template — **all 25 are now
+translated in place** (2026-12-25, `HISTORY.md`; ~5 were helper false
+positives), and the remaining 21 already passed `t()`/`translate()` text.
+None of the 46 is an English leak anymore; what remains is the UX item: native
+dialogs render OK/Cancel in the **browser's** language, not the app locale,
+and can't be styled.
 
 Conversion is a UX change with real regression surface: several tests stub
 `window.confirm` **and assert on it** (e.g. streams `BulkActions.test.tsx`

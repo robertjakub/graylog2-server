@@ -35,6 +35,7 @@ NODE_PATH="$PWD/node_modules" node dev/i18n/termAudit.js   # term consistency sh
 | `localeCheck.js` | per-domain key coverage vs en-US + react-intl format check for one locale |
 | `sentences.js` | renders **composed** sentences through react-intl so you can read them |
 | `mixed.js` | **mixed-language sentences** — a translated fragment inside an untranslated sentence (bug class 13). Unit of analysis is an element's rendered text, not a text node, because the defect only exists in the concatenation. Writes `/tmp/i18n_mixed_report.json` |
+| `variableIds.js` | **static** (no app needed): finds `translate(CONST)`/`t(CONST)`/`CONST[key]` call sites, resolves the constant's members, reports ids missing from the en-US catalog. CI-enforced via `src/i18n/variableIds.test.ts`; `--strict` exits 1 on gaps |
 
 `sentences.js` exists because of a specific gap: no automated gate can tell
 whether a sentence is *grammatical*. Fragment composition that interpolates a

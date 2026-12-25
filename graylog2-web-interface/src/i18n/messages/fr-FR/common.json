@@ -686,7 +686,6 @@
   "Please examine the bundle content before sharing it. It might contain sensitive data like IP addresses, hostnames or even passwords!": "Veuillez examiner le contenu du bundle avant de le partager. Il peut contenir des données sensibles telles que des adresses IP, des noms d’hôte, voire des mots de passe !",
   "Only paid license users are entitled to use Graylog enterprise support. You may however use this file for other means of debugging.": "Seuls les utilisateurs disposant d’une licence payante sont autorisés à utiliser le support enterprise de Graylog. Vous pouvez néanmoins utiliser ce fichier pour d’autres besoins de débogage.",
   "You can use this space to store personal notes and other information, without leaving your browser window. For example, store timestamps, user IDs, or IP addresses you need in various investigations.": "Vous pouvez utiliser cet espace pour stocker des notes personnelles et autres informations, sans quitter la fenêtre de votre navigateur. Par exemple, vous y conserver des horodatages, des identifiants d’utilisateur ou des adresses IP dont vous avez besoin pour vos différentes enquêtes.",
-  "Resize {column} column": "Redimensionner la colonne {column}",
   "docs": "docs",
   "To use the {feature} functionality you need the {licenseLink} and the {pluginLink}.": "Pour utiliser la fonctionnalité {feature}, vous avez besoin de {licenseLink} et de {pluginLink}.",
   "Images are not supported for security reasons. Please enable allowed sources {here}.": "Les images ne sont pas prises en charge pour des raisons de sécurité. Veuillez activer les sources autorisées {here}.",
@@ -953,5 +952,8 @@
   "Select {field}": "Sélectionner {field}",
   "runtime: {duration}": "Durée d’exécution : {duration}",
   "PII suspect: {suspect}": "Suspicion PII : {suspect}",
-  "Required permissions: {permissions}.": "Autorisations requises : {permissions}."
+  "Required permissions: {permissions}.": "Autorisations requises : {permissions}.",
+  "{title} sidebar": "{title} — barre latérale",
+  "{title} sidebar (collapsed)": "{title} — barre latérale (réduite)",
+  "Expand sidebar": "Déployer la barre latérale"
 }

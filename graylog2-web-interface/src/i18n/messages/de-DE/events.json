@@ -355,5 +355,8 @@
   "Mark event \"{id}\" as reviewed": "Event \"{id}\" als überprüft markieren",
   "Mark event \"{id}\" as not reviewed": "Event \"{id}\" als nicht überprüft markieren",
   "Remove event \"{id}\" from list": "Event \"{id}\" aus der Liste entfernen",
-  "Show full message for: {title}": "Vollständige Nachricht für: {title} anzeigen"
+  "Show full message for: {title}": "Vollständige Nachricht für: {title} anzeigen",
+  "Alert/Event Details": "Alarm-/Ereignis-Details",
+  "Definition Details": "Details der Definition",
+  "Replayed Search": "Replay-Suche"
 }

@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import useRightSidebar from 'hooks/useRightSidebar';
 import usePluginEntities from 'hooks/usePluginEntities';
 import IconButton from 'components/common/IconButton';
+import { translate } from 'i18n/translate';
 import useTranslation from 'i18n/useTranslation';
 
 import { COLLAPSED_SIDEBAR_ORDER, STACKED_MIN_HEIGHT_BELOW, SidebarContentArea, SidebarPanel } from './SidebarStyles';
@@ -66,6 +67,7 @@ type PanelProps = React.PropsWithChildren<{
 // Deciding once keeps switching between stacked and side by side from replaying the slide, which looked like the
 // sidebar closing and opening again.
 const Panel = ({ width, slidesIn, stackedHeight, title, children = undefined }: PanelProps) => {
+  const { t } = useTranslation();
   const [slides] = useState(slidesIn && stackedHeight === undefined);
 
   return (
@@ -74,7 +76,7 @@ const Panel = ({ width, slidesIn, stackedHeight, title, children = undefined }: 
       $stackedHeight={stackedHeight}
       $slidesIn={slides}
       role="complementary"
-      aria-label={`${title} sidebar`}>
+      aria-label={t('{title} sidebar', { title })}>
       {children}
     </Container>
   );
@@ -113,16 +115,20 @@ const RightSidebar = ({ stackedHeight = undefined }: Props) => {
     return null;
   }
 
+  // Titles arrive as data from callers (pages, plugins); translate them here, the same
+  // way the views sidebar translates its section titles at render time.
+  const sidebarTitle = translate(content.title);
+
   if (isCollapsed) {
     return (
       <Collapsed
         role="complementary"
-        aria-label={`${content.title} sidebar (collapsed)`}
-        expandTitle="Expand sidebar"
-        closeTitle="Close sidebar"
+        aria-label={t('{title} sidebar (collapsed)', { title: sidebarTitle })}
+        expandTitle={t('Expand sidebar')}
+        closeTitle={t('Close sidebar')}
         onExpand={expandSidebar}
         onClose={closeSidebar}>
-        {content.title}
+        {sidebarTitle}
       </Collapsed>
     );
   }
@@ -135,11 +141,11 @@ const RightSidebar = ({ stackedHeight = undefined }: Props) => {
   }
 
   return (
-    <Panel width={width} slidesIn={slidesIn} stackedHeight={stackedHeight} title={content.title}>
+    <Panel width={width} slidesIn={slidesIn} stackedHeight={stackedHeight} title={sidebarTitle}>
       {stackedHeight === undefined && <SidebarWidthHandle label={t('Resize sidebar')} />}
       <SidebarPanelHeader
         titleId="sidebar-title"
-        title={content.title}
+        title={sidebarTitle}
         leading={
           <>
             <IconButton

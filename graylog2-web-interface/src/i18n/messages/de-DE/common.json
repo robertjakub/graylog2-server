@@ -686,7 +686,6 @@
   "Please examine the bundle content before sharing it. It might contain sensitive data like IP addresses, hostnames or even passwords!": "Bitte prüfen Sie den Inhalt des Bundles vor dem Teilen. Er kann sensible Daten wie IP-Adressen, Hostnamen oder sogar Passwörter enthalten!",
   "Only paid license users are entitled to use Graylog enterprise support. You may however use this file for other means of debugging.": "Nur Benutzer mit kostenpflichtiger Lizenz dürfen den Graylog Enterprise-Support nutzen. Sie können diese Datei jedoch für andere Debugging-Zwecke verwenden.",
   "You can use this space to store personal notes and other information, without leaving your browser window. For example, store timestamps, user IDs, or IP addresses you need in various investigations.": "Sie können diesen Bereich nutzen, um persönliche Notizen und andere Informationen zu speichern, ohne Ihr Browserfenster zu verlassen. Speichern Sie beispielsweise Zeitstempel, Benutzer-IDs oder IP-Adressen, die Sie bei verschiedenen Untersuchungen benötigen.",
-  "Resize {column} column": "Breite der Spalte {column} ändern",
   "docs": "Dokumentation",
   "To use the {feature} functionality you need the {licenseLink} and the {pluginLink}.": "Für die {feature}-Funktion benötigen Sie die {licenseLink} und das {pluginLink}.",
   "Images are not supported for security reasons. Please enable allowed sources {here}.": "Bilder werden aus Sicherheitsgründen nicht unterstützt. Bitte aktivieren Sie erlaubte Quellen {here}.",
@@ -953,5 +952,8 @@
   "Select {field}": "{field} auswählen",
   "runtime: {duration}": "Laufzeit: {duration}",
   "PII suspect: {suspect}": "PII-Verdacht: {suspect}",
-  "Required permissions: {permissions}.": "Erforderliche Berechtigungen: {permissions}."
+  "Required permissions: {permissions}.": "Erforderliche Berechtigungen: {permissions}.",
+  "{title} sidebar": "{title}-Seitenleiste",
+  "{title} sidebar (collapsed)": "{title}-Seitenleiste (eingeklappt)",
+  "Expand sidebar": "Seitenleiste ausklappen"
 }

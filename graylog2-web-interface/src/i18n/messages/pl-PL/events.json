@@ -355,5 +355,8 @@
   "Mark event \"{id}\" as reviewed": "Oznacz zdarzenie \"{id}\" jako sprawdzone",
   "Mark event \"{id}\" as not reviewed": "Oznacz zdarzenie \"{id}\" jako niesprawdzone",
   "Remove event \"{id}\" from list": "Usuń zdarzenie \"{id}\" z listy",
-  "Show full message for: {title}": "Pokaż pełną wiadomość dla: {title}"
+  "Show full message for: {title}": "Pokaż pełną wiadomość dla: {title}",
+  "Alert/Event Details": "Szczegóły alertu/zdarzenia",
+  "Definition Details": "Szczegóły definicji",
+  "Replayed Search": "Powtórzone wyszukiwanie"
 }

@@ -87,6 +87,35 @@ describe('message catalog layout', () => {
     });
   });
 
+  it('has no duplicate key within a single domain file', () => {
+    // JSON.parse silently keeps the last occurrence of a repeated key, so within-file
+    // duplicates are invisible to key-based checks — scan the raw text instead.
+    // (Two such duplicates shipped unnoticed: 'Resize {column} column' and
+    // 'Archiving is enabled' in streams.)
+    const keyLine = /^ {2}((?:[^"\\]|\\.)*)":/gm;
+
+    SUPPORTED_LOCALES.forEach((locale) => {
+      const duplicates: string[] = [];
+
+      for (const file of domainFiles(locale)) {
+        const raw = fs.readFileSync(path.join(MESSAGES_DIR, locale, file), 'utf8');
+        const seen = new Set<string>();
+
+        for (const match of raw.matchAll(keyLine)) {
+          const key = JSON.parse(`"${match[1]}"`);
+
+          if (seen.has(key)) {
+            duplicates.push(`${key} (${file})`);
+          } else {
+            seen.add(key);
+          }
+        }
+      }
+
+      expect(duplicates).toEqual([]);
+    });
+  });
+
   it('merges every domain key into the combined catalog exactly once', () => {
     SUPPORTED_LOCALES.forEach((locale) => {
       let domainKeyCount = 0;

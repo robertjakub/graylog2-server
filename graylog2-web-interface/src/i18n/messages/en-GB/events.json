@@ -355,5 +355,8 @@
   "Mark event \"{id}\" as reviewed": "Mark event \"{id}\" as reviewed",
   "Mark event \"{id}\" as not reviewed": "Mark event \"{id}\" as not reviewed",
   "Remove event \"{id}\" from list": "Remove event \"{id}\" from list",
-  "Show full message for: {title}": "Show full message for: {title}"
+  "Show full message for: {title}": "Show full message for: {title}",
+  "Alert/Event Details": "Alert/Event Details",
+  "Definition Details": "Definition Details",
+  "Replayed Search": "Replayed Search"
 }

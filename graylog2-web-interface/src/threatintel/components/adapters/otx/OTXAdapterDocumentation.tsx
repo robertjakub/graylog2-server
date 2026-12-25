@@ -77,7 +77,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       )}
     </p>
 
-    <h5 style={style}>HTTP Connection Timeout</h5>
+    <h5 style={style}>{translate('HTTP Connection Timeout')}</h5>
 
     <p style={style}>
       {translate(

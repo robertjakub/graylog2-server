@@ -17,7 +17,7 @@
 import 'whatwg-fetch';
 import React from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { act, renderUnwrapped, screen, waitFor } from 'wrappedTestingLibrary';
+import { act, renderUnwrapped, screen, waitFor, within } from 'wrappedTestingLibrary';
 import userEvent from '@testing-library/user-event';
 import DefaultProviders from 'DefaultProviders';
 import DefaultQueryClientProvider from 'DefaultQueryClientProvider';
@@ -571,24 +571,29 @@ describe('DataNodePage configuration', () => {
     });
 
     it('keeps the current node and its draft when switching nodes is declined', async () => {
-      const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
       const update = jest.spyOn(managedConfigurationApi, 'update');
       const router = renderPage();
       await changeConfigurationField('OpenSearch JVM heap', '4', 'GB');
       await userEvent.click(screen.getByRole('link', { name: 'Other Data Node' }));
-      expect(confirm).toHaveBeenCalledTimes(1);
+
+      const dialog = await screen.findByRole('dialog');
+      expect(within(dialog).getByText('Discard your unsaved configuration changes?')).toBeInTheDocument();
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
       expect(router.state.location.pathname).toBe(`${nodePath}/${nodeSettingsSection}`);
       expect(screen.getByRole('spinbutton', { name: 'OpenSearch JVM heap (GB)' })).toHaveValue(4);
       expect(update).not.toHaveBeenCalled();
     });
 
     it('discards the current draft when switching nodes is confirmed', async () => {
-      const confirm = jest.spyOn(window, 'confirm').mockReturnValue(true);
       const update = jest.spyOn(managedConfigurationApi, 'update');
       const router = renderPage();
       await changeConfigurationField('OpenSearch JVM heap', '4', 'GB');
       await userEvent.click(screen.getByRole('link', { name: 'Other Data Node' }));
-      expect(confirm).toHaveBeenCalledTimes(1);
+
+      expect(await screen.findByText('Discard your unsaved configuration changes?')).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
       expect(await screen.findByRole('spinbutton', { name: 'Query cache size (% of heap)' })).toHaveValue(10);
       expect(router.state.location.pathname).toBe(`${otherNodePath}/search`);
       await userEvent.click(screen.getByRole('link', { name: 'First Data Node' }));

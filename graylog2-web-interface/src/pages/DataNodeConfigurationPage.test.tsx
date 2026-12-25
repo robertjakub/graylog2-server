@@ -17,7 +17,7 @@
 import 'whatwg-fetch';
 import React from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { act, renderUnwrapped, screen, waitFor } from 'wrappedTestingLibrary';
+import { act, renderUnwrapped, screen, waitFor, within } from 'wrappedTestingLibrary';
 import userEvent from '@testing-library/user-event';
 import DefaultProviders from 'DefaultProviders';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -225,22 +225,28 @@ describe('DataNodeConfigurationPage', () => {
     });
 
     it('keeps unsaved configuration when switching Cluster tabs is declined', async () => {
-      const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
       const { router } = renderPage();
       await changeConfigurationField('Stop allocating shards at', '80', '% disk used');
       await userEvent.click(screen.getByRole('link', { name: 'Cluster Nodes' }));
-      expect(confirm).toHaveBeenCalled();
+
+      const dialog = await screen.findByRole('dialog');
+      expect(within(dialog).getByText('Discard your unsaved configuration changes?')).toBeInTheDocument();
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
       expect(router.state.location.pathname).toBe(`${settingsPath}/${storageSection}`);
       expect(screen.getByLabelText(/^Stop allocating shards at \(/)).toHaveValue(80);
     });
 
     it('discards a dirty draft when leaving the page is confirmed', async () => {
-      jest.spyOn(window, 'confirm').mockReturnValue(true);
       const update = jest.spyOn(managedConfigurationApi, 'update');
       renderPage();
 
       await changeConfigurationField('Stop allocating shards at', '80', '% disk used');
       await userEvent.click(screen.getByRole('link', { name: 'Leave configuration' }));
+
+      expect(await screen.findByText('Discard your unsaved configuration changes?')).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
       await screen.findByRole('heading', { name: 'Another page' });
       await userEvent.click(screen.getByRole('link', { name: 'Return to configuration' }));
 
@@ -681,6 +687,8 @@ describe('DataNodeConfigurationPage', () => {
       expect(input).toHaveAttribute('min', '0');
       expect(input).toHaveAttribute('max', '1');
       await userEvent.type(input, '0.85');
+      // guard against the value not having registered before the save fires
+      await waitFor(() => expect(input).toHaveValue(0.85));
       await userEvent.click(getApplyButton());
       await waitFor(() => expect(getApplyButton()).toBeDisabled());
       expect(update).toHaveBeenCalledWith({ [lowWatermarkName]: '0.85' }, null);

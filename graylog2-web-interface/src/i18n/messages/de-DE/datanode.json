@@ -352,5 +352,12 @@
   "The backend reported that the normal preflight checks did not pass.": "Das Backend hat gemeldet, dass die normalen Preflight-Prüfungen nicht bestanden wurden.",
   "Start anyway": "Trotzdem starten",
   "You are about to pause message processing in this node. Are you sure?": "Sie sind im Begriff, die Message-Verarbeitung auf diesem Knoten zu pausieren. Sind Sie sicher?",
-  "You are about to resume message processing in this node. Are you sure?": "Sie sind im Begriff, die Message-Verarbeitung auf diesem Knoten fortzusetzen. Sind Sie sicher?"
+  "You are about to resume message processing in this node. Are you sure?": "Sie sind im Begriff, die Message-Verarbeitung auf diesem Knoten fortzusetzen. Sind Sie sicher?",
+  "queued for {actionQueue}": "in der Warteschlange: {actionQueue}",
+  "Force Disabled": "Deaktivierung erzwingen",
+  "Force Enabled": "Aktivierung erzwingen",
+  "Pause processing": "Message-Verarbeitung pausieren",
+  "Resume processing": "Message-Verarbeitung fortsetzen",
+  "Upgraded": "Aktualisiert",
+  "Data Nodes found:": "Gefundene Data Nodes:"
 }

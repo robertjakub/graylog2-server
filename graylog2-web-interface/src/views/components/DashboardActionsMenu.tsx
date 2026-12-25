@@ -87,7 +87,7 @@ const DashboardActionsMenu = () => {
     <>
       <MenuItem divider />
       <MenuItem onSelect={() => setDebugOpen(true)} icon="code">
-        Debug
+        {translate('Debug')}
       </MenuItem>
     </>
   );

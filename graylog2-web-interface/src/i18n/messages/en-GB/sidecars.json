@@ -100,5 +100,8 @@
   "There are no sidecars with failures matching the search criteria: {query} and/or click on \"{includeInactive}\".": "There are no sidecars with failures matching the search criteria: {query} and/or click on \"{includeInactive}\".",
   "Do you want to use the default template for the selected Configuration?": "Do you want to use the default template for the selected Configuration?",
   "You are about to delete collector \"{name}\". Are you sure?": "You are about to delete collector \"{name}\". Are you sure?",
-  "You are about to delete configuration \"{name}\". Are you sure?": "You are about to delete configuration \"{name}\". Are you sure?"
+  "You are about to delete configuration \"{name}\". Are you sure?": "You are about to delete configuration \"{name}\". Are you sure?",
+  "Collector Status": "Collector Status",
+  "Log Collectors": "Log Collectors",
+  "Clear all": "Clear all"
 }

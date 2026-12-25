@@ -179,7 +179,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
               {translate('Clear')}
             </Button>
             <Button bsSize="xs" bsStyle="primary" onClick={toggleShow}>
-              OK
+              {translate('OK')}
             </Button>
           </ModalButtonToolbar>
         </Container>

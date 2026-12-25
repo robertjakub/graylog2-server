@@ -159,5 +159,6 @@
   "Regular expressions use Java syntax.": "Les expressions régulières utilisent la syntaxe Java.",
   "must": "doit",
   "must not": "ne doit pas",
-  "Are you sure you want to delete the {title} rule?": "Voulez-vous vraiment supprimer la règle « {title} » ?"
+  "Are you sure you want to delete the {title} rule?": "Voulez-vous vraiment supprimer la règle « {title} » ?",
+  "Stream:": "Flux :"
 }

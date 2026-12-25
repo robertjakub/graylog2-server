@@ -159,5 +159,6 @@
   "Regular expressions use Java syntax.": "Regular expressions use Java syntax.",
   "must": "must",
   "must not": "must not",
-  "Are you sure you want to delete the {title} rule?": "Are you sure you want to delete the {title} rule?"
+  "Are you sure you want to delete the {title} rule?": "Are you sure you want to delete the {title} rule?",
+  "Stream:": "Stream:"
 }

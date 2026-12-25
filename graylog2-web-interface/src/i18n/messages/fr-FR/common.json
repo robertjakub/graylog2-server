@@ -930,5 +930,11 @@
   "Really remove extractor \"{title}\"?": "Voulez-vous vraiment supprimer l’extracteur « {title} » ?",
   "Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.": "Voulez-vous vraiment supprimer le motif Grok {name} ?\nIl sera retiré du système et ne pourra plus être utilisé par aucun extracteur. S’il est encore utilisé par des extracteurs, ceux-ci cesseront de fonctionner.",
   "Are you sure you want to cancel system job \"{title}\"?": "Voulez-vous vraiment annuler la tâche système « {title} » ?",
-  "You have unsaved changes in configuration form. This action will rollback them.": "Vous avez des modifications non enregistrées dans le formulaire de configuration. Cette action les annulera."
+  "You have unsaved changes in configuration form. This action will rollback them.": "Vous avez des modifications non enregistrées dans le formulaire de configuration. Cette action les annulera.",
+  "Read": "Lire",
+  "Collapse": "Réduire",
+  "Pause": "Mettre en pause",
+  "Resume": "Reprendre",
+  "Debug": "Debug",
+  "OK": "OK"
 }

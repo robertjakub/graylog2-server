@@ -141,5 +141,6 @@
   "at least one rule": "at least one rule",
   "none or more rules": "none or more rules",
   "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.": "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.",
-  "Idle": "Idle"
+  "Idle": "Idle",
+  "Deprecated": "Deprecated"
 }

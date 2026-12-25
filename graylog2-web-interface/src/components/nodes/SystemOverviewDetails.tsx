@@ -104,7 +104,7 @@ class SystemOverviewDetails extends React.Component<
                   onClick={this._toggleMessageProcessing}
                   bsSize="xsmall"
                   bsStyle={information.is_processing ? 'danger' : 'success'}>
-                  {information.is_processing ? 'Pause' : 'Resume'} processing
+                  {translate(information.is_processing ? 'Pause processing' : 'Resume processing')}
                 </Button>
               </span>
             </IfPermitted>

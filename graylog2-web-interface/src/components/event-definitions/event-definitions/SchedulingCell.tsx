@@ -120,7 +120,7 @@ const detailsPopover = (scheduler: Scheduler, clearNotifications: () => void) =>
         {scheduler.queued_notifications}
         {scheduler.queued_notifications > 0 && (
           <Button bsStyle="link" bsSize="xsmall" onClick={() => clearNotifications()}>
-            clear
+            {translate('clear')}
           </Button>
         )}
       </DetailValue>
@@ -178,10 +178,11 @@ const SchedulingCell = ({ definition }: Props) => {
   }
 
   const clearNotifications = (eventDefinition: EventDefinition) => () => {
-     
     if (
       window.confirm(
-        translate('Are you sure you want to clear queued notifications for "{title}"?', { title: eventDefinition.title }),
+        translate('Are you sure you want to clear queued notifications for "{title}"?', {
+          title: eventDefinition.title,
+        }),
       )
     ) {
       clearNotificationQueue(eventDefinition).then(

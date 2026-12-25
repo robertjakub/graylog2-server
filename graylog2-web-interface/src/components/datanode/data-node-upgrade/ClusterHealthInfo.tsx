@@ -123,7 +123,7 @@ const shardReplicationHelp = (shardReplicationEnabled: boolean) => (
       onClick={shardReplicationEnabled ? stopShardReplication : startShardReplication}
       bsStyle="warning"
       bsSize="xsmall">
-      Force {shardReplicationEnabled ? 'Disabled' : 'Enabled'}
+      {translate(shardReplicationEnabled ? 'Force Disabled' : 'Force Enabled')}
     </Button>
   </>
 );

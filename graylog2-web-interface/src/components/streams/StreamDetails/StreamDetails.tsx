@@ -210,7 +210,10 @@ const StreamDetails = ({ stream }: Props) => {
               <Icon name="arrow_left_alt" size="sm" /> {translate('Back')}
             </Button>
 
-            <h1>Stream: {stream.title}</h1>
+            <h1>
+              {translate('Stream:')}
+              {stream.title}
+            </h1>
 
             <IfPermitted permissions={`streams:edit:${stream.id}`}>
               <MoreActionsMenu id="stream-actions">

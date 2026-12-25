@@ -107,5 +107,7 @@
   "For each entity you can select the latest installed version ({latestIcon}) or the older content pack version ({olderIcon}).": "Für jede Entität können Sie die neueste installierte Version ({latestIcon}) oder eine ältere Version des Content Packs ({olderIcon}) auswählen.",
   "{entityType} {entity} was {action} by {user}": "{entityType} {entity} wurde von {user} {action}.",
   "{entityType} {entity} was {action}": "{entityType} {entity} wurde {action}.",
-  "To use parameters for content packs, at first a parameter must be created and can then be applied to an entity.": "Um Parameter für Content Packs zu verwenden, muss zuerst ein Parameter erstellt und anschließend auf eine Entität angewendet werden."
+  "To use parameters for content packs, at first a parameter must be created and can then be applied to an entity.": "Um Parameter für Content Packs zu verwenden, muss zuerst ein Parameter erstellt und anschließend auf eine Entität angewendet werden.",
+  "Apply": "Anwenden",
+  "Uninstall": "Deinstallieren"
 }

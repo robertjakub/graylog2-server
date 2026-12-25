@@ -41,6 +41,7 @@ import { updateViewState, executeActiveQuery } from 'views/logic/slices/viewSlic
 import type { WidgetPositions, GetState } from 'views/types';
 import { selectActiveViewState, selectActiveQuery } from 'views/logic/slices/viewSelectors';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 // localStorage keys
 const FIELD_CHARTS_KEY = 'pinned-field-charts';
@@ -248,7 +249,8 @@ const MigrateFieldCharts = () => {
           <br />
           <Actions>
             <Button bsStyle="primary" onClick={onMigrate} disabled={migrating} className="save-button-margin">
-              Migrate {migrating && <Spinner text="" />}
+              {translate('Migrate')}
+              {migrating && <Spinner text="" />}
             </Button>
             <Button onClick={() => _onCancel(setMigrationFinished)} disabled={migrating}>
               {t('Discard charts')}

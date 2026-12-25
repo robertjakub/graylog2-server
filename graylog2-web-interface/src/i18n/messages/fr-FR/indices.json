@@ -326,5 +326,7 @@
   "Deleting \"{title}\"": "Suppression de « {title} »",
   "Delete index set \"{indexSetTitle}\"?": "Supprimer le jeu d’index « {indexSetTitle} » ?",
   "User-defined": "Défini par l’utilisateur",
-  "Illuminate": "Illuminate"
+  "Illuminate": "Illuminate",
+  "closed": "fermé",
+  "reopened": "rouvert"
 }

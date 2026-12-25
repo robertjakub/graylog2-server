@@ -55,7 +55,7 @@ class IndexSummary extends React.Component<Props, { showDetails: boolean }> {
     if (index.is_closed) {
       labels.push(
         <Label key={`${this.props.name}-closed-label`} bsStyle="warning">
-          closed
+          {translate('closed')}
         </Label>,
       );
     }
@@ -63,7 +63,7 @@ class IndexSummary extends React.Component<Props, { showDetails: boolean }> {
     if (index.is_reopened) {
       labels.push(
         <Label key={`${this.props.name}-reopened-label`} bsStyle="success">
-          reopened
+          {translate('reopened')}
         </Label>,
       );
     }

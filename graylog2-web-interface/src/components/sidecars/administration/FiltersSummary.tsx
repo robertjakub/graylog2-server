@@ -84,7 +84,7 @@ class FiltersSummary extends React.Component<
             {this.formatFilters(filters)}
             <li>
               <Button bsStyle="link" bsSize="xsmall" className={style.deleteButton} onClick={onResetFilters}>
-                <Icon name="close" /> Clear all
+                <Icon name="close" /> {translate('Clear all')}
               </Button>
             </li>
           </ul>

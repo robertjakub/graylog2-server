@@ -23,6 +23,7 @@ import Alert from 'components/bootstrap/Alert';
 import Button from 'components/bootstrap/Button';
 import AppConfig from 'util/AppConfig';
 import useDisclosure from 'util/hooks/useDisclosure';
+import { translate } from 'i18n/translate';
 
 interface Props {
   login?: boolean;
@@ -97,7 +98,8 @@ const PublicNotification = ({ notificationId, notification, onDismissPublicNotif
           <ShortContent>{shortMessage}</ShortContent>
           {longMessage && (
             <Button bsStyle="link" onClick={toggleReadMore}>
-              Read {showReadMore ? 'Less' : 'More'}
+              {translate('Read')}
+              {showReadMore ? 'Less' : 'More'}
             </Button>
           )}
         </FlexWrap>

@@ -18,6 +18,7 @@ import * as React from 'react';
 
 import { Label } from 'components/bootstrap';
 import type { DataNode } from 'components/datanode/Types';
+import { translate } from 'i18n/translate';
 
 type Props = {
   dataNode: DataNode;
@@ -37,7 +38,7 @@ const DataNodeStatusCell = ({ dataNode }: Props) => {
       &nbsp;
       {dataNode.action_queue && (
         <Label bsStyle="warning" title={dataNode.datanode_status} aria-label={dataNode.datanode_status}>
-          queued for {dataNode.action_queue}
+          {translate('queued for {actionQueue}', { actionQueue: dataNode.action_queue })}
         </Label>
       )}
     </>

@@ -103,7 +103,8 @@ const NotificationsForm = ({ eventDefinition, notifications, defaults, onChange 
         <span className={styles.manageNotifications}>
           <LinkContainer to={Routes.ALERTS.NOTIFICATIONS.LIST} target="_blank">
             <Button bsStyle="link" bsSize="small">
-              Manage Notifications <Icon name="open_in_new" />
+              {translate('Manage Notifications')}
+              <Icon name="open_in_new" />
             </Button>
           </LinkContainer>
         </span>

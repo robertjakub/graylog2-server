@@ -19,6 +19,7 @@ import React from 'react';
 import { Label, Table } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import RuleHelperStyle from './RuleHelper.css';
 import { functionSignature, niceType } from './helpers';
@@ -85,7 +86,7 @@ const RuleHelperTable = ({ entries, expanded = {}, onFunctionClick = undefined }
               {d.deprecated && (
                 <span>
                   <Label bsStyle="warning" bsSize="xs">
-                    Deprecated
+                    {translate('Deprecated')}
                   </Label>
                   &nbsp;
                 </span>

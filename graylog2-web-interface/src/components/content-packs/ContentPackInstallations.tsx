@@ -84,7 +84,7 @@ class ContentPackInstallations extends React.Component<
                 onClick={() => {
                   onUninstall(item.content_pack_id, item._id);
                 }}>
-                Uninstall
+                {translate('Uninstall')}
               </Button>
               <Button bsStyle="info" bsSize="small" onClick={openShowModal}>
                 {translate('View')}

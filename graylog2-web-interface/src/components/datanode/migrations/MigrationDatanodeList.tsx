@@ -23,6 +23,7 @@ import { DocumentationLink } from 'components/support';
 import useDataNodes from 'components/datanode/hooks/useDataNodes';
 import useProductName from 'brand-customization/useProductName';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   showProvisioningState?: boolean;
@@ -61,7 +62,10 @@ const MigrationDatanodeList = ({ showProvisioningState = true }: Props) => {
         </>
       ) : (
         <>
-          <h4>Data Nodes found: {dataNodes?.list.length}</h4>
+          <h4>
+            {translate('Data Nodes found:')}
+            {dataNodes?.list.length}
+          </h4>
           {dataNodes.list.find((datanode) => !datanode.version_compatible) && (
             <Alert bsStyle="warning" title={t('Incompatible Data Nodes found')}>
               {t(

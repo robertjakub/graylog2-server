@@ -100,5 +100,8 @@
   "There are no sidecars with failures matching the search criteria: {query} and/or click on \"{includeInactive}\".": "Nie ma sidecars z błędami spełniających kryteria wyszukiwania: {query}. Spróbuj dostosować filtr i/lub kliknij „{includeInactive}“.",
   "Do you want to use the default template for the selected Configuration?": "Czy chcesz użyć domyślnego szablonu dla wybranej konfiguracji?",
   "You are about to delete collector \"{name}\". Are you sure?": "Zamierzasz usunąć Collector \"{name}\". Czy jesteś pewien?",
-  "You are about to delete configuration \"{name}\". Are you sure?": "Zamierzasz usunąć konfigurację \"{name}\". Czy jesteś pewien?"
+  "You are about to delete configuration \"{name}\". Are you sure?": "Zamierzasz usunąć konfigurację \"{name}\". Czy jesteś pewien?",
+  "Collector Status": "Status collector",
+  "Log Collectors": "Logi collector",
+  "Clear all": "Wyczyść wszystko"
 }

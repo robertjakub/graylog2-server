@@ -73,7 +73,8 @@ class CollectorList extends React.Component<CollectorListProps> {
               </LinkContainer>
             </div>
             <h2>
-              Log Collectors <small>{total} total</small>
+              {translate('Log Collectors')}
+              <small>{total} total</small>
             </h2>
           </Col>
           <Col md={12}>

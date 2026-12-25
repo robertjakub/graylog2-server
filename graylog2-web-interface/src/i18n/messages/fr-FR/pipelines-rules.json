@@ -141,5 +141,6 @@
   "at least one rule": "au moins une règle",
   "none or more rules": "aucune règle ou davantage",
   "Do you really want to delete pipeline \"{title}\"? This action cannot be undone.": "Voulez-vous vraiment supprimer le pipeline {title} ? Cette action est irréversible.",
-  "Idle": "Inactif"
+  "Idle": "Inactif",
+  "Deprecated": "Obsolète"
 }

@@ -229,11 +229,11 @@ const TelemetryDebugOverlay = () => {
         />
         {frozenEntries ? (
           <Button bsSize="xsmall" onClick={() => setFrozenEntries(null)}>
-            Resume
+            {translate('Resume')}
           </Button>
         ) : (
           <Button bsSize="xsmall" onClick={() => setFrozenEntries(liveEntries)}>
-            Pause
+            {translate('Pause')}
           </Button>
         )}
         <Button bsSize="xsmall" onClick={() => telemetryDebugStore.clear()}>
@@ -244,7 +244,7 @@ const TelemetryDebugOverlay = () => {
         </Button>
         <Spacer />
         <Button bsSize="xsmall" onClick={() => setOpen(false)}>
-          Collapse
+          {translate('Collapse')}
         </Button>
       </Toolbar>
       <Body>

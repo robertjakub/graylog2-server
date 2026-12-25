@@ -196,7 +196,8 @@ const CollectorsAdministrationFilters = (props: Props) => {
         title={t('Filter by collector status')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
-            Collector Status <span className="caret" />
+            {translate('Collector Status')}
+            <span className="caret" />
           </Button>
         }
         items={status}

@@ -352,5 +352,12 @@
   "The backend reported that the normal preflight checks did not pass.": "The backend reported that the normal preflight checks did not pass.",
   "Start anyway": "Start anyway",
   "You are about to pause message processing in this node. Are you sure?": "You are about to pause message processing in this node. Are you sure?",
-  "You are about to resume message processing in this node. Are you sure?": "You are about to resume message processing in this node. Are you sure?"
+  "You are about to resume message processing in this node. Are you sure?": "You are about to resume message processing in this node. Are you sure?",
+  "queued for {actionQueue}": "queued for {actionQueue}",
+  "Force Disabled": "Force Disabled",
+  "Force Enabled": "Force Enabled",
+  "Pause processing": "Pause processing",
+  "Resume processing": "Resume processing",
+  "Upgraded": "Upgraded",
+  "Data Nodes found:": "Data Nodes found:"
 }

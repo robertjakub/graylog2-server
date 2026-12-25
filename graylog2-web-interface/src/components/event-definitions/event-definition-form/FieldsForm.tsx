@@ -151,7 +151,8 @@ const FieldsForm = ({ currentUser, eventDefinition, validation, onChange, canEdi
         ) : null}
 
         <h2 className={commonStyles.title}>
-          Event Fields <small>(optional)</small>
+          {translate('Event Fields')}
+          <small>(optional)</small>
         </h2>
 
         {!canEditCondition ? (

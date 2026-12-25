@@ -22,6 +22,7 @@ import styled, { css } from 'styled-components';
 import { Alert, Button } from 'components/bootstrap';
 import { Icon, ConfirmDialog } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledAlert = styled(Alert)`
   padding: ${({ theme }) => theme.spacings.lg};
@@ -125,7 +126,7 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
           onCancel={() => setShowModal(false)}
           btnConfirmText="Close">
           <Col>
-            <h2 className="text-danger">OVERVIEW</h2>
+            <h2 className="text-danger">{translate('OVERVIEW')}</h2>
             <p>
               {t(
                 'Graylog Security is designed to revolutionize cybersecurity for IT teams, offering the combined capabilities of SIEM, Security Analytics, Incident Investigation, and Anomaly Detection. By using our platform, you can work more efficiently, tackling critical tasks quicker, and mitigating risk caused by malicious actors and credential-based attacks.',

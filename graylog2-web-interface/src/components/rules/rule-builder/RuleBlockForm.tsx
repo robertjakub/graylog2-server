@@ -24,6 +24,7 @@ import RuleBlockFormField from 'components/rules/rule-builder/RuleBlockFormField
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import Errors from './Errors';
 import { RuleBuilderTypes } from './types';
@@ -192,7 +193,7 @@ const RuleBlockForm = ({
         <span>
           {option.deprecated && (
             <Label bsStyle="warning" bsSize="xs">
-              Deprecated
+              {translate('Deprecated')}
             </Label>
           )}
         </span>
@@ -249,7 +250,7 @@ const RuleBlockForm = ({
                           <DeprecatedLabel>
                             &nbsp;
                             <Label bsStyle="warning" bsSize="xs">
-                              Deprecated
+                              {translate('Deprecated')}
                             </Label>
                           </DeprecatedLabel>
                         )}

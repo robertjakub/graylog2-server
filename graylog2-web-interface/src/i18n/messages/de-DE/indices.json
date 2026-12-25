@@ -326,5 +326,7 @@
   "Deleting \"{title}\"": "\"{title}\" wird gelöscht",
   "Delete index set \"{indexSetTitle}\"?": "Index-Set \"{indexSetTitle}\" löschen?",
   "User-defined": "Benutzerdefiniert",
-  "Illuminate": "Illuminate"
+  "Illuminate": "Illuminate",
+  "closed": "geschlossen",
+  "reopened": "wieder geöffnet"
 }

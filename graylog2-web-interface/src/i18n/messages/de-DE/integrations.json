@@ -298,5 +298,7 @@
   "The maximum number of messages to query from SQS at a time. The maximum acceptable value is 10.": "Die maximale Anzahl Nachrichten, die pro Abfrage aus SQS abgerufen werden. Der maximal zulässige Wert ist 10.",
   "The source is set to aws-cloudtrail by default. If desired, you may override it with a custom value.": "Die Quelle ist standardmäßig auf aws-cloudtrail festgelegt. Sie können sie bei Bedarf durch einen eigenen Wert überschreiben.",
   "Verify Connection & Proceed": "Verbindung überprüfen und fortfahren",
-  "Verify Stream & Format": "Stream und Format überprüfen"
+  "Verify Stream & Format": "Stream und Format überprüfen",
+  "HTTP Connection Timeout": "HTTP-Verbindungs-Timeout",
+  "OVERVIEW": "ÜBERSICHT"
 }

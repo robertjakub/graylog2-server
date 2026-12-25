@@ -182,7 +182,7 @@ class ContentPackApplyParameter extends React.Component<
           <Row>
             <Col smOffset={10} sm={2}>
               <Button bsStyle="primary" disabled={!this._valuesSelected()} type="submit">
-                Apply
+                {translate('Apply')}
               </Button>
             </Col>
           </Row>

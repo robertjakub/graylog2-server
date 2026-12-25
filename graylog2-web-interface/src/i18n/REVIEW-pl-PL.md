@@ -14,10 +14,13 @@ translations -- the one failure class no gate can catch.
 
 ## 1. Gate results (mechanical, all green)
 
-- Catalog: 5056 keys x 4 locales (en-US, de-DE, pl-PL, fr-FR), 18 domain files.
-- Catalog gates: 35/35 jest tests (key order, placeholder parity, script purity,
-  ICU validity, render-through-react-intl).
-- Full suite: 930/930 jest suites.
+- Catalog: 5062 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
+  not review-bound — de-DE, pl-PL, fr-FR), 18 domain files.
+- Catalog gates: 39/39 jest tests (key order, placeholder parity, script purity,
+  ICU validity, render-through-react-intl, variable-id gate).
+- Full suite: 943/943 jest suites (5,377 passed).
+- (Gate numbers refreshed 2026-12-25: en-GB derived catalog + 3 dialog-render
+  suites + variable-id gate landed after this packet was generated.)
 - Render sweep: LEAK class closed -- 5 distinct strings remain, all adjudicated
   in section 2. RAW tail: third-party a11y strings + open-ended backend sets
   (section 4).

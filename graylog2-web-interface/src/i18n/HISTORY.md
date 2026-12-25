@@ -144,6 +144,32 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — stream-rule delete leak (and the re-derivation rule proving itself)
+
+The next dialog-render candidates from `IDEAs.md` turned out to be one target,
+not two: `ExtractorsListItem` has no confirmation dialog and `ImportExtractors`
+is a paste flow without one. The real find was
+`streams/StreamDetails/output-filter/FilterDeleteButton.tsx`, whose confirmation
+body was a raw template literal — `` `Are you sure you want to delete  ${title} rule ?` ``
+— with the source English itself sloppy (double space, space before the `?`).
+Replaced with the whole-message key
+`Are you sure you want to delete the {title} rule?` (streams, 4 locales +
+derived en-GB; pl "Czy na pewno chcesz …?" family, fr `« »`, de
+"Möchten Sie … wirklich löschen?" per house style). Test: 4 locales.
+
+Catalog: 5,061 → **5,062 keys × 5 locales**.
+
+**The maintenance rule earned its keep immediately:** the first gate run after
+the component fix failed `messages.test.ts`/`catalogGates.test.ts` because
+en-GB had not been re-derived — exactly the drift the
+`node dev/i18n/deriveCatalog.js en-US en-GB` rule exists to prevent, and the
+gates caught it the same day the rule was written. Re-derive is idempotent
+(23 spelling differences preserved, new key copied verbatim — no US spelling in
+it).
+
+Also refreshed the three `REVIEW-*.md` gate-results sections (they still quoted
+5,056 × 4 / 35 tests / 930 suites from generation time).
+
 ## 2026-12-25 — en-GB pulled forward as a derived catalog
 
 The roadmap's cheapest locale (IDEAs.md, "Locale tiers": *"en-GB is a derived

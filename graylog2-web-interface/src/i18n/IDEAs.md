@@ -48,8 +48,9 @@ text only needs catalog keys for the locales we ship, not code changes.
 `document.body.textContent`, check for leaked `{placeholder}`). Extended to
 token delete, template delete and index-set deletion (2026-12-25, see
 `HISTORY.md`); the writes immediately paid for themselves with three
-prop-level leaks. Remaining candidates (extractor/template import, stream
-rule delete) are mechanical.
+prop-level leaks. Stream-rule delete followed the same day (a fourth leak,
+`FilterDeleteButton`); the remaining "extractor/template import" candidates
+turned out to have no confirmation dialogs at all — nothing to test there.
 
 ### translate(variable) ids are gated (2026-12-25)
 

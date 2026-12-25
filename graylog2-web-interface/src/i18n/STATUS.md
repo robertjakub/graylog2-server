@@ -1,14 +1,14 @@
 # i18n migration status
 
-Last updated 2026-12-24. Docs restructured: resolved work and journals live in `HISTORY.md`.
+Last updated 2026-12-25. Docs restructured: resolved work and journals live in `HISTORY.md`.
 
 ## Current state
 
 |                                         |                                                           |
 | --------------------------------------- | --------------------------------------------------------- |
-| Catalog                                 | **5,056 keys × 4 locales**, split into **18 domain files per locale** under `messages/en-US|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts` |
+| Catalog                                 | **5,061 keys × 4 locales**, split into **18 domain files per locale** under `messages/en-US|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts` |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
-| Full Jest suite                         | 930 suites, 5,306 passed, 2 skipped (baseline; +3 catalog-layout and +9 catalog-gate tests, covering 4 locales) |
+| Full Jest suite                         | 943 suites, 5,376 passed, 2 skipped (measured 2026-12-25; +4 suites / +18 tests from the dialog-render and variable-id work — the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates this change) |
 | Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets |
 | Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
 
@@ -22,15 +22,19 @@ Three gates, run in this order:
 
 ```bash
 yarn tsc --noEmit -p tsconfig.json          # must be exit 0
-yarn jest src/i18n                          # catalog gates (parity, render) — fast
-yarn jest                                  # full suite, expect 930 suites / 5,306 passed
+yarn jest src/i18n                          # catalog gates (parity, render, variable ids) — fast
+yarn jest                                  # full suite, expect 943 suites / 5,376 passed
 ```
 
 The **catalog gates** (`src/i18n/catalogGates.test.ts`, added 2026-12-23) format
 every message through real react-intl in all four locales and check key order,
 placeholder names, brace balance and apostrophes. They run in CI, so a locale
-that drifts now fails the build instead of shipping. See `dev/i18n/README.md`
-for the full inventory and for the scripts that still need a running app.
+that drifts now fails the build instead of shipping. The **variable-id gate**
+(`src/i18n/variableIds.test.ts`, added 2026-12-25; detector:
+`dev/i18n/variableIds.js`) fails CI when a `translate(CONST)`/`t(CONST)` call
+site resolves to a constant member missing from the catalog. See
+`dev/i18n/README.md` for the full inventory and for the scripts that still need
+a running app.
 
 The render check reports two numbers: `THREW` and `LEAKED placeholder`. Both
 must be 0. This is the strongest automated check available — it is what found 39
@@ -131,8 +135,12 @@ classes are checked deliberately next time.
   cannot see `translate(variable)`, so dynamically-referenced ids — server
   data, constants, arrays — were never checked. An earlier "0 missing keys"
   result was therefore weaker than it looked; `Severity` and `Triggered` were
-  missing the whole time. Anything reachable only via a variable needs manual
-  checking.
+  missing the whole time. **Partially closed 2026-12-25:**
+  `src/i18n/variableIds.test.ts` (detector: `dev/i18n/variableIds.js`) now
+  fails CI when a constant-referenced id (`translate(CONST)` / `CONST[key]`,
+  declaration resolvable in `src`) is missing from the catalog. What stays
+  ungated: runtime-built ids (server data, lowercase variables) — those rely on
+  the id fallback by design and need manual checking.
 - **No detector exists for "text derived from a constant reaches the screen
   through a prop."** That single shape produced bugs 1, 2, 3 and 8.
 - **Nothing validates that a translation is _true_.** Every check confirms a

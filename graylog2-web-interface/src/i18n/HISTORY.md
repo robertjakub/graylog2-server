@@ -144,6 +144,65 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — dialog-render tests, three prop-level leaks, and the variable-id gate
+
+### Dialog-render tests extended to three more dialogs
+
+The `StreamDeleteModal.test.tsx` pattern (render in `AppIntlProvider`, force the
+locale via localStorage, assert against the composed body text) is now applied
+to:
+
+- `TokenManagementActions.test.tsx` (token delete) — 4 locales
+- `TemplateActions.test.tsx` (index-set template delete, via the More actions
+  dropdown; the toggle is selected structurally because its aria-label is
+  locale-dependent) — 4 locales
+- `IndexSetDeletionForm.test.tsx` (index-set delete; imperative `open()` wrapped
+  in `act()`, `fetchStreams` mocked) — default-set refusal in 4 locales,
+  assigned-streams refusal + untranslated user-content stream titles in 3
+
+15 tests. The index-set form test also encodes the "stream titles are user
+content, never translate" rule as an assertion.
+
+### Three leaks found by writing those tests — all fixed
+
+All three are the same shape: **a raw string or template literal in a prop**, so
+no prose scan and no render check saw them (the render check iterates catalog
+*entries*, and these strings were never catalog keys):
+
+1. `TokenManagementActions.tsx` — the trigger button was a raw `Delete`.
+   Fixed with `t('Delete')` (key existed in all locales).
+2. `TemplateActions.tsx` — dialog title was `` `Deleting "${title}"` ``.
+   New key `Deleting "{title}"` (indices, 4 locales).
+3. `IndexSetDeletionForm.tsx` — dialog title was `` `Delete index set "${…}"?` ``.
+   New key `Delete index set "{indexSetTitle}"?` (indices, 4 locales; pl uses
+   the "Czy na pewno chcesz …?" family per the convention).
+
+A fourth leak came from the new detector (below): `MORE_ACTIONS_HOVER_TITLE`
+(`'More actions'`, the MoreActions dropdown aria-label/hover on every entity
+table) had **no catalog key** — English in all locales. Added to common ×4.
+
+Catalog: 5,056 → **5,061 keys × 4 locales** (`Deleting "{title}"`,
+`Delete index set "{indexSetTitle}"?`, `User-defined`, `Illuminate`,
+`More actions`). `Illuminate` is an identity key documenting the GLOSSARY §2.3
+fixed-name decision (precedent: `System`); `User-defined` is translated
+(Benutzerdefiniert / Zdefiniowany przez użytkownika / Défini par l'utilisateur).
+
+### The variable-id gap is now gated
+
+`dev/i18n/variableIds.js` scans `src/**/*.{ts,tsx}` for `translate(CONST)` /
+`t(CONST)` / `CONST[key]` call sites, resolves the constant's declaration
+(`const` / `enum`, bracket-matched initializers), extracts its string-literal
+members, and checks them against the merged en-US catalog. First run: **32 call
+sites, 0 unresolved declarations, 0 dynamic initializers, 1 gap** (the
+`INDEX_SET_CATEGORY_TITLES` case above — `Illuminate` adjudicated, `User-defined`
+translated). The CI gate is `src/i18n/variableIds.test.ts` (3 tests): gaps must
+be empty and the scan must not be silently empty. This closes the "Known
+tooling limits" hole that let the Unsaved View breadcrumb ship English.
+
+Known limits (documented in the script header): initializers built from runtime
+data yield no members (listed under `dynamic`), `${…}` template members are
+skipped, and matches inside comments are not filtered — triage by hand.
+
 ## Phase close-out (2026-12-24)
 
 ## Phase close-out — where the migration stands

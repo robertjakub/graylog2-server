@@ -41,12 +41,24 @@ text only needs catalog keys for the locales we ship, not code changes.
 
 
 
-### Dialog-render tests
+### Dialog-render tests — EXTENDED (2026-12-25)
 
 `StreamDeleteModal.test.tsx` is the worked-out pattern (render in
 `AppIntlProvider`, force locale via localStorage, assert against
-`document.body.textContent`, check for leaked `{placeholder}`). Extending it
-to token delete, template delete, and index-set operations is mechanical.
+`document.body.textContent`, check for leaked `{placeholder}`). Extended to
+token delete, template delete and index-set deletion (2026-12-25, see
+`HISTORY.md`); the writes immediately paid for themselves with three
+prop-level leaks. Remaining candidates (extractor/template import, stream
+rule delete) are mechanical.
+
+### translate(variable) ids are gated (2026-12-25)
+
+`dev/i18n/variableIds.js` + `src/i18n/variableIds.test.ts` close the
+"Known tooling limits" hole: constant-referenced ids (`translate(CONST)`,
+`CONST[key]`, declarations in `src`) are now checked against the en-US
+catalog in CI. First run found `More actions` (MoreActions dropdown
+aria-label) missing in all locales — fixed. Limits: runtime-built initializers
+and `${…}` template members are out of scope; see the script header.
 
 ### Natty language support (backend)
 

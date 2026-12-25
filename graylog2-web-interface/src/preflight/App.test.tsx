@@ -19,7 +19,6 @@ import { screen, renderPreflight } from 'wrappedTestingLibrary';
 
 import fetch from 'logic/rest/FetchProvider';
 import { asMock } from 'helpers/mocking';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 import AppConfig from 'util/AppConfig';
 
 import App from './App';
@@ -56,8 +55,6 @@ jest.mock('util/UserNotification', () => ({
 }));
 
 describe('App', () => {
-  useWindowConfirmMock();
-
   beforeEach(() => {
     asMock(AppConfig.branding).mockReturnValue(undefined);
     asMock(fetch).mockReturnValue(Promise.resolve());

@@ -21,14 +21,11 @@ import DataNodesOverview from 'preflight/components/Setup/DataNodesOverview';
 import useDataNodes from 'preflight/hooks/useDataNodes';
 import { asMock } from 'helpers/mocking';
 import { dataNodes } from 'fixtures/dataNodes';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 jest.mock('preflight/hooks/useDataNodes');
 jest.mock('logic/rest/FetchProvider', () => jest.fn(() => Promise.resolve()));
 
 describe('DataNodesOverview', () => {
-  useWindowConfirmMock();
-
   beforeEach(() => {
     asMock(useDataNodes).mockReturnValue({
       data: dataNodes,

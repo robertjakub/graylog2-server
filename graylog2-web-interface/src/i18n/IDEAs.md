@@ -89,7 +89,9 @@ Notes per tier:
 
 - **en-GB** is a *derived* catalog (spelling + date order only; terminology = the
   en-US column): the cheapest locale on the roadmap, pull-forwardable as a quick
-  win at any time.
+  win at any time. — **DONE 2026-12-25**, pulled forward: derived with
+  `dev/i18n/deriveCatalog.js` (23 value differences, placeholder-safe), registered
+  in `locales.ts`, date-fns mapped to `enGB`; see `HISTORY.md`.
 - **es**: pick neutral / Latin-American wording or tag it `es-419`; the locale
   fallback already maps `es-419 → es`.
 - **pt-BR before pt-PT** (BR market size + SaaS localisation norms); pt-PT is a

@@ -144,6 +144,39 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — en-GB pulled forward as a derived catalog
+
+The roadmap's cheapest locale (IDEAs.md, "Locale tiers": *"en-GB is a derived
+catalog … pull-forwardable as a quick win at any time"*) shipped ahead of Tier 2.
+
+**Derivation, not translation.** `dev/i18n/deriveCatalog.js` copies the en-US
+catalog and applies an explicit US→GB spelling table to *values* (keys are never
+touched — ids are the English source strings and the parity gates compare
+against en-US). 23 value differences across 18 files, every one printed for
+review: colour family, organise/organised, analyse/analysing, organisation,
+catalogue, cancelled, and lowercase noun *licence*.
+
+**Deliberate keeps** (the table is conservative on purpose):
+
+- `Analyzer` / `Index Analyzer` — Graylog feature names, not spelling variants;
+- capitalized `License usage` — product concept, stays English (the lowercase
+  noun converts; the entry must never become case-insensitive);
+- `Licensed Enterprise clusters` — verb form, identical in British English.
+
+**Placeholders are masked** during conversion (`{shareButton}`, `{link}` etc.
+never rewritten) — the first derivation run exposed a `split` bug that dropped
+them; fixed before shipping and re-verified placeholder-for-placeholder.
+
+**Date order** is not a catalog concern: `dateFnsLocale.ts` now maps `en-GB` to
+date-fns `enGB` (day-first calendar); moment's `en` fallback is already
+day-first. `locales.ts` registers `en-GB` (display name "English (UK)"; `en-US`
+stays first as the parity reference, and plain `en`/`en-AU`/… still fall back to
+en-US). The script-purity gate got its en-GB script set; `LanguageSelect` and
+the preferences context pick the locale up dynamically.
+
+Maintenance rule (src/i18n/README.md): new en-US keys are re-derived with
+`node dev/i18n/deriveCatalog.js en-US en-GB`, never hand-edited in en-GB.
+
 ## 2026-12-25 — dialog-render tests, three prop-level leaks, and the variable-id gate
 
 ### Dialog-render tests extended to three more dialogs

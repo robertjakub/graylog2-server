@@ -6,13 +6,13 @@ Last updated 2026-12-25. Docs restructured: resolved work and journals live in `
 
 |                                         |                                                           |
 | --------------------------------------- | --------------------------------------------------------- |
-| Catalog                                 | **5,061 keys × 4 locales**, split into **18 domain files per locale** under `messages/en-US|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts` |
+| Catalog                                 | **5,061 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 23 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
-| Full Jest suite                         | 943 suites, 5,376 passed, 2 skipped (measured 2026-12-25; +4 suites / +18 tests from the dialog-render and variable-id work — the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates this change) |
+| Full Jest suite                         | 943 suites, 5,377 passed, 2 skipped (measured 2026-12-25 after the en-GB derivation; the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates the 2026-12-25 changes) |
 | Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets |
 | Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
 
-Locales: `en-US` (default), `de-DE`, `pl-PL`, `fr-FR`. Stored under
+Locales: `en-US` (default), `en-GB` (derived), `de-DE`, `pl-PL`, `fr-FR`. Stored under
 `LOCALE_PREFERENCE_KEY='locale'` in localStorage; resolution order is
 in-session → server pref → localStorage → browser → en-US.
 

@@ -18,7 +18,7 @@ import React, { useState } from 'react';
 import numeral from 'numeral';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { LinkContainer } from 'components/common';
+import { ConfirmDialog, LinkContainer } from 'components/common';
 import { Button, Row, Col, Well } from 'components/bootstrap';
 import EntityListItem from 'components/common/EntityListItem';
 import ExtractorUtils from 'util/ExtractorUtils';
@@ -149,16 +149,15 @@ type ExtractorsListItemProps = {
 
 const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemProps) => {
   const [showDetails, setShowDetails] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const queryClient = useQueryClient();
 
   const _toggleDetails = () => setShowDetails((prev) => !prev);
 
-  const _deleteExtractor = () => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`Really remove extractor "${extractor.title}?"`)) {
-      deleteExtractor(inputId, extractor).then(() => queryClient.invalidateQueries({ queryKey: EXTRACTORS_QUERY_KEY }));
-    }
-  };
+  const _deleteExtractor = () =>
+    deleteExtractor(inputId, extractor).then(() =>
+      queryClient.invalidateQueries({ queryKey: EXTRACTORS_QUERY_KEY }),
+    );
 
   const _formatExtractorSubtitle = () => (
     <span>
@@ -196,15 +195,15 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
 
   const _formatActions = () => [
     <Button key={`extractor-details-${extractor.id}`} bsStyle="info" onClick={_toggleDetails}>
-      Details
+      {translate('Details')}
     </Button>,
     <LinkContainer
       key={`edit-extractor-${extractor.id}`}
       to={Routes.edit_input_extractor(nodeId, inputId, extractor.id)}>
       <Button>{translate('Edit')}</Button>
     </LinkContainer>,
-    <Button key="delete-extractor-" bsStyle="danger" onClick={_deleteExtractor}>
-      Delete
+    <Button key="delete-extractor-" bsStyle="danger" onClick={() => setShowDeleteDialog(true)}>
+      {translate('Delete')}
     </Button>,
   ];
 
@@ -277,14 +276,28 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
   );
 
   return (
-    <EntityListItem
-      key={`entry-list-${extractor.id}`}
-      title={extractor.title}
-      titleSuffix={ExtractorUtils.getReadableExtractorTypeName(extractor.type)}
-      description={_formatExtractorSubtitle()}
-      actions={_formatActions()}
-      contentRow={showDetails ? _formatDetails() : null}
-    />
+    <>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete Extractor')}
+          show
+          onConfirm={async () => {
+            await _deleteExtractor();
+            setShowDeleteDialog(false);
+          }}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('Really remove extractor "{title}"?', { title: extractor.title })}
+        </ConfirmDialog>
+      )}
+      <EntityListItem
+        key={`entry-list-${extractor.id}`}
+        title={extractor.title}
+        titleSuffix={ExtractorUtils.getReadableExtractorTypeName(extractor.type)}
+        description={_formatExtractorSubtitle()}
+        actions={_formatActions()}
+        contentRow={showDetails ? _formatDetails() : null}
+      />
+    </>
   );
 };
 

@@ -175,7 +175,10 @@ class GrokPatterns extends React.Component<
     if (
       // eslint-disable-next-line no-alert
       window.confirm(
-        `Really delete the grok pattern ${pattern.name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.`,
+        translate(
+          'Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.',
+          { name: pattern.name },
+        ),
       )
     ) {
       deleteGrokPattern(pattern, () => {

@@ -616,5 +616,6 @@
   "Delete grok pattern": "Grok-Muster löschen",
   "Delete decorator": "Decorator löschen",
   "Delete dashboards": "Dashboards löschen",
-  "Delete saved searches": "Gespeicherte Suchen löschen"
+  "Delete saved searches": "Gespeicherte Suchen löschen",
+  "Delete saved search": "Gespeicherte Suche löschen"
 }

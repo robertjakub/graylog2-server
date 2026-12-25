@@ -18,6 +18,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { Button, Input, Table } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import ObjectUtils from 'util/ObjectUtils';
 import { translate } from 'i18n/translate';
 
@@ -70,6 +71,7 @@ class KeyValueTable extends React.Component<
     this.state = {
       newKey: '',
       newValue: '',
+      pendingDeleteKey: undefined,
     };
   }
 
@@ -96,7 +98,14 @@ class KeyValueTable extends React.Component<
   };
 
   _deleteRow = (key) => () => {
-    if (window.confirm(translate('Are you sure you want to delete property ‘{key}’?', { key }))) {
+    this.setState({ pendingDeleteKey: key });
+  };
+
+  _deleteRowConfirmed = () => {
+    const key = this.state.pendingDeleteKey;
+
+    this.setState({ pendingDeleteKey: undefined });
+    if (key !== undefined) {
       const newPairs = ObjectUtils.clone(this.props.pairs);
 
       delete newPairs[key];
@@ -213,6 +222,18 @@ class KeyValueTable extends React.Component<
               {this._newRow()}
             </tbody>
           </Table>
+          {this.state.pendingDeleteKey !== undefined && (
+            <ConfirmDialog
+              title={translate('Delete property')}
+              show
+              btnConfirmStyle="danger"
+              onConfirm={this._deleteRowConfirmed}
+              onCancel={() => this.setState({ pendingDeleteKey: undefined })}>
+              {translate('Are you sure you want to delete property ‘{key}’?', {
+                key: this.state.pendingDeleteKey,
+              })}
+            </ConfirmDialog>
+          )}
         </div>
       </div>
     );

@@ -616,5 +616,6 @@
   "Delete grok pattern": "Usuń wzorzec Grok",
   "Delete decorator": "Usuń dekorator",
   "Delete dashboards": "Usuń panele",
-  "Delete saved searches": "Usuń zapisane wyszukiwania"
+  "Delete saved searches": "Usuń zapisane wyszukiwania",
+  "Delete saved search": "Usuń zapisane wyszukiwanie"
 }

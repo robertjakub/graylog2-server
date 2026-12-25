@@ -962,5 +962,7 @@
   "Cancel system job": "Cancel system job",
   "Terminate output": "Terminate output",
   "Remove output from stream": "Remove output from stream",
-  "Delete highlighting": "Delete highlighting"
+  "Delete highlighting": "Delete highlighting",
+  "Unsaved changes": "Unsaved changes",
+  "Delete property": "Delete property"
 }

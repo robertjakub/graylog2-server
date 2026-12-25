@@ -27,7 +27,6 @@ import useUpdateUserLayoutPreferences from 'components/common/EntityDataTable/ho
 import { adminUser } from 'fixtures/users';
 import useCurrentUser from 'hooks/useCurrentUser';
 import useScopePermissions from 'hooks/useScopePermissions';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 import { fetchSavedSearches } from 'views/hooks/useSavedSearches';
 
 import SavedSearchesModal from './SavedSearchesModal';
@@ -84,7 +83,6 @@ jest.mock('hooks/useCurrentUser');
 jest.mock('hooks/useScopePermissions');
 
 describe('SavedSearchesModal', () => {
-  useWindowConfirmMock();
   const defaultPaginatedSearches = createPaginatedSearches();
 
   beforeEach(() => {
@@ -162,7 +160,11 @@ describe('SavedSearchesModal', () => {
 
       await userEvent.click(deleteBtn);
 
-      expect(window.confirm).toHaveBeenCalledTimes(1);
+      expect(
+        await screen.findByText('You are about to delete saved search: "search-title-0". Are you sure?'),
+      ).toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
       await waitFor(() => expect(onDelete).toHaveBeenCalledTimes(1));
     });

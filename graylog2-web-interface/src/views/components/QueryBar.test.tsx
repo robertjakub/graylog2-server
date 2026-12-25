@@ -29,7 +29,6 @@ import useViewsPlugin from 'views/test/testViewsPlugin';
 import TestStoreProvider from 'views/test/TestStoreProvider';
 import useViewsDispatch from 'views/stores/useViewsDispatch';
 import { selectQuery, removeQuery } from 'views/logic/slices/viewSlice';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 jest.mock('hooks/useElementDimensions', () => () => ({ width: 1024, height: 768 }));
 jest.mock('views/logic/queries/useCurrentQueryId', () => () => 'bar');
@@ -67,7 +66,6 @@ const QueryBar = () => (
 );
 
 describe('QueryBar', () => {
-  useWindowConfirmMock();
   useViewsPlugin();
 
   beforeEach(() => {
@@ -123,8 +121,12 @@ describe('QueryBar', () => {
 
     await userEvent.click(closeButton);
 
-    await waitFor(() => expect(removeQuery).toHaveBeenCalledWith('bar'));
+    expect(
+      await screen.findByText('You have unsaved changes in configuration form. This action will rollback them.'),
+    ).toBeInTheDocument();
 
-    expect(window.confirm).toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+    await waitFor(() => expect(removeQuery).toHaveBeenCalledWith('bar'));
   });
 });

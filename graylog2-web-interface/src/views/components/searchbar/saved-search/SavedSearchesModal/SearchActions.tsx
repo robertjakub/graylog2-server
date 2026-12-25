@@ -19,7 +19,7 @@ import * as React from 'react';
 import { useCallback, useState } from 'react';
 
 import { Button } from 'components/bootstrap';
-import { IfPermitted, ShareButton } from 'components/common';
+import { ConfirmDialog, IfPermitted, ShareButton } from 'components/common';
 import type View from 'views/logic/views/View';
 import EntityShareModal from 'components/permissions/EntityShareModal';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
@@ -27,32 +27,6 @@ import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import useTranslation from 'i18n/useTranslation';
 import { translate } from 'i18n/translate';
-
-const onDelete = (
-  e: React.MouseEvent<HTMLButtonElement>,
-  savedSearch: View,
-  deleteSavedSearch: (search: View) => Promise<void>,
-  activeSavedSearchId: string,
-  refetch: () => void,
-  deselectEntity: (searchId: string) => void,
-) => {
-  e.stopPropagation();
-
-  if (
-    // eslint-disable-next-line no-alert
-    window.confirm(
-      translate('You are about to delete saved search: "{title}". Are you sure?', { title: savedSearch.title }),
-    )
-  ) {
-    deleteSavedSearch(savedSearch).then(() => {
-      if (savedSearch.id !== activeSavedSearchId) {
-        refetch();
-      }
-
-      deselectEntity(savedSearch.id);
-    });
-  }
-};
 
 type Props = {
   search: View;
@@ -65,11 +39,23 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
   const { deselectEntity } = useSelectedEntities();
   const { refetch } = useTableFetchContext();
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { scopePermissions } = useGetPermissionsByScope({ _scope: search.scope });
 
   const toggleEntityShareModal = useCallback(() => {
     setShowShareModal((cur) => !cur);
   }, []);
+
+  const _deleteSavedSearch = useCallback(() => {
+    setShowDeleteDialog(false);
+    onDeleteSavedSearch(search).then(() => {
+      if (search.id !== activeSavedSearchId) {
+        refetch();
+      }
+
+      deselectEntity(search.id);
+    });
+  }, [search, onDeleteSavedSearch, activeSavedSearchId, refetch, deselectEntity]);
 
   return (
     <>
@@ -77,7 +63,10 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
       {scopePermissions?.is_mutable && (
         <IfPermitted permissions={[`view:delete:${search.id}`, 'view:delete']} anyPermissions>
           <Button
-            onClick={(e) => onDelete(e, search, onDeleteSavedSearch, activeSavedSearchId, refetch, deselectEntity)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowDeleteDialog(true);
+            }}
             role="button"
             bsSize="xsmall"
             bsStyle="danger"
@@ -86,6 +75,17 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
             {translate('Delete')}
           </Button>
         </IfPermitted>
+      )}
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete saved search')}
+          show
+          btnConfirmStyle="danger"
+          btnConfirmText={t('Delete')}
+          onConfirm={_deleteSavedSearch}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('You are about to delete saved search: "{title}". Are you sure?', { title: search.title })}
+        </ConfirmDialog>
       )}
       {showShareModal && (
         <EntityShareModal

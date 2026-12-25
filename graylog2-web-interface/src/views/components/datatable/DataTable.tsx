@@ -24,6 +24,7 @@ import type { OrderedMap } from 'immutable';
 import { FormikContext } from 'formik';
 import styled, { css } from 'styled-components';
 
+import { ConfirmDialog } from 'components/common';
 import expandRows from 'views/logic/ExpandRows';
 import { translate } from 'i18n/translate';
 import { defaultCompare } from 'logic/DefaultCompare';
@@ -166,6 +167,10 @@ const DataTable = ({
     },
     [setRowPivotColumnsWidth],
   );
+  const [pendingRollback, setPendingRollback] = useState<
+    { updateWidget: () => unknown; resolve: () => void; reject: () => void } | undefined
+  >(undefined);
+
   const _onSortChange = useCallback(
     (newSort: Array<SortConfig>) => {
       const dirty = formContext?.dirty;
@@ -175,12 +180,10 @@ const DataTable = ({
         return updateWidget();
       }
 
-      // eslint-disable-next-line no-alert
-      if (window.confirm(translate('You have unsaved changes in configuration form. This action will rollback them.'))) {
-        return updateWidget();
-      }
-
-      return Promise.reject();
+      // The dialog settles the promise the caller gets: confirm rolls back, cancel rejects.
+      return new Promise((resolve, reject) => {
+        setPendingRollback(() => ({ updateWidget, resolve, reject }));
+      });
     },
     [formContext?.dirty, editing, dispatch, widget?.id, config],
   );
@@ -211,12 +214,10 @@ const DataTable = ({
         return updateWidget();
       }
 
-      // eslint-disable-next-line no-alert
-      if (window.confirm(translate('You have unsaved changes in configuration form. This action will rollback them.'))) {
-        return updateWidget();
-      }
-
-      return Promise.reject();
+      // The dialog settles the promise the caller gets: confirm rolls back, cancel rejects.
+      return new Promise((resolve, reject) => {
+        setPendingRollback(() => ({ updateWidget, resolve, reject }));
+      });
     },
     [formContext?.dirty, editing, widget?.config, widget?.id, dispatch],
   );
@@ -355,6 +356,26 @@ const DataTable = ({
           </MessagesTable>
         </div>
       </div>
+      {pendingRollback && (
+        <ConfirmDialog
+          title={translate('Unsaved changes')}
+          show
+          onConfirm={() => {
+            const { updateWidget, resolve } = pendingRollback;
+
+            setPendingRollback(undefined);
+            updateWidget();
+            resolve();
+          }}
+          onCancel={() => {
+            const { reject } = pendingRollback;
+
+            setPendingRollback(undefined);
+            reject();
+          }}>
+          {translate('You have unsaved changes in configuration form. This action will rollback them.')}
+        </ConfirmDialog>
+      )}
     </DataTableSelectedEntitiesProvider>
   );
 };

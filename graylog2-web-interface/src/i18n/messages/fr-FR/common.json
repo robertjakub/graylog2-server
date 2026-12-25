@@ -962,5 +962,7 @@
   "Cancel system job": "Annuler la tâche système",
   "Terminate output": "Terminer la sortie",
   "Remove output from stream": "Supprimer la sortie du flux",
-  "Delete highlighting": "Supprimer le surlignage"
+  "Delete highlighting": "Supprimer le surlignage",
+  "Unsaved changes": "Modifications non enregistrées",
+  "Delete property": "Supprimer la propriété"
 }

@@ -962,5 +962,7 @@
   "Cancel system job": "System-Job abbrechen",
   "Terminate output": "Output beenden",
   "Remove output from stream": "Output aus dem Stream entfernen",
-  "Delete highlighting": "Hervorhebung löschen"
+  "Delete highlighting": "Hervorhebung löschen",
+  "Unsaved changes": "Nicht gespeicherte Änderungen",
+  "Delete property": "Property löschen"
 }

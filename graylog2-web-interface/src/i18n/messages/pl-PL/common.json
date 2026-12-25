@@ -962,5 +962,7 @@
   "Cancel system job": "Anuluj zadanie systemowe",
   "Terminate output": "Zakończ wyjście",
   "Remove output from stream": "Usuń wyjście ze strumienia",
-  "Delete highlighting": "Usuń wyróżnianie"
+  "Delete highlighting": "Usuń wyróżnianie",
+  "Unsaved changes": "Niezapisane zmiany",
+  "Delete property": "Usuń właściwość"
 }

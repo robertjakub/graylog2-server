@@ -14,7 +14,6 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import { translate } from 'i18n/translate';
 import * as React from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useCallback, useState, useContext } from 'react';
@@ -23,6 +22,7 @@ import styled from 'styled-components';
 
 import BootstrapModalConfirm from 'components/bootstrap/BootstrapModalConfirm';
 import { SortableList, IconButton } from 'components/common';
+import { translate } from 'i18n/translate';
 import type { TitleType, TitlesMap } from 'views/stores/TitleTypes';
 import TitleTypes from 'views/stores/TitleTypes';
 import EditableTitle from 'views/components/common/EditableTitle';

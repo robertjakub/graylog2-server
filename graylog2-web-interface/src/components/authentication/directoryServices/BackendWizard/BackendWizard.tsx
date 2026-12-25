@@ -330,6 +330,10 @@ const BackendWizard = ({
     return invalidStepKeys;
   };
 
+  // react-hooks/refs false positive: `_getUpdatedFormsValues` reads `formRefs`,
+  // but `_prepareSubmitPayload` only invokes it inside the closure it returns,
+  // which is called from submit handlers — never during render.
+  // eslint-disable-next-line react-hooks/refs
   const _getSubmitPayload = _prepareSubmitPayload(stepsState, _getUpdatedFormsValues);
 
   const _setActiveStepKey = (stepKey: string) => {
@@ -363,6 +367,9 @@ const BackendWizard = ({
       skipGroupSyncConfirm,
     );
 
+  // react-hooks/refs false positive: the callbacks below read `formRefs` only
+  // when invoked from step handlers / submit flows, never during this render.
+  // eslint-disable-next-line react-hooks/refs
   const steps = wizardSteps({
     formRefs,
     help,

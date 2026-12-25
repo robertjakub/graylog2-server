@@ -23,7 +23,7 @@ export const overrideLoadBalancerStatus = (nodeId: string, status: string): Prom
   ClusterLoadBalancers.override(nodeId, status).then(
     () => {
       UserNotification.success(
-        translate('Load balancer status successfully changed do ‘{status}’ in node ‘{nodeId}’', {
+        translate('Load balancer status successfully changed to ‘{status}’ in node ‘{nodeId}’', {
           status: status,
           nodeId: nodeId,
         }),

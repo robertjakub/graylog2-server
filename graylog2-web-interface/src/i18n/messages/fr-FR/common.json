@@ -603,7 +603,7 @@
   "Your start page was changed successfully": "Votre page de démarrage a été modifiée avec succès",
   "Changing your start page failed with error: {error}": "La modification de votre page de démarrage a échoué avec l’erreur : {error}",
   "Could not change your start page": "Impossible de modifier votre page de démarrage",
-  "Load balancer status successfully changed do ‘{status}’ in node ‘{nodeId}’": "L’état du load balancer a été modifié avec succès en « {status} » sur le nœud « {nodeId} »",
+  "Load balancer status successfully changed to ‘{status}’ in node ‘{nodeId}’": "L’état du load balancer a été modifié avec succès en « {status} » sur le nœud « {nodeId} »",
   "Changing load balancer status in ‘{nodeId}’ failed: {error}": "La modification de l’état du load balancer dans « {nodeId} » a échoué : {error}",
   "Could not change load balancer status to ‘{status}’ in node ‘{nodeId}’": "Impossible de modifier l’état du load balancer en « {status} » sur le nœud « {nodeId} »",
   "Saving of preferences for \"{userName}\" failed with status: {error}": "L’enregistrement des préférences pour « {userName} » a échoué avec le statut : {error}",

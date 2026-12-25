@@ -603,7 +603,7 @@
   "Your start page was changed successfully": "Ihre Startseite wurde erfolgreich geändert",
   "Changing your start page failed with error: {error}": "Ändern Ihrer Startseite fehlgeschlagen mit Fehler: {error}",
   "Could not change your start page": "Ihre Startseite konnte nicht geändert werden",
-  "Load balancer status successfully changed do ‘{status}’ in node ‘{nodeId}’": "Load-Balancer-Status in Knoten ‘{nodeId}’ erfolgreich zu ‘{status}’ geändert",
+  "Load balancer status successfully changed to ‘{status}’ in node ‘{nodeId}’": "Load-Balancer-Status in Knoten ‘{nodeId}’ erfolgreich zu ‘{status}’ geändert",
   "Changing load balancer status in ‘{nodeId}’ failed: {error}": "Ändern des Load-Balancer-Status in ‘{nodeId}’ fehlgeschlagen: {error}",
   "Could not change load balancer status to ‘{status}’ in node ‘{nodeId}’": "Load-Balancer-Status in Knoten ‘{nodeId}’ konnte nicht zu ‘{status}’ geändert werden",
   "Saving of preferences for \"{userName}\" failed with status: {error}": "Speichern der Einstellungen für \"{userName}\" fehlgeschlagen mit Status: {error}",

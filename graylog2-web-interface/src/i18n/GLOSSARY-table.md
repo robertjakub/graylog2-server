@@ -179,14 +179,18 @@ stay English and untranslated inside the translated wrapper: `LOAD_BALANCER_STAT
 `ALIVE` / `DEAD` / `THROTTLED` (backend enum) and the message-processing badge
 `ENABLED` / `DISABLED`. They are technical status values, not prose (like `Debug` / `OK`).
 
-**Catalog stragglers to normalize** (tracked separately from the aria-labels):
+**Catalog stragglers — RESOLVED 2026-12-25:**
 
-- *load balancer*: the pl toasts, datanode and collectors values already use the English
-  loanword (*load balancer* / inflected *load balancera*) — consistent ✓. Remaining:
-  the bare `Load balancer` key (common.json) still reads *Balansator obciążenia*, and
-  collectors.json:202 is untranslated (a separate i18n issue).
-- *message processing*: appears as pl *przetwarzanie komunikatów* and a mixed
-  *processing wiadomości* — normalize to *przetwarzanie wiadomości*.
+- *load balancer*: the bare `Load balancer` key (common.json) normalized to the English
+  loanword *Load balancer*; collectors.json:202 was untranslated in de/pl/fr and is now
+  translated (provisional — the source's colon clause is ambiguous, flagged for review).
+- *message processing* / *processing*: the pl stragglers normalized to *przetwarzanie
+  wiadomości* / *przetwarzanie* — Pause/Resume/Stop message processing (server.json), the
+  node-status confirm + the migration *data processing* / *stop processing* warnings
+  (datanode.json), and *processing pipelines* (inputs-outputs.json). Feature/page names
+  (*Failure Processing*, *Processing and Indexing Failures*) stay English. Also fixed the
+  en-US source typo `changed do` → `changed to` (key renamed across locales + the
+  `system-load-balancer.ts` call site).
 
 ## 7. Adding or changing a term
 

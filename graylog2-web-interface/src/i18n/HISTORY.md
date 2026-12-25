@@ -144,6 +144,28 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — backlog cleanup: load-balancer key, untranslated collectors help, processing stragglers, `changed do` typo
+
+Cleared the four flagged backlog items:
+
+1. **Bare `Load balancer` key** (common.json, pl) — *Balansator obciążenia* → *Load balancer*
+   (English loanword, matching the datanode precedent + the SoT); de/fr already matched.
+2. **collectors.json:202** — was untranslated in **all three** locales (not just pl as first
+   flagged); translated de/pl/fr. *Provisional*: the source's colon clause ("a load balancer,
+   or this server") is syntactically ambiguous, so the de/pl case is flagged for native review.
+3. **message/data-processing stragglers** (pl) — 7 values normalized: Pause/Resume message
+   processing (*przetwarzanie komunikatów* → *…wiadomości*), Stop message processing
+   (*Zatrzymaj processing wiadomości* → *…przetwarzanie wiadomości*), the node-status confirm
+   (datanode), the migration *data processing*/*stop processing* warnings (datanode, English
+   *processing* → *przetwarzanie*), and *processing pipelines* (inputs-outputs, *processingu*
+   → *przetwarzania*). Feature/page names (*Failure Processing*, *Processing and Indexing
+   Failures*) and natural *komunikat* uses in other contexts (error/log messages) left as-is.
+4. **en-US typo** `changed do` → `changed to` — key renamed across all five locales + the
+   `system-load-balancer.ts` call site; en-GB re-derived.
+
+SoT §6 stragglers note updated to RESOLVED. Detector unchanged (value/key fixes, not raw-string
+findings). Gates: 40/40 i18n, tsc clean, full jest 945/5386/2 unchanged.
+
 ## 2026-12-25 — enum node-status cells: translate the aria-label wrapper, keep the enum identity
 
 The last two cluster-node R2 findings. The working hypothesis was confirmed: the

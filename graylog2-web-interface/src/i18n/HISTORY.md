@@ -144,6 +144,39 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R3 closed out: the missed leak, the prop-driven dialogs, and a smarter detector
+
+Re-running the detector after the R1 batches caught one leak the R3 pass had
+missed — `RulesPage.tsx`'s `window.confirm(`Do you really want to delete rule
+"${rule.title}"?`)` (it even carried a `TODO: Replace with custom confirm
+dialog`). Fixed with a new whole-message key.
+
+**`ConfirmLeaveDialog` was a leak cluster surfacing through R3:** the common
+leave-page guard takes its prompt as a `question` **prop**, and all three
+callers passed raw English (`Discard your unsaved configuration changes?`,
+`Do you really want to abandon this page…` ×2), on top of a raw
+`'Are you sure?'` default. Fixed without touching the callers: the component
+now renders `translate(question)` — the prop *is* the English source id, and
+`translate()`'s id fallback handles unknown strings — plus two new keys. This
+is the render-site-chokepoint pattern applied to a dialog prop.
+
+**`IndexerClusterHealth`'s `{name?.distribution || 'Elasticsearch'} cluster`**
+was a split text node (bug class 1/7) — the last translatable R1 finding —
+now a whole-message `'{distribution} cluster'` key (de `{distribution}-Cluster`,
+pl `Klaster {distribution}`, fr `Cluster {distribution}`; the distribution
+names are product values, never keys).
+
+**Detector hardening:** R3 now sees through ternaries of `t()`/`translate()`
+calls (EntityShareModal's conditional confirm was a false positive) and an
+allowlist of known translated wrappers (`confirmMessage` — the detector
+cannot resolve local declarations; the allowlist is documented and must be
+audited when it changes). One real bug in the hardening itself, caught by
+running it: TypeScript `Identifier` nodes carry `.text`, not `.name`.
+
+**Detector state: 318 → 158. R3 is at 0.** R1: 7 (the four non-prose texts
+`&nbsp;`/`&emsp;`/`JSON`/`OS` only). R2: 151, triaged in `IDEAs.md`.
+Catalog: 5,117 → **5,121 keys × 5 locales** (en-GB re-derived).
+
 ## 2026-12-25 — R1 burn-down batch 2: keys for the rest, three fragment fixes, R1 down to 8
 
 Batch 2 finished the mechanical part of R1: **28 new keys × 5 locales** (the

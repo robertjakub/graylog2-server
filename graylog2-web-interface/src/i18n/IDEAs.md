@@ -95,7 +95,29 @@ gate once findings reach zero or an adjudicated allowlist exists):
    deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
    The codemod is idempotent and re-runnable; it also catches future R1
    regressions once the allowlist grows.
-3. R2 per-finding review — adjudicate leaks vs a11y helper text, then fix.
+3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**, fixes pending. All 151
+   findings are the same defect shape — an English template with interpolated
+   values baked into a prop (`title={`Configuration for ${title}`}`,
+   `submitButtonText={`Create ${entityNameLower}`}`, lowercase a11y label
+   fragments on table cells, long `help=` sentences). By attribute:
+   title 97, aria-label 15, submitButtonText 10, help 7, label 6,
+   placeholder 5, caption/text 2+2, eight singletons. Spread: views/
+   components 23, components/common 16, then indices/streams/inputs ~21.
+   **Fix methodology:** one whole-message key per string — word order differs
+   per language, so the codemod cannot generate these; the en-US key is
+   mechanically derivable from the template, de/pl/fr are hand-written.
+   Ternary fragments (`${cond ? 'Create' : 'Update'} notification`) become
+   one key per branch. **Priority:** shared surfaces first
+   (components/common — ResizeHandle, ChartLegend, CreateModal/CreatePage,
+   EntityFilters placeholders — then views/components), feature dirs after.
+   Adjudicate on sight: `placeholder={`${DEFAULT_FIELD_LIMIT} (default)`}`
+   (one word), `text={`${productName} …`}` (product hook — key with
+   `{productName}` placeholder). After fixing, `--strict` can promote
+   rawStrings.js to a CI gate.
+4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs
+   translated; detector sees through ternaries and the `confirmMessage`
+   wrapper allowlist). The 46-site `ConfirmDialog` conversion remains the
+   separate UX project above.
 
 ### Native `window.confirm` dialogs — recorded follow-up (2026-12-25)
 

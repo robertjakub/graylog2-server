@@ -598,5 +598,7 @@
   "Create Grok Pattern {name}": "Grok-Muster {name} erstellen",
   "Edit Grok Pattern {name}": "Grok-Muster {name} bearbeiten",
   "Create pattern": "Muster erstellen",
-  "Update pattern": "Muster aktualisieren"
+  "Update pattern": "Muster aktualisieren",
+  "Set the from value": "Wert für Von festlegen",
+  "Set the to value": "Wert für Bis festlegen"
 }

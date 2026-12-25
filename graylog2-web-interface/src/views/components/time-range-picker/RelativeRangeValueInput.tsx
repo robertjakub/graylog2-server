@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import Input from 'components/bootstrap/Input';
+import { translate } from 'i18n/translate';
 
 type Props = {
   disabled: boolean;
@@ -35,7 +36,7 @@ const RelativeRangeValueInput = React.memo(({ fieldName, unsetRange, value, onCh
     type="number"
     min="1"
     value={value === null ? '' : value}
-    title={`Set the ${fieldName} value`}
+    title={translate(fieldName === 'to' ? 'Set the to value' : 'Set the from value')}
     onChange={onChange}
     bsStyle={error ? 'error' : null}
   />

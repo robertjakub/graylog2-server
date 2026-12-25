@@ -598,5 +598,7 @@
   "Create Grok Pattern {name}": "Créer le motif Grok {name}",
   "Edit Grok Pattern {name}": "Modifier le motif Grok {name}",
   "Create pattern": "Créer le motif",
-  "Update pattern": "Mettre à jour le motif"
+  "Update pattern": "Mettre à jour le motif",
+  "Set the from value": "Définir la valeur De",
+  "Set the to value": "Définir la valeur Jusqu’à"
 }

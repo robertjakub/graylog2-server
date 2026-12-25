@@ -598,5 +598,7 @@
   "Create Grok Pattern {name}": "Create Grok Pattern {name}",
   "Edit Grok Pattern {name}": "Edit Grok Pattern {name}",
   "Create pattern": "Create pattern",
-  "Update pattern": "Update pattern"
+  "Update pattern": "Update pattern",
+  "Set the from value": "Set the from value",
+  "Set the to value": "Set the to value"
 }

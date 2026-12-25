@@ -598,5 +598,7 @@
   "Create Grok Pattern {name}": "Utwórz wzorzec Grok {name}",
   "Edit Grok Pattern {name}": "Edytuj wzorzec Grok {name}",
   "Create pattern": "Utwórz wzorzec",
-  "Update pattern": "Zaktualizuj wzorzec"
+  "Update pattern": "Zaktualizuj wzorzec",
+  "Set the from value": "Ustaw wartość Od",
+  "Set the to value": "Ustaw wartość Do"
 }

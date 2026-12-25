@@ -95,27 +95,26 @@ gate once findings reach zero or an adjudicated allowlist exists):
    deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
    The codemod is idempotent and re-runnable; it also catches future R1
    regressions once the allowlist grows.
-3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–2 **DONE**
-   (shared surfaces 28 findings/25 keys; pages+inputs+permissions 46
-   findings/38 keys — see `HISTORY.md`). **~77 findings remain**, same
-   methodology. Open sub-items:
-   - **Runtime-English interpolation (design decision):** 21 findings — 11
-     shared (ViewHeader typeText, AbsoluteTimeInput/RelativeRangeValueInput
-     range/fieldName, QueryValidationDisplay state, RestrictedAccessTooltip
-     capability verb) + 10 views. Translating the frame around an English
+3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–3 **DONE**
+   (shared surfaces 28/25 keys; pages+inputs+permissions 46/38 keys;
+   feature dirs 52/62 keys — see `HISTORY.md`). **25 findings remain**, all
+   deferred deliberately:
+   - **Runtime-English interpolation (design decision) — 11:** ViewHeader
+     typeText ×3, AbsoluteTimeInput ×5, RelativeRangeValueInput, QueryValidationDisplay,
+     RestrictedAccessTooltip. Translating the frame around an English
      interpolation is the half-translated state (bug class 4). Needs a
      term-mapping decision; first question: the localized term for
      `view.type` (pl already migrated dashboard → panel).
-   - **Batch 3 (feature dirs, ~56):** indices 8, streams 7, sidecars 6,
-     datanode 5, collectors 4, event-definitions 4, plus cluster-configuration,
-     configurations, outputs, grok-patterns, routing, preflight, integrations,
-     threatintel — including the long-form `help=` sentences (FieldLimit
-     settings, rotation strategy, UrlAllowList, ProcessingConfig, RawMessageLoader,
-     ImportExtractors prefix) and the metric tooltips (Avg/Max processing
-     time, message count). Check the catalog first — `Archiving is
-     enabled/disabled`, `Create/Update collector/configuration`,
-     `associated streams/messages/extractors for {title}` may already exist
-     or pair with batch 1–2 keys.
+   - **Long-form `help=`/`prefix=` texts — 9:** UrlAllowListForm,
+     ProcessingConfigModalForm, FieldLimitSettings ×2, IncreaseFieldLimitDialog,
+     TimeBasedRotationStrategyConfiguration (conditional second sentence),
+     RawMessageLoader, ThrottlingCheckbox, ImportExtractorsPage prefix
+     (normalize its embedded newline). Full strings captured in the batch-3
+     investigation; mechanical once translated.
+   - **Vocabulary check — 5:** LoadBalancerStatusCell + ProcessingStateCell
+     (server/technical enum `ENABLED`/`DISABLED`/`ALIVE` — decide whether the
+     enum gets an identity-key vocabulary), MetricCell (`METRIC_COLUMN_TITLES`
+     constant values), RightSidebar ×2 (upstream `content.title` provenance).
    - After draining: adjudicate the 4 non-prose R1 skips, then promote
      `rawStrings.js --strict` to a CI gate.
 4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs

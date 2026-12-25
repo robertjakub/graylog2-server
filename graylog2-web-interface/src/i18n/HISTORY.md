@@ -144,6 +144,55 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R2 batch 3: the feature dirs (52 findings, 62 keys)
+
+Third R2 batch: **52 transformations across 44 files** with **62 new keys ×
+5 locales** (catalog 5,246) — ternary fragments split into per-branch keys
+(13 ternaries, each branch re-verified against the original after the
+batch-1 inversion lesson), whole-message frames for the node-title family,
+the collector-configuration modal, the grok-pattern modal, the event
+bulk-replay items, the lookup-tables action tooltips, the stream metric
+tooltips, and the two `Delete condition`/`Delete action` keys shared by
+RuleBuilder and FilterRulesFields.
+
+Worth recording:
+
+- **Uniform `translate` + auto-import** for every touched file — the scope
+  lesson applied preemptively; tsc found nothing (first batch with zero
+  scope errors).
+- `LoadBalancerStatusCell`/`ProcessingStateCell` (**deferred**): the
+  interpolated `status` is a server/technical enum (`ENABLED`/`DISABLED`,
+  `ALIVE`) — the runtime-English class, not a frame problem.
+- `MetricCell` and `RightSidebar` ×2 (**deferred**): interpolate constant-map
+  titles / upstream `content.title` values whose localized-ness is unverified
+  — check the vocabulary before keying the frame.
+- `ConnectionSuccess`'s captions carry a nested ternary suffix
+  (`${receiving ? '' : ' - checking every few seconds'}`) — two whole-message
+  keys per caption; the `moment.duration().humanize()` value is already
+  locale-aware (moment follows the UI language), so it interpolates safely.
+- `ReassignFleetModal`'s `descriptor` variable (English singular/plural) was
+  bypassed for a count-selected pair of keys — behavior identical.
+- pl `Show all {count} attributes` uses the numeric-approximation wording;
+  flagged for the review worksheet as before.
+- **The gates caught a real catalog error:** two new keys collided with
+  existing ones in *other* domains — `Create notification` (already in
+  server.json) and `Update configuration` (already in common.json). Keys are
+  global, so the fix was removing the new duplicates (the originals serve);
+  en-GB re-derived. Process lesson: before adding a key, grep the **whole**
+  catalog, not just the target domain — batch 1 established the reuse habit
+  and batch 3 skipped it. `messages.test.ts`'s uniqueness gate is the
+  backstop, not the check.
+
+**Deferred to batch 4 (25 findings, all specced in `IDEAs.md`):** the 11
+runtime-English interpolations (views ×10 + RestrictedAccessTooltip), the 9
+long-form `help=`/`prefix=` texts (UrlAllowList, ProcessingConfig, FieldLimit
+×2, IncreaseFieldLimit, Rotation strategy, RawMessageLoader, Throttling,
+ImportExtractors), and the 5 vocabulary-check deferrals above.
+
+Detector: **R2 77 → 25** (total 318 → 32: R1 7 non-prose, R3 0). en-GB
+re-derived. Gates: tsc OK, zero new lint findings, full suite 945/5,385 —
+counts identical (eighth en-US transparency hold).
+
 ## 2026-12-25 — R2 batch 2: pages, inputs, permissions (46 findings, 38 keys)
 
 Second R2 batch, the biggest directory first: **35 of the 36 `src/pages`

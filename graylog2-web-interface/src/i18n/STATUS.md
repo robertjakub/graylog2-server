@@ -8,8 +8,8 @@ Last updated 2026-12-25. Docs restructured: resolved work and journals live in `
 | --------------------------------------- | --------------------------------------------------------- |
 | Catalog                                 | **5,289 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 24 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
-| Full Jest suite                         | 945 suites, 5,386 passed, 2 skipped (measured 2026-12-25 after the extractor delete test; the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates the 2026-12-25 changes) |
-| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `HISTORY.md`); `--strict` CI promotion unblocked |
+| Full Jest suite                         | 946 suites, 5,388 passed, 2 skipped (measured 2026-12-25 after the raw-string gate; the 945/5,386 figure recorded earlier the same day predates it) |
+| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `HISTORY.md`); `--strict` CI promotion **done** (gate: `src/i18n/rawStrings.test.ts`, allowlist in the detector) |
 | Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
 
 Locales: `en-US` (default), `en-GB` (derived), `de-DE`, `pl-PL`, `fr-FR`. Stored under
@@ -23,7 +23,7 @@ Three gates, run in this order:
 ```bash
 yarn tsc --noEmit -p tsconfig.json          # must be exit 0
 yarn jest src/i18n                          # catalog gates (parity, render, variable ids) — fast
-yarn jest                                  # full suite, expect 943 suites / 5,376 passed
+yarn jest                                  # full suite, expect 946 suites / 5,388 passed
 ```
 
 The **catalog gates** (`src/i18n/catalogGates.test.ts`, added 2026-12-23) format
@@ -32,7 +32,10 @@ placeholder names, brace balance and apostrophes. They run in CI, so a locale
 that drifts now fails the build instead of shipping. The **variable-id gate**
 (`src/i18n/variableIds.test.ts`, added 2026-12-25; detector:
 `dev/i18n/variableIds.js`) fails CI when a `translate(CONST)`/`t(CONST)` call
-site resolves to a constant member missing from the catalog. See
+site resolves to a constant member missing from the catalog. The **raw-string gate**
+(`src/i18n/rawStrings.test.ts`, added 2026-12-25; detector: `dev/i18n/rawStrings.js`)
+fails CI on any unadjudicated R1/R2/R3 finding or any stale `ADJUDICATED` allowlist
+entry. See
 `dev/i18n/README.md` for the full inventory and for the scripts that still need
 a running app.
 
@@ -143,11 +146,14 @@ classes are checked deliberately next time.
   the id fallback by design and need manual checking.
 - **No detector exists for "text derived from a constant reaches the screen
   through a prop."** That single shape produced bugs 1, 2, 3 and 8.
-  **Partially closed 2026-12-25:** `dev/i18n/rawStrings.js` (TypeScript AST)
+  **Closed 2026-12-25:** `dev/i18n/rawStrings.js` (TypeScript AST)
   scans for the raw-string/template/JSX-text shape in display positions
-  (R1/R2/R3). Report-only until the surfaced backlog (IDEAs.md) is adjudicated;
-  `--strict` promotes it to a CI gate. Constant→prop flows via variables remain
-  the variable-id gate's job (`src/i18n/variableIds.test.ts`).
+  (R1/R2/R3). The surfaced backlog was burned down the same day (R2: 151 → 0,
+  R3 → 0, R1: 142 → 7); the 7 remaining R1 findings are adjudicated non-prose
+  (whitespace spacers, `JSON`/`OS`) in the detector's `ADJUDICATED` allowlist.
+  **CI-enforced** via `src/i18n/rawStrings.test.ts`; `--strict` exits 1 on
+  unadjudicated findings or stale allowlist entries. Constant→prop flows via
+  variables remain the variable-id gate's job (`src/i18n/variableIds.test.ts`).
 - **Nothing validates that a translation is _true_.** Every check confirms a
   string exists and formats; none can tell whether the claim it makes holds.
 - **A code change to `translate(someVariable)` is invisible to every gate.**

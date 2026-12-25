@@ -144,6 +144,27 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — rawStrings detector promoted to a CI gate
+
+The raw-string detector is no longer report-only. With the backlog adjudicated and
+burned down (R2: 151 → 0, R3 → 0, R1: 142 → 7 non-prose), it gained an adjudication
+mechanism:
+
+- **`ADJUDICATED` allowlist** — the 7 remaining R1 findings (5 whitespace-entity
+  spacers, `JSON`, `OS`), keyed `rule|file|snippet` (line-number-free, so entries
+  survive edits).
+- **`adjudicate(findings)`** splits results into `{ unadjudicated, stale }`:
+  unadjudicated = a finding with no matching allowlist entry; stale = an entry that
+  matched nothing.
+- **`--strict`** now exits 1 only on unadjudicated findings or stale entries. The
+  stale check doubles as the "scan is not silently empty" canary (a broken detector
+  returns 0 findings → all 7 entries go stale → the gate fails).
+- **`src/i18n/rawStrings.test.ts`** enforces both in CI — the same `yarn test` path
+  as the other jest gates ("Frontend Tests" job), no workflow change needed.
+
+New leaks must be translated or explicitly adjudicated with a reason; the allowlist
+can only shrink.
+
 ## 2026-12-25 — Batch B worksheet dropped after close-out; review queue migrated to STATUS.md
 
 With Batch B complete (all 11 findings ✅, R2 empty), `REVIEW-batchB-worksheet.md`

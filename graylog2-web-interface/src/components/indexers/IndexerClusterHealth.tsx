@@ -102,7 +102,7 @@ const IndexerClusterHealth = ({ minimal = false }: Props) => {
       <Col md={12}>
         {!minimal && (
           <Header>
-            <h2>{name?.distribution || 'Elasticsearch'} cluster</h2>
+            <h2>{t('{distribution} cluster', { distribution: name?.distribution || 'Elasticsearch' })}</h2>
             {name?.distribution === 'OpenSearch' ? (
               <DocumentationLink
                 page={DocsHelper.PAGES.OPEN_SEARCH_SETUP}

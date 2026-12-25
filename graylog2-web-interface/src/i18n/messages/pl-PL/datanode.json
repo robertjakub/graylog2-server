@@ -359,5 +359,6 @@
   "Pause processing": "Wstrzymaj przetwarzanie wiadomości",
   "Resume processing": "Wznów przetwarzanie wiadomości",
   "Upgraded": "Zaktualizowany",
-  "Data Nodes found:": "Znalezione Data Nodes:"
+  "Data Nodes found:": "Znalezione Data Nodes:",
+  "Discard your unsaved configuration changes?": "Odrzucić niezapisane zmiany konfiguracji?"
 }

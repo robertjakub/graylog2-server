@@ -344,5 +344,6 @@
   "System Event Definition cannot be disabled": "La définition d’événements système ne peut pas être désactivée",
   "clear": "effacer",
   "Event Fields": "Champs d’événement",
-  "Manage Notifications": "Gérer les Notifications"
+  "Manage Notifications": "Gérer les Notifications",
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Voulez-vous vraiment abandonner cette page et perdre vos modifications ? Cette action est irréversible."
 }

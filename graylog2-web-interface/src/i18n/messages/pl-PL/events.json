@@ -344,5 +344,6 @@
   "System Event Definition cannot be disabled": "Definicji zdarzenia systemowego nie można wyłączyć",
   "clear": "wyczyść",
   "Event Fields": "Pola zdarzeń",
-  "Manage Notifications": "Zarządzaj powiadomieniami"
+  "Manage Notifications": "Zarządzaj powiadomieniami",
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Czy na pewno chcesz opuścić tę stronę i stracić zmiany? Tej akcji nie można cofnąć."
 }

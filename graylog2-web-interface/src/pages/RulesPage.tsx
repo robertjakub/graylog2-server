@@ -70,7 +70,7 @@ const RulesPage = () => {
   const handleDelete = (rule: RuleType) => () => {
     // TODO: Replace with custom confirm dialog
     // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to delete rule "${rule.title}"?`)) {
+    if (window.confirm(translate('Do you really want to delete rule "{title}"?', { title: rule.title }))) {
       deleteRule(rule)
         .then(() => {
           queryClient.invalidateQueries({ queryKey: RULES_QUERY_KEY });

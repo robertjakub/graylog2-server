@@ -19,6 +19,7 @@ import { useBlocker } from 'react-router-dom';
 import { useCallback, useEffect } from 'react';
 
 import AppConfig from 'util/AppConfig';
+import { translate } from 'i18n/translate';
 
 /**
  * This component should be conditionally rendered if you have a form that is in a "dirty" state. It will confirm with the user that they want to navigate away, refresh, or in any way unload the component.
@@ -37,7 +38,7 @@ const locationHasChanged = (
 ) =>
   newLocation.pathname !== currentLocation.pathname && !ignoredRoutes.includes(newLocation.pathname)
     ? // eslint-disable-next-line no-alert
-      !window.confirm(question)
+      !window.confirm(translate(question))
     : false;
 
 const ConfirmLeaveDialog = ({ question = 'Are you sure?', ignoredRoutes = [] }: Props) => {

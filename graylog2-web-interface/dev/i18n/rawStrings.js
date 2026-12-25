@@ -69,6 +69,12 @@ const DISPLAY_PROPS = new Set([
 const SKIP_TEMPLATE_PROPS = new Set(['className', 'style', 'class']);
 
 const TRANSLATORS = new Set(['t', 'translate']);
+
+// The detector cannot resolve local declarations, so wrappers it cannot see
+// through are allowlisted here. `confirmMessage` is the known translated-text
+// helper pattern (local function/variable building the confirm string via
+// translate()); audit it when it changes.
+const KNOWN_TRANSLATED_WRAPPERS = new Set(['confirmMessage']);
 const PROSE_IN_ATTR = /([A-Za-z]{2,}\s+){1,}[A-Za-z]{2,}/;
 const LONG_WORD = /\b[A-Za-z]{7,}\b/;
 
@@ -103,6 +109,22 @@ function analyzeFile(filePath) {
 
   const isTranslatorCall = (node) =>
     ts.isCallExpression(node) && ts.isIdentifier(node.expression) && TRANSLATORS.has(node.expression.text);
+
+  // an argument counts as translated if it is a translator call, a known
+  // wrapper (identifier or call), or a ternary whose both branches are
+  const isTranslatedArgument = (node) => {
+    if (isTranslatorCall(node)) return true;
+    if (
+      (ts.isIdentifier(node) && KNOWN_TRANSLATED_WRAPPERS.has(node.text)) ||
+      (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && KNOWN_TRANSLATED_WRAPPERS.has(node.expression.text))
+    ) {
+      return true;
+    }
+    if (ts.isConditionalExpression(node)) {
+      return isTranslatedArgument(node.whenTrue) && isTranslatedArgument(node.whenFalse);
+    }
+    return false;
+  };
 
   const visit = (node) => {
     // R1: raw JSX text inside display components
@@ -140,7 +162,7 @@ function analyzeFile(filePath) {
       const callee = node.expression.getText();
       if (/^(window\.)?(confirm|alert)$/.test(callee)) {
         const first = node.arguments[0];
-        if (first && !isTranslatorCall(first)) {
+        if (first && !isTranslatedArgument(first)) {
           push('R3 native-dialog', node, `${callee}(${first.getText().slice(0, 80)})`);
         }
       }

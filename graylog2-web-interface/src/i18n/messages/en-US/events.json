@@ -344,5 +344,6 @@
   "System Event Definition cannot be disabled": "System Event Definition cannot be disabled",
   "clear": "clear",
   "Event Fields": "Event Fields",
-  "Manage Notifications": "Manage Notifications"
+  "Manage Notifications": "Manage Notifications",
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Do you really want to abandon this page and lose your changes? This action cannot be undone."
 }

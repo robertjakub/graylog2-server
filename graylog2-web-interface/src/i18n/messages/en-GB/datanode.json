@@ -359,5 +359,6 @@
   "Pause processing": "Pause processing",
   "Resume processing": "Resume processing",
   "Upgraded": "Upgraded",
-  "Data Nodes found:": "Data Nodes found:"
+  "Data Nodes found:": "Data Nodes found:",
+  "Discard your unsaved configuration changes?": "Discard your unsaved configuration changes?"
 }

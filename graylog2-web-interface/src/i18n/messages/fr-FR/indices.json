@@ -328,5 +328,6 @@
   "User-defined": "Défini par l’utilisateur",
   "Illuminate": "Illuminate",
   "closed": "fermé",
-  "reopened": "rouvert"
+  "reopened": "rouvert",
+  "{distribution} cluster": "Cluster {distribution}"
 }

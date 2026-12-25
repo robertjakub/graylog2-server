@@ -344,5 +344,6 @@
   "System Event Definition cannot be disabled": "System-Event-Definition kann nicht deaktiviert werden",
   "clear": "löschen",
   "Event Fields": "Ereignisfelder",
-  "Manage Notifications": "Benachrichtigungen verwalten"
+  "Manage Notifications": "Benachrichtigungen verwalten",
+  "Do you really want to abandon this page and lose your changes? This action cannot be undone.": "Möchten Sie diese Seite wirklich verlassen und Ihre Änderungen verlieren? Diese Aktion kann nicht rückgängig gemacht werden."
 }

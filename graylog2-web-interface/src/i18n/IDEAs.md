@@ -95,21 +95,29 @@ gate once findings reach zero or an adjudicated allowlist exists):
    deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
    The codemod is idempotent and re-runnable; it also catches future R1
    regressions once the allowlist grows.
-3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batch 1 (shared
-   surfaces) **DONE 2026-12-25**: 28 of 39 shared findings fixed (25 keys,
-   4 fixes reused existing keys — check the catalog first), ~123 findings
-   remain in feature dirs with the same methodology. Two open sub-items:
-   - **Runtime-English interpolation (design decision):** 11 shared findings
-     (ViewHeader typeText, AbsoluteTimeInput/RelativeRangeValueInput
+3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–2 **DONE**
+   (shared surfaces 28 findings/25 keys; pages+inputs+permissions 46
+   findings/38 keys — see `HISTORY.md`). **~77 findings remain**, same
+   methodology. Open sub-items:
+   - **Runtime-English interpolation (design decision):** 21 findings — 11
+     shared (ViewHeader typeText, AbsoluteTimeInput/RelativeRangeValueInput
      range/fieldName, QueryValidationDisplay state, RestrictedAccessTooltip
-     capability verb) interpolate English runtime values — translating the
-     frame leaves the half-translated state (bug class 4). Needs a
+     capability verb) + 10 views. Translating the frame around an English
+     interpolation is the half-translated state (bug class 4). Needs a
      term-mapping decision; first question: the localized term for
      `view.type` (pl already migrated dashboard → panel).
-   - Remaining feature dirs: indices, streams, inputs, sidecars, datanode,
-     collectors, event-definitions, permissions, cluster-configuration,
-     configurations, inputs, outputs, grok-patterns, pages, routing,
-     preflight, integrations (~112 findings).
+   - **Batch 3 (feature dirs, ~56):** indices 8, streams 7, sidecars 6,
+     datanode 5, collectors 4, event-definitions 4, plus cluster-configuration,
+     configurations, outputs, grok-patterns, routing, preflight, integrations,
+     threatintel — including the long-form `help=` sentences (FieldLimit
+     settings, rotation strategy, UrlAllowList, ProcessingConfig, RawMessageLoader,
+     ImportExtractors prefix) and the metric tooltips (Avg/Max processing
+     time, message count). Check the catalog first — `Archiving is
+     enabled/disabled`, `Create/Update collector/configuration`,
+     `associated streams/messages/extractors for {title}` may already exist
+     or pair with batch 1–2 keys.
+   - After draining: adjudicate the 4 non-prose R1 skips, then promote
+     `rawStrings.js --strict` to a CI gate.
 4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs
    translated; detector sees through ternaries and the `confirmMessage`
    wrapper allowlist). The 46-site `ConfirmDialog` conversion remains the

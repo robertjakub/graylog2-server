@@ -144,6 +144,42 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R2 batch 2: pages, inputs, permissions (46 findings, 38 keys)
+
+Second R2 batch, the biggest directory first: **35 of the 36 `src/pages`
+findings, all 6 `components/inputs`, all 5 `components/permissions`** — 46
+transformations across 35 files, **38 new keys × 5 locales** (catalog 5,184).
+Page titles are the formulaic core of the defect class: `Edit Role {name}`,
+the six-member *of node {shortNodeId} / {hostname}* family, the
+*Edit/View "{title}" Event Definition / Notification* set, and the
+extractor-page frames — including the three templates that *contained a
+`translate()` call* (`{translate('New extractor for input')} ${input.title}`):
+the interpolation belonged inside the message all along; the keys are now
+whole messages (`New extractor for input {title}`).
+
+Details worth keeping:
+
+- `{productName} Enterprise` went in as an **identity key** (the product
+  hook value never translates) — same treatment as `Debug`/`OK`, so the
+detector goes quiet instead of carrying a known-skip.
+- `Edit  "…" Index Set Field Type Profile` had a **double space in the
+  source**; the key normalizes it (the en value is the clean string).
+- fr punctuation follows the catalog: `Data Nodes : …`, `Jeu d'index : …`
+  (space before colon), `« … »` around titles.
+- 7 pages use `t` (useTranslation-only files), the rest `translate`;
+  9 files got the import. **One scope surprise:** ShowMessagePage's `t`
+  was out of scope at the edit line (the hook lives in a different
+  component of the same file) — tsc caught it, switched to `translate`.
+  Lesson, twice now: a file importing `useTranslation` does not mean `t`
+  is in scope at every line; when unsure, `translate` is the safe default.
+- **Deferred:** `ImportExtractorsPage`'s long `prefix=` help text (goes with
+  the `help=` long-forms in batch 3), the 10 `views/` runtime-interpolation
+  findings, and the 11 shared-surface ones.
+
+Detector: **R2 123 → 77** (R1 7 non-prose, R3 0; total 318 → 84). en-GB
+re-derived. Gates: tsc OK, lint zero findings on touched code, full suite
+945/5,385 — counts identical (sixth en-US transparency hold).
+
 ## 2026-12-25 — R2 batch 1: the shared surfaces (28 findings, 25 keys)
 
 First fixes of the R2 backlog, scoped to the shared components

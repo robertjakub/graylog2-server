@@ -197,16 +197,24 @@ and `termAudit.js` verify whatever you change.
 | 5 | configuration/configuré/conflits | 19 |  |  |
 | 6 | migration/migrer/migrées | 17 |  |  |
 
-### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+### allowlist — DECIDED 2026-12-25 (maintainer): **liste d'autorisation**
 
-**No fr precedent exists** — zero `allowlist` hits in the fr catalog before
+**No fr precedent existed** — zero `allowlist` hits in the fr catalog before
 the batch-4a help text, which used the loanword ("la fonctionnalité
-allowlist"). That choice was a judgment call, not catalog-driven.
+allowlist"). That choice was a judgment call, not catalog-driven. The maintainer
+decided on **liste d'autorisation** — which turned out to be the term the fr
+catalog had *already* standardized on in 6+ other keys (`Mettre à jour la
+configuration de la liste d'autorisation`, `Ajouter à la liste d'autorisation
+d'URL`, `figure dans la liste d'autorisation`, `URLs autorisées`), so the
+decision also repaired the one outlier.
 
 | # | question | K/N/D | decision |
 |---|----------|-------|----------|
-| 1 | Keep the *allowlist* loanword? |  |  |
-| 2 | Or use *liste d'autorisation* (native, descriptive)? (*liste blanche* is being phased out industry-wide — probably not.) |  |  |
+| 1 | Keep the *allowlist* loanword? | D | **No** — migrate (2026-12-25) |
+| 2 | Or use *liste d'autorisation* (native, descriptive)? (*liste blanche* is being phased out industry-wide — probably not.) | N | **Yes** — canonical **liste d'autorisation** (plural *listes d'autorisation*, U+2019); adjective *autorisé/es* for "allowed X" |
+
+Implemented 2026-12-25: the batch-4a outlier migrated; all other fr values were
+already conforming. Recorded in `GLOSSARY.md` §2.5.
 
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 

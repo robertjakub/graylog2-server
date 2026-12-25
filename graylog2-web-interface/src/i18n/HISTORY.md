@@ -144,6 +144,37 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — allowlist terminology: decided in all three locales, 22 values migrated
+
+The `allowlist` section opened in the three review worksheets (batch 4a) got a
+maintainer decision the same day: **de *Positivliste*, pl *lista dozwolonych*,
+fr *liste d’autorisation*** — all native terms, matching the project's
+translate-when-established principle.
+
+The inventory behind the migration was messier than the worksheets suggested:
+
+- **pl** already mixed the *allowlista* loanword (10 values) with a native
+  *dozwolone/dozwolonych* adjective family (`Dozwolone adresy URL`,
+  `Konfiguracja dozwolonych adresów URL`). The migration unified on the noun
+  term *lista dozwolonych* (full declension set recorded) and turned the
+  loanword verb `Allowlistowane` into the adjective form.
+- **de** mixed the *Allowlist* loanword (11 values) with the older *Whitelist*
+  inside the long help text (3 forms). Both families migrated to
+  *Positivliste(n)* — *Whitelist* is gone from the catalog entirely.
+- **fr** needed exactly one value: the batch-4a outlier. The rest of the fr
+  catalog had already standardized on *liste d’autorisation* (6+ keys), so the
+  decision ratified the existing term and repaired the outlier.
+
+`GLOSSARY.md` gained §2.5 with the per-locale terms, declensions, and the known
+asymmetry: *blocklist* is still a loanword in de (`Blocklist`) and pl
+(`blocklisty`) while fr is native (`liste de blocage`) — full symmetry would
+mean de *Negativliste* and a pl native term; deliberately left as a reviewer
+follow-up rather than expanded silently. All three worksheet sections are now
+adjudicated (K/N/D filled with decisions + dates). en-US keys and values are
+untouched (they are the English source), so en-GB needed no re-derivation.
+
+Gates: 39/39 i18n, tsc clean, full jest unchanged.
+
 ## 2026-12-25 — R2 batch 4a/4c: the long-forms and the MetricCell vocabulary fix
 
 **Batch 4a — the 9 long-form `help=`/`prefix=` texts** (10 keys; the rotation

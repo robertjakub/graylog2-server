@@ -209,19 +209,23 @@ is termAudit output order; work top to bottom or by the §1 counts in the packet
 | 5 | udało | 20 |  |  |
 | 6 | uruchomić/uruchamianie/uruchamiasz | 20 |  |  |
 
-### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+### allowlist — DECIDED 2026-12-25 (maintainer): migrate to **lista dozwolonych**
 
-The pl catalog has standardized **allowlist** as a feminine loanword
+The pl catalog had standardized **allowlist** as a feminine loanword
 (English `allowlist` + `-a`, patterned on *lista*): `konfigurację allowlisty`,
-`Dodaj do allowlisty URL`, `na allowliście` (locative), and even a derived
-verb in `Allowlist URLs` → `Allowlistowane adresy URL`. The new
-UrlAllowList help text follows the noun form (`funkcjonalność allowlisty`).
+`Dodaj do allowlisty URL`, `na allowliście` (locative), and a derived verb in
+`Allowlist URLs` → `Allowlistowane adresy URL`. The maintainer decided to migrate
+globally to the native term.
 
 | # | question | K/N/D | decision |
 |---|----------|-------|----------|
-| 1 | Keep the loanword *allowlista* (consistent with 6+ existing keys)? |  |  |
-| 2 | Or migrate globally to *lista dozwolonych* (more formal/native — GLOSSARY-level change, applies to all keys)? |  |  |
-| 3 | The pre-existing noun/verb inconsistency (`allowlista` vs `Allowlistowane`) — normalize? |  |  |
+| 1 | Keep the loanword *allowlista* (consistent with 6+ existing keys)? | D | **No** — migrate (2026-12-25) |
+| 2 | Or migrate globally to *lista dozwolonych* (more formal/native — GLOSSARY-level change, applies to all keys)? | N | **Yes** — canonical **lista dozwolonych**; declines `listy/listę/liście dozwolonych`; adjective `dozwolone/dozwolonych` for "allowed X" |
+| 3 | The pre-existing noun/verb inconsistency (`allowlista` vs `Allowlistowane`) — normalize? | N | **Yes** — verb form became the adjective form (`Dozwolone adresy URL`), matching the pre-existing `URL Allowlist` translation |
+
+Implemented 2026-12-25: all 10 loanword values migrated; the long help text's
+`dozwolonych list`/`do list` normalised to `list dozwolonych`. Recorded in
+`GLOSSARY.md` §2.5. Blocklist (`blocklisty`) untouched — see the §2.5 asymmetry note.
 
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 

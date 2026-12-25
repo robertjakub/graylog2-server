@@ -164,19 +164,27 @@ and `termAudit.js` verify whatever you change.
 | 5 | migration/migriert/migrieren | 17 |  |  |
 | 6 | opensearch | 16 |  |  |
 
-### allowlist — added 2026-12-25 (batch 4a; not in the original termAudit run)
+### allowlist — DECIDED 2026-12-25 (maintainer): normalize to **Positivliste**
 
-The de catalog **mixes two terms**: the *Allowlist* loanword ("Disable
+The de catalog **mixed two terms**: the *Allowlist* loanword ("Disable
 Allowlist" → "Allowlist deaktivieren", "URL-Allowlist-Konfiguration") and
 *Whitelist* inside the long URL-allowlist help text ("Konfiguration der
 URL-Whitelist", "Whitelists", "Die Whitelist für den administrativen
-Zugang") — pre-existing inconsistency. The new batch-4a help text uses the
-loanword ("Allowlist-Funktionalität").
+Zugang"). The maintainer was asked *Positivliste* vs *Allowlist* and **Positivliste**
+was recommended and adopted: native, colour-neutral, established
+*Positivliste*/*Negativliste* pair — consistent with the native-term choices
+made for pl (*lista dozwolonych*) and fr (*liste d'autorisation*) the same day.
 
 | # | question | K/N/D | decision |
 |---|----------|-------|----------|
-| 1 | Normalize everything to *Allowlist* (matches the key names; whitelist/blacklist wording is being phased out industry-wide)? |  |  |
-| 2 | Or keep *Whitelist* in the help text? |  |  |
+| 1 | Normalize everything to *Allowlist* (matches the key names; whitelist/blacklist wording is being phased out industry-wide)? | D | **No** — **Positivliste** adopted instead (2026-12-25) |
+| 2 | Or keep *Whitelist* in the help text? | D | **No** — all *Whitelist* forms migrated to *Positivliste(n)* |
+
+Implemented 2026-12-25: 14 de values migrated (`URL-Positivliste`,
+`Positivlisten-URLs`, `Konfiguration der Positivliste`, …). Recorded in
+`GLOSSARY.md` §2.5. Note the follow-up asymmetry: *blocklist* remains the
+`Blocklist` loanword in de (see §2.5); *Negativliste* would be the symmetric
+term — reviewer call, not done in this change.
 
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 

@@ -156,6 +156,11 @@ flow. Batch plan, safest first:
      (injectable `defaultDashboardDeletionHook`), DataTable ×2 (+ QueryBar and
      AdaptableQueryTabsConfiguration tests), ConfirmDeletingDashboardPage
      (logic-module `defaultConfirm`), ConfirmLeaveDialog, KeyValueTable
+   - **5c** (stragglers the original list missed): **5c-i DONE 2026-12-25** —
+     StreamRule, ContentPacksPage, RulesPage, ShowContentPackPage,
+     RestartConfigurationButton; **5c-ii NEXT**: SchedulingCell,
+     event-notifications BulkActions, Pipeline, ProcessingTimelineComponent,
+     ResumeStartupButton
 
 ### translate(variable) ids are gated (2026-12-25)
 

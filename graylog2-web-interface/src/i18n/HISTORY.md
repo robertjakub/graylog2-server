@@ -144,6 +144,23 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 5c-i: stragglers (pages, streamrule, preflight)
+
+Wave 5c-i converts five `window.confirm` sites the original wave list missed:
+StreamRule (delete rule), ContentPacksPage (delete pack), RulesPage (delete
+rule), ShowContentPackPage (delete revision) and RestartConfigurationButton
+(restart ask). Two of them carried `TODO: Replace with custom confirmation
+dialog` comments — the batch retires both TODOs. ContentPacksPage keeps one
+useCallback whose gate compares the argument to `pendingDeletePackId` (the
+dialog's onConfirm re-invokes it with the pending id), avoiding a second
+chain copy. Three new title keys: `Delete content pack` and `Delete content
+pack revision` (content-packs.json), `Restart configuration` (preflight.json)
+×4 locales, en-GB re-derived; `Delete stream rule` and `Delete rule` already
+existed. No stub tests in these areas. Observed along the way:
+DataNodeConfigurationPage.test's "selects a unit without a suffix…" is
+flaky in single-file runs (passes in suite runs with all batch changes
+applied; the form test is disjoint from everything this wave touches).
+
 ## 2026-12-25 — ConfirmDialog batch, wave 5a: views/ mechanical sites
 
 Wave 5a of the native-dialog conversion: saved-search and dashboards

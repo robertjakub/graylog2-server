@@ -169,6 +169,10 @@ correct, not a leak.
 
 ### 2.5 allowlist / blocklist — per-locale terms (decided 2026-12-25, maintainer)
 
+> **Authoritative lookup table:** `GLOSSARY-table.md` §1 — the allowlist/blocklist
+> family, the traditional forms to avoid, declensions, and the open de asymmetry.
+> This section keeps the rationale; the table is the at-a-glance source of truth.
+
 The en-US source uses `allowlist` (inclusive-language successor of *whitelist*). Decided
 terms — all native, consistent with the project's translate-when-established principle
 (cf. Input → *źródło*/*entrée*):

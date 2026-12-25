@@ -182,10 +182,11 @@ made for pl (*lista dozwolonych*) and fr (*liste d'autorisation*) the same day.
 
 Implemented 2026-12-25: 14 de values migrated (`URL-Positivliste`,
 `Positivlisten-URLs`, `Konfiguration der Positivliste`, …). Recorded in
-`GLOSSARY.md` §2.5. Follow-up (decided 2026-12-25): *blocklist* stays the
-`Blocklist` loanword in de — it is the first modern option in the maintainer's
-terminology table and already the established term. The symmetric native pair to
-*Positivliste* would be *Negativliste*; raised as an option in §2.5, not adopted.
+`GLOSSARY.md` §2.5. Follow-up (decided 2026-12-25): *blocklist* = **Blockliste** — the maintainer's
+choice, a German compound (Block + Liste) structurally parallel to *Positivliste*;
+all 5 de values normalized to *Blockliste* (the bare-`Blocklist` stragglers fixed),
+recorded in `GLOSSARY-table.md` §1. The symmetric-native *Negativliste* was
+considered, not adopted.
 
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 

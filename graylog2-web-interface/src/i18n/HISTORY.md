@@ -181,10 +181,12 @@ the allowlist decision. Checked against the catalog — 5 keys per locale, all i
 
 - **fr** — all 5 keys already use `liste de blocage` (the table's modern term).
   Ratified, no change.
-- **de** — all 5 already use the `Blocklist` loanword (the table's first modern
-  option; `Blocklisten-Typ`/`Blockliste` are just its inflected forms). Table-
-  conforming, so ratified. The symmetric native pair to the decided `Positivliste`
-  would be `Negativliste` — raised as an option in GLOSSARY §2.5, not adopted.
+- **de** — initially ratified as the `Blocklist` loanword, then **refined the same
+  day to `Blockliste`** (the maintainer's choice): a German compound (Block + Liste),
+  structurally parallel to *Positivliste* / *Negativliste* / *Sperrliste* and to the
+  catalog's existing *Blocklisten-Typ*. All 5 de values normalized to *Blockliste*
+  (the bare-`Blocklist` stragglers fixed); recorded in `GLOSSARY-table.md` §1. The
+  symmetric-native `Negativliste` was considered but not adopted.
 - **pl** — was mixed: `Typ blocklisty` (loanword) and `Odśwież blokadę` sat next to
   `listy blokowanych` (×2, the table's term). Migrated the 3 divergent values to the
   native **lista blokowanych** (symmetric with the decided `lista dozwolonych`):

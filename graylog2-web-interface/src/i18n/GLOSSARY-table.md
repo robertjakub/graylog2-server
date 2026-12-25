@@ -31,8 +31,8 @@ successors of *whitelist* and *blacklist*. **denylist** is treated as a synonym 
 | English (source) | de-DE | pl-PL | fr-FR | Status |
 |---|---|---|---|---|
 | **allowlist** | Positivliste | lista dozwolonych | liste d’autorisation | ✅ decided 2026-12-25 |
-| **blocklist** | Blocklist | lista blokowanych | liste de blocage | ✅ decided 2026-12-25 |
-| **denylist** *(synonym of blocklist)* | Blocklist | lista blokowanych | liste de blocage | ✅ use the blocklist row |
+| **blocklist** | Blockliste | lista blokowanych | liste de blocage | ✅ decided 2026-12-25 |
+| **denylist** *(synonym of blocklist)* | Blockliste | lista blokowanych | liste de blocage | ✅ use the blocklist row |
 
 ### 1.2 Traditional forms — avoid
 
@@ -42,7 +42,7 @@ reviewer can flag them on sight. Use the modern term instead.
 | Language | traditional *blacklist* | traditional *whitelist* | use instead |
 |---|---|---|---|
 | pl-PL | czarna lista, blacklista | biała lista | lista blokowanych / lista dozwolonych |
-| de-DE | schwarze Liste, Blacklist | weiße Liste, Whitelist | Blocklist / Positivliste |
+| de-DE | schwarze Liste, Blacklist | weiße Liste, Whitelist | Blockliste / Positivliste |
 | fr-FR | liste noire, blacklist | liste blanche, whitelist | liste de blocage / liste d’autorisation |
 
 ### 1.3 Declensions & forms
@@ -53,17 +53,18 @@ reviewer can flag them on sight. Use the modern term instead.
 - **pl `lista blokowanych`** — `listy`/`listę blokowanych`; symmetric with
   `lista dozwolonych`.
 - **de `Positivliste`** — `URL-Positivliste`, `Positivlisten-URLs`,
-  `Konfiguration der Positivliste`. **`Blocklist`** (loanword) inflects
-  `Blocklisten-Typ`, `Blockliste`.
+  `Konfiguration der Positivliste`. **`Blockliste`** (German compound, Block + Liste)
+  inflects `der Blockliste` (gen.), `Blocklisten-Typ` (compound).
 - **fr `liste d’autorisation`** (typographic apostrophe U+2019), plural
   `listes d’autorisation`; **`liste de blocage`**, plural `listes de blocage`.
 
-### 1.4 The de asymmetry — ❓ open
+### 1.4 The de blocklist term — ✅ decided 2026-12-25: **Blockliste**
 
-`allowlist` is **Positivliste** (native), but `blocklist` is **Blocklist** (loanword,
-per the maintainer's terminology table). The symmetric native pair would be
-**Positivliste / Negativliste**. *Negativliste* is the leading alternative if symmetry
-is preferred; until decided, de keeps *Blocklist*.
+`allowlist` = **Positivliste**; `blocklist` = **Blockliste** — a German compound
+(Block + Liste), structurally parallel to *Positivliste* / *Negativliste* /
+*Sperrliste* and to the catalog's existing *Blocklisten-Typ*. The symmetric-native
+alternative *Negativliste* was considered; the maintainer chose *Blockliste*. All de
+values are normalized to *Blockliste* (the bare *Blocklist* stragglers fixed).
 
 ### 1.5 Technical contexts (DNSBL / RBL)
 

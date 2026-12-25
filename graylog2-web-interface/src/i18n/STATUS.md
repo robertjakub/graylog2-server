@@ -202,4 +202,6 @@ Each earned the hard way:
 
 - Resolved work, journals and adjudications live in `HISTORY.md`.
 - Per-locale review packets and worksheets: `REVIEW-*.md`.
+- Batch B (runtime-interpolation strings) — tracking + provisional translations for
+  native review: `REVIEW-batchB-worksheet.md`.
 

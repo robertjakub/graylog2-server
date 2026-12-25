@@ -1,0 +1,183 @@
+// Static detector for the leak shape that produced every prop-level leak found
+// on 2026-12-25 (STATUS.md/HISTORY.md): a raw string, template literal or JSX
+// text node in a position that renders to the screen, where a t()/translate()
+// call belongs. The catalog render check iterates catalog *entries* and the
+// missing-key sweep only sees literal translate('…') call sites, so these
+// shapes were invisible to every gate — they were found by hand, by writing
+// dialog-render tests.
+//
+// Three rules (TypeScript compiler API, no app needed):
+//   R1 raw-jsx-text   — JSX text with letters inside display components
+//                       (Button, MenuItem, DeleteMenuItem, Headline, Label, h1-h6)
+//   R2 raw-prop-literal — string/template literals in display-ish props
+//                       (title, label, placeholder, …), plus template literals
+//                       in any other attribute that look like prose
+//   R3 native-dialog  — window.confirm/alert (or confirm/alert) whose first
+//                       argument is NOT a t()/translate() call
+//
+// Known limits: heuristic by design — brands ("Graylog" in an <h1>) and test
+// fixtures can show up; triage the report, don't gate blindly. Test files are
+// skipped (leaks live in production code). Exits 0 by default; --strict exits
+// 1 on any finding (promote to a CI gate once the findings are adjudicated).
+//
+// Usage: node dev/i18n/rawStrings.js [--strict]
+const fs = require('fs');
+const path = require('path');
+const ts = require('typescript');
+const { ROOT } = require('./catalog');
+
+const SRC_DIR = path.join(ROOT, 'src');
+
+const DISPLAY_COMPONENTS = new Set([
+  'Button',
+  'DeleteMenuItem',
+  'MenuItem',
+  'Headline',
+  'Label',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+]);
+
+// attributes whose literal values render to the screen
+const DISPLAY_PROPS = new Set([
+  'title',
+  'label',
+  'placeholder',
+  'placeholderText',
+  'description',
+  'summary',
+  'tooltip',
+  'header',
+  'headerTitle',
+  'submitButtonText',
+  'cancelText',
+  'btnConfirmText',
+  'confirmButtonText',
+  'noDataText',
+  'emptyText',
+  'aria-label',
+  'ariaLabel',
+  'alt',
+  'caption',
+]);
+
+// template literals in these attributes are structural, never prose
+const SKIP_TEMPLATE_PROPS = new Set(['className', 'style', 'class']);
+
+const TRANSLATORS = new Set(['t', 'translate']);
+const PROSE_IN_ATTR = /([A-Za-z]{2,}\s+){1,}[A-Za-z]{2,}/;
+const LONG_WORD = /\b[A-Za-z]{7,}\b/;
+
+function walkSourceFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === '__snapshots__') continue;
+      walkSourceFiles(full, out);
+    } else if (/\.(tsx)$/.test(entry.name) && !entry.name.endsWith('.test.tsx')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function lastTagSegment(name) {
+  const parts = name.split('.');
+  return parts[parts.length - 1];
+}
+
+function analyzeFile(filePath) {
+  const findings = [];
+  const text = fs.readFileSync(filePath, 'utf8');
+  const sourceFile = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const rel = path.relative(ROOT, filePath);
+
+  const push = (rule, node, snippet) => {
+    const { line } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    findings.push({ rule, file: rel, line: line + 1, snippet: snippet.slice(0, 120) });
+  };
+
+  const isTranslatorCall = (node) =>
+    ts.isCallExpression(node) && ts.isIdentifier(node.expression) && TRANSLATORS.has(node.expression.text);
+
+  const visit = (node) => {
+    // R1: raw JSX text inside display components
+    if (ts.isJsxText(node)) {
+      const parent = node.parent;
+      if (parent && ts.isJsxElement(parent)) {
+        const tag = lastTagSegment(parent.openingElement.tagName.getText());
+        if (DISPLAY_COMPONENTS.has(tag) && /[A-Za-z]{2,}/.test(node.getText())) {
+          const trimmed = node.getText().trim();
+          if (trimmed) push('R1 raw-jsx-text', node, `<${tag}>${trimmed}</${tag}>`);
+        }
+      }
+    }
+
+    // R2: literals in display-ish props
+    if (ts.isJsxAttribute(node) && node.initializer && ts.isJsxExpression(node.initializer)) {
+      const expr = node.initializer.expression;
+      const attrName = node.name.getText();
+      if (expr && ts.isStringLiteral(expr)) {
+        if (DISPLAY_PROPS.has(attrName) && /[A-Za-z]{2,}/.test(expr.text)) {
+          push('R2 raw-prop-literal', node, `${attrName}=${expr.text.slice(0, 60)}`);
+        }
+      }
+      if (expr && (ts.isTemplateExpression(expr) || ts.isNoSubstitutionTemplateLiteral(expr))) {
+        const literalText = expr.getText();
+        const skip = SKIP_TEMPLATE_PROPS.has(attrName) || attrName.startsWith('data-');
+        if (!skip && (PROSE_IN_ATTR.test(literalText) || (DISPLAY_PROPS.has(attrName) && LONG_WORD.test(literalText)))) {
+          push('R2 raw-prop-literal', node, `${attrName}=${literalText.slice(0, 80)}`);
+        }
+      }
+    }
+
+    // R3: untranslated native dialogs
+    if (ts.isCallExpression(node)) {
+      const callee = node.expression.getText();
+      if (/^(window\.)?(confirm|alert)$/.test(callee)) {
+        const first = node.arguments[0];
+        if (first && !isTranslatorCall(first)) {
+          push('R3 native-dialog', node, `${callee}(${first.getText().slice(0, 80)})`);
+        }
+      }
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  ts.forEachChild(sourceFile, visit);
+  return findings;
+}
+
+function findRawStrings() {
+  const findings = [];
+  for (const file of walkSourceFiles(SRC_DIR).sort()) {
+    findings.push(...analyzeFile(file));
+  }
+  return findings;
+}
+
+if (require.main === module) {
+  /* eslint-disable no-console */
+  const findings = findRawStrings();
+  const byRule = findings.reduce((acc, f) => {
+    (acc[f.rule] = acc[f.rule] || []).push(f);
+    return acc;
+  }, {});
+  for (const [rule, items] of Object.entries(byRule).sort()) {
+    console.log(`\n${rule}: ${items.length}`);
+    for (const item of items) {
+      console.log(`  ${item.file}:${item.line}  ${item.snippet}`);
+    }
+  }
+  if (findings.length === 0) console.log('rawStrings: no findings');
+  console.log(`\ntotal: ${findings.length}`);
+  /* eslint-enable no-console */
+  process.exit(process.argv.includes('--strict') && findings.length > 0 ? 1 : 0);
+}
+
+module.exports = { findRawStrings };

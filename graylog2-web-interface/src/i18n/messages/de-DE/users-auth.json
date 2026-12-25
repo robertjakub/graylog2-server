@@ -245,5 +245,16 @@
   "sharing details ({counts})": "Freigabedetails ({counts})",
   "Failed to edit authentication service": "Authentifizierungsdienst konnte nicht bearbeitet werden",
   "Failed to create authentication service": "Authentifizierungsdienst konnte nicht erstellt werden",
-  "Delete user {name}": "Benutzer {name} löschen"
+  "Delete user {name}": "Benutzer {name} löschen",
+  "You don't have permissions to view this stream.": "Sie haben keine Berechtigungen, um diesen Stream anzuzeigen.",
+  "You don't have permissions to view this dashboard.": "Sie haben keine Berechtigungen, um dieses Dashboard anzuzeigen.",
+  "You don't have permissions to view this saved search.": "Sie haben keine Berechtigungen, um diese gespeicherte Suche anzuzeigen.",
+  "You don't have permissions to view this search filter.": "Sie haben keine Berechtigungen, um diesen Suchfilter anzuzeigen.",
+  "You don't have permissions to view this event definition.": "Sie haben keine Berechtigungen, um diese Ereignisdefinition anzuzeigen.",
+  "You don't have permissions to view this event procedure.": "Sie haben keine Berechtigungen, um diese Ereignis-Prozedur anzuzeigen.",
+  "You don't have permissions to view this notification.": "Sie haben keine Berechtigungen, um diese Benachrichtigung anzuzeigen.",
+  "You don't have permissions to view this report.": "Sie haben keine Berechtigungen, um diesen Bericht anzuzeigen.",
+  "You don't have permissions to view this sigma rule.": "Sie haben keine Berechtigungen, um diese Sigma-Regel anzuzeigen.",
+  "You don't have permissions to view this user.": "Sie haben keine Berechtigungen, um diesen Benutzer anzuzeigen.",
+  "You don't have permissions to {capability} this {entity}.": "Sie haben keine Berechtigungen für {capability} auf {entity}."
 }

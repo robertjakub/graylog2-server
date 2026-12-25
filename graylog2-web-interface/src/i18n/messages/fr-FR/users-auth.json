@@ -245,5 +245,16 @@
   "sharing details ({counts})": "détails de partage ({counts})",
   "Failed to edit authentication service": "Échec de la modification du service d’authentification",
   "Failed to create authentication service": "Échec de la création du service d’authentification",
-  "Delete user {name}": "Supprimer l’utilisateur {name}"
+  "Delete user {name}": "Supprimer l’utilisateur {name}",
+  "You don't have permissions to view this stream.": "Vous n’avez pas les permissions pour afficher ce flux.",
+  "You don't have permissions to view this dashboard.": "Vous n’avez pas les permissions pour afficher ce tableau de bord.",
+  "You don't have permissions to view this saved search.": "Vous n’avez pas les permissions pour afficher cette recherche enregistrée.",
+  "You don't have permissions to view this search filter.": "Vous n’avez pas les permissions pour afficher ce filtre de recherche.",
+  "You don't have permissions to view this event definition.": "Vous n’avez pas les permissions pour afficher cette définition d’événement.",
+  "You don't have permissions to view this event procedure.": "Vous n’avez pas les permissions pour afficher cette procédure d’événement.",
+  "You don't have permissions to view this notification.": "Vous n’avez pas les permissions pour afficher cette notification.",
+  "You don't have permissions to view this report.": "Vous n’avez pas les permissions pour afficher ce rapport.",
+  "You don't have permissions to view this sigma rule.": "Vous n’avez pas les permissions pour afficher cette règle Sigma.",
+  "You don't have permissions to view this user.": "Vous n’avez pas les permissions pour afficher cet utilisateur.",
+  "You don't have permissions to {capability} this {entity}.": "Vous n’avez pas les permissions pour {capability} {entity}."
 }

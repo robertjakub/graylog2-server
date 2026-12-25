@@ -245,5 +245,16 @@
   "sharing details ({counts})": "sharing details ({counts})",
   "Failed to edit authentication service": "Failed to edit authentication service",
   "Failed to create authentication service": "Failed to create authentication service",
-  "Delete user {name}": "Delete user {name}"
+  "Delete user {name}": "Delete user {name}",
+  "You don't have permissions to view this stream.": "You don't have permissions to view this stream.",
+  "You don't have permissions to view this dashboard.": "You don't have permissions to view this dashboard.",
+  "You don't have permissions to view this saved search.": "You don't have permissions to view this saved search.",
+  "You don't have permissions to view this search filter.": "You don't have permissions to view this search filter.",
+  "You don't have permissions to view this event definition.": "You don't have permissions to view this event definition.",
+  "You don't have permissions to view this event procedure.": "You don't have permissions to view this event procedure.",
+  "You don't have permissions to view this notification.": "You don't have permissions to view this notification.",
+  "You don't have permissions to view this report.": "You don't have permissions to view this report.",
+  "You don't have permissions to view this sigma rule.": "You don't have permissions to view this sigma rule.",
+  "You don't have permissions to view this user.": "You don't have permissions to view this user.",
+  "You don't have permissions to {capability} this {entity}.": "You don't have permissions to {capability} this {entity}."
 }

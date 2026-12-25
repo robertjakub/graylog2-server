@@ -18,6 +18,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import { Icon, Tooltip } from 'components/common';
+import { translate } from 'i18n/translate';
 
 type Props = {
   entityName: string;
@@ -30,8 +31,32 @@ const StyledIcon = styled(Icon)(
   `,
 );
 
+// Known shareable-entity types for the only capability wired up today ("view");
+// each value is the en-US sentence key. Unknown capabilities or backend entity
+// types fall through to the generic template below.
+const VIEWABLE_ENTITY_KEYS: Record<string, string> = {
+  stream: "You don't have permissions to view this stream.",
+  dashboard: "You don't have permissions to view this dashboard.",
+  search: "You don't have permissions to view this saved search.",
+  search_filter: "You don't have permissions to view this search filter.",
+  event_definition: "You don't have permissions to view this event definition.",
+  event_procedure: "You don't have permissions to view this event procedure.",
+  notification: "You don't have permissions to view this notification.",
+  report: "You don't have permissions to view this report.",
+  sigma_rule: "You don't have permissions to view this sigma rule.",
+  user: "You don't have permissions to view this user.",
+};
+
 const RestrictedAccessTooltip = ({ entityName, capabilityName }: Props) => (
-  <Tooltip label={`You don't have permissions to ${capabilityName} this ${entityName}.`}>
+  <Tooltip
+    label={
+      capabilityName === 'view' && VIEWABLE_ENTITY_KEYS[entityName]
+        ? translate(VIEWABLE_ENTITY_KEYS[entityName])
+        : translate("You don't have permissions to {capability} this {entity}.", {
+            capability: capabilityName,
+            entity: entityName,
+          })
+    }>
     <StyledIcon size="xs" name="lock" />
   </Tooltip>
 );

@@ -16,7 +16,7 @@
  */
 import * as React from 'react';
 import * as Immutable from 'immutable';
-import { render, waitFor, screen } from 'wrappedTestingLibrary';
+import { render, screen } from 'wrappedTestingLibrary';
 import userEvent from '@testing-library/user-event';
 import type { Permission } from 'graylog-web-plugin/plugin';
 
@@ -25,7 +25,6 @@ import { asMock } from 'helpers/mocking';
 import useCurrentUser from 'hooks/useCurrentUser';
 import { deleteRole, loadUsersForRole } from 'hooks/useAuthzRoles';
 import { adminUser } from 'fixtures/users';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 import ActionsCell from './ActionsCell';
 
@@ -67,8 +66,6 @@ describe('ActionsCell', () => {
   );
 
   describe('role deletion', () => {
-    useWindowConfirmMock();
-
     it('should be possible if role is not built in', async () => {
       asMock(useCurrentUser).mockReturnValue(
         adminUser
@@ -82,15 +79,16 @@ describe('ActionsCell', () => {
       const deleteButton = screen.getByRole('button', { name: `Delete role ${customRoleName}` });
       await userEvent.click(deleteButton);
 
-      await waitFor(() =>
-        expect(window.confirm).toHaveBeenCalledWith(`Do you really want to delete role "${customRoleName}"?`),
-      );
+      expect(
+        await screen.findByText(`Do you really want to delete role "${customRoleName}"?`),
+      ).toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
 
       expect(deleteRole).toHaveBeenCalledWith(customRoleId);
     });
 
     it('should display confirm dialog which includes information about assigned users', async () => {
-      const confirmMessage = `Do you really want to delete role "${customRoleName}"?\n\nIt is still assigned to ${paginatedUsers.list.size} users.`;
       const mockLoadManyUsersPromise = Promise.resolve(paginatedUsers);
       asMock(loadUsersForRole).mockReturnValueOnce(mockLoadManyUsersPromise);
 
@@ -106,7 +104,9 @@ describe('ActionsCell', () => {
       const deleteButton = screen.getByRole('button', { name: `Delete role ${customRoleName}` });
       await userEvent.click(deleteButton);
 
-      await waitFor(() => expect(window.confirm).toHaveBeenCalledWith(confirmMessage));
+      expect(await screen.findByText(/It is still assigned to 3 users/)).toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
 
       expect(deleteRole).toHaveBeenCalledWith(customRoleId);
     });

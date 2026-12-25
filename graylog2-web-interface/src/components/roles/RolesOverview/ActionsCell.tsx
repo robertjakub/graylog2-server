@@ -19,7 +19,7 @@ import { useState } from 'react';
 import styled from 'styled-components';
 
 import { translate } from 'i18n/translate';
-import { LinkContainer, IfPermitted, Spinner } from 'components/common';
+import { ConfirmDialog, LinkContainer, IfPermitted, Spinner } from 'components/common';
 import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import Routes from 'routing/Routes';
 import type Role from 'logic/roles/Role';
@@ -38,39 +38,35 @@ const ActionsWrapper = styled.div`
   justify-content: flex-end;
 `;
 
-const _deleteRole = (
-  roleId: Role['id'],
-  roleName: Role['name'],
-  setDeleting: (deleting: boolean) => void,
-  onDeleted?: () => void,
-) => {
-  let confirmMessage = translate('Do you really want to delete role "{name}"?', { name: roleName });
-  const getOneUser = { page: 1, perPage: 1, query: '' };
-  setDeleting(true);
-
-  AuthzRolesDomain.loadUsersForRole(roleId, roleName, getOneUser).then((paginatedUsers) => {
-    if (paginatedUsers.pagination.total >= 1) {
-      confirmMessage += `\n\n${translate('It is still assigned to {count, plural, one{# user} other{# users}}.', {
-        count: paginatedUsers.pagination.total,
-      })}`;
-    }
-
-    // eslint-disable-next-line no-alert
-    if (window.confirm(confirmMessage)) {
-      AuthzRolesDomain.delete(roleId, roleName).then(() => {
-        setDeleting(false);
-
-        if (onDeleted) onDeleted();
-      });
-    } else {
-      setDeleting(false);
-    }
-  });
-};
-
 const ActionsCell = ({ roleId, roleName, readOnly, onDeleted }: Props) => {
   const { t } = useTranslation();
   const [deleting, setDeleting] = useState(false);
+  const [deleteRoleDialogMessage, setDeleteRoleDialogMessage] = useState<string | undefined>(undefined);
+
+  const _deleteRole = () => {
+    const getOneUser = { page: 1, perPage: 1, query: '' };
+
+    setDeleting(true);
+    AuthzRolesDomain.loadUsersForRole(roleId, roleName, getOneUser).then((paginatedUsers) => {
+      setDeleting(false);
+
+      let message = translate('Do you really want to delete role "{name}"?', { name: roleName });
+      if (paginatedUsers.pagination.total >= 1) {
+        message += `\n\n${translate('It is still assigned to {count, plural, one{# user} other{# users}}.', {
+          count: paginatedUsers.pagination.total,
+        })}`;
+      }
+
+      setDeleteRoleDialogMessage(message);
+    });
+  };
+
+  const _deleteRoleConfirmed = () => {
+    setDeleteRoleDialogMessage(undefined);
+    AuthzRolesDomain.delete(roleId, roleName).then(() => {
+      if (onDeleted) onDeleted();
+    });
+  };
 
   return (
     <td>
@@ -95,12 +91,23 @@ const ActionsCell = ({ roleId, roleName, readOnly, onDeleted }: Props) => {
                 bsStyle="danger"
                 bsSize="xs"
                 title={translate('Delete role {roleName}', { roleName })}
-                onClick={() => _deleteRole(roleId, roleName, setDeleting, onDeleted)}
+                onClick={_deleteRole}
                 type="button">
                 {deleting ? <Spinner text={t('Deleting')} delay={0} /> : t('Delete')}
               </Button>
             </>
           </IfPermitted>
+        )}
+        {deleteRoleDialogMessage && (
+          <ConfirmDialog
+            title={translate('Delete role')}
+            show
+            btnConfirmStyle="danger"
+            onConfirm={_deleteRoleConfirmed}
+            onCancel={() => setDeleteRoleDialogMessage(undefined)}>
+            {/* pre-line keeps the appended assignment notice as a visual line break */}
+            <div style={{ whiteSpace: 'pre-line' }}>{deleteRoleDialogMessage}</div>
+          </ConfirmDialog>
         )}
       </ActionsWrapper>
     </td>

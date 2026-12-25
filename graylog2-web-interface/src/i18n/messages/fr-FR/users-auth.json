@@ -265,5 +265,13 @@
   "Report": "Rapport",
   "User": "Utilisateur",
   "Viewer": "Lecteur",
-  "Entity Name": "Nom de l’entité"
+  "Entity Name": "Nom de l’entité",
+  "Disable user": "Désactiver l’utilisateur",
+  "Delete user": "Supprimer l’utilisateur",
+  "Delete role": "Supprimer le rôle",
+  "Activate authentication service": "Activer le service d’authentification",
+  "Deactivate authentication service": "Désactiver le service d’authentification",
+  "Delete authentication service": "Supprimer le service d’authentification",
+  "Continue anyway": "Continuer quand même",
+  "Remove group synchronization config": "Supprimer la configuration de synchronisation des groupes"
 }

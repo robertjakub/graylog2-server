@@ -26,7 +26,7 @@ import { validateField } from 'util/FormsUtils';
 import { translate } from 'i18n/translate';
 import { getEnterpriseGroupSyncPlugin } from 'util/AuthenticationService';
 import { Row, Col, Alert } from 'components/bootstrap';
-import { Spinner } from 'components/common';
+import { ConfirmDialog, Spinner } from 'components/common';
 import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import Routes from 'routing/Routes';
 import type { WizardSubmitPayload } from 'logic/authentication/directoryServices/types';
@@ -195,6 +195,8 @@ const _onSubmitAll = (
   validateSteps,
   shouldUpdateGroupSync,
   history: HistoryFunction,
+  requestGroupSyncConfirm: () => void,
+  skipGroupSyncConfirm = false,
 ) => {
   const formValues = getUpdatedFormsValues();
   const invalidStepKeys = validateSteps(formValues, {});
@@ -222,15 +224,9 @@ const _onSubmitAll = (
         }
       });
 
-  if (stepsState.authBackendMeta.backendGroupSyncIsActive && !formValues.synchronizeGroups) {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        translate('Do you really want to remove the group synchronization config for this authentication service?'),
-      )
-    ) {
-      return _submit();
-    }
+  if (!skipGroupSyncConfirm && stepsState.authBackendMeta.backendGroupSyncIsActive && !formValues.synchronizeGroups) {
+    // The ask lives in the wizard component now; confirming re-runs the submit with the skip flag.
+    requestGroupSyncConfirm();
 
     return Promise.resolve();
   }
@@ -278,6 +274,7 @@ const BackendWizard = ({
   const MatchingGroupsProvider = enterpriseGroupSyncPlugin?.components.MatchingGroupsProvider;
   const [paginatedRoles, setPaginatedRoles] = useState<PaginatedRoles | undefined>();
   const [submitAllError, setSubmitAllError] = useState();
+  const [showGroupSyncRemovalDialog, setShowGroupSyncRemovalDialog] = useState(false);
   const [stepsState, setStepsState] = useState<WizardStepsState>({
     activeStepKey: initialStepKey,
     authBackendMeta,
@@ -352,7 +349,7 @@ const BackendWizard = ({
     });
   };
 
-  const _handleSubmitAll = (shouldUpdateGroupSync?: boolean) =>
+  const _handleSubmitAll = (shouldUpdateGroupSync?: boolean, skipGroupSyncConfirm = false) =>
     _onSubmitAll(
       stepsState,
       setSubmitAllError,
@@ -362,6 +359,8 @@ const BackendWizard = ({
       _validateSteps,
       shouldUpdateGroupSync,
       history,
+      () => setShowGroupSyncRemovalDialog(true),
+      skipGroupSyncConfirm,
     );
 
   const steps = wizardSteps({
@@ -394,6 +393,20 @@ const BackendWizard = ({
         <MatchingGroupsProvider prepareSubmitPayload={_getSubmitPayload}>{wizard}</MatchingGroupsProvider>
       ) : (
         wizard
+      )}
+      {showGroupSyncRemovalDialog && (
+        <ConfirmDialog
+          title={translate('Remove group synchronization config')}
+          show
+          onConfirm={() => {
+            setShowGroupSyncRemovalDialog(false);
+            _handleSubmitAll(undefined, true);
+          }}
+          onCancel={() => setShowGroupSyncRemovalDialog(false)}>
+          {translate(
+            'Do you really want to remove the group synchronization config for this authentication service?',
+          )}
+        </ConfirmDialog>
       )}
     </BackendWizardContext.Provider>
   );

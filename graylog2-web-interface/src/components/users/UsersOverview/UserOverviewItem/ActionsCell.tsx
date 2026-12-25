@@ -15,10 +15,11 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 import useCurrentUser from 'hooks/useCurrentUser';
-import { LinkContainer, OverlayTrigger, IfPermitted } from 'components/common';
+import { ConfirmDialog, LinkContainer, OverlayTrigger, IfPermitted } from 'components/common';
 import type UserOverview from 'logic/users/UserOverview';
 import UsersDomain from 'domainActions/users/UsersDomain';
 import Routes from 'routing/Routes';
@@ -86,22 +87,16 @@ const EditActions = ({
   const currentUser = useCurrentUser();
   const sendTelemetry = useSendTelemetry();
 
+  const [showDisableDialog, setShowDisableDialog] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+
   const _toggleStatus = () => {
     if (accountStatus === 'enabled') {
       sendTelemetry(TELEMETRY_EVENT_TYPE.USERS.USER_DISABLED, {
         app_action_value: 'user-item-disable',
       });
 
-      if (
-        // eslint-disable-next-line no-alert
-        window.confirm(
-          translate('Do you really want to disable user {name}? All current sessions will be terminated.', {
-            name: fullName,
-          }),
-        )
-      ) {
-        UsersDomain.setStatus(id, 'disabled').then(() => onStatusChange());
-      }
+      setShowDisableDialog(true);
 
       return;
     }
@@ -113,15 +108,22 @@ const EditActions = ({
     });
   };
 
+  const _disableUser = () => {
+    setShowDisableDialog(false);
+    UsersDomain.setStatus(id, 'disabled').then(() => onStatusChange());
+  };
+
   const _deleteUser = () => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.USERS.USER_DELETED, {
       app_action_value: 'user-item-delete',
     });
 
-    // eslint-disable-next-line no-alert
-    if (window.confirm(translate('Do you really want to delete user {name}?', { name: fullName }))) {
-      UsersDomain.delete(id, fullName).then(() => onDeleted());
-    }
+    setShowDeleteDialog(true);
+  };
+
+  const _deleteUserConfirmed = () => {
+    setShowDeleteDialog(false);
+    UsersDomain.delete(id, fullName).then(() => onDeleted());
   };
 
   const showEnableDisable = !external && !readOnly && currentUser?.id !== id;
@@ -155,6 +157,28 @@ const EditActions = ({
           />
         </IfPermitted>
       </MoreActions>
+      {showDisableDialog && (
+        <ConfirmDialog
+          title={translate('Disable user')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_disableUser}
+          onCancel={() => setShowDisableDialog(false)}>
+          {translate('Do you really want to disable user {name}? All current sessions will be terminated.', {
+            name: fullName,
+          })}
+        </ConfirmDialog>
+      )}
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete user')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteUserConfirmed}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('Do you really want to delete user {name}?', { name: fullName })}
+        </ConfirmDialog>
+      )}
     </>
   );
 };

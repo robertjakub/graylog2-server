@@ -23,7 +23,7 @@ import upperCase from 'lodash/upperCase';
 import CurrentUser from 'logic/users/CurrentUser';
 import EntityShareDomain from 'domainActions/permissions/EntityShareDomain';
 import { createGRN } from 'logic/permissions/GRN';
-import { Spinner } from 'components/common';
+import { ConfirmDialog, Spinner } from 'components/common';
 import useEntityShareState, { entityShareDetailsQueryKey, useSetEntityShareState } from 'hooks/useEntityShareState';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import type SharedEntity from 'logic/permissions/SharedEntity';
@@ -60,6 +60,8 @@ const EntityShareModal = ({
   const setEntityShareState = useSetEntityShareState();
   const queryClient = useQueryClient();
   const [disableSubmit, setDisableSubmit] = useState(entityShareState?.validationResults?.failed);
+  const [showOrphanDialog, setShowOrphanDialog] = useState(false);
+  const [orphanGranteeTitle, setOrphanGranteeTitle] = useState<string | undefined>(undefined);
   const granteesSelectFormRef = useRef<FormikProps<GranteesSelectFormValues>>();
   const sendTelemetry = useSendTelemetry();
 
@@ -69,33 +71,10 @@ const EntityShareModal = ({
     });
   }, [entityType, entityTitle, entityGRN, setEntityShareState]);
 
-  const _handleSave = () => {
-    setDisableSubmit(true);
-    const selectedGranteeId = granteesSelectFormRef.current?.values?.granteeId;
+  const _saveShare = () => {
     const payload: EntitySharePayload = {
       selected_grantee_capabilities: entityShareState.selectedGranteeCapabilities,
     };
-
-    if (selectedGranteeId) {
-      const selectedGrantee = entityShareState?.availableGrantees.find((grantee) => grantee.id === selectedGranteeId);
-
-      if (
-        // eslint-disable-next-line no-alert
-        !window.confirm(
-          selectedGrantee.title
-            ? t('"{title}" got selected but was never added as a collaborator. Do you want to continue anyway?', {
-                title: selectedGrantee.title,
-              })
-            : t(
-                'An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?',
-              ),
-        )
-      ) {
-        setDisableSubmit(false);
-
-        return;
-      }
-    }
 
     sendTelemetry(TELEMETRY_EVENT_TYPE.ENTITYSHARE?.[`ENTITY_${upperCase(entityType)}_SHARED`], {
       app_pathname: entityType,
@@ -116,8 +95,25 @@ const EntityShareModal = ({
     );
   };
 
+  const _handleSave = () => {
+    setDisableSubmit(true);
+    const selectedGranteeId = granteesSelectFormRef.current?.values?.granteeId;
+    if (selectedGranteeId) {
+      // The ask moves to a dialog; the save itself runs from its confirm button.
+      const selectedGrantee = entityShareState?.availableGrantees.find((grantee) => grantee.id === selectedGranteeId);
+
+      setOrphanGranteeTitle(selectedGrantee?.title);
+      setShowOrphanDialog(true);
+
+      return;
+    }
+
+    _saveShare();
+  };
+
   return (
-    <BootstrapModalConfirm
+    <>
+      <BootstrapModalConfirm
       confirmButtonDisabled={disableSubmit}
       confirmButtonText={t('Update sharing')}
       onConfirm={_handleSave}
@@ -143,7 +139,27 @@ const EntityShareModal = ({
       ) : (
         <Spinner />
       )}
-    </BootstrapModalConfirm>
+      </BootstrapModalConfirm>
+      {showOrphanDialog && (
+        <ConfirmDialog
+          title={t('Continue anyway')}
+          show
+          onConfirm={() => {
+            setShowOrphanDialog(false);
+            _saveShare();
+          }}
+          onCancel={() => {
+            setShowOrphanDialog(false);
+            setDisableSubmit(false);
+          }}>
+          {orphanGranteeTitle
+            ? t('"{title}" got selected but was never added as a collaborator. Do you want to continue anyway?', {
+                title: orphanGranteeTitle,
+              })
+            : t('An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?')}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

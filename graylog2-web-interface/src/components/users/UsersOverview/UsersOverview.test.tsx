@@ -23,7 +23,6 @@ import { applyTimeoutMultiplier } from 'jest-preset-graylog/lib/timeouts';
 import { paginatedUsers, alice, bob, admin as adminOverview } from 'fixtures/userOverviews';
 import asMock from 'helpers/mocking/AsMock';
 import { deleteUser, loadUsersPaginated } from 'hooks/useUsers';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 import UsersOverview from './UsersOverview';
 
@@ -112,8 +111,6 @@ describe('UsersOverview', () => {
     const readOnlyUser = alice.toBuilder().readOnly(true).build();
     const readOnlyUsersList = Immutable.List([readOnlyUser]);
 
-    useWindowConfirmMock();
-
     it(
       'be able to delete a modifiable user',
       async () => {
@@ -128,12 +125,16 @@ describe('UsersOverview', () => {
 
         await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
 
+        expect(
+          await screen.findByText(`Do you really want to delete user ${modifiableUser.fullName}?`),
+        ).toBeInTheDocument();
+
+        await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
         await waitFor(() => {
           expect(screen.queryByTitle(`Delete user ${modifiableUser.fullName}`)).not.toBeInTheDocument();
         });
 
-        expect(window.confirm).toHaveBeenCalledTimes(1);
-        expect(window.confirm).toHaveBeenCalledWith(`Do you really want to delete user ${modifiableUser.fullName}?`);
         expect(deleteUser).toHaveBeenCalledTimes(1);
         expect(deleteUser).toHaveBeenCalledWith(modifiableUser.id);
       },

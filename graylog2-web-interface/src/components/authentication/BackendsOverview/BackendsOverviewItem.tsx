@@ -14,13 +14,13 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-/* eslint-disable no-alert */
 import * as React from 'react';
+import { useState } from 'react';
 import type * as Immutable from 'immutable';
 import styled from 'styled-components';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { LinkContainer, Link, TextOverflowEllipsis } from 'components/common';
+import { ConfirmDialog, LinkContainer, Link, TextOverflowEllipsis } from 'components/common';
 import StringUtils from 'util/StringUtils';
 import Routes from 'routing/Routes';
 import type Role from 'logic/roles/Role';
@@ -86,26 +86,33 @@ const ActionsCell = ({
   isActive: boolean;
 }) => {
   const { title, id } = authenticationBackend;
+  const [pendingAction, setPendingAction] = useState<'activate' | 'deactivate' | 'delete' | undefined>(undefined);
+  const pendingActionDialogTitle = {
+    activate: translate('Activate authentication service'),
+    deactivate: translate('Deactivate authentication service'),
+    delete: translate('Delete authentication service'),
+  };
   const queryClient = useQueryClient();
   const _setActiveBackend = (backendId) =>
     AuthenticationDomain.setActiveBackend(backendId, title).then(() =>
       queryClient.invalidateQueries({ queryKey: AUTHENTICATION_QUERY_KEY }),
     );
 
-  const _deactivateBackend = () => {
-    if (window.confirm(confirmMessage(title, 'deactivate'))) {
+  const _deactivateBackend = () => setPendingAction('deactivate');
+
+  const _activateBackend = () => setPendingAction('activate');
+
+  const _deleteBackend = () => setPendingAction('delete');
+
+  const _runPendingAction = () => {
+    const action = pendingAction;
+
+    setPendingAction(undefined);
+    if (action === 'deactivate') {
       _setActiveBackend(null);
-    }
-  };
-
-  const _activateBackend = () => {
-    if (window.confirm(confirmMessage(title, 'activate'))) {
+    } else if (action === 'activate') {
       _setActiveBackend(id);
-    }
-  };
-
-  const _deleteBackend = () => {
-    if (window.confirm(confirmMessage(title, 'delete'))) {
+    } else if (action === 'delete') {
       AuthenticationDomain.delete(id, title).then(() =>
         queryClient.invalidateQueries({ queryKey: AUTHENTICATION_QUERY_KEY }),
       );
@@ -134,6 +141,16 @@ const ActionsCell = ({
           </>
         )}
       </StyledButtonToolbar>
+      {pendingAction && (
+        <ConfirmDialog
+          title={pendingActionDialogTitle[pendingAction]}
+          show
+          btnConfirmStyle={pendingAction === 'delete' ? 'danger' : 'primary'}
+          onConfirm={_runPendingAction}
+          onCancel={() => setPendingAction(undefined)}>
+          {confirmMessage(title, pendingAction)}
+        </ConfirmDialog>
+      )}
     </td>
   );
 };

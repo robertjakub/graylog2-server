@@ -38,7 +38,6 @@ import mockEntityShareState, {
   manager,
 } from 'fixtures/entityShareState';
 import ActiveShare from 'logic/permissions/ActiveShare';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 import useEntityShareState, { useSetEntityShareState } from 'hooks/useEntityShareState';
 
 import EntityShareModal from './EntityShareModal';
@@ -255,8 +254,6 @@ describe('EntityShareModal', () => {
   });
 
   describe('grantee selector', () => {
-    useWindowConfirmMock();
-
     describe('adds new selected grantee', () => {
       const addGrantee = async ({ newGrantee, capability }) => {
         render(<SimpleEntityShareModal />);
@@ -326,11 +323,9 @@ describe('EntityShareModal', () => {
 
       await setupUser().click(await screen.findByRole('button', { name: /update sharing/i }));
 
-      await waitFor(() => {
-        expect(window.confirm).toHaveBeenCalledWith(
-          `"${john.title}" got selected but was never added as a collaborator. Do you want to continue anyway?`,
-        );
-      });
+      expect(
+        await screen.findByText(/never added as a collaborator/),
+      ).toBeInTheDocument();
     });
   });
 

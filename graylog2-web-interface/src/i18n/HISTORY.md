@@ -144,6 +144,21 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 3: streams/
+
+Wave 3 of the native-dialog conversion: StatusCell and StreamActions (pause
+stream) and BulkActions (bulk delete) leave `window.confirm` for controlled
+`ConfirmDialog`s. Pause dialogs reuse the existing `Pause stream` title key;
+bulk delete gets a new `Delete streams` title (streams.json ×4 locales) with a
+`Delete` confirm button and danger style. StatusCell's badge return is wrapped
+in a fragment for the dialog; StreamActions' dialog joins its existing in-toolbar
+modals (StreamDeleteModal precedent); BulkActions' `onDelete` is now just the
+dialog opener, the delete chain lives in `_deleteStreams`. First wave with
+confirm-stubbing tests: BulkActions.test.tsx's two `window.confirm` assertions
+become dialog-flow assertions (message visible → click the Delete button);
+the `useWindowConfirmMock` import/call drop out there (the shared helper stays
+for wave 4). Streams suites 21/21 green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 2: grok/systemjobs/outputs
 
 Wave 2 of the native-dialog conversion: GrokPatterns (class component),

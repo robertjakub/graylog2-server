@@ -142,7 +142,9 @@ flow. Batch plan, safest first:
    display decision for the second sentence)~~ — **DONE 2026-12-25** (the
    multi-line message keeps its `\n` key and renders in the dialog body under
    `white-space: pre-line`)
-3. streams/ (StatusCell, StreamActions, BulkActions + test rewrite)
+3. ~~streams/ (StatusCell, StreamActions, BulkActions + test rewrite)~~ —
+   **DONE 2026-12-25** (BulkActions.test.tsx's two confirm assertions became
+   dialog-flow assertions; `useWindowConfirmMock` still lives on for wave 4)
 4. sidecars/, collectors/, authentication/, users/, roles/, permissions/
 5. views/ legacy (DataTable, saved-search, dashboards, highlighting,
    decorators) + common/ (ConfirmLeaveDialog, KeyValueTable — widest blast

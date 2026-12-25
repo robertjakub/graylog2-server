@@ -158,5 +158,6 @@
   "Take a look at the matcher code on GitHub": "Consultez le code des matchers sur GitHub",
   "Regular expressions use Java syntax.": "Les expressions régulières utilisent la syntaxe Java.",
   "must": "doit",
-  "must not": "ne doit pas"
+  "must not": "ne doit pas",
+  "Are you sure you want to delete the {title} rule?": "Voulez-vous vraiment supprimer la règle « {title} » ?"
 }

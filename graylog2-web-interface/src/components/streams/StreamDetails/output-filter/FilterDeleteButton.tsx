@@ -63,7 +63,7 @@ const FilterDeleteButton = ({ streamId, filterOutputRule }: Props) => {
       </Button>
       {showDialog && (
         <ConfirmDialog title={t('Delete Rule')} show onConfirm={onConfirmDelete} onCancel={() => setShowDialog(false)}>
-          {`Are you sure you want to delete  ${filterOutputRule.title} rule ?`}
+          {t('Are you sure you want to delete the {title} rule?', { title: filterOutputRule.title })}
         </ConfirmDialog>
       )}
     </>

@@ -144,6 +144,54 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 5b-iii: ConfirmDeletingDashboardPage + callers
+
+The last native-dialog slice. `ConfirmDeletingDashboardPage` no longer owns a
+module-level native `defaultConfirm`; the default ask is injected by the
+callers as a promise-settled confirmation. QueryBar closes the loop: its tab
+delete opens a ConfirmDialog (body: the existing unsaved-changes rollback
+message, which the tree-work test rewrite pins) whose buttons settle the
+hook-chain promise. AdaptableQueryTabsConfiguration treats page removal as a
+local draft operation (the configuration is only saved on submit), so it
+injects a silently-proceeding default while plugin hooks can still interpose —
+matching its rewritten test, which expects removal without a dialog. New key:
+`Delete dashboard page` (common.json ×4 locales). Also in this wave: the
+catalog dedup — `Unsaved changes` existed in both common.json and search.json
+after the 5b-partial fold-in (the search.json copy is the original from the
+react-intl foundation); the common.json copies are removed, which was what
+kept `messages.test` red. QueryBar's import groups fixed en route; the two
+AQT import/order errors are pre-existing (verified against HEAD).
+
+## 2026-12-25 — ConfirmDialog batch, wave 5b-ii: ConfirmLeaveDialog + DashboardActions
+
+Two structural conversions. ConfirmLeaveDialog's react-router `useBlocker`
+predicate used to call a native `window.confirm` synchronously; the component
+now holds the Blocker handle (react-router-dom 6.30) and renders a
+ConfirmDialog against it — `proceed()` on confirm, `reset()` on cancel. The
+beforeunload handler stays for full reloads (browser-level prompt,
+unavoidable). DashboardActions' module-level `defaultDashboardDeletionHook`
+(native confirm) became a promise-settled request injected into the hook
+chain; the dialog's state first sat in DashboardDeleteAction, but **MoreActions
+unmounts its children when the menu closes**, taking the dialog and its state
+with it — so the state and dialog live in the outer DashboardActions and the
+inner component receives a `requestDeleteConfirmation` prop. DataTable's
+pendingRollback state type got corrected (resolve/reject as rest-args): jest
+never typechecks, so the tree's earlier conversion had slipped past tsc. New
+keys: `Leave page?`, `Delete dashboard` ×4 locales, en-GB re-derived.
+DashboardActions.test rewritten to the dialog flow (incl. the two hook-chain
+fallbacks); ConfirmLeaveDialog.test untouched (it only covers beforeunload).
+
+## 2026-12-25 — ConfirmDialog batch, wave 5b-partial: DataTable, KeyValueTable, SearchActions
+
+Three conversions (DataTable sort/pin rollback asks via a promise-settled
+`pendingRollback`, KeyValueTable's class-component delete, SearchActions' module
+helper confirm) plus the QueryBar / AdaptableQueryTabsConfiguration /
+SavedSearchesModal test rewrites and the `Unsaved changes` / `Delete property` /
+`Delete saved search` title keys were present in the working tree, uncommitted,
+at wave-5b start — not produced by the committed waves. Verified (eslint 0,
+detector 7/7, last full jest covered exactly that tree) and folded in as their
+own commit.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 5c-ii: stragglers (events, pipelines, preflight)
 
 Wave 5c-ii converts the five remaining mechanical stragglers: SchedulingCell

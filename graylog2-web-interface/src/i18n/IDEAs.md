@@ -152,10 +152,10 @@ flow. Batch plan, safest first:
 5. views/ legacy + common/ — split:
    - **5a DONE 2026-12-25**: saved-search + dashboards BulkActions,
      HighlightingRule, DecoratorSummary (3 test rewrites)
-   - **5b NEXT**: SearchActions (confirm in a module helper), DashboardActions
-     (injectable `defaultDashboardDeletionHook`), DataTable ×2 (+ QueryBar and
-     AdaptableQueryTabsConfiguration tests), ConfirmDeletingDashboardPage
-     (logic-module `defaultConfirm`), ConfirmLeaveDialog, KeyValueTable
+   - **5b DONE 2026-12-25**: SearchActions, DataTable ×2, KeyValueTable
+     (5b-partial commit); ConfirmLeaveDialog + DashboardActions (5b-ii);
+     ConfirmDeletingDashboardPage + QueryBar + AdaptableQueryTabsConfiguration
+     (5b-iii)
    - **5c** (stragglers the original list missed): **5c-i DONE 2026-12-25** —
      StreamRule, ContentPacksPage, RulesPage, ShowContentPackPage,
      RestartConfigurationButton; **5c-ii DONE 2026-12-25**: SchedulingCell,

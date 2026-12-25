@@ -97,5 +97,8 @@
   "There are no sidecars matching the search criteria. Try adjusting your search filter.": "Nie ma sidecars spełniających kryteria wyszukiwania. Spróbuj dostosować filtr.",
   "There are no sidecars matching the search criteria. Try adjusting your search filter and/or click on \"{includeInactive}\".": "Nie ma sidecars spełniających kryteria wyszukiwania. Spróbuj dostosować filtr i/lub kliknij „{includeInactive}“.",
   "There are no sidecars with failures matching the search criteria: {query}.": "Nie ma sidecars z błędami spełniających kryteria wyszukiwania: {query}.",
-  "There are no sidecars with failures matching the search criteria: {query} and/or click on \"{includeInactive}\".": "Nie ma sidecars z błędami spełniających kryteria wyszukiwania: {query}. Spróbuj dostosować filtr i/lub kliknij „{includeInactive}“."
+  "There are no sidecars with failures matching the search criteria: {query} and/or click on \"{includeInactive}\".": "Nie ma sidecars z błędami spełniających kryteria wyszukiwania: {query}. Spróbuj dostosować filtr i/lub kliknij „{includeInactive}“.",
+  "Do you want to use the default template for the selected Configuration?": "Czy chcesz użyć domyślnego szablonu dla wybranej konfiguracji?",
+  "You are about to delete collector \"{name}\". Are you sure?": "Zamierzasz usunąć Collector \"{name}\". Czy jesteś pewien?",
+  "You are about to delete configuration \"{name}\". Are you sure?": "Zamierzasz usunąć konfigurację \"{name}\". Czy jesteś pewien?"
 }

@@ -46,7 +46,7 @@ const ContentPacksPage = () => {
   const _deleteContentPack = useCallback(
     (contentPackId: string) => {
       // eslint-disable-next-line no-alert
-      if (window.confirm('You are about to delete this Content Pack, are you sure?')) {
+      if (window.confirm(t('You are about to delete this Content Pack, are you sure?'))) {
         deleteContentPack(contentPackId).then(
           () => {
             UserNotification.success('Content Pack deleted successfully.', 'Success');

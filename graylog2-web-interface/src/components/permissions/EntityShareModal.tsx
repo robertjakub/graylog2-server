@@ -82,7 +82,13 @@ const EntityShareModal = ({
       if (
         // eslint-disable-next-line no-alert
         !window.confirm(
-          `${selectedGrantee.title ? `"${selectedGrantee.title}"` : 'An entity (name not found)'} got selected but was never added as a collaborator. Do you want to continue anyway?`,
+          selectedGrantee.title
+            ? t('"{title}" got selected but was never added as a collaborator. Do you want to continue anyway?', {
+                title: selectedGrantee.title,
+              })
+            : t(
+                'An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?',
+              ),
         )
       ) {
         setDisableSubmit(false);

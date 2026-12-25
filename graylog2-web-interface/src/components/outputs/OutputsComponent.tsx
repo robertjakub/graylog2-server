@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useCallback, useMemo } from 'react';
 
 import { Row, Col } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 import UserNotification from 'util/UserNotification';
 import Spinner from 'components/common/Spinner';
 import useStreamOutputMutations from 'hooks/useStreamOutputMutations';
@@ -121,7 +122,7 @@ const OutputsComponent = ({ streamId = undefined }: Props) => {
       });
 
       // eslint-disable-next-line no-alert
-      if (window.confirm('Do you really want to terminate this output?')) {
+      if (window.confirm(translate('Do you really want to terminate this output?'))) {
         removeOutput(outputId).then(() => {
           UserNotification.success('Output was terminated.', 'Success');
           refetchAll();
@@ -138,7 +139,7 @@ const OutputsComponent = ({ streamId = undefined }: Props) => {
       });
 
       // eslint-disable-next-line no-alert
-      if (window.confirm('Do you really want to remove this output from the stream?')) {
+      if (window.confirm(translate('Do you really want to remove this output from the stream?'))) {
         // The hook handles the success/error toast; swallow rejection to avoid an unhandled rejection.
         removeStreamOutput({ streamId: _streamId, outputId })
           .then(() => refetchAll())

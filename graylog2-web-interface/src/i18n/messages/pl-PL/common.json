@@ -928,5 +928,7 @@
   "More actions": "Więcej akcji",
   "Delete Extractor": "Usuń ekstraktor",
   "Really remove extractor \"{title}\"?": "Czy na pewno usunąć ekstraktor \"{title}\"?",
-  "Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.": "Czy na pewno usunąć wzorzec Grok {name}?\nZostanie usunięty z systemu i nie będzie dostępny dla żadnych ekstraktorów. Jeśli jest nadal używany przez ekstraktory, będą one działać nieprawidłowo."
+  "Really delete the grok pattern {name}?\nIt will be removed from the system and unavailable for any extractor. If it is still in use by extractors those will fail to work.": "Czy na pewno usunąć wzorzec Grok {name}?\nZostanie usunięty z systemu i nie będzie dostępny dla żadnych ekstraktorów. Jeśli jest nadal używany przez ekstraktory, będą one działać nieprawidłowo.",
+  "Are you sure you want to cancel system job \"{title}\"?": "Czy na pewno chcesz anulować zadanie systemowe \"{title}\"?",
+  "You have unsaved changes in configuration form. This action will rollback them.": "Masz niezapisane zmiany w formularzu konfiguracji. Ta akcja cofnie je."
 }

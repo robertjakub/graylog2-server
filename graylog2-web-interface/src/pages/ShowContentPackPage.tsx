@@ -81,7 +81,7 @@ const ShowContentPackPage = () => {
 
   const _deleteContentPackRev = (contentPackId: string, revision?: number) => {
     /* eslint-disable-next-line no-alert */
-    if (window.confirm('You are about to delete this content pack revision, are you sure?')) {
+    if (window.confirm(t('You are about to delete this content pack revision, are you sure?'))) {
       deleteContentPackRev(contentPackId, revision).then(
         () => {
           UserNotification.success('Content pack revision deleted successfully.', 'Success');

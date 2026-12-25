@@ -25,6 +25,7 @@ import { FormikContext } from 'formik';
 import styled, { css } from 'styled-components';
 
 import expandRows from 'views/logic/ExpandRows';
+import { translate } from 'i18n/translate';
 import { defaultCompare } from 'logic/DefaultCompare';
 import type { Leaf, Rows } from 'views/logic/searchtypes/pivot/PivotHandler';
 import type { Events } from 'views/logic/searchtypes/events/EventHandler';
@@ -175,7 +176,7 @@ const DataTable = ({
       }
 
       // eslint-disable-next-line no-alert
-      if (window.confirm('You have unsaved changes in configuration form. This action will rollback them')) {
+      if (window.confirm(translate('You have unsaved changes in configuration form. This action will rollback them.'))) {
         return updateWidget();
       }
 
@@ -211,7 +212,7 @@ const DataTable = ({
       }
 
       // eslint-disable-next-line no-alert
-      if (window.confirm('You have unsaved changes in configuration form. This action will rollback them')) {
+      if (window.confirm(translate('You have unsaved changes in configuration form. This action will rollback them.'))) {
         return updateWidget();
       }
 

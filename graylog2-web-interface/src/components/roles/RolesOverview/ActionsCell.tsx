@@ -16,9 +16,9 @@
  */
 import * as React from 'react';
 import { useState } from 'react';
-import { translate } from 'i18n/translate';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { LinkContainer, IfPermitted, Spinner } from 'components/common';
 import AuthzRolesDomain from 'domainActions/roles/AuthzRolesDomain';
 import Routes from 'routing/Routes';
@@ -44,13 +44,15 @@ const _deleteRole = (
   setDeleting: (deleting: boolean) => void,
   onDeleted?: () => void,
 ) => {
-  let confirmMessage = `Do you really want to delete role "${roleName}"?`;
+  let confirmMessage = translate('Do you really want to delete role "{name}"?', { name: roleName });
   const getOneUser = { page: 1, perPage: 1, query: '' };
   setDeleting(true);
 
   AuthzRolesDomain.loadUsersForRole(roleId, roleName, getOneUser).then((paginatedUsers) => {
     if (paginatedUsers.pagination.total >= 1) {
-      confirmMessage += `\n\nIt is still assigned to ${paginatedUsers.pagination.total} users.`;
+      confirmMessage += `\n\n${translate('It is still assigned to {count, plural, one{# user} other{# users}}.', {
+        count: paginatedUsers.pagination.total,
+      })}`;
     }
 
     // eslint-disable-next-line no-alert

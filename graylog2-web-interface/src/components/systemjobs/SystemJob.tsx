@@ -106,7 +106,7 @@ const SystemJob = ({ job }: SystemJobProps) => {
     e.preventDefault();
 
     // eslint-disable-next-line no-alert
-    if (window.confirm(`Are you sure you want to cancel system job "${job.info}"?`)) {
+    if (window.confirm(t('Are you sure you want to cancel system job "{title}"?', { title: job.info }))) {
       ClusterJobs.cancelJob(job.id)
         .then(() => {
           queryClient.invalidateQueries({ queryKey: SYSTEM_JOBS_QUERY_KEY });

@@ -243,5 +243,7 @@
   "Create or reuse a token for the {user} user": "Create or reuse a token for the {user} user",
   "This is a list of message index attempts that failed. A failure means that a message was properly processed but writing it to the indexer cluster failed. Note that the list is capped to a size of 50 MB so it will contain a lot of failure logs but not necessarily all that ever occurred.": "This is a list of message index attempts that failed. A failure means that a message was properly processed but writing it to the indexer cluster failed. Note that the list is capped to a size of 50 MB so it will contain a lot of failure logs but not necessarily all that ever occurred.",
   "{total, plural, one{Collection containing a total of # indexer failure.} other{Collection containing a total of # indexer failures.}}": "{total, plural, one{Collection containing a total of # indexer failure.} other{Collection containing a total of # indexer failures.}}",
-  "After each stage is completed, you can decide if messages matching all or one of the rules continue to the next stage.": "After each stage is completed, you can decide if messages matching all or one of the rules continue to the next stage."
+  "After each stage is completed, you can decide if messages matching all or one of the rules continue to the next stage.": "After each stage is completed, you can decide if messages matching all or one of the rules continue to the next stage.",
+  "You are about to delete this Content Pack, are you sure?": "You are about to delete this Content Pack, are you sure?",
+  "You are about to delete this content pack revision, are you sure?": "You are about to delete this content pack revision, are you sure?"
 }

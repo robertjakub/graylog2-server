@@ -186,7 +186,7 @@ const ConfigurationForm = ({
     if (
       !nextFormData.template ||
       // eslint-disable-next-line no-alert
-      window.confirm('Do you want to use the default template for the selected Configuration?')
+      window.confirm(t('Do you want to use the default template for the selected Configuration?'))
     ) {
       _onTemplateChange(defaultTemplate);
       nextFormData.template = defaultTemplate;

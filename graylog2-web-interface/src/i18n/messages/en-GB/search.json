@@ -576,5 +576,9 @@
   "Remove {elementTitle}": "Remove {elementTitle}",
   "Count": "Count",
   "Time Range": "Time Range",
-  "All Messages": "All Messages"
+  "All Messages": "All Messages",
+  "You are about to delete saved search: \"{title}\". Are you sure?": "You are about to delete saved search: \"{title}\". Are you sure?",
+  "Do you really want to remove this highlighting?": "Do you really want to remove this highlighting?",
+  "Do you really want to delete this decorator?": "Do you really want to delete this decorator?",
+  "Are you sure you want to delete \"{title}\"?": "Are you sure you want to delete \"{title}\"?"
 }

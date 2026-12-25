@@ -65,8 +65,18 @@ const EditButton = ({ authenticationBackend }: { authenticationBackend: Authenti
   );
 };
 
-const confirmMessage = (authBackendTitle: string, actionName: string) =>
-  `Do you really want to ${actionName} the authentication service "${StringUtils.truncateWithEllipses(authBackendTitle, 30)}"`;
+const confirmMessage = (authBackendTitle: string, actionName: 'activate' | 'deactivate' | 'delete') => {
+  const title = StringUtils.truncateWithEllipses(authBackendTitle, 30);
+
+  switch (actionName) {
+    case 'activate':
+      return translate('Do you really want to activate the authentication service "{title}"?', { title });
+    case 'deactivate':
+      return translate('Do you really want to deactivate the authentication service "{title}"?', { title });
+    default:
+      return translate('Do you really want to delete the authentication service "{title}"?', { title });
+  }
+};
 
 const ActionsCell = ({
   isActive,

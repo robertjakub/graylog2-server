@@ -127,7 +127,7 @@ const HighlightingRule = (
 
   const _onDelete = useCallback(() => {
     // eslint-disable-next-line no-alert
-    if (window.confirm('Do you really want to remove this highlighting?')) {
+    if (window.confirm(t('Do you really want to remove this highlighting?'))) {
       sendTelemetry(TELEMETRY_EVENT_TYPE.SEARCH_SIDEBAR_HIGHLIGHT_DELETED, {
         app_action_value: 'search-sidebar-highlight-delete',
       });
@@ -136,7 +136,7 @@ const HighlightingRule = (
     }
 
     return Promise.resolve();
-  }, [onDelete, rule, sendTelemetry]);
+  }, [onDelete, rule, sendTelemetry, t]);
 
   return (
     <Container className={className} ref={ref}>

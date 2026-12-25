@@ -350,5 +350,7 @@
   "Profiling state is unavailable ({summary}). You can still update it if needed.": "L’état du profiling est indisponible ({summary}). Vous pouvez toujours le mettre à jour si nécessaire.",
   "Start OpenSearch upgrade anyway?": "Lancer quand même la mise à niveau d’OpenSearch ?",
   "The backend reported that the normal preflight checks did not pass.": "Le backend a indiqué que les vérifications préalables habituelles ont échoué.",
-  "Start anyway": "Démarrer quand même"
+  "Start anyway": "Démarrer quand même",
+  "You are about to pause message processing in this node. Are you sure?": "Vous êtes sur le point de mettre en pause le traitement des messages sur ce nœud. En êtes-vous sûr ?",
+  "You are about to resume message processing in this node. Are you sure?": "Vous êtes sur le point de reprendre le traitement des messages sur ce nœud. En êtes-vous sûr ?"
 }

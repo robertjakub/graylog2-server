@@ -61,7 +61,7 @@ class DecoratorSummary extends React.Component<Props, State> {
     const { onDelete, decorator } = this.props;
 
     // eslint-disable-next-line no-alert
-    if (window.confirm('Do you really want to delete this decorator?')) {
+    if (window.confirm(translate('Do you really want to delete this decorator?'))) {
       onDelete(decorator.id);
     }
   };

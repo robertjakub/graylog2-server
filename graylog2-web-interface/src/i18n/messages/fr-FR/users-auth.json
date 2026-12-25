@@ -229,5 +229,15 @@
   "Grants full control of processing pipelines (built-in)": "Accorde un contrôle complet sur les pipelines de traitement (intégré)",
   "Grants read-only access to collectors and fleets (built-in)": "Accorde un accès en lecture seule aux Collectors et aux Fleets (intégré)",
   "Delete role {roleName}": "Supprimer le rôle {roleName}",
-  "Set new account status for {fullName}": "Définir le nouveau statut du compte de {fullName}"
+  "Set new account status for {fullName}": "Définir le nouveau statut du compte de {fullName}",
+  "\"{title}\" got selected but was never added as a collaborator. Do you want to continue anyway?": "« {title} » a été sélectionné mais n’a jamais été ajouté comme collaborateur. Voulez-vous continuer quand même ?",
+  "An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?": "Une entité (nom introuvable) a été sélectionnée mais n’a jamais été ajoutée comme collaborateur. Voulez-vous continuer quand même ?",
+  "Do you really want to disable user {name}? All current sessions will be terminated.": "Voulez-vous vraiment désactiver l’utilisateur {name} ? Toutes les sessions actuelles seront terminées.",
+  "Do you really want to delete user {name}?": "Voulez-vous vraiment supprimer l’utilisateur {name} ?",
+  "Do you really want to remove the group synchronization config for this authentication service?": "Voulez-vous vraiment supprimer la configuration de synchronisation de groupes pour ce service d’authentification ?",
+  "Do you really want to activate the authentication service \"{title}\"?": "Voulez-vous vraiment activer le service d’authentification « {title} » ?",
+  "Do you really want to deactivate the authentication service \"{title}\"?": "Voulez-vous vraiment désactiver le service d’authentification « {title} » ?",
+  "Do you really want to delete the authentication service \"{title}\"?": "Voulez-vous vraiment supprimer le service d’authentification « {title} » ?",
+  "Do you really want to delete role \"{name}\"?": "Voulez-vous vraiment supprimer le rôle « {name} » ?",
+  "It is still assigned to {count, plural, one{# user} other{# users}}.": "Il est toujours attribué à {count, plural, one{# utilisateur} other{# utilisateurs}}."
 }

@@ -232,5 +232,6 @@
   "Show input diagnosis for {title}": "Pokaż diagnostykę źródła {title}",
   "JSON path value from HTTP API": "Wartość ścieżki JSON z HTTP API",
   "Random HTTP message generator": "Losowy generator komunikatów HTTP",
-  "No inputs available": "Brak dostępnych źródeł"
+  "No inputs available": "Brak dostępnych źródeł",
+  "Do you really want to terminate this output?": "Czy na pewno chcesz zakończyć to wyjście?"
 }

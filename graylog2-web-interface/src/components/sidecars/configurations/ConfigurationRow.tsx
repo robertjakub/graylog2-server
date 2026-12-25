@@ -72,8 +72,12 @@ class ConfigurationRow extends React.Component<
       app_pathname: 'sidecars',
     });
 
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`You are about to delete configuration "${configuration.name}". Are you sure?`)) {
+    if (
+      // eslint-disable-next-line no-alert
+      window.confirm(
+        translate('You are about to delete configuration "{name}". Are you sure?', { name: configuration.name }),
+      )
+    ) {
       await onDelete(configuration);
     }
   };

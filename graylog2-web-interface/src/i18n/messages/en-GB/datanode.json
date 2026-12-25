@@ -350,5 +350,7 @@
   "Profiling state is unavailable ({summary}). You can still update it if needed.": "Profiling state is unavailable ({summary}). You can still update it if needed.",
   "Start OpenSearch upgrade anyway?": "Start OpenSearch upgrade anyway?",
   "The backend reported that the normal preflight checks did not pass.": "The backend reported that the normal preflight checks did not pass.",
-  "Start anyway": "Start anyway"
+  "Start anyway": "Start anyway",
+  "You are about to pause message processing in this node. Are you sure?": "You are about to pause message processing in this node. Are you sure?",
+  "You are about to resume message processing in this node. Are you sure?": "You are about to resume message processing in this node. Are you sure?"
 }

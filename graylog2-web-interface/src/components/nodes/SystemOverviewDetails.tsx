@@ -39,7 +39,11 @@ class SystemOverviewDetails extends React.Component<
   _toggleMessageProcessing = () => {
     if (
       confirm(
-        `You are about to ${this.props.information.is_processing ? 'pause' : 'resume'} message processing in this node. Are you sure?`,
+        translate(
+          this.props.information.is_processing
+            ? 'You are about to pause message processing in this node. Are you sure?'
+            : 'You are about to resume message processing in this node. Are you sure?',
+        ),
       )
     ) {
       if (this.props.information.is_processing) {

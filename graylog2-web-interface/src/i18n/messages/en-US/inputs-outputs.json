@@ -232,5 +232,6 @@
   "Show input diagnosis for {title}": "Show input diagnosis for {title}",
   "JSON path value from HTTP API": "JSON path value from HTTP API",
   "Random HTTP message generator": "Random HTTP message generator",
-  "No inputs available": "No inputs available"
+  "No inputs available": "No inputs available",
+  "Do you really want to terminate this output?": "Do you really want to terminate this output?"
 }

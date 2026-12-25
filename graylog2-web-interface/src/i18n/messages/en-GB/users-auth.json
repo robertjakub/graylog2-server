@@ -229,5 +229,15 @@
   "Grants full control of processing pipelines (built-in)": "Grants full control of processing pipelines (built-in)",
   "Grants read-only access to collectors and fleets (built-in)": "Grants read-only access to collectors and fleets (built-in)",
   "Delete role {roleName}": "Delete role {roleName}",
-  "Set new account status for {fullName}": "Set new account status for {fullName}"
+  "Set new account status for {fullName}": "Set new account status for {fullName}",
+  "\"{title}\" got selected but was never added as a collaborator. Do you want to continue anyway?": "\"{title}\" got selected but was never added as a collaborator. Do you want to continue anyway?",
+  "An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?": "An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?",
+  "Do you really want to disable user {name}? All current sessions will be terminated.": "Do you really want to disable user {name}? All current sessions will be terminated.",
+  "Do you really want to delete user {name}?": "Do you really want to delete user {name}?",
+  "Do you really want to remove the group synchronization config for this authentication service?": "Do you really want to remove the group synchronization config for this authentication service?",
+  "Do you really want to activate the authentication service \"{title}\"?": "Do you really want to activate the authentication service \"{title}\"?",
+  "Do you really want to deactivate the authentication service \"{title}\"?": "Do you really want to deactivate the authentication service \"{title}\"?",
+  "Do you really want to delete the authentication service \"{title}\"?": "Do you really want to delete the authentication service \"{title}\"?",
+  "Do you really want to delete role \"{name}\"?": "Do you really want to delete role \"{name}\"?",
+  "It is still assigned to {count, plural, one{# user} other{# users}}.": "It is still assigned to {count, plural, one{# user} other{# users}}."
 }

@@ -229,5 +229,15 @@
   "Grants full control of processing pipelines (built-in)": "Udziela pełnej kontroli nad Pipeline’ami przetwarzania (wbudowana rola)",
   "Grants read-only access to collectors and fleets (built-in)": "Udziela dostępu tylko do odczytu Collectors i flot (wbudowana rola)",
   "Delete role {roleName}": "Usuń rolę {roleName}",
-  "Set new account status for {fullName}": "Ustaw nowy status konta użytkownika {fullName}"
+  "Set new account status for {fullName}": "Ustaw nowy status konta użytkownika {fullName}",
+  "\"{title}\" got selected but was never added as a collaborator. Do you want to continue anyway?": "\"{title}\" został wybrany, ale nigdy nie dodany jako współpracownik. Czy chcesz kontynuować mimo to?",
+  "An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?": "Encja (nie znaleziono nazwy) została wybrana, ale nigdy nie dodana jako współpracownik. Czy chcesz kontynuować mimo to?",
+  "Do you really want to disable user {name}? All current sessions will be terminated.": "Czy na pewno chcesz wyłączyć użytkownika {name}? Wszystkie bieżące sesje zostaną zakończone.",
+  "Do you really want to delete user {name}?": "Czy na pewno chcesz usunąć użytkownika {name}?",
+  "Do you really want to remove the group synchronization config for this authentication service?": "Czy na pewno chcesz usunąć konfigurację synchronizacji grup dla tej usługi uwierzytelniania?",
+  "Do you really want to activate the authentication service \"{title}\"?": "Czy na pewno chcesz aktywować usługę uwierzytelniania \"{title}\"?",
+  "Do you really want to deactivate the authentication service \"{title}\"?": "Czy na pewno chcesz dezaktywować usługę uwierzytelniania \"{title}\"?",
+  "Do you really want to delete the authentication service \"{title}\"?": "Czy na pewno chcesz usunąć usługę uwierzytelniania \"{title}\"?",
+  "Do you really want to delete role \"{name}\"?": "Czy na pewno chcesz usunąć rolę \"{name}\"?",
+  "It is still assigned to {count, plural, one{# user} other{# users}}.": "Jest nadal przypisana do {count, plural, one{# użytkownika} few{# użytkowników} many{# użytkowników} other{# użytkowników}}."
 }

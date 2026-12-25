@@ -26,6 +26,7 @@ import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSele
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const onDelete = (
   e: React.MouseEvent<HTMLButtonElement>,
@@ -37,8 +38,12 @@ const onDelete = (
 ) => {
   e.stopPropagation();
 
-  // eslint-disable-next-line no-alert
-  if (window.confirm(`You are about to delete saved search: "${savedSearch.title}". Are you sure?`)) {
+  if (
+    // eslint-disable-next-line no-alert
+    window.confirm(
+      translate('You are about to delete saved search: "{title}". Are you sure?', { title: savedSearch.title }),
+    )
+  ) {
     deleteSavedSearch(savedSearch).then(() => {
       if (savedSearch.id !== activeSavedSearchId) {
         refetch();

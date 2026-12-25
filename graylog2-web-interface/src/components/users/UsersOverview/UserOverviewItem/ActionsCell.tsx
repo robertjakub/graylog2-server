@@ -92,8 +92,14 @@ const EditActions = ({
         app_action_value: 'user-item-disable',
       });
 
-      // eslint-disable-next-line no-alert
-      if (window.confirm(`Do you really want to disable user ${fullName}? All current sessions will be terminated.`)) {
+      if (
+        // eslint-disable-next-line no-alert
+        window.confirm(
+          translate('Do you really want to disable user {name}? All current sessions will be terminated.', {
+            name: fullName,
+          }),
+        )
+      ) {
         UsersDomain.setStatus(id, 'disabled').then(() => onStatusChange());
       }
 
@@ -113,7 +119,7 @@ const EditActions = ({
     });
 
     // eslint-disable-next-line no-alert
-    if (window.confirm(`Do you really want to delete user ${fullName}?`)) {
+    if (window.confirm(translate('Do you really want to delete user {name}?', { name: fullName }))) {
       UsersDomain.delete(id, fullName).then(() => onDeleted());
     }
   };

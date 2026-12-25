@@ -39,10 +39,10 @@ const CollectorRow = ({ collector, onClone, onDelete, validateCollector }: Props
   const { t } = useTranslation();
   const handleDelete = useCallback(() => {
     // eslint-disable-next-line no-alert
-    if (window.confirm(`You are about to delete collector "${collector.name}". Are you sure?`)) {
+    if (window.confirm(t('You are about to delete collector "{name}". Are you sure?', { name: collector.name }))) {
       onDelete(collector);
     }
-  }, [collector, onDelete]);
+  }, [collector, onDelete, t]);
 
   return (
     <tr>

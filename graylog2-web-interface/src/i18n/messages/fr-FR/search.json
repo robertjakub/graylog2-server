@@ -576,5 +576,9 @@
   "Remove {elementTitle}": "Supprimer {elementTitle}",
   "Count": "Nombre",
   "Time Range": "Plage temporelle",
-  "All Messages": "Tous les messages"
+  "All Messages": "Tous les messages",
+  "You are about to delete saved search: \"{title}\". Are you sure?": "Vous êtes sur le point de supprimer la recherche enregistrée : « {title} ». En êtes-vous sûr ?",
+  "Do you really want to remove this highlighting?": "Voulez-vous vraiment supprimer cette mise en évidence ?",
+  "Do you really want to delete this decorator?": "Voulez-vous vraiment supprimer ce décorateur ?",
+  "Are you sure you want to delete \"{title}\"?": "Voulez-vous vraiment supprimer « {title} » ?"
 }

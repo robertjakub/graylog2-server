@@ -229,5 +229,15 @@
   "Grants full control of processing pipelines (built-in)": "Gewährt volle Kontrolle über die Processing-Pipelines (built-in)",
   "Grants read-only access to collectors and fleets (built-in)": "Gewährt Lesezugriff auf Collectors und Fleets (built-in)",
   "Delete role {roleName}": "Rolle {roleName} löschen",
-  "Set new account status for {fullName}": "Neuen Kontostatus für {fullName} festlegen"
+  "Set new account status for {fullName}": "Neuen Kontostatus für {fullName} festlegen",
+  "\"{title}\" got selected but was never added as a collaborator. Do you want to continue anyway?": "\"{title}\" wurde ausgewählt, aber nie als Mitarbeiter hinzugefügt. Möchten Sie trotzdem fortfahren?",
+  "An entity (name not found) got selected but was never added as a collaborator. Do you want to continue anyway?": "Ein Element (Name nicht gefunden) wurde ausgewählt, aber nie als Mitarbeiter hinzugefügt. Möchten Sie trotzdem fortfahren?",
+  "Do you really want to disable user {name}? All current sessions will be terminated.": "Möchten Sie den Benutzer {name} wirklich deaktivieren? Alle aktuellen Sitzungen werden beendet.",
+  "Do you really want to delete user {name}?": "Möchten Sie den Benutzer {name} wirklich löschen?",
+  "Do you really want to remove the group synchronization config for this authentication service?": "Möchten Sie die Konfiguration der Gruppensynchronisierung für diesen Authentifizierungsdienst wirklich entfernen?",
+  "Do you really want to activate the authentication service \"{title}\"?": "Möchten Sie den Authentifizierungsdienst \"{title}\" wirklich aktivieren?",
+  "Do you really want to deactivate the authentication service \"{title}\"?": "Möchten Sie den Authentifizierungsdienst \"{title}\" wirklich deaktivieren?",
+  "Do you really want to delete the authentication service \"{title}\"?": "Möchten Sie den Authentifizierungsdienst \"{title}\" wirklich löschen?",
+  "Do you really want to delete role \"{name}\"?": "Möchten Sie die Rolle \"{name}\" wirklich löschen?",
+  "It is still assigned to {count, plural, one{# user} other{# users}}.": "Sie ist noch {count, plural, one{einem Benutzer} other{# Benutzern}} zugewiesen."
 }

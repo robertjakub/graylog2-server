@@ -36,7 +36,7 @@ import { deleteView } from 'views/api/views';
 
 const defaultDashboardDeletionHook = async (view: View) =>
   // eslint-disable-next-line no-alert
-  window.confirm(`Are you sure you want to delete "${view.title}"?`);
+  window.confirm(translate('Are you sure you want to delete "{title}"?', { title: view.title }));
 
 const _extractErrorMessage = (error: FetchError) =>
   error && error.additional && error.additional.body && error.additional.body.message

@@ -155,7 +155,7 @@ displayed values are identity, only the wrapper needed translating.
   values, the same class as `Debug`/`OK`.
 - The wrappers `Load balancer ${status}` / `Message processing ${status}` became
   `t('Load balancer {status}')` / `t('Message processing {status}')` with the
-  maintainer's terms: load balancer → de *Load Balancer*, pl *Balansator obciążenia*,
+  maintainer's terms: load balancer → de *Load Balancer*, pl *load balancer* (English loanword, corrected same day from *Balansator obciążenia* — pl IT practice keeps the original),
   fr *Répartiteur de charge*; message processing → de *Nachrichtenverarbeitung*, pl
   *przetwarzanie wiadomości* (consistent with §2 Message → *wiadomość*; chosen over the
   catalog's *komunikatów* variant), fr *traitement des messages*. Two new keys × four

@@ -170,7 +170,7 @@ the aria-labels and toasts that wrap them stay consistent. (Not core entities; s
 
 | EN (source) | de-DE | pl-PL | fr-FR | Notes |
 |---|---|---|---|---|
-| load balancer | Load Balancer | Balansator obciążenia | Répartiteur de charge | de/pl loanword, fr native. Message key `Load balancer {status}` |
+| load balancer | Load Balancer | load balancer | Répartiteur de charge | de/pl keep the English loanword (pl: professional-IT convention); fr native. Process noun *load balancing* → pl *równoważenie obciążenia* (not yet in the catalog). Message key `Load balancer {status}` |
 | message processing | Nachrichtenverarbeitung | przetwarzanie wiadomości | traitement des messages | pl follows §2 Message → *wiadomość*. Message key `Message processing {status}` |
 
 **Node-status enum values are identity (🔒), decided 2026-12-25.** The displayed values
@@ -178,10 +178,14 @@ stay English and untranslated inside the translated wrapper: `LOAD_BALANCER_STAT
 `ALIVE` / `DEAD` / `THROTTLED` (backend enum) and the message-processing badge
 `ENABLED` / `DISABLED`. They are technical status values, not prose (like `Debug` / `OK`).
 
-**Catalog stragglers to normalize** (tracked separately from the aria-labels): the
-load-balancer toast uses pl *load balancera* / fr *load balancer* instead of the terms
-above, and "message processing" appears as pl *przetwarzanie komunikatów* and a mixed
-*processing wiadomości* instead of *przetwarzanie wiadomości*.
+**Catalog stragglers to normalize** (tracked separately from the aria-labels):
+
+- *load balancer*: the pl toasts, datanode and collectors values already use the English
+  loanword (*load balancer* / inflected *load balancera*) — consistent ✓. Remaining:
+  the bare `Load balancer` key (common.json) still reads *Balansator obciążenia*, and
+  collectors.json:202 is untranslated (a separate i18n issue).
+- *message processing*: appears as pl *przetwarzanie komunikatów* and a mixed
+  *processing wiadomości* — normalize to *przetwarzanie wiadomości*.
 
 ## 7. Adding or changing a term
 

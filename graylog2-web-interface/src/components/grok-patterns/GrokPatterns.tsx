@@ -218,7 +218,7 @@ class GrokPatterns extends React.Component<
                 bsStyle="danger"
                 bsSize="xs"
                 onClick={() => this.confirmedRemove(pattern)}>
-                Delete
+                {translate('Delete')}
               </Button>
             </IfPermitted>
           </ButtonToolbar>

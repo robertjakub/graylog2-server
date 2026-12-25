@@ -39,7 +39,7 @@ const NodeIdentityCell = ({ node }: { node: DataNodeInformation }) => (
       &nbsp;
       {node?.manager_node && (
         <Label bsStyle="info" bsSize="xs">
-          manager
+          {translate('manager')}
         </Label>
       )}
     </div>

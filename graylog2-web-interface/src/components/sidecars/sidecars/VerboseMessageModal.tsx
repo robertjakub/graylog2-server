@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import { Modal, Button } from 'components/bootstrap';
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
+import { translate } from 'i18n/translate';
 
 const VerboseMessage = styled.div`
   word-break: break-all;
@@ -50,7 +51,7 @@ const VerboseMessageModal = ({ showModal, onHide, collectorName, collectorVerbos
     </Modal.Body>
     <Modal.Footer>
       <Button type="button" onClick={onHide}>
-        Close
+        {translate('Close')}
       </Button>
     </Modal.Footer>
   </BootstrapModalWrapper>

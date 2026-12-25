@@ -35,6 +35,7 @@ import type {
 } from 'components/streams/useAvailableOutputTypes';
 import { Icon } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   stream: Stream;
@@ -140,7 +141,7 @@ const AddOutputButton = ({ stream, getTypeDefinition, assignableOutputs, availab
           </Modal.Body>
           <Modal.Footer>
             <Button type="button" onClick={onCancel}>
-              Cancel
+              {translate('Cancel')}
             </Button>
           </Modal.Footer>
         </BootstrapModalWrapper>

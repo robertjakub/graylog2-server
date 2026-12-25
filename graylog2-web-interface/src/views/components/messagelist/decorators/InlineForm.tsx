@@ -17,6 +17,7 @@
 import * as React from 'react';
 
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   children: React.ReactElement;
@@ -54,7 +55,7 @@ const InlineForm = (submitTitle: string = 'Create'): React.ComponentType<Props> 
           {submitTitle}
         </Button>{' '}
         <Button type="button" disabled={disabled} onClick={onCancel}>
-          Cancel
+          {translate('Cancel')}
         </Button>
       </form>
     );

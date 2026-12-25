@@ -29,7 +29,7 @@ const WhoisAdapterDocumentation = (): React.ReactElement => {
 
       <h3 style={style}>{translate('Configuration')}</h3>
 
-      <h5 style={style}>Connect timeout</h5>
+      <h5 style={style}>{translate('Connect timeout')}</h5>
 
       <p style={style}>
         {translate(
@@ -37,7 +37,7 @@ const WhoisAdapterDocumentation = (): React.ReactElement => {
         )}
       </p>
 
-      <h5 style={style}>Read timeout</h5>
+      <h5 style={style}>{translate('Read timeout')}</h5>
 
       <p style={style}>
         {translate(

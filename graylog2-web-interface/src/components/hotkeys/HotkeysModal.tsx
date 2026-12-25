@@ -27,6 +27,7 @@ import HotkeyCollectionSection from 'components/hotkeys/HotkeyCollectionSection'
 import { Link } from 'components/common';
 import Routes from 'routing/Routes';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const Content = styled.div`
   padding: 20px;
@@ -115,7 +116,7 @@ const HotkeysModal = ({ onToggle }: Props) => {
           <Link to={Routes.KEYBOARD_SHORTCUTS} target="_blank">
             {t('View all keyboard shortcuts')}
           </Link>
-          <Button onClick={() => onToggle()}>Close</Button>
+          <Button onClick={() => onToggle()}>{translate('Close')}</Button>
         </Footer>
       </Modal.Footer>
     </Modal>

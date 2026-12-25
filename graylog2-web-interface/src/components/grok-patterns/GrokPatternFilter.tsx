@@ -153,7 +153,7 @@ class GrokPatternFilter extends React.Component<
                   onClick={() => {
                     addToPattern(displayedPattern.name);
                   }}>
-                  Add
+                  {translate('Add')}
                 </Button>
               </span>
             </ListGroupItem>

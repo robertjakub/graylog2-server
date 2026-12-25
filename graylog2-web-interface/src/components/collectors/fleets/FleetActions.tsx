@@ -22,6 +22,7 @@ import { ConfirmDialog, HoverForHelp, IconButton, LinkContainer } from 'componen
 import { MoreActions } from 'components/common/EntityDataTable';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import collectorReceivedMessagesUrl from '../common/collectorReceivedMessagesUrl';
 import { AGENT_FLEET_ID_FIELD } from '../common/fields';
@@ -74,7 +75,7 @@ const FleetActions = ({ fleet }: Props) => {
         {canDelete && (
           <MoreActions>
             <DeleteMenuItem onSelect={() => setShowDeleteConfirm(true)} disabled={!isDeletable}>
-              Delete
+              {translate('Delete')}
               {assignedInstances > 0 && (
                 <HoverForHelp displayLeftMargin>
                   {t(

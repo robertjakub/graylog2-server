@@ -26,6 +26,7 @@ import StringUtils from 'util/StringUtils';
 import useGetPermissionsByScope from 'hooks/useScopePermissions';
 import RuleDeprecationInfo from 'components/rules/RuleDeprecationInfo';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 import {
   PipelineLoadCell,
   getRuleLoadPercent,
@@ -88,7 +89,7 @@ const RuleListEntry = ({
         <Button bsSize="xsmall">{t('Edit')}</Button>
       </LinkContainer>
       <Button bsStyle="danger" bsSize="xsmall" onClick={onDelete(rule)} title={t('Delete rule')}>
-        Delete
+        {translate('Delete')}
       </Button>
     </ButtonToolbar>
   );

@@ -35,6 +35,7 @@ import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
 import type { StreamConfiguration } from 'components/inputs/InputSetupWizard/hooks/useSetupInputMutations';
 import ProgressMessage from 'components/inputs/InputSetupWizard/steps/components/ProgressMessage';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { StepWrapper, DescriptionCol, ButtonCol, StyledHeading } from './components/StepWrapper';
 
@@ -392,7 +393,7 @@ const StartInputStep = () => {
           <ButtonCol md={12}>
             {hasPreviousStep && (
               <Button disabled={isRunning} onClick={handleBackClick}>
-                Back
+                {translate('Back')}
               </Button>
             )}
             {renderNextButton()}

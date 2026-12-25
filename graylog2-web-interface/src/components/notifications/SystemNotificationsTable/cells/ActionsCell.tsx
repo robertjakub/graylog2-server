@@ -21,6 +21,7 @@ import { IfPermitted } from 'components/common';
 import type { NotificationType } from 'components/notifications/types';
 import useNotificationDismiss from 'components/notifications/hooks/useNotificationDismiss';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = { row: NotificationType };
 
@@ -36,7 +37,7 @@ const ActionsCell = ({ row }: Props) => {
         onClick={() => dismiss({ id: row.id })}
         disabled={isPending}
         aria-label={t('Dismiss')}>
-        Dismiss
+        {translate('Dismiss')}
       </Button>
     </IfPermitted>
   );

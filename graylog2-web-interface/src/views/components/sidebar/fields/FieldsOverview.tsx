@@ -23,6 +23,7 @@ import type FieldTypeMapping from 'views/logic/fieldtypes/FieldTypeMapping';
 import FieldTypesContext from 'views/components/contexts/FieldTypesContext';
 import { Button } from 'components/bootstrap';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import List from './List';
 import FieldGroup from './FieldGroup';
@@ -92,7 +93,7 @@ const FieldsOverview = ({ allFields, activeQueryFields }: Props) => {
           </FilterInputWrapper>
           <div className="form-group">
             <Button type="reset" className="reset-button" onClick={handleSearchReset}>
-              Reset
+              {translate('Reset')}
             </Button>
           </div>
         </FilterForm>

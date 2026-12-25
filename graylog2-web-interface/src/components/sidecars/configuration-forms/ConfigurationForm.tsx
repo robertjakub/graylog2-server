@@ -31,6 +31,7 @@ import useHistory from 'routing/useHistory';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import SourceViewModal from './SourceViewModal';
 import ConfigurationTagsSelect from './ConfigurationTagsSelect';
@@ -120,18 +121,17 @@ const ConfigurationForm = ({
 
   const _debouncedValidateFormData = debounce(_validateFormData, 200);
 
-  const _formDataUpdate =
-    (key: string) => (nextValue, _event?: unknown, hideCallback?: () => void) => {
-      const nextFormData = cloneDeep(formData);
+  const _formDataUpdate = (key: string) => (nextValue, _event?: unknown, hideCallback?: () => void) => {
+    const nextFormData = cloneDeep(formData);
 
-      nextFormData[key] = nextValue;
-      _debouncedValidateFormData(nextFormData, false);
-      setFormData(nextFormData);
+    nextFormData[key] = nextValue;
+    _debouncedValidateFormData(nextFormData, false);
+    setFormData(nextFormData);
 
-      if (hideCallback) {
-        hideCallback();
-      }
-    };
+    if (hideCallback) {
+      hideCallback();
+    }
+  };
 
   const _onTemplateChange = (nextTemplate: string) => {
     _formDataUpdate('template')(nextTemplate);
@@ -342,7 +342,7 @@ const ConfigurationForm = ({
                   onChange={_onTemplateChange}
                 />
                 <Button className="pull-right" bsStyle="link" bsSize="sm" onClick={_onShowSource}>
-                  Preview
+                  {translate('Preview')}
                 </Button>
                 <HelpBlock>
                   {_formatValidationMessage(

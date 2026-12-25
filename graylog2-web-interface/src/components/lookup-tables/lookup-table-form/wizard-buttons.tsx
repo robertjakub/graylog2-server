@@ -101,7 +101,7 @@ function WizardButtons({ isCreate, stepIds, activeStepId, onStepChange, isLoadin
   return (
     <ButtonsRow $align="center" $justify="space-between" $width="100%">
       <Button onClick={onPrev} disabled={onFirstStep}>
-        Previous
+        {translate('Previous')}
       </Button>
       <Button onClick={onNext}>{t('Next')}</Button>
     </ButtonsRow>

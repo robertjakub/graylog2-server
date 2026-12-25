@@ -59,7 +59,7 @@ const EditButton = ({ authenticationBackend }: { authenticationBackend: Authenti
   return (
     <LinkContainer to={link}>
       <Button bsSize="xs" type="button">
-        Edit
+        {translate('Edit')}
       </Button>
     </LinkContainer>
   );

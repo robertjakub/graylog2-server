@@ -66,7 +66,7 @@ class ContentPackInstallations extends React.Component<
           <ContentPackInstallationView install={item} />
         </Modal.Body>
         <Modal.Footer>
-          <Button onClick={closeShowModal}>Close</Button>
+          <Button onClick={closeShowModal}>{translate('Close')}</Button>
         </Modal.Footer>
       </BootstrapModalWrapper>
     );
@@ -87,7 +87,7 @@ class ContentPackInstallations extends React.Component<
                 Uninstall
               </Button>
               <Button bsStyle="info" bsSize="small" onClick={openShowModal}>
-                View
+                {translate('View')}
               </Button>
               {installModal}
             </ButtonToolbar>

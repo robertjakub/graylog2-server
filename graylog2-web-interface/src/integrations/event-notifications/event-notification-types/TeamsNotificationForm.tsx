@@ -138,7 +138,7 @@ const TeamsNotificationForm = ({ config, validation, onChange }: TeamsNotificati
               id="color"
               color={config.color || '#f06292'}
               placement="right"
-              triggerNode={<Button bsSize="xsmall">Change color</Button>}
+              triggerNode={<Button bsSize="xsmall">{translate('Change color')}</Button>}
               onChange={handleColorChange}
             />
           </div>

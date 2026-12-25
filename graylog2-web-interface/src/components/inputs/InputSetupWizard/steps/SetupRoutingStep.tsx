@@ -31,6 +31,7 @@ import useFilteredStreams from 'components/inputs/InputSetupWizard/hooks/useFilt
 import usePipelinesConnectedStream from 'hooks/usePipelinesConnectedStream';
 import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import {
   StepWrapper,
@@ -337,7 +338,7 @@ const SetupRoutingStep = () => {
             {(hasPreviousStep || showSelectStreamSection) && <Button onClick={handleBackClick}>{t('Back')}</Button>}
             {hasNextStep && (
               <Button disabled={!isStepValid()} onClick={onNextStep} bsStyle="primary">
-                Next
+                {translate('Next')}
               </Button>
             )}
           </ButtonCol>

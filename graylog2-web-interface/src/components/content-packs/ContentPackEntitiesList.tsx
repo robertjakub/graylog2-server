@@ -139,7 +139,7 @@ class ContentPackEntitiesList extends React.Component<
         </Modal.Header>
         <Modal.Body>{applyParamComponent}</Modal.Body>
         <Modal.Footer>
-          <Button onClick={closeModal}>Close</Button>
+          <Button onClick={closeModal}>{translate('Close')}</Button>
         </Modal.Footer>
       </BootstrapModalWrapper>
     );
@@ -170,7 +170,7 @@ class ContentPackEntitiesList extends React.Component<
         </Modal.Header>
         <Modal.Body>{entityComponent}</Modal.Body>
         <Modal.Footer>
-          <Button onClick={closeShowModal}>Close</Button>
+          <Button onClick={closeShowModal}>{translate('Close')}</Button>
         </Modal.Footer>
       </BootstrapModalWrapper>
     );
@@ -199,7 +199,7 @@ class ContentPackEntitiesList extends React.Component<
                 onClick={() => {
                   open();
                 }}>
-                Edit
+                {translate('Edit')}
               </Button>
             )}
             <Button
@@ -207,7 +207,7 @@ class ContentPackEntitiesList extends React.Component<
               onClick={() => {
                 openShowModal(entity.id);
               }}>
-              Show
+              {translate('Show')}
             </Button>
           </ButtonToolbar>
           {!readOnly && applyModal}

@@ -23,6 +23,7 @@ import { Row, Col, Button, Label } from 'components/bootstrap';
 import useScopePermissions from 'hooks/useScopePermissions';
 import type { LookupTableCache } from 'logic/lookup-tables/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { CachePluginType } from './types';
 import { SummaryRow, Title, Value } from './caches/SummaryComponents.styled';
@@ -55,7 +56,7 @@ const Cache = ({ cache, noEdit = false }: Props) => {
           <Label>{plugin.displayName}</Label>
           {canEdit && (
             <Button bsStyle="primary" onClick={handleEdit} role="button" name="edit_square">
-              Edit
+              {translate('Edit')}
             </Button>
           )}
         </div>

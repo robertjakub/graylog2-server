@@ -24,6 +24,7 @@ import Routes from 'routing/Routes';
 import type UserOverview from 'logic/users/UserOverview';
 import { Button, ButtonToolbar } from 'components/bootstrap';
 import RolesCell from 'components/permissions/RolesCell';
+import { translate } from 'i18n/translate';
 
 type Props = {
   user: UserOverview;
@@ -51,7 +52,7 @@ const SyncedUsersOverviewItem = ({ user: { fullName, id, roles: userRolesIds, us
         <ActionsWrapper>
           <LinkContainer to={Routes.SYSTEM.USERS.edit(id)}>
             <Button type="button" bsStyle="info" bsSize="xs">
-              Edit
+              {translate('Edit')}
             </Button>
           </LinkContainer>
         </ActionsWrapper>

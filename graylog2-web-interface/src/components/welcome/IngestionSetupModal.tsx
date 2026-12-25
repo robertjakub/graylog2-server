@@ -34,7 +34,7 @@ const IngestionSetupModal = ({ show, onHide }: Props) => (
       <p>{translate('The guided ingestion setup is coming soon.')}</p>
     </Modal.Body>
     <Modal.Footer>
-      <Button onClick={onHide}>Close</Button>
+      <Button onClick={onHide}>{translate('Close')}</Button>
     </Modal.Footer>
   </BootstrapModalWrapper>
 );

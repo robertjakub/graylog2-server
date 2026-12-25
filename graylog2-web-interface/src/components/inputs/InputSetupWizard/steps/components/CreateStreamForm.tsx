@@ -26,6 +26,7 @@ import useIndexSetsList from 'components/indices/hooks/useIndexSetsList';
 import SelectedIndexSetAlert from 'components/inputs/InputSetupWizard/steps/components/SelectedIndexSetAlert';
 import type { OpenStepsData } from 'components/inputs/InputSetupWizard/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { ButtonCol, RecommendedTooltip } from './StepWrapper';
 
@@ -157,7 +158,7 @@ const CreateStreamForm = ({
                 bsStyle="primary"
                 type="submit"
                 disabled={isValidating || !isValid || (!dirty && !prevCreatedStream)}>
-                Next
+                {translate('Next')}
               </Button>
             </ButtonCol>
           </Row>

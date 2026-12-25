@@ -19,6 +19,7 @@ import * as React from 'react';
 import { LinkContainer } from 'components/common';
 import Routes from 'routing/Routes';
 import { Button } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 type Props = {
   authenticationBackendId: string;
@@ -28,7 +29,7 @@ type Props = {
 const EditLinkButton = ({ authenticationBackendId, stepKey }: Props) => (
   <LinkContainer to={Routes.SYSTEM.AUTHENTICATION.BACKENDS.edit(authenticationBackendId, stepKey)}>
     <Button bsStyle="primary" bsSize="small">
-      Edit
+      {translate('Edit')}
     </Button>
   </LinkContainer>
 );

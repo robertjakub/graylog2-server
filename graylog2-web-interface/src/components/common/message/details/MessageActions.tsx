@@ -32,6 +32,7 @@ import MessagePermalinkButton from 'views/components/common/MessagePermalinkButt
 import useFeature from 'hooks/useFeature';
 import useStreams from 'components/streams/hooks/useStreams';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import MessageEditFieldConfigurationAction from './fields/MessageEditFieldConfigurationAction';
 
@@ -111,7 +112,8 @@ const TestAgainstStreamButton = ({ index, id }: { index: string; id: string }) =
       title={t('Test against stream')}
       rootClose>
       <Button bsSize="small">
-        Test against stream <span className="caret" />
+        {translate('Test against stream')}
+        <span className="caret" />
       </Button>
     </OverlayTrigger>
   );

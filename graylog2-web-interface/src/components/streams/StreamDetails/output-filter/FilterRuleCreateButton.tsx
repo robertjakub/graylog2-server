@@ -28,6 +28,7 @@ import useStreamOutputRuleMutation from 'components/streams/hooks/useStreamOutpu
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   streamId: string;
@@ -81,7 +82,7 @@ const FilterRuleCreateButton = ({ streamId, destinationType }: Props) => {
   return (
     <>
       <Button bsStyle="default" bsSize="sm" onClick={onClick} title={t('Create rule')}>
-        <Icon name="add" size="sm" /> Create rule
+        <Icon name="add" size="sm" /> {translate('Create rule')}
       </Button>
       {showForm && (
         <FilterRuleForm

@@ -108,7 +108,8 @@ const NotificationsForm = ({ eventDefinition, notifications, defaults, onChange 
           </LinkContainer>
         </span>
         <h2 className={commonStyles.title}>
-          Notifications <small>(optional)</small>
+          {translate('Notifications')}
+          <small>(optional)</small>
         </h2>
         <p>
           {translate(

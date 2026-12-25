@@ -102,7 +102,7 @@ class ConfigurationRow extends React.Component<
           <ButtonToolbar>
             <LinkContainer to={Routes.SYSTEM.SIDECARS.EDIT_CONFIGURATION(configuration.id)}>
               <Button onClick={this.openModal} bsStyle="info" bsSize="xsmall">
-                Edit
+                {translate('Edit')}
               </Button>
             </LinkContainer>
             <MoreActions>

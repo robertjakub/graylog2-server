@@ -473,12 +473,12 @@ class Wizard<StepKey extends BaseStepKey> extends React.Component<Props<StepKey>
                   bsSize="small"
                   bsStyle="info"
                   disabled={this._disableButton('previous')}>
-                  Previous
+                  {translate('Previous')}
                 </Button>
               </Col>
               <Col className="text-right" xs={6}>
                 <Button onClick={this._onNext} bsSize="small" bsStyle="info" disabled={this._disableButton('next')}>
-                  Next
+                  {translate('Next')}
                 </Button>
               </Col>
             </Row>

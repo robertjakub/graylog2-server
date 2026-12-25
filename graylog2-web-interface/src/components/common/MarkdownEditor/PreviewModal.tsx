@@ -20,6 +20,7 @@ import { Button, Modal } from 'components/bootstrap';
 import { ModalButtonToolbar } from 'components/common';
 import MediaPreviewContext from 'components/common/media-preview/MediaPreviewContext';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import Preview from './Preview';
 
@@ -45,7 +46,7 @@ function PreviewModal({ value, show, onClose }: Props) {
       </Modal.Body>
       <Modal.Footer>
         <ModalButtonToolbar>
-          <Button onClick={onClose}>Close</Button>
+          <Button onClick={onClose}>{translate('Close')}</Button>
         </ModalButtonToolbar>
       </Modal.Footer>
     </Modal>

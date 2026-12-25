@@ -93,7 +93,7 @@ const EncryptedInlineBinaryField = ({
     if (isValuePresent) {
       return (
         <Button type="button" onClick={handleReset}>
-          Reset
+          {translate('Reset')}
         </Button>
       );
     }
@@ -120,7 +120,7 @@ const EncryptedInlineBinaryField = ({
             setFileName(undefined);
             onChange(title, '');
           }}>
-          Remove
+          {translate('Remove')}
         </Button>
       );
     }

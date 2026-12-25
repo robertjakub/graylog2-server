@@ -26,6 +26,7 @@ import { Button, Input, Alert } from 'components/bootstrap';
 import { useFetchLookupPreview, useTestLookupTableKey } from 'components/lookup-tables/hooks/useLookupTablesAPI';
 import type { LookupTable } from 'logic/lookup-tables/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { Description } from './lookup-table-show';
 
@@ -144,7 +145,7 @@ function TestLookup({ table }: Props) {
             />
             <Row $justify="flex-end">
               <Button name="reset" disabled={!lookupResult} onClick={onReset}>
-                Reset
+                {translate('Reset')}
               </Button>
               <Button
                 type="submit"

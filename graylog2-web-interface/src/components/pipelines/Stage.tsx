@@ -104,7 +104,7 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
       key={`delete-stage-${stage}`}
       bsStyle="danger"
       onClick={onDelete}>
-      Delete
+      {translate('Delete')}
     </Button>,
     <StageForm
       key={`edit-stage-${stage}`}
@@ -118,10 +118,9 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
   let description;
 
   if (isLastStage) {
-    description =
-      translate(
-        'There are no further stages in this pipeline. Once rules in this stage are applied, the pipeline will have finished processing.',
-      );
+    description = translate(
+      'There are no further stages in this pipeline. Once rules in this stage are applied, the pipeline will have finished processing.',
+    );
   } else {
     let matchText;
 

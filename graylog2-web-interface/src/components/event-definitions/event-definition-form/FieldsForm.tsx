@@ -118,7 +118,8 @@ const FieldsForm = ({ currentUser, eventDefinition, validation, onChange, canEdi
     <Row>
       <Col md={12}>
         <h2 className={commonStyles.title}>
-          Tags <small>(optional)</small>
+          {translate('Tags')}
+          <small>(optional)</small>
         </h2>
         <p>
           {translate(

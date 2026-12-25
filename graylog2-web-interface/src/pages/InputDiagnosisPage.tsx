@@ -29,6 +29,7 @@ import InputDiagnosisOverviewTab from 'components/inputs/InputDiagnosis/InputDia
 import InputDiagnosisRulesTab from 'components/inputs/InputDiagnosis/InputDiagnosisRulesTab';
 import { EditInputButton } from 'components/inputs';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const LeftCol = styled.div(
   ({ theme }) => css`
@@ -118,7 +119,7 @@ const InputDiagnosisPage = () => {
     <>
       <Header>
         <Button onClick={() => push(Routes.SYSTEM.INPUTS)}>
-          <Icon name="arrow_left_alt" size="sm" /> Back
+          <Icon name="arrow_left_alt" size="sm" /> {translate('Back')}
         </Button>
         <LeftCol>
           <h1>{t('Input Diagnosis: {name}', { name: input?.name ?? '' })}</h1>

@@ -69,7 +69,7 @@ class ContentPackPreview extends React.Component<
         <Row>
           <Col sm={6}>
             <Button id="create" bsStyle="primary" onClick={this.props.onSave}>
-              Create
+              {translate('Create')}
             </Button>
             &nbsp;
             {this._renderDownload()}

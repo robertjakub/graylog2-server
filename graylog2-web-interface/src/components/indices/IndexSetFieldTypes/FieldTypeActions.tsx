@@ -27,6 +27,7 @@ import type { FieldTypePutResponse } from 'views/logic/fieldactions/ChangeFieldT
 import { useTableFetchContext } from 'components/common/PaginatedEntityTable';
 import useProductName from 'brand-customization/useProductName';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   fieldType: IndexSetFieldType;
@@ -53,7 +54,7 @@ const FieldTypeActions = ({ onSubmitCallback, fieldType, indexSetId }: Props) =>
         disabled={fieldType.isReserved}
         title={`Edit field type for ${fieldType.fieldName}`}
         tabIndex={0}>
-        Edit{' '}
+        {translate('Edit')}{' '}
         {fieldType.isReserved && (
           <HoverForHelp displayLeftMargin title={t('Reserved field is not editable')} pullRight={false}>
             {t(
@@ -65,7 +66,7 @@ const FieldTypeActions = ({ onSubmitCallback, fieldType, indexSetId }: Props) =>
       </Button>
       {showResetButton && (
         <Button onClick={toggleResetModal} role="button" bsSize="xsmall" title={t('Reset custom type')} tabIndex={0}>
-          Reset
+          {translate('Reset')}
         </Button>
       )}
       {showResetModal && (

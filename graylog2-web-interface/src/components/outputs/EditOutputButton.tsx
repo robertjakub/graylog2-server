@@ -20,6 +20,7 @@ import { useState } from 'react';
 import { Button } from 'components/bootstrap';
 import { ConfigurationForm } from 'components/configurationforms';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type EditOutputButtonProps = {
   output: any;
@@ -51,7 +52,7 @@ const EditOutputButton = ({
   return (
     <span>
       <Button disabled={disabled} onClick={handleClick}>
-        Edit
+        {translate('Edit')}
       </Button>
       {typeDefinition && (
         <ConfigurationForm

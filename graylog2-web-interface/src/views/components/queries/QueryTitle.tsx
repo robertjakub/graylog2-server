@@ -25,6 +25,7 @@ import type ViewState from 'views/logic/views/ViewState';
 import useViewsDispatch from 'views/stores/useViewsDispatch';
 import { duplicateQuery } from 'views/logic/slices/viewSlice';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import QueryActionDropdown from './QueryActionDropdown';
 
@@ -85,7 +86,7 @@ const QueryTitle = ({
           <MenuItem onSelect={() => openCopyToDashboardModal(true)}>{t('Copy to Dashboard')}</MenuItem>
           <MenuItem divider />
           <MenuItem onSelect={onRemove} disabled={!allowsClosing}>
-            Delete
+            {translate('Delete')}
           </MenuItem>
         </QueryActionDropdown>
       )}

@@ -29,6 +29,7 @@ import type { FieldUnitsFormValues } from 'views/types';
 import type FieldUnit from 'views/logic/aggregationbuilder/FieldUnit';
 import getUnitTextLabel from 'views/components/visualizations/utils/getUnitTextLabel';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const Container = styled.div`
   display: flex;
@@ -175,7 +176,7 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
           {predefinedInfo && <Alert bsStyle="info">{predefinedInfo}</Alert>}
           <ModalButtonToolbar>
             <Button bsSize="xs" onClick={onClear}>
-              Clear
+              {translate('Clear')}
             </Button>
             <Button bsSize="xs" bsStyle="primary" onClick={toggleShow}>
               OK

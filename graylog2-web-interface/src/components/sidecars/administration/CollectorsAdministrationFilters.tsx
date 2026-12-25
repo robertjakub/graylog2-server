@@ -27,6 +27,7 @@ import ColorLabel from 'components/sidecars/common/ColorLabel';
 import SidecarStatusEnum from 'logic/sidecar/SidecarStatusEnum';
 import type { Collector } from 'components/sidecars/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Configuration = {
   id: string;
@@ -89,7 +90,8 @@ const CollectorsAdministrationFilters = (props: Props) => {
         title={t('Filter by collector')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
-            Collector <span className="caret" />
+            {translate('Collector')}
+            <span className="caret" />
           </Button>
         }
         items={collectorItems}
@@ -140,7 +142,8 @@ const CollectorsAdministrationFilters = (props: Props) => {
         title={t('Filter by configuration')}
         triggerNode={
           <Button bsSize="small" bsStyle="link">
-            Configuration <span className="caret" />
+            {translate('Configuration')}
+            <span className="caret" />
           </Button>
         }
         items={configurationItems}

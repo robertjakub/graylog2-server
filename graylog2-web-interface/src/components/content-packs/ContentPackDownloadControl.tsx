@@ -22,6 +22,7 @@ import ApiRoutes from 'routing/ApiRoutes';
 import { Modal, Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
+import { translate } from 'i18n/translate';
 
 type Props = {
   contentPackId: string;
@@ -57,7 +58,7 @@ const ContentPackDownloadControl = ({ contentPackId, revision, show = false, onH
         </p>
       </Modal.Body>
       <Modal.Footer>
-        <Button onClick={closeModal}>Close</Button>
+        <Button onClick={closeModal}>{translate('Close')}</Button>
       </Modal.Footer>
     </BootstrapModalWrapper>
   );

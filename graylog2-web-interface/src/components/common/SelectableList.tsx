@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import Select from 'components/common/Select';
 import { Button, ListGroup, ListGroupItem } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const StyledListGroupItem = styled(ListGroupItem)`
   display: flex;
@@ -112,7 +113,7 @@ class SelectableList extends React.Component<
       <StyledListGroupItem key={`${this._getOptionId(option)}-${idx}`}>
         <div>{this._getOptionDisplayValue(option)}</div>
         <Button bsStyle="danger" bsSize="xsmall" onClick={this._onRemoveOption(idx)}>
-          Remove
+          {translate('Remove')}
         </Button>
       </StyledListGroupItem>
     ));

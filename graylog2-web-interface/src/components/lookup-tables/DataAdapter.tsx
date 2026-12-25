@@ -27,6 +27,7 @@ import { lookupDataAdapter } from 'components/lookup-tables/hooks/api/lookupTabl
 import type { LookupTableAdapter } from 'logic/lookup-tables/types';
 import useScopePermissions from 'hooks/useScopePermissions';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { DataAdapterPluginType } from './types';
 import ConfigSummaryDefinitionListWrapper from './ConfigSummaryDefinitionListWrapper';
@@ -79,7 +80,7 @@ const DataAdapter = ({ dataAdapter, noEdit = false }: Props) => {
           <Label>{plugin.displayName}</Label>
           {canEdit && (
             <Button bsStyle="primary" onClick={handleEdit} role="button" name="edit_square">
-              Edit
+              {translate('Edit')}
             </Button>
           )}
         </div>

@@ -59,7 +59,7 @@ const MissingRequirements = ({ view, missingRequirements }: Props) => {
 
       <Col md={1} mdOffset={8}>
         <Button bsStyle="primary" onClick={() => history.goBack()}>
-          Back
+          {translate('Back')}
         </Button>
       </Col>
     </Row>

@@ -24,6 +24,7 @@ import { Button } from 'components/bootstrap';
 import { Col, Row, DataWell } from 'components/lookup-tables/layout-componets';
 import type { LookupTable } from 'logic/lookup-tables/types';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 export const Description = styled.span`
   color: ${({ theme }) => theme.colors.text.secondary};
@@ -52,7 +53,7 @@ function LookupTableDetails({ table, canEdit = false }: Props) {
           <h2>{t('Description')}</h2>
           {canEdit && (
             <Button bsStyle="primary" bsSize="sm" onClick={handleEdit} name="edit_square">
-              Edit
+              {translate('Edit')}
             </Button>
           )}
         </Row>

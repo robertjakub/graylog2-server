@@ -33,6 +33,7 @@ import { Headline } from 'components/common/Section/SectionComponent';
 import useCurrentUser from 'hooks/useCurrentUser';
 import type { BasicUser } from 'hooks/useBasicUser';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import CreateTokenForm from './CreateTokenForm';
 import TokenActions from './UsersTokenManagement/TokenManagementActions';
@@ -98,7 +99,7 @@ const TokenList = ({ creatingToken = false, onCreate, user, onDelete = () => {},
             <StyledCopyTokenButton title={<Icon name="content_copy" />} text={createdToken.token} bsSize="xsmall" />
           </pre>
           <Button bsStyle="primary" onClick={() => setCreatedToken(undefined)}>
-            Done
+            {translate('Done')}
           </Button>
         </Alert>
       )}

@@ -22,6 +22,7 @@ import { ConfirmDialog, IconButton, LinkContainer } from 'components/common';
 import { MoreActions } from 'components/common/EntityDataTable';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import ReassignFleetModal from './ReassignFleetModal';
 
@@ -100,7 +101,7 @@ const InstanceActions = ({ instance, onDetailsClick }: Props) => {
             });
             onDetailsClick(instance);
           }}>
-          Details
+          {translate('Details')}
         </Button>
         {(canReassign || canDelete) && (
           <MoreActions>

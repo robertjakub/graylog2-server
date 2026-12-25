@@ -58,7 +58,7 @@ class NotificationList extends React.Component<
           </td>
           <td className="actions">
             <Button bsStyle="danger" bsSize="xsmall" onClick={this.handleRemoveClick(notification.title)}>
-              Delete
+              {translate('Delete')}
             </Button>
           </td>
         </tr>
@@ -73,7 +73,7 @@ class NotificationList extends React.Component<
         <td>{plugin?.displayName || notification.config.type}</td>
         <td className="actions">
           <Button bsStyle="danger" bsSize="xsmall" onClick={this.handleRemoveClick(notification.id)}>
-            Delete
+            {translate('Delete')}
           </Button>
         </td>
       </tr>

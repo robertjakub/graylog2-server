@@ -25,6 +25,7 @@ import type { ClientCertFormValues } from 'components/datanode/hooks/useCreateDa
 import useCreateDataNodeClientCert from 'components/datanode/hooks/useCreateDataNodeClientCert';
 import ClientCertificateView from 'components/datanode/client-certificate/ClientCertificateView';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { TIME_UNITS_UPPER } from '../Constants';
 import ModalSubmit from '../../common/ModalSubmit';
@@ -143,7 +144,7 @@ const ClientCertForm = ({ onCancel }: Props) => {
           <Modal.Footer>
             <ButtonToolbar>
               <Button bsStyle="primary" onClick={() => onCancel()}>
-                Close
+                {translate('Close')}
               </Button>
             </ButtonToolbar>
           </Modal.Footer>

@@ -109,7 +109,7 @@ class FieldsList extends React.Component<
             </Button>
             {}
             <Button bsStyle="primary" bsSize="xsmall" onClick={this.handleEditClick(fieldName)}>
-              Edit
+              {translate('Edit')}
             </Button>
           </ButtonToolbar>
         </td>

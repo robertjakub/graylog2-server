@@ -27,6 +27,7 @@ import useInputsStates from 'hooks/useInputsStates';
 import useClusterNodes, { NODES_REFETCH_INTERVAL } from 'hooks/useClusterNodes';
 import AppConfig from 'util/AppConfig';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import {
   useCollectorInputIds,
@@ -216,7 +217,7 @@ const IngestEndpointStrip = ({ config, onConfirmed = undefined }: Props) => {
       </Button>
       {onCancel && (
         <Button bsStyle="link" onClick={onCancel} disabled={isSubmitting}>
-          Cancel
+          {translate('Cancel')}
         </Button>
       )}
     </Group>

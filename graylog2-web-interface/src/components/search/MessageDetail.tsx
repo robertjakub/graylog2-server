@@ -125,7 +125,7 @@ const MessageDetail = ({
               <Link to={Routes.message_show(message.index, message.id)}>{message.id}</Link>
             ) : (
               <span>
-                {message.id} <Label bsStyle="warning">Not stored</Label>
+                {message.id} <Label bsStyle="warning">{translate('Not stored')}</Label>
               </span>
             )}
           </MessageDetailsTitle>

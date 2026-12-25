@@ -27,6 +27,7 @@ import ContentPackDownloadControl from 'components/content-packs/ContentPackDown
 import Routes from 'routing/Routes';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { ContentPackInstallation, ContentPackMetadata } from '../Types';
 
@@ -47,7 +48,7 @@ const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstal
   const states = installed ? ['installed'] : [];
   const updateButton = states.includes('updatable') ? (
     <Button bsSize="small" bsStyle="primary">
-      Update
+      {translate('Update')}
     </Button>
   ) : (
     ''
@@ -84,7 +85,7 @@ const ContentPackListItem = ({ pack, contentPackMetadata, onDeletePack, onInstal
           <ButtonToolbar className="pull-right">
             {updateButton}
             <Button bsSize="small" onClick={handleInstall}>
-              Install
+              {translate('Install')}
             </Button>
             <DropdownButton id={`more-actions-${pack.id}`} title={t('More Actions')} bsSize="small" pullRight>
               <LinkContainer to={Routes.SYSTEM.CONTENTPACKS.show(pack.id)}>

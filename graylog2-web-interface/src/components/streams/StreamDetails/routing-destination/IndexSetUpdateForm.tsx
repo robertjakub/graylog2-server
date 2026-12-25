@@ -30,6 +30,7 @@ import IndexSetSelect from 'components/streams/IndexSetSelect';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type FormValues = Partial<Pick<Stream, 'index_set_id'>>;
 type Props = {
@@ -93,7 +94,7 @@ const IndexSetUpdateForm = ({ initialValues, indexSets, stream }: Props) => {
         bsSize="sm"
         onClick={openModal}
         title={t('Edit index set')}>
-        <Icon name="add" /> Edit Index Set
+        <Icon name="add" /> {translate('Edit Index Set')}
       </Button>
 
       {showModal && (

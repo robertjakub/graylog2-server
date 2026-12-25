@@ -78,7 +78,8 @@ class ConfigurationList extends React.Component<Props> {
               </LinkContainer>
             </div>
             <h2>
-              Configurations <small>{total} total</small>
+              {translate('Configurations')}
+              <small>{total} total</small>
             </h2>
           </Col>
           <Col md={12}>

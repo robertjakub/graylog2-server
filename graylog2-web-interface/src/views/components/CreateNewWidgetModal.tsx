@@ -29,6 +29,7 @@ import { addWidget } from 'views/logic/slices/widgetActions';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import WidgetFocusContext from 'views/components/contexts/WidgetFocusContext';
+import { translate } from 'i18n/translate';
 
 const modalTitle = 'Create new widget';
 
@@ -120,7 +121,7 @@ const CreateNewWidgetModal = ({ onCancel, position }: Props) => {
       </Modal.Body>
       <Modal.Footer>
         <Button type="button" onClick={onCancel}>
-          Cancel
+          {translate('Cancel')}
         </Button>
       </Modal.Footer>
     </Modal>

@@ -91,7 +91,7 @@ const TextField = ({ field, title, typeName, dirty = false, onChange, value = ''
 
     return (
       <Button type="button" onClick={handleReset}>
-        Reset
+        {translate('Reset')}
       </Button>
     );
   };

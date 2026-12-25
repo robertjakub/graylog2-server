@@ -24,6 +24,7 @@ import useProductName from 'brand-customization/useProductName';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import style from './ContentPackUploadControls.css';
 
@@ -86,7 +87,7 @@ const ContentPackUploadControls = () => {
         id="upload-content-pack-button"
         bsStyle="info"
         onClick={openModal}>
-        Upload
+        {translate('Upload')}
       </Button>
       <BootstrapModalForm
         onCancel={closeModal}

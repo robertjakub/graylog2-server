@@ -46,6 +46,7 @@ import SaveAsDashboardButton from 'views/components/searchbar/SaveAsDashboardBut
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { MoreActionsMenu } from 'components/common/MoreActions';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import DashboardPropertiesModal from './dashboard/DashboardPropertiesModal';
 import BigDisplayModeConfiguration from './dashboard/BigDisplayModeConfiguration';
@@ -212,7 +213,7 @@ const DashboardActionsMenu = () => {
             {t('Edit metadata')}
           </MenuItem>
           <MenuItem onSelect={() => setExportOpen(true)} icon="download">
-            Export
+            {translate('Export')}
           </MenuItem>
           {debugOverlay}
           <MenuItem divider />

@@ -83,7 +83,7 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
             bsStyle="danger"
             title={`Delete search ${search.title}`}
             tabIndex={0}>
-            Delete
+            {translate('Delete')}
           </Button>
         </IfPermitted>
       )}

@@ -126,7 +126,7 @@ export const sourceActionsFactory =
       </LinkContainer>
       {canEdit && (
         <Button bsSize="xsmall" onClick={() => onEdit(source)}>
-          Edit
+          {translate('Edit')}
         </Button>
       )}
       {canDelete && (

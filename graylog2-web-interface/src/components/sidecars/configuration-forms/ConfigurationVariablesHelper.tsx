@@ -133,7 +133,7 @@ class ConfigurationVariablesHelper extends React.Component<
           <td>{configVar.description}</td>
           <td>
             <Button bsStyle="danger" bsSize="xsmall" onClick={this._handleDeleteCheck(configVar)}>
-              Delete
+              {translate('Delete')}
             </Button>
             &nbsp;
             <EditConfigurationVariableModal
@@ -219,7 +219,7 @@ class ConfigurationVariablesHelper extends React.Component<
             </Alert>
           </Modal.Body>
           <Modal.Footer>
-            <Button onClick={this._closeErrorModal}>Close</Button>
+            <Button onClick={this._closeErrorModal}>{translate('Close')}</Button>
           </Modal.Footer>
         </BootstrapModalWrapper>
 

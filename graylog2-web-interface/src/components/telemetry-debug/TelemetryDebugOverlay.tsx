@@ -24,6 +24,7 @@ import type { TelemetryDebugEntry } from 'logic/telemetry/debug/TelemetryDebugSt
 import { telemetryDebugStore, isTelemetryDebugEnabled } from 'logic/telemetry/debug/TelemetryDebugStore';
 import zIndices from 'theme/z-indices';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import TelemetryDebugEntryRow from './TelemetryDebugEntryRow';
 
@@ -236,7 +237,7 @@ const TelemetryDebugOverlay = () => {
           </Button>
         )}
         <Button bsSize="xsmall" onClick={() => telemetryDebugStore.clear()}>
-          Clear
+          {translate('Clear')}
         </Button>
         <Button bsSize="xsmall" onClick={() => copyToClipboard(JSON.stringify(entries, null, 2))}>
           {t('Export session')}

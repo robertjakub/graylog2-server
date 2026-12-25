@@ -100,7 +100,7 @@ class ContentPackParameterList extends React.Component<
                 onClick={() => {
                   onDeleteParameter(parameter);
                 }}>
-                Delete
+                {translate('Delete')}
               </Button>
               {this._parameterModal(parameter)}
             </ButtonToolbar>

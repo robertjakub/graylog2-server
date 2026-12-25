@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { ModalSubmit, Spinner } from 'components/common';
 import { Button } from 'components/bootstrap';
 import type { EventDefinitionFormControlsProps } from 'components/event-definitions/event-definitions-types';
+import { translate } from 'i18n/translate';
 
 const SubmitTextRow = styled.div`
   display: flex;
@@ -71,11 +72,11 @@ const EventDefinitionFormControls = ({
   return (
     <div>
       <Button bsStyle="info" onClick={onOpenPrevPage} disabled={activeStepIndex === 0}>
-        Previous
+        {translate('Previous')}
       </Button>
       <div className="pull-right">
         <Button bsStyle="info" onClick={onOpenNextPage}>
-          Next
+          {translate('Next')}
         </Button>
       </div>
     </div>

@@ -22,6 +22,7 @@ import Routes from 'routing/Routes';
 import NumberUtils from 'util/NumberUtils';
 import type { GaugeMetric } from 'types/metrics';
 import { useNodeMetrics } from 'hooks/useMetrics';
+import { translate } from 'i18n/translate';
 
 import { Button } from '../bootstrap';
 import { LinkContainer, ProgressBar, Spinner } from '../common';
@@ -70,7 +71,7 @@ const BufferUsage = ({ nodeId, bufferType, title }: Props) => {
     <div>
       <LinkContainer to={Routes.filtered_metrics(nodeId, _metricFilter(bufferType))}>
         <Button bsSize="xsmall" className="pull-right">
-          Metrics
+          {translate('Metrics')}
         </Button>
       </LinkContainer>
       <h3>{title}</h3>

@@ -19,6 +19,7 @@ import styled, { css, useTheme } from 'styled-components';
 
 import Tooltip from 'components/common/Tooltip';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   minDays?: number;
@@ -133,9 +134,15 @@ const DataTieringVisualisation = ({
     <VisualisationWrapper>
       <BarWrapper>
         <AnnotationBar>
-          {minDaysPercentage > 0 && <Label value={minDaysPercentage}>{minDays} days</Label>}
+          {minDaysPercentage > 0 && (
+            <Label value={minDaysPercentage}>
+              {minDays} {translate('days')}
+            </Label>
+          )}
           {showHotTier && minDaysInHotPercentage !== minDaysPercentage && (
-            <Label value={minDaysInHotPercentage}>{minDaysInHot} days</Label>
+            <Label value={minDaysInHotPercentage}>
+              {minDaysInHot} {translate('days')}
+            </Label>
           )}
         </AnnotationBar>
 

@@ -35,6 +35,7 @@ import type { ContentPackInstallation } from 'components/content-packs/Types';
 import type ContentPackRevisions from 'logic/content-packs/ContentPackRevisions';
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   pack: ContentPackInstallation;
@@ -89,7 +90,7 @@ const ContentPackVersionItem = ({
         <ButtonToolbar className="pull-right">
           {}
           <Button bsStyle="primary" bsSize="small" onClick={() => handleDownload()}>
-            Download
+            {translate('Download')}
           </Button>
           <DropdownButton id={`action-${pack.rev}`} title={t('Actions')} bsSize="small">
             <MenuItem onClick={() => handleInstall()}>{t('Install')}</MenuItem>

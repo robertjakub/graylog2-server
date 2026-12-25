@@ -71,7 +71,7 @@ class ContentPackApplyParameter extends React.Component<
           onClick={() => {
             this._parameterClear(paramMap.configKey);
           }}>
-          Clear
+          {translate('Clear')}
         </Button>
       </td>
     ) : (

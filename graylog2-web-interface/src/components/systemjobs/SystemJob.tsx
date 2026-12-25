@@ -26,6 +26,7 @@ import type { BadgeColor } from 'components/bootstrap/Badge';
 import UserNotification from 'util/UserNotification';
 import { SYSTEM_JOBS_QUERY_KEY } from 'components/systemjobs/useSystemJobs';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 enum JobStatus {
   Cancelled = 'cancelled',
@@ -132,7 +133,7 @@ const SystemJob = ({ job }: SystemJobProps) => {
         </span>
         {!jobIsOver && job.is_cancelable ? (
           <Button type="button" bsSize="xs" bsStyle="primary" className="pull-right" onClick={_onCancel()}>
-            Cancel
+            {translate('Cancel')}
           </Button>
         ) : (
           <AcknowledgeButton

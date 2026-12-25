@@ -19,6 +19,7 @@ import isEqual from 'lodash/isEqual';
 
 import { Modal, Button, BootstrapModalWrapper } from 'components/bootstrap';
 import { renderConfigurationPreview, fetchConfiguration } from 'hooks/useCollectorConfigurations';
+import { translate } from 'i18n/translate';
 
 type SourceViewModalProps = {
   configurationId?: string;
@@ -108,7 +109,7 @@ class SourceViewModal extends React.Component<
         </Modal.Body>
         <Modal.Footer>
           <Button type="button" onClick={this.props.onHide}>
-            Close
+            {translate('Close')}
           </Button>
         </Modal.Footer>
       </BootstrapModalWrapper>

@@ -297,7 +297,7 @@ const CollectorConfigurationModal = ({
           onCancel={onCancel}
           leftCol={
             <Button type="button" onClick={onReset}>
-              Reset
+              {translate('Reset')}
             </Button>
           }
         />

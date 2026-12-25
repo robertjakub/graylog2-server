@@ -96,12 +96,7 @@ class KeyValueTable extends React.Component<
   };
 
   _deleteRow = (key) => () => {
-     
-    if (
-      window.confirm(translate(
-        "Are you sure you want to delete property ‘{key}’?", { key }
-      ))
-    ) {
+    if (window.confirm(translate('Are you sure you want to delete property ‘{key}’?', { key }))) {
       const newPairs = ObjectUtils.clone(this.props.pairs);
 
       delete newPairs[key];
@@ -147,7 +142,7 @@ class KeyValueTable extends React.Component<
               bsStyle="danger"
               bsSize={this.props.actionsSize}
               onClick={this._deleteRow(key)}>
-              Delete
+              {translate('Delete')}
             </Button>,
           );
 
@@ -200,7 +195,7 @@ class KeyValueTable extends React.Component<
         </td>
         <td>
           <Button bsStyle="primary" bsSize="small" onClick={this._addRow} disabled={addRowDisabled}>
-            Add
+            {translate('Add')}
           </Button>
         </td>
       </tr>

@@ -19,6 +19,7 @@ import React from 'react';
 import { Alert, Button } from 'components/bootstrap';
 import { Spinner } from 'components/common';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import DataNodeConfigurationForm from './DataNodeConfigurationForm';
 import { getConfigurationCategories } from './configurationFields';
@@ -40,7 +41,7 @@ const DataNodeConfigurationEditor = ({ basePath, nodeId = null, children = undef
           : 'Could not load Data Node configuration. Please try again.'}
       </p>
       <Button type="button" bsSize="small" disabled={isFetching} onClick={() => refetch()}>
-        Retry
+        {translate('Retry')}
       </Button>
     </Alert>
   );

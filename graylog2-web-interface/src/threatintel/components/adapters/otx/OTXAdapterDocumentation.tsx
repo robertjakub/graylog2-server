@@ -14,7 +14,7 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
- 
+
 import React from 'react';
 
 import { ExternalLink } from 'components/common';
@@ -32,7 +32,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
 
     <h3 style={style}>{translate('Configuration')}</h3>
 
-    <h5 style={style}>Indicator</h5>
+    <h5 style={style}>{translate('Indicator')}</h5>
 
     <p style={style}>
       {translate(
@@ -46,7 +46,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       )}
     </p>
 
-    <h5 style={style}>OTX API Key</h5>
+    <h5 style={style}>{translate('OTX API Key')}</h5>
 
     <p style={style}>
       {translate(
@@ -59,7 +59,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       </strong>
     </p>
 
-    <h5 style={style}>OTX API URL</h5>
+    <h5 style={style}>{translate('OTX API URL')}</h5>
 
     <p style={style}>
       {translate(
@@ -68,7 +68,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       )}
     </p>
 
-    <h5 style={style}>HTTP User-Agent</h5>
+    <h5 style={style}>{translate('HTTP User-Agent')}</h5>
 
     <p style={style}>
       {translate(
@@ -85,7 +85,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       )}
     </p>
 
-    <h5 style={style}>HTTP Write Timeout</h5>
+    <h5 style={style}>{translate('HTTP Write Timeout')}</h5>
 
     <p style={style}>
       {translate(
@@ -93,7 +93,7 @@ const OTXAdapterDocumentation = (): React.ReactElement => (
       )}
     </p>
 
-    <h5 style={style}>HTTP Read Timeout</h5>
+    <h5 style={style}>{translate('HTTP Read Timeout')}</h5>
 
     <p style={style}>
       {translate(

@@ -22,6 +22,7 @@ import { IconButton } from 'components/common';
 import { MORE_ACTIONS_TITLE, MORE_ACTIONS_HOVER_TITLE } from 'components/common/EntityDataTable/Constants';
 import OverlayDropdownButton from 'components/common/OverlayDropdownButton';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import type { BlockDict, BlockType, RuleBlock, RuleBuilderTypeName } from './types';
 import { RuleBuilderTypes } from './types';
@@ -226,7 +227,7 @@ const RuleBlockDisplay = ({
                   onDuplicate();
                   handleDropdownToggle();
                 }}>
-                Duplicate
+                {translate('Duplicate')}
               </MenuItem>
               <MenuItem divider />
               <MenuItem onClick={onInsertAbove}>{t('Insert above')}</MenuItem>

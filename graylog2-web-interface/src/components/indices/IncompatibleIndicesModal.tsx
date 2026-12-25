@@ -26,6 +26,7 @@ import IncompatibleIndicesTable from 'components/indices/incompatible-indices/In
 import useSearchVersionCheck from 'hooks/useSearchVersionCheck';
 import DocsHelper from 'util/DocsHelper';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   show: boolean;
@@ -84,7 +85,7 @@ const IncompatibleIndicesModal = ({ show, onClose }: Props) => {
         <IncompatibleIndicesTable withoutURLParams />
       </Modal.Body>
       <Modal.Footer>
-        <Button onClick={onClose}>Close</Button>
+        <Button onClick={onClose}>{translate('Close')}</Button>
       </Modal.Footer>
     </Modal>
   );

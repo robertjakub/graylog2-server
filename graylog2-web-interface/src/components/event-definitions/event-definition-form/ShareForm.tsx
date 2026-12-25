@@ -21,6 +21,7 @@ import EntityCreateShareFormGroup from 'components/permissions/EntityCreateShare
 import type { EntitySharePayload } from 'actions/permissions/EntityShareActions';
 import { createGRN } from 'logic/permissions/GRN';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import commonStyles from '../common/commonStyles.css';
 import type { EventDefinition } from '../event-definitions-types';
@@ -43,7 +44,8 @@ const ShareForm = ({ onChange, eventDefinition }: Props) => {
     <Row>
       <Col md={6} lg={6}>
         <h2 className={commonStyles.title}>
-          Share <small>(optional)</small>
+          {translate('Share')}
+          <small>(optional)</small>
         </h2>
         <EntityCreateShareFormGroup
           description={t('Search for a User or Team to add as collaborator on this event definition.')}

@@ -20,6 +20,7 @@ import { Modal, Button } from 'components/bootstrap';
 import BootstrapModalWrapper from 'components/bootstrap/BootstrapModalWrapper';
 import useViewsSelector from 'views/stores/useViewsSelector';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   onClose: () => void;
@@ -40,7 +41,7 @@ const DebugOverlay = ({ show, onClose }: Props) => {
       </Modal.Body>
       <Modal.Footer>
         <Button type="button" onClick={() => onClose()}>
-          Close
+          {translate('Close')}
         </Button>
       </Modal.Footer>
     </BootstrapModalWrapper>

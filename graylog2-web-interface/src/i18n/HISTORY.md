@@ -144,6 +144,25 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — Known-noise cleanup: eslint adjudications + the DataNode "flakes"
+
+Two corrections and fixes. (1) The four pre-existing eslint errors are gone:
+AdaptableQueryTabsConfiguration's `import/order` pair was a misplaced
+`i18n/translate` import (moved into its group); BackendWizard's two
+`react-hooks/refs` errors are render-time *passing* of handler-only callbacks
+(`_prepareSubmitPayload` / `wizardSteps` receive `_getUpdatedFormsValues`,
+which reads `formRefs` but is only invoked from submit handlers) — now
+adjudicated with documented `eslint-disable-next-line react-hooks/refs`, the
+same spirit as the detector allowlist, since a structural rewrite would ripple
+through the wizard-steps contract. (2) The "flaky" DataNodePage /
+DataNodeConfigurationPage failures seen under full jest were **not** load
+flakes: four draft/navigation tests still drove the pre-5b-ii native
+`window.confirm` leave-guard. They now assert the ConfirmLeaveDialog
+(`Discard your unsaved configuration changes?`) and click its Confirm/Cancel
+scoped via `within(dialog)` (the config form has its own Cancel button). The
+'unit without a suffix' watermark test got a `waitFor` on the input value
+before Apply (genuine timing sensitivity). Full jest back to 946/946.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 5b-iii: ConfirmDeletingDashboardPage + callers
 
 The last native-dialog slice. `ConfirmDeletingDashboardPage` no longer owns a

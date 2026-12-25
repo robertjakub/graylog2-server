@@ -105,16 +105,17 @@ garbage as a missing id. It is now quote-aware (single pass). See HISTORY.
 | You don't have permissions to view this event procedure. | Nie masz uprawnień, aby wyświetlić tę procedurę zdarzenia. | Sie haben keine Berechtigungen, um diese Ereignis-Prozedur anzuzeigen. | Vous n’avez pas les permissions pour afficher cette procédure d’événement. | |
 | You don't have permissions to view this notification. | Nie masz uprawnień, aby wyświetlić to powiadomienie. | Sie haben keine Berechtigungen, um diese Benachrichtigung anzuzeigen. | Vous n’avez pas les permissions pour afficher cette notification. | |
 | You don't have permissions to view this report. | Nie masz uprawnień, aby wyświetlić ten raport. | Sie haben keine Berechtigungen, um diesen Bericht anzuzeigen. | Vous n’avez pas les permissions pour afficher ce rapport. | |
-| You don't have permissions to view this sigma rule. | Nie masz uprawnień, aby wyświetlić tę regułę Sigma. | Sie haben keine Berechtigungen, um diese Sigma-Regel anzuzeigen. | Vous n’avez pas les permissions pour afficher cette règle Sigma. | ⚠ new term |
+| You don't have permissions to view this sigma rule. | Nie masz uprawnień, aby wyświetlić tę regułę Sigma. | Sie haben keine Berechtigungen, um diese Sigma-Regel anzuzeigen. | Vous n’avez pas les permissions pour afficher cette règle Sigma. | ✅ ratified |
 | You don't have permissions to view this user. | Nie masz uprawnień, aby wyświetlić ten użytkownik. | Sie haben keine Berechtigungen, um diesen Benutzer anzuzeigen. | Vous n’avez pas les permissions pour afficher cet utilisateur. | |
 | You don't have permissions to {capability} this {entity}. | Nie masz uprawnień do {capability} dla {entity}. | Sie haben keine Berechtigungen für {capability} auf {entity}. | Vous n’avez pas les permissions pour {capability} {entity}. | ⚠ fallback |
 
-⚠ **sigma rule** (de *Sigma-Regel*, pl *reguła Sigma*, fr *règle Sigma*) is a new term —
-no prior catalog entry — and the whole batch is provisional: **native review requested**.
-The frames follow the house precedents (pages.json): de *… Berechtigungen, um diese X
-anzuzeigen*, pl *Nie masz uprawnień, aby wyświetlić ten X*, fr *Vous n'avez pas les
-permissions pour afficher ce X*. The generic fallback is deliberately verb-agnostic (it
-holds raw English injections for unknown values). Candidate for GLOSSARY §2 once settled.
+**sigma rule** (de *Sigma-Regel*, pl *reguła Sigma*, fr *règle Sigma*) — term ✅ **ratified
+2026-12-25** (maintainer table) and promoted to GLOSSARY §2; it matched the translation
+already shipped, so no catalog change. The sentence frames + generic fallback remain
+provisional: they follow the house precedents (pages.json) — de *… Berechtigungen, um diese
+X anzuzeigen*, pl *Nie masz uprawnień, aby wyświetlić ten X*, fr *Vous n'avez pas les
+permissions pour afficher ce X* — and the fallback is deliberately verb-agnostic (it holds
+raw English injections for unknown values). **Native review requested** for the frames.
 
 ## Pending — blocked on structural decisions
 
@@ -158,8 +159,10 @@ Decision 1's Option B precedent extends here, this becomes per-from/to keys.
       en-US word order; low-risk — reuses GLOSSARY §2 terms).
 - [ ] QueryValidationDisplay — "Toggle validation warning/information/error explanation"
       (de compounds ⚠, pl *informację walidacji* ⚠).
-- [ ] RestrictedAccessTooltip — the 10 "view this …" sentences + the generic fallback;
-      **sigma rule** (de *Sigma-Regel* / pl *reguła Sigma* / fr *règle Sigma*) is a new term ⚠.
+- [x] RestrictedAccessTooltip — **sigma rule** term ✅ ratified 2026-12-25 (de *Sigma-Regel*
+      / pl *reguła Sigma* / fr *règle Sigma*); promoted to GLOSSARY §2.
+- [ ] RestrictedAccessTooltip — the 10 "view this …" sentences + the generic fallback frames
+      (provisional; follow the pages.json precedents).
 - [ ] *(the pending Batch B strings, once implemented and translated)*
 
 > Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional) is a separate

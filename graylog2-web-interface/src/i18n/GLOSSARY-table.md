@@ -107,6 +107,7 @@ later migrations.
 | Search Cluster | Cluster durchsuchen **T** (label) | Szukaj w klastrze **T** (label) | cluster de recherche **T** | de/pl catalog values are verb-form labels |
 | Throughput | Durchsatz **T** | Przepustowość **T** | débit **T** | |
 | Rule Builder | Regel-Builder **K** | Kreator reguł **T** | éditeur de règles **T** | |
+| Sigma Rule | Sigma-Regel **T** | reguła Sigma **T** | règle Sigma **T** | Sigma is a proper noun (kept in all locales); the common noun is translated. Feminine: de *die Sigma-Regel*, fr *une règle Sigma*; pl also accepts the *Sigma rule* loanword. Ratified by maintainer 2026-12-25 |
 
 ## 3. Kept English loanwords (inflection test)
 

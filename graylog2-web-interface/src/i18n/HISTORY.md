@@ -144,6 +144,15 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — sigma rule terminology ratified; promoted to GLOSSARY §2
+
+The maintainer supplied a pl/de/fr terminology table for **sigma rule**: pl *reguła Sigma*
+(the *Sigma rule* loanword also acceptable), de *Sigma-Regel* (feminine, *die Sigma-Regel*),
+fr *règle Sigma* (feminine, *une règle Sigma*). These match the provisional
+RestrictedAccessTooltip translations already shipped, so **no catalog change** — the term is
+confirmed and promoted to GLOSSARY §2 (Core entities). The sentence frames + generic
+fallback remain in the native-review queue.
+
 ## 2026-12-25 — Batch B decision 2 = 2B + generic fallback: RestrictedAccessTooltip; variableIds detector apostrophe fix
 
 The last permissions Batch B site is implemented as **2B** (per-type keys) + a generic

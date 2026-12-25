@@ -144,6 +144,20 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 4a: sidecars/
+
+Wave 4a of the native-dialog conversion: ConfigurationRow and CollectorRow
+(delete configuration/collector) and ConfigurationForm (default-template ask)
+leave `window.confirm` for controlled `ConfirmDialog`s. The row dialogs sit
+inside the `<tr>` next to each row's existing modal (CopyConfigurationModal
+precedent). ConfigurationForm's confirm was a mid-async-flow choice, not a
+destructive confirm: the ask now parks `{nextId, defaultTemplate}` in state and
+both dialog outcomes re-clone `formData` and run the same validate+apply tail
+(the dialog blocks interaction, so the snapshot is equivalent). Three new title
+keys (sidecars.json ×4 locales): `Delete configuration`, `Delete collector`,
+`Use default template` — noun/verb forms mined from the already-translated
+messages. Sidecars suites 4/4 green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 3: streams/
 
 Wave 3 of the native-dialog conversion: StatusCell and StreamActions (pause

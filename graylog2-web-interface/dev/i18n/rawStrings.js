@@ -18,7 +18,13 @@
 // Known limits: heuristic by design — brands ("Graylog" in an <h1>) and test
 // fixtures can show up; triage the report, don't gate blindly. Test files are
 // skipped (leaks live in production code). Exits 0 by default; --strict exits
-// 1 on any finding (promote to a CI gate once the findings are adjudicated).
+// 1 on any *unadjudicated* finding or stale adjudication.
+//
+// CI-enforced via src/i18n/rawStrings.test.ts (the jest gates run in the
+// "Frontend Tests" CI job). The 7 adjudicated non-prose findings (whitespace
+// spacers, JSON/OS labels) live in ADJUDICATED below; the gate fails on new
+// findings AND on adjudications that no longer match anything, so the list
+// cannot rot.
 //
 // Usage: node dev/i18n/rawStrings.js [--strict]
 const fs = require('fs');
@@ -77,6 +83,45 @@ const TRANSLATORS = new Set(['t', 'translate']);
 const KNOWN_TRANSLATED_WRAPPERS = new Set(['confirmMessage']);
 const PROSE_IN_ATTR = /([A-Za-z]{2,}\s+){1,}[A-Za-z]{2,}/;
 const LONG_WORD = /\b[A-Za-z]{7,}\b/;
+
+// Adjudicated findings (2026-12-25): non-prose shapes that must NOT be
+// translated — whitespace-entity spacers and technical/brand labels that are
+// identical in every locale. Keyed by `rule|file|snippet` (line numbers drift;
+// snippets are stable); the count allows the same shape twice in one file.
+// Audit when this list changes — the CI gate
+// (src/i18n/rawStrings.test.ts) fails on unadjudicated findings and on
+// entries that no longer match anything.
+const ADJUDICATED = new Map([
+  ['R1 raw-jsx-text|src/components/datanode/opensearch-upgrade/OpenSearchRollingUpgradeNodeTable.tsx|<Label>&nbsp;</Label>', 1],
+  ['R1 raw-jsx-text|src/components/event-definitions/event-definition-form/field-value-providers/CommonFieldValueProviderSummary.tsx|<Button>&nbsp;</Button>', 1],
+  ['R1 raw-jsx-text|src/components/event-notifications/event-notification-types/CommonNotificationSummary.tsx|<Button>&nbsp;</Button>', 1],
+  ['R1 raw-jsx-text|src/components/rules/RuleSimulation.tsx|<Button>JSON</Button>', 1],
+  ['R1 raw-jsx-text|src/components/sidecars/administration/CollectorsAdministration.tsx|<h4>&emsp;</h4>', 1],
+  ['R1 raw-jsx-text|src/components/sidecars/administration/CollectorsAdministrationFilters.tsx|<Button>OS</Button>', 1],
+  ['R1 raw-jsx-text|src/views/logic/valueactions/createEventDefinition/CreateEventDefinitionModal.tsx|<Button>&nbsp;</Button>', 1],
+]);
+
+const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
+
+// Splits findings into the actionable ones and the allowlist state:
+//   unadjudicated — findings with no matching ADJUDICATED entry (gate fails)
+//   stale         — ADJUDICATED entries that matched nothing (gate fails;
+//                   also a canary that the detector itself still works)
+function adjudicate(findings) {
+  const remaining = new Map(ADJUDICATED);
+  const unadjudicated = [];
+  for (const f of findings) {
+    const key = findingKey(f);
+    const count = remaining.get(key) ?? 0;
+    if (count > 0) {
+      remaining.set(key, count - 1);
+    } else {
+      unadjudicated.push(f);
+    }
+  }
+  const stale = [...remaining.entries()].filter(([, n]) => n > 0).map(([key]) => key);
+  return { unadjudicated, stale };
+}
 
 function walkSourceFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -186,6 +231,7 @@ function findRawStrings() {
 if (require.main === module) {
   /* eslint-disable no-console */
   const findings = findRawStrings();
+  const { unadjudicated, stale } = adjudicate(findings);
   const byRule = findings.reduce((acc, f) => {
     (acc[f.rule] = acc[f.rule] || []).push(f);
     return acc;
@@ -197,9 +243,12 @@ if (require.main === module) {
     }
   }
   if (findings.length === 0) console.log('rawStrings: no findings');
-  console.log(`\ntotal: ${findings.length}`);
+  console.log(
+    `\ntotal: ${findings.length}  (adjudicated: ${findings.length - unadjudicated.length}, unadjudicated: ${unadjudicated.length}, stale: ${stale.length})`,
+  );
+  for (const key of stale) console.log(`  STALE adjudication (no longer matches): ${key}`);
   /* eslint-enable no-console */
-  process.exit(process.argv.includes('--strict') && findings.length > 0 ? 1 : 0);
+  process.exit(process.argv.includes('--strict') && (unadjudicated.length > 0 || stale.length > 0) ? 1 : 0);
 }
 
-module.exports = { findRawStrings };
+module.exports = { findRawStrings, adjudicate, ADJUDICATED };

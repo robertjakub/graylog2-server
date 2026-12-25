@@ -924,5 +924,6 @@
   "Disable Telemetry Debug Overlay": "Telemetrie-Debug-Overlay deaktivieren",
   "Enable Telemetry Debug Overlay": "Telemetrie-Debug-Overlay aktivieren",
   "Show profile for current user": "Profil des aktuellen Benutzers anzeigen",
-  "Edit profile for current user": "Profil des aktuellen Benutzers bearbeiten"
+  "Edit profile for current user": "Profil des aktuellen Benutzers bearbeiten",
+  "More actions": "Weitere Aktionen"
 }

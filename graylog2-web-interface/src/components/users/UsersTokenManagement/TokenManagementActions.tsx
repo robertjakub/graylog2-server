@@ -67,7 +67,7 @@ const TokenActions = ({ userId, username, tokenId, tokenName, onDeleteCallback =
 
       <ButtonToolbar className="pull-right">
         <Button bsSize="xs" disabled={isDeleting} bsStyle="danger" onClick={onDelete}>
-          Delete
+          {t('Delete')}
         </Button>
       </ButtonToolbar>
     </IfPermitted>

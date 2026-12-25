@@ -68,7 +68,7 @@ const TemplateActions = ({ id, title, built_in, isDefault, isEnabled }: Props) =
       {showDeleteDialog && (
         <ConfirmDialog
           show={showDeleteDialog}
-          title={`Deleting "${title}"`}
+          title={t('Deleting "{title}"', { title })}
           onCancel={cancelDelete}
           onConfirm={handleDelete}>
           <p>{t('You are about to delete the template: "{title}". Are you sure?', { title })}</p>

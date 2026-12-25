@@ -924,5 +924,6 @@
   "Disable Telemetry Debug Overlay": "Désactiver la superposition de débogage de la télémétrie",
   "Enable Telemetry Debug Overlay": "Activer la superposition de débogage de la télémétrie",
   "Show profile for current user": "Afficher le profil de l’utilisateur actuel",
-  "Edit profile for current user": "Modifier le profil de l’utilisateur actuel"
+  "Edit profile for current user": "Modifier le profil de l’utilisateur actuel",
+  "More actions": "Plus d’actions"
 }

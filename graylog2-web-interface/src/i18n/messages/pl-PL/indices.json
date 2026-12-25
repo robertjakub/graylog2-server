@@ -322,5 +322,9 @@
   "There were {count} failed indexing attempts in the last 24 hours.": "W ciągu ostatnich 24 godzin wystąpiły {count} nieudane próby indeksowania.",
   "No failed indexing attempts in the last 24 hours.": "W ciągu ostatnich 24 godzin nie było nieudanych prób indeksowania.",
   "Multiple indices are used to store documents, and you can configure the strategy to determine when to rotate the currently active write index.": "Do przechowywania dokumentów wykorzystywane jest wiele indeksów. Możesz skonfigurować strategię określającą, kiedy nastąpi rotacja aktualnie aktywnego indeksu zapisu.",
-  "Multiple indices are used to store documents. You can configure the strategy it uses to determine when to rotate the currently active write index.": "Do przechowywania dokumentów wykorzystywane jest wiele indeksów. Możesz skonfigurować używaną strategię określającą, kiedy nastąpi rotacja aktualnie aktywnego indeksu zapisu."
+  "Multiple indices are used to store documents. You can configure the strategy it uses to determine when to rotate the currently active write index.": "Do przechowywania dokumentów wykorzystywane jest wiele indeksów. Możesz skonfigurować używaną strategię określającą, kiedy nastąpi rotacja aktualnie aktywnego indeksu zapisu.",
+  "Deleting \"{title}\"": "Usuwanie \"{title}\"",
+  "Delete index set \"{indexSetTitle}\"?": "Czy na pewno chcesz usunąć zestaw indeksów \"{indexSetTitle}\"?",
+  "User-defined": "Zdefiniowany przez użytkownika",
+  "Illuminate": "Illuminate"
 }

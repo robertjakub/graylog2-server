@@ -144,6 +144,40 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — R1 burn-down batch 2: keys for the rest, three fragment fixes, R1 down to 8
+
+Batch 2 finished the mechanical part of R1: **28 new keys × 5 locales** (the
+codemod's allowlist grew, so re-running `fixRawLabels.js` wrapped **25 more
+labels**), plus **three manual fragment fixes** the codemod can't do by design
+— split text nodes (bug class 1/7) that need whole-message keys:
+
+- `SystemOverviewDetails`: `{cond ? 'Pause' : 'Resume'} processing` →
+  `translate(cond ? 'Pause processing' : 'Resume processing')`
+- `ClusterHealthInfo`: `Force {cond ? 'Disabled' : 'Enabled'}` →
+  `translate(cond ? 'Force Disabled' : 'Force Enabled')`
+- `DataNodeStatusCell`: `queued for {action_queue}` →
+  `translate('queued for {actionQueue}', …)`
+
+Terminology decisions taken from catalog precedent, not guesswork: pl keeps
+the lowercase invariant *collector* in compounds ("Status collector", "Logi
+collector" — per "Cykl życia collector"), de/fr translate Event (Ereignisfelder
+/ Champs d'événement), fr keeps *Notifications* and capitalizes *Collector*
+(§2.3). `Debug` and `OK` went in as identity keys (invariant in every locale)
+so the codemod can wrap them and the detector goes quiet. Badge case follows
+the source (`closed`/`reopened` stay lowercase).
+
+**Detector after batch 2: R1 142 → 8.** The remaining 8 findings are 4
+non-prose texts (`&nbsp;` ×4, `&emsp;`, `JSON`, `OS` — skip by decision) and
+one `cluster` label (IndexerClusterHealth) deferred pending pl/fr terminology
+check. R2 unchanged (151, needs adjudication); R3 unchanged (7 helper false
+positives — teach the detector about `confirmMessage` wrappers next time).
+
+Catalog: 5,089 → **5,117 keys × 5 locales** (en-GB re-derived). Gates: tsc
+OK, 945 suites / 5,385 passed — counts identical (en-US transparency again).
+Lint on the touched subset: only pre-existing findings (setState-in-effect,
+two jsx-a11y on untouched controls, product-name warnings in the security
+teaser, no-alert on pre-existing confirms) — verified none on touched lines.
+
 ## 2026-12-25 — R1 burn-down batch 1: the codemod wrapped 106 labels
 
 `dev/i18n/fixRawLabels.js` — a new AST codemod — wrapped **106 of the 142 R1

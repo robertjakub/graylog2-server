@@ -14,7 +14,7 @@ translations -- the one failure class no gate can catch.
 
 ## 1. Gate results (mechanical, all green)
 
-- Catalog: 5089 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
+- Catalog: 5117 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
   not review-bound — de-DE, pl-PL, fr-FR), 18 domain files.
 - Catalog gates: 39/39 jest tests (key order, placeholder parity, script purity,
   ICU validity, render-through-react-intl, variable-id gate).

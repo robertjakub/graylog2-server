@@ -86,22 +86,15 @@ gate once findings reach zero or an adjudicated allowlist exists):
 1. ~~R3 real raw-argument dialogs first~~ — **DONE 2026-12-25**: all raw
    arguments translated in place (18 components, 24 keys — see `HISTORY.md`).
    R3 now flags only the helper false positives (`confirmMessage`).
-2. ~~R1 mechanical batch per directory~~ — **PARTIAL 2026-12-25**: 106 of 142
-   sites fixed by the codemod `dev/i18n/fixRawLabels.js` — it wraps a raw JSX
-   label in `translate('…')` **only when the text is an existing en-US catalog
-   key** (data-driven allowlist; unknown texts are deferred, never invented).
-   Remaining R1 findings (36 sites, 31 unique texts) split into:
-   - **skip — not prose:** `&nbsp;`, `&emsp;`, `JSON`, `OS`
-   - **translatable, key missing (add keys, re-run codemod):** `Apply`,
-     `Clear all`, `Collapse`, `Collector Status`, `Data Nodes found:`,
-     `Deprecated`, `Event Fields`, `Log Collectors`, `Manage Notifications`,
-     `Migrate`, `Pause`, `Read`, `Resume`, `Stream:`, `Uninstall`, `Upgraded`
-   - **fragments / need context before deciding:** `Debug`, `Force`, `OK`,
-     `OVERVIEW`, `HTTP Connection Timeout`, `clear`, `closed`, `cluster`,
-     `processing`, `queued for`, `reopened`
-   Workflow for the rest: adjudicate → add keys → `node dev/i18n/fixRawLabels.js
-   --apply` → oxfmt + eslint --fix → gates. The codemod is idempotent and
-   re-runnable; it also fixes future R1 regressions once the allowlist grows.
+2. ~~R1 mechanical batch per directory~~ — **DONE (mechanical) 2026-12-25**:
+   batch 1 wrapped 106 labels (codemod, catalog-as-allowlist), batch 2 added
+   28 keys + re-ran the codemod (25 more) + fixed 3 split-text-node fragments
+   manually (Pause/Resume processing, Force Enabled/Disabled, queued for).
+   **R1: 142 → 8.** Remaining 8 findings: 4 non-prose (`&nbsp;`, `&emsp;`,
+   `JSON`, `OS` — skip by decision) + one `cluster` label (IndexerClusterHealth,
+   deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
+   The codemod is idempotent and re-runnable; it also catches future R1
+   regressions once the allowlist grows.
 3. R2 per-finding review — adjudicate leaks vs a11y helper text, then fix.
 
 ### Native `window.confirm` dialogs — recorded follow-up (2026-12-25)

@@ -9,7 +9,7 @@ Last updated 2026-12-25. Docs restructured: resolved work and journals live in `
 | Catalog                                 | **5,289 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 24 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
 | Full Jest suite                         | 945 suites, 5,386 passed, 2 skipped (measured 2026-12-25 after the extractor delete test; the 930/5,306 figure recorded 2026-12-23 was stale, the delta predates the 2026-12-25 changes) |
-| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `REVIEW-batchB-worksheet.md`); `--strict` CI promotion unblocked |
+| Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `HISTORY.md`); `--strict` CI promotion unblocked |
 | Tier A (mechanical, keys already exist) | 0 — fully drained                                         |
 
 Locales: `en-US` (default), `en-GB` (derived), `de-DE`, `pl-PL`, `fr-FR`. Stored under
@@ -195,6 +195,19 @@ Each earned the hard way:
    Kits: `src/i18n/REVIEW-{de-DE,pl-PL,fr-FR}.md` (packet) and matching
    `-worksheet.md`. Until signed, the three locales are gate-verified but not
    review-verified.
+   - **Batch B provisional strings** — the batch closed 2026-12-25 and its tracking
+     worksheet (`REVIEW-batchB-worksheet.md`) was dropped after close-out; the
+     native-review queue, migrated here, is still open:
+     - RelativeRangeValueInput — "Set the from value" / "Set the to value" (de/fr)
+     - ViewHeader — "Edit search/dashboard {title} metadata" (de/fr inherit the
+       awkward en-US word order; low-risk — reuses GLOSSARY §2 terms)
+     - QueryValidationDisplay — "Toggle validation warning/information/error
+       explanation" (de compounds ⚠, pl *informację walidacji* ⚠)
+     - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
+       fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
+     - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the
+       ratified Von/Bis + Od/Do terms; fr *début*/*fin* ⚠)
+     - Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional)
 2. **Natty language support** (backend queue) — natural-language date ranges stay
    English-only behind a translated caveat; see `IDEAs.md`.
 
@@ -202,6 +215,7 @@ Each earned the hard way:
 
 - Resolved work, journals and adjudications live in `HISTORY.md`.
 - Per-locale review packets and worksheets: `REVIEW-*.md`.
-- Batch B (runtime-interpolation strings) — tracking + provisional translations for
-  native review: `REVIEW-batchB-worksheet.md`.
+- Batch B (runtime-interpolation strings) — **closed 2026-12-25** (all 11 findings).
+  The tracking worksheet was dropped after close-out; the native-review queue moved
+  to *Open items* above, the RelativeRangeValueInput adjudications to `HISTORY.md`.
 

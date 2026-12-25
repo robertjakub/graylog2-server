@@ -144,6 +144,27 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — Batch B worksheet dropped after close-out; review queue migrated to STATUS.md
+
+With Batch B complete (all 11 findings ✅, R2 empty), `REVIEW-batchB-worksheet.md`
+had no tracking job left and was removed. Nothing is lost:
+
+- The **native-review queue** (5 open ⚠ items + the `collectors.json:202` note)
+  moved to `STATUS.md` → *Open items*.
+- **Decisions 1–4** were already journaled in the entries below.
+- The **RelativeRangeValueInput adjudications** existed only in the worksheet and
+  are preserved here: the `fieldName` union is {range, from, to}, but **`range` is
+  dead** — no caller passes it (`TabRelativeTimeRange` uses `from`/`to` only), so
+  it was skipped, not translated. The tooltips name the fields by their **localized
+  field labels** (pl Od/Do, de Von/Bis, fr De/Jusqu'à) rather than translating
+  "from"/"to" as prepositions. The en-US source interpolates the raw `fieldName`
+  ("Set the **from** value"), which is awkward; de/fr inherit that — flagged ⚠ for
+  native review (especially fr *Définir la valeur De / Jusqu'à*, de *Wert für Von/Bis
+  festlegen*). The two keys ("Set the from value" / "Set the to value") are live in
+  `search.json`.
+- The per-finding translation tables duplicated the catalogs + the decision entries
+  below; the catalogs are the source of truth.
+
 ## 2026-12-25 — Batch B closed: AbsoluteTimeInput per-side keys; R2 detector class empty
 
 The last Batch B findings are implemented — **decisions 3 & 4** together. The six raw

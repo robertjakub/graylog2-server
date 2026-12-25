@@ -95,28 +95,17 @@ gate once findings reach zero or an adjudicated allowlist exists):
    deferred pending pl/fr terminology check). `Debug`/`OK` are identity keys.
    The codemod is idempotent and re-runnable; it also catches future R1
    regressions once the allowlist grows.
-3. ~~R2 per-finding review~~ — **TRIAGED 2026-12-25**; batches 1–3 + 4a/4c
-   **DONE** (shared 28/25k; pages+inputs+permissions 46/38k; feature dirs
-   52/62k; long-forms 9/10k + MetricCell 1/4k — see `HISTORY.md`).
-   **15 findings remain**, all deferred deliberately:
-   - **Runtime-English interpolation (batch B, design decision) — 11:**
-     ViewHeader typeText ×3, AbsoluteTimeInput ×5, RelativeRangeValueInput
-     (`fieldName: 'range'|'from'|'to'`), QueryValidationDisplay (returns the
-     English literals 'warning'/'information'/'error explanation'),
-     RestrictedAccessTooltip (capabilityName verb). Needs the term-mapping
-     decision; first question: the localized term for `view.type` (pl
-     already migrated dashboard → panel).
-   - **Enum vocabulary — 2:** LoadBalancerStatusCell (server enum
-     `node.lb_status`, e.g. ALIVE) and ProcessingStateCell (the
-     `ENABLED`/`DISABLED` literals are visible badge text — translating
-     changes the visible case). Decide the enum vocabulary / badge case.
-   - **Upstream leak (new, found by the RightSidebar check) — 3:**
-     RightSidebar ×2 aria-labels interpolate `content.title`, and callers
-     pass **raw English titles** (`title: 'Replayed Search'` in
-     `EventReplaySearch.tsx` — bug class 2). Fix upstream at the bindings
-     first, then the frames.
-   - After draining: adjudicate the 4 non-prose R1 skips (allowlist in
-     `rawStrings.js`), then promote `rawStrings.js --strict` to a CI gate.
+3. ~~R2 per-finding review~~ — **DONE 2026-12-25**: batches 1–3 + 4a/4c
+   (shared 28/25k; pages+inputs+permissions 46/38k; feature dirs 52/62k;
+   long-forms 9/10k + MetricCell 1/4k — see `HISTORY.md`), then the three
+   deferred groups closed the same day: **batch B** (11 runtime-English
+   interpolations — per-type/per-side keys, decisions 1–4 in `HISTORY.md`),
+   **enum vocabulary** (2 — translate the aria-label wrapper, keep the enum
+   identity) and the **upstream leak** (RightSidebar titles translated at
+   render). **R2: 0 findings.** The batch B tracking worksheet was dropped
+   after close-out; its native-review queue lives in `STATUS.md` → *Open items*.
+   - Next: adjudicate the non-prose R1 skips (allowlist in `rawStrings.js`,
+     in progress), then promote `rawStrings.js --strict` to a CI gate.
 4. R3 — **CLOSED 2026-12-25**: 0 findings (all raw-argument native dialogs
    translated; detector sees through ternaries and the `confirmMessage`
    wrapper allowlist). The 46-site `ConfirmDialog` conversion remains the

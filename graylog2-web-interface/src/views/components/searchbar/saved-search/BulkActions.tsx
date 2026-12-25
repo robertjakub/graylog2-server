@@ -16,11 +16,12 @@
  */
 import * as React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 import { Views } from '@graylog/server-api';
 
 import { DeleteMenuItem } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import UserNotification from 'util/UserNotification';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
@@ -35,17 +36,15 @@ const BulkActions = () => {
   );
   const selectedItemsAmount = selectedEntities?.length;
   const { t } = useTranslation();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const onDelete = useCallback(() => {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        t('Do you really want to remove {count, plural, one{# saved search} other{# saved searches}}?', {
-          count: selectedItemsAmount ?? 0,
-        }),
-      )
-    ) {
-      Views.bulkDelete({ entity_ids: selectedEntities })
+    setShowDeleteDialog(true);
+  }, []);
+
+  const _deleteSavedSearches = useCallback(() => {
+    setShowDeleteDialog(false);
+    Views.bulkDelete({ entity_ids: selectedEntities })
         .then(({ failures }) => {
           if (failures?.length) {
             const notDeletedSavedSearchIds = failures.map(({ entity_id }) => entity_id);
@@ -75,7 +74,6 @@ const BulkActions = () => {
             queryKey: ['saved-searches', 'overview'],
           });
         });
-    }
   }, [queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities, t]);
 
   return (
@@ -84,6 +82,19 @@ const BulkActions = () => {
         {pluggableBulkActions}
         <DeleteMenuItem onSelect={onDelete}>{t('Delete')}</DeleteMenuItem>
       </BulkActionsDropdown>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete saved searches')}
+          show
+          btnConfirmStyle="danger"
+          btnConfirmText={t('Delete')}
+          onConfirm={_deleteSavedSearches}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {t('Do you really want to remove {count, plural, one{# saved search} other{# saved searches}}?', {
+            count: selectedItemsAmount ?? 0,
+          })}
+        </ConfirmDialog>
+      )}
       {pluggableBulkActionModals}
     </>
   );

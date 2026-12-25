@@ -22,7 +22,7 @@ import { DEFAULT_CUSTOM_HIGHLIGHT_RANGE } from 'views/Constants';
 import type { Condition, Value, Color } from 'views/logic/views/formatting/highlighting/HighlightingRule';
 import type HighlightingRuleClass from 'views/logic/views/formatting/highlighting/HighlightingRule';
 import { ConditionLabelMap } from 'views/logic/views/formatting/highlighting/HighlightingRule';
-import { ColorPickerPopover, IconButton } from 'components/common';
+import { ColorPickerPopover, ConfirmDialog, IconButton } from 'components/common';
 import HighlightForm from 'views/components/sidebar/highlighting/HighlightForm';
 import type HighlightingColor from 'views/logic/views/formatting/highlighting/HighlightingColor';
 import { StaticColor } from 'views/logic/views/formatting/highlighting/HighlightingColor';
@@ -125,18 +125,20 @@ const HighlightingRule = (
     [onUpdate, rule, sendTelemetry],
   );
 
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+
   const _onDelete = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('Do you really want to remove this highlighting?'))) {
-      sendTelemetry(TELEMETRY_EVENT_TYPE.SEARCH_SIDEBAR_HIGHLIGHT_DELETED, {
-        app_action_value: 'search-sidebar-highlight-delete',
-      });
+    setShowDeleteDialog(true);
+  }, []);
 
-      return onDelete(rule);
-    }
+  const _deleteHighlighting = useCallback(() => {
+    setShowDeleteDialog(false);
+    sendTelemetry(TELEMETRY_EVENT_TYPE.SEARCH_SIDEBAR_HIGHLIGHT_DELETED, {
+      app_action_value: 'search-sidebar-highlight-delete',
+    });
 
-    return Promise.resolve();
-  }, [onDelete, rule, sendTelemetry, t]);
+    return onDelete(rule);
+  }, [onDelete, rule, sendTelemetry]);
 
   return (
     <Container className={className} ref={ref}>
@@ -159,6 +161,16 @@ const HighlightingRule = (
             onUpdate(rule, newField, newValue, newCondition, newColor)
           }
         />
+      )}
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete highlighting')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteHighlighting}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {t('Do you really want to remove this highlighting?')}
+        </ConfirmDialog>
       )}
     </Container>
   );

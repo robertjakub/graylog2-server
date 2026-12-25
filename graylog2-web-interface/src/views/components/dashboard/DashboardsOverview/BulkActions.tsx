@@ -16,10 +16,11 @@
  */
 import * as React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 import { Views } from '@graylog/server-api';
 
+import { ConfirmDialog } from 'components/common';
 import BulkActionsDropdown from 'components/common/EntityDataTable/BulkActionsDropdown';
 import UserNotification from 'util/UserNotification';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
@@ -29,6 +30,7 @@ import useTranslation from 'i18n/useTranslation';
 
 const BulkActions = () => {
   const { t } = useTranslation();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const queryClient = useQueryClient();
   const { selectedEntities, setSelectedEntities } = useSelectedEntities();
   const { pluggableBulkActions, pluggableBulkActionModals } = usePluggableBulkActions(
@@ -37,18 +39,12 @@ const BulkActions = () => {
   const selectedItemsAmount = selectedEntities?.length;
 
   const onDelete = useCallback(() => {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(
-        t(
-          '{count, plural, one{Do you really want to remove # dashboard?} other{Do you really want to remove # dashboards?}}',
-          {
-            count: selectedItemsAmount,
-          },
-        ),
-      )
-    ) {
-      Views.bulkDelete({ entity_ids: selectedEntities })
+    setShowDeleteDialog(true);
+  }, []);
+
+  const _deleteDashboards = useCallback(() => {
+    setShowDeleteDialog(false);
+    Views.bulkDelete({ entity_ids: selectedEntities })
         .then(({ failures }) => {
           if (failures?.length) {
             const notDeletedDashboardIds = failures.map(({ entity_id }) => entity_id);
@@ -83,7 +79,6 @@ const BulkActions = () => {
             queryKey: ['dashboards', 'overview'],
           });
         });
-    }
   }, [queryClient, selectedItemsAmount, selectedEntities, setSelectedEntities, t]);
 
   return (
@@ -92,6 +87,22 @@ const BulkActions = () => {
         {pluggableBulkActions}
         <DeleteMenuItem onSelect={onDelete} />
       </BulkActionsDropdown>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={t('Delete dashboards')}
+          show
+          btnConfirmStyle="danger"
+          btnConfirmText={t('Delete')}
+          onConfirm={_deleteDashboards}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {t(
+            '{count, plural, one{Do you really want to remove # dashboard?} other{Do you really want to remove # dashboards?}}',
+            {
+              count: selectedItemsAmount,
+            },
+          )}
+        </ConfirmDialog>
+      )}
       {pluggableBulkActionModals}
     </>
   );

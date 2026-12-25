@@ -613,5 +613,8 @@
   "Hours (to)": "Heures (fin)",
   "Minutes (to)": "Minutes (fin)",
   "Seconds (to)": "Secondes (fin)",
-  "Delete grok pattern": "Supprimer le motif Grok"
+  "Delete grok pattern": "Supprimer le motif Grok",
+  "Delete decorator": "Supprimer le décorateur",
+  "Delete dashboards": "Supprimer les tableaux de bord",
+  "Delete saved searches": "Supprimer les recherches enregistrées"
 }

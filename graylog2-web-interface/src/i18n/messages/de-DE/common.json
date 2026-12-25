@@ -961,5 +961,6 @@
   "Delete profile": "Profil löschen",
   "Cancel system job": "System-Job abbrechen",
   "Terminate output": "Output beenden",
-  "Remove output from stream": "Output aus dem Stream entfernen"
+  "Remove output from stream": "Output aus dem Stream entfernen",
+  "Delete highlighting": "Hervorhebung löschen"
 }

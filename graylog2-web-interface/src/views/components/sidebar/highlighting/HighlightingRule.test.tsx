@@ -21,7 +21,6 @@ import userEvent from '@testing-library/user-event';
 import Rule from 'views/logic/views/formatting/highlighting/HighlightingRule';
 import { StaticColor } from 'views/logic/views/formatting/highlighting/HighlightingColor';
 import useViewsPlugin from 'views/test/testViewsPlugin';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 import HighlightingRule from './HighlightingRule';
 
@@ -96,18 +95,18 @@ describe('HighlightingRule', () => {
   describe('rule removal:', () => {
     const findDeleteIcon = () => screen.findByRole('button', { name: 'Remove this Highlighting Rule' });
 
-    useWindowConfirmMock();
-
     it('asks for confirmation before rule is removed', async () => {
       render(<SUT />);
       await userEvent.click(await findDeleteIcon());
 
-      expect(window.confirm).toHaveBeenCalledWith('Do you really want to remove this highlighting?');
+      expect(await screen.findByText('Do you really want to remove this highlighting?')).toBeInTheDocument();
     });
 
     it('does not remove rule if confirmation was cancelled', async () => {
       render(<SUT />);
       await userEvent.click(await findDeleteIcon());
+
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
       await screen.findByText('response_time');
     });
@@ -115,8 +114,9 @@ describe('HighlightingRule', () => {
     it('removes rule rule if confirmation was acknowledged', async () => {
       const onDelete = jest.fn(() => Promise.resolve());
       render(<SUT onDelete={onDelete} />);
-      window.confirm = jest.fn(() => true);
       await userEvent.click(await findDeleteIcon());
+
+      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
 
       await waitFor(() => expect(onDelete).toHaveBeenCalledWith(rule));
     });

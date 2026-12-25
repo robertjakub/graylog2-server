@@ -613,5 +613,8 @@
   "Hours (to)": "Stunden (bis)",
   "Minutes (to)": "Minuten (bis)",
   "Seconds (to)": "Sekunden (bis)",
-  "Delete grok pattern": "Grok-Muster löschen"
+  "Delete grok pattern": "Grok-Muster löschen",
+  "Delete decorator": "Decorator löschen",
+  "Delete dashboards": "Dashboards löschen",
+  "Delete saved searches": "Gespeicherte Suchen löschen"
 }

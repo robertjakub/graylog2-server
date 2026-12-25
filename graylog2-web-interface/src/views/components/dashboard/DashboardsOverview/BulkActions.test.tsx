@@ -23,7 +23,6 @@ import { Views } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import { asMock } from 'helpers/mocking';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 import { usePluginExports } from 'views/test/testPlugins';
 import { MenuItem } from 'components/bootstrap';
 
@@ -63,8 +62,6 @@ describe('DashboardsOverview BulkActionsRow', () => {
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
   };
 
-  useWindowConfirmMock();
-
   beforeEach(() => {
     asMock(useSelectedEntities).mockReturnValue(useSelectedEntitiesResponse);
   });
@@ -85,7 +82,9 @@ describe('DashboardsOverview BulkActionsRow', () => {
     await openActionsDropdown();
     await deleteDashboards();
 
-    expect(window.confirm).toHaveBeenCalledWith('Do you really want to remove 2 dashboards?');
+    expect(await screen.findByText('Do you really want to remove 2 dashboards?')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     await waitFor(() =>
       expect(Views.bulkDelete).toHaveBeenCalledWith({
@@ -120,7 +119,9 @@ describe('DashboardsOverview BulkActionsRow', () => {
     await openActionsDropdown();
     await deleteDashboards();
 
-    expect(window.confirm).toHaveBeenCalledWith('Do you really want to remove 2 dashboards?');
+    expect(await screen.findByText('Do you really want to remove 2 dashboards?')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     await waitFor(() =>
       expect(Views.bulkDelete).toHaveBeenCalledWith({

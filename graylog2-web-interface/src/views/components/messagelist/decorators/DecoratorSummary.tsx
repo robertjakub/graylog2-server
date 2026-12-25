@@ -18,6 +18,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { Alert, DropdownButton, MenuItem, DeleteMenuItem } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import { ConfigurationForm, ConfigurationWell } from 'components/configurationforms';
 import type { Decorator } from 'views/logic/widgets/MessagesWidgetConfig';
 import type { DecoratorType } from 'views/components/messagelist/decorators/Types';
@@ -38,6 +39,7 @@ type Props = {
 type State = {
   editing: boolean;
   validationError?: string;
+  showDeleteDialog: boolean;
 };
 
 const SpacedActions = styled.div`
@@ -54,16 +56,19 @@ class DecoratorSummary extends React.Component<Props, State> {
 
     this.state = {
       editing: false,
+      showDeleteDialog: false,
     };
   }
 
   _handleDeleteClick = () => {
+    this.setState({ showDeleteDialog: true });
+  };
+
+  _deleteDecorator = () => {
     const { onDelete, decorator } = this.props;
 
-    // eslint-disable-next-line no-alert
-    if (window.confirm(translate('Do you really want to delete this decorator?'))) {
-      onDelete(decorator.id);
-    }
+    this.setState({ showDeleteDialog: false });
+    onDelete(decorator.id);
   };
 
   _handleEditClick = () => {
@@ -181,6 +186,16 @@ class DecoratorSummary extends React.Component<Props, State> {
           {decoratorActionsMenu}
         </div>
         {content}
+        {this.state.showDeleteDialog && (
+          <ConfirmDialog
+            title={translate('Delete decorator')}
+            show
+            btnConfirmStyle="danger"
+            onConfirm={this._deleteDecorator}
+            onCancel={() => this.setState({ showDeleteDialog: false })}>
+            {translate('Do you really want to delete this decorator?')}
+          </ConfirmDialog>
+        )}
       </span>
     );
   }

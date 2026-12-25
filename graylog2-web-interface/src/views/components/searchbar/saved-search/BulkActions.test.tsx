@@ -23,7 +23,6 @@ import { Views } from '@graylog/server-api';
 import UserNotification from 'util/UserNotification';
 import { asMock } from 'helpers/mocking';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
-import useWindowConfirmMock from 'helpers/mocking/useWindowConfirmMock';
 
 import BulkActions from './BulkActions';
 
@@ -48,8 +47,6 @@ describe('SavedSearches BulkActions', () => {
   const deleteSavedSearch = async () => {
     await userEvent.click(await screen.findByRole('menuitem', { name: /delete/i }));
   };
-
-  useWindowConfirmMock();
 
   beforeEach(() => {
     asMock(useSelectedEntities).mockReturnValue({
@@ -82,7 +79,9 @@ describe('SavedSearches BulkActions', () => {
     await openActionsDropdown();
     await deleteSavedSearch();
 
-    expect(window.confirm).toHaveBeenCalledWith('Do you really want to remove 2 saved searches?');
+    expect(await screen.findByText('Do you really want to remove 2 saved searches?')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     await waitFor(() =>
       expect(Views.bulkDelete).toHaveBeenCalledWith({
@@ -120,7 +119,9 @@ describe('SavedSearches BulkActions', () => {
     await openActionsDropdown();
     await deleteSavedSearch();
 
-    expect(window.confirm).toHaveBeenCalledWith('Do you really want to remove 2 saved searches?');
+    expect(await screen.findByText('Do you really want to remove 2 saved searches?')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     await waitFor(() =>
       expect(Views.bulkDelete).toHaveBeenCalledWith({

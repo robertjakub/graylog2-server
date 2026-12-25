@@ -957,5 +957,6 @@
   "{title} sidebar (collapsed)": "{title} — pasek boczny (zwinięty)",
   "Expand sidebar": "Rozwiń pasek boczny",
   "Load balancer {status}": "Load balancer {status}",
-  "Message processing {status}": "Przetwarzanie wiadomości {status}"
+  "Message processing {status}": "Przetwarzanie wiadomości {status}",
+  "Delete profile": "Usuń profil"
 }

@@ -957,5 +957,6 @@
   "{title} sidebar (collapsed)": "{title} — barre latérale (réduite)",
   "Expand sidebar": "Déployer la barre latérale",
   "Load balancer {status}": "Répartiteur de charge {status}",
-  "Message processing {status}": "Traitement des messages {status}"
+  "Message processing {status}": "Traitement des messages {status}",
+  "Delete profile": "Supprimer le profil"
 }

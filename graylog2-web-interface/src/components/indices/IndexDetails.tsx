@@ -14,7 +14,7 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { SystemIndexRanges } from '@graylog/server-api';
@@ -23,7 +23,7 @@ import HideOnCloud from 'util/conditional/HideOnCloud';
 import { defaultOnError } from 'util/conditional/onError';
 import NumberUtils from 'util/NumberUtils';
 import { Col, Row, Button } from 'components/bootstrap';
-import { Spinner } from 'components/common';
+import { ConfirmDialog, Spinner } from 'components/common';
 import IndexRangeSummary from 'components/indices/IndexRangeSummary';
 import ShardMeter from 'components/indices/ShardMeter';
 import ShardRoutingOverview from 'components/indices/ShardRoutingOverview';
@@ -44,33 +44,34 @@ type Props = {
 const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = undefined, isDeflector }: Props) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [confirmAction, setConfirmAction] = useState<'recalculate' | 'delete' | undefined>(undefined);
 
   const _invalidate = useCallback(() => queryClient.invalidateQueries({ queryKey: INDICES_QUERY_KEY }), [queryClient]);
 
-  const _onRecalculateIndex = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('Really recalculate the index ranges for index {indexName}?', { indexName }))) {
-      defaultOnError(
-        SystemIndexRanges.rebuildIndex(indexName),
-        translate('Could not create a job to start index ranges recalculation for {indexName}', { indexName }),
-        translate('Error starting index ranges recalculation for {indexName}', { indexName }),
-      ).then(() => {
-        if (indexSetId) {
-          _invalidate();
-        }
-      });
-    }
+  const _onRecalculateIndex = useCallback(() => setConfirmAction('recalculate'), []);
+
+  const _onDeleteIndex = useCallback(() => setConfirmAction('delete'), []);
+
+  const _recalculateIndex = useCallback(() => {
+    setConfirmAction(undefined);
+    defaultOnError(
+      SystemIndexRanges.rebuildIndex(indexName),
+      translate('Could not create a job to start index ranges recalculation for {indexName}', { indexName }),
+      translate('Error starting index ranges recalculation for {indexName}', { indexName }),
+    ).then(() => {
+      if (indexSetId) {
+        _invalidate();
+      }
+    });
   }, [indexName, indexSetId, _invalidate]);
 
-  const _onDeleteIndex = useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('Really delete index {indexName}?', { indexName }))) {
-      deleteIndex(indexName).then(() => {
-        if (indexSetId) {
-          _invalidate();
-        }
-      });
-    }
+  const _deleteIndex = useCallback(() => {
+    setConfirmAction(undefined);
+    deleteIndex(indexName).then(() => {
+      if (indexSetId) {
+        _invalidate();
+      }
+    });
   }, [indexName, indexSetId, _invalidate]);
 
   const actionButtons = useMemo(() => {
@@ -119,6 +120,18 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
       </HideOnCloud>
       <hr style={{ marginBottom: '5', marginTop: '10' }} />
       {actionButtons}
+      {confirmAction && (
+        <ConfirmDialog
+          title={confirmAction === 'delete' ? t('Delete index') : t('Recalculate index ranges')}
+          show
+          btnConfirmStyle={confirmAction === 'delete' ? 'danger' : 'primary'}
+          onConfirm={confirmAction === 'delete' ? _deleteIndex : _recalculateIndex}
+          onCancel={() => setConfirmAction(undefined)}>
+          {confirmAction === 'delete'
+            ? t('Really delete index {indexName}?', { indexName })
+            : t('Really recalculate the index ranges for index {indexName}?', { indexName })}
+        </ConfirmDialog>
+      )}
     </div>
   );
 };

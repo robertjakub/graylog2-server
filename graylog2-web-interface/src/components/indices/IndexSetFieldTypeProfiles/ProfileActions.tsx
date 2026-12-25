@@ -14,12 +14,12 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React from 'react';
+import React, { useState } from 'react';
 
 import { Button, ButtonToolbar, DeleteMenuItem, MenuItem } from 'components/bootstrap';
 import Routes from 'routing/Routes';
 import useHistory from 'routing/useHistory';
-import { LinkContainer } from 'components/common';
+import { ConfirmDialog, LinkContainer } from 'components/common';
 import { MoreActions } from 'components/common/EntityDataTable';
 import useSelectedEntities from 'components/common/EntityDataTable/hooks/useSelectedEntities';
 import useProfileMutations from 'components/indices/IndexSetFieldTypeProfiles/hooks/useProfileMutations';
@@ -34,6 +34,7 @@ const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
   const { deleteProfile } = useProfileMutations();
   const { pushWithState } = useHistory();
   const sendTelemetry = useSendTelemetry();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const onDuplicate = () => {
     sendTelemetry(TELEMETRY_EVENT_TYPE.INDEX_SET_FIELD_TYPE_PROFILE.DUPLICATE_RAN, {
@@ -48,16 +49,14 @@ const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
   };
 
   const onDelete = () => {
-     
-    if (
-      window.confirm(
-        translate('You are about to delete profile: "{profileName}". Are you sure?', { profileName }),
-      )
-    ) {
-      deleteProfile(profileId).then(() => {
-        deselectEntity(profileId);
-      });
-    }
+    setShowDeleteDialog(true);
+  };
+
+  const _deleteProfile = () => {
+    setShowDeleteDialog(false);
+    deleteProfile(profileId).then(() => {
+      deselectEntity(profileId);
+    });
   };
 
   return (
@@ -69,6 +68,16 @@ const ProfileActions = ({ profile }: { profile: IndexSetFieldTypeProfile }) => {
         <MenuItem onSelect={onDuplicate}>{translate('Duplicate')}</MenuItem>
         <DeleteMenuItem onSelect={onDelete} />
       </MoreActions>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete profile')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteProfile}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('You are about to delete profile: "{profileName}". Are you sure?', { profileName })}
+        </ConfirmDialog>
+      )}
     </ButtonToolbar>
   );
 };

@@ -20,27 +20,22 @@ import { useState } from 'react';
 import { SystemIndexRanges } from '@graylog/server-api';
 
 import { ButtonGroup, DropdownButton, MenuItem } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import IncompatibleIndicesModal from 'components/indices/IncompatibleIndicesModal';
 import { translate } from 'i18n/translate';
 
-const _onRecalculateAllIndexRange = () => {
-   
-  if (
-    window.confirm(
-      translate('This will cleanup & recalculate all index ranges existing. Do you want to proceed?'),
-    )
-  ) {
-    SystemIndexRanges.rebuild();
-  }
+const _recalculateAllIndexRange = () => {
+  SystemIndexRanges.rebuild();
 };
 
 const AllIndicesMaintenanceDropdown = () => {
   const [showIncompatibleModal, setShowIncompatibleModal] = useState(false);
+  const [showRecalculateDialog, setShowRecalculateDialog] = useState(false);
 
   return (
     <ButtonGroup>
       <DropdownButton bsStyle="info" title={translate('Maintenance')} id="indices-maintenance-actions" pullRight>
-        <MenuItem eventKey="1" onClick={_onRecalculateAllIndexRange}>
+        <MenuItem eventKey="1" onClick={() => setShowRecalculateDialog(true)}>
           {translate('Cleanup & recalculate all index ranges')}
         </MenuItem>
         <MenuItem eventKey="4" onClick={() => setShowIncompatibleModal(true)}>
@@ -48,6 +43,18 @@ const AllIndicesMaintenanceDropdown = () => {
         </MenuItem>
       </DropdownButton>
       {showIncompatibleModal && <IncompatibleIndicesModal show onClose={() => setShowIncompatibleModal(false)} />}
+      {showRecalculateDialog && (
+        <ConfirmDialog
+          title={translate('Cleanup & recalculate all index ranges')}
+          show
+          onConfirm={() => {
+            setShowRecalculateDialog(false);
+            _recalculateAllIndexRange();
+          }}
+          onCancel={() => setShowRecalculateDialog(false)}>
+          {translate('This will cleanup & recalculate all index ranges existing. Do you want to proceed?')}
+        </ConfirmDialog>
+      )}
     </ButtonGroup>
   );
 };

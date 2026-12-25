@@ -14,10 +14,11 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { Alert, Button } from 'components/bootstrap';
+import { ConfirmDialog } from 'components/common';
 import IndexRangeSummary from 'components/indices/IndexRangeSummary';
 import { INDICES_QUERY_KEY, reopenIndex, deleteIndex } from 'hooks/useIndices';
 import { translate } from 'i18n/translate';
@@ -36,10 +37,15 @@ const ClosedIndexDetails = ({ indexName, indexRange = undefined }: ClosedIndexDe
     reopenIndex(indexName).then(_invalidate);
   };
 
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+
   const _onDeleteIndex = () => {
-    if (window.confirm(translate('Really delete index {indexName}?', { indexName }))) {
-      deleteIndex(indexName).then(_invalidate);
-    }
+    setShowDeleteDialog(true);
+  };
+
+  const _deleteIndex = () => {
+    setShowDeleteDialog(false);
+    deleteIndex(indexName).then(_invalidate);
   };
 
   return (
@@ -57,6 +63,16 @@ const ClosedIndexDetails = ({ indexName, indexRange = undefined }: ClosedIndexDe
       <Button bsStyle="danger" bsSize="xs" onClick={_onDeleteIndex}>
         {translate('Delete index')}
       </Button>
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete index')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteIndex}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('Really delete index {indexName}?', { indexName })}
+        </ConfirmDialog>
+      )}
     </div>
   );
 };

@@ -600,5 +600,11 @@
   "Create pattern": "Create pattern",
   "Update pattern": "Update pattern",
   "Set the from value": "Set the from value",
-  "Set the to value": "Set the to value"
+  "Set the to value": "Set the to value",
+  "Editing saved dashboard": "Editing saved dashboard",
+  "Edit search {title} metadata": "Edit search {title} metadata",
+  "Edit dashboard {title} metadata": "Edit dashboard {title} metadata",
+  "Toggle validation warning": "Toggle validation warning",
+  "Toggle validation information": "Toggle validation information",
+  "Toggle validation error explanation": "Toggle validation error explanation"
 }

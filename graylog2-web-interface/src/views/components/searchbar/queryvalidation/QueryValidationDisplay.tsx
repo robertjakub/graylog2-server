@@ -212,11 +212,11 @@ const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExpla
 
     switch (validationState.status) {
       case 'WARNING':
-        return 'warning';
+        return t('Toggle validation warning');
       case 'INFO':
-        return 'information';
+        return t('Toggle validation information');
       default:
-        return 'error explanation';
+        return t('Toggle validation error explanation');
     }
   };
 
@@ -225,12 +225,7 @@ const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExpla
       <Popover.Target>
         <Container ref={explanationTriggerRef}>
           {hasExplanations ? (
-            <ExplanationTrigger
-              title={`Toggle validation ${validationTitle()}`}
-              onClick={toggleShow}
-              $clickable
-              tabIndex={0}
-              type="button">
+            <ExplanationTrigger title={validationTitle()} onClick={toggleShow} $clickable tabIndex={0} type="button">
               <ErrorIcon $status={status} name={isInfo ? 'database' : 'error'} />
             </ExplanationTrigger>
           ) : (

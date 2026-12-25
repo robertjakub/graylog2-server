@@ -600,5 +600,11 @@
   "Create pattern": "Utwórz wzorzec",
   "Update pattern": "Zaktualizuj wzorzec",
   "Set the from value": "Ustaw wartość Od",
-  "Set the to value": "Ustaw wartość Do"
+  "Set the to value": "Ustaw wartość Do",
+  "Editing saved dashboard": "Edycja zapisanego panelu",
+  "Edit search {title} metadata": "Edytuj metadane wyszukiwania {title}",
+  "Edit dashboard {title} metadata": "Edytuj metadane panelu {title}",
+  "Toggle validation warning": "Przełącz ostrzeżenie walidacji",
+  "Toggle validation information": "Przełącz informację walidacji",
+  "Toggle validation error explanation": "Przełącz wyjaśnienie błędu walidacji"
 }

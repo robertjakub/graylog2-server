@@ -203,7 +203,7 @@ const ViewHeader = () => {
     [dispatch],
   );
 
-  const typeText = view?.type?.toLocaleLowerCase();
+  const isDashboard = view?.type === 'DASHBOARD';
   const title = useViewTitle();
   const onChangeFavorite = useCallback(
     (newValue: boolean) => dispatch(updateView(view.toBuilder().favorite(newValue).build())),
@@ -262,7 +262,10 @@ const ViewHeader = () => {
                       <EditButton
                         onClick={toggleMetadataEdit}
                         role="button"
-                        title={`Edit ${typeText} ${view.title} metadata`}
+                        title={translate(
+                          isDashboard ? 'Edit dashboard {title} metadata' : 'Edit search {title} metadata',
+                          { title: view.title },
+                        )}
                         tabIndex={0}>
                         <Icon name="edit_square" />
                       </EditButton>
@@ -276,10 +279,10 @@ const ViewHeader = () => {
             <ViewPropertiesModal
               show
               view={view}
-              title={`Editing saved ${typeText}`}
+              title={translate(isDashboard ? 'Editing saved dashboard' : 'Editing saved search')}
               onClose={toggleMetadataEdit}
               onSave={_onSaveView}
-              submitButtonText={`Save ${typeText}`}
+              submitButtonText={translate(isDashboard ? 'Save dashboard' : 'Save search')}
             />
           )}
         </Breadcrumb>

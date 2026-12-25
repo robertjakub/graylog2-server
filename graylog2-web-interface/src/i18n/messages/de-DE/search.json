@@ -600,5 +600,11 @@
   "Create pattern": "Muster erstellen",
   "Update pattern": "Muster aktualisieren",
   "Set the from value": "Wert für Von festlegen",
-  "Set the to value": "Wert für Bis festlegen"
+  "Set the to value": "Wert für Bis festlegen",
+  "Editing saved dashboard": "Gespeichertes Dashboard bearbeiten",
+  "Edit search {title} metadata": "Metadaten der Suche {title} bearbeiten",
+  "Edit dashboard {title} metadata": "Metadaten des Dashboards {title} bearbeiten",
+  "Toggle validation warning": "Validierungswarnung umschalten",
+  "Toggle validation information": "Validierungsinformation umschalten",
+  "Toggle validation error explanation": "Validierungsfehlererklärung umschalten"
 }

@@ -600,5 +600,11 @@
   "Create pattern": "Créer le motif",
   "Update pattern": "Mettre à jour le motif",
   "Set the from value": "Définir la valeur De",
-  "Set the to value": "Définir la valeur Jusqu’à"
+  "Set the to value": "Définir la valeur Jusqu’à",
+  "Editing saved dashboard": "Modification du tableau de bord enregistré",
+  "Edit search {title} metadata": "Modifier les métadonnées de la recherche {title}",
+  "Edit dashboard {title} metadata": "Modifier les métadonnées du tableau de bord {title}",
+  "Toggle validation warning": "Basculer l’avertissement de validation",
+  "Toggle validation information": "Basculer l’information de validation",
+  "Toggle validation error explanation": "Basculer l’explication de l’erreur de validation"
 }

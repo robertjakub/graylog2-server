@@ -144,6 +144,24 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 5c-ii: stragglers (events, pipelines, preflight)
+
+Wave 5c-ii converts the five remaining mechanical stragglers: SchedulingCell
+(clear queued notifications), event-notifications BulkActions (bulk delete),
+Pipeline (stage delete), ProcessingTimelineComponent (pipeline delete — the
+second `TODO: Replace with ConfirmDialog components` comment retired) and
+ResumeStartupButton (resume-startup ask). ResumeStartupButton's confirm was a
+`dataNodes?.length || window.confirm(…)` short-circuit: with a data node the
+action proceeds without asking, so the dialog now only opens on the no-data-node
+path, and its handler order flipped (`_resumeStartup` defined first) to satisfy
+use-before-define. Four new title keys: `Clear queued notifications` and
+`Delete event notifications` (events.json), `Delete stage` and `Delete
+pipeline` (pipelines-rules.json) ×4 locales, en-GB re-derived; `Resume startup`
+reused the existing button-label key. Structural slips fixed en route: two
+dialogs inserted after the root closing tag (needed to move inside), a
+conditional `useState` in SchedulingCell (moved above the early return) and
+one import-group placement. Areas 54 suites green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 5c-i: stragglers (pages, streamrule, preflight)
 
 Wave 5c-i converts five `window.confirm` sites the original wave list missed:

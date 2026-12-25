@@ -158,7 +158,7 @@ flow. Batch plan, safest first:
      (logic-module `defaultConfirm`), ConfirmLeaveDialog, KeyValueTable
    - **5c** (stragglers the original list missed): **5c-i DONE 2026-12-25** —
      StreamRule, ContentPacksPage, RulesPage, ShowContentPackPage,
-     RestartConfigurationButton; **5c-ii NEXT**: SchedulingCell,
+     RestartConfigurationButton; **5c-ii DONE 2026-12-25**: SchedulingCell,
      event-notifications BulkActions, Pipeline, ProcessingTimelineComponent,
      ResumeStartupButton
 

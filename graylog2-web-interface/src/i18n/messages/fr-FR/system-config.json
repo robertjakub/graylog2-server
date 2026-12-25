@@ -173,6 +173,6 @@
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "La configuration n’a pas pu être chargée, elle n’a donc pas été enregistrée afin d’éviter de l’écraser.",
   "Not required": "Non requis",
   "Enable {name}": "Activer {name}",
-  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Désactive la fonctionnalité allowlist. Attention : la désactivation de cette option permettra aux utilisateurs de saisir n’importe quelle URL dans les entités {productName}, ce qui peut présenter un risque de sécurité.",
+  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Désactive la fonctionnalité de liste d’autorisation. Attention : la désactivation de cette option permettra aux utilisateurs de saisir n’importe quelle URL dans les entités {productName}, ce qui peut présenter un risque de sécurité.",
   "If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised.": "Si la normalisation des horodatages futurs est activée, les horodatages spécifiant un moment plus avancé que l’intervalle de Grace Period par rapport à l’heure système de {productName} seront normalisés."
 }

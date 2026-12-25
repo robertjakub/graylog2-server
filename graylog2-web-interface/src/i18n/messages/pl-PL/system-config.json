@@ -27,7 +27,7 @@
   "Default auto-refresh interval": "Domyślny interwał auto-odświeżania",
   "Default notifications backlog size": "Domyślny rozmiar kolejki powiadomień",
   "Delete entry": "Usuń wpis",
-  "Disable Allowlist": "Wyłącz allowlistę",
+  "Disable Allowlist": "Wyłącz listę dozwolonych",
   "Disabled analysis fields": "Wyłączone pola analizy",
   "Enable Output Schema generation": "Włącz generowanie schematu wyjścia",
   "Enable Tool Input Validation": "Włącz walidację danych wejściowych narzędzia",
@@ -156,7 +156,7 @@
   "auto-refresh": "automatyczne odświeżanie",
   "Please note, a minimum refresh interval of {duration} ({raw}) has been configured in the server configuration file. Only intervals which are equal or above the minimum can be used.": "Pamiętaj: w pliku konfiguracyjnym serwera skonfigurowano minimalny interwał odświeżania {duration} ({raw}). Można używać tylko interwałów równych lub większych od minimum.",
   "URL Allowlist Configuration": "Konfiguracja dozwolonych adresów URL",
-  "When enabled, outgoing HTTP requests from {product} servers, such as event notifications or HTTP-based data adapter requests, are validated against the allowlists configured here. Because the HTTP requests are made from the {product} servers, they might be able to reach more sensitive systems than an external user would have access to, including AWS EC2 metadata, which can contain keys and other secrets, Elasticsearch and others. Allowlist administrative access is separate from data adapters and event notification configuration.": "Po włączeniu wychodzące żądania HTTP z serwerów {product}, takie jak powiadomienia o zdarzeniach czy żądania adapterów danych opartych na HTTP, są weryfikowane względem dozwolonych list skonfigurowanych tutaj. Ponieważ żądania HTTP są wysyłane z serwerów {product}, mogą one docierać do bardziej wrażliwych systemów niż dostępny dla zewnętrznego użytkownika, w tym do metadanych AWS EC2, które mogą zawierać klucze i inne sekrety, Elasticsearch i inne. Dostęp administracyjny do list dotyczy osobno adapterów danych i konfiguracji powiadomień.",
+  "When enabled, outgoing HTTP requests from {product} servers, such as event notifications or HTTP-based data adapter requests, are validated against the allowlists configured here. Because the HTTP requests are made from the {product} servers, they might be able to reach more sensitive systems than an external user would have access to, including AWS EC2 metadata, which can contain keys and other secrets, Elasticsearch and others. Allowlist administrative access is separate from data adapters and event notification configuration.": "Po włączeniu wychodzące żądania HTTP z serwerów {product}, takie jak powiadomienia o zdarzeniach czy żądania adapterów danych opartych na HTTP, są weryfikowane względem list dozwolonych skonfigurowanych tutaj. Ponieważ żądania HTTP są wysyłane z serwerów {product}, mogą one docierać do bardziej wrażliwych systemów niż dostępny dla zewnętrznego użytkownika, w tym do metadanych AWS EC2, które mogą zawierać klucze i inne sekrety, Elasticsearch i inne. Dostęp administracyjny do list dozwolonych dotyczy osobno adapterów danych i konfiguracji powiadomień.",
   "Could not load configuration": "Nie udało się załadować konfiguracji",
   "Could not load the Events configuration": "Nie udało się załadować konfiguracji Events",
   "Could not load the MCP configuration": "Nie udało się załadować konfiguracji MCP",
@@ -173,6 +173,6 @@
   "The configuration could not be loaded, so it was not saved to avoid overwriting it.": "Nie udało się załadować konfiguracji, więc nie została zapisana, aby uniknąć jej nadpisania.",
   "Not required": "Niewymagane",
   "Enable {name}": "Włącz {name}",
-  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Wyłącza funkcjonalność allowlisty. Ostrzeżenie: wyłączenie tej opcji pozwoli użytkownikom na wpisywanie dowolnego adresu URL w encjach {productName}, co może stanowić ryzyko bezpieczeństwa.",
+  "Disable the allowlist functionality. Warning: Disabling this option will allow users to enter any URL in {productName} entities, which may pose a security risk.": "Wyłącza funkcjonalność listy dozwolonych. Ostrzeżenie: wyłączenie tej opcji pozwoli użytkownikom na wpisywanie dowolnego adresu URL w encjach {productName}, co może stanowić ryzyko bezpieczeństwa.",
   "If Future Timestamp Normalisation is enabled, timestamps specifying a time further ahead of the {productName} system time than the Grace Period interval will be normalised.": "Jeśli włączona jest normalizacja przyszłych znaczników czasu, znaczniki czasu określające czas dalszy niż interwał Grace Period przed czasem systemowym {productName} zostaną znormalizowane."
 }

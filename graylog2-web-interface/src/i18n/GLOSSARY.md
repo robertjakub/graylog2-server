@@ -167,6 +167,23 @@ values (`basic_auth`, `api_secret`, `lookup_table_name`), metric names, the keyw
 `mermaid`, shell commands. These appear unchanged inside pl/de/fr values — that is
 correct, not a leak.
 
+### 2.5 allowlist — per-locale terms (decided 2026-12-25, maintainer)
+
+The en-US source uses `allowlist` (inclusive-language successor of *whitelist*). Decided
+terms — all native, consistent with the project's translate-when-established principle
+(cf. Input → *źródło*/*entrée*):
+
+| locale | term | forms & notes |
+| --- | --- | --- |
+| de-DE | **Positivliste** | `URL-Positivliste`, `Positivlisten-URLs`, `Konfiguration der Positivliste`; the old `Whitelist` forms are gone with this change. Chosen over the `Allowlist` loanword: native, colour-neutral, established `Positivliste`/`Negativliste` pair. |
+| pl-PL | **lista dozwolonych** | declines: `listy dozwolonych` (gen.), `listę dozwolonych` (acc.), `liście dozwolonych` (loc.); adjective form `dozwolone`/`dozwolonych` for "allowed X" (`Dozwolone adresy URL`); the `allowlista` loanword is gone with this change. |
+| fr-FR | **liste d’autorisation** | plural `listes d’autorisation`; typographic apostrophe (U+2019); adjective form `autorisé`/`autorisées` (`URLs autorisées`); was already the established fr catalog term. |
+
+Known asymmetry (follow-up, reviewer call): *blocklist* is still a loanword in de
+(`Blocklist`) and pl (`blocklista`/`blocklisty`) while fr is native (`liste de blocage`).
+Full symmetry would mean de *Negativliste* and a pl native term — deliberately not done
+in this change.
+
 ## 3. Morphology & inflection
 
 ### 3.1 pl-PL

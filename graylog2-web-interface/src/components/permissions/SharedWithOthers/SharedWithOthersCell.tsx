@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Spinner } from 'components/common';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
 
@@ -49,7 +50,10 @@ const SharedWithOthersCell = ({ entityId, grn }: Props) => {
   const counts = formatShareCounts(data);
 
   return (
-    <ExpandedSectionCount entityId={entityId} section={SHARED_WITH_OTHERS_ID} label={`sharing details (${counts})`}>
+    <ExpandedSectionCount
+      entityId={entityId}
+      section={SHARED_WITH_OTHERS_ID}
+      label={translate('sharing details ({counts})', { counts })}>
       <Counts>{counts}</Counts>
     </ExpandedSectionCount>
   );

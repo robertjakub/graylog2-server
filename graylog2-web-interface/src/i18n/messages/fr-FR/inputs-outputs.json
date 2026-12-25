@@ -233,5 +233,11 @@
   "JSON path value from HTTP API": "Valeur de chemin JSON via l’API HTTP",
   "Random HTTP message generator": "Générateur aléatoire de messages HTTP",
   "No inputs available": "Aucune entrée disponible",
-  "Do you really want to terminate this output?": "Voulez-vous vraiment terminer cette sortie ?"
+  "Do you really want to terminate this output?": "Voulez-vous vraiment terminer cette sortie ?",
+  "Input States for {title}": "États de l’entrée {title}",
+  "No associated streams available for input {title}": "Aucun flux associé disponible pour l’entrée {title}",
+  "No extractor count available for input {title}": "Aucun nombre d’extracteurs disponible pour l’entrée {title}",
+  "extractors for {title}": "extracteurs pour {title}",
+  "No message count available for input {title}": "Aucun nombre de messages disponible pour l’entrée {title}",
+  "messages per stream for {title}": "messages par flux pour {title}"
 }

@@ -45,10 +45,10 @@ const IndexSetFieldTypesPage = () => {
   const indexFieldTypeChangeAllowed = useMemo(() => isIndexFieldTypeChangeAllowed(indexSet), [indexSet]);
 
   return (
-    <DocumentTitle title={`Index Set - ${indexSet ? indexSet.title : ''}`}>
+    <DocumentTitle title={translate('Index Set - {title}', { title: indexSet ? indexSet.title : '' })}>
       <IndicesPageNavigation />
       <PageHeader
-        title={`Configure ${indexSet ? indexSet.title : 'Index Set'} Field Types`}
+        title={translate('Configure {title} Field Types', { title: indexSet ? indexSet.title : 'Index Set' })}
         documentationLink={{
           title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,

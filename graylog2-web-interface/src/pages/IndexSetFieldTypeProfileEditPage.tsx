@@ -46,7 +46,7 @@ const IndexSetFieldTypeProfileEditPage = () => {
     <DocumentTitle title={t('Edit Index Set Field Type Profile')}>
       <IndicesPageNavigation />
       <PageHeader
-        title={`Edit  "${data?.name}" Index Set Field Type Profile`}
+        title={translate('Edit "{name}" Index Set Field Type Profile', { name: data?.name })}
         documentationLink={{
           title: translate('Index model documentation'),
           path: DocsHelper.PAGES.INDEX_MODEL,

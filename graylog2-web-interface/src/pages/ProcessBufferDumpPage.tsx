@@ -56,7 +56,11 @@ const ProcessBufferDumpPage = () => {
   const content = isError ? <Alert bsStyle="danger">{t('Could not get the process buffer dump.')}</Alert> : dump;
 
   return (
-    <DocumentTitle title={`Process-buffer dump of node ${node.short_node_id} / ${node.hostname}`}>
+    <DocumentTitle
+      title={t('Process-buffer dump of node {shortNodeId} / {hostname}', {
+        shortNodeId: node.short_node_id,
+        hostname: node.hostname,
+      })}>
       <div>
         <PageHeader title={title} />
         <Row className="content">

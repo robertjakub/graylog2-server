@@ -38,7 +38,7 @@ const StreamEditPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Rules of Stream ${stream.title}`}>
+    <DocumentTitle title={translate('Rules of Stream {title}', { title: stream.title })}>
       <div>
         <PageHeader
           title={<span>Rules of Stream &quot;{stream.title}&quot;</span>}

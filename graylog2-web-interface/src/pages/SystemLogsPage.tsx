@@ -84,7 +84,7 @@ const SystemLogsPage = () => {
   const logs = isLoadingLogs ? <Spinner /> : <pre className="threaddump">{sysLogs}</pre>;
 
   return (
-    <DocumentTitle title={`System Logs of node ${shortNodeId} / ${hostname}`}>
+    <DocumentTitle title={t('System Logs of node {shortNodeId} / {hostname}', { shortNodeId, hostname })}>
       <div>
         <PageHeader title={title} />
         <Row className="content">{control}</Row>

@@ -57,7 +57,11 @@ const NodeInputsPage = () => {
   );
 
   return (
-    <DocumentTitle title={`Inputs of node ${node.short_node_id} / ${node.hostname}`}>
+    <DocumentTitle
+      title={t('Inputs of node {shortNodeId} / {hostname}', {
+        shortNodeId: node.short_node_id,
+        hostname: node.hostname,
+      })}>
       <div>
         <PageHeader title={title}>
           <span>

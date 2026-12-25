@@ -17,6 +17,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 
+import { translate } from 'i18n/translate';
 import { DocumentTitle, PageHeader, Spinner } from 'components/common';
 import ExportExtractors from 'components/extractors/ExportExtractors';
 import { fetchInput } from 'hooks/useInputs';
@@ -35,7 +36,7 @@ const ExportExtractorsPage = () => {
   }
 
   return (
-    <DocumentTitle title={`{translate('Export extractors of')} ${input.title}`}>
+    <DocumentTitle title={translate('Export extractors of {title}', { title: input.title })}>
       <div>
         <PageHeader
           title={

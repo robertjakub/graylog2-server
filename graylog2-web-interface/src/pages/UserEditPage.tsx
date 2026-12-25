@@ -64,7 +64,7 @@ const UserEditPage = ({ params }: Props) => {
   const userToEdit = isFetchedAfterMount && userId === loadedUser?.id ? loadedUser : undefined;
 
   return (
-    <DocumentTitle title={`Edit User ${fullName}`}>
+    <DocumentTitle title={translate('Edit User {name}', { name: fullName })}>
       <UsersPageNavigation />
       <PageHeader
         title={<PageTitle fullName={fullName} />}

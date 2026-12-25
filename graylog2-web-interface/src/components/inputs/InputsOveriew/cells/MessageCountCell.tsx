@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { Spinner } from 'components/common';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
@@ -38,7 +39,9 @@ const MessageCountCell = ({ input }: Props) => {
   }
 
   if (isError || !metrics?.messages_per_stream) {
-    return <span aria-label={`No message count available for input ${input.title}`}>—</span>;
+    return (
+      <span aria-label={translate('No message count available for input {title}', { title: input.title })}>—</span>
+    );
   }
 
   const total = sumValues(metrics.messages_per_stream);
@@ -48,7 +51,7 @@ const MessageCountCell = ({ input }: Props) => {
       entityId={input.id}
       section={SECTION_NAME}
       count={total}
-      label={`messages per stream for ${input.title}`}
+      label={translate('messages per stream for {title}', { title: input.title })}
       abbreviate
     />
   );

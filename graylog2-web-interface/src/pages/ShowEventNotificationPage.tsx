@@ -70,10 +70,10 @@ const ShowEventDefinitionPage = () => {
   }
 
   return (
-    <DocumentTitle title={`View "${notification.title}" Notification`}>
+    <DocumentTitle title={translate('View "{title}" Notification', { title: notification.title })}>
       <EventsPageNavigation />
       <PageHeader
-        title={`View "${notification.title}" Notification`}
+        title={translate('View "{title}" Notification', { title: notification.title })}
         actions={notification && <EventNotificationActionLinks notificationId={notification.id} />}
         documentationLink={{
           title: translate('Alerts documentation'),

@@ -45,7 +45,11 @@ const ThreadDumpPage = () => {
   );
 
   return (
-    <DocumentTitle title={`Thread dump of node ${node.short_node_id} / ${node.hostname}`}>
+    <DocumentTitle
+      title={t('Thread dump of node {shortNodeId} / {hostname}', {
+        shortNodeId: node.short_node_id,
+        hostname: node.hostname,
+      })}>
       <div>
         <PageHeader
           title={

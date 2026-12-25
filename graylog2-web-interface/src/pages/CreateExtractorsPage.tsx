@@ -66,7 +66,7 @@ const CreateExtractorsPage = () => {
   const stringifiedExampleMessage = StringUtils.stringify(exampleMessage.fields[field]);
 
   return (
-    <DocumentTitle title={`{translate('New extractor for input')} ${input.title}`}>
+    <DocumentTitle title={translate('New extractor for input {title}', { title: input.title })}>
       <div>
         <PageHeader
           title={

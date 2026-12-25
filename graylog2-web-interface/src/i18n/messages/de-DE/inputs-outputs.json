@@ -233,5 +233,11 @@
   "JSON path value from HTTP API": "JSON-Pfad-Wert aus HTTP-API",
   "Random HTTP message generator": "Zufälliger HTTP-Nachrichtengenerator",
   "No inputs available": "Keine Inputs verfügbar",
-  "Do you really want to terminate this output?": "Möchten Sie dieses Output wirklich beenden?"
+  "Do you really want to terminate this output?": "Möchten Sie dieses Output wirklich beenden?",
+  "Input States for {title}": "Input-Status für {title}",
+  "No associated streams available for input {title}": "Keine zugeordneten Streams für Input {title} verfügbar",
+  "No extractor count available for input {title}": "Keine Extractor-Anzahl für Input {title} verfügbar",
+  "extractors for {title}": "Extraktoren für {title}",
+  "No message count available for input {title}": "Keine Nachrichtenanzahl für Input {title} verfügbar",
+  "messages per stream for {title}": "Nachrichten pro Stream für {title}"
 }

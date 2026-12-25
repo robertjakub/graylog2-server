@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import { DocumentTitle, PageHeader, Spinner } from 'components/common';
 import ImportExtractors from 'components/extractors/ImportExtractors';
 import type { ParamsContext } from 'routing/withParams';
@@ -43,7 +44,7 @@ const ImportExtractorsPage = ({ params }: Props) => {
   }
 
   return (
-    <DocumentTitle title={`{translate('Import extractors to')} ${input.title}`}>
+    <DocumentTitle title={translate('Import extractors to {title}', { title: input.title })}>
       <div>
         <PageHeader
           title={

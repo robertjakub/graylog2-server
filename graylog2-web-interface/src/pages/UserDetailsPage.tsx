@@ -55,7 +55,7 @@ const UserDetailsPage = ({ params }: Props) => {
   }, [userId]);
 
   return (
-    <DocumentTitle title={`User Details ${loadedUser?.fullName ?? ''}`}>
+    <DocumentTitle title={translate('User Details {name}', { name: loadedUser?.fullName ?? '' })}>
       <UsersPageNavigation />
       <PageHeader
         title={<PageTitle fullName={loadedUser?.fullName} />}

@@ -233,5 +233,11 @@
   "JSON path value from HTTP API": "JSON path value from HTTP API",
   "Random HTTP message generator": "Random HTTP message generator",
   "No inputs available": "No inputs available",
-  "Do you really want to terminate this output?": "Do you really want to terminate this output?"
+  "Do you really want to terminate this output?": "Do you really want to terminate this output?",
+  "Input States for {title}": "Input States for {title}",
+  "No associated streams available for input {title}": "No associated streams available for input {title}",
+  "No extractor count available for input {title}": "No extractor count available for input {title}",
+  "extractors for {title}": "extractors for {title}",
+  "No message count available for input {title}": "No message count available for input {title}",
+  "messages per stream for {title}": "messages per stream for {title}"
 }

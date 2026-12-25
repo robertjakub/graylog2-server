@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { Spinner } from 'components/common';
 import EntityTitlesCellList from 'components/common/EntityTitlesCellList';
@@ -36,7 +37,9 @@ const AssociatedStreamsCell = ({ input }: Props) => {
   const streamIds = Object.keys(metrics?.messages_per_stream ?? {});
 
   if (isError || !streamIds.length) {
-    return <span aria-label={`No associated streams available for input ${input.title}`}>—</span>;
+    return (
+      <span aria-label={translate('No associated streams available for input {title}', { title: input.title })}>—</span>
+    );
   }
 
   return <EntityTitlesCellList entityIds={streamIds} entityType="streams" entityRoute={Routes.stream_view} />;

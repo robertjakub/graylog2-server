@@ -19,6 +19,7 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import { Formik, Form } from 'formik';
 
+import { translate } from 'i18n/translate';
 import type { CapabilitiesList } from 'logic/permissions/EntityShareState';
 import type EntityShareState from 'logic/permissions/EntityShareState';
 import type Grantee from 'logic/permissions/Grantee';
@@ -84,13 +85,17 @@ const GranteesListItem = ({
           <StyledCapabilitySelect
             onChange={(newCapabilityId) => onCapabilityChange({ granteeId: id, capabilityId: newCapabilityId })}
             capabilities={availableCapabilities}
-            title={`Change the capability for ${title}`}
+            title={translate('Change the capability for {title}', { title })}
           />
           <Actions>
             {isDeleting ? (
               <Spinner text="" />
             ) : (
-              <IconButton name="delete" onClick={handleDelete} title={`Remove sharing for ${title}`} />
+              <IconButton
+                name="delete"
+                onClick={handleDelete}
+                title={translate('Remove sharing for {title}', { title })}
+              />
             )}
           </Actions>
         </GranteeListItemContainer>

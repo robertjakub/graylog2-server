@@ -239,5 +239,8 @@
   "Do you really want to deactivate the authentication service \"{title}\"?": "Möchten Sie den Authentifizierungsdienst \"{title}\" wirklich deaktivieren?",
   "Do you really want to delete the authentication service \"{title}\"?": "Möchten Sie den Authentifizierungsdienst \"{title}\" wirklich löschen?",
   "Do you really want to delete role \"{name}\"?": "Möchten Sie die Rolle \"{name}\" wirklich löschen?",
-  "It is still assigned to {count, plural, one{# user} other{# users}}.": "Sie ist noch {count, plural, one{einem Benutzer} other{# Benutzern}} zugewiesen."
+  "It is still assigned to {count, plural, one{# user} other{# users}}.": "Sie ist noch {count, plural, one{einem Benutzer} other{# Benutzern}} zugewiesen.",
+  "Change the capability for {title}": "Fähigkeit für {title} ändern",
+  "Remove sharing for {title}": "Freigabe für {title} entfernen",
+  "sharing details ({counts})": "Freigabedetails ({counts})"
 }

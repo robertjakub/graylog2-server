@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import type { InputSummary } from 'hooks/usePaginatedInputs';
 import { Spinner } from 'components/common';
 import ExpandedSectionCount from 'components/common/EntityDataTable/ExpandedSectionCount';
@@ -36,7 +37,9 @@ const ExtractorCountCell = ({ input }: Props) => {
   }
 
   if (isError || metrics?.extractor_count === undefined) {
-    return <span aria-label={`No extractor count available for input ${input.title}`}>—</span>;
+    return (
+      <span aria-label={translate('No extractor count available for input {title}', { title: input.title })}>—</span>
+    );
   }
 
   return (
@@ -44,7 +47,7 @@ const ExtractorCountCell = ({ input }: Props) => {
       entityId={input.id}
       section={SECTION_NAME}
       count={metrics.extractor_count}
-      label={`extractors for ${input.title}`}
+      label={translate('extractors for {title}', { title: input.title })}
     />
   );
 };

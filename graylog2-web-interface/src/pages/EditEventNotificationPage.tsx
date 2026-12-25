@@ -69,10 +69,10 @@ const EditEventNotificationPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Edit "${notification.title}" Notification`}>
+    <DocumentTitle title={translate('Edit "{title}" Notification', { title: notification.title })}>
       <EventsPageNavigation />
       <PageHeader
-        title={`Edit "${notification.title}" Notification`}
+        title={translate('Edit "{title}" Notification', { title: notification.title })}
         actions={<EventNotificationActionLinks notificationId={notification.id} />}
         documentationLink={{
           title: translate('Alerts documentation'),

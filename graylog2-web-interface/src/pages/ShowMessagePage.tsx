@@ -14,6 +14,7 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
+import { translate } from 'i18n/translate';
 import React, { useEffect, useMemo, useState, useContext } from 'react';
 import * as Immutable from 'immutable';
 import styled from 'styled-components';
@@ -108,7 +109,7 @@ const ShowMessagePage = ({ message, messageId, index }: ShowMessagePageProps) =>
 
     return (
       <ViewsStoreProvider view={view} initialQuery="none" isNew={false} executionState={executionState}>
-        <DocumentTitle title={`Message ${messageId} on ${index}`}>
+        <DocumentTitle title={translate('Message {messageId} on {index}', { messageId, index })}>
           <Row className="content" id="sticky-augmentations-container">
             <Col md={12}>
               <WindowDimensionsContextProvider>

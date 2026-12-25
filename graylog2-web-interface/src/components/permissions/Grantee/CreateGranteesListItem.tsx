@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import type { CapabilitiesList } from 'logic/permissions/EntityShareState';
 import type EntityShareState from 'logic/permissions/EntityShareState';
 import type Grantee from 'logic/permissions/Grantee';
@@ -68,14 +69,14 @@ const CreateGranteesListItem = ({
       <StyledEntityCreateCapabilitySelect
         onChange={(newCapabilityId) => onCapabilityChange({ granteeId: id, capabilityId: newCapabilityId })}
         capabilities={availableCapabilities}
-        title={`Change the capability for ${title}`}
+        title={translate('Change the capability for {title}', { title })}
         value={capabilityId}
       />
       <GranteeListItemActions>
         {isDeleting ? (
           <Spinner />
         ) : (
-          <IconButton name="delete" onClick={handleDelete} title={`Remove sharing for ${title}`} />
+          <IconButton name="delete" onClick={handleDelete} title={translate('Remove sharing for {title}', { title })} />
         )}
       </GranteeListItemActions>
     </GranteeListItemContainer>

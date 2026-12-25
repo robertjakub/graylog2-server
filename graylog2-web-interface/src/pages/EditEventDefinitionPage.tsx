@@ -105,10 +105,10 @@ const EditEventDefinitionPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Edit "${eventDefinition.title}" Event Definition`}>
+    <DocumentTitle title={translate('Edit "{title}" Event Definition', { title: eventDefinition.title })}>
       <EventsPageNavigation />
       <PageHeader
-        title={`Edit "${eventDefinition.title}" Event Definition`}
+        title={translate('Edit "{title}" Event Definition', { title: eventDefinition.title })}
         documentationLink={{
           title: translate('Alerts documentation'),
           path: DocsHelper.PAGES.ALERTS,

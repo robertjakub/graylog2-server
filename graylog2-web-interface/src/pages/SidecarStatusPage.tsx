@@ -55,7 +55,7 @@ const SidecarStatusPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Sidecar ${sidecar.node_name} status`}>
+    <DocumentTitle title={translate('Sidecar {node_name} status', { node_name: sidecar.node_name })}>
       <SidecarsPageNavigation />
       <PageHeader
         title={

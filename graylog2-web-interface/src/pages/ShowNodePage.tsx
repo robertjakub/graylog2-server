@@ -83,7 +83,8 @@ const ShowNodePage = () => {
   );
 
   return (
-    <DocumentTitle title={`Node ${node.short_node_id} / ${node.hostname}`}>
+    <DocumentTitle
+      title={t('Node {shortNodeId} / {hostname}', { shortNodeId: node.short_node_id, hostname: node.hostname })}>
       <div>
         <PageHeader title={title} actions={<NodeMaintenanceDropdown node={node} />}>
           <span>

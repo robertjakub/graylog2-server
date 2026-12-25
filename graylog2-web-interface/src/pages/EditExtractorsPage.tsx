@@ -69,7 +69,7 @@ const EditExtractorsPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Edit extractor ${extractor.title}`}>
+    <DocumentTitle title={translate('Edit extractor {title}', { title: extractor.title })}>
       <PageHeader
         title={
           <span>

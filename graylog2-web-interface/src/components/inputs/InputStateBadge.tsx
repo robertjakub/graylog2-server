@@ -15,8 +15,8 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React from 'react';
-import { translate } from 'i18n/translate';
 
+import { translate } from 'i18n/translate';
 import { OverlayTrigger, LinkToNode, Spinner } from 'components/common';
 import { Badge } from 'components/bootstrap';
 import type { BadgeColor } from 'components/bootstrap/Badge';
@@ -119,7 +119,7 @@ const InputStateBadge = ({ input, inputStates = undefined, nodes, isNodesError =
         placement="bottom"
         overlay={popOverText}
         rootClose
-        title={`Input States for ${input.title}`}>
+        title={translate('Input States for {title}', { title: input.title })}>
         <Badge
           color={getBadgeColorForState(sorted, input, nodes, isOnlyOnePerCluster)}
           variant="light"

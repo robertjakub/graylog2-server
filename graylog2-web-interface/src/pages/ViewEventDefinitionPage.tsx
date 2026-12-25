@@ -116,10 +116,10 @@ const ViewEventDefinitionPage = () => {
 
   return (
     <>
-      <DocumentTitle title={`View "${eventDefinition.title}" Event Definition`}>
+      <DocumentTitle title={translate('View "{title}" Event Definition', { title: eventDefinition.title })}>
         <EventsPageNavigation />
         <PageHeader
-          title={`View "${eventDefinition.title}" Event Definition`}
+          title={translate('View "{title}" Event Definition', { title: eventDefinition.title })}
           actions={
             <ButtonToolbar>
               <IfPermitted permissions={`eventdefinitions:edit:${params.definitionId}`}>

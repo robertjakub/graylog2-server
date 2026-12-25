@@ -70,10 +70,10 @@ const DataNodePage = () => {
   const datanodeDisabled = datanode.datanode_status !== 'AVAILABLE';
 
   return (
-    <DocumentTitle title={`Data Nodes: ${datanode.hostname}`}>
+    <DocumentTitle title={translate('Data Nodes: {hostname}', { hostname: datanode.hostname })}>
       <ClusterConfigurationPageNavigation />
       <PageHeader
-        title={`Data Nodes: ${datanode.hostname}`}
+        title={translate('Data Nodes: {hostname}', { hostname: datanode.hostname })}
         documentationLink={{
           title: translate('Data Nodes documentation'),
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,

@@ -97,7 +97,7 @@ const IndexSetPage = () => {
 
   const pageHeader = (
     <PageHeader
-      title={`Index Set: ${indexSet.title}`}
+      title={translate('Index Set: {title}', { title: indexSet.title })}
       documentationLink={{
         title: translate('Index model documentation'),
         path: DocsHelper.PAGES.INDEX_MODEL,
@@ -156,7 +156,7 @@ const IndexSetPage = () => {
   }
 
   return (
-    <DocumentTitle title={`Index Set - ${indexSet ? indexSet.title : ''}`}>
+    <DocumentTitle title={translate('Index Set - {title}', { title: indexSet ? indexSet.title : '' })}>
       <IndicesPageNavigation />
       <div>
         {pageHeader}

@@ -56,7 +56,7 @@ const RoleEditPage = ({ params }: Props) => {
   }, [roleId]);
 
   return (
-    <DocumentTitle title={`Edit Role ${loadedRole?.name ?? ''}`}>
+    <DocumentTitle title={translate('Edit Role {name}', { name: loadedRole?.name ?? '' })}>
       <PageHeader
         title={<PageTitle name={loadedRole?.name} />}
         actions={<RoleActionLinks roleId={roleId} />}

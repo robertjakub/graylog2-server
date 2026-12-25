@@ -86,7 +86,7 @@ const UserEditPage = ({ params }: Props) => {
   }, [loadTokens, loadedUser]);
 
   return (
-    <DocumentTitle title={`Edit Tokens Of User ${loadedUser?.fullName ?? ''}`}>
+    <DocumentTitle title={translate('Edit Tokens Of User {name}', { name: loadedUser?.fullName ?? '' })}>
       <UsersPageNavigation />
       <PageHeader
         title={<PageTitle fullName={loadedUser?.fullName} />}

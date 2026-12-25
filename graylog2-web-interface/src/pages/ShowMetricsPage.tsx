@@ -16,6 +16,7 @@
  */
 import * as React from 'react';
 
+import { translate } from 'i18n/translate';
 import { DocumentTitle, PageHeader, Spinner } from 'components/common';
 import { MetricsComponent } from 'components/metrics';
 import useClusterNodes, { useClusterNode, type NodesById } from 'hooks/useClusterNodes';
@@ -74,7 +75,11 @@ const ShowMetricsPage = () => {
   );
 
   return (
-    <DocumentTitle title={`Metrics of node ${node.short_node_id} / ${node.hostname}`}>
+    <DocumentTitle
+      title={translate('Metrics of node {shortNodeId} / {hostname}', {
+        shortNodeId: node.short_node_id,
+        hostname: node.hostname,
+      })}>
       <span>
         <PageHeader title={title}>
           <span>

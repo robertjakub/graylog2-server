@@ -233,5 +233,11 @@
   "JSON path value from HTTP API": "Wartość ścieżki JSON z HTTP API",
   "Random HTTP message generator": "Losowy generator komunikatów HTTP",
   "No inputs available": "Brak dostępnych źródeł",
-  "Do you really want to terminate this output?": "Czy na pewno chcesz zakończyć to wyjście?"
+  "Do you really want to terminate this output?": "Czy na pewno chcesz zakończyć to wyjście?",
+  "Input States for {title}": "Stany źródła {title}",
+  "No associated streams available for input {title}": "Brak powiązanych strumieni dla źródła {title}",
+  "No extractor count available for input {title}": "Brak liczby ekstraktorów dla źródła {title}",
+  "extractors for {title}": "ekstraktory dla {title}",
+  "No message count available for input {title}": "Brak liczby wiadomości dla źródła {title}",
+  "messages per stream for {title}": "wiadomości na strumień dla {title}"
 }

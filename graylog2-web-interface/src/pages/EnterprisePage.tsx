@@ -32,19 +32,16 @@ const EnterprisePage = () => {
   const UpsellWrapper = usePluggableUpsellWrapper();
 
   return (
-    <DocumentTitle title={`${productName} Enterprise`}>
+    <DocumentTitle title={t('{productName} Enterprise', { productName })}>
       <div>
-        <PageHeader
-          title={t('Try {product} Enterprise', { product: productName })}>
+        <PageHeader title={t('Try {product} Enterprise', { product: productName })}>
           <span>
             {/* Was fragment composition: the link translated, the sentence around it
                 did not, so the page read "Dowiedz się więcej about Graylog Enterprise
                 features." Whole message, link interpolated. */}
             <UpsellWrapper>
               {t('Learn more about {product} Enterprise features.', {
-                product: (
-                  <EnterpriseProductLink>{t('Learn More')}</EnterpriseProductLink>
-                ),
+                product: <EnterpriseProductLink>{t('Learn More')}</EnterpriseProductLink>,
               })}
             </UpsellWrapper>
           </span>

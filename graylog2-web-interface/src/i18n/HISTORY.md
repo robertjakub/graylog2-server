@@ -144,6 +144,34 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — enum node-status cells: translate the aria-label wrapper, keep the enum identity
+
+The last two cluster-node R2 findings. The working hypothesis was confirmed: the
+displayed values are identity, only the wrapper needed translating.
+
+- `LoadBalancerStatusCell` displays `node.lb_status` (`LOAD_BALANCER_STATUS` =
+  `ALIVE`/`DEAD`/`THROTTLED`, a backend enum); `ProcessingStateCell` displays
+  `ENABLED`/`DISABLED` (frontend). All five stay untranslated — technical status
+  values, the same class as `Debug`/`OK`.
+- The wrappers `Load balancer ${status}` / `Message processing ${status}` became
+  `t('Load balancer {status}')` / `t('Message processing {status}')` with the
+  maintainer's terms: load balancer → de *Load Balancer*, pl *Balansator obciążenia*,
+  fr *Répartiteur de charge*; message processing → de *Nachrichtenverarbeitung*, pl
+  *przetwarzanie wiadomości* (consistent with §2 Message → *wiadomość*; chosen over the
+  catalog's *komunikatów* variant), fr *traitement des messages*. Two new keys × four
+  locales, en-GB re-derived.
+
+Recorded in `GLOSSARY-table.md` §6 (Technical & infrastructure terms, new). Detector:
+20 → **18**.
+
+Flagged, not fixed (separate decisions): the load-balancer toast still uses pl
+*load balancera* / fr *load balancer*, and "message processing" appears as
+*przetwarzanie komunikatów* / *processing wiadomości* — normalizing them to the new
+canonical terms is a backlog item. The en-US typo "changed **do** '{status}'"
+(common.json) also remains.
+
+Gates: 40/40 i18n, tsc clean, lint clean, full jest 945/5386/2 unchanged.
+
 ## 2026-12-25 — blocklist terminology: maintainer's table applied; pl migrated, de/fr ratified
 
 The maintainer supplied a blacklist→blocklist terminology table (pl/de/fr, with

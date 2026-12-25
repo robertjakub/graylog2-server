@@ -163,7 +163,27 @@ that is correct, not a leak.
 **Consolidated test** (from `GLOSSARY.md` §4): is it something the user types, or
 something the product is called? Both stay English.
 
-## 6. Adding or changing a term
+## 6. Technical & infrastructure terms
+
+Infrastructural vocabulary used across the cluster / node-status UI — recorded here so
+the aria-labels and toasts that wrap them stay consistent. (Not core entities; see §2.)
+
+| EN (source) | de-DE | pl-PL | fr-FR | Notes |
+|---|---|---|---|---|
+| load balancer | Load Balancer | Balansator obciążenia | Répartiteur de charge | de/pl loanword, fr native. Message key `Load balancer {status}` |
+| message processing | Nachrichtenverarbeitung | przetwarzanie wiadomości | traitement des messages | pl follows §2 Message → *wiadomość*. Message key `Message processing {status}` |
+
+**Node-status enum values are identity (🔒), decided 2026-12-25.** The displayed values
+stay English and untranslated inside the translated wrapper: `LOAD_BALANCER_STATUS` =
+`ALIVE` / `DEAD` / `THROTTLED` (backend enum) and the message-processing badge
+`ENABLED` / `DISABLED`. They are technical status values, not prose (like `Debug` / `OK`).
+
+**Catalog stragglers to normalize** (tracked separately from the aria-labels): the
+load-balancer toast uses pl *load balancera* / fr *load balancer* instead of the terms
+above, and "message processing" appears as pl *przetwarzanie komunikatów* and a mixed
+*processing wiadomości* instead of *przetwarzanie wiadomości*.
+
+## 7. Adding or changing a term
 
 1. Pick the per-language policy (**T / K / F**) for **all four locales** and add or
    update the row in the relevant family table above (or add a new family section

@@ -17,6 +17,7 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import type { SearchPreferencesLayout } from 'views/components/contexts/SearchPagePreferencesContext';
 import { IconButton } from 'components/common';
 import zIndices from 'theme/z-indices';
@@ -184,7 +185,7 @@ const ContentColumn = ({
                 <OverlayToggle $sidebarIsPinned={sidebarIsPinned}>
                   <IconButton
                     onClick={() => toggleSidebarPinning(searchPreferencesLayout)}
-                    title={`Display sidebar ${sidebarIsPinned ? 'as overlay' : 'inline'}`}
+                    title={translate(sidebarIsPinned ? 'Display sidebar as overlay' : 'Display sidebar inline')}
                     name="keep"
                   />
                 </OverlayToggle>

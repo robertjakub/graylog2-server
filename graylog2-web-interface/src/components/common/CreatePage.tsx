@@ -63,7 +63,7 @@ const CreatePageContent = ({
               </Alert>
             )}
             <FormSubmit
-              submitButtonText={`Create ${entityNameLower}`}
+              submitButtonText={t('Create {entity}', { entity: entityNameLower })}
               submitLoadingText={`Creating ${entityNameLower}...`}
               isSubmitting={isSubmitting}
               isAsyncSubmit

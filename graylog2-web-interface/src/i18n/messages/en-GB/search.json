@@ -581,5 +581,18 @@
   "Do you really want to remove this highlighting?": "Do you really want to remove this highlighting?",
   "Do you really want to delete this decorator?": "Do you really want to delete this decorator?",
   "Are you sure you want to delete \"{title}\"?": "Are you sure you want to delete \"{title}\"?",
-  "Migrate": "Migrate"
+  "Migrate": "Migrate",
+  "Remove page {title}": "Remove page {title}",
+  "{field} unit settings": "{field} unit settings",
+  "Color configuration for {field}": "Colour configuration for {field}",
+  "Cluster node {shortNodeId} / {hostname}": "Cluster node {shortNodeId} / {hostname}",
+  "Create new {name}": "Create new {name}",
+  "Delete search {title}": "Delete search {title}",
+  "Display sidebar as overlay": "Display sidebar as overlay",
+  "Display sidebar inline": "Display sidebar inline",
+  "Move widget": "Move widget",
+  "Drag handle for {title}": "Drag handle for {title}",
+  "Select type single date": "Select type single date",
+  "Select type range": "Select type range",
+  "Edit {column} filter": "Edit {column} filter"
 }

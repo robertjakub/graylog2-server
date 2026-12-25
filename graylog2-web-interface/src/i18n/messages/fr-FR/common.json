@@ -936,5 +936,17 @@
   "Pause": "Mettre en pause",
   "Resume": "Reprendre",
   "Debug": "Debug",
-  "OK": "OK"
+  "OK": "OK",
+  "Configuration for {title}": "Configuration pour {title}",
+  "Create {entity}": "Créer {entity}",
+  "Resize {column} column": "Redimensionner la colonne {column}",
+  "Select entity": "Sélectionner l’entité",
+  "Deselect entity": "Désélectionner l’entité",
+  "Search for {attribute}": "Rechercher {attribute}",
+  "Enlarge {title}": "Agrandir {title}",
+  "Sort by {option}": "Trier par {option}",
+  "Filter {column}": "Filtrer {column}",
+  "Toggle {section} section": "Afficher/masquer la section {section}",
+  "{label}. Double-click to reset.": "{label}. Double-clique pour réinitialiser.",
+  "{count} more viewers": "{count} autres personnes"
 }

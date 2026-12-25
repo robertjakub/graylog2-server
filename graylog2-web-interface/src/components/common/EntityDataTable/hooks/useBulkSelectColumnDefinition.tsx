@@ -21,6 +21,7 @@ import * as React from 'react';
 import { useMemo } from 'react';
 import styled from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import RowCheckbox from 'components/common/EntityDataTable/RowCheckbox';
 import type { EntityBase } from 'components/common/EntityDataTable/types';
 import {
@@ -62,7 +63,7 @@ const BulkSelectCell = <Entity extends EntityBase>({ row }: { row: Row<Entity> }
   return (
     <RowCheckbox
       onChange={row.getToggleSelectedHandler()}
-      title={`${row.getIsSelected() ? 'Deselect' : 'Select'} entity`}
+      title={row.getIsSelected() ? translate('Deselect entity') : translate('Select entity')}
       checked={selectedEntities.includes(row.id)}
       disabled={!row.getCanSelect()}
     />

@@ -18,6 +18,7 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import Icon from 'components/common/Icon';
 
 const Container = styled.div(
@@ -54,8 +55,8 @@ const ResizeHandle = ({ onMouseDown = undefined, onTouchStart = undefined, colTi
       onMouseDown={_onMouseDown}
       onTouchStart={_onTouchStart}
       role="separator"
-      aria-label={`Resize ${colTitle} column`}
-      title={`Resize ${colTitle} column`}>
+      aria-label={translate('Resize {column} column', { column: colTitle })}
+      title={translate('Resize {column} column', { column: colTitle })}>
       <Icon name="arrows_outward" />
     </Container>
   );

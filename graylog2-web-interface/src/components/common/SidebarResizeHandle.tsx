@@ -18,6 +18,7 @@ import * as React from 'react';
 import { useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import type { SidebarBounds } from 'hooks/useSidebarSize';
 
 const KEYBOARD_STEP = 16;
@@ -140,7 +141,7 @@ const SidebarResizeHandle = ({ side, size, bounds, label, onResize }: Props) => 
       aria-valuemin={bounds.min}
       aria-valuemax={bounds.max}
       tabIndex={0}
-      title={`${label}. Double-click to reset.`}
+      title={translate('{label}. Double-click to reset.', { label })}
       data-dragging={dragging}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

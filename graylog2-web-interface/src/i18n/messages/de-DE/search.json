@@ -581,5 +581,18 @@
   "Do you really want to remove this highlighting?": "Möchten Sie dieses Highlighting wirklich entfernen?",
   "Do you really want to delete this decorator?": "Möchten Sie diesen Decorator wirklich löschen?",
   "Are you sure you want to delete \"{title}\"?": "Sind Sie sicher, dass Sie \"{title}\" löschen möchten?",
-  "Migrate": "Migrieren"
+  "Migrate": "Migrieren",
+  "Remove page {title}": "Seite {title} entfernen",
+  "{field} unit settings": "Einstellungen für die Einheit {field}",
+  "Color configuration for {field}": "Farbkonfiguration für {field}",
+  "Cluster node {shortNodeId} / {hostname}": "Cluster-Knoten {shortNodeId} / {hostname}",
+  "Create new {name}": "{name} erstellen",
+  "Delete search {title}": "Suche {title} löschen",
+  "Display sidebar as overlay": "Seitenleiste als Overlay anzeigen",
+  "Display sidebar inline": "Seitenleiste inline anzeigen",
+  "Move widget": "Widget verschieben",
+  "Drag handle for {title}": "Ziehelement für {title}",
+  "Select type single date": "Typ auswählen: Einzeldatum",
+  "Select type range": "Typ auswählen: Zeitraum",
+  "Edit {column} filter": "{column}-Filter bearbeiten"
 }

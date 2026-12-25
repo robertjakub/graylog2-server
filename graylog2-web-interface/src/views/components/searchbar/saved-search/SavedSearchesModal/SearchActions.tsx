@@ -81,7 +81,7 @@ const SearchActions = ({ search, onDeleteSavedSearch, activeSavedSearchId }: Pro
             role="button"
             bsSize="xsmall"
             bsStyle="danger"
-            title={`Delete search ${search.title}`}
+            title={t('Delete search {title}', { title: search.title })}
             tabIndex={0}>
             {translate('Delete')}
           </Button>

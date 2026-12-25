@@ -125,7 +125,7 @@ const SuggestionsList = ({
           type="text"
           id="search-filters-input"
           formGroupClassName=""
-          placeholder={`Search for ${attribute.title.toLowerCase()}`}
+          placeholder={t('Search for {attribute}', { attribute: attribute.title.toLowerCase() })}
           onChange={({ target: { value } }) => debounceOnSearch(value)}
         />
         {isLoading && <Spinner />}

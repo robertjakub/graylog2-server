@@ -117,12 +117,12 @@ const FieldUnitPopover = ({ field, predefinedUnit }: { field: string; predefined
     <Popover position="right" opened={show} withArrow>
       <Popover.Target>
         <ButtonContainer>
-          <StyledButton bsSize="xs" onClick={toggleShow} title={`${field} unit settings`}>
+          <StyledButton bsSize="xs" onClick={toggleShow} title={translate('{field} unit settings', { field })}>
             {badgeLabel}
           </StyledButton>
         </ButtonContainer>
       </Popover.Target>
-      <Popover.Dropdown title={`${field} unit settings`}>
+      <Popover.Dropdown title={translate('{field} unit settings', { field })}>
         <Container>
           <Field name={`units.${field}.unitType`}>
             {({ field: { name, value }, meta: { error } }) => (

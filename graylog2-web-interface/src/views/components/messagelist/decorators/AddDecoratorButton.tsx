@@ -119,7 +119,7 @@ const AddDecoratorButton = ({
       <ConfigurationForm<Decorator['config']>
         key="configuration-form-output"
         configFields={typeDefinition.requested_configuration}
-        title={`Create new ${typeDefinition.name}`}
+        title={t('Create new {name}', { name: typeDefinition.name })}
         typeName={typeName}
         includeTitleField={false}
         wrapperComponent={wrapperComponent as React.ComponentProps<typeof ConfigurationForm>['wrapperComponent']}

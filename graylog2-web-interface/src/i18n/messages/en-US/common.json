@@ -936,5 +936,17 @@
   "Pause": "Pause",
   "Resume": "Resume",
   "Debug": "Debug",
-  "OK": "OK"
+  "OK": "OK",
+  "Configuration for {title}": "Configuration for {title}",
+  "Create {entity}": "Create {entity}",
+  "Resize {column} column": "Resize {column} column",
+  "Select entity": "Select entity",
+  "Deselect entity": "Deselect entity",
+  "Search for {attribute}": "Search for {attribute}",
+  "Enlarge {title}": "Enlarge {title}",
+  "Sort by {option}": "Sort by {option}",
+  "Filter {column}": "Filter {column}",
+  "Toggle {section} section": "Toggle {section} section",
+  "{label}. Double-click to reset.": "{label}. Double-click to reset.",
+  "{count} more viewers": "{count} more viewers"
 }

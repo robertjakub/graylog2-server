@@ -14,6 +14,7 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
+import { translate } from 'i18n/translate';
 import * as React from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useCallback, useState, useContext } from 'react';
@@ -66,7 +67,12 @@ const ListItem = ({
       onChange={(newTitle) => onUpdateTitle(id, newTitle)}
     />
     <div>
-      <IconButton title={`Remove page ${title}`} name="delete" onClick={() => onRemove(id)} disabled={disableDelete} />
+      <IconButton
+        title={translate('Remove page {title}', { title })}
+        name="delete"
+        onClick={() => onRemove(id)}
+        disabled={disableDelete}
+      />
     </div>
   </ListItemContainer>
 );

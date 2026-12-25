@@ -110,7 +110,7 @@ const MediaPreview = ({
   return (
     <>
       <Container className={className}>
-        <Trigger type="button" onClick={open} aria-label={`Enlarge ${title}`} title={t('Enlarge')}>
+        <Trigger type="button" onClick={open} aria-label={t('Enlarge {title}', { title })} title={t('Enlarge')}>
           {children}
         </Trigger>
         <Corner>

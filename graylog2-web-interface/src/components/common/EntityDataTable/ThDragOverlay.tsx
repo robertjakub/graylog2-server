@@ -20,6 +20,7 @@ import type { Column } from '@tanstack/react-table';
 import { forwardRef, type ForwardedRef, useContext } from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import zIndices from 'theme/z-indices';
 import Icon from 'components/common/Icon';
 import type { EntityBase, ColumnMetaContext } from 'components/common/EntityDataTable/types';
@@ -109,7 +110,11 @@ const ThGhostInner = <Entity extends EntityBase>(
   );
 
   const sliceIndicator = isSliceActive && (
-    <ActiveSliceIcon name="surgical" title={`Slicing by ${columnLabel}`} $isRightAligned={isRightAligned} />
+    <ActiveSliceIcon
+      name="surgical"
+      title={translate('Slicing by {column}', { column: columnLabel })}
+      $isRightAligned={isRightAligned}
+    />
   );
   const sortIndicator = sortDirection && <SortIcon<Entity> column={column} />;
 

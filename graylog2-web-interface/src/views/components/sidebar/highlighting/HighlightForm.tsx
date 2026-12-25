@@ -133,7 +133,6 @@ const HighlightForm = ({ onClose, rule = undefined, onSubmit: onSubmitProp }: Pr
   );
 
   const headerPrefix = rule ? 'Edit' : 'Create';
-  const submitButtonPrefix = rule ? 'Update' : 'Create';
 
   return (
     <Formik
@@ -201,7 +200,7 @@ const HighlightForm = ({ onClose, rule = undefined, onSubmit: onSubmitProp }: Pr
                 <ModalSubmit
                   onCancel={onClose}
                   disabledSubmit={!isValid}
-                  submitButtonText={`${submitButtonPrefix} rule`}
+                  submitButtonText={t(rule ? 'Update rule' : 'Create rule')}
                 />
               </Modal.Footer>
             </Form>

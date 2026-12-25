@@ -52,7 +52,7 @@ const CreateModalContent = ({ entityName, onCancel, submitError, children }: Con
       </Modal.Body>
       <Modal.Footer>
         <ModalSubmit
-          submitButtonText={`Create ${entityNameLower}`}
+          submitButtonText={t('Create {entity}', { entity: entityNameLower })}
           submitLoadingText={`Creating ${entityNameLower}...`}
           isSubmitting={isSubmitting}
           isAsyncSubmit

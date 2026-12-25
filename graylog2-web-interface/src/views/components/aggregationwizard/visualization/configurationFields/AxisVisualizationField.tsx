@@ -18,6 +18,7 @@ import React, { useMemo, useCallback } from 'react';
 import { useFormikContext } from 'formik';
 import { useTheme } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { Col } from 'components/bootstrap';
 import { FormikInput } from 'components/common';
 import type { CustomFieldComponentProps } from 'views/types';
@@ -80,7 +81,7 @@ const AxisVisualizationField = ({ name, field, title, inputHelp }: CustomFieldCo
       />
       <Col sm={1}>
         <ColorConfigurationPopover
-          title={`Color configuration for ${field.title}`}
+          title={translate('Color configuration for {field}', { field: field.title })}
           curColor={curColor}
           onColorSelect={onColorSelect}
         />

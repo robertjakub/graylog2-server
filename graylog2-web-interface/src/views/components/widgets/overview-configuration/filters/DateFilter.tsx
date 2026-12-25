@@ -110,7 +110,7 @@ const DateFilter = ({ values: valuesProps, onChange }: Props) => {
         <span>{t('Single Date')}</span>
         <Switch
           checked={dateRange}
-          aria-label={`Select type ${dateRange ? 'single date' : 'range'}`}
+          aria-label={t(dateRange ? 'Select type single date' : 'Select type range')}
           onChange={toggleDateRange}
         />
         <span>{t('Range')}</span>

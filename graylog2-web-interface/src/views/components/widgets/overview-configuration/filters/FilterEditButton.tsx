@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 
+import { translate } from 'i18n/translate';
 import { Menu } from 'components/bootstrap';
 import { IconButton } from 'components/common';
 
@@ -86,7 +87,11 @@ const FilterEditButton = ({
       offset={{ alignmentAxis: -25 }}
       onClose={onClose}>
       <Menu.Target>
-        <IconButton name="edit" title={`Edit ${columnTitle(column)} filter`} onClick={() => setOpen(true)} />
+        <IconButton
+          name="edit"
+          title={translate('Edit {column} filter', { column: columnTitle(column) })}
+          onClick={() => setOpen(true)}
+        />
       </Menu.Target>
       <Menu.Dropdown>{filterComponent.configuration(selectedValues, editValue, onChange)}</Menu.Dropdown>
     </Menu>

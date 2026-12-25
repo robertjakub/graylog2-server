@@ -67,7 +67,7 @@ const MoveWidgetToTabModal = ({ view, onCancel, onSubmit, widgetId }: Props) => 
       show
       onCancel={onCancel}
       submitButtonDisabled={!selectedTab}
-      submitButtonText={`${keepCopy ? 'Copy' : 'Move'} widget`}
+      submitButtonText={t(keepCopy ? 'Copy widget' : 'Move widget')}
       onSubmitForm={submit}
       title={t('Choose Target Page')}>
       {renderResult}

@@ -106,7 +106,7 @@ const ViewerBadges = ({ viewers, max = 5 }: Props) => {
             variant="light"
             color="gray"
             role="img"
-            aria-label={`${hidden.length} more viewers`}>
+            aria-label={t('{count} more viewers', { count: hidden.length })}>
             +{hidden.length}
           </StyledAvatar>
         </Tooltip>

@@ -123,7 +123,7 @@ const LegendEntry = ({ item: { key, label, color, title = key }, colorPicker = u
             onClick={() => setShowPopover((show) => !show)}
           />
         </Popover.Target>
-        <Popover.Dropdown title={`Configuration for ${title}`}>
+        <Popover.Dropdown title={t('Configuration for {title}', { title })}>
           <ColorPicker color={color} colors={colorPicker.colors} onChange={onColorSelect} />
         </Popover.Dropdown>
       </Popover>

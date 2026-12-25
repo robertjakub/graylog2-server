@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled, { css } from 'styled-components';
 import { Collapse } from '@mantine/core';
 
+import { translate } from 'i18n/translate';
 import useDisclosure from 'util/hooks/useDisclosure';
 import sizeForMantine from 'theme/utils/sizeForMantine';
 
@@ -108,7 +109,7 @@ const Section = ({
   const collapseButton = collapsible && (
     <IconButton
       data-testid="collapseButton"
-      title={`Toggle ${title.toLowerCase()} section`}
+      title={translate('Toggle {section} section', { section: title.toLowerCase() })}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

@@ -18,6 +18,7 @@
 import * as React from 'react';
 import styled, { css } from 'styled-components';
 
+import { translate } from 'i18n/translate';
 import { DropdownButton } from 'components/bootstrap';
 import MenuItem from 'components/bootstrap/menuitem/MenuItem';
 import { IconButton } from 'components/common';
@@ -144,7 +145,7 @@ const SliceFilters = ({
       bsSize="small"
       id="slicing-sort-dropdown"
       title={selectedSortOption.label}
-      buttonTitle={`Sort by ${selectedSortOption.label}`}>
+      buttonTitle={translate('Sort by {option}', { option: selectedSortOption.label })}>
       {sortOptions.map((option) => (
         <MenuItem
           key={option.value}
@@ -162,7 +163,7 @@ const SliceFilters = ({
         <StyledSearchForm
           onQueryChange={handleSearchChange}
           onReset={handleSearchReset}
-          placeholder={`Filter ${activeColumnTitle ?? 'slices'}`}
+          placeholder={translate('Filter {column}', { column: activeColumnTitle ?? 'slices' })}
           query={searchQuery}
           queryWidth={0}
           buttonLeftMargin={0}
@@ -170,7 +171,7 @@ const SliceFilters = ({
         {sortControl}
         <IconButton
           name={sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward'}
-          title={`Sort ${sortDirection === 'asc' ? 'descending' : 'ascending'}`}
+          title={translate(sortDirection === 'asc' ? 'Sort descending' : 'Sort ascending')}
           onClick={handleSortDirectionChange}
         />
       </ControlsRow>

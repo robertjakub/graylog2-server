@@ -83,6 +83,28 @@ Full per-term output: appendix below.
 3. Section 4 items confirmed as acceptable for a supported-locale advertise.
 4. STATUS.md updated: fr-FR moves from "review pending" to "reviewed".
 
+## 6. Provisional strings awaiting ratification (message level)
+
+Gate-clean but provisional until your sign-off. Cross-references:
+`STATUS.md → Open items` and `HISTORY.md`. Tick each once ratified or corrected.
+
+- [ ] RelativeRangeValueInput — `Set the from value` / `Set the to value`: fr
+      word order ⚠
+- [ ] ViewHeader — `Edit search/dashboard {title} metadata`: fr inherits the
+      awkward en-US word order (low risk, reuses GLOSSARY §2 terms)
+- [ ] QueryValidationDisplay — `Toggle validation warning/information/error
+      explanation`; **bundle decision C**: rename the third key to
+      `Toggle validation error` + lighter fr value
+- [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
+      fallback frames (sigma-rule term ✅ ratified)
+- [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: fr
+      *début*/*fin* ⚠ especially
+- [ ] SharedEntitiesOverview — **Viewer** = fr *Lecteur* ⚠; Found-sentence
+      articles (`Trouvé {total} entités … partagées avec …`) ⚠
+- [ ] `collectors.json:202` ⚠ provisional
+- [ ] CollectorsAdministrationFilters — raw `OS` dropdown-trigger label: keep
+      `OS` or fr *SE* ⚠ (detector-adjudicated as non-prose meanwhile)
+
 ## Appendix: termAudit.js output
 
 ```

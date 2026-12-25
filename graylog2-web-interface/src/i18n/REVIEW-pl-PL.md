@@ -91,6 +91,24 @@ Full per-term output: appendix below.
 3. Section 4 items confirmed as acceptable for a supported-locale advertise.
 4. STATUS.md updated: pl-PL moves from "review pending" to "reviewed".
 
+## 6. Provisional strings awaiting ratification (message level)
+
+Gate-clean but provisional until your sign-off. Cross-references:
+`STATUS.md → Open items` and `HISTORY.md`. Tick each once ratified or corrected.
+
+- [ ] QueryValidationDisplay — `Toggle validation warning/information/error
+      explanation` (pl *informację walidacji* ⚠); **bundle decision C**: rename
+      the third key to `Toggle validation error` + lighter pl value
+- [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they
+      follow the ratified Od/Do terms
+- [ ] SharedEntitiesOverview — **Viewer** as pl loanword ⚠; Found-sentence
+      instrumental (`znajdzniono …` case government) ⚠
+- [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
+      fallback frames (sigma-rule term ✅ ratified)
+- [ ] `collectors.json:202` ⚠ provisional
+- [ ] CollectorsAdministrationFilters — raw `OS` dropdown-trigger label: keep
+      `OS` or localize ⚠ (detector-adjudicated as non-prose meanwhile)
+
 ## Appendix: termAudit.js output (pl-PL)
 
 ```

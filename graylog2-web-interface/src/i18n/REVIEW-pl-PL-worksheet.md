@@ -225,7 +225,9 @@ globally to the native term.
 
 Implemented 2026-12-25: all 10 loanword values migrated; the long help text's
 `dozwolonych list`/`do list` normalised to `list dozwolonych`. Recorded in
-`GLOSSARY.md` §2.5. Blocklist (`blocklisty`) untouched — see the §2.5 asymmetry note.
+`GLOSSARY.md` §2.5. Blocklist follow-up (decided 2026-12-25): migrated
+`blocklisty`/`blokada`/`blokowana` to the native **lista blokowanych** (symmetric
+with *lista dozwolonych*) — see §2.5.
 
 ## 2. Adjudicated non-bugs — confirm these are NOT bugs
 

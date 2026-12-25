@@ -144,6 +144,33 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — blocklist terminology: maintainer's table applied; pl migrated, de/fr ratified
+
+The maintainer supplied a blacklist→blocklist terminology table (pl/de/fr, with
+columns for traditional vs modern vs technical-component terms) as the follow-up to
+the allowlist decision. Checked against the catalog — 5 keys per locale, all in
+`integrations.json` (the abuse.ch ransomware feed):
+
+- **fr** — all 5 keys already use `liste de blocage` (the table's modern term).
+  Ratified, no change.
+- **de** — all 5 already use the `Blocklist` loanword (the table's first modern
+  option; `Blocklisten-Typ`/`Blockliste` are just its inflected forms). Table-
+  conforming, so ratified. The symmetric native pair to the decided `Positivliste`
+  would be `Negativliste` — raised as an option in GLOSSARY §2.5, not adopted.
+- **pl** — was mixed: `Typ blocklisty` (loanword) and `Odśwież blokadę` sat next to
+  `listy blokowanych` (×2, the table's term). Migrated the 3 divergent values to the
+  native **lista blokowanych** (symmetric with the decided `lista dozwolonych`):
+  `Typ listy blokowanych`, `Odśwież listę blokowanych`, and the long form
+  `lista blokowanych abuse.ch`. The 2 already-conforming keys were left untouched.
+
+No DNSBL/RBL strings exist in the catalog, so the table's "technical component" column
+(traditional names persist for named services) does not apply; the UI references the
+abuse.ch feed as "blocklist", so the modern term is used throughout. en-US keys/values
+untouched; en-GB needs no re-derivation. GLOSSARY §2.5 widened to cover blocklist; the
+de/pl worksheet follow-up notes updated.
+
+Gates: 40/40 i18n, tsc clean, full jest unchanged.
+
 ## 2026-12-25 — RightSidebar translates titles at render; two duplicate catalog keys found and a gate added
 
 The last two R2 detector findings were the `RightSidebar` aria-labels. Fixed at the

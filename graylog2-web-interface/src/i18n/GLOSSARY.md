@@ -167,7 +167,7 @@ values (`basic_auth`, `api_secret`, `lookup_table_name`), metric names, the keyw
 `mermaid`, shell commands. These appear unchanged inside pl/de/fr values — that is
 correct, not a leak.
 
-### 2.5 allowlist — per-locale terms (decided 2026-12-25, maintainer)
+### 2.5 allowlist / blocklist — per-locale terms (decided 2026-12-25, maintainer)
 
 The en-US source uses `allowlist` (inclusive-language successor of *whitelist*). Decided
 terms — all native, consistent with the project's translate-when-established principle
@@ -179,10 +179,18 @@ terms — all native, consistent with the project's translate-when-established p
 | pl-PL | **lista dozwolonych** | declines: `listy dozwolonych` (gen.), `listę dozwolonych` (acc.), `liście dozwolonych` (loc.); adjective form `dozwolone`/`dozwolonych` for "allowed X" (`Dozwolone adresy URL`); the `allowlista` loanword is gone with this change. |
 | fr-FR | **liste d’autorisation** | plural `listes d’autorisation`; typographic apostrophe (U+2019); adjective form `autorisé`/`autorisées` (`URLs autorisées`); was already the established fr catalog term. |
 
-Known asymmetry (follow-up, reviewer call): *blocklist* is still a loanword in de
-(`Blocklist`) and pl (`blocklista`/`blocklisty`) while fr is native (`liste de blocage`).
-Full symmetry would mean de *Negativliste* and a pl native term — deliberately not done
-in this change.
+**blocklist** — the antonym of allowlist, decided the same day from the maintainer's
+terminology table (traditional *blacklist* → modern *blocklist/denylist*):
+
+| locale | term | forms & notes |
+| --- | --- | --- |
+| de-DE | **Blocklist** | loanword kept — the first modern option in the maintainer's table and already the established de term (inflects *Blocklisten-Typ*, *Blockliste*). *Negativliste* would be the symmetric native pair to *Positivliste*; raised as an option, not adopted. |
+| pl-PL | **lista blokowanych** | native, symmetric with *lista dozwolonych*; declines `listy`/`listę blokowanych`. Migrated 2026-12-25 from the *blocklista* loanword and the mixed *blokada*/*blokowana* forms. |
+| fr-FR | **liste de blocage** | native; already the established fr term in every key — no change needed. |
+
+Technical-context note: proper names of DNSBL/RBL-style services keep their traditional
+naming (e.g. *czarna lista IP* on an RBL); the Graylog UI references the abuse.ch feed as
+"blocklist", so the modern term applies throughout.
 
 ## 3. Morphology & inflection
 

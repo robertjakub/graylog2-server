@@ -109,5 +109,7 @@
   "{entityType} {entity} was {action}": "{entityType} {entity} was {action}",
   "To use parameters for content packs, at first a parameter must be created and can then be applied to an entity.": "To use parameters for content packs, at first a parameter must be created and can then be applied to an entity.",
   "Apply": "Apply",
-  "Uninstall": "Uninstall"
+  "Uninstall": "Uninstall",
+  "Delete content pack": "Delete content pack",
+  "Delete content pack revision": "Delete content pack revision"
 }

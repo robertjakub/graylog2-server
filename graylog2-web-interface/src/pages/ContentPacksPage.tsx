@@ -15,13 +15,13 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import styled, { css } from 'styled-components';
 
 import { Row, Col, ButtonToolbar, Button } from 'components/bootstrap';
 import Spinner from 'components/common/Spinner';
 import UserNotification from 'util/UserNotification';
-import { DocumentTitle, PageHeader } from 'components/common';
+import { ConfirmDialog, DocumentTitle, PageHeader } from 'components/common';
 import ContentPacksList from 'components/content-packs/ContentPacksList';
 import ContentPackUploadControls from 'components/content-packs/ContentPackUploadControls';
 import { deleteContentPack, installContentPack } from 'hooks/useContentPackMutations';
@@ -42,12 +42,18 @@ const ConfigurationBundles = styled.div(
 const ContentPacksPage = () => {
   const { t } = useTranslation();
   const { data, isInitialLoading, refetch } = useContentPacks();
+  const [pendingDeletePackId, setPendingDeletePackId] = useState<string | undefined>(undefined);
 
   const _deleteContentPack = useCallback(
     (contentPackId: string) => {
-      // eslint-disable-next-line no-alert
-      if (window.confirm(t('You are about to delete this Content Pack, are you sure?'))) {
-        deleteContentPack(contentPackId).then(
+      if (pendingDeletePackId !== contentPackId) {
+        setPendingDeletePackId(contentPackId);
+
+        return;
+      }
+
+      setPendingDeletePackId(undefined);
+      deleteContentPack(contentPackId).then(
           () => {
             UserNotification.success('Content Pack deleted successfully.', 'Success');
             refetch();
@@ -63,9 +69,8 @@ const ContentPacksPage = () => {
             UserNotification.error(t('Deleting bundle failed: {error}', { error: err_message }), t('Error'));
           },
         );
-      }
     },
-    [refetch, t],
+    [pendingDeletePackId, refetch, t],
   );
 
   const _installContentPack = useCallback(
@@ -128,6 +133,16 @@ const ContentPacksPage = () => {
           </Col>
         </Row>
       </span>
+      {pendingDeletePackId && (
+        <ConfirmDialog
+          title={t('Delete content pack')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={() => pendingDeletePackId && _deleteContentPack(pendingDeletePackId)}
+          onCancel={() => setPendingDeletePackId(undefined)}>
+          {t('You are about to delete this Content Pack, are you sure?')}
+        </ConfirmDialog>
+      )}
     </DocumentTitle>
   );
 };

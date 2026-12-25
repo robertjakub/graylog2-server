@@ -17,7 +17,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 
-import { LinkContainer, DocumentTitle, PageHeader } from 'components/common';
+import { ConfirmDialog, LinkContainer, DocumentTitle, PageHeader } from 'components/common';
 import { Row, Col, Button, ButtonToolbar, BootstrapModalConfirm } from 'components/bootstrap';
 import Spinner from 'components/common/Spinner';
 import Routes from 'routing/Routes';
@@ -64,6 +64,9 @@ const ShowContentPackPage = () => {
   const [uninstallEntities, setUninstallEntities] = useState(undefined);
   const [uninstallContentPackId, setUninstallContentPackId] = useState(undefined);
   const [uninstallInstallId, setUninstallInstallId] = useState(undefined);
+  const [pendingDeleteRev, setPendingDeleteRev] = useState<{ contentPackId: string; revision?: number } | undefined>(
+    undefined,
+  );
   const {
     data: contentPack,
     isInitialLoading: isLoadingContentPack,
@@ -80,9 +83,14 @@ const ShowContentPackPage = () => {
   };
 
   const _deleteContentPackRev = (contentPackId: string, revision?: number) => {
-    /* eslint-disable-next-line no-alert */
-    if (window.confirm(t('You are about to delete this content pack revision, are you sure?'))) {
-      deleteContentPackRev(contentPackId, revision).then(
+    setPendingDeleteRev({ contentPackId, revision });
+  };
+
+  const _deleteContentPackRevConfirmed = () => {
+    const { contentPackId, revision } = pendingDeleteRev;
+
+    setPendingDeleteRev(undefined);
+    deleteContentPackRev(contentPackId, revision).then(
         () => {
           UserNotification.success('Content pack revision deleted successfully.', 'Success');
 
@@ -98,7 +106,6 @@ const ShowContentPackPage = () => {
           UserNotification.error(t('Deleting content pack failed: {error}', { error: errMessage }), t('Error'));
         },
       );
-    }
   };
 
   const _onUninstallContentPackRev = (contentPackId: string, installId: string) => {
@@ -220,6 +227,16 @@ const ShowContentPackPage = () => {
         onCancel={_clearUninstall}>
         <ContentPackInstallEntityList uninstall entities={uninstallEntities} />
       </BootstrapModalConfirm>
+      {pendingDeleteRev && (
+        <ConfirmDialog
+          title={t('Delete content pack revision')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteContentPackRevConfirmed}
+          onCancel={() => setPendingDeleteRev(undefined)}>
+          {t('You are about to delete this content pack revision, are you sure?')}
+        </ConfirmDialog>
+      )}
     </DocumentTitle>
   );
 };

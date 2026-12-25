@@ -19,6 +19,7 @@ import * as React from 'react';
 import { useCallback, useState } from 'react';
 
 import Button from 'components/bootstrap/Button';
+import { ConfirmDialog } from 'components/common';
 import fetch from 'logic/rest/FetchProvider';
 import { qualifyUrl } from 'util/URLUtils';
 import UserNotification from 'util/UserNotification';
@@ -27,12 +28,14 @@ import useTranslation from 'i18n/useTranslation';
 const ResumeConfigurationButton = () => {
   const { t } = useTranslation();
   const [isRestartingConfiguration, setIsRestartingConfiguration] = useState(false);
+  const [showRestartDialog, setShowRestartDialog] = useState(false);
   const onResumeStartup = useCallback(() => {
-    if (
-      // eslint-disable-next-line no-alert
-      window.confirm(t('Are you sure you want to restart the configuration? All previous changes will be deleted.'))
-    ) {
-      fetch('DELETE', qualifyUrl('/api/startOver'), undefined, false)
+    setShowRestartDialog(true);
+  }, []);
+
+  const _restartConfiguration = useCallback(() => {
+    setShowRestartDialog(false);
+    fetch('DELETE', qualifyUrl('/api/startOver'), undefined, false)
         .then(() => {
           setIsRestartingConfiguration(true);
         })
@@ -45,13 +48,24 @@ const ResumeConfigurationButton = () => {
         .finally(() => {
           setIsRestartingConfiguration(false);
         });
-    }
   }, [setIsRestartingConfiguration, t]);
 
   return (
-    <Button bsSize="xs" bsStyle="danger" onClick={onResumeStartup}>
-      {isRestartingConfiguration ? t('restarting...') : t('restart')}
-    </Button>
+    <>
+      <Button bsSize="xs" bsStyle="danger" onClick={onResumeStartup}>
+        {isRestartingConfiguration ? t('restarting...') : t('restart')}
+      </Button>
+      {showRestartDialog && (
+        <ConfirmDialog
+          title={t('Restart configuration')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_restartConfiguration}
+          onCancel={() => setShowRestartDialog(false)}>
+          {t('Are you sure you want to restart the configuration? All previous changes will be deleted.')}
+        </ConfirmDialog>
+      )}
+    </>
   );
 };
 

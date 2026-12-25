@@ -26,7 +26,7 @@ import {
 } from 'components/pipelines/processing-load';
 import DocsHelper from 'util/DocsHelper';
 import { Row, Col, ButtonToolbar } from 'components/bootstrap';
-import { SearchForm, PaginatedList, DocumentTitle, PageHeader, Spinner, QueryHelper } from 'components/common';
+import { ConfirmDialog, SearchForm, PaginatedList, DocumentTitle, PageHeader, Spinner, QueryHelper } from 'components/common';
 import RuleList from 'components/rules/RuleList';
 import { DEFAULT_PAGINATION } from 'stores/PaginationTypes';
 import type { RuleType } from 'components/rules/hooks/useRules';
@@ -59,6 +59,7 @@ const RulesPage = () => {
   const { page, pageSize: perPage, resetPage, setPagination } = usePaginationQueryParameter();
   const queryClient = useQueryClient();
   const [query, setQuery] = useState('');
+  const [pendingDeleteRule, setPendingDeleteRule] = useState<RuleType | undefined>(undefined);
   const { data: paginatedRules, isFetching: isDataLoading } = useRulesPaginated({ query, page, perPage });
   const { list: rules, pagination: { total = 0 } = {}, context: rulesContext } = paginatedRules ?? {};
 
@@ -68,9 +69,14 @@ const RulesPage = () => {
   };
 
   const handleDelete = (rule: RuleType) => () => {
-    // TODO: Replace with custom confirm dialog
-    // eslint-disable-next-line no-alert
-    if (window.confirm(translate('Do you really want to delete rule "{title}"?', { title: rule.title }))) {
+    setPendingDeleteRule(rule);
+  };
+
+  const _deleteRule = () => {
+    const rule = pendingDeleteRule;
+
+    setPendingDeleteRule(undefined);
+    if (rule) {
       deleteRule(rule)
         .then(() => {
           queryClient.invalidateQueries({ queryKey: RULES_QUERY_KEY });
@@ -142,6 +148,16 @@ const RulesPage = () => {
           </ProcessingLoadProvider>
         </Col>
       </Row>
+      {pendingDeleteRule && (
+        <ConfirmDialog
+          title={t('Delete rule')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteRule}
+          onCancel={() => setPendingDeleteRule(undefined)}>
+          {translate('Do you really want to delete rule "{title}"?', { title: pendingDeleteRule.title })}
+        </ConfirmDialog>
+      )}
     </DocumentTitle>
   );
 };

@@ -19,7 +19,7 @@ import isEmpty from 'lodash/isEmpty';
 import styled from 'styled-components';
 
 import HumanReadableStreamRule from 'components/streamrules/HumanReadableStreamRule';
-import { Icon } from 'components/common';
+import { ConfirmDialog, Icon } from 'components/common';
 import { Button, ListGroupItem } from 'components/bootstrap';
 import StreamRuleModal from 'components/streamrules/StreamRuleModal';
 import UserNotification from 'util/UserNotification';
@@ -47,6 +47,7 @@ type Props = {
 const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () => {}, onDelete = () => {} }: Props) => {
   const { isPermitted } = usePermissions();
   const [showStreamRuleForm, setShowStreamRuleForm] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { data: inputs } = useStreamRulesInputs();
   const { removeStreamRule, updateStreamRule } = useStreamRuleMutations();
 
@@ -57,18 +58,18 @@ const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () =
 
   const _onDelete = (event: React.MouseEvent) => {
     event.preventDefault();
+    setShowDeleteDialog(true);
+  };
 
-    /* TODO: Replace with custom confirmation dialog */
-    // eslint-disable-next-line no-alert
-    if (window.confirm(translate('Do you really want to delete this stream rule?'))) {
-      removeStreamRule({ streamId: stream.id, streamRuleId: streamRule.id }).then(() => {
-        if (onDelete) {
-          onDelete(streamRule.id);
-        }
+  const _deleteStreamRule = () => {
+    setShowDeleteDialog(false);
+    removeStreamRule({ streamId: stream.id, streamRuleId: streamRule.id }).then(() => {
+      if (onDelete) {
+        onDelete(streamRule.id);
+      }
 
-        UserNotification.success('Stream rule has been successfully deleted.', 'Success');
-      });
-    }
+      UserNotification.success('Stream rule has been successfully deleted.', 'Success');
+    });
   };
 
   const _onSubmit = (streamRuleId: string, data: StreamRuleData) =>
@@ -109,6 +110,16 @@ const StreamRule = ({ matchData = undefined, stream, streamRule, onSubmit = () =
           submitLoadingText={translate('Updating Rule...')}
           onSubmit={_onSubmit}
         />
+      )}
+      {showDeleteDialog && (
+        <ConfirmDialog
+          title={translate('Delete stream rule')}
+          show
+          btnConfirmStyle="danger"
+          onConfirm={_deleteStreamRule}
+          onCancel={() => setShowDeleteDialog(false)}>
+          {translate('Do you really want to delete this stream rule?')}
+        </ConfirmDialog>
       )}
       {description}
     </ListGroupItem>

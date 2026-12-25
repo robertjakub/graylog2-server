@@ -955,5 +955,7 @@
   "Required permissions: {permissions}.": "Erforderliche Berechtigungen: {permissions}.",
   "{title} sidebar": "{title}-Seitenleiste",
   "{title} sidebar (collapsed)": "{title}-Seitenleiste (eingeklappt)",
-  "Expand sidebar": "Seitenleiste ausklappen"
+  "Expand sidebar": "Seitenleiste ausklappen",
+  "Load balancer {status}": "Load Balancer {status}",
+  "Message processing {status}": "Nachrichtenverarbeitung {status}"
 }

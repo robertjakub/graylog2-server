@@ -955,5 +955,7 @@
   "Required permissions: {permissions}.": "Wymagane uprawnienia: {permissions}.",
   "{title} sidebar": "{title} — pasek boczny",
   "{title} sidebar (collapsed)": "{title} — pasek boczny (zwinięty)",
-  "Expand sidebar": "Rozwiń pasek boczny"
+  "Expand sidebar": "Rozwiń pasek boczny",
+  "Load balancer {status}": "Balansator obciążenia {status}",
+  "Message processing {status}": "Przetwarzanie wiadomości {status}"
 }

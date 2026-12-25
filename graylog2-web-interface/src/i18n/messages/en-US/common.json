@@ -955,5 +955,7 @@
   "Required permissions: {permissions}.": "Required permissions: {permissions}.",
   "{title} sidebar": "{title} sidebar",
   "{title} sidebar (collapsed)": "{title} sidebar (collapsed)",
-  "Expand sidebar": "Expand sidebar"
+  "Expand sidebar": "Expand sidebar",
+  "Load balancer {status}": "Load balancer {status}",
+  "Message processing {status}": "Message processing {status}"
 }

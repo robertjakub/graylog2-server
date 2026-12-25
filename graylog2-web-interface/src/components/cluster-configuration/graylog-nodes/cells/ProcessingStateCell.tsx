@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Label } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ClusterGraylogNode } from '../fetchClusterGraylogNodes';
 import { MetricsColumn, MetricsRow } from '../../shared-components/NodeMetricsLayout';
@@ -26,6 +27,8 @@ type Props = {
 };
 
 const ProcessingStateCell = ({ node }: Props) => {
+  const { t } = useTranslation();
+
   if (node.is_processing == null) {
     return null;
   }
@@ -38,7 +41,7 @@ const ProcessingStateCell = ({ node }: Props) => {
         <Label
           bsStyle={node.is_processing ? 'success' : 'warning'}
           bsSize="xs"
-          aria-label={`Message processing ${status}`}>
+          aria-label={t('Message processing {status}', { status })}>
           {status}
         </Label>
       </MetricsRow>

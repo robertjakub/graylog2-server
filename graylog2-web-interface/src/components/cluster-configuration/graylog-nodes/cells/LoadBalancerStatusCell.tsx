@@ -17,6 +17,7 @@
 import React from 'react';
 
 import { Label } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 
 import type { ClusterGraylogNode } from '../fetchClusterGraylogNodes';
 import { MetricsColumn, MetricsRow } from '../../shared-components/NodeMetricsLayout';
@@ -26,6 +27,8 @@ type Props = {
 };
 
 const LoadBalancerStatusCell = ({ node }: Props) => {
+  const { t } = useTranslation();
+
   const status = node.lb_status?.toUpperCase();
 
   if (!status) {
@@ -35,7 +38,7 @@ const LoadBalancerStatusCell = ({ node }: Props) => {
   return (
     <MetricsColumn>
       <MetricsRow>
-        <Label bsStyle={status === 'ALIVE' ? 'success' : 'warning'} bsSize="xs" aria-label={`Load balancer ${status}`}>
+        <Label bsStyle={status === 'ALIVE' ? 'success' : 'warning'} bsSize="xs" aria-label={t('Load balancer {status}', { status })}>
           {status}
         </Label>
       </MetricsRow>

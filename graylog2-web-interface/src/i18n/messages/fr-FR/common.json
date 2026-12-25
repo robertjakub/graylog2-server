@@ -955,5 +955,7 @@
   "Required permissions: {permissions}.": "Autorisations requises : {permissions}.",
   "{title} sidebar": "{title} — barre latérale",
   "{title} sidebar (collapsed)": "{title} — barre latérale (réduite)",
-  "Expand sidebar": "Déployer la barre latérale"
+  "Expand sidebar": "Déployer la barre latérale",
+  "Load balancer {status}": "Répartiteur de charge {status}",
+  "Message processing {status}": "Traitement des messages {status}"
 }

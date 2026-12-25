@@ -144,6 +144,20 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — ConfirmDialog batch, wave 2: grok/systemjobs/outputs
+
+Wave 2 of the native-dialog conversion: GrokPatterns (class component),
+SystemJob and OutputsComponent (×2) leave `window.confirm` for controlled
+`ConfirmDialog`s. The multi-line grok-pattern delete message keeps its `\n`
+key and renders in the dialog body under `white-space: pre-line` — the
+display decision the wave plan parked. OutputsComponent shares one
+`pendingRemoval` state (`{outputId, streamId?, kind}`) between its two
+actions. Four new title keys (`Delete grok pattern` in search.json;
+`Cancel system job`, `Terminate output`, `Remove output from stream` in
+common.json) ×4 locales, en-GB re-derived. SystemJob's cancel handler was
+pointlessly curried (`onClick={_onCancel()}`); now passed directly. None of
+the three components had a confirm-stubbing test; their suites 6/6 green.
+
 ## 2026-12-25 — ConfirmDialog batch, wave 1: indices/
 
 First wave of the native-dialog conversion (IDEAs.md "Native `window.confirm`

@@ -138,8 +138,10 @@ flow. Batch plan, safest first:
    AllIndicesMaintenanceDropdown)~~ — **DONE 2026-12-25** (no confirm-stubbing
    tests found, as expected; delete dialogs use `btnConfirmStyle="danger"` per
    the component's documented convention — first use in the codebase)
-2. grok/systemjobs/outputs (GrokPatterns class + multi-line message needs a
-display decision for the second sentence)
+2. ~~grok/systemjobs/outputs (GrokPatterns class + multi-line message needs a
+   display decision for the second sentence)~~ — **DONE 2026-12-25** (the
+   multi-line message keeps its `\n` key and renders in the dialog body under
+   `white-space: pre-line`)
 3. streams/ (StatusCell, StreamActions, BulkActions + test rewrite)
 4. sidecars/, collectors/, authentication/, users/, roles/, permissions/
 5. views/ legacy (DataTable, saved-search, dashboards, highlighting,

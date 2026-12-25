@@ -19,10 +19,11 @@ import { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 
 import type { Pagination } from 'stores/PaginationTypes';
-import mockedPermissions from 'logic/permissions/mocked';
 import type { PaginatedEntityShares } from 'actions/permissions/EntityShareActions';
 import { DataTable, PaginatedList, Spinner, NoSearchResult } from 'components/common';
+import { CAPABILITY_LABELS, SHARED_ENTITY_LABELS } from 'components/permissions/sharedEntityLabels';
 import usePluggableSharedEntityTableElements from 'hooks/usePluggableSharedEntityTableElements';
+import { translate } from 'i18n/translate';
 import useTranslation from 'i18n/useTranslation';
 
 import SharedEntitiesFilter from './SharedEntitiesFilter';
@@ -49,7 +50,7 @@ const StyledPaginatedList = styled(PaginatedList)`
 
 const _sharedEntityOverviewItem = (sharedEntity, { granteeCapabilities } = { granteeCapabilities: undefined }) => {
   const capability = granteeCapabilities?.[sharedEntity.id];
-  const capabilityTitle = mockedPermissions.availableCapabilities[capability];
+  const capabilityTitle = CAPABILITY_LABELS[capability] ? translate(CAPABILITY_LABELS[capability]) : capability;
 
   return <SharedEntitiesOverviewItem sharedEntity={sharedEntity} capabilityTitle={capabilityTitle} />;
 };
@@ -76,8 +77,8 @@ const SharedEntitiesOverview = ({ entityType, searchPaginated, setLoading }: Pro
     [pagination, searchPaginated, setLoading],
   );
   const tableHeaders = useMemo(
-    () => [...TABLE_HEADERS, ...(pluggableAttributes && pluggableAttributes.attributeNames)],
-    [pluggableAttributes],
+    () => [...TABLE_HEADERS.map((header) => t(header)), ...(pluggableAttributes && pluggableAttributes.attributeNames)],
+    [pluggableAttributes, t],
   );
   const _handleSearch = (newQuery: string) => setPagination({ ...pagination, query: newQuery });
   const _handleFilter = (param: string, value: string) =>
@@ -90,7 +91,14 @@ const SharedEntitiesOverview = ({ entityType, searchPaginated, setLoading }: Pro
   return (
     <>
       <p className="description">
-        {t('Found {total} entities which are shared with the {entityType}.', { total, entityType })}
+        {t('Found {total} entities which are shared with the {entityType}.', {
+          total,
+          // {entityType} is a raw type key ('user' from the only caller today);
+          // interpolate its translated label so the sentence doesn't render an
+          // English enum value inside a translated frame. Grammar (pl case,
+          // fr/de articles) flagged for native review — see STATUS.md.
+          entityType: SHARED_ENTITY_LABELS[entityType] ? translate(SHARED_ENTITY_LABELS[entityType]) : entityType,
+        })}
       </p>
       <StyledPaginatedList
         activePage={page}

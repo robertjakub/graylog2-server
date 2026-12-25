@@ -19,6 +19,7 @@ import styled from 'styled-components';
 
 import mockedPermissions from 'logic/permissions/mocked';
 import { SearchForm, Select } from 'components/common';
+import { CAPABILITY_LABELS, SHARED_ENTITY_LABELS } from 'components/permissions/sharedEntityLabels';
 import { translate } from 'i18n/translate';
 
 import SharedEntitiesQueryHelper from './SharedEntitiesQueryHelper';
@@ -60,45 +61,49 @@ const StyledSelect = styled(Select)`
   margin-left: 10px;
 `;
 
-const entityTypeOptions = Object.entries(mockedPermissions.availableEntityTypes).map(([key, value]) => ({
-  label: value,
-  value: key,
-}));
-const capabilityOptions = Object.entries(mockedPermissions.availableCapabilities).map(([key, value]) => ({
-  label: value,
-  value: key,
-}));
+const SharedEntitiesFilter = ({ onSearch, onFilter }: Props) => {
+  // Labels translate per render (module-level translate() would freeze the
+  // locale at import time); option values stay the raw backend query keys.
+  const entityTypeOptions = Object.keys(mockedPermissions.availableEntityTypes).map((key) => ({
+    label: SHARED_ENTITY_LABELS[key] ? translate(SHARED_ENTITY_LABELS[key]) : key,
+    value: key,
+  }));
+  const capabilityOptions = Object.keys(mockedPermissions.availableCapabilities).map((key) => ({
+    label: CAPABILITY_LABELS[key] ? translate(CAPABILITY_LABELS[key]) : key,
+    value: key,
+  }));
 
-const SharedEntitiesFilter = ({ onSearch, onFilter }: Props) => (
-  <>
-    <StyledSearchForm
-      onReset={() => onSearch('')}
-      onSearch={onSearch}
-      queryHelpComponent={<SharedEntitiesQueryHelper />}
-      topMargin={0}
-    />
+  return (
+    <>
+      <StyledSearchForm
+        onReset={() => onSearch('')}
+        onSearch={onSearch}
+        queryHelpComponent={<SharedEntitiesQueryHelper />}
+        topMargin={0}
+      />
 
-    <Filters>
-      <SelectWrapper>
-        <label htmlFor="entity-type-select">{translate('Entity Type')}</label>
-        <StyledSelect
-          inputId="entity-type-select"
-          onChange={(entityType: string) => onFilter('entity_type', entityType)}
-          options={entityTypeOptions}
-          placeholder={translate('Filter entity types')}
-        />
-      </SelectWrapper>
-      <SelectWrapper>
-        <label htmlFor="capability-select">{translate('Capability')}</label>
-        <StyledSelect
-          inputId="capability-select"
-          onChange={(capability: string) => onFilter('capability', capability)}
-          options={capabilityOptions}
-          placeholder={translate('Filter capabilities')}
-        />
-      </SelectWrapper>
-    </Filters>
-  </>
-);
+      <Filters>
+        <SelectWrapper>
+          <label htmlFor="entity-type-select">{translate('Entity Type')}</label>
+          <StyledSelect
+            inputId="entity-type-select"
+            onChange={(entityType: string) => onFilter('entity_type', entityType)}
+            options={entityTypeOptions}
+            placeholder={translate('Filter entity types')}
+          />
+        </SelectWrapper>
+        <SelectWrapper>
+          <label htmlFor="capability-select">{translate('Capability')}</label>
+          <StyledSelect
+            inputId="capability-select"
+            onChange={(capability: string) => onFilter('capability', capability)}
+            options={capabilityOptions}
+            placeholder={translate('Filter capabilities')}
+          />
+        </SelectWrapper>
+      </Filters>
+    </>
+  );
+};
 
 export default SharedEntitiesFilter;

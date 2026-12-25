@@ -256,5 +256,14 @@
   "You don't have permissions to view this report.": "Nie masz uprawnień, aby wyświetlić ten raport.",
   "You don't have permissions to view this sigma rule.": "Nie masz uprawnień, aby wyświetlić tę regułę Sigma.",
   "You don't have permissions to view this user.": "Nie masz uprawnień, aby wyświetlić ten użytkownik.",
-  "You don't have permissions to {capability} this {entity}.": "Nie masz uprawnień do {capability} dla {entity}."
+  "You don't have permissions to {capability} this {entity}.": "Nie masz uprawnień do {capability} dla {entity}.",
+  "Dashboard": "Panel",
+  "Saved Search": "Zapisane wyszukiwanie",
+  "Search Filter": "Filtr wyszukiwania",
+  "Event Procedure": "Procedura zdarzenia",
+  "Sigma Rule": "Reguła Sigma",
+  "Report": "Raport",
+  "User": "Użytkownik",
+  "Viewer": "Viewer",
+  "Entity Name": "Nazwa encji"
 }

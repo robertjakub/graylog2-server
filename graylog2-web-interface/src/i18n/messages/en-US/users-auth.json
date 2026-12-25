@@ -256,5 +256,14 @@
   "You don't have permissions to view this report.": "You don't have permissions to view this report.",
   "You don't have permissions to view this sigma rule.": "You don't have permissions to view this sigma rule.",
   "You don't have permissions to view this user.": "You don't have permissions to view this user.",
-  "You don't have permissions to {capability} this {entity}.": "You don't have permissions to {capability} this {entity}."
+  "You don't have permissions to {capability} this {entity}.": "You don't have permissions to {capability} this {entity}.",
+  "Dashboard": "Dashboard",
+  "Saved Search": "Saved Search",
+  "Search Filter": "Search Filter",
+  "Event Procedure": "Event Procedure",
+  "Sigma Rule": "Sigma Rule",
+  "Report": "Report",
+  "User": "User",
+  "Viewer": "Viewer",
+  "Entity Name": "Entity Name"
 }

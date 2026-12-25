@@ -19,7 +19,9 @@ import styled from 'styled-components';
 
 import useHasEntityPermissionByGRN from 'hooks/useHasEntityPermissionByGRN';
 import { RestrictedAccessTooltip, Link } from 'components/common';
+import { SHARED_ENTITY_LABELS } from 'components/permissions/sharedEntityLabels';
 import type SharedEntity from 'logic/permissions/SharedEntity';
+import { translate } from 'i18n/translate';
 import useShowRouteFromGRN from 'routing/hooks/useShowRouteFromGRN';
 import usePluggableSharedEntityTableElements from 'hooks/usePluggableSharedEntityTableElements';
 
@@ -40,6 +42,7 @@ const SharedEntitiesOverviewItem = ({ capabilityTitle, sharedEntity: { owners, t
   const { getPluggableTableCells, pluggableAttributes } = usePluggableSharedEntityTableElements();
   const hasReadPermission = useHasEntityPermissionByGRN(id, 'read');
   const hasEditPermission = useHasEntityPermissionByGRN(id, 'edit');
+  const typeLabel = SHARED_ENTITY_LABELS[type] ? translate(SHARED_ENTITY_LABELS[type]) : type;
   const hasRequiredPermission = () => {
     switch (type) {
       case 'user':
@@ -65,7 +68,7 @@ const SharedEntitiesOverviewItem = ({ capabilityTitle, sharedEntity: { owners, t
           )}
         </NameColumnWrapper>
       </td>
-      <td className="limited">{type}</td>
+      <td className="limited">{typeLabel}</td>
       <OwnersCell owners={owners} />
       <td className="limited">{capabilityTitle}</td>
       {pluggableAttributes && getPluggableTableCells(id, type)}

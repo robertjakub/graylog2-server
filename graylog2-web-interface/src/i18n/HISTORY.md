@@ -144,26 +144,23 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
-## 2026-12-25 — `Toggle validation error explanation` rename parked for the review pass (decision C)
+## 2026-12-25 — two-line chart ticks: `<br>`, not `\n`
 
-Investigated the last deferred half of decision 3 (the en-US source cleanup).
-The oddity is real but small: `QueryValidationDisplay`'s error-state tooltip
-key `Toggle validation error explanation` is not parallel with its siblings
-(`… warning`, `… information`), and the distinction it implies does not exist
-— all three states open the same explanations popover, and the popover header
-renders the bare capitalized status ("Error"), so "explanation" is a leftover
-of the pre-migration `Toggle validation ${…}` template. It also makes the
-translations heavy (de *Validierungsfehlererklärung umschalten*, pl
-*Przełącz wyjaśnienie błędu walidacji* — both already ⚠ in the review queue).
+The sub-day tick labels in `trafficGraphLayout.getXTicks` already intended to
+mirror Plotly's default two-line tick (time over date) — but the separator was
+`\n`, which Plotly's `buildSVGText` replaces with a plain space
+(svg_text_utils.js: "Chrome and FF display \n, \r, or \r\n as a space"), so the
+ticks rendered on one line ("04:00:00 25 gru 2026"). The tspan line-break token
+is `<br>` (`BR_TAG` → `newLine()`), the same token Plotly's own two-line date
+ticks inject (`axes.js formatDate`: `dateStr += '<br>' + headStr`). Separator
+switched; the three test assertions updated. Affects every `getXTicks` consumer
+(TrafficGraph axis, XYPlot axis).
 
-**Decision C (maintainer):** don't rename now — bundle it with the native
-review pass, since these three strings are in the review queue anyway. If the
-reviewer signs off on the current wording, nothing changes; if they prefer the
-parallel form, the rename is mechanical: `Toggle validation error` across the
-5 catalogs (in place, key-order gate) + 1 call site + en-GB re-derivation; the
-test query `/Toggle validation/` is a prefix regex and survives any suffix.
-Likely lighter values then: de *Validierungsfehler umschalten*, pl *Przełącz
-błąd walidacji*, fr *Basculer l’erreur de validation* — clearing two ⚠ flags.
+Still open, not this change: the hover tooltip date line goes through Plotly's
+bundled English d3 (default strftime / `hoverformat`), so a Polish UI tooltip
+shows "Dec 25, 2026" while the axis says "25 gru 2026". Plotly has no locale
+hook for it; localizing would need hovertemplate/customdata surgery that
+replaces the whole hover content — parked pending a maintainer decision.
 
 ## 2026-12-25 — SharedEntitiesOverview i18n batch (manual sweep) + GRNType sync
 
@@ -215,6 +212,27 @@ warning about the shape. (The rawStrings gate was unaffected.)
 Gates: tsc clean, eslint clean, i18n 6 suites / 42 tests, detector 7/7
 adjudicated (`--strict` exit 0), full jest 946 suites / 5,388 passed / 2
 skipped.
+
+## 2026-12-25 — `Toggle validation error explanation` rename parked for the review pass (decision C)
+
+Investigated the last deferred half of decision 3 (the en-US source cleanup).
+The oddity is real but small: `QueryValidationDisplay`'s error-state tooltip
+key `Toggle validation error explanation` is not parallel with its siblings
+(`… warning`, `… information`), and the distinction it implies does not exist
+— all three states open the same explanations popover, and the popover header
+renders the bare capitalized status ("Error"), so "explanation" is a leftover
+of the pre-migration `Toggle validation ${…}` template. It also makes the
+translations heavy (de *Validierungsfehlererklärung umschalten*, pl
+*Przełącz wyjaśnienie błędu walidacji* — both already ⚠ in the review queue).
+
+**Decision C (maintainer):** don't rename now — bundle it with the native
+review pass, since these three strings are in the review queue anyway. If the
+reviewer signs off on the current wording, nothing changes; if they prefer the
+parallel form, the rename is mechanical: `Toggle validation error` across the
+5 catalogs (in place, key-order gate) + 1 call site + en-GB re-derivation; the
+test query `/Toggle validation/` is a prefix regex and survives any suffix.
+Likely lighter values then: de *Validierungsfehler umschalten*, pl *Przełącz
+błąd walidacji*, fr *Basculer l’erreur de validation* — clearing two ⚠ flags.
 
 ## 2026-12-25 — rawStrings detector promoted to a CI gate
 

@@ -144,6 +144,29 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-25 — Batch B decision 1 = Option B: ViewHeader + QueryValidationDisplay per-type keys
+
+The next two Batch B runtime-interpolation sites (after RelativeRangeValueInput) are
+implemented under **Option B** — per-type / per-state keys — the maintainer's choice over
+a single interpolated `{type}` key: zero article-less French, at ~2× the keys.
+
+- **ViewHeader ×3** — the `typeText` (`view.type.toLowerCase()`) interpolation is gone; an
+  `isDashboard = view?.type === 'DASHBOARD'` selection drives per-type keys. The catalog
+  already held `Save search` / `Save dashboard` / `Editing saved search` fully translated
+  (fr with articles) — **reused**; added `Editing saved dashboard`, `Edit search {title}
+  metadata`, `Edit dashboard {title} metadata` (`{title}` = the view name). This confirmed
+  B was the design the catalog was already built for.
+- **QueryValidationDisplay ×1** — `validationTitle()` now returns a fully translated
+  per-state string; added `Toggle validation warning` / `… information` /
+  `… error explanation`. The de renderings follow the *… umschalten* compound precedent,
+  but *Validierungsinformation* / *Validierungsfehlererklärung* are heavy — flagged ⚠ for
+  native review (as is pl *informację walidacji*).
+
+6 new keys × 5 locales (search.json), en-GB re-derived. Detector **17 → 13** (R2 10 → 6;
+the remaining 6 are AbsoluteTimeInput ×5 + RestrictedAccessTooltip ×1, parked on decisions
+2/3/4). Gates: tsc clean, eslint clean, 40/40 i18n, full jest 945/5386/2. Tracked in
+`REVIEW-batchB-worksheet.md`.
+
 ## 2026-12-25 — backlog cleanup: load-balancer key, untranslated collectors help, processing stragglers, `changed do` typo
 
 Cleared the four flagged backlog items:

@@ -144,6 +144,23 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4: the interpolated-JSX-text blind spot gets a rule (report-only, 60-finding backlog)
+
+The third documented blind spot (a sentence split by {expression} children —
+the datanode-migration class) now has a detector rule: R4 flags prose-like
+JSX text (>=3 word-like tokens, no code punctuation, printable charset) whose
+element interleaves {expression} children. Measurement first: 60 candidates,
+all real fragments ("Not applicable on…", "not visible due to permissions.",
+"Correct or remove the value…").
+
+The rule ships REPORT-ONLY: adjudicate() routes R4 findings to a reportOnly
+channel that never gates, mirroring the promotion pattern that took R2/R3 to
+--strict once their backlogs emptied. The summary line now reports gated vs
+report-only counts; --strict stays green at 10 adjudicated / 0 / 0. Promotion
+to the gate is the burn-down completion gate: each of the 60 needs a
+sentence-level message (like DataNodesIntro), not fragment wrapping, so the
+burn-down is queued as a batch in STATUS.
+
 ## 2026-12-26 — R2's unbraced-string gap closed; the attribute leaks fixed at source
 
 The detector's R2 string branch required a JsxExpression initializer, but

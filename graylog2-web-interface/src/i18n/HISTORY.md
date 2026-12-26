@@ -144,6 +144,23 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 2: backlog 54 → 46; ICU plurals enter the toolkit
+
+Slice 2 fixes eight findings across seven components: SourceStatusSection
+("Not applicable on {os}"), IngestEndpointStatus (two strings, both rebuilt as
+ICU {count, plural} messages — the first plural blocks in the catalog for this
+shape), RestartGraylog (segmented run), StopMessageProcessing ("{product}
+processing is stopped."), AggregationForm (four prose runs around the inline
+<code>/<em> decoration), MetricsComponent and RuleBuilderBlock (modal title
+with {type}/{order}). Eleven new common.json keys ×5 locales (en-GB
+re-derived), provisional ⚠.
+
+Decision recorded: the EventSummaryTemplateHelp example output
+("… failed to login … times") stays English by intent — it illustrates the
+rendered event-summary shape, whose variables resolve to backend values; it
+remains in the report-only backlog as a known keep-EN string rather than a
+leak to burn.
+
 ## 2026-12-26 — R4 burn-down, slice 1: seven keys, backlog 60 → 54
 
 First slice of the interpolated-text burn-down: RolesOverview ("Found {total}

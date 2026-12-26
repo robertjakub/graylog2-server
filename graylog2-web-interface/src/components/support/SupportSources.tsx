@@ -33,7 +33,7 @@ const SupportSources = () => (
   <div className="support-sources">
     <h2>{translate('Need help?')}</h2>
     <p>
-      Do not hesitate to consult the Graylog community if your questions are not answered in the{' '}
+      {translate('Do not hesitate to consult the Graylog community if your questions are not answered in the')}{' '}
       <DocumentationLink page={DocsHelper.PAGES.WELCOME} text={translate('documentation')} />.
     </p>
 

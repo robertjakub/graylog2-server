@@ -81,7 +81,7 @@ const ReplayedSearch = ({
   if (total === 0) {
     return (
       <AlertWrapper bsStyle="info">
-        You have removed all events from the list. You can now return back by clicking{' '}
+        {translate('You have removed all events from the list. You can now return back by clicking')}{' '}
         <Button bsStyle="link" onClick={onReturnClick}>
           {translate('Back to events')}
         </Button>{' '}

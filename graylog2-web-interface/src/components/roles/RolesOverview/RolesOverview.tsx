@@ -125,7 +125,9 @@ const RolesOverview = () => {
             <h2>{t('Roles')}</h2>
             {isFetching && <LoadingSpinner text="" delay={0} />}
           </Header>
-          <p className="description">Found {paginatedRoles.pagination.total} roles on the system.</p>
+          <p className="description">
+            {t('Found {total} roles on the system.', { total: paginatedRoles.pagination.total })}
+          </p>
           <StyledPaginatedList totalItems={paginatedRoles.pagination.total}>
             <DataTable
               id="roles-overview"

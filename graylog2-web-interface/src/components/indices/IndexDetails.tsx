@@ -105,9 +105,11 @@ const IndexDetails = ({ index, indexName, indexRange = undefined, indexSetId = u
     <div className="index-info">
       <IndexRangeSummary indexRange={indexRange} />{' '}
       <HideOnCloud>
-        {NumberUtils.formatNumber(index.all_shards.segments)} segments,{' '}
-        {NumberUtils.formatNumber(index.all_shards.open_search_contexts)} open search contexts,{' '}
-        {NumberUtils.formatNumber(index.all_shards.documents.deleted)} deleted messages
+        {t('{segments} segments, {contexts} open search contexts, {deleted} deleted messages', {
+          segments: NumberUtils.formatNumber(index.all_shards.segments),
+          contexts: NumberUtils.formatNumber(index.all_shards.open_search_contexts),
+          deleted: NumberUtils.formatNumber(index.all_shards.documents.deleted),
+        })}
         <Row style={{ marginBottom: '10' }}>
           <Col md={4} className="shard-meters">
             <ShardMeter title={t('Primary shard operations')} shardMeter={index.primary_shards} />

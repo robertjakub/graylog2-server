@@ -55,7 +55,7 @@ const DependenciesWarning = ({ missingDependencies, availableGrantees }: Props) 
           return (
             grantee && (
               <li key={grantee.id}>
-                {_cap(grantee.type)} <i>{grantee.title}</i> needs access to
+                {_cap(grantee.type)} <i>{grantee.title}</i> {translate('needs access to')}
                 {dependencyList.map((dependency) => (
                   <List key={dependency.id}>
                     <li>

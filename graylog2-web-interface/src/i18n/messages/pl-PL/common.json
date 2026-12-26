@@ -982,5 +982,12 @@
   "Hex color": "Kolor hex",
   "Main": "Główna treść",
   "Utility": "Narzędzia",
-  "Type a metric name to filter…": "Wpisz nazwę metryki do filtrowania…"
+  "Type a metric name to filter…": "Wpisz nazwę metryki do filtrowania…",
+  "Found {total} roles on the system.": "Znaleziono {total} role w systemie.",
+  "This {entityTypeTitle} is not shared with others.": "Ten element {entityTypeTitle} nie jest udostępniony innym.",
+  "Could not load sharing information.": "Nie udało się załadować informacji o udostępnianiu.",
+  "{segments} segments, {contexts} open search contexts, {deleted} deleted messages": "{segments} segmentów, {contexts} otwarte konteksty wyszukiwania, {deleted} usunięte wiadomości",
+  "You have removed all events from the list. You can now return back by clicking": "Wszystkie zdarzenia zostały usunięte z listy. Możesz teraz wrócić, klikając",
+  "Do not hesitate to consult the Graylog community if your questions are not answered in the": "Jeśli odpowiedzi na Twoje pytania nie znalazły się w",
+  "needs access to": "potrzebuje dostępu do"
 }

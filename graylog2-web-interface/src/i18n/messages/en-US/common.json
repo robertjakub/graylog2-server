@@ -982,5 +982,12 @@
   "Hex color": "Hex color",
   "Main": "Main",
   "Utility": "Utility",
-  "Type a metric name to filter…": "Type a metric name to filter…"
+  "Type a metric name to filter…": "Type a metric name to filter…",
+  "Found {total} roles on the system.": "Found {total} roles on the system.",
+  "This {entityTypeTitle} is not shared with others.": "This {entityTypeTitle} is not shared with others.",
+  "Could not load sharing information.": "Could not load sharing information.",
+  "{segments} segments, {contexts} open search contexts, {deleted} deleted messages": "{segments} segments, {contexts} open search contexts, {deleted} deleted messages",
+  "You have removed all events from the list. You can now return back by clicking": "You have removed all events from the list. You can now return back by clicking",
+  "Do not hesitate to consult the Graylog community if your questions are not answered in the": "Do not hesitate to consult the Graylog community if your questions are not answered in the",
+  "needs access to": "needs access to"
 }

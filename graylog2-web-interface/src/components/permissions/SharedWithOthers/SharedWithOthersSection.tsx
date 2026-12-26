@@ -18,6 +18,7 @@ import * as React from 'react';
 import styled from 'styled-components';
 
 import { Spinner } from 'components/common';
+import { translate } from 'i18n/translate';
 import { CAPABILITY_TITLES } from 'logic/permissions/Capability';
 import {
   GranteeInfo,
@@ -47,11 +48,11 @@ const SharedWithOthersSection = ({ grn, entityTypeTitle }: Props) => {
   }
 
   if (isError) {
-    return <p>Could not load sharing information.</p>;
+    return <p>{translate('Could not load sharing information.')}</p>;
   }
 
   if (!data?.length) {
-    return <p>This {entityTypeTitle} is not shared with others.</p>;
+    return <p>{translate('This {entityTypeTitle} is not shared with others.', { entityTypeTitle })}</p>;
   }
 
   return (

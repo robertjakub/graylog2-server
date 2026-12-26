@@ -274,15 +274,18 @@ async function discoverMode(route, locale) {
           const out = [];
           for (const el of document.querySelectorAll('button, li, [role="option"], [role="menuitem"]')) {
             if (el.getClientRects().length === 0 || el.closest('header')) continue;
+            if (el.hasAttribute('data-qa-pre')) continue; // marked pre-click: not new
             if (!inMenu(el)) continue;
             const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
             if (t && t.length >= 4) out.push(t);
           }
-          return Array.from(new Set(out));
+          const uniq = Array.from(new Set(out));
+          document.querySelectorAll('[data-qa-pre]').forEach((el) => el.removeAttribute('data-qa-pre'));
+          return uniq;
         });
         const menuCandidates = menuItems.filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
         if (menuItems.length) {
-          console.log('  MENU-ITEMS', menuItems.length, menuCandidates.length ? `(${menuCandidates.length} candidate(s))` : '(clean)');
+          console.log('  MENU-ITEMS', menuItems.length, menuCandidates.length ? `(${menuCandidates.length} candidate(s))` : '(clean)', JSON.stringify(menuItems.slice(0, 8)));
           for (const c of menuCandidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
           if (menuCandidates.length) findings.discovered.push({ trigger: `${label} (menu)`, candidates: menuCandidates });
         }
@@ -393,6 +396,13 @@ async function discoverMode(route, locale) {
     // one misbehaving control must not kill the run (a hung evaluate once
     // took down the whole node-page sweep)
     try {
+    // Pre-mark visible menu-like elements so the NO-MODAL harvest can diff:
+    // only NEWLY visible items (the dropdown the click opened) are harvested.
+    await page.evaluate(() => {
+      document.querySelectorAll('[role="menuitem"], li, button, [role="option"]').forEach((el) => {
+        if (el.getClientRects().length > 0) el.setAttribute('data-qa-pre', '1');
+      });
+    });
     const urlBefore = page.url();
     const clicked = await page.evaluate((t) => {
       const el = Array.from(document.querySelectorAll('button, a[role="button"], a')).find(

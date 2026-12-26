@@ -160,10 +160,12 @@ const KEEP_EN = new Map([
 
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
 
-// Rules measured but not yet gated. Empty since 2026-12-26: R4's burn-down
-// backlog reached zero (slices 1-8) and R4 was promoted to the gated channel.
-// The mechanism stays for future report-only rules.
-const REPORT_ONLY_RULES = new Set();
+// Rules measured but not yet gated. R4 was promoted to the gated channel on
+// 2026-12-26 (burn-down slices 1-8). R5 (raw TS-logic validation strings —
+// the FleetFormModal `errors.name = '...'` class, invisible to the JSX
+// scanners R1/R2 and to the runtime harvest) joins report-only with its
+// initial backlog — promote once burned to zero.
+const REPORT_ONLY_RULES = new Set(['R5 raw-ts-validation-string']);
 
 // R4 prose heuristic: >=3 word-like tokens, no code punctuation, printable
 // charset only. Population burned to zero 2026-12-26 (60 measured, slices 1-8);
@@ -299,6 +301,23 @@ function analyzeFile(filePath) {
       }
     }
 
+    // R5: raw string literals assigned to error-ish targets in TS logic
+    // (errors.name = '...') — the FleetFormModal class: invisible to R1/R2
+    // (JSX scanners) and to the runtime harvest (validation strings render
+    // only when validation fires). Narrow by design: property-access LHS on
+    // an errors-ish object or an error-ish property, literal RHS.
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      const lhs = node.left;
+      const rhs = node.right;
+      if (ts.isPropertyAccessExpression(lhs) && (ts.isStringLiteral(rhs) || ts.isNoSubstitutionTemplateLiteral(rhs))) {
+        const objName = lhs.expression.getText();
+        const propName = lhs.name.text;
+        if ((/^errors?$/i.test(objName) || /error/i.test(propName)) && /[A-Za-z]{3,}/.test(rhs.text)) {
+          push('R5 raw-ts-validation-string', node, `${lhs.getText()}=${rhs.text.slice(0, 60)}`);
+        }
+      }
+    }
+
     // R4: prose JSX text interleaved with {expression} children
     if (ts.isJsxText(node)) {
       const text = node.getText().trim();
@@ -358,7 +377,7 @@ if (require.main === module) {
   );
   for (const key of stale) console.log(`  STALE adjudication (no longer matches): ${key}`);
   if (reportOnly.length) {
-    console.log(`\nR4 report-only backlog: ${reportOnly.length} findings (promotion gate: burn to zero)`);
+    console.log(`\nREPORT-ONLY backlog: ${reportOnly.length} findings (promotion gate: burn to zero)`);
     for (const f of reportOnly.slice(0, 12)) console.log(`  R4 ${f.file}:${f.line}  ${f.snippet}`);
   }
   /* eslint-enable no-console */

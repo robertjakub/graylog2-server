@@ -524,3 +524,16 @@ need a required-marked modal / a toast-emitting flow, e.g. input launch).
    state so later dropdown clicks don't open popovers (the probe on a fresh
    page sees all 15 column items; discover sees none). A re-navigate between
    controls (or closing all overlays before each click) would isolate it.
+
+## Round-3 follow-ups (2026-12-26)
+
+1. R5 burn-down: 18 findings across 9 files (report-only). Burn to zero,
+   then promote (R4 precedent). 'Name is required' x3 can reuse the existing
+   lookup-tables key; the rest need new keys x4 locales.
+2. Popover harvest timing: verify the popover opened before harvesting
+   (longer post-re-navigation wait, or waitForSelector on the popover root);
+   the fresh-page probe collects all 15 column items, discover collects none
+   of them yet.
+3. R5 walker scope: .tsx only — .ts validation modules (pure logic files)
+   are uns scanned; widening the walker would also surface R1-R4 .ts findings
+   (larger backlog decision).

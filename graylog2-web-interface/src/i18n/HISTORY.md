@@ -2809,3 +2809,11 @@ required' validation string was wrapped (reusing an existing key), and the
 toast observer proved its positive case on an inputs run. The validation-
 harvest positive case and the Mantine popover content harvest remain open
 with concrete follow-ups recorded.
+
+2026-12-26 (cont.) — Round three: discover re-navigates between controls
+(partial popover fix — the junk harvest is gone, popover content still needs
+a timing follow-up); the validation harvest switched from empty-submit to
+focus+blur triggers and proved its positive case on /streams (4 inputs
+touched, 1 error string harvested, zero side effects); and R5 (raw TS-logic
+validation strings, the FleetFormModal class) landed report-only with an
+18-finding backlog across 9 files.

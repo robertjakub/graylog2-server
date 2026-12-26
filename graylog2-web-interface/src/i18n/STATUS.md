@@ -559,3 +559,30 @@ only class 1 was actionable in this batch:
       content); real Mantine popover items remain invisible in the discover
       context — likely state pollution from the modal cycle (a re-navigate
       between controls would isolate it). Follow-up.
+20. **Round 3 (queue #1/#2/#3)**:
+    - **Popover state isolation**: controls re-navigate between iterations
+      (the modal cycle polluted the page). Effect: the old junk harvest (2
+      pre-existing elements per dropdown) is gone; the harvest now reports 1
+      re-rendered trigger item ("More arrow_drop_down") — real Mantine
+      popover content still isn't collected in the discover context (a fresh
+      page collects all 15 column items). Remaining gap: post-re-navigation
+      timing / click targets. Follow-up: longer wait + verify the popover
+      opened before harvesting.
+    - **Validation harvest — POSITIVE CASE PROVEN**: the empty-submit
+      mechanism was replaced with focus+blur triggers (the touched pattern
+      renders field errors without any submit — zero side effects on every
+      form, including disabled-submit ones like FleetFormModal's
+      `disabledSubmit={isValidating || !isValid}`). /streams:
+      VALIDATION-CHECK inputs-touched=4 -> VALIDATION 1 error string, 0
+      candidates (en). Silent-path logging added (VALIDATION-CHECK always
+      logs touched count).
+    - **R5 raw-ts-validation-string** (report-only): quoted literals
+      assigned to error-ish targets in TS logic — the FleetFormModal class,
+      invisible to R1/R2 (JSX scanners) and to the runtime harvest. Initial
+      backlog: **18 findings across 9 files** (Name/Fleet is required,
+      Invalid URL, Must be a number., ...); the already-fixed FleetFormModal
+      correctly does not reappear. Promotion gate: burn to zero (R4
+      precedent). The walker scans .tsx only — .ts validation modules are a
+      recorded gap.
+    - /fleets control-set flake noted: one run enumerated 6 controls vs 11
+      (the Create-fleet button absent at enumeration — load-timing flake).

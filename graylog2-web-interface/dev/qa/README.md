@@ -18,9 +18,9 @@ round-trips against real backend state.
 | script | what it does |
 | --- | --- |
 | `yarn qa:crawl` / `yarn qa:crawl:pl` | visit every route harvested from the live nav menus; screenshot each; report crashes. For non-en locales also flag untranslated texts (see below) |
-| `yarn qa:crud` | create → verify → delete a `qa-crud-*` stream; self-cleaning, warns loudly on leftovers. Other entities: `node dev/qa/crud.cjs <streams\|dashboards\|all>` (dashboards WIP, see below) |
+| `yarn qa:crud` | create → verify → delete a `qa-crud-*` stream **and** dashboard (default run); self-cleaning, warns loudly on leftovers. Other entities: `node dev/qa/crud.cjs <streams\|dashboards\|inputs\|searches\|all>` |
 
-Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs [streams|dashboards|all] [locale]`.
+Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs [streams|dashboards|inputs|searches|all] [locale]`.
 
 ## Untranslated detection
 
@@ -60,24 +60,46 @@ its name and URL and makes the run exit non-zero. Adding an entity = one entry
 in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
-Coverage: **streams** works end-to-end. **dashboards**, **inputs** and
-sources/fleets are WIP; probe findings from 2026-12-26 headless runs:
+Coverage: **streams**, **dashboards**, **inputs** and **searches** all work
+end-to-end (2026-12-26 probe cycles, en + pl). The default run covers streams +
+dashboards; inputs (starts a real GELF UDP listener, self-cleaned) and searches
+are opt-in. Trigger regexes carry de/pl/fr variants from the catalogs, so the
+driver runs under any locale; the input *type* name (`GELF UDP`) and the
+`configuration[title]` field are locale-independent. **sources/fleets**: not
+probed yet.
 
-- **dashboards**: `/dashboards/new` opens the dashboard *editor* — no title
-  input anywhere; the title shows in the breadcrumb as "Unsaved Dashboard".
-  The toolbar has `Save` / `Save as` buttons, but a headless click on `Save`
-  produced no dialog and no inputs within the wait window (possibly disabled
-  until the dashboard has widgets, or a portal modal). Interactive
-  investigation needed before `create()` can work.
-- **inputs**: clicking `Launch new input` on `/system/inputs` produced neither
-  a modal nor a route change within the wait window; the page's
-  `react-select-*` input is the table's type *filter*, not a wizard select.
-  Row actions are `Stop input` / `More`. Re-probe with longer waits and a
-  `[role="dialog"]` check before writing the adapter.
-- **sources/fleets**: not probed yet.
+Probe lessons (why earlier headless runs produced false negatives — keep these
+in mind when adding entities):
 
-These are documented leads, not silently skipped gaps: each needs one more
-probe cycle before an adapter lands.
+- **react-select needs a real mouse click** (`page.mouse.click` on the control's
+  bounding box); synthetic `dispatchEvent` never opens the menu. Options are
+  virtualized (react-window), so type a filter into the select's input first,
+  then click the option by its `react-select-N-option-K` id.
+- **Save dialogs are portal popovers/modals** (Mantine), not in-place forms:
+  detect them by *content* (e.g. the modal containing `#title` or the expected
+  body text), never as "the first `[role=dialog]`" — another modal (like the
+  auto-opening Input Setup Wizard) may co-occupy the modal layer.
+- **`Save` is disabled on new views** (search popover aside, the dashboard
+  editor's `SaveDashboardButton` has `disabled={… || isNewView || …}`); the
+  working path is `Save as` → `DashboardPropertiesModal` → `Create dashboard`.
+- The input configuration form renders **inside a Mantine modal**, and its
+  `Launch new input` button stays disabled until the async `fetchInputType`
+  resolves — poll for `!disabled`, don't fixed-sleep.
+- **Form field names/ids are data keys, never UI text**: a 2026-12-26 pl-PL
+  probe caught `TitleField` deriving `name`/`id` from `t('title')`, so the
+  field rendered as `configuration[tytuł]` / `…GELFUDPInput-tytuł` under pl
+  (fixed in `TitleField.tsx` — stable literal; label stays translated via
+  `optionableLabel`). The adapter selects the title field with a
+  locale-independent fallback (`input[id$="-title"]`) as a guard.
+- **Input Setup Wizard opens automatically** after input creation when the
+  feature flag is on; close it with `Escape` before touching row actions.
+- **ConfirmDialog's confirm button is localized** (`translate('Confirm')`
+  default, or a call-site `btnConfirmText`): match en/de/pl/fr variants
+  (`confirm|bestätigen|potwierdź|confirmer|delete|…`), scoped to the
+  content-matched modal.
+- searches have **no overview route**: the adapter verifies/deletes through the
+  same-origin views API (`/api/views`, `DELETE` needs the `X-Requested-By`
+  CSRF header) — the UI create flow is the regression-sensitive part anyway.
 
 Dev-server note: create forms and editors are lazy chunks; on a cold dev server
 they compile for seconds to minutes, so the driver waits on route/input

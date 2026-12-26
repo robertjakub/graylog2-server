@@ -1000,5 +1000,16 @@
   "as Group by Field and an alert will be triggered": "as Group by Field and an alert will be triggered",
   "with more than 5 failed log-in attempts.": "with more than 5 failed log-in attempts.",
   "Attempts to retrieve them will continue in the background.": "Attempts to retrieve them will continue in the background.",
-  "Insert new action {type} action N°{order}": "Insert new action {type} action N°{order}"
+  "Insert new action {type} action N°{order}": "Insert new action {type} action N°{order}",
+  "are currently in the journal, in": "are currently in the journal, in",
+  "segments.": "segments.",
+  "have been appended in the last second,": "have been appended in the last second,",
+  "have been read in the last second.": "have been read in the last second.",
+  "The JVM is using": "The JVM is using",
+  "of": "of",
+  "heap space and will not attempt to use more than": "heap space and will not attempt to use more than",
+  "Select the rules evaluated on this stage, or create one in the": "Select the rules evaluated on this stage, or create one in the",
+  "No collectors compatible with {os}": "No collectors compatible with {os}",
+  "Stream Rules on this stream are currently paused and will not take effect.": "Stream Rules on this stream are currently paused and will not take effect.",
+  "Would you like to start stream": "Would you like to start stream"
 }

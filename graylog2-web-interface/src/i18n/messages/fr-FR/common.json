@@ -1000,5 +1000,16 @@
   "as Group by Field and an alert will be triggered": "comme Group by Field et une alerte sera déclenchée",
   "with more than 5 failed log-in attempts.": "avec plus de 5 tentatives de connexion échouées.",
   "Attempts to retrieve them will continue in the background.": "Les tentatives de récupération continueront en arrière-plan.",
-  "Insert new action {type} action N°{order}": "Insérer une nouvelle action {type} action n° {order}"
+  "Insert new action {type} action N°{order}": "Insérer une nouvelle action {type} action n° {order}",
+  "are currently in the journal, in": "se trouvent actuellement dans le journal, dans",
+  "segments.": "segments.",
+  "have been appended in the last second,": "ont été ajoutés durant la dernière seconde,",
+  "have been read in the last second.": "ont été lus durant la dernière seconde.",
+  "The JVM is using": "La JVM utilise",
+  "of": "de",
+  "heap space and will not attempt to use more than": "de l’espace de tas et n’utilisera pas plus de",
+  "Select the rules evaluated on this stage, or create one in the": "Sélectionnez les règles évaluées sur cette étape, ou créez-en une sur la",
+  "No collectors compatible with {os}": "Aucun collecteur compatible avec {os}",
+  "Stream Rules on this stream are currently paused and will not take effect.": "Les règles de stream de ce flux sont actuellement en pause et ne prendront pas effet.",
+  "Would you like to start stream": "Souhaitez-vous démarrer le flux"
 }

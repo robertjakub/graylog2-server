@@ -133,11 +133,10 @@ const JournalDetails = ({ nodeId }: Props) => {
           ]}
         />
         {overcommittedWarning}
-        <strong>{numeral(metrics.entriesUncommitted).format('0,0')} unprocessed messages</strong> are currently in the
-        journal, in {metrics.segments} segments.
+        <strong>{numeral(metrics.entriesUncommitted).format('0,0')} unprocessed messages</strong> {t('are currently in the journal, in')} {metrics.segments} {t('segments.')}
         <br />
-        <strong>{numeral(metrics.append).format('0,0')} messages</strong> have been appended in the last second,{' '}
-        <strong>{numeral(metrics.read).format('0,0')} messages</strong> have been read in the last second.
+        <strong>{numeral(metrics.append).format('0,0')} messages</strong> {t('have been appended in the last second,')}{' '}
+        <strong>{numeral(metrics.read).format('0,0')} messages</strong> {t('have been read in the last second.')}
       </Col>
     </Row>
   );

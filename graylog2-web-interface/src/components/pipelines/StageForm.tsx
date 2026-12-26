@@ -106,7 +106,7 @@ const StageForm = ({
 
   const rulesHelp = (
     <span>
-      Select the rules evaluated on this stage, or create one in the{' '}
+      {t('Select the rules evaluated on this stage, or create one in the')}{' '}
       <Link to={Routes.SYSTEM.PIPELINES.RULES}>{t('Pipeline Rules page')}</Link>.
     </span>
   );

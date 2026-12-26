@@ -1000,5 +1000,16 @@
   "as Group by Field and an alert will be triggered": "jako pole Group by i alert zostanie wyzwolony",
   "with more than 5 failed log-in attempts.": "z więcej niż 5 nieudanych prób logowania.",
   "Attempts to retrieve them will continue in the background.": "Próby ich pobrania będą trwać w tle.",
-  "Insert new action {type} action N°{order}": "Wstaw nową akcję {type} akcji nr {order}"
+  "Insert new action {type} action N°{order}": "Wstaw nową akcję {type} akcji nr {order}",
+  "are currently in the journal, in": "znajdują się obecnie w dzienniku, w",
+  "segments.": "segmentach.",
+  "have been appended in the last second,": "zostały dodane w ostatniej sekundzie,",
+  "have been read in the last second.": "zostały odczytane w ostatniej sekundzie.",
+  "The JVM is using": "JVM używa",
+  "of": "z",
+  "heap space and will not attempt to use more than": "przestrzeni sterty i nie spróbuje używać więcej niż",
+  "Select the rules evaluated on this stage, or create one in the": "Wybierz reguły oceniane na tym etapie lub utwórz nową na",
+  "No collectors compatible with {os}": "Brak kompatybilnych collectorów z {os}",
+  "Stream Rules on this stream are currently paused and will not take effect.": "Reguły strumienia dla tego strumienia są obecnie wstrzymane i nie wejdą w życie.",
+  "Would you like to start stream": "Czy chcesz uruchomić strumień"
 }

@@ -43,11 +43,11 @@ const StartStreamAfterRuleCreateDialog = ({
     isSubmitting={isSubmitting}
     onConfirm={onConfirm}
     onCancel={onCancel}>
-    Stream Rules on this stream are currently paused and will not take effect.
+    {translate('Stream Rules on this stream are currently paused and will not take effect.')}
     {streamTitle ? (
       <>
         {' '}
-        Would you like to start stream <strong>{streamTitle}</strong>?
+        {translate('Would you like to start stream')} <strong>{streamTitle}</strong>?
       </>
     ) : (
       ' Would you like to start this stream?'

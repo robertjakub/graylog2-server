@@ -118,9 +118,9 @@ const JvmHeapUsage = ({ nodeId }: Props) => {
 
       detail = (
         <p>
-          The JVM is using <Blob className="used-memory" />
-          <strong> {NumberUtils.formatBytes(usedMemory)}</strong> of <Blob className="committed-memory" />
-          <strong> {NumberUtils.formatBytes(committedMemory)}</strong> heap space and will not attempt to use more than{' '}
+          {t('The JVM is using')} <Blob className="used-memory" />
+          <strong> {NumberUtils.formatBytes(usedMemory)}</strong> {t('of')} <Blob className="committed-memory" />
+          <strong> {NumberUtils.formatBytes(committedMemory)}</strong> {t('heap space and will not attempt to use more than')}{' '}
           <Blob className="max-memory" />
           <strong> {NumberUtils.formatBytes(maxMemory)}</strong>
         </p>

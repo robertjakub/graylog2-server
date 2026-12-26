@@ -274,7 +274,7 @@ const CollectorsAdministration = ({
         </Row>
         <Row>
           <Col md={12}>
-            <span>No collectors compatible with {sidecar.node_details.operating_system}</span>
+            <span>{t('No collectors compatible with {os}', { os: sidecar.node_details.operating_system })}</span>
           </Col>
         </Row>
       </DisabledCollector>

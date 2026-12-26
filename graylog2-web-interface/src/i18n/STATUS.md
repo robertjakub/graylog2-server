@@ -394,3 +394,27 @@ only class 1 was actionable in this batch:
    pinned down: the runtime filter matches en-US catalog *values*, so strings
    that were never cataloged are invisible to it by construction — only
    static rules (or a human) can find those.
+9. **Dead-key sweep resolved (evidence-based)**: new runtime live-key harvest
+   (`dev/i18n/liveKeys.js`) visits every menu-harvested route under en and
+   records which catalog values actually render. Of the 17 duration-unit
+   candidates: **16 are OBSERVED** on /system/configurations and index-set
+   surfaces — live UI content, keep (deadKeys flags source literals, not
+   runtime liveness); the 17th (`"- checking every few seconds"`, common.json,
+   no leading space) is a **dead duplicate** of the alive
+   `" - checking every few seconds"` (collectors.json, leading space — the t()
+   literal matches it exactly). Duplicate deleted from all 5 locales, en-GB
+   derived. Coverage caveat: menu routes only; unobserved != dead for unvisited
+   surfaces (the alive with-space id is itself unobserved — its collector-
+   onboarding surface is outside the harvest).
+10. **LUT adapter cache leak fixed**: remove() now deletes the inline-created
+    cache after the table (/system/lookuptables/caches row menu); 7
+    pre-existing qa_crud_lut_* leftovers purged; adapter run verified
+    self-cleaning (created+removed+gone, no leftover cache rows).
+11. **modal-crawl `discover` mode**: `node dev/qa/modal-crawl.cjs discover
+    <route> [locale]` enumerates page-level controls, clicks the
+    non-destructive ones (destructive-verb blacklist, never clicked), and
+    reports DISCOVERED (modal + harvest + candidates) / NAVIGATES / NO-MODAL
+    per control — a promotion list for TRIGGERS. Validated against the fleets
+    ground truth (re-discovered "Utworz flote", 0 candidates under pl). v1
+    limitation: row-menu items are not enumerated (dropdown triggers show as
+    NO-MODAL).

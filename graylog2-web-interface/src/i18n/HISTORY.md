@@ -2747,3 +2747,12 @@ exposed the index-set template card's raw ternary Select/Selected strings
 — wrapped, 2 keys. The episode also pinned down a detection limit: the
 runtime candidate filter matches en-US catalog values, so never-cataloged
 strings are invisible to it by construction.
+
+2026-12-26 (cont.) — The dead-key question got an evidence-based answer: a new
+runtime live-key harvest (dev/i18n/liveKeys.js) showed 16 of the 17
+duration-unit candidates render on live surfaces (keep), and the 17th is a
+dead no-space duplicate of an alive leading-space id (deleted from all locales,
+en-GB derived). The LUT CRUD adapter now cleans up its inline-created cache
+(7 old leftovers purged), and modal-crawl gained a discover mode that
+enumerates a route's controls and classifies them into modal/navigate/no-op as
+a TRIGGERS promotion list (validated against the fleets ground truth).

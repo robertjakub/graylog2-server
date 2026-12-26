@@ -454,3 +454,12 @@ en-US catalog value — a raw string that was never cataloged cannot be
 flagged by either layer. A static pass for quoted string literals inside
 JSX ternaries (an R1 extension) would close the first half; the second half
 needs the dataflow/runtime-harvest answer recorded above.
+
+## liveKeys coverage (2026-12-26)
+
+The runtime live-key harvest visits menu-harvested routes only; modals and
+deeper sub-routes are outside it (the alive " - checking every few seconds" id
+is itself unobserved because its collector-onboarding surface is not visited).
+Extending the harvest to the modal-crawl trigger surfaces (fleets,
+configurations sections, index-set create) would close most of that gap before
+any future dead-key delete pass.

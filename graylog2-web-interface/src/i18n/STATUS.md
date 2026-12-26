@@ -435,3 +435,26 @@ only class 1 was actionable in this batch:
     create, 13 configurations sections, index-set create auto-open): observed
     rendered strings 1,805 -> 2,103; all 16 duration-unit ids remain OBSERVED
     (the dead-key keeps stand with wider coverage).
+13. **Probe queue (#2) resolved — mostly N/A for this UI build**:
+    - *Row-menu positive case*: streams, dashboards, and fleets expose NO
+      per-row dropdown menus — the UI's row-action idiom is bulk selection
+      (checkbox -> "Bulk actions" -> [role=menuitem] Delete), proven by the
+      CRUD adapters. discover's row-menu path stays (noise-free) but is
+      dormant on probed pages; bulk-action menus remain unexplored
+      (destructive items are blacklisted anyway).
+    - *Node-detail tab sweep*: the node page has NO tabs in this build —
+      the router mounts a single NODE_SHOW(':nodeId') route with no tab
+      sub-routes, and the DOM probe found no [role=tab]/tab buttons. The
+      older-Graylog tab hypothesis does not apply; the node page is a single
+      scrollable page. Its navigated sub-surfaces (Metryki, Zarzadzaj
+      zrodlatami) harvest clean under pl.
+    - *Onboarding coverage*: "checking every few seconds" does not render on
+      the collector pages in this stack state (the not-receiving condition is
+      not met); the liveKeys caveat stands.
+    - *discover hardening* (from a real crash): protocolTimeout raised,
+      per-control try/catch with re-navigation recovery (a hung evaluate once
+      took down the whole run), NAV-SURFACE harvest of navigated pages
+      (tab/sub-page leaks), and the destructive blacklist extended to
+      de/pl/fr verbs after a localized pause button ("Wstrzymaj przetwarzanie
+      wiadomości") slipped past the English-only list and hung the renderer
+      (node verified still running afterwards — no side effect).

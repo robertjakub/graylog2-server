@@ -2764,3 +2764,11 @@ and discover gained row-action-menu enumeration plus two false-positive fixes
 classifies cleanly against two ground truths (Create stream modal, All events
 navigation). The row-menu positive case awaits a probe cycle on a page with
 real row menus.
+
+2026-12-26 (cont.) — The probe queue resolved mostly as N/A for this UI
+build: no per-row dropdown menus (bulk selection is the row-action idiom),
+no node-detail tabs (single-route node page; the tab hypothesis came from
+older Graylog), and the onboarding string unreachable in this stack state.
+discover gained real hardening from a live crash: protocolTimeout, per-control
+recovery, navigated-surface harvest, and a four-locale destructive blacklist
+after a localized pause button slipped past the English-only list.

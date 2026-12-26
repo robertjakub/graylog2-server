@@ -473,3 +473,14 @@ row menus (e.g. /system/outputs or /dashboards) to prove the path, then the
 promotion list covers menu-triggered modals too. Remaining liveKeys coverage
 gap after --modals: non-modal, non-menu surfaces (e.g. the collector
 onboarding flow, where " - checking every few seconds" renders).
+
+## Bulk-action menus (2026-12-26)
+
+The UI's row-action idiom is bulk selection (checkbox -> "Bulk actions" ->
+menu), not per-row dropdowns — streams/dashboards/fleets all follow it. A
+discover variant could select the first row, open the bulk menu, and classify
+its non-destructive items; marginal value today (bulk menus are mostly
+delete/export), so it stays parked. The node page's own body is also outside
+every automatic harvest (not a menu route; discover harvests modals and
+navigated targets, not the origin page) — a liveKeys seed for
+/system/cluster/node/{id} with a runtime-resolved node id would close that.

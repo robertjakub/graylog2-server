@@ -341,5 +341,7 @@
   "Documents": "Dokumenty",
   "Size on Disk": "Miejsce na dysku",
   "Deflector": "Deflector",
-  "Retry loading {metric} for index set {indexSet}": "Ponów wczytywanie {metric} dla zestawu indeksów {indexSet}"
+  "Retry loading {metric} for index set {indexSet}": "Ponów wczytywanie {metric} dla zestawu indeksów {indexSet}",
+  "Deleted after {count, plural, one{# day} other{# days}}": "Usunięte po {count, plural, one{# dniu} few{# dniach} many{# dniach} other{# dniach}}",
+  "Archived and deleted after {count, plural, one{# day} other{# days}}": "Zarchiwizowane i usunięte po {count, plural, one{# dniu} few{# dniach} many{# dniach} other{# dniach}}"
 }

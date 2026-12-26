@@ -20,6 +20,7 @@ import 'wicg-inert';
 
 import Hotspot from 'components/security/teaser/Hotspot';
 import NoSidebarSearchLayout from 'views/components/NoSidebarSearchLayout';
+import { translate } from 'i18n/translate';
 import type { SearchJobResult } from 'views/logic/SearchResult';
 import type { SearchJson } from 'views/logic/search/Search';
 import StaticSearch from 'views/components/StaticSearch';
@@ -57,7 +58,7 @@ const TeaserSearch = ({ searchJson, viewJson, searchJobResult, hotspots }: Props
       {hotspots.map(({ description, positionX, positionY }, index) => (
         // eslint-disable-next-line react/no-array-index-key
         <Hotspot positionX={positionX} positionY={positionY} index={index} key={`hotspot-${index}`}>
-          {description}
+          {translate(description)}
         </Hotspot>
       ))}
     </DashboardOverlay>

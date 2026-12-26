@@ -341,5 +341,7 @@
   "Documents": "Documents",
   "Size on Disk": "Size on Disk",
   "Deflector": "Deflector",
-  "Retry loading {metric} for index set {indexSet}": "Retry loading {metric} for index set {indexSet}"
+  "Retry loading {metric} for index set {indexSet}": "Retry loading {metric} for index set {indexSet}",
+  "Deleted after {count, plural, one{# day} other{# days}}": "Deleted after {count, plural, one{# day} other{# days}}",
+  "Archived and deleted after {count, plural, one{# day} other{# days}}": "Archived and deleted after {count, plural, one{# day} other{# days}}"
 }

@@ -168,7 +168,9 @@ const DataTieringVisualisation = ({
         </LifeCycleBar>
       </BarWrapper>
       <MaxDaysLabel>
-        {archiveData ? 'Archived and deleted' : 'Deleted'} after <strong>{maxDays} days</strong>
+        {translate(archiveData
+          ? 'Archived and deleted after {count, plural, one{# day} other{# days}}'
+          : 'Deleted after {count, plural, one{# day} other{# days}}', { count: maxDays })}
       </MaxDaysLabel>
     </VisualisationWrapper>
   );

@@ -341,5 +341,7 @@
   "Documents": "Documents",
   "Size on Disk": "Espace sur le disque",
   "Deflector": "Deflector",
-  "Retry loading {metric} for index set {indexSet}": "Recharger {metric} pour le jeu d’index {indexSet}"
+  "Retry loading {metric} for index set {indexSet}": "Recharger {metric} pour le jeu d’index {indexSet}",
+  "Deleted after {count, plural, one{# day} other{# days}}": "Supprimé après {count, plural, one{# jour} other{# jours}}",
+  "Archived and deleted after {count, plural, one{# day} other{# days}}": "Archivé et supprimé après {count, plural, one{# jour} other{# jours}}"
 }

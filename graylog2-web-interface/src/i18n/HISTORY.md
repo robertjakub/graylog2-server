@@ -2612,3 +2612,34 @@ both components referenced an undefined `t` (tsc-level breakage that the
 per-slice gates had missed). Also noted: `yarn format` (oxfmt) reformats ~70
 unrelated files repo-wide — it must not be run as part of a slice; only
 touched files should be formatted.
+
+
+## CRUD driver extension — notifications + event definitions (2026-12-26)
+
+The QA CRUD driver gained two adapters, both verified 4/4 under en/de/pl/fr
+(create → visible → delete → gone, self-cleaning):
+
+- **notifications** (`/alerts/notifications`): title + notification type +
+  submit. The Email type is a dead end on instances without SMTP ("Email
+  transport is not configured", required sender/recipients), so the adapter
+  uses **HTTP Notification** and its URL-allowlist tag input — typing + Enter
+  commits the tag and implicitly submits the form (explicit localized submit
+  as fallback).
+- **eventdefinitions** (`/alerts/definitions`): the 6-step wizard walked with
+  only two real inputs — the title and the condition type ("Filter &
+  Aggregation" is the only condition type on a bare instance; its sub-form has
+  no required fields). The bulk-delete ConfirmDialog confirms with "Confirm",
+  not "Delete" (unlike notifications).
+
+The event-definition probe surfaced a real leak, fixed here: the wizard's
+summary-step submit button was a raw string constant (`submitText` in
+`EventDefinitionFormControls` — `Creating…`/`Updating…`/`Update Event
+Definition`/`Create Event Definition`). `Creating...`/`Updating...` already
+had keys; `Create Event Definition` and `Update Event Definition` are new
+(`server.json` ×4 locales, en-GB derived — distinct from the existing
+lowercase `Create event definition` entity-creator title). Note the trap the
+adapter hit first: the Filter & Aggregation query field is `inputId`-driven
+(`textarea#filter-query`, no `name` attribute).
+
+Still queued for the CRUD driver: **lookup tables** (4-step wizard:
+lookup-table → cache → data-adapter → summary).

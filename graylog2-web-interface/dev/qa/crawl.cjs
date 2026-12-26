@@ -76,6 +76,9 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
             // 'notifications'): not translatable labels, skip them
             const ctl = el.closest('button, a');
             if (ctl && (ctl.textContent || '').trim() === t) continue;
+            // display:none is not inherited: a visible-looking parent can sit under
+            // a hidden ancestor (collapsed menus, dropdowns). Rects are the truth.
+            if (el.getClientRects().length === 0) continue;
             out.push(t);
           }
           return out;

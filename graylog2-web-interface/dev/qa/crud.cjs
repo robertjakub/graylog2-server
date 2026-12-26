@@ -38,12 +38,25 @@ async function clickByText(page, selector, re) {
   return null;
 }
 
+/** page.goto with retries: webpack-dev-server live-reload (a lazy chunk compiling
+ *  mid-run triggers a full page reload) can abort an in-flight navigation. */
+async function gotoRetry(page, url, opts) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await page.goto(url, opts);
+    } catch (e) {
+      if (attempt >= 2 || !/ERR_ABORTED|ERR_CONNECTION|ERR_NETWORK/.test(e.message || '')) throw e;
+      await sleep(2000);
+    }
+  }
+}
+
 const ADAPTERS = {
   streams: {
     path: '/streams',
     name: `qa-crud-stream-${STAMP}`,
     async create(page, name) {
-      await page.goto(`${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       if (!(await clickByText(page, 'a, button', /create stream|utwórz strumień|stream erstellen|créer un flux/i))) {
         await dumpControls(page, 'streams list');
@@ -84,12 +97,12 @@ const ADAPTERS = {
       });
     },
     async verify(page, name) {
-      await page.goto(`${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       return page.evaluate((n) => document.body.innerText.includes(n), name);
     },
     async remove(page, name) {
-      await page.goto(`${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       const clicked = await page.evaluate((n) => {
         const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
@@ -113,7 +126,7 @@ const ADAPTERS = {
     path: '/dashboards',
     name: `qa-crud-dashboard-${STAMP}`,
     async create(page, name) {
-      await page.goto(`${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       if (!(await clickByText(page, 'a, button', /create dashboard|new dashboard|dashboard erstellen|utwórz panel|créer un tableau de bord/i))) {
         // icon-only split button: its textContent is the material ligature ('add')
@@ -150,12 +163,12 @@ const ADAPTERS = {
       await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
     },
     async verify(page, name) {
-      await page.goto(`${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       return page.evaluate((n) => document.body.innerText.includes(n), name);
     },
     async remove(page, name) {
-      await page.goto(`${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
       const clicked = await page.evaluate((n) => {
         const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
@@ -179,7 +192,7 @@ const ADAPTERS = {
     path: '/system/inputs',
     name: `qa-crud-input-${STAMP}`,
     async create(page, name) {
-      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2500);
       // react-select needs a REAL mouse click (synthetic events never open the menu);
       // options are virtualized, so filter by typing before clicking. The type name
@@ -254,12 +267,12 @@ const ADAPTERS = {
       }
     },
     async verify(page, name) {
-      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2500);
       return page.evaluate((n) => document.body.innerText.includes(n), name);
     },
     async remove(page, name) {
-      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2500);
       const rowFound = await page.evaluate((n) => Boolean(Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n))), name);
       if (!rowFound) return false;
@@ -331,7 +344,7 @@ const ADAPTERS = {
     path: '/search',
     name: `qa-crud-search-${STAMP}`,
     async create(page, name) {
-      await page.goto(`${BASE}/search`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await gotoRetry(page, `${BASE}/search`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2500);
       // SaveViewButton: the stable hook is its title attribute ("Save search", localized)
       const clicked = await page.evaluate(() => {
@@ -382,6 +395,91 @@ const ADAPTERS = {
       }, name);
     },
   },
+  fleets: {
+    // Requires a configured collectors setup (signing cert); on unconfigured
+    // instances /system/collectors/fleets redirects to the overview and the
+    // create trigger is absent -> clear 'no create-fleet button' failure.
+    path: '/system/collectors/fleets',
+    name: `qa-crud-fleet-${STAMP}`,
+    async create(page, name) {
+      await gotoRetry(page, `${BASE}/system/collectors/fleets`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      // CreateButton renders an <a>; clicking navigates to /fleets/new, where the
+      // page shows FleetFormModal (fully URL-driven). NOTE: FormikInput renders
+      // id={name}, so the name field is input[name="name"], not the passed id.
+      if (!(await clickByText(page, 'a, button', /create fleet|fleet erstellen|utwórz flotę|créer la fleet/i))) {
+        await dumpControls(page, 'fleets list');
+        throw new Error('no create-fleet button (collectors configured?)');
+      }
+      await page.waitForFunction(() => location.pathname.endsWith('/fleets/new'), { timeout: 30000 });
+      // modal + collectors chunks are lazy: poll for the name field inside the modal
+      const NAME_FIELD = '.mantine-Modal-content input[name="name"], [class*="Modal-content"] input[name="name"]';
+      await page.waitForFunction((sel) => Boolean(document.querySelector(sel)), { timeout: 60000 }, NAME_FIELD);
+      await page.evaluate((sel) => {
+        const i = document.querySelector(sel);
+        if (i) i.focus();
+      }, NAME_FIELD);
+      await page.keyboard.type(name, { delay: 30 });
+      await sleep(400);
+      const submitted = await page.evaluate((sel) => {
+        const m = Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]')).find((x) => x.querySelector(sel));
+        const btn = m && Array.from(m.querySelectorAll('button')).find((b) => /create fleet|fleet erstellen|utwórz flotę|créer la fleet/i.test(b.textContent || ''));
+        if (!btn || btn.disabled) return false;
+        btn.click();
+        return true;
+      }, NAME_FIELD);
+      if (!submitted) throw new Error('no enabled create-fleet submit in modal');
+      // saving navigates back to /fleets and the row appears
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
+    },
+    async verify(page, name) {
+      await gotoRetry(page, `${BASE}/system/collectors/fleets`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      return page.evaluate((n) => document.body.innerText.includes(n), name);
+    },
+    async remove(page, name) {
+      await gotoRetry(page, `${BASE}/system/collectors/fleets`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      const rowFound = await page.evaluate((n) => Boolean(Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n))), name);
+      if (!rowFound) return false;
+      // row More menu -> Delete -> ConfirmDialog (content-scoped, localized confirm)
+      const moreClicked = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        if (!row) return false;
+        const b = Array.from(row.querySelectorAll('button')).find((x) => /more|mehr|więcej|plus/i.test((x.textContent || '') + (x.title || '')));
+        if (!b) return false;
+        b.click();
+        return true;
+      }, name);
+      if (!moreClicked) return false;
+      await sleep(1000);
+      const delClicked = await page.evaluate(() => {
+        const els = Array.from(document.querySelectorAll('[role="menuitem"], li, button, a')).filter((x) => /^(delete|löschen|usuń|supprimer)$/i.test((x.textContent || '').trim()));
+        const el = els[els.length - 1];
+        if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+        el.click();
+        return true;
+      });
+      if (!delClicked) return false;
+      await sleep(1200);
+      const confirmed = await page.evaluate(() => {
+        const modals = Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]'));
+        const m = modals.find((x) => /delete fleet|flotte löschen|usuń flotę|supprimer la flotte|do you really want to delete fleet/i.test(x.textContent || ''));
+        if (!m) return false;
+        const btn = Array.from(m.querySelectorAll('button')).find((b) => /^(confirm|bestätigen|potwierdź|confirmer|delete|ok|yes)$/i.test((b.textContent || '').trim()));
+        if (!btn) return false;
+        btn.click();
+        return true;
+      });
+      if (!confirmed) return false;
+      for (let i = 0; i < 25; i += 1) {
+        const gone = await page.evaluate((n) => !document.body.innerText.includes(n), name);
+        if (gone) return true;
+        await sleep(800);
+      }
+      return false;
+    },
+  },
 };
 
 // Entities covered by the default run: streams + dashboards are proven and
@@ -415,7 +513,7 @@ const DEFAULT_ENTITIES = ['streams', 'dashboards'];
       console.log(visible ? 'PASS' : 'FAIL', entity, 'created+visible:', adapter.name, visible);
       if (!visible) failed = true;
     } catch (e) {
-      console.log('FAIL', entity, 'create threw:', e.message);
+      console.log('FAIL', entity, 'create/verify threw:', e.message);
       failed = true;
     }
     // self-cleaning: always attempt removal, report loudly if leftovers remain

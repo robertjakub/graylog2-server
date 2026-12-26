@@ -657,4 +657,19 @@ only class 1 was actionable in this batch:
     required.' is not. Those surfaces are deeper than the discover crawl's
     create surfaces, so the validation harvest never visited them either. Fix
     (extend R5 + wrap 11 + catalog + en-GB) is a full slice — flagged for the
-    maintainer, not started.
+    maintainer, not started. [Resolved by item 26.]
+26. **R5 object-literal validation burn-down (fix for item 25's discovery)**:
+    R5 extended to the object-literal assignment + variable-declaration forms
+    (recursive scan; nested object literals handled) — it caught 13 leaks
+    across 7 files, all fixed: FilterRuleForm, IndexSetUpdateForm,
+    AssignIndexSetModal, TemplateForm x5, CAUpload x2, SettingsSection,
+    AggregationExpressionValidation. The burn-down also surfaced extra
+    AggregationExpressionValidation RETURN-form messages the extended detector
+    still does not catch ('Threshold must be a valid number', 'Field must be
+    set' x2, 'Condition must be set') — wrapped manually; the return-form
+    heuristic stays a recorded gap. Final: 12 new catalog keys (indices x5,
+    streams x2, users-auth x1, events x4) + 3 reused existing keys, x4
+    locales, en-GB derived. REVIEW packets (de/pl/fr) each gained the 12
+    provisional keys. Gates: jest src/i18n 42/42, tsgo, eslint green; full
+    jest green. The validation-harvest coverage gap (deeper edit/bulk surfaces)
+    remains open.

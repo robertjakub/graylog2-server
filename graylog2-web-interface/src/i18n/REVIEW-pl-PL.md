@@ -236,6 +236,18 @@ translate(); values provisional until ratified.
 - [ ] `indices.json` ⚠ (2): `Profile name is required` · `Template title is required`
 - [ ] `search.json` ⚠ (4): `Must be selected.` · `Must be present.` · `Must be a number.` · `Must be higher than lowest value.`
 
+### 6.x R5 object-literal validation burn-down (2026-12-26) — 12 provisional keys
+
+Validation error strings in the object-literal/spread assignment form
+(`errors = { ...errors, title: '...' }`), which the R5 PropertyAccess-only
+rule was missing; wrapped in t()/translate(). Found while widening the
+detector to .ts. Values provisional until ratified.
+
+- [ ] `events.json` ⚠ (4): `Function must be set` · `Threshold must be a valid number` · `Field must be set` · `Condition must be set`
+- [ ] `indices.json` ⚠ (5): `Index Analyzer is required` · `Index Shards is required` · `Maximum Number of Segments is required` · `Please select a retention strategy` · `Please select a rotation strategy`
+- [ ] `streams.json` ⚠ (2): `The "Title" field is required.` · `Rule needs to contain at least one condition.`
+- [ ] `users-auth.json` ⚠ (1): `Please select an entity.`
+
 ## Appendix: termAudit.js output (pl-PL)
 
 ```

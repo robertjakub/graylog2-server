@@ -625,7 +625,7 @@ handling the compound `${group} / ${page}` titles (useNavItems ~204/226).
 Needs a focused change with a decision on the fix site — flagged for the
 maintainer.
 
-## Classification proof + R5 syntax gap: 11 raw validation leaks (2026-12-26)
+## Classification proof + R5 syntax gap: R5 object-literal validation leaks (2026-12-26)
 
 Gap B (validation/toast positive case) — RESOLVED at the logic level: the
 harvest classification (`en.byValue[t] && !cat.values.has(t) && !KEY_RE.test(t)`,
@@ -668,7 +668,18 @@ routing-destination, bulk-actions, templates, CA-upload, user-settings) are
 deeper than the discover crawl's create surfaces, so the validation harvest
 never visited them either — a coverage gap on top of the R5 syntax gap.
 
-Fix (a full slice, pending maintainer go): extend R5 to the object-literal/
-spread form, wrap the 11 strings in t() (adding catalog keys where missing,
-re-deriving en-GB), and consider pointing the validation harvest at these
-edit/bulk surfaces. NOT started — flagged for the maintainer.
+Fix — DONE (2026-12-26, maintainer go "all of it"): R5 extended to the
+object-literal assignment + variable-declaration forms (recursive scan; nested
+object literals like TemplateForm's index_set_config handled); the 13 findings
+burned down across 7 files (FilterRuleForm, IndexSetUpdateForm,
+AssignIndexSetModal, TemplateForm x5, CAUpload x2, SettingsSection,
+AggregationExpressionValidation). The burn-down also surfaced extra
+AggregationExpressionValidation RETURN-form messages the extended detector
+still does not catch ('Threshold must be a valid number', 'Field must be set'
+x2, 'Condition must be set') — wrapped manually; the return-form heuristic
+(stay narrow: message/error props in returned object literals) remains a
+recorded gap. Final: 12 new catalog keys (indices x5, streams x2, users-auth
+x1, events x4) + 3 reused existing keys, x4 locales, en-GB derived; catalog
+gates + jest src/i18n 42/42 + tsgo + eslint green. The validation-harvest
+COVERAGE gap (these edit/bulk surfaces sit deeper than the discover crawl's
+create surfaces, so the runtime harvest never visited them) is still open.

@@ -2858,3 +2858,15 @@ AggregationExpressionValidation.ts). Those surfaces sit deeper than the
 discover crawl's create surfaces, so the validation harvest never visited them
 either. The fix (extend R5 + wrap the 11 + catalog keys + en-GB) is a full
 slice — flagged for the maintainer, not started.
+
+2026-12-26 (cont.) — The R5 syntax-gap discovery was fixed ("all of it"). R5
+was extended to the object-literal assignment + variable-declaration forms
+(recursive scan, nested object literals handled), catching 13 leaks across 7
+files — all burned down. The burn-down also surfaced extra
+AggregationExpressionValidation return-form messages the detector still does
+not catch (Threshold / Field x2 / Condition), wrapped manually; the
+return-form heuristic stays a recorded gap. 12 new catalog keys (indices x5,
+streams x2, users-auth x1, events x4) + 3 reused existing keys, x4 locales,
+en-GB derived; REVIEW packets (de/pl/fr) each gained the 12 provisional keys.
+Gates green (jest src/i18n 42/42, tsgo, eslint, full jest). The validation-
+harvest coverage gap (deeper edit/bulk surfaces) remains open.

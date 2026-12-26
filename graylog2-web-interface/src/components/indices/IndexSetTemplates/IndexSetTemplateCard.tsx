@@ -105,7 +105,7 @@ const IndexSetTemplateCard = ({ template, handleCardClick, isSelected }: Props) 
       {template.enabled && (
         <ButtonWrapper>
           <Button onClick={() => handleCardClick(template)} disabled={isSelected}>
-            {isSelected ? 'Selected' : 'Select'}
+            {isSelected ? t('Selected') : t('Select')}
           </Button>
         </ButtonWrapper>
       )}

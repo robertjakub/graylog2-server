@@ -204,6 +204,16 @@ Certificate Renewal Policy` reused an existing datanode.json key.)
 - [ ] `search.json` ⚠ provisional (1 key)
       `Create new widget`
 
+### 6.x Index-set template card (2026-12-26) — 2 provisional keys
+
+`Select` / `Selected` — the template-card buttons, raw ternary strings found
+via the new auto-open modal trigger (the static rules cannot see ternary
+children, and never-cataloged strings are invisible to the runtime filter).
+Values provisional until ratified.
+
+- [ ] `indices.json` ⚠ provisional (2 keys)
+      `Select` · `Selected`
+
 ## Appendix: termAudit.js output
 
 ```

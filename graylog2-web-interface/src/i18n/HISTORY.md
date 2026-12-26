@@ -2895,3 +2895,12 @@ the deeper edit/bulk surfaces are covered for the realistic leak class (raw
 validation literals in all four forms); the runtime extension (dynamic/backend
 error text) would need entity-aware navigation — disproportionate for the
 marginal value, kept as a scoped future option.
+
+2026-12-26 (cont.) — GLOSSARY-table §2 gained a Scratchpad row: kept English
+(K) in de-DE / pl-PL / fr-FR (feature term). The fr catalog is split —
+"Scratchpad" kept in 6 values vs "Bloc-notes"/"bloc-notes" in 2 (the
+standalone `Scratchpad` key + the clear-out message) — so per the tie-break
+principle the dominant usage (Scratchpad, 6:2) is codified and the two
+Bloc-notes stragglers are flagged for normalization (veto-able), not silently
+resolved. Catalogs untouched pending that normalization. "Last verified"
+refreshed to 2026-12-26.

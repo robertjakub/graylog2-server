@@ -18,7 +18,7 @@
 > **Status codes** (used in §1): ✅ decided · ⚠️ avoid (traditional/legacy) ·
 > 🔒 identity (kept in English, never translated) · ❓ open (pending a decision).
 >
-> Last verified against the catalogs: 2026-12-25.
+> Last verified against the catalogs: 2026-12-26.
 
 ## 1. Inclusive-language terminology (allowlist / blocklist family)
 
@@ -108,6 +108,7 @@ later migrations.
 | Throughput | Durchsatz **T** | Przepustowość **T** | débit **T** | |
 | Rule Builder | Regel-Builder **K** | Kreator reguł **T** | éditeur de règles **T** | |
 | Sigma Rule | Sigma-Regel **T** | reguła Sigma **T** | règle Sigma **T** | Sigma is a proper noun (kept in all locales); the common noun is translated. Feminine: de *die Sigma-Regel*, fr *une règle Sigma*; pl also accepts the *Sigma rule* loanword. Ratified by maintainer 2026-12-25 |
+| Scratchpad | Scratchpad **K** | Scratchpad **K** | Scratchpad **K** | feature term, kept English in every locale. fr *Bloc-notes* is a 2-key outlier (the standalone `Scratchpad` key + the clear-out message) — catalog-dominant 6:2 keeps *Scratchpad*; the stragglers are flagged for normalization (veto-able), not silently resolved |
 
 ## 3. Kept English loanwords (inflection test)
 

@@ -1,5 +1,5 @@
 // Visual-QA CRUD driver: creates a clearly-named test entity, verifies it, then
-// deletes it again (self-cleaning). Usage: node dev/qa/crud.cjs [streams|dashboards|all] [locale]
+// deletes it again (self-cleaning). Usage: node dev/qa/crud.cjs [streams|dashboards|inputs|searches|all] [locale]
 // Adding an entity = one adapter entry below; see README.md.
 const puppeteer = require('puppeteer');
 const { BASE, resolveChrome, sleep, login } = require('./lib.cjs');
@@ -45,24 +45,43 @@ const ADAPTERS = {
     async create(page, name) {
       await page.goto(`${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
-      if (!(await clickByText(page, 'a, button', /create stream/i))) {
+      if (!(await clickByText(page, 'a, button', /create stream|utwórz strumień|stream erstellen|créer un flux/i))) {
         await dumpControls(page, 'streams list');
         throw new Error('no create-stream button');
       }
       // the create form is a lazy chunk: on a cold dev server it compiles for a while
-      await page.waitForFunction(() => location.pathname !== '/streams', { timeout: 90000 });
+      await page.waitForFunction(() => location.pathname !== '/streams', { timeout: 90000 }).catch((e) => {
+        throw new Error(`streams: create trigger did not navigate to the form (${e.message})`);
+      });
+      // the create form is a lazy chunk: wait for its title input before querying
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="title"]')), { timeout: 90000 }).catch((e) => {
+        throw new Error(`streams: create form did not mount (${e.message})`);
+      });
       const input = await firstTextInput(page, /common-search/i);
       if (!input) {
         await dumpControls(page, 'stream create form');
         throw new Error('no title input');
       }
       await input.type(name);
-      if (!(await clickByText(page, 'button', /create stream|save|create/i))) {
+      // DOM click (not a real-mouse click): overlays on the list page can
+      // intercept element-center clicks; this dispatches straight on the button
+      const submitInfo = await page.evaluate(() => {
+        const re = /create stream|save|create|stream erstellen|utwórz strumień|créer un flux/i;
+        const matches = Array.from(document.querySelectorAll('button')).filter((x) => re.test(x.textContent || ''));
+        const info = matches.map((b) => ({ t: (b.textContent || '').trim().slice(0, 30), d: b.disabled }));
+        const btn = matches.find((b) => !b.disabled);
+        if (btn) btn.click();
+        return { clicked: Boolean(btn), info };
+      });
+      if (!submitInfo.clicked) {
+        console.log('STREAM SUBMIT MATCHES:', JSON.stringify(submitInfo.info));
         await dumpControls(page, 'stream create form');
-        throw new Error('no submit button');
+        throw new Error('no enabled submit button');
       }
       // creation navigates to the new stream's detail page
-      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 90000 }, name);
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 90000 }, name).catch((e) => {
+        throw new Error(`streams: created stream never appeared (${e.message})`);
+      });
     },
     async verify(page, name) {
       await page.goto(`${BASE}/streams`, { waitUntil: 'networkidle2', timeout: 60000 });
@@ -81,13 +100,13 @@ const ADAPTERS = {
       }, name);
       if (!clicked) return false;
       await sleep(800);
-      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen/i))) return false;
+      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
       await sleep(700);
-      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń/i))) return false;
+      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń|supprimer/i))) return false;
       await sleep(1200);
       const dlg = await page.$('[role="dialog"]');
       if (!dlg) return false;
-      return Boolean(await clickByText(page, '[role="dialog"] button', /^delete$|^(delete|entfernen|usuń)$/i));
+      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|usuń|supprimer)$/i));
     },
   },
   dashboards: {
@@ -96,29 +115,39 @@ const ADAPTERS = {
     async create(page, name) {
       await page.goto(`${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
       await sleep(2000);
-      if (!(await clickByText(page, 'a, button', /create dashboard|new dashboard/i))) {
+      if (!(await clickByText(page, 'a, button', /create dashboard|new dashboard|dashboard erstellen|utwórz panel|créer un tableau de bord/i))) {
         // icon-only split button: its textContent is the material ligature ('add')
         if (!(await clickByText(page, 'button', /^add/i))) {
           await dumpControls(page, 'dashboards list');
           throw new Error('no create-dashboard button');
         }
         await sleep(800);
-        await clickByText(page, '[role="menuitem"]', /dashboard/i);
+        await clickByText(page, '[role="menuitem"], li, button, a', /dashboard|panel|tableau de bord/i);
       }
+      // /dashboards/new opens the EDITOR (no title input); the toolbar is a lazy chunk.
       await page.waitForFunction(() => location.pathname !== '/dashboards', { timeout: 90000 });
-      // the create form is a lazy chunk too: wait for its inputs before selecting
-      await page.waitForFunction(() => document.querySelectorAll('input').length > 0, { timeout: 90000 }).catch(() => {});
-      const input = await firstTextInput(page, /common-search/i);
-      if (!input) {
-        await dumpControls(page, 'dashboard create form');
-        throw new Error('no title input');
+      await page.waitForFunction(
+        () => Array.from(document.querySelectorAll('button')).some((b) => /save as|speichern unter|zapisz jako|enregistrer sous/i.test(b.textContent || '')),
+        { timeout: 90000 },
+      );
+      // "Save" is DISABLED for new views; "Save as" opens DashboardPropertiesModal (Mantine portal).
+      if (!(await clickByText(page, 'button', /save as|speichern unter|zapisz jako|enregistrer sous/i))) {
+        await dumpControls(page, 'dashboard editor');
+        throw new Error('no save-as button');
       }
-      await input.type(name);
-      if (!(await clickByText(page, 'button', /create|save/i))) {
-        await dumpControls(page, 'dashboard create form');
-        throw new Error('no submit button');
-      }
-      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 90000 }, name);
+      await page.waitForFunction(() => Boolean(document.getElementById('title')), { timeout: 30000 });
+      await page.click('#title', { clickCount: 3 });
+      await page.type('#title', name);
+      await sleep(400);
+      const submitted = await page.evaluate(() => {
+        const m = Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]')).find((x) => x.querySelector('#title'));
+        const btn = m && Array.from(m.querySelectorAll('button')).find((b) => /create dashboard|dashboard erstellen|utwórz panel|créer un tableau de bord/i.test(b.textContent || ''));
+        if (!btn || btn.disabled) return false;
+        btn.click();
+        return true;
+      });
+      if (!submitted) throw new Error('no enabled create-dashboard submit');
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
     },
     async verify(page, name) {
       await page.goto(`${BASE}/dashboards`, { waitUntil: 'networkidle2', timeout: 60000 });
@@ -137,21 +166,228 @@ const ADAPTERS = {
       }, name);
       if (!clicked) return false;
       await sleep(800);
-      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen/i))) return false;
+      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
       await sleep(700);
-      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń/i))) return false;
+      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń|supprimer/i))) return false;
       await sleep(1200);
       const dlg = await page.$('[role="dialog"]');
       if (!dlg) return false;
-      return Boolean(await clickByText(page, '[role="dialog"] button', /^delete$|^(delete|entfernen|usuń)$/i));
+      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|usuń|supprimer)$/i));
+    },
+  },
+  inputs: {
+    path: '/system/inputs',
+    name: `qa-crud-input-${STAMP}`,
+    async create(page, name) {
+      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      // react-select needs a REAL mouse click (synthetic events never open the menu);
+      // options are virtualized, so filter by typing before clicking. The type name
+      // itself is locale-independent.
+      const box = await page.evaluate(() => {
+        const inp = document.querySelector('input[id^="react-select"]');
+        const ctrl = inp && (inp.closest('[class*="control"]') || inp.parentElement);
+        if (!ctrl) return null;
+        const r = ctrl.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!box) throw new Error('no input-type select on /system/inputs');
+      // the portal menu can take a moment (and one retry) on a busy dev server — poll, don't sleep
+      const openMenu = () => page.waitForFunction(() => Boolean(document.querySelector('[class*="MenuPortal"] [id*="option" i]')), { timeout: 15000 });
+      await page.mouse.click(box.x, box.y);
+      await openMenu().catch(async () => {
+        await page.mouse.click(box.x, box.y);
+        await openMenu();
+      });
+      await page.evaluate(() => document.querySelector('input[id^="react-select"]').focus());
+      await page.keyboard.type('GELF UDP', { delay: 50 });
+      await page.waitForFunction(() => Array.from(document.querySelectorAll('[id*="option" i]')).some((o) => (o.textContent || '').trim() === 'GELF UDP'), { timeout: 15000 });
+      const optBox = await page.evaluate(() => {
+        const o = Array.from(document.querySelectorAll('[id*="option" i]')).find((x) => (x.textContent || '').trim() === 'GELF UDP');
+        if (!o) return null;
+        const r = o.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!optBox) throw new Error('GELF UDP option not found');
+      await page.mouse.click(optBox.x, optBox.y);
+      // confirm the selection landed before waiting on the (async) Launch button
+      await page.waitForFunction(() => {
+        const c = document.querySelector('[class*="common-select-control"]');
+        return c && (c.textContent || '').includes('GELF UDP');
+      }, { timeout: 10000 });
+      // fetchInputType is async: Launch stays disabled until the definition loads
+      await page.waitForFunction(
+        () => {
+          const b = Array.from(document.querySelectorAll('button')).find((x) => /launch new input|neuen input starten|uruchom nowe źródło|lancer une nouvelle entrée/i.test(x.textContent || ''));
+          return b && !b.disabled;
+        },
+        { timeout: 30000 },
+      );
+      if (!(await clickByText(page, 'button', /launch new input|neuen input starten|uruchom nowe źródło|lancer une nouvelle entrée/i))) {
+        await dumpControls(page, 'inputs overview');
+        throw new Error('no Launch-new-input button');
+      }
+      // the configuration form renders inside a modal; its title field name is a
+      // stable data key (configuration[title]). The id-suffix fallback guards
+      // against builds with the localized-field-name bug (configuration[tytuł]).
+      const TITLE_SELECTOR = 'input[name="configuration[title]"], input[id$="-title"]';
+      await page.waitForFunction((sel) => Boolean(document.querySelector(sel)), { timeout: 30000 }, TITLE_SELECTOR);
+      await page.evaluate((n, sel) => {
+        const el = document.querySelector(sel);
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(el, n);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }, name, TITLE_SELECTOR);
+      await sleep(500);
+      if (!(await clickByText(page, 'button', /launch input|input starten|uruchom źródło|lancer l'entrée/i))) {
+        await dumpControls(page, 'input create form');
+        throw new Error('no Launch Input submit');
+      }
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 30000 }, name);
+      // the Input Setup Wizard opens automatically after creation (feature flag): close it
+      await sleep(1500);
+      const wizardOpen = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]')).some((m) => /input setup wizard/i.test(m.textContent || '')));
+      if (wizardOpen) {
+        await page.keyboard.press('Escape');
+        await sleep(800);
+      }
+    },
+    async verify(page, name) {
+      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      return page.evaluate((n) => document.body.innerText.includes(n), name);
+    },
+    async remove(page, name) {
+      await page.goto(`${BASE}/system/inputs`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      const rowFound = await page.evaluate((n) => Boolean(Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n))), name);
+      if (!rowFound) return false;
+      // Stop first if running: state controls render late, and stricter backends
+      // refuse to delete running inputs. Poll briefly, then proceed either way.
+      const stopRe = 'stop input|input stoppen|zatrzymaj źródło|arrêter l\'entrée';
+      const startRe = 'start input|input starten|uruchom źródło|démarrer l\'entrée';
+      for (let i = 0; i < 10; i += 1) {
+        const hasStop = await page.evaluate((n, re) => {
+          const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+          return row ? Array.from(row.querySelectorAll('button')).some((b) => new RegExp(re, 'i').test(b.textContent || '')) : false;
+        }, name, stopRe);
+        if (!hasStop) break;
+        await page.evaluate((n, re) => {
+          const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+          const b = row && Array.from(row.querySelectorAll('button')).find((x) => new RegExp(re, 'i').test(x.textContent || ''));
+          if (b) b.click();
+        }, name, stopRe);
+        for (let j = 0; j < 30; j += 1) {
+          const nowStart = await page.evaluate((n, re) => {
+            const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+            return row ? Array.from(row.querySelectorAll('button')).some((b) => new RegExp(re, 'i').test(b.textContent || '')) : false;
+          }, name, startRe);
+          if (nowStart) break;
+          await sleep(800);
+        }
+        break;
+      }
+      // row More menu -> Delete input -> ConfirmDialog (content-scoped: the
+      // setup wizard may co-occupy the modal layer, and its confirm button is localized)
+      const moreClicked = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        if (!row) return false;
+        const b = Array.from(row.querySelectorAll('button')).find((x) => /more|mehr|więcej|plus/i.test(x.textContent || ''));
+        if (!b) return false;
+        b.click();
+        return true;
+      }, name);
+      if (!moreClicked) return false;
+      await sleep(1000);
+      const delClicked = await page.evaluate(() => {
+        const els = Array.from(document.querySelectorAll('[role="menuitem"], li, button, a')).filter((x) => /delete input|input löschen|usuń źródło|supprimer l'entrée/i.test((x.textContent || '').trim()));
+        const el = els[els.length - 1];
+        if (!el) return false;
+        el.click();
+        return true;
+      });
+      if (!delClicked) return false;
+      await sleep(1200);
+      const confirmed = await page.evaluate(() => {
+        const modals = Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]'));
+        const m = modals.find((x) => /deleting input|eingabe wird gelöscht|usuwanie źródła|suppression de l'entrée|do you really want to delete input|möchten sie das input|czy na pewno chcesz usunąć źródło|voulez-vous vraiment supprimer/i.test(x.textContent || ''));
+        if (!m) return false;
+        const btn = Array.from(m.querySelectorAll('button')).find((b) => /^(confirm|bestätigen|potwierdź|confirmer|delete|ok|yes)$/i.test((b.textContent || '').trim()));
+        if (!btn) return false;
+        btn.click();
+        return true;
+      });
+      if (!confirmed) return false;
+      for (let i = 0; i < 25; i += 1) {
+        const gone = await page.evaluate((n) => !document.body.innerText.includes(n), name);
+        if (gone) return true;
+        await sleep(800);
+      }
+      return false;
+    },
+  },
+  searches: {
+    path: '/search',
+    name: `qa-crud-search-${STAMP}`,
+    async create(page, name) {
+      await page.goto(`${BASE}/search`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      // SaveViewButton: the stable hook is its title attribute ("Save search", localized)
+      const clicked = await page.evaluate(() => {
+        const b = Array.from(document.querySelectorAll('button')).find((x) => /save search|zapisz wyszukiwanie|suche speichern|enregistrer la recherche/i.test(x.title || ''));
+        if (!b) return false;
+        b.click();
+        return true;
+      });
+      if (!clicked) {
+        await dumpControls(page, 'search page');
+        throw new Error('no save-search button');
+      }
+      // the save popover is a Mantine portal with a stable id
+      await page.waitForFunction(() => Boolean(document.getElementById('saved-search-popover')), { timeout: 30000 });
+      await page.click('#saved-search-popover #title', { clickCount: 3 });
+      await page.type('#saved-search-popover #title', name);
+      await sleep(400);
+      const submitted = await page.evaluate(() => {
+        const pop = document.getElementById('saved-search-popover');
+        const btn = pop && Array.from(pop.querySelectorAll('button')).find((b) => /create new|neu erstellen|utwórz nowy|créer/i.test(b.textContent || ''));
+        if (!btn || btn.disabled) return false;
+        btn.click();
+        return true;
+      });
+      if (!submitted) throw new Error('no enabled Create-new submit in popover');
+      await page.waitForFunction(() => /^\/search\/[a-f0-9]+/.test(location.pathname), { timeout: 45000 });
+    },
+    // There is no saved-searches overview route, so verify/remove go through the
+    // same-origin views API (session cookie travels automatically; DELETE needs
+    // the X-Requested-By CSRF header). Locale-independent by design.
+    async verify(page, name) {
+      return page.evaluate(async (n) => {
+        const res = await fetch('/api/views?p=1&per_page=100');
+        if (!res.ok) return false;
+        const data = await res.json();
+        return (data.views || []).some((v) => v.title === n);
+      }, name);
+    },
+    async remove(page, name) {
+      return page.evaluate(async (n) => {
+        const res = await fetch('/api/views?p=1&per_page=100');
+        if (!res.ok) return false;
+        const data = await res.json();
+        const v = (data.views || []).find((x) => x.title === n);
+        if (!v) return true; // already gone
+        const del = await fetch(`/api/views/${v.id}`, { method: 'DELETE', headers: { 'X-Requested-By': 'qa-crud' } });
+        return del.ok || del.status === 204;
+      }, name);
     },
   },
 };
 
-// Entities covered by the default run. 'dashboards' exists below but is WIP:
-// /dashboards/new opens the dashboard EDITOR (no title input; the title is set
-// inside the editor), so its create() needs editor-specific handling.
-const DEFAULT_ENTITIES = ['streams'];
+// Entities covered by the default run: streams + dashboards are proven and
+// self-cleaning. inputs (starts a real listener, self-cleaned) and searches
+// are opt-in via explicit entity argument.
+const DEFAULT_ENTITIES = ['streams', 'dashboards'];
 
 (async () => {
   const which = process.argv[2] || 'default';

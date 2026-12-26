@@ -51,7 +51,12 @@ const TRIGGERS = [
 // one, and reports which open a modals (with harvest), navigate, or do
 // nothing. Output is a promotion list for TRIGGERS above: take the DISCOVERED
 // lines, find the catalog key of the trigger text, add the entry.
-const DESTRUCTIVE_RE = /delete|remove|launch|stop|start|pause|resume|terminate|purge|destroy|logout|save|submit|close|sign out/i;
+// State-changing verbs in all four harness locales — a localized control
+// that slips past an English-only blacklist once hung the renderer (the pl
+// "Wstrzymaj przetwarzanie wiadomości" node-pause button). Over-blocking is
+// fine: a skipped control is logged, never an error.
+const DESTRUCTIVE_RE =
+  /delete|remove|launch|stop|start|pause|resume|terminate|purge|destroy|logout|save|submit|close|sign out|wstrzymaj|zatrzymaj|wznów|wznow|uruchom|uruchamiaj|disable|enable|wyłącz|włącz|entfernen|löschen|starten|beenden|deaktivier|aktivier|stoppen|supprimer|démarrer|demarrer|arrêter|arretez|désactiver|desactiver|activer|redémarrer|redemarrer/i;
 
 async function discoverMode(route, locale) {
   const en = loadCatalog('en-US');
@@ -61,6 +66,7 @@ async function discoverMode(route, locale) {
   const browser = await puppeteer.launch({
     executablePath: resolveChrome(),
     headless: 'new',
+    protocolTimeout: 300000,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   const page = await browser.newPage();
@@ -158,6 +164,44 @@ async function discoverMode(route, locale) {
     } else if (page.url() !== urlBefore) {
       findings.navigates.push(label);
       console.log('NAVIGATES', JSON.stringify(label));
+      // harvest the navigated surface too: tab pages and sub-pages are where
+      // leaks hide (e.g. the node-detail tabs) — scan body text + attributes
+      try {
+        await sleep(1500);
+        const { texts, attrs } = await page.evaluate(() => {
+          const visible = (el) => { const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0; };
+          const texts = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const t = walker.currentNode.textContent.trim();
+            if (!t || t.length < 4) continue;
+            const el = walker.currentNode.parentElement;
+            if (!el || !visible(el)) continue;
+            const ctl = el.closest('button, a');
+            if (ctl && (ctl.textContent || '').trim() === t) continue;
+            texts.push(t);
+          }
+          const attrs = [];
+          for (const attr of ['title', 'aria-label', 'placeholder']) {
+            for (const el of document.querySelectorAll(`[${attr}]`)) {
+              const v = (el.getAttribute(attr) || '').trim();
+              if (v && v.length >= 4 && visible(el)) attrs.push(v);
+            }
+          }
+          return { texts, attrs };
+        });
+        const candidates = Array.from(new Set([...texts, ...attrs]))
+          .filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
+        if (candidates.length) {
+          findings.discovered.push({ trigger: `${label} (navigated)`, candidates });
+          console.log('  NAV-SURFACE', JSON.stringify(label), '->', candidates.length, 'candidate(s)');
+          for (const c of candidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+        } else {
+          console.log('  NAV-SURFACE', JSON.stringify(label), '-> clean');
+        }
+      } catch (e) {
+        console.log('  NAV-HARVEST-FAIL', String(e.message).slice(0, 60));
+      }
       await page.goBack({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
       await sleep(1500);
     } else {
@@ -173,6 +217,9 @@ async function discoverMode(route, locale) {
       console.log('SKIP-DESTRUCTIVE', JSON.stringify(text));
       continue;
     }
+    // one misbehaving control must not kill the run (a hung evaluate once
+    // took down the whole node-page sweep)
+    try {
     const urlBefore = page.url();
     const clicked = await page.evaluate((t) => {
       const el = Array.from(document.querySelectorAll('button, a[role="button"], a')).find(
@@ -188,6 +235,11 @@ async function discoverMode(route, locale) {
       continue;
     }
     await classifyAfterClick(text, urlBefore);
+    } catch (e) {
+      console.log('CONTROL-FAIL', JSON.stringify(text), String(e.message).slice(0, 70));
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await sleep(2000);
+    }
   }
 
   // v2: row action menus. Table rows expose a trailing menu button; open the

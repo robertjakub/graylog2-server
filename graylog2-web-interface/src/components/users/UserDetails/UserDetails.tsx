@@ -54,7 +54,8 @@ const UserDetails = ({ user }: Props) => {
   const activePluggableSegments = pluggableSegments.filter((s) => (s.useCondition ? s.useCondition() : true));
 
   const userSegments: Array<{ value: UserSegment; label: string }> = [
-    ...editableUserSegments,
+    // module-scope label constants are raw ids: translate at the render site
+    ...editableUserSegments.map((s) => ({ ...s, label: translate(s.label) })),
     ...activePluggableSegments.map((s) => ({ value: s.value, label: s.label })),
     { value: 'shared_entities', label: translate('Shared Entities') },
   ];

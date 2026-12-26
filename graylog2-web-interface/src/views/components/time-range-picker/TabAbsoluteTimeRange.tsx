@@ -90,7 +90,7 @@ const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
         id="absolute-time-ranges"
         data-testid="absolute-time-ranges"
         activeKey={activeAccordion}>
-        <AccordionItem name="Calendar">
+        <AccordionItem name={t('Calendar')}>
           <FlexWrap>
             <RangeWrapper>
               <AbsoluteCalendar timeRange={activeTabTimeRange} range="from" />
@@ -106,7 +106,7 @@ const TabAbsoluteTimeRange = ({ disabled = false }: Props) => {
           </FlexWrap>
         </AccordionItem>
 
-        <AccordionItem name="Timestamp">
+        <AccordionItem name={t('Timestamp')}>
           <TimestampContent>
             <p>
               {t('Date should be formatted as {format}.', {

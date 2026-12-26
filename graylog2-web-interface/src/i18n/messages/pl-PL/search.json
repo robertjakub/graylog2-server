@@ -499,6 +499,7 @@
   "The empty state text must not be longer than {maxLength} characters.": "Tekst pustego stanu nie może być dłuższy niż {maxLength} znaków.",
   "Unknown widget visualization type {mode}": "Nieznany typ wizualizacji widżetu {mode}",
   "You already have similar time range in {link}": "Masz już podobny zakres czasu w {link}",
+  "Calendar": "Kalendarz",
   "Date should be formatted as {format}.": "Data powinna być sformatowana jako {format}.",
   "Admin has limited the search time range to {limit}": "Administrator ograniczył zakres czasu wyszukiwania do {limit}",
   "A newer version of this {view} was saved. {reload} to see it.": "Zapisano nowszą wersję tego: {view}. {reload}, aby ją zobaczyć.",

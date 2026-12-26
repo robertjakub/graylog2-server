@@ -499,6 +499,7 @@
   "The empty state text must not be longer than {maxLength} characters.": "Le texte de l’état vide ne doit pas dépasser {maxLength} caractères.",
   "Unknown widget visualization type {mode}": "Type de visualisation de widget inconnu {mode}",
   "You already have similar time range in {link}": "Vous avez déjà une plage temporelle similaire dans {link}",
+  "Calendar": "Calendrier",
   "Date should be formatted as {format}.": "La date doit être au format {format}.",
   "Admin has limited the search time range to {limit}": "L’administrateur a limité la plage temporelle de recherche à {limit}",
   "A newer version of this {view} was saved. {reload} to see it.": "Une version plus récente de cette {view} a été enregistrée. {reload} pour la voir.",

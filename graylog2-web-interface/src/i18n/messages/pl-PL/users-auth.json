@@ -106,6 +106,7 @@
   "System Username": "Nazwa użytkownika systemowego",
   "System users can only be modified in the server configuration file.": "Użytkownicy systemowi mogą być zmieniani tylko w pliku konfiguracyjnym serwera.",
   "Teams": "Zespoły",
+  "Teams & Roles": "Zespoły i role",
   "Test Server Connection": "Testuj połączenie z serwerem",
   "Test User Login": "Testuj logowanie użytkownika",
   "Theme mode": "Tryb motywu",

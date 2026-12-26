@@ -97,7 +97,7 @@ const UserEdit = ({ user }: Props) => {
     <Row className="content">
       <Col md={12}>
         <SegmentedControl<UserSegment>
-          data={editableUserSegments}
+          data={editableUserSegments.map((s) => ({ ...s, label: t(s.label) }))}
           value={selectedSegment}
           onChange={setSelectedSegment}
           disabled={isUpdating}

@@ -499,6 +499,7 @@
   "The empty state text must not be longer than {maxLength} characters.": "The empty state text must not be longer than {maxLength} characters.",
   "Unknown widget visualization type {mode}": "Unknown widget visualization type {mode}",
   "You already have similar time range in {link}": "You already have similar time range in {link}",
+  "Calendar": "Calendar",
   "Date should be formatted as {format}.": "Date should be formatted as {format}.",
   "Admin has limited the search time range to {limit}": "Admin has limited the search time range to {limit}",
   "A newer version of this {view} was saved. {reload} to see it.": "A newer version of this {view} was saved. {reload} to see it.",

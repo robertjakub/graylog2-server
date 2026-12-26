@@ -124,7 +124,7 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
           title={t('Security Demo')}
           onConfirm={() => setShowModal(false)}
           onCancel={() => setShowModal(false)}
-          btnConfirmText="Close">
+          btnConfirmText={t('Close')}>
           <Col>
             <h2 className="text-danger">{translate('OVERVIEW')}</h2>
             <p>

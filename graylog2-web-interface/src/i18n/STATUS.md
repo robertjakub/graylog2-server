@@ -247,11 +247,15 @@ Each earned the hard way:
        tsgo caught both). Caution: `yarn format` (oxfmt) reformats ~70
        unrelated files repo-wide — do not run it inside a slice
      - Dead-key sweep — DETECTOR LANDED 2026-12-26 (`dev/i18n/deadKeys.js`,
-       report-only): 5,462 ids → 154 candidates (28 test-only, 126
-       hard-dead), classified into families (15 built-in role descriptions,
-       10 unit remnants, ~101 backend-config-schema labels + fragments —
-       see `HISTORY.md`). No deletions yet: backend-metadata families need
-       a wire-vs-drop ruling first; unit remnants are batch-deleteable.
+       report-only): 5,462 ids → 154 candidates, but the first-run triage was
+       CORRECTED the same day: the role-description and config-schema-label
+       families are LIVE via dynamic backend-data consumption
+       (`translate(description)` in RolesOverviewItem;
+       `translate(field.human_name/description)` in FieldHelpers). The
+       detector now warns about the 150 files with non-literal t() calls.
+       Genuinely-dead remainder: ~10 unit remnants, unproven (test-only
+       siblings hint at a constructed-id path). NO deletions — literal
+       membership alone must not drive deletes; see `HISTORY.md`.
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

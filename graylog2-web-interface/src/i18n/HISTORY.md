@@ -2698,3 +2698,29 @@ deletions must follow per-family rulings (wire-vs-drop for the backend-metadata
 families; batch-delete for the unit remnants), and the detector stays
 report-only until that triage lands. CI wiring stays parked with the rest
 (`IDEAs.md`).
+
+
+### Dead-key sweep — correction: most "hard-dead" candidates are LIVE (2026-12-26)
+
+Same-day follow-up to the triage above, after verifying the two biggest
+families at their render sites:
+
+- The **15 built-in role descriptions** are consumed by
+  `RolesOverviewItem` via `translate(description)` — the id arrives from the
+  backend at runtime, so literal membership cannot see it. LIVE.
+- The **config-schema label family** ("Bind address", "Custom Config",
+  "Disk Used", …) is consumed by `configurationforms/FieldHelpers` via
+  `translate(field.human_name)` / `translate(field.description)` — same
+  dynamic-id shape. LIVE.
+
+The lesson is now encoded in the detector itself: `dev/i18n/deadKeys.js`
+gained a **dynamic-consumer warning pass** (AST scan for `t()`/`translate()`
+calls with non-literal ids; first run reports 150 such files) so future runs
+cannot repeat this misclassification. The genuinely-dead remainder is small
+and unproven either way — the 10 duration-unit remnants ("1 day", "10
+seconds", …) have no visible dynamic consumer, but their test-only siblings
+("1 second", "5 minutes", …) hint at a constructed-id path that was not
+located. **No deletions were made, and none should be made from literal
+membership alone** — a real delete pass needs dataflow resolution or a
+runtime harvest (the crawler's catalog-value comparison already covers the
+rendered side).

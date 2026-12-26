@@ -19,8 +19,18 @@ const WHITELIST = {
 const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
 
 // route -> { trigger: catalog key, modal: selector for the opened surface }
+// sweepSections: the route's sidebar nav exposes one real sub-route per
+// section (ConfigurationsPage: `name` doubles as the route path), each with
+// its own trigger button; the sub-routes are discovered at runtime instead of
+// being hard-coded, so new configuration sections are covered automatically.
 const TRIGGERS = [
   { route: '/system/collectors/fleets', trigger: 'Create fleet', modal: '.mantine-Modal-root, [role="dialog"]' },
+  {
+    route: '/system/configurations',
+    sweepSections: true,
+    trigger: 'Edit configuration',
+    modal: '.mantine-Modal-root, [role="dialog"], .modal',
+  },
 ];
 
 (async () => {
@@ -41,7 +51,45 @@ const TRIGGERS = [
   await page.setViewport({ width: 1440, height: 900 });
   await login(page, { locale });
 
-  for (const { route, trigger, modal } of TRIGGERS) {
+  for (const entry of TRIGGERS) {
+    const { trigger, modal } = entry;
+    let routes = [entry.route];
+    if (entry.sweepSections) {
+      await page.goto(BASE + entry.route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      // the section nav mounts asynchronously (plugin entities); wait for the
+      // trigger button or a sub-route link before harvesting hrefs
+      await page
+        .waitForFunction(
+          (base) =>
+            Array.from(document.querySelectorAll('a[href]')).some((a) => (a.getAttribute('href') || '').startsWith(base + '/')) ||
+            Array.from(document.querySelectorAll('button, a')).some((x) => (x.textContent || '').includes('Edit configuration') || /Konfiguration bearbeiten| Modifier la configuration|Edytuj konfigurację/.test(x.textContent || '')),
+          { timeout: 15000 },
+          entry.route,
+        )
+        .catch(() => {});
+      await sleep(1000);
+      // SectionNav renders LinkContainer to={name}, so hrefs are the raw
+      // (possibly spaced, untranslated) section names — relative links that
+      // the router resolves under the base route. Absolute sub-path hrefs are
+      // accepted too; everything else (menu links, '#' anchors, external)
+      // is skipped.
+      const found = await page.evaluate(
+        (base) => {
+          const out = [];
+          for (const a of document.querySelectorAll('a[href]')) {
+            const h = a.getAttribute('href');
+            if (!h || h.includes('?') || h.startsWith('#') || h.includes('://')) continue;
+            if (h.startsWith(base + '/')) out.push(h);
+            else if (!h.startsWith('/')) out.push(base + '/' + h);
+          }
+          return Array.from(new Set(out));
+        },
+        entry.route,
+      );
+      console.log('SECTIONS', entry.route, found.length, 'sub-routes:', found.join(', ') || '(none)');
+      if (found.length) routes = found;
+    }
+    for (const route of routes) {
     await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
     const triggerText = cat.byKey[trigger] ?? en.byKey[trigger] ?? trigger;
     // the fleets page renders its table (and the trigger) asynchronously;
@@ -124,6 +172,7 @@ const TRIGGERS = [
     await page.keyboard.press('Escape');
     await sleep(800);
     console.log('DONE', route, `"${triggerText}"`, 'modal harvested');
+    }
   }
 
   const sorted = Array.from(untranslated.entries()).sort((a, b) => b[1].size - a[1].size);

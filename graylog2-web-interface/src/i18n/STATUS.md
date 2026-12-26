@@ -458,3 +458,15 @@ only class 1 was actionable in this batch:
       de/pl/fr verbs after a localized pause button ("Wstrzymaj przetwarzanie
       wiadomości") slipped past the English-only list and hung the renderer
       (node verified still running afterwards — no side effect).
+14. **Optional seeds (#3) landed**:
+    - *liveKeys node seed*: node-detail pages join the observed set
+      deterministically (resolved from /system/cluster at runtime) instead of
+      only accidentally via whatever menu page happens to link to one. Run:
+      NODE SURFACES harvested: 1; all 16 duration-unit ids remain observed.
+    - *discover --bulk*: exercises the UI's actual row-action idiom (bulk
+      selection -> "Bulk actions" menu). /streams: all 6 items classified —
+      `Assign index set` -> DISCOVERED modal, Start/Stop/Delete ->
+      SKIP-DESTRUCTIVE, `Search in streams`/`Cancel selection` -> NO-MODAL.
+      Menu reopen is conditional (the toggle closes an open menu), so items
+      after the first are reachable. The earlier "parked as marginal" ruling
+      is superseded: the path works and costs ~1 min per list page.

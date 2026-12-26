@@ -2772,3 +2772,9 @@ older Graylog), and the onboarding string unreachable in this stack state.
 discover gained real hardening from a live crash: protocolTimeout, per-control
 recovery, navigated-surface harvest, and a four-locale destructive blacklist
 after a localized pause button slipped past the English-only list.
+
+2026-12-26 (cont.) — The optional seeds landed: liveKeys resolves node-detail
+pages deterministically from /system/cluster (no longer accidental coverage),
+and discover gained --bulk, which classifies the bulk-action menu — the UI's
+real row-action idiom — end to end on /streams (one modal discovered, three
+destructive items skipped, six of six classified).

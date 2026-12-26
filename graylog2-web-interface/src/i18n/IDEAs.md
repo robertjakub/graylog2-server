@@ -484,3 +484,10 @@ delete/export), so it stays parked. The node page's own body is also outside
 every automatic harvest (not a menu route; discover harvests modals and
 navigated targets, not the origin page) — a liveKeys seed for
 /system/cluster/node/{id} with a runtime-resolved node id would close that.
+
+## Bulk-action menus + node seed: IMPLEMENTED (2026-12-26)
+
+Supersedes the parked note above: discover --bulk now exercises the
+bulk-selection menu (conditional reopen — the toggle closes an open menu),
+and liveKeys resolves node-detail pages deterministically from
+/system/cluster. Remaining idea from that note: nothing — both closed.

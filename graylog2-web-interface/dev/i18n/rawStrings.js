@@ -53,6 +53,12 @@
 // adjudications that no longer match anything, so the list cannot rot.
 // (2026-12-26: the 5 whitespace-spacer findings were replaced with CSS
 // margins and their allowlist entries removed.)
+// (2026-12-26: walker widened from .tsx-only to .ts + .tsx (excluding
+// .test/.spec/.d.ts); .ts is parsed with ScriptKind.TS so <Type> casts are
+// not misread as JSX. Scans 3,444 files; yielded 0 new findings — there are
+// no R5 validation strings in .ts files (validation lives in .tsx forms).
+// Raw display strings that DO exist in .ts are the object-constant-
+// indirection class above — invisible to R1-R5 by design, manual triage.)
 //
 // Usage: node dev/i18n/rawStrings.js [--strict]
 const fs = require('fs');
@@ -218,7 +224,11 @@ function walkSourceFiles(dir, out = []) {
     if (entry.isDirectory()) {
       if (entry.name === 'node_modules' || entry.name === '__snapshots__') continue;
       walkSourceFiles(full, out);
-    } else if (/\.(tsx)$/.test(entry.name) && !entry.name.endsWith('.test.tsx')) {
+    } else if (
+      /\.(ts|tsx)$/.test(entry.name) &&
+      !/\.(test|spec)\.(ts|tsx)$/.test(entry.name) &&
+      !entry.name.endsWith('.d.ts')
+    ) {
       out.push(full);
     }
   }
@@ -233,7 +243,17 @@ function lastTagSegment(name) {
 function analyzeFile(filePath) {
   const findings = [];
   const text = fs.readFileSync(filePath, 'utf8');
-  const sourceFile = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  // .tsx -> TSX (JSX syntax); .ts -> TS (no JSX; parses <Type> casts correctly
+  // instead of misreading them as JSX). The JSX rules (R1/R2/R4) find nothing
+  // in pure .ts files either way; R3/R5 are the rules that matter there.
+  const isTsx = filePath.endsWith('.tsx');
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    isTsx ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
   const rel = path.relative(ROOT, filePath);
 
   const push = (rule, node, snippet) => {

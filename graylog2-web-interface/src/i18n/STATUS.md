@@ -498,9 +498,10 @@ only class 1 was actionable in this batch:
     proven safe-negative (stream/fleet modals have no HTML-level required
     markers -> skipped); toast observer safe but the streams flow emits no
     toast (positive case pending a toast-emitting flow); dropdown harvest
-    fires and classifies clean, though popover item counts under-report
-    (15 column-picker items in a probe vs 2 harvested — the ancestor-class
-    match misses some popover internals).
+    fires and classifies clean, though popover item counts under-reported
+    at the time (later resolved — item 23: the cause was waitForFunction
+    unreliability after re-navigation + mid-hydration clicks + an external
+    link counted as a control, NOT the ancestor-class match).
 17. **Locale-matrix run surfaced 2 new candidates (triage pending)**: under
     pl, the create-stream modal rendered `Default index set` in English — the
     pl catalog HAS `Domyślny zestaw indeksów` and the string is NOT raw in
@@ -604,4 +605,22 @@ only class 1 was actionable in this batch:
     varies run-to-run (load-timing). Follow-up: debug the discover-context
     click (coordinate clicks via page.click, re-enumerate controls per
     iteration, or tighten the popover-wait selector to exclude pre-existing
-    menus).
+    menus). [Resolved by item 23.]
+23. **Popover/dropdown harvest RESOLVED (queue #1)**: the discover-context
+    dropdown failure is fixed and proven on /streams — the Columns picker
+    harvests 18 items, More 9, the add split-button 3, row menus 11, all
+    clean (no candidates; expected post-migration). Bisected root causes,
+    each probe-confirmed: (a) `waitForFunction` with an argument is
+    unreliable after re-navigation (times out on elements a direct evaluate
+    finds immediately) — replaced with evaluate-polling for both the
+    control-presence check and the new-menu wait; (b) clicks landing
+    mid-hydration (the poll catches the element in React's first render
+    pass; clicking a half-mounted tree does nothing) — added a 2.5s settle
+    after each re-navigation; (c) the external docs link (`<a target=_blank>`
+    to go2docs.graylog.org) was enumerated as a control and opened a
+    polluting new tab — target=_blank/cross-origin links excluded from
+    enumeration. The pre-mark switched to checkVisibility (belt-and-braces;
+    Mantine unmounts closed menus, so pre-rendered items were never actually
+    marked). The NO-POPOVER DIAG dump stays as a permanent diagnostic.
+    Item 16's "ancestor-class match misses popover internals" hypothesis was
+    wrong — the match was fine all along.

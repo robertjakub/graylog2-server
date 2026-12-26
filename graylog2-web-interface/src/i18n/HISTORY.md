@@ -2823,3 +2823,11 @@ files, 14 new keys, 3 reuses) and the rule was promoted to the gated channel
 the same day — the detector now gates five rule classes. The popover
 harvest gained a NO-POPOVER diagnostic; the underlying discover-context
 click issue stays open with a concrete follow-up list.
+
+2026-12-26 (cont.) — The popover/dropdown harvest is RESOLVED after a
+bisect-probe session: three overlapping causes — waitForFunction unreliable
+after re-navigation, clicks landing mid-hydration, and the external docs
+link counted as a control — were each fixed (evaluate-polling, a 2.5s
+post-nav settle, excluding target=_blank/cross-origin links). /streams now
+harvests Columns 18 / More 9 / add 3 / row-menus 11 menu items, all clean.
+The NO-POPOVER DIAG dump stays as a permanent diagnostic.

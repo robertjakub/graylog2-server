@@ -545,3 +545,35 @@ diagnostic landed but the discover-context click issue persists — next
 attempt: coordinate clicks (page.click at the control's box), re-enumerate
 controls per iteration (the control-set varies run-to-run with load timing),
 and tighten the popover-wait selector to exclude pre-existing menus.
+
+## Popover harvest: RESOLVED (2026-12-26)
+
+The discover-context dropdown issue is fixed — on /streams the Columns
+picker harvests 18 items, More 9, the add split-button 3, row menus 11,
+all clean (no i18n candidates — expected, the migration is complete).
+Three overlapping root causes, each confirmed by bisect probes:
+
+1. **`waitForFunction` with an argument is unreliable after re-navigation**
+   — it timed out on elements a direct `evaluate` finds immediately
+   (bisected: same predicate, evaluate sees the element, waitForFunction
+   never resolves). Fix: evaluate-based polling loops for both the
+   control-presence check and the new-menu wait (`newMenuUp`).
+2. **Clicks landing mid-hydration** — the control poll can catch the
+   element in React's first render pass; clicking a half-mounted tree
+   does nothing. Fix: a 2.5s settle after each re-navigation, before
+   poll/pre-mark/click (settle+pre-mark+click proven; poll-only fails).
+3. **External links counted as controls** — the streams documentation
+   link (`<a target=_blank>` to go2docs.graylog.org) was enumerated as a
+   control; clicking it opens a new tab that pollutes the run, and its
+   NO-POPOVER is expected (it is not a popover). Fix: exclude
+   `target=_blank` / cross-origin links from control enumeration.
+
+Also: the pre-mark now uses `checkVisibility({visibilityProperty, opacityProperty})`
+instead of rects-only (belt-and-braces — Mantine unmounts closed menus, so
+pre-rendered items were never actually marked, but rects-only was the wrong
+tool). The `DIAG` dump on NO-POPOVER stays as a permanent diagnostic
+(menu-container count, marked/unmarked in-menu item counts).
+
+The earlier "coordinate clicks / re-enumerate controls / tighten the
+popover-wait selector" follow-up list is superseded — none of those were
+the cause.

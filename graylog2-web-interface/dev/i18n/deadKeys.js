@@ -45,6 +45,35 @@ function walk(dir, out = []) {
   return out;
 }
 
+// Files with t()/translate() calls whose argument is NOT a string literal:
+// these consume backend data (role descriptions, config-schema labels, …)
+// through dynamic ids, so literal membership cannot prove their catalog keys
+// dead. Reported as a warning next to the dead list.
+function dynamicConsumerFiles() {
+  const hits = new Map();
+  for (const file of walk(SRC_DIR)) {
+    if (isTestFile(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    const visit = (node) => {
+      if (
+        ts.isCallExpression(node) &&
+        ts.isIdentifier(node.expression) &&
+        (node.expression.text === 't' || node.expression.text === 'translate') &&
+        node.arguments.length > 0 &&
+        !ts.isStringLiteral(node.arguments[0]) &&
+        !ts.isNoSubstitutionTemplateLiteral(node.arguments[0])
+      ) {
+        const rel = path.relative(ROOT, file);
+        hits.set(rel, (hits.get(rel) || 0) + 1);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  return hits;
+}
+
 function main() {
   const ids = new Set();
   for (const f of fs.readdirSync(MESSAGES_DIR + '/en-US')) {
@@ -70,6 +99,11 @@ function main() {
   }
   for (const k of deadHard.sort()) console.log(`  HARD  ${JSON.stringify(k)}`);
   for (const k of deadTestOnly.sort()) console.log(`  TEST  ${JSON.stringify(k)}`);
+  const dyn = dynamicConsumerFiles();
+  if (dyn.size) {
+    console.log(`\nWARNING ${dyn.size} files call t()/translate() with non-literal ids (backend-data consumption - literal membership cannot prove their keys dead):`);
+    for (const [f, n] of [...dyn.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15)) console.log(`  ${n}x ${f}`);
+  }
 }
 
 main();

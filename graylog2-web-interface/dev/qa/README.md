@@ -7,9 +7,9 @@ round-trips against real backend state.
 
 ## Prerequisites
 
-- The dev stack up: containers, backend on `:9000`, frontend dev server on
-  `:8080` (local-only `dev-start.md` runbook at the repo root — intentionally
-  uncommitted, machine-specific). Override with `QA_BASE_URL`.
+- The dev stack up: MongoDB + OpenSearch containers running, backend on
+  `:9000`, frontend dev server on `:8080` (it proxies `/api` to the backend).
+  Override the base URL with `QA_BASE_URL`.
 - Chrome for Testing: `npx puppeteer browsers install chrome` (lands in
   `.cache/puppeteer/`, git-ignored). `PUPPETEER_EXECUTABLE_PATH` overrides
   resolution. **No Edge on purpose** (maintainer preference).
@@ -49,9 +49,8 @@ before whitelisting or fixing; never bulk-whitelist, because the list also
 carries genuine signals.
 
 Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
-(dev-server SPA fallback serves `index.html` for the auxiliary entry's missing
-lazy chunk — pre-existing, see the local `dev-start.md` cheat-sheet at the
-repo root).
+(the dev-server SPA fallback serves `index.html` for the auxiliary entry's
+missing lazy chunk — pre-existing).
 
 ## CRUD driver contract
 

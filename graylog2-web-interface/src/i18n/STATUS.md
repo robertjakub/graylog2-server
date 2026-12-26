@@ -224,6 +224,13 @@ Each earned the hard way:
        English via moment-precise-range-plugin (parked IDEAs note)
      - Pagination (common) — "Active page"/"Open page {page}"/"Open first|"
        previous|next|last page" ×6 keys (2026-12-26; de/pl/fr provisional ⚠)
+     - R2 attribute batch (common) — "Show surrounding messages", "server
+       input select", "input type select", "Remove matches from 'Default
+       Stream'", "cache details", "adapter details", "Hex color", "Main",
+       "Utility", "Type a metric name to filter…" ×10 keys (2026-12-26;
+       de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
+       same day (title/aria-label/placeholder; 8 example findings
+       adjudicated)
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

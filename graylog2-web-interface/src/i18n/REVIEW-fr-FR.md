@@ -107,6 +107,14 @@ each once ratified or corrected (`STATUS.md` remains the index).
 - [ ] Pagination — `Active page` / `Open page {page}` / `Open first|previous|`
       `next|last page`: fr *Page active* / *Ouvrir la page {page}* /
       *Ouvrir la première|précédente|suivante|dernière page* ⚠ provisional
+- [ ] R2 attribute batch — "Show surrounding messages" = *Afficher les messages
+      environnants*, "server input select" = *Sélection de l'input serveur*,
+      "input type select" = *Sélection du type d'input*, "Remove matches from
+      'Default Stream'" = *Supprimer les correspondances de 'Default Stream'*,
+      "cache details" = *Détails du cache*, "adapter details" = *Détails de
+      l'adaptateur*, "Hex color" = *Couleur hexadécimale*, "Main" = *Contenu
+      principal*, "Utility" = *Utilitaires*, "Type a metric name to
+      filter…" = *Saisissez un nom de métrique à filtrer…* ⚠ provisional
 - [ ] Datanode migration intro + cluster filter — "{product} Data Nodes offer …"
       = *…offrent une meilleure intégration avec {product} et simplifient…*,
       "All Nodes" = *Tous les nœuds*, "{product} Nodes" = *Nœuds {product}* ⚠

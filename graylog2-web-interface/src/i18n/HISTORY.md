@@ -144,6 +144,33 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R2's unbraced-string gap closed; the attribute leaks fixed at source
+
+The detector's R2 string branch required a JsxExpression initializer, but
+unbraced attributes (`title="Close"`) carry a StringLiteral directly — so
+plain string props were never checked, and every attribute leak of the
+2026-12-26 session (InteractableModal, MoveRange, Pagination) survived the
+gate until the crawler's attribute harvest caught them in a browser. R2 now
+reads unbraced string attributes for title/aria-label/placeholder, and
+aria-label joined DISPLAY_PROPS; the header documents the gap.
+
+The fixed rule surfaced 22 findings, triaged 8 / fixed 14:
+
+- adjudicated (non-prose): the dynamic locale-code title, the stable `title`
+  data key, and six format/example placeholders (ARN, AK mask, date format,
+  regex ×2, field list) — reasons inline in ADJUDICATED;
+- fixed: 4 findings reuse existing keys (Copy ID, Select extractor type ×2),
+  the rest get 10 new common.json keys ×5 locales (en-GB re-derived): Show
+  surrounding messages, server input select, input type select, Remove
+  matches from ‘Default Stream’, cache details, adapter details, Hex color,
+  Main, Utility, Type a metric name to filter… — provisional ⚠, queued for
+  native review. SetupRoutingStep's visible `label=` prop carried the same
+  raw string and is wired too.
+
+`crawl.cjs` gained an all-locale mode (`node crawl.cjs all`) so the matrix
+runs in one invocation. Gates: detector strict 10/0/0, tsgo 0, eslint 0,
+full jest green.
+
 ## 2026-12-26 — Security teaser bullets, the shared DataNodesIntro, and crawler candidate context
 
 Three closers from the sweep remainder and the leads.

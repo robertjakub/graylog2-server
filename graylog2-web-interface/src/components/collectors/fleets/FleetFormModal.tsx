@@ -44,7 +44,7 @@ const validate = (values: FormValues) => {
   const errors: Partial<Record<keyof FormValues, string>> = {};
 
   if (!values.name) {
-    errors.name = 'Name is required';
+    errors.name = translate('Name is required');
   }
 
   return errors;

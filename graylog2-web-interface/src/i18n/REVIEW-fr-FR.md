@@ -107,6 +107,10 @@ each once ratified or corrected (`STATUS.md` remains the index).
 - [ ] Pagination — `Active page` / `Open page {page}` / `Open first|previous|`
       `next|last page`: fr *Page active* / *Ouvrir la page {page}* /
       *Ouvrir la première|précédente|suivante|dernière page* ⚠ provisional
+- [ ] Datanode migration intro + cluster filter — "{product} Data Nodes offer …"
+      = *…offrent une meilleure intégration avec {product} et simplifient…*,
+      "All Nodes" = *Tous les nœuds*, "{product} Nodes" = *Nœuds {product}* ⚠
+      provisional
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: fr

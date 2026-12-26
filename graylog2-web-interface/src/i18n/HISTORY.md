@@ -144,6 +144,31 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Datanode migration intro, cluster filter labels, and the interpolated-text blind spot
+
+The triage's render-path lead resolved differently than hypothesized: the
+datanode-migration page's English intro is not a `translate()` fallback at
+all — `DataNodesMigrationPage` rendered the whole sentence as **raw JSX text
+split by `{productName}` children**, a third blind-spot shape (interpolated
+JSX text) that R1/R2 cannot see. The crawler's text harvest caught it; the
+detector header now documents the shape. Fixed with one new datanode.json
+sentence key (`{product}` ×3) and `t()` at the call site; the sibling pages
+(DataNodeUpgradePage et al.) keep their `ProductName` components and still
+carry raw sentence tails — queued with the sweep batch.
+
+The cluster node-type filter (`ClusterConfigurationNodes`) rendered four raw
+labels; three are now `t()`-wired ('All Nodes' and '{product} Nodes' are new
+keys, 'MongoDB Nodes' already existed; the plugin-supplied `searchNodesConfig`
+label stays as-is). The flagged instance (the select's option label) is
+translated; the section headers and the Input/Process metric labels stay in
+the sweep batch, as do the security bindings' tab descriptions (renderer not
+located).
+
+The four unattributed crawl leads ('Authentication', 'User', 'Security',
+'Node') did not reproduce under 6 s direct visits nor in the crawl's own
+per-route screenshots — they stay recorded as leads. Gates: tsgo 0, eslint 0,
+full jest green.
+
 ## 2026-12-26 — Pagination a11y strings, MoveRange dead code, and the 21-candidate triage
 
 Two fixes and one triage pass.

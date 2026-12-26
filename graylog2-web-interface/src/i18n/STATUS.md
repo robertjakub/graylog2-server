@@ -689,3 +689,17 @@ only class 1 was actionable in this batch:
     plugin-side catalog-id concern, not a core leak). REVIEW packets (de/pl/fr)
     each gained the 2 scratchpad keys. Gates: tsgo, eslint, jest src/i18n
     42/42, full jest green.
+28. **Recorded gaps closed (return-form + validation-harvest coverage)**: R5
+    return-form heuristic implemented — scans object literals in a return
+    position (directly or via a conditional/parenthesized branch) for raw
+    message/error props. A repo-wide sweep found ZERO remaining instances
+    (AggregationExpressionValidation's five were the only ones, already
+    wrapped), so it is future-regression protection, verified with a temporary
+    canary (direct + conditional forms both caught; canary removed; detector
+    18 adjudicated / 0 unadjudicated; rawStrings jest 2/2). The
+    validation-harvest coverage gap is RESOLVED at the static layer: the
+    extended R5 scans every .ts/.tsx file, so the deeper edit/bulk surfaces
+    are covered for the realistic leak class (raw validation literals in all
+    four forms); the runtime harvest's remaining value (dynamic/backend error
+    text) would need entity-aware navigation — disproportionate for the
+    marginal value, kept as a scoped future option (e.g. --bulk modal harvest).

@@ -2882,3 +2882,16 @@ reuse existing keys. translate() on a non-catalog id is safe (dev-only warn),
 so plugin-provided non-catalog descriptions render as-is — a plugin-side
 concern. REVIEW packets (de/pl/fr) each gained the 2 scratchpad keys. Gates
 green (tsgo, eslint, jest src/i18n 42/42, full jest).
+
+2026-12-26 (cont.) — Both recorded gaps closed. The R5 return-form heuristic
+is implemented (scans object literals in a return position — directly or via
+a conditional/parenthesized branch — for raw message/error props); a repo-wide
+sweep found zero remaining instances (AggregationExpressionValidation's five
+were the only ones, already wrapped), so it is future-regression protection,
+verified with a temporary canary (direct + conditional forms both caught;
+canary removed; detector clean). The validation-harvest coverage gap is
+resolved at the static layer: the extended R5 scans every .ts/.tsx file, so
+the deeper edit/bulk surfaces are covered for the realistic leak class (raw
+validation literals in all four forms); the runtime extension (dynamic/backend
+error text) would need entity-aware navigation — disproportionate for the
+marginal value, kept as a scoped future option.

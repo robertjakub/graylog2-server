@@ -685,10 +685,26 @@ AssignIndexSetModal, TemplateForm x5, CAUpload x2, SettingsSection,
 AggregationExpressionValidation). The burn-down also surfaced extra
 AggregationExpressionValidation RETURN-form messages the extended detector
 still does not catch ('Threshold must be a valid number', 'Field must be set'
-x2, 'Condition must be set') — wrapped manually; the return-form heuristic
-(stay narrow: message/error props in returned object literals) remains a
-recorded gap. Final: 12 new catalog keys (indices x5, streams x2, users-auth
-x1, events x4) + 3 reused existing keys, x4 locales, en-GB derived; catalog
-gates + jest src/i18n 42/42 + tsgo + eslint green. The validation-harvest
-COVERAGE gap (these edit/bulk surfaces sit deeper than the discover crawl's
-create surfaces, so the runtime harvest never visited them) is still open.
+x2, 'Condition must be set') — wrapped manually. Final: 12 new catalog keys
+(indices x5, streams x2, users-auth x1, events x4) + 3 reused existing keys,
+x4 locales, en-GB derived; catalog gates + jest src/i18n 42/42 + tsgo +
+eslint green.
+
+RETURN-FORM HEURISTIC — CLOSED (2026-12-26): R5 now also scans object
+literals in a return position (directly or via a conditional/parenthesized
+branch) for message/error props with raw literal values. A repo-wide sweep
+found ZERO remaining instances (AggregationExpressionValidation's five were
+the only ones, already wrapped), so this is future-regression protection,
+verified with a temporary canary (direct + conditional forms both caught;
+canary removed; detector back to 18 adjudicated / 0 unadjudicated).
+
+VALIDATION-HARVEST COVERAGE — RESOLVED by the static layer: the extended R5
+scans every .ts/.tsx file, so the deeper edit/bulk surfaces (FilterRuleForm,
+IndexSetUpdateForm, AssignIndexSetModal, TemplateForm, CAUpload,
+SettingsSection) are now covered for the realistic leak class — raw
+validation-string literals in any of the four forms. The runtime harvest's
+unique remaining value there is DYNAMIC/backend-constructed error text, and
+reaching those surfaces needs entity-aware navigation (/streams/{id},
+/system/users/{id}/edit, datanode config) — disproportionate for the marginal
+value, so it stays a scoped future option (e.g. extend --bulk to open +
+validation-harvest each bulk modal) rather than built now.

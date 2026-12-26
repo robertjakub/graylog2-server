@@ -482,6 +482,226 @@ const ADAPTERS = {
       return false;
     },
   },
+  notifications: {
+    // Event notification (target): title + notification type + submit. The HTTP
+    // type is the cheapest one that needs no backend infrastructure (Email
+    // requires a configured SMTP transport). Its URL allowlist is a tag input:
+    // typing + Enter commits the tag AND implicitly submits the form (there is
+    // an enabled submit button), which navigates to the list. The type's
+    // displayName comes from the backend and stays English in every locale.
+    path: '/alerts/notifications',
+    name: `qa-crud-notification-${STAMP}`,
+    async create(page, name) {
+      await gotoRetry(page, `${BASE}/alerts/notifications/new`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="title"]')), { timeout: 90000 });
+      const input = await page.$('input[name="title"]');
+      if (!input) throw new Error('no title input on the notification form');
+      await input.type(name);
+      // react-select needs a REAL mouse click; options are filtered by typing.
+      const box = await page.evaluate(() => {
+        const inp = document.querySelector('#notification-type');
+        const ctrl = inp && (inp.closest('[class*="control"]') || inp.parentElement);
+        if (!ctrl) return null;
+        const r = ctrl.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!box) throw new Error('no notification-type select');
+      const openMenu = () =>
+        page.waitForFunction(() => Boolean(document.querySelector('[class*="MenuPortal"] [id*="option" i]')), { timeout: 15000 });
+      await page.mouse.click(box.x, box.y);
+      await openMenu().catch(async () => {
+        await page.mouse.click(box.x, box.y);
+        await openMenu();
+      });
+      await page.evaluate(() => document.querySelector('#notification-type').focus());
+      await page.keyboard.type('HTTP', { delay: 50 });
+      await page.waitForFunction(
+        () => Array.from(document.querySelectorAll('[id*="option" i]')).some((o) => (o.textContent || '').trim().includes('HTTP Notification')),
+        { timeout: 15000 },
+      );
+      const optBox = await page.evaluate(() => {
+        const o = Array.from(document.querySelectorAll('[id*="option" i]')).find((x) => (x.textContent || '').trim().includes('HTTP Notification'));
+        if (!o) return null;
+        const r = o.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!optBox) throw new Error('HTTP Notification option not found');
+      await page.mouse.click(optBox.x, optBox.y);
+      // the type-specific form loads async; its URL allowlist entry is the marker
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="url"]')), { timeout: 30000 });
+      const urlInput = await page.$('input[name="url"]');
+      await urlInput.type('http://qa.example.invalid/hook');
+      await page.keyboard.press('Enter');
+      // Enter commits the tag and implicitly submits the form -> navigates to the list
+      const navigated = await page
+        .waitForFunction(() => !location.pathname.endsWith('/new'), { timeout: 30000 })
+        .then(() => true)
+        .catch(() => false);
+      if (!navigated) {
+        // fallback: explicit submit-button click (localized)
+        const submitted = await page.evaluate(() => {
+          const re = /^(create notification|benachrichtigung erstellen|utwórz powiadomienie|créer une notification)$/i;
+          const btn = Array.from(document.querySelectorAll('button')).find((b) => re.test((b.textContent || '').trim()));
+          if (!btn || btn.disabled) return false;
+          btn.click();
+          return true;
+        });
+        if (!submitted) {
+          await dumpControls(page, 'notification create form');
+          throw new Error('implicit submit did not navigate and no enabled submit found');
+        }
+        await page.waitForFunction(() => !location.pathname.endsWith('/new'), { timeout: 30000 });
+      }
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
+    },
+    async verify(page, name) {
+      await gotoRetry(page, `${BASE}/alerts/notifications`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2000);
+      return page.evaluate((n) => document.body.innerText.includes(n), name);
+    },
+    async remove(page, name) {
+      await gotoRetry(page, `${BASE}/alerts/notifications`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2000);
+      const clicked = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        const box = row && row.querySelector('input[type="checkbox"]');
+        if (!box) return false;
+        box.click();
+        return true;
+      }, name);
+      if (!clicked) return false;
+      await sleep(800);
+      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
+      await sleep(900);
+      if (!(await clickByText(page, '[role="menuitem"], li, button', /^(delete|löschen|usuń|supprimer)$/i))) return false;
+      await sleep(1200);
+      const dlg = await page.$('[role="dialog"], .mantine-Modal-content, [class*="Modal-content"]');
+      if (!dlg) return false;
+      return Boolean(
+        await clickByText(
+          page,
+          '[role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
+          /^(delete|löschen|usuń|supprimer)$/i,
+        ),
+      );
+    },
+  },
+  eventdefinitions: {
+    // Event definition: the 6-step wizard (event-details → condition →
+    // additional-details → notifications → share → summary). The only condition
+    // type on a bare instance is "Filter & Aggregation" (backend/plugin-provided,
+    // English in every locale); its sub-form has no required fields beyond the
+    // title, so the middle steps are walked with Next.
+    path: '/alerts/definitions',
+    name: `qa-crud-eventdef-${STAMP}`,
+    async create(page, name) {
+      const nextRe = /^(next|weiter|dalej|suivant)$/i;
+      const clickNext = () =>
+        page.evaluate((reSrc) => {
+          const re = new RegExp(reSrc, 'i');
+          const b = Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+          if (!b || b.disabled) return false;
+          b.click();
+          return true;
+        }, nextRe.source);
+      await gotoRetry(page, `${BASE}/alerts/definitions/new`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await page.waitForFunction(() => Boolean(document.querySelector('#event-definition-title')), { timeout: 90000 });
+      await (await page.$('#event-definition-title')).type(name);
+      if (!(await clickNext())) throw new Error('no enabled Next on the event-details step');
+      await sleep(2000);
+      // condition step: select the Filter & Aggregation type (react-select)
+      const box = await page.evaluate(() => {
+        const inp = document.querySelector('#event-condition-type-select');
+        if (!inp) return null;
+        const ctrl = inp.closest('[class*="control"]') || inp.parentElement;
+        const r = ctrl.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!box) throw new Error('no condition-type select');
+      await page.mouse.click(box.x, box.y);
+      await page
+        .waitForFunction(() => Boolean(document.querySelector('[class*="MenuPortal"] [id*="option" i]')), { timeout: 15000 })
+        .catch(() => {});
+      await sleep(600);
+      const optBox = await page.evaluate(() => {
+        const o = Array.from(document.querySelectorAll('[id*="option" i]')).find((x) => (x.textContent || '').includes('Filter & Aggregation'));
+        if (!o) return null;
+        const r = o.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      if (!optBox) throw new Error('Filter & Aggregation option not found (condition types changed?)');
+      await page.mouse.click(optBox.x, optBox.y);
+      // the sub-form marker is an id (inputId="filter-query"), not a name attr
+      await page
+        .waitForFunction(() => Boolean(document.querySelector('textarea#filter-query')), { timeout: 30000 })
+        .catch(async (e) => {
+          const st = await page.evaluate(() => ({
+            url: location.pathname,
+            selected: (document.querySelector('#event-condition-type-select')?.closest('[class*="control"]')?.textContent || '').slice(0, 60),
+            fields: Array.from(document.querySelectorAll('input, textarea')).map((i) => `${i.type || i.tagName}:${i.name || i.id || ''}`.slice(0, 40)).slice(0, 12),
+          }));
+          console.log('EVENTDEF CONDITION DEBUG:', JSON.stringify(st));
+          throw e;
+        });
+      // walk the remaining steps until the summary step's create button appears
+      const createRe = /^(create event definition|ereignisdefinition erstellen|utwórz definicję zdarzenia|créer une définition d[’']événement)$/i;
+      let onSummary = false;
+      for (let i = 0; i < 6 && !onSummary; i += 1) {
+        if (!(await clickNext())) throw new Error(`no enabled Next on wizard step ${i + 2}`);
+        await sleep(1500);
+        onSummary = await page.evaluate((reSrc) => {
+          const re = new RegExp(reSrc, 'i');
+          return Array.from(document.querySelectorAll('button')).some((b) => re.test((b.textContent || '').trim()) && !b.disabled);
+        }, createRe.source);
+      }
+      if (!onSummary) throw new Error('wizard never reached the summary step');
+      const submitted = await page.evaluate((reSrc) => {
+        const re = new RegExp(reSrc, 'i');
+        const btn = Array.from(document.querySelectorAll('button')).find((b) => re.test((b.textContent || '').trim()) && !b.disabled);
+        if (!btn) return false;
+        btn.click();
+        return true;
+      }, createRe.source);
+      if (!submitted) {
+        await dumpControls(page, 'event-definition summary step');
+        throw new Error('no enabled Create-event-definition button');
+      }
+      await page.waitForFunction(() => /^\/alerts\/definitions$/.test(location.pathname), { timeout: 60000 });
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
+    },
+    async verify(page, name) {
+      await gotoRetry(page, `${BASE}/alerts/definitions`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2000);
+      return page.evaluate((n) => document.body.innerText.includes(n), name);
+    },
+    async remove(page, name) {
+      await gotoRetry(page, `${BASE}/alerts/definitions`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2000);
+      const clicked = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        const box = row && row.querySelector('input[type="checkbox"]');
+        if (!box) return false;
+        box.click();
+        return true;
+      }, name);
+      if (!clicked) return false;
+      await sleep(800);
+      if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
+      await sleep(900);
+      if (!(await clickByText(page, '[role="menuitem"], li, button', /^(delete|löschen|usuń|supprimer)$/i))) return false;
+      await sleep(1200);
+      const dlg = await page.$('[role="dialog"], .mantine-Modal-content, [class*="Modal-content"]');
+      if (!dlg) return false;
+      // the definitions confirm dialog uses "Confirm" (not "Delete" like notifications)
+      return Boolean(
+        await clickByText(
+          page,
+          '[role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
+          /^(delete|confirm|bestätigen|potwierdź|confirmer|löschen|usuń|supprimer)$/i,
+        ),
+      );
+    },
+  },
 };
 
 // Entities covered by the default run: streams + dashboards are proven and

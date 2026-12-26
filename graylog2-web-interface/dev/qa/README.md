@@ -107,9 +107,10 @@ its name and URL and makes the run exit non-zero. Adding an entity = one entry
 in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
-Coverage: **streams**, **dashboards**, **inputs**, **searches** and **fleets**
-all work end-to-end (2026-12-26 probe cycles — verified 10/10 under en, pl, de
-and fr). The default run covers streams + dashboards; inputs (starts a real
+Coverage: **streams**, **dashboards**, **inputs**, **searches**, **fleets**,
+**notifications** and **event definitions** all work end-to-end (2026-12-26
+probe cycles — the first five verified 10/10 under en, pl, de and fr; the last
+two 4/4 the same day). The default run covers streams + dashboards; inputs (starts a real
 GELF UDP listener, self-cleaned), searches and fleets (requires a configured
 collectors setup — signing cert; unconfigured instances redirect away and fail
 loudly) are opt-in. Trigger regexes carry de/pl/fr variants taken from the
@@ -119,6 +120,30 @@ catalogs, so the driver runs under any locale; the input *type* name
 detail page only (sources are fleet-scoped), so the crawl covers their
 rendering and the fleets adapter covers the create/delete path that contains
 them.
+
+More 2026-12-26 lessons from the notifications/event-definitions adapters:
+
+- **Notification types have hidden backend prerequisites**: the Email type
+  fails validation with "Email transport is not configured" (plus required
+  sender/recipients) on an instance without SMTP — use **HTTP Notification**
+  (no infrastructure needed). Its URL allowlist is a tag input where **Enter
+  commits the tag and implicitly submits the form** (an enabled submit button
+  exists), which navigates to the list; the adapter falls back to an explicit
+  localized submit click if that doesn't navigate.
+- **Confirm-dialog buttons differ per entity**: notifications confirm with
+  "Delete", event definitions with "Confirm" — read each container's
+  `btnConfirmText` from the catalog instead of assuming.
+- **`inputId` props render ids, not names**: the Filter & Aggregation sub-form's
+  query field is `textarea#filter-query` (`inputId="filter-query"`), with no
+  `name` attribute — a `[name=…]` selector silently never matches. The control
+  dump (`${type}:${name || id}`) hides this ambiguity; check the source.
+- **The event-definition wizard's middle steps are skippable**: only the title
+  (step 1) and the condition type (step 2 — "Filter & Aggregation" is the only
+  type on a bare instance, and its sub-form has no required fields) are needed;
+  walk additional-details/notifications/share with Next. The summary step's
+  submit button was an untranslated raw constant until 2026-12-26
+  (`EventDefinitionFormControls`' `submitText` — now `translate()`-wrapped with
+  `Create/Update Event Definition` keys in `server.json`).
 
 Probe lessons (why earlier headless runs produced false negatives — keep these
 in mind when adding entities):

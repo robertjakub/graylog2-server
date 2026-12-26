@@ -144,6 +144,38 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Sweep-remainder disposition: BuffersMetricsCell fixed; the rest re-queued with reasons
+
+The raw-constants sweep remainder closed out as far as it can without product
+decisions:
+
+- **Fixed**: the node-table buffer metrics labels (`Input`/`Process` in
+  `BuffersMetricsCell`) are now `t()`-wired (keys already existed).
+- **Resolved as non-issues**: the cluster section headers were already
+  translated (`title={t('OpenSearch Nodes')}`); the unflagged
+  `humanName="OpenSearch Nodes"` prop renders nowhere visible.
+- **Re-queued with reasons**: the security tab descriptions — the nav
+  (`NavigationItem`), `SecurityPage`, `TeaserPageLayout` and
+  `CollapsedMainNavbar` all translate their labels, so the English render
+  must come from the enterprise-plugin entity path (`securityPagePlugins`);
+  and the sibling-page sentence tails — their components are expression-bodied
+  (`() => (`), so adding the `productName` param needs a block-body
+  conversion; the routes are unflagged and uncrawled, deferred to avoid diff
+  churn for zero reported leaks.
+- **Closed as leads**: the four unattributed crawl strings did not reproduce
+  under text probes, attribute-aware probes, 6 s waits, the crawl's own
+  per-route screenshots, or a 1440×900 viewport probe. The remaining
+  difference vs the crawl is its accumulated session state (the scratchpad
+  stays open across routes) and its 2.5 s sampling window, which can catch
+  mid-transition DOM that settles before the screenshot — suspected
+  transient-residue artifacts, not leaks; keep as leads.
+- **Fixed (second pass)**: the remaining `OpenSearch Nodes` candidate was the
+  plugin-supplied search-backend option label
+  (`searchNodesConfig.label`); now wrapped in `t()`, which falls back to the
+  id when the string is not a catalog key — safe for arbitrary plugin labels.
+
+Gates: tsgo 0, eslint 0, detector strict 2/0/0, targeted + full jest green.
+
 ## 2026-12-26 — Datanode migration intro, cluster filter labels, and the interpolated-text blind spot
 
 The triage's render-path lead resolved differently than hypothesized: the

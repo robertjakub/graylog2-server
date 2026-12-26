@@ -224,12 +224,17 @@ Each earned the hard way:
        English via moment-precise-range-plugin (parked IDEAs note)
      - Pagination (common) — "Active page"/"Open page {page}"/"Open first|"
        previous|next|last page" ×6 keys (2026-12-26; de/pl/fr provisional ⚠)
-     - Raw-constants sweep batch (queued): security/bindings.ts tab
-       descriptions (renderer not located), ClusterConfigurationNodes section
-       headers + Input/Process metric labels, and the raw sentence tails on
-       DataNodeUpgradePage/DataNodesClusterManagementPage/
-       ClusterCertificateManagementPage (the cluster filter labels and the
-       migration intro were fixed 2026-12-26)
+     - Raw-constants sweep batch (queued remainder): security/bindings.ts tab
+       descriptions (renderer not located — nav, SecurityPage, TeaserPageLayout
+       and NavigationItem all translate; suspected enterprise-plugin entity
+       path), and the raw sentence tails on DataNodeUpgradePage/
+       DataNodesClusterManagementPage/ClusterCertificateManagementPage (fix
+       needs an expression-body→block-body conversion for the productName
+       param; unflagged routes, deferred to avoid diff churn). Resolved
+       2026-12-26: cluster section headers (already translated), Input/Process
+       metric labels (BuffersMetricsCell now t()-wired), and the plugin-supplied
+       search-backend option label (wrapped in t(); falls back to the id when
+       it is not a catalog key)
      - Datanode-migration intro — RESOLVED 2026-12-26: raw interpolated JSX
        text (a third blind-spot shape), not a translate() fallback; fixed with
        one {product} sentence key (provisional ⚠)
@@ -237,8 +242,10 @@ Each earned the hard way:
        "All Nodes" + "{product} Nodes" (2026-12-26; de/pl/fr provisional ⚠)
      - Unattributed crawl leads: "Authentication" (/system/logging), "User"
        (/system/overview), "Security" (/system/enterprise), "Node" (node
-       detail) — did not reproduce under 6 s direct visits nor in the
-       per-route crawl screenshots; keep as leads
+       detail) — did not reproduce under 6 s direct visits, attribute-aware
+       probes, the per-route crawl screenshots, or a 1440×900 probe; suspected
+       transient mid-transition DOM or crawl-session-state artifacts; keep as
+       leads
      - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
        fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the

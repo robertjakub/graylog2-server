@@ -246,6 +246,12 @@ Each earned the hard way:
        hook (MessageFieldDescription — slice 4, RuleBuilderBlock — slice 2;
        tsgo caught both). Caution: `yarn format` (oxfmt) reformats ~70
        unrelated files repo-wide — do not run it inside a slice
+     - Dead-key sweep — DETECTOR LANDED 2026-12-26 (`dev/i18n/deadKeys.js`,
+       report-only): 5,462 ids → 154 candidates (28 test-only, 126
+       hard-dead), classified into families (15 built-in role descriptions,
+       10 unit remnants, ~101 backend-config-schema labels + fragments —
+       see `HISTORY.md`). No deletions yet: backend-metadata families need
+       a wire-vs-drop ruling first; unit remnants are batch-deleteable.
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

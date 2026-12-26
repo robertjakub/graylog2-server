@@ -2661,3 +2661,40 @@ carries de/pl/fr variants — including the fr U+2019-in-regex quoting trap.
 With this, `node dev/qa/crud.cjs all` covers **eight entities** (streams,
 dashboards, inputs, searches, fleets, notifications, event definitions, lookup
 tables), each verified under four locales.
+
+
+## Dead-key sweep — detector landed, triage classified, deletions pending ruling (2026-12-26)
+
+`dev/i18n/deadKeys.js` (report-only, same pattern as R4-before-promotion) joins
+the detector family. Method: a catalog id is *alive* when its exact string
+appears as a string literal anywhere in production source — the membership
+heuristic catches every indirection that feeds `t()` (constants, arrays,
+entity-creator registries), which call-site analysis alone would miss. Test-only
+usage is reported in a separate bucket (with id-as-message fallback such keys
+still "pass" tests, so they are production dead weight but not blind deletes).
+
+First run (2026-12-26): **5,462 ids → 154 dead candidates** (28 test-only,
+126 hard-dead). Family classification of the hard-dead set:
+
+- **15 built-in role descriptions** ("Allows creation of Dashboards
+  (built-in)", "Grants all permissions for administrators (built-in)", …):
+  backend-provided role strings. No dynamic `t(role.description)` wiring exists
+  in `components/authz` — the keys are speculative or the wiring was never
+  done. Ruling needed: wire the render sites (a real translation win) or drop.
+- **10 duration-unit remnants** ("1 day", "10 seconds", "15 minutes", …):
+  superseded by the ICU plural families from the unit-word leak batch.
+  High-confidence dead — safe to delete pending the batch pass.
+- **~101 others**: dominated by backend configuration-schema labels
+  ("Bind address", "Custom Config", "Disk Used", "Authentication Backend",
+  "Component &&", …) — the backend-metadata class from the 2026-12-25
+  21-candidate triage. Same ruling shape as the role descriptions: these
+  describe what the config forms *should* translate; deleting them forecloses
+  the wiring. Plus scattered fragments ("A whitespace character will split",
+  "Component &&"), one ICU datanode leftover, and "Event Definition Test
+  Title" (a test fixture that reached the catalog).
+
+**No keys were deleted in this pass.** The sweep's value is the classification:
+deletions must follow per-family rulings (wire-vs-drop for the backend-metadata
+families; batch-delete for the unit remnants), and the detector stays
+report-only until that triage lands. CI wiring stays parked with the rest
+(`IDEAs.md`).

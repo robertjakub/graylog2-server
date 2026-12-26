@@ -534,3 +534,28 @@ only class 1 was actionable in this batch:
     - Popover item counts remain a known limitation (under-reporting); the
       dropdown clean verdicts are provisional until the Mantine popover
       ancestor-match gap is fixed.
+19. **#2/#3/#4 round**:
+    - `Default index set` key DELETED (all 5 locales, en-GB derived): the
+      dynamic-id sweep found translate(title) call sites in the index-set UI
+      (IndexSetCategoryButtons — category options; MetricCell — metric title;
+      indexSet.title only ever as an interpolation VALUE) and no path passes
+      an index-set title as an id; render-site probes proved raw-data
+      rendering. Deletion evidence: literal check + sweep + probe (the
+      constraint's dataflow-resolution bar). Gates green (42/42, tsgo,
+      eslint, full jest prior).
+    - FleetFormModal raw validation string fixed: `errors.name =
+      'Name is required'` (module-level validate() — invisible to R1/R2,
+      which scan JSX, and to the runtime harvest, which never fired) ->
+      translate('Name is required'), reusing the existing lookup-tables key.
+    - Toast capture POSITIVE CASE PROVEN: the inputs CRUD run captured 1
+      toast (observer -> dump -> classify pipeline end-to-end).
+    - Validation harvest positive case still pending: the fleets modal (a
+      `required` prop on its name input) produced no VALIDATION line —
+      either hasRequired missed the Mantine required attr or the submit
+      button is disabled while empty (a silent path — no log); no
+      current-stack modal exposes detectable required markers.
+    - Popover harvest: the pre-mark diff removed the 2 junk items the old
+      harvest counted (they were pre-existing elements, not dropdown
+      content); real Mantine popover items remain invisible in the discover
+      context — likely state pollution from the modal cycle (a re-navigate
+      between controls would isolate it). Follow-up.

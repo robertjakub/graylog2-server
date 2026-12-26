@@ -2801,3 +2801,11 @@ t()-wrapped), and "stream" in the person-add modal did not reproduce — the
 share modal is fully translated. The validation-harvest and toast positive
 cases remain stack-dependent: no current-stack modal carries HTML-level
 required markers, and neither streams nor dashboards create emits a toast.
+
+2026-12-26 (cont.) — The Default index set catalog key was deleted on
+evidence (dynamic-id sweep + render-site probes: the string is backend index-
+set title data, never a translation id), the fleet modal's raw 'Name is
+required' validation string was wrapped (reusing an existing key), and the
+toast observer proved its positive case on an inputs run. The validation-
+harvest positive case and the Mantine popover content harvest remain open
+with concrete follow-ups recorded.

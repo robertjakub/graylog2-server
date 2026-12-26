@@ -513,3 +513,14 @@ discover-sequence artifact (re-probe: share modal fully translated).
 Remaining #3 follow-ups: popover ancestor-match gap (dropdown clean verdicts
 provisional), validation-harvest + toast positive cases (stack-dependent —
 need a required-marked modal / a toast-emitting flow, e.g. input launch).
+
+## Validation-harvest + popover follow-ups (2026-12-26)
+
+1. Validation harvest: log the silent path (hasRequired && !submitted) so a
+   skipped modal is visible; consider matching Mantine's withAsterisk label
+   (trailing '*') as a required marker — asterisks correlate with Formik
+   required rules, and a server-side 400 still creates nothing.
+2. Popover harvest: the discover context's modal cycle appears to pollute
+   state so later dropdown clicks don't open popovers (the probe on a fresh
+   page sees all 15 column items; discover sees none). A re-navigate between
+   controls (or closing all overlays before each click) would isolate it.

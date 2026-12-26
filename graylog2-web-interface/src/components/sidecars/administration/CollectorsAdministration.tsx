@@ -92,6 +92,13 @@ const AlignedInformation = styled.span`
   margin-left: 20px;
 `;
 
+// Replaces the &emsp; that separated the OS icon from the node id
+const IconSpacer = styled.span(
+  ({ theme }) => css`
+    margin-right: ${theme.spacings.md};
+  `,
+);
+
 const PaginatedListContainer = styled.div`
   .page-size {
     padding-top: 4px;
@@ -258,8 +265,10 @@ const CollectorsAdministration = ({
         <Row>
           <Col md={12}>
             <h4 className="list-group-item-heading">
-              {sidecar.node_name} <OperatingSystemIcon operatingSystem={sidecar.node_details.operating_system} />
-              &emsp;<small>{sidecar.node_id}</small>
+              {sidecar.node_name} <IconSpacer>
+                <OperatingSystemIcon operatingSystem={sidecar.node_details.operating_system} />
+              </IconSpacer>
+              <small>{sidecar.node_id}</small>
             </h4>
           </Col>
         </Row>
@@ -359,8 +368,9 @@ const CollectorsAdministration = ({
           <Row>
             <Col md={12}>
               <AlignedInformation className={`list-group-item-heading ${!sidecar.active && commonStyle.greyedOut}`}>
-                {sidecar.node_name} <OperatingSystemIcon operatingSystem={sidecar.node_details.operating_system} />
-                &emsp;
+                {sidecar.node_name} <IconSpacer>
+                  <OperatingSystemIcon operatingSystem={sidecar.node_details.operating_system} />
+                </IconSpacer>
                 <small>
                   {sidecar.node_id} {!sidecar.active && <b>&mdash; inactive</b>}
                 </small>

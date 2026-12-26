@@ -21,10 +21,11 @@
 // 1 on any *unadjudicated* finding or stale adjudication.
 //
 // CI-enforced via src/i18n/rawStrings.test.ts (the jest gates run in the
-// "Frontend Tests" CI job). The 7 adjudicated non-prose findings (whitespace
-// spacers, JSON/OS labels) live in ADJUDICATED below; the gate fails on new
-// findings AND on adjudications that no longer match anything, so the list
-// cannot rot.
+// "Frontend Tests" CI job). The 2 adjudicated non-prose findings (JSON/OS
+// labels) live in ADJUDICATED below; the gate fails on new findings AND on
+// adjudications that no longer match anything, so the list cannot rot.
+// (2026-12-26: the 5 whitespace-spacer findings were replaced with CSS
+// margins and their allowlist entries removed.)
 //
 // Usage: node dev/i18n/rawStrings.js [--strict]
 const fs = require('fs');
@@ -92,13 +93,8 @@ const LONG_WORD = /\b[A-Za-z]{7,}\b/;
 // (src/i18n/rawStrings.test.ts) fails on unadjudicated findings and on
 // entries that no longer match anything.
 const ADJUDICATED = new Map([
-  ['R1 raw-jsx-text|src/components/datanode/opensearch-upgrade/OpenSearchRollingUpgradeNodeTable.tsx|<Label>&nbsp;</Label>', 1],
-  ['R1 raw-jsx-text|src/components/event-definitions/event-definition-form/field-value-providers/CommonFieldValueProviderSummary.tsx|<Button>&nbsp;</Button>', 1],
-  ['R1 raw-jsx-text|src/components/event-notifications/event-notification-types/CommonNotificationSummary.tsx|<Button>&nbsp;</Button>', 1],
   ['R1 raw-jsx-text|src/components/rules/RuleSimulation.tsx|<Button>JSON</Button>', 1],
-  ['R1 raw-jsx-text|src/components/sidecars/administration/CollectorsAdministration.tsx|<h4>&emsp;</h4>', 1],
   ['R1 raw-jsx-text|src/components/sidecars/administration/CollectorsAdministrationFilters.tsx|<Button>OS</Button>', 1],
-  ['R1 raw-jsx-text|src/views/logic/valueactions/createEventDefinition/CreateEventDefinitionModal.tsx|<Button>&nbsp;</Button>', 1],
 ]);
 
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;

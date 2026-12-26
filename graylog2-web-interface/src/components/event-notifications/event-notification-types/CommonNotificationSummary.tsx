@@ -15,6 +15,7 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React, { useState } from 'react';
+import styled, { css } from 'styled-components';
 
 import { Table, Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
@@ -22,6 +23,13 @@ import EventNotificationLink from 'components/event-notifications/event-notifica
 import useTranslation from 'i18n/useTranslation';
 
 import styles from './CommonNotificationSummary.css';
+
+// Replaces the &nbsp; that separated the chevron icon from the toggle text
+const ChevronIcon = styled(Icon)(
+  ({ theme }) => css`
+    margin-right: ${theme.spacings.xxs};
+  `,
+);
 
 type Props = React.PropsWithChildren<{
   type: string;
@@ -51,8 +59,7 @@ const CommonNotificationSummary = ({
         <dd>{type}</dd>
         <dd>
           <Button bsStyle="link" className="btn-text" bsSize="xsmall" onClick={toggleDisplayDetails}>
-            <Icon name={`arrow_${displayDetails ? 'drop_down' : 'right'}`} />
-            &nbsp;
+            <ChevronIcon name={`arrow_${displayDetails ? 'drop_down' : 'right'}`} />
             {displayDetails ? t('Less details') : t('More details')}
           </Button>
           {displayDetails && (

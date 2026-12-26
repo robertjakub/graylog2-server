@@ -38,6 +38,13 @@ const CellDetail = styled.div(
   `,
 );
 
+// Replaces the &nbsp; that separated the status text from its icon
+const StatusIcon = styled(Icon)(
+  ({ theme }) => css`
+    margin-left: ${theme.spacings.xxs};
+  `,
+);
+
 const NODE_STATUS_STYLE: Record<RollingRestartNodeStatus, 'default' | 'info' | 'success' | 'warning' | 'danger'> = {
   PENDING: 'default',
   RESTARTING: 'info',
@@ -131,10 +138,9 @@ const NodeStatusCell = ({
   <td align="right">
     <Label bsStyle={NODE_STATUS_STYLE[node.status]}>
       {restartOnly && node.status === 'COMPLETED' ? 'Restarted' : NODE_STATUS_LABELS[node.status]}
-      &nbsp;
-      {node.status === 'COMPLETED' && <Icon name="check" />}
+      {node.status === 'COMPLETED' && <StatusIcon name="check" />}
       {showProgress && IN_FLIGHT_NODE_STATUSES.includes(node.status) && (
-        <Icon name="progress_activity" spin data-testid="node-upgrade-progress" />
+        <StatusIcon name="progress_activity" spin data-testid="node-upgrade-progress" />
       )}
     </Label>
   </td>

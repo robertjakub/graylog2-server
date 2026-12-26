@@ -15,12 +15,20 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import React, { useState } from 'react';
+import styled, { css } from 'styled-components';
 
 import { Table, Button } from 'components/bootstrap';
 import { Icon } from 'components/common';
 import { translate } from 'i18n/translate';
 
 import styles from './CommonFieldValueProviderSummary.css';
+
+// Replaces the &nbsp; that separated the chevron icon from the toggle text
+const ChevronIcon = styled(Icon)(
+  ({ theme }) => css`
+    margin-right: ${theme.spacings.xxs};
+  `,
+);
 
 type Props = {
   fieldName: string;
@@ -41,8 +49,7 @@ const CommonFieldValueProviderSummary = ({ fieldName, config, keys, children }: 
       <dt>{fieldName}</dt>
       <dd>
         <Button bsStyle="link" className="btn-text" bsSize="xsmall" onClick={toggleDisplayDetails}>
-          <Icon name={`arrow_${displayDetails ? 'drop_down' : 'right'}`} />
-          &nbsp;
+          <ChevronIcon name={`arrow_${displayDetails ? 'drop_down' : 'right'}`} />
           {displayDetails ? translate('Less details') : translate('More details')}
         </Button>
         {displayDetails && (

@@ -18,7 +18,7 @@ import React, { useMemo, useCallback, useState } from 'react';
 import pick from 'lodash/pick';
 import omit from 'lodash/omit';
 import isEmpty from 'lodash/isEmpty';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import Store from 'logic/local-storage/Store';
 import { Modal, Button } from 'components/bootstrap';
@@ -42,6 +42,13 @@ import useTranslation from 'i18n/useTranslation';
 const Container = styled.div`
   margin-top: 10px;
 `;
+
+// Replaces the &nbsp; that separated the chevron icon from the toggle text
+const ChevronIcon = styled(Icon)(
+  ({ theme }) => css`
+    margin-right: ${theme.spacings.xxs};
+  `,
+);
 const CheckboxLabel = ({ itemKey, value }: { itemKey: ItemKey; value: string | number }) => (
   <span>
     <i>{`${labels[itemKey]}: `}</i>
@@ -140,8 +147,7 @@ const CreateEventDefinitionModal = ({
       <Modal.Body>
         <RadioSection strategyAvailabilities={strategyAvailabilities} strategy={strategy} onChange={onStrategyChange} />
         <Button bsStyle="link" className="btn-text" bsSize="xsmall" onClick={toggleDetailsOpen}>
-          <Icon name={`arrow_${showDetails ? 'drop_down' : 'right'}`} />
-          &nbsp;
+          <ChevronIcon name={`arrow_${showDetails ? 'drop_down' : 'right'}`} />
           {showDetails ? 'Hide strategy details' : 'Show strategy details'}
         </Button>
         {showDetails && (

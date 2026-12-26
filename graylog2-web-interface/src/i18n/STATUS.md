@@ -385,3 +385,12 @@ only class 1 was actionable in this batch:
    discovered at runtime (SectionNav renders relative hrefs = raw section
    names); all 13 section modals open+harvest under pl — clean except the
    backend-provided `5 seconds`.
+8. **auto-open modal trigger**: modal-crawl gained an `autoOpen` trigger type
+   for routes that mount the modal themselves on load — first use:
+   `/system/index_sets/create` (the template modal opens via `useState(true)`;
+   the `Select Template` header button reopens it). Harvesting it surfaced
+   `IndexSetTemplateCard`'s raw ternary `{isSelected ? 'Selected' : 'Select'}`
+   (static blind spot #1); wrapped, 2 keys (`indices.json`). Detection limit
+   pinned down: the runtime filter matches en-US catalog *values*, so strings
+   that were never cataloged are invisible to it by construction — only
+   static rules (or a human) can find those.

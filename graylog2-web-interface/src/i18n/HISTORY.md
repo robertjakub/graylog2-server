@@ -2740,3 +2740,10 @@ modal-crawl gained `sweepSections` (runtime discovery of the 13
 configurations sub-routes); the pl run is clean apart from backend-provided
 `5 seconds`. The `help=`/`description=` and raw-template-literal static-rule
 gaps remain open (IDEAs.md).
+
+2026-12-26 (cont.) — modal-crawl gained an autoOpen trigger type (routes
+that mount the modal on load); its first target, /system/index_sets/create,
+exposed the index-set template card's raw ternary Select/Selected strings
+— wrapped, 2 keys. The episode also pinned down a detection limit: the
+runtime candidate filter matches en-US catalog values, so never-cataloged
+strings are invisible to it by construction.

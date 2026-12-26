@@ -444,3 +444,13 @@ and backend-provided content (processor descriptions, index-set template
 names/descriptions, preset labels) renders as English data by design — both
 the static rules and the crawler correctly ignore them; they need a
 dataflow/runtime-harvest answer or acceptance, not more rules.
+
+## Ternary children + never-cataloged strings (2026-12-26, concrete example)
+
+IndexSetTemplateCard's `{isSelected ? 'Selected' : 'Select'}` shows both
+limits at once: the static rules do not scan ternary children (blind spot
+#1), and the runtime crawler's filter requires the rendered text to be an
+en-US catalog value — a raw string that was never cataloged cannot be
+flagged by either layer. A static pass for quoted string literals inside
+JSX ternaries (an R1 extension) would close the first half; the second half
+needs the dataflow/runtime-harvest answer recorded above.

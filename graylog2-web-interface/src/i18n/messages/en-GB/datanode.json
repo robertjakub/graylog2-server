@@ -366,5 +366,9 @@
   "Reset value for {label}": "Reset value for {label}",
   "About the value for {label}": "About the value for {label}",
   "There was an error while estimating your journal throughput: {error}": "There was an error while estimating your journal throughput: {error}",
-  "{productName} Data Node - Getting Started": "{productName} Data Node - Getting Started"
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Getting Started",
+  "Configure certificate renewal policy": "Configure certificate renewal policy",
+  "Go to migration steps": "Go to migration steps",
+  "Run directory compatibility check": "Run directory compatibility check",
+  "Provision Data Nodes with certificates": "Provision Data Nodes with certificates"
 }

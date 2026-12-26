@@ -366,5 +366,9 @@
   "Reset value for {label}": "Zresetuj wartość dla {label}",
   "About the value for {label}": "O wartości dla {label}",
   "There was an error while estimating your journal throughput: {error}": "Wystąpił błąd podczas szacowania przepustowości dziennika: {error}",
-  "{productName} Data Node - Getting Started": "{productName} Data Node - Pierwsze kroki"
+  "{productName} Data Node - Getting Started": "{productName} Data Node - Pierwsze kroki",
+  "Configure certificate renewal policy": "Skonfiguruj politykę odnawiania certyfikatów",
+  "Go to migration steps": "Przejdź do kroków migracji",
+  "Run directory compatibility check": "Uruchom sprawdzanie zgodności katalogów",
+  "Provision Data Nodes with certificates": "Przygotuj Data Nodes z certyfikatami"
 }

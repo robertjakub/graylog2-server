@@ -20,6 +20,7 @@ import styled, { css } from 'styled-components';
 import type { MigrationActions, MigrationStateItem, OnTriggerStepFunction, StepArgs } from 'components/datanode/Types';
 import { Button, ButtonToolbar } from 'components/bootstrap';
 import { MIGRATION_ACTIONS } from 'components/datanode/Constants';
+import useTranslation from 'i18n/useTranslation';
 import useMigrationState from 'components/datanode/hooks/useMigrationState';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
@@ -98,6 +99,24 @@ const MigrationStepTriggerButtonToolbar = ({
 }: Props) => {
   const sendTelemetry = useSendTelemetry('migration');
   const { currentStep } = useMigrationState();
+  const { t } = useTranslation();
+
+  // Literal t() calls per step keep the variableIds gate satisfiable while the
+  // labels stay translatable; MIGRATION_ACTIONS keeps its labels for the sort guard.
+  const stepLabel = (step: MigrationActions): string => {
+    switch (step) {
+      case 'SHOW_RENEWAL_POLICY_CREATION':
+        return t('Configure certificate renewal policy');
+      case 'SHOW_MIGRATION_SELECTION':
+        return t('Go to migration steps');
+      case 'SHOW_DIRECTORY_COMPATIBILITY_CHECK':
+        return t('Run directory compatibility check');
+      case 'PROVISION_DATANODE_CERTIFICATES':
+        return t('Provision Data Nodes with certificates');
+      default:
+        return t('Next');
+    }
+  };
 
   if (hidden) {
     return null;
@@ -124,7 +143,7 @@ const MigrationStepTriggerButtonToolbar = ({
           bsSize="small"
           disabled={disabled}
           onClick={() => handleButtonClick(step)}>
-          {MIGRATION_ACTIONS[step]?.label || 'Next'}
+          {stepLabel(step)}
         </Button>
       ))}
       {children}

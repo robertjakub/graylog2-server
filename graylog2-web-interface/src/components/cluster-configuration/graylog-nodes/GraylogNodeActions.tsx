@@ -124,7 +124,7 @@ const GraylogNodeActions = ({ node }: Props) => {
           show
           onConfirm={() => updateLoadBalancerStatus(loadBalancerStatusToConfirm)}
           onCancel={() => setLoadBalancerStatusToConfirm(undefined)}
-          title={t('Load Balancer')}>
+          title={t('Load balancer')}>
           <>
             {t('You are about to change the load balancer status for {node} node to {status}. Are you sure?', {
               node: nodeName,

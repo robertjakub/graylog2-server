@@ -972,5 +972,15 @@
   "Open first page": "Open first page",
   "Open previous page": "Open previous page",
   "Open next page": "Open next page",
-  "Open last page": "Open last page"
+  "Open last page": "Open last page",
+  "Show surrounding messages": "Show surrounding messages",
+  "server input select": "server input select",
+  "input type select": "input type select",
+  "Remove matches from ‘Default Stream’": "Remove matches from ‘Default Stream’",
+  "cache details": "cache details",
+  "adapter details": "adapter details",
+  "Hex color": "Hex color",
+  "Main": "Main",
+  "Utility": "Utility",
+  "Type a metric name to filter…": "Type a metric name to filter…"
 }

@@ -64,7 +64,7 @@ function LookupTableShow({ table, cache = undefined, dataAdapter = undefined }: 
                 <span style={{ width: 100, flexShrink: 0 }}>{t('Cache')}</span>
                 <Row $justify="space-between" $align="center">
                   {cache ? (
-                    <span aria-label="cache details">{cache.title}</span>
+                    <span aria-label={t('cache details')}>{cache.title}</span>
                   ) : (
                     <i>
                       <Description>{t('No cache')}</Description>
@@ -76,7 +76,7 @@ function LookupTableShow({ table, cache = undefined, dataAdapter = undefined }: 
                 <span style={{ width: 100, flexShrink: 0 }}>{t('Data Adapter')}</span>
                 <Row $justify="space-between" $align="center">
                   {dataAdapter ? (
-                    <span aria-label="adapter details">{dataAdapter.title}</span>
+                    <span aria-label={t('adapter details')}>{dataAdapter.title}</span>
                   ) : (
                     <i>
                       <Description>{t('No data adapter')}</Description>

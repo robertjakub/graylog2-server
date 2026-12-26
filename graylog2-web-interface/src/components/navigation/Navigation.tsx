@@ -103,7 +103,7 @@ const Navigation = React.memo(({ pathname }: Props) => {
           <BrandNavLogo />
         </BrandLink>
       </Brand>
-      <MainNavAndNotificationBadge aria-label="Main">
+      <MainNavAndNotificationBadge aria-label={translate('Main')}>
         {!collapsed && <MainNavbar pathname={pathname} collapsed={collapsed} menuRef={menuRef} />}
         <Badges ref={badgesRef}>
           {activePluginBadges.map(({ key, component: PluginBadge }) => (
@@ -113,7 +113,7 @@ const Navigation = React.memo(({ pathname }: Props) => {
         </Badges>
       </MainNavAndNotificationBadge>
 
-      <Icons ref={iconsRef} aria-label="Utility">
+      <Icons ref={iconsRef} aria-label={translate('Utility')}>
         <Nav>
           <li>{AppConfig.isFeatureEnabled(FEATURE_FLAG) ? <QuickJumpModalContainer /> : null}</li>
 

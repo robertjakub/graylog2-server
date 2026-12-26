@@ -80,7 +80,7 @@ const InputDropdown = ({
           <SelectContainer>
             <Select
               inputId={`${preselectedInput.type}-select`}
-              aria-label="server input select"
+              aria-label={t('server input select')}
               options={[formatOption(preselectedInput)]}
               value={preselectedInput.id}
               onChange={() => {}}
@@ -104,7 +104,7 @@ const InputDropdown = ({
           <SelectContainer>
             <Select
               inputId="placeholder-select"
-              aria-label="server input select"
+              aria-label={t('server input select')}
               options={inputs.sort(_sortByTitle).map(formatOption).toArray()}
               value={selectedInput}
               onChange={setSelectedInput}

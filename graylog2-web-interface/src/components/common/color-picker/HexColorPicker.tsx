@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { ColorPicker as MantineColorPicker } from '@mantine/core';
 import chroma from 'chroma-js';
 
+import { translate } from 'i18n/translate';
 import Stack from 'components/common/Stack';
 import TextInput from 'components/common/TextInput';
 
@@ -57,7 +58,7 @@ const HexColorPicker = ({ color, onChange, className = undefined }: Props) => {
   return (
     <Stack gap="xs" className={className}>
       <MantineColorPicker format="hex" value={pickerValue} onChange={setInputValue} onChangeEnd={onChange} />
-      <TextInput aria-label="Hex color" size="xs" value={inputValue} onChange={onInputChange} />
+      <TextInput aria-label={translate('Hex color')} size="xs" value={inputValue} onChange={onInputChange} />
     </Stack>
   );
 };

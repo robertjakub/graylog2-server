@@ -972,5 +972,15 @@
   "Open first page": "Otwórz pierwszą stronę",
   "Open previous page": "Otwórz poprzednią stronę",
   "Open next page": "Otwórz następną stronę",
-  "Open last page": "Otwórz ostatnią stronę"
+  "Open last page": "Otwórz ostatnią stronę",
+  "Show surrounding messages": "Pokaż otaczające wiadomości",
+  "server input select": "Wybór inputu serwera",
+  "input type select": "Wybór typu inputu",
+  "Remove matches from ‘Default Stream’": "Usuń dopasowania z ‘Default Stream’",
+  "cache details": "Szczegóły pamięci podręcznej",
+  "adapter details": "Szczegóły adaptera",
+  "Hex color": "Kolor hex",
+  "Main": "Główna treść",
+  "Utility": "Narzędzia",
+  "Type a metric name to filter…": "Wpisz nazwę metryki do filtrowania…"
 }

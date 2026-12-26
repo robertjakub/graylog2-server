@@ -19,10 +19,10 @@ import styled from 'styled-components';
 
 import { Alert, Col, Row } from 'components/bootstrap';
 import { Icon } from 'components/common';
+import { translate } from 'i18n/translate';
 import { MetricsList } from 'components/metrics';
 import SearchForm from 'components/common/SearchForm';
 import type { Metric } from 'types/metrics';
-import { translate } from 'i18n/translate';
 
 const StyledWarningDiv = styled.div(
   ({ theme }) => `
@@ -130,7 +130,7 @@ class MetricsComponent extends React.Component<Props, State> {
             query={filter}
             onSearch={this.onFilterChange}
             queryWidth={300}
-            placeholder="Type a metric name to filter&hellip;">
+            placeholder={translate('Type a metric name to filter…')}>
             <MetricsListContainer>
               <MetricsList names={filteredNames} namespace={this.props.namespace} nodeId={this.props.nodeId} />
             </MetricsListContainer>

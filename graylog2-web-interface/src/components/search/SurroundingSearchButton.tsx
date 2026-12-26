@@ -121,7 +121,7 @@ const SurroundingSearchButton = ({ timestamp, id, messageFields }: Props) => {
 
   return (
     <DropdownButton
-      title="Show surrounding messages"
+      title={translate('Show surrounding messages')}
       bsSize="small"
       id="surrounding-search-dropdown"
       disabled={isLoadingSearchConfig}>

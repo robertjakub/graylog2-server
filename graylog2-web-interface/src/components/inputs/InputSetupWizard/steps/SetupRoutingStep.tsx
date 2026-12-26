@@ -318,8 +318,8 @@ const SetupRoutingStep = () => {
                   <Input
                     id="existing_remove_matches_from_default_stream"
                     type="checkbox"
-                    label="Remove matches from &lsquo;Default Stream&rsquo;"
-                    title="Remove matches from &lsquo;Default Stream&rsquo;"
+                    label={t('Remove matches from ‘Default Stream’')}
+                    title={t('Remove matches from ‘Default Stream’')}
                     help={<span>{t("Don't assign messages that match this stream to the ‘Default Stream’.")}</span>}
                     name="existing_remove_matches_from_default_stream"
                     checked={removeFromDefaultStreamChecked}

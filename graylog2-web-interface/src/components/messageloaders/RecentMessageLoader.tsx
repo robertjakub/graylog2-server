@@ -175,7 +175,7 @@ const RecentMessageLoader = ({ inputs = undefined, onMessageLoaded, selectedInpu
               <InputTypeSelectContainer>
                 <Select
                   inputId="inputTypeSelect"
-                  aria-label="input type select"
+                  aria-label={t('input type select')}
                   options={INPUT_TYPE_OPTIONS}
                   value={selectedInputType}
                   disabled={!!selectedInputId}

@@ -39,7 +39,7 @@ const MessageActions = ({ messageIndex, messageId }: { messageIndex: string | un
   <ButtonGroup className="pull-right">
     <MessagePermalinkButton messageIndex={messageIndex} messageId={messageId} />
 
-    <ClipboardButton title="Copy ID" bsSize="small" text={messageId} />
+    <ClipboardButton title={translate('Copy ID')} bsSize="small" text={messageId} />
   </ButtonGroup>
 );
 

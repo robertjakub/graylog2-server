@@ -222,6 +222,18 @@ Each earned the hard way:
        variants ×4 keys (2026-12-26; de/pl/fr values provisional ⚠ — pl case
        government with numerals, de article choice); the tooltip duration stays
        English via moment-precise-range-plugin (parked IDEAs note)
+     - Pagination (common) — "Active page"/"Open page {page}"/"Open first|"
+       previous|next|last page" ×6 keys (2026-12-26; de/pl/fr provisional ⚠)
+     - Raw-constants sweep batch (queued): security/bindings.ts tab
+       descriptions + ClusterConfigurationNodes node-type labels render raw
+       English (keys exist in all catalogs; fix = translate at the render
+       consumer)
+     - Datanode-migration sentence renders English under pl/de/fr although the
+       keys exist: translate() falls back when currentIntl is unset in that
+       page's context (dive queued)
+     - Unattributed crawl leads needing interaction-aware probes:
+       "Authentication" (/system/logging), "User" (/system/overview),
+       "Security" (/system/enterprise), "Node" (node detail)
      - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
        fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the

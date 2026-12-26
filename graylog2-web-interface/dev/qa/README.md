@@ -58,6 +58,19 @@ icon ligatures (since filtered). Spot-check each candidate against the source
 before whitelisting or fixing; never bulk-whitelist, because the list also
 carries genuine signals.
 
+The 2026-12-26 attribute-harvest triage (21 candidates) decomposed into four
+classes: **backend-provided** (index-set and input-type names, dashboard
+widget titles, node lifecycle states, security demo statuses and nine raw demo
+keys — nothing the web UI can fix); **module-scope label constants** rendered
+raw (`security/bindings.ts` tab descriptions, `ClusterConfigurationNodes`
+node-type labels — the documented raw-constants class, queued as a sweep
+batch); **render-path bugs** (the datanode-migration sentence renders English
+because `translate()` falls back when `currentIntl` is unset in that page's
+context, even though the pl key exists); and **unattributed** strings that
+need interaction-aware probes ("Authentication", "User", "Security", "Node").
+Genuine frontend leaks found by the same pass and fixed: `Pagination`'s six
+raw a11y strings and `InteractableModal`'s `title="Close"`.
+
 Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
 (the dev-server SPA fallback serves `index.html` for the auxiliary entry's
 missing lazy chunk — pre-existing).

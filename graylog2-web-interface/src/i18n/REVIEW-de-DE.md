@@ -106,6 +106,9 @@ each once ratified or corrected (`STATUS.md` remains the index).
       *Vorherige/Nächste anzeigen* / *Vorherige {duration} anzeigen* ⚠
       provisional (article choice); the tooltip duration stays English
       (moment-precise-range-plugin limitation, parked)
+- [ ] Pagination — `Active page` / `Open page {page}` / `Open first|previous|`
+      `next|last page`: de *Aktive Seite* / *Seite {page} öffnen* /
+      *Erste|Vorherige|Nächste|Letzte Seite öffnen* ⚠ provisional
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified, GLOSSARY §2)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they

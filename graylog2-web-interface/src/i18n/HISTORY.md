@@ -144,6 +144,32 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Pagination a11y strings, MoveRange dead code, and the 21-candidate triage
+
+Two fixes and one triage pass.
+
+**Pagination** rendered six raw English strings: the `Active page` title, the
+`Open page {page}` aria-label template, and the four `controlAriaLabels`
+constants (first/previous/next/last page). All six are now catalog keys
+(common.json, ×5 locales, en-GB re-derived) wired through `t()`; the existing
+test queries (`getByLabelText('Open next page')` …) keep passing because en
+renders identically. The hook sits above the component's early returns.
+
+**MoveRange** lost a dead computation: `readableDifference(...)` was called in
+an `if` block whose result was discarded (a leftover); the value it feeds
+(`readableDuration`) is computed above, so the block was pure waste.
+
+**Triage of the 21 pl-PL candidates** (probe-attributed; the QA README's
+candidate-list section carries the classes): backend-provided content
+(index-set and input-type names, dashboard widget titles, node lifecycle
+states, security demo statuses and nine raw demo keys), module-scope label
+constants (`security/bindings.ts`, `ClusterConfigurationNodes` — the
+raw-constants sweep batch), one render-path bug (the datanode-migration
+sentence: `translate()` falls back to English when `currentIntl` is unset in
+that page's context, pl key present — a dive is queued), and four unattributed
+strings needing interaction-aware probes. Gates: tsgo 0, eslint 0, full jest
+green.
+
 ## 2026-12-26 — Crawler attribute harvest: first catch is InteractableModal's raw title="Close"
 
 The crawler only harvested visible text nodes, so strings that never render as

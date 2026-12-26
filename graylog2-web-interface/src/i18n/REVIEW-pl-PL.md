@@ -108,6 +108,9 @@ each once ratified or corrected (`STATUS.md` remains the index).
 - [ ] MoveRange — `Show previous` / `Show next` (+`{duration}` variants): pl
       *Pokaż poprzednie/następne* / *…{duration}* ⚠ provisional (case
       government with numerals); duration stays English (plugin limitation)
+- [ ] Pagination — `Active page` / `Open page {page}` / `Open first|previous|`
+      `next|last page`: pl *Aktywna strona* / *Otwórz stronę {page}* /
+      *Otwórz pierwszą|poprzednią|następną|ostatnią stronę* ⚠ provisional
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they
       follow the ratified Od/Do terms
 - [ ] SharedEntitiesOverview — **Viewer** as pl loanword ⚠; Found-sentence

@@ -673,3 +673,19 @@ only class 1 was actionable in this batch:
     provisional keys. Gates: jest src/i18n 42/42, tsgo, eslint green; full
     jest green. The validation-harvest coverage gap (deeper edit/bulk surfaces)
     remains open.
+27. **Quick-jump nav-description fix (resolves item 24's discovery)**: the
+    quick-jump (Ctrl+K) palette rendered nav descriptions raw — bindings.ts
+    literal -> useNavItems `title: item.description` -> SearchResultEntry
+    `{item.title}`, no translate() anywhere in the chain (the crawl never
+    opens quick-jump, so it escaped every gate). Fixed at the SOURCE
+    (useNavItems, not the SearchResultEntry render site, which also renders
+    entity data-names): page-nav + main-nav compound titles translate each
+    part, help-menu descriptions, 'Welcome', and the scratchpad toggle (the
+    `Hide/Show Scratchpad` template literal -> translate()). 2 new catalog
+    keys (Hide/Show Scratchpad -> server.json x4 locales, en-GB derived);
+    'Welcome' + the nav descriptions reuse existing keys. translate() on a
+    non-catalog id is safe (onIntlError only warns in development; jest runs
+    test mode), so plugin-provided non-catalog descriptions render as-is (a
+    plugin-side catalog-id concern, not a core leak). REVIEW packets (de/pl/fr)
+    each gained the 2 scratchpad keys. Gates: tsgo, eslint, jest src/i18n
+    42/42, full jest green.

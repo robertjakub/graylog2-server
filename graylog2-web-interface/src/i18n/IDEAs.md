@@ -622,8 +622,17 @@ catalog-ids AND entity data-names (stream/dashboard titles), so a blanket
 translate() at the render site would mistranslate entity names. The
 surgical fix is translate() in useNavItems (nav/menu titles only) plus
 handling the compound `${group} / ${page}` titles (useNavItems ~204/226).
-Needs a focused change with a decision on the fix site — flagged for the
-maintainer.
+
+DONE (2026-12-26): fixed at the source in useNavItems — page-nav + main-nav
+compound titles translate each part, help-menu descriptions, 'Welcome', and
+the scratchpad toggle (the `Hide/Show Scratchpad` template literal →
+translate()). 2 new scratchpad catalog keys (server.json ×4 locales, en-GB
+derived); 'Welcome' + the nav descriptions reuse existing keys. Fixed at the
+source, not the SearchResultEntry render site (which also renders entity
+data-names). translate() on a non-catalog id is safe (onIntlError only warns
+in development; jest runs test mode). Plugin-provided descriptions that are
+not catalog-ids render as-is (dev warning) — a plugin-side catalog-id concern,
+not a core leak. See STATUS item 27.
 
 ## Classification proof + R5 syntax gap: R5 object-literal validation leaks (2026-12-26)
 

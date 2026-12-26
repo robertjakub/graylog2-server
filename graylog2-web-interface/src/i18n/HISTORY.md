@@ -2870,3 +2870,15 @@ streams x2, users-auth x1, events x4) + 3 reused existing keys, x4 locales,
 en-GB derived; REVIEW packets (de/pl/fr) each gained the 12 provisional keys.
 Gates green (jest src/i18n 42/42, tsgo, eslint, full jest). The validation-
 harvest coverage gap (deeper edit/bulk surfaces) remains open.
+
+2026-12-26 (cont.) — The quick-jump nav-description leak (found while
+widening the detector to .ts) was fixed at the source: useNavItems now
+translates the page-nav + main-nav compound titles (each part), the help-menu
+descriptions, 'Welcome', and the scratchpad toggle (the Hide/Show Scratchpad
+template literal). Fixed in useNavItems rather than the SearchResultEntry
+render site (which also renders entity data-names). 2 new scratchpad catalog
+keys (server.json x4 locales, en-GB derived); 'Welcome' + nav descriptions
+reuse existing keys. translate() on a non-catalog id is safe (dev-only warn),
+so plugin-provided non-catalog descriptions render as-is — a plugin-side
+concern. REVIEW packets (de/pl/fr) each gained the 2 scratchpad keys. Gates
+green (tsgo, eslint, jest src/i18n 42/42, full jest).

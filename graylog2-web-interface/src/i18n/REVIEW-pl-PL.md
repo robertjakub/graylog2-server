@@ -248,6 +248,14 @@ detector to .ts. Values provisional until ratified.
 - [ ] `streams.json` ⚠ (2): `The "Title" field is required.` · `Rule needs to contain at least one condition.`
 - [ ] `users-auth.json` ⚠ (1): `Please select an entity.`
 
+### 6.x Quick-jump scratchpad toggle (2026-12-26) — 2 provisional keys
+
+The quick-jump scratchpad toggle rendered `Hide/Show Scratchpad` raw (a
+template literal); now wrapped in translate(). Distinct from the pre-existing
+lowercase `Show scratchpad` key; values provisional until ratified.
+
+- [ ] `server.json` ⚠ (2): `Hide Scratchpad` · `Show Scratchpad`
+
 ## Appendix: termAudit.js output (pl-PL)
 
 ```

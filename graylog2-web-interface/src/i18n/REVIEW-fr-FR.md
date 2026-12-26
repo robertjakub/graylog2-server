@@ -214,6 +214,13 @@ Values provisional until ratified.
 - [ ] `indices.json` ⚠ provisional (2 keys)
       `Select` · `Selected`
 
+### 6.x R2 scope-widening burn-down (2026-12-26) — 4 provisional keys
+
+- [ ] `search.json` ⚠ provisional: `Select a field`
+- [ ] `datanode.json` ⚠ provisional: `Start rolling upgrade`
+- [ ] `indices.json` ⚠ provisional: `Disable dynamic mapping`
+- [ ] `lookup-tables.json` ⚠ provisional: `Maximum entries`
+
 ## Appendix: termAudit.js output
 
 ```

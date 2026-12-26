@@ -2778,3 +2778,10 @@ pages deterministically from /system/cluster (no longer accidental coverage),
 and discover gained --bulk, which classifies the bulk-action menu — the UI's
 real row-action idiom — end to end on /streams (one modal discovered, three
 destructive items skipped, six of six classified).
+
+2026-12-26 (cont.) — The R2 unbraced-attribute scope was widened from
+title/aria-label/placeholder to the full DISPLAY_PROPS list, closing the
+tooltip hardening question with evidence: 21 findings surfaced and were all
+burned (14 raw props fixed across 10 components — 4 new keys, 7 reused;
+7 acronym labels adjudicated). The fr-FR apostrophe gate did its job on
+d'entrées.

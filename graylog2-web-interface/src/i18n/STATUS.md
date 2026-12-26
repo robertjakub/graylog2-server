@@ -470,3 +470,16 @@ only class 1 was actionable in this batch:
       Menu reopen is conditional (the toggle closes an open menu), so items
       after the first are reachable. The earlier "parked as marginal" ruling
       is superseded: the path works and costs ~1 min per list page.
+15. **R2 unbraced scope widened to full DISPLAY_PROPS (#1)**: the plain-string
+    attribute branch (previously title/aria-label/placeholder only) now scans
+    the whole DISPLAY_PROPS list — closing the tooltip hardening question
+    with evidence (Mantine tooltips render their portal on hover only, so the
+    runtime layer cannot see them either). It surfaced 21 findings, all burned:
+    14 real leaks fixed across 10 files (raw btnConfirmText/label/ariaLabel/
+    submitButtonText props; the `* ` required markers kept outside t() as
+    locale-neutral punctuation; 7 reused existing keys, 4 new: `Select a
+    field`, `Start rolling upgrade`, `Disable dynamic mapping`, `Maximum
+    entries`), and 7 acronym labels (TLS/OS/URL×5) adjudicated as
+    identical-across-locales. Detector state: gated 18 (adjudicated 18 +
+    kept-en 1), unadjudicated 0, stale 0. The fr-FR typographic-apostrophe
+    gate caught `d'entrées` → `d’entrées`.

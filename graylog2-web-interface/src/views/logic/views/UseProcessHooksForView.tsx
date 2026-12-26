@@ -40,8 +40,10 @@ const LoadViewError = ({ error }: { error: Error }) => {
       title={t('Something went wrong')}
       description={
         <p>
-          An unknown error has occurred. Please have a look at the following message and the {productName} server log
-          for more information.
+          {t(
+            'An unknown error has occurred. Please have a look at the following message and the {productName} server log for more information.',
+            { productName },
+          )}
         </p>
       }>
       <pre>{error?.message}</pre>

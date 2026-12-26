@@ -20,6 +20,7 @@ import * as Immutable from 'immutable';
 import styled, { css } from 'styled-components';
 
 import { Alert } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 import { FULL_MESSAGE_FIELD, MESSAGE_FIELD } from 'views/Constants';
 import type { Message } from 'views/components/messagelist/Types';
 
@@ -43,6 +44,7 @@ const MessageFieldDescription = ({
   message,
   renderForDisplay,
 }: MessageFieldDescriptionProps) => {
+  const { t } = useTranslation();
   const [messageTerms, setMessageTerms] = useState(Immutable.List<string>());
 
   const shouldShowTerms = useMemo(() => messageTerms.size !== 0, [messageTerms]);
@@ -65,7 +67,9 @@ const MessageFieldDescription = ({
       <div className="field-value">{renderForDisplay(fieldName)}</div>
       {shouldShowTerms && (
         <Alert bsStyle="info" onDismiss={() => setMessageTerms(Immutable.List())}>
-          {t('Field terms:')}{'\u00A0'}{formattedTerms}
+          {t('Field terms:')}
+          {'\u00A0'}
+          {formattedTerms}
         </Alert>
       )}
     </dd>

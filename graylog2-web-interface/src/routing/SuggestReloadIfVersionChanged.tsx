@@ -67,7 +67,11 @@ const SuggestReloadIfVersionChanged = ({ reload = defaultReload }: Props) => {
         </strong>
       </p>
       <p>
-        Your {productName} version has changed from <strong>{version}</strong> to <strong>{newVersion}</strong>.
+        {translate('Your {productName} version has changed from {version} to {newVersion}.', {
+          productName,
+          version: <strong>{version}</strong>,
+          newVersion: <strong>{newVersion}</strong>,
+        })}
       </p>
       <p>{translate('Please save your work and reload the page to avoid running into errors.')}</p>
       <ButtonContainer>

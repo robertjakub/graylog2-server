@@ -59,7 +59,10 @@ const EmptyAggregationContent = ({ toggleEdit, editing = false }: Props) => {
         button: UPDATE_WIDGET_PREVIEW_BTN_TEXT,
       })}
       <br />
-      To finish, click &quot;{UPDATE_WIDGET_BTN_TEXT}&quot; to save, &quot;Cancel&quot; to abandon changes.
+      {t('To finish, click "{button}" to save, "{cancel}" to abandon changes.', {
+        button: t(UPDATE_WIDGET_BTN_TEXT),
+        cancel: t('Cancel'),
+      })}
     </p>
   ) : (
     <p>

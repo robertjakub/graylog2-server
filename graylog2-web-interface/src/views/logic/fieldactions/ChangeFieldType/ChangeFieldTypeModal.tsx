@@ -255,17 +255,15 @@ const ChangeFieldTypeModal = ({
             )}
             <StyledLabel>{t('Select Rotation Strategy')}</StyledLabel>
             <p>
-              To see and use the {type ? <b>{type}</b> : 'selected field type'} as a field type
-              {fieldName ? (
-                <>
-                  {' '}
-                  for <b>{fieldName}</b>
-                </>
-              ) : (
-                ''
-              )}
-              , you have to rotate indices. You can automatically rotate affected indices after submitting this form or
-              do that manually later.
+              {fieldName
+                ? t(
+                    'To see and use the {type} as a field type for {fieldName}, you have to rotate indices. You can automatically rotate affected indices after submitting this form or do that manually later.',
+                    { type: type ? <b>{type}</b> : t('selected field type'), fieldName: <b>{fieldName}</b> },
+                  )
+                : t(
+                    'To see and use the {type} as a field type, you have to rotate indices. You can automatically rotate affected indices after submitting this form or do that manually later.',
+                    { type: type ? <b>{type}</b> : t('selected field type') },
+                  )}
             </p>
             <Field name="rotate">
               {({ field: { name, onChange } }) => (
@@ -283,7 +281,9 @@ const ChangeFieldTypeModal = ({
             <ModalSubmit
               disabledSubmit={fieldTypeMutationIsLoading || !indexSetSelection?.length}
               onCancel={onCancel}
-              submitButtonText={fieldTypeMutationIsLoading ? translate('Changing field type...') : translate('Change field type')}
+              submitButtonText={
+                fieldTypeMutationIsLoading ? translate('Changing field type...') : translate('Change field type')
+              }
             />
           </Modal.Footer>
         </Form>

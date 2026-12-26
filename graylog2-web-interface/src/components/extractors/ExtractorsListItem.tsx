@@ -65,17 +65,22 @@ const Metrics = ({ metrics }: MetricsProps) => {
   if (metrics.total.rate) {
     totalRate = (
       <div className="meter" style={{ marginBottom: 10 }}>
-        {numeral(metrics.total.rate.total).format('0,0')} total invocations since boot, averages:{' '}
-        {numeral(metrics.total.rate.one_minute).format('0,0.[00]')},{' '}
-        {numeral(metrics.total.rate.five_minute).format('0,0.[00]')},{' '}
-        {numeral(metrics.total.rate.fifteen_minute).format('0,0.[00]')}.
+        {translate('Total {total} invocations since boot, averages: {one_minute}, {five_minute}, {fifteen_minute}.', {
+          total: numeral(metrics.total.rate.total).format('0,0'),
+          one_minute: numeral(metrics.total.rate.one_minute).format('0,0.[00]'),
+          five_minute: numeral(metrics.total.rate.five_minute).format('0,0.[00]'),
+          fifteen_minute: numeral(metrics.total.rate.fifteen_minute).format('0,0.[00]'),
+        })}
       </div>
     );
   }
 
   const conditionCounts = (
     <div className="meter" style={{ marginBottom: 10 }}>
-      {metrics.condition_hits} hits, {metrics.condition_misses} misses
+      {translate('{hits} hits, {misses} misses', {
+        hits: metrics.condition_hits,
+        misses: metrics.condition_misses,
+      })}
     </div>
   );
 
@@ -155,9 +160,7 @@ const ExtractorsListItem = ({ extractor, inputId, nodeId }: ExtractorsListItemPr
   const _toggleDetails = () => setShowDetails((prev) => !prev);
 
   const _deleteExtractor = () =>
-    deleteExtractor(inputId, extractor).then(() =>
-      queryClient.invalidateQueries({ queryKey: EXTRACTORS_QUERY_KEY }),
-    );
+    deleteExtractor(inputId, extractor).then(() => queryClient.invalidateQueries({ queryKey: EXTRACTORS_QUERY_KEY }));
 
   const _formatExtractorSubtitle = () => (
     <span>

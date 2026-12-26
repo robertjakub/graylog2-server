@@ -21,6 +21,7 @@ import RuleBlockDisplay from 'components/rules/rule-builder/RuleBlockDisplay';
 import RuleBlockForm from 'components/rules/rule-builder/RuleBlockForm';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { Modal } from 'components/bootstrap';
+import useTranslation from 'i18n/useTranslation';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 
 import type { RuleBlock, BlockType, BlockDict, OutputVariables } from './types';
@@ -54,6 +55,7 @@ const RuleBuilderBlock = ({
   updateBlock,
   deleteBlock,
 }: Props) => {
+  const { t } = useTranslation();
   const [currentBlockDict, setCurrentBlockDict] = useState<BlockDict>(() =>
     block ? getDictForFunction(blockDict, block.function) : undefined,
   );

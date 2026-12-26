@@ -402,3 +402,23 @@ review packets).
    so strings absent from the catalog are invisible to it; the JSX raw-string
    gate does not scan array/constant literals. Translating marketing copy is a
    product decision — queue for the maintainer, do not auto-translate.
+
+## CI wiring for the QA harness — parked idea (2026-12-26)
+
+The detector is already CI-gated (`src/i18n/rawStrings.test.ts` runs in the
+Frontend Tests job), but the browser-side harness (crawl.cjs, crud.cjs,
+modal-crawl.cjs) needs a live stack and only runs locally. The maintainer
+parked CI wiring on 2026-12-26 ("without the CI wiring") — recorded here so
+the idea is not lost, not scheduled:
+
+1. A `workflow_dispatch` job that boots mongo + opensearch containers, builds
+   and runs the backend jar, starts the frontend dev server, then runs
+   `node dev/qa/crawl.cjs all` + `node dev/qa/modal-crawl.cjs` per locale +
+   `node dev/qa/crud.cjs all`, with leftover entities as job failures. Every
+   step is documented in dev/README.md already.
+2. A nightly scheduled variant of (1) so locale-matrix regressions surface
+   without a human.
+3. Cheaper intermediate: a `yarn qa:all` script chaining crawl-all +
+   modal-crawl + crud-all so one local command covers the matrix.
+
+Decision: parked; revisit when the harness has survived a release cycle.

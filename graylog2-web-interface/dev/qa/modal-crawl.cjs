@@ -133,53 +133,46 @@ async function discoverMode(route, locale) {
       findings.discovered.push({ trigger: label, candidates });
       console.log('DISCOVERED', JSON.stringify(label), '-> modal;', candidates.length, 'candidate(s)');
       for (const c of candidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
-      // validation-error harvest: submit with empty required fields. Validation
-      // blocks the submit, so this is side-effect-safe ONLY when the modal
-      // actually has required fields ([required]/[aria-required] or a '* '
-      // label marker) — a form without them would submit for real and is left
-      // alone.
+      // validation-error harvest: focus+blur each input — the touched pattern
+      // renders field errors without any submit, so this is side-effect-safe
+      // on every form. (The earlier empty-submit approach could never fire on
+      // disabled-submit forms — FleetFormModal gates its submit on isValid —
+      // and carried a side-effect risk on marker-less forms; blur removes
+      // both problems.)
       try {
-        const hasRequired = await page.evaluate(() => {
+        const touchedCount = await page.evaluate(() => {
           const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
             (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
           );
-          if (!dlg) return false;
-          return Boolean(
-            dlg.querySelector('[required], [aria-required="true"]') ||
-              Array.from(dlg.querySelectorAll('label')).some((l) => (l.textContent || '').trim().startsWith('*')),
-          );
+          if (!dlg) return 0;
+          let n = 0;
+          for (const el of dlg.querySelectorAll('input, textarea')) {
+            if (el.getClientRects().length === 0 || el.disabled || el.type === 'hidden') continue;
+            el.focus();
+            el.blur();
+            n += 1;
+          }
+          return n;
         });
-        if (hasRequired) {
-          const submitted = await page.evaluate(() => {
+        console.log('  VALIDATION-CHECK', JSON.stringify(label), 'inputs-touched=' + touchedCount);
+        if (touchedCount > 0) {
+          await sleep(900);
+          const errors = await page.evaluate(() => {
             const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
               (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
             );
-            if (!dlg) return false;
-            const re = /^(create|save|add|confirm|ok|apply|submit|start|update|weiter|dalej|suivant|utwórz|utworz|zapisz|potwierdź|potwierdz|créer|creer|enregistrer|valider|démarrer|demarrer|aktualisieren|speichern|hinzufügen|hinzu|bestätigen|bestatigen|anwenden|starten)/i;
-            const btn = Array.from(dlg.querySelectorAll('button')).find((b) => b.getClientRects().length > 0 && !b.disabled && re.test((b.textContent || '').trim()));
-            if (!btn) return false;
-            btn.click();
-            return true;
+            if (!dlg) return [];
+            const out = [];
+            for (const el of dlg.querySelectorAll('[class*="error"], [class*="invalid"], [role="alert"], .has-error')) {
+              const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+              if (t && t.length >= 4) out.push(t);
+            }
+            return Array.from(new Set(out));
           });
-          if (submitted) {
-            await sleep(1200);
-            const errors = await page.evaluate(() => {
-              const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
-                (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
-              );
-              if (!dlg) return [];
-              const out = [];
-              for (const el of dlg.querySelectorAll('[class*="error"], [class*="invalid"], [role="alert"], .has-error')) {
-                const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100);
-                if (t && t.length >= 4) out.push(t);
-              }
-              return Array.from(new Set(out));
-            });
-            const valCandidates = errors.filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
-            console.log('  VALIDATION', errors.length, 'error string(s);', valCandidates.length, 'candidate(s)');
-            for (const c of valCandidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
-            if (valCandidates.length) findings.discovered.push({ trigger: `${label} (validation)`, candidates: valCandidates });
-          }
+          const valCandidates = errors.filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
+          console.log('  VALIDATION', errors.length, 'error string(s);', valCandidates.length, 'candidate(s)');
+          for (const c of valCandidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+          if (valCandidates.length) findings.discovered.push({ trigger: `${label} (validation)`, candidates: valCandidates });
         }
       } catch (e) {
         console.log('  VALIDATION-FAIL', String(e.message).slice(0, 60));
@@ -387,6 +380,7 @@ async function discoverMode(route, locale) {
     return;
   }
 
+  let firstControl = true;
   for (const text of controls) {
     if (DESTRUCTIVE_RE.test(text)) {
       findings.skipped.push(text);
@@ -396,6 +390,13 @@ async function discoverMode(route, locale) {
     // one misbehaving control must not kill the run (a hung evaluate once
     // took down the whole node-page sweep)
     try {
+    // State isolation: the modal cycle can pollute the page so later
+    // dropdown clicks don't open popovers — re-navigate between controls.
+    if (!firstControl) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await sleep(2500);
+    }
+    firstControl = false;
     // Pre-mark visible menu-like elements so the NO-MODAL harvest can diff:
     // only NEWLY visible items (the dropdown the click opened) are harvested.
     await page.evaluate(() => {

@@ -2904,3 +2904,10 @@ principle the dominant usage (Scratchpad, 6:2) is codified and the two
 Bloc-notes stragglers are flagged for normalization (veto-able), not silently
 resolved. Catalogs untouched pending that normalization. "Last verified"
 refreshed to 2026-12-26.
+
+2026-12-26 (cont.) — Scratchpad fr normalization applied (maintainer go):
+the two remaining fr-FR/common.json *Bloc-notes* keys (the standalone
+`Scratchpad` key + the clear-out message) are now *Scratchpad*, aligning the
+catalog with the 6:2 dominant term codified in GLOSSARY-table §2. fr is now
+consistent; de/pl unchanged (already *Scratchpad*). Glossary row updated to
+"normalized". Gate: jest src/i18n.

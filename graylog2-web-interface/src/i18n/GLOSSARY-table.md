@@ -108,7 +108,7 @@ later migrations.
 | Throughput | Durchsatz **T** | Przepustowość **T** | débit **T** | |
 | Rule Builder | Regel-Builder **K** | Kreator reguł **T** | éditeur de règles **T** | |
 | Sigma Rule | Sigma-Regel **T** | reguła Sigma **T** | règle Sigma **T** | Sigma is a proper noun (kept in all locales); the common noun is translated. Feminine: de *die Sigma-Regel*, fr *une règle Sigma*; pl also accepts the *Sigma rule* loanword. Ratified by maintainer 2026-12-25 |
-| Scratchpad | Scratchpad **K** | Scratchpad **K** | Scratchpad **K** | feature term, kept English in every locale. fr *Bloc-notes* is a 2-key outlier (the standalone `Scratchpad` key + the clear-out message) — catalog-dominant 6:2 keeps *Scratchpad*; the stragglers are flagged for normalization (veto-able), not silently resolved |
+| Scratchpad | Scratchpad **K** | Scratchpad **K** | Scratchpad **K** | feature term, kept English in every locale. fr had two *Bloc-notes* stragglers (the standalone `Scratchpad` key + the clear-out message); normalized to *Scratchpad* 2026-12-26 per the 6:2 catalog-dominant usage — fr is now consistent |
 
 ## 3. Kept English loanwords (inflection test)
 

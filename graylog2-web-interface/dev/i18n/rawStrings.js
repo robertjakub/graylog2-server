@@ -24,12 +24,11 @@
 //                       tokens, no code punctuation) while its element
 //                       interleaves {expression} children: the datanode-
 //                       migration class, a sentence split by interpolated
-//                       values. REPORT-ONLY until burn-down (60 findings
-//                       measured 2026-12-26, all real fragments): adjudicate()
-//                       keeps R4 out of the gate channel; promotion to
-//                       --strict is the burn-down completion gate — the same
-//                       pattern that promoted R2/R3 once their backlogs
-//                       emptied. May overlap R1 inside display components.
+//                       values. Was REPORT-ONLY during burn-down (60 findings
+//                       measured 2026-12-26); the backlog emptied with slice 8
+//                       on 2026-12-26 and R4 is now GATED. The one intentional
+//                       English fragment (EventSummaryTemplateHelp's example
+//                       output) is adjudicated in KEEP_EN below.
 //
 // Known limits: heuristic by design — brands ("Graylog" in an <h1>) and test
 // fixtures can show up; triage the report, don't gate blindly. Test files are
@@ -42,8 +41,9 @@
 // sentence split by {expression} children) are invisible to R1/R2 — the
 // CreateEventDefinitionModal leak had the first two shapes (the strategy-
 // details ternary; SECTION_LABELS -> groupLabel -> header) and the
-// DataNodesMigrationPage intro had the third. Triage those manually; the
-// crawler's text harvest catches rendered instances of all of them.
+// DataNodesMigrationPage intro had the third (now covered by R4). Triage the
+// rest manually; the crawler's text harvest catches rendered instances of all
+// of them.
 //
 // CI-enforced via src/i18n/rawStrings.test.ts (the jest gates run in the
 // "Frontend Tests" CI job). The 2 adjudicated non-prose findings (JSON/OS
@@ -132,14 +132,31 @@ const ADJUDICATED = new Map([
   ['R2 raw-prop-literal|src/integrations/aws/authentication/KeySecret.tsx|placeholder=AK****************', 1], // masked example
 ]);
 
+// Adjudicated "keep English" findings: the English text is intentional and
+// must NOT be translated. Excluded from the gated channel and from the
+// report-only backlog; entries that stop matching anything are stale, same
+// canary as ADJUDICATED (so the list cannot rot).
+// Keyed by `rule|file|snippet`, count allows repeats — same shape as above.
+const KEEP_EN = new Map([
+  // Event summary template help: the example output illustrates the rendered
+  // event-summary shape whose variables resolve to backend (non-translated)
+  // values, so the example sentence stays English by intent.
+  [
+    'R4 interpolated-jsx-text|src/components/event-definitions/event-definition-form/EventSummaryTemplateHelp.tsx|failed to login',
+    1,
+  ],
+]);
+
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
 
-// Rules measured but not yet gated — see the header's promotion path.
-const REPORT_ONLY_RULES = new Set(['R4 interpolated-jsx-text']);
+// Rules measured but not yet gated. Empty since 2026-12-26: R4's burn-down
+// backlog reached zero (slices 1-8) and R4 was promoted to the gated channel.
+// The mechanism stays for future report-only rules.
+const REPORT_ONLY_RULES = new Set();
 
 // R4 prose heuristic: >=3 word-like tokens, no code punctuation, printable
-// charset only. Measured population 2026-12-26: 60 findings, all real
-// sentence fragments split by interpolated values.
+// charset only. Population burned to zero 2026-12-26 (60 measured, slices 1-8);
+// the heuristic stays in force for new code.
 const R4_WORD = /[A-Za-z]{2,}/;
 const R4_CODE = /[=>{}()[\]`|]/;
 const R4_CHARSET = /^[A-Za-z0-9 ,.'’\-–—/&…:;!%?#*+]+$/;
@@ -148,14 +165,24 @@ const R4_CHARSET = /^[A-Za-z0-9 ,.'’\-–—/&…:;!%?#*+]+$/;
 //   unadjudicated — findings with no matching ADJUDICATED entry (gate fails);
 //                   REPORT_ONLY rules are reported but never gate
 //   reportOnly   — findings of report-only rules (the burn-down backlog)
-//   stale         — ADJUDICATED entries that matched nothing (gate fails;
-//                   also a canary that the detector itself still works)
+//   keepEn       — findings matched by KEEP_EN (intentional English; excluded
+//                   from gating and backlog)
+//   stale         — ADJUDICATED or KEEP_EN entries that matched nothing (gate
+//                   fails; also a canary that the detector itself still works)
 function adjudicate(findings) {
   const remaining = new Map(ADJUDICATED);
+  const remainingKeepEn = new Map(KEEP_EN);
   const unadjudicated = [];
   const reportOnly = [];
+  const keepEn = [];
   for (const f of findings) {
     const key = findingKey(f);
+    const keepCount = remainingKeepEn.get(key) ?? 0;
+    if (keepCount > 0) {
+      remainingKeepEn.set(key, keepCount - 1);
+      keepEn.push(f);
+      continue;
+    }
     const count = remaining.get(key) ?? 0;
     if (REPORT_ONLY_RULES.has(f.rule)) {
       reportOnly.push(f);
@@ -165,8 +192,11 @@ function adjudicate(findings) {
       unadjudicated.push(f);
     }
   }
-  const stale = [...remaining.entries()].filter(([, n]) => n > 0).map(([key]) => key);
-  return { unadjudicated, stale, reportOnly };
+  const stale = [
+    ...[...remaining.entries()].filter(([, n]) => n > 0).map(([key]) => key),
+    ...[...remainingKeepEn.entries()].filter(([, n]) => n > 0).map(([key]) => key),
+  ];
+  return { unadjudicated, stale, reportOnly, keepEn };
 }
 
 function walkSourceFiles(dir, out = []) {
@@ -296,7 +326,7 @@ function findRawStrings() {
 if (require.main === module) {
   /* eslint-disable no-console */
   const findings = findRawStrings();
-  const { unadjudicated, stale, reportOnly } = adjudicate(findings);
+  const { unadjudicated, stale, reportOnly, keepEn } = adjudicate(findings);
   const byRule = findings.reduce((acc, f) => {
     (acc[f.rule] = acc[f.rule] || []).push(f);
     return acc;
@@ -310,7 +340,7 @@ if (require.main === module) {
   if (findings.length === 0) console.log('rawStrings: no findings');
   const gated = findings.filter((f) => !REPORT_ONLY_RULES.has(f.rule));
   console.log(
-    `\ntotal: ${findings.length}  (gated: ${gated.length}, adjudicated: ${gated.length - unadjudicated.length}, unadjudicated: ${unadjudicated.length}, stale: ${stale.length}, report-only: ${reportOnly.length})`,
+    `\ntotal: ${findings.length}  (gated: ${gated.length}, adjudicated: ${gated.length - unadjudicated.length}, kept-en: ${keepEn.length}, unadjudicated: ${unadjudicated.length}, stale: ${stale.length}, report-only: ${reportOnly.length})`,
   );
   for (const key of stale) console.log(`  STALE adjudication (no longer matches): ${key}`);
   if (reportOnly.length) {
@@ -321,4 +351,4 @@ if (require.main === module) {
   process.exit(process.argv.includes('--strict') && (unadjudicated.length > 0 || stale.length > 0) ? 1 : 0);
 }
 
-module.exports = { findRawStrings, adjudicate, ADJUDICATED };
+module.exports = { findRawStrings, adjudicate, ADJUDICATED, KEEP_EN };

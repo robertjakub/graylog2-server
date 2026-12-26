@@ -224,6 +224,18 @@ Values provisional until ratified.
 - [ ] `indices.json` ⚠ provisional: `Disable dynamic mapping`
 - [ ] `lookup-tables.json` ⚠ provisional: `Maximum entries`
 
+### 6.x R5 validation-string burn-down (2026-12-26) — 14 provisional keys
+
+Form-validation error strings (the FleetFormModal class) wrapped in
+translate(); values provisional until ratified.
+
+- [ ] `collectors.json` ⚠ (3): `Fleet is required` · `Max poll interval must be at least 1 seconds.` · `Max log age must be 0 or a positive value.`
+- [ ] `common.json` ⚠ (1): `Minimum length must be at least 1`
+- [ ] `content-packs.json` ⚠ (3): `Must use a URL starting with http or https.` · `Invalid URL` · `Select at least one entity.`
+- [ ] `events.json` ⚠ (1): `Field must be a positive number.`
+- [ ] `indices.json` ⚠ (2): `Profile name is required` · `Template title is required`
+- [ ] `search.json` ⚠ (4): `Must be selected.` · `Must be present.` · `Must be a number.` · `Must be higher than lowest value.`
+
 ## Appendix: termAudit.js output (pl-PL)
 
 ```

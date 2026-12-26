@@ -537,3 +537,11 @@ need a required-marked modal / a toast-emitting flow, e.g. input launch).
 3. R5 walker scope: .tsx only — .ts validation modules (pure logic files)
    are uns scanned; widening the walker would also surface R1-R4 .ts findings
    (larger backlog decision).
+
+## Round-3 follow-up status (2026-12-26)
+
+R5 burn-down: DONE (18/18, promoted). Popover harvest: the NO-POPOVER
+diagnostic landed but the discover-context click issue persists — next
+attempt: coordinate clicks (page.click at the control's box), re-enumerate
+controls per iteration (the control-set varies run-to-run with load timing),
+and tighten the popover-wait selector to exclude pre-existing menus.

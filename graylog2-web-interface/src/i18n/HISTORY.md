@@ -2817,3 +2817,9 @@ focus+blur triggers and proved its positive case on /streams (4 inputs
 touched, 1 error string harvested, zero side effects); and R5 (raw TS-logic
 validation strings, the FleetFormModal class) landed report-only with an
 18-finding backlog across 9 files.
+
+2026-12-26 (cont.) — R5's 18-finding backlog burned in a single slice (9
+files, 14 new keys, 3 reuses) and the rule was promoted to the gated channel
+the same day — the detector now gates five rule classes. The popover
+harvest gained a NO-POPOVER diagnostic; the underlying discover-context
+click issue stays open with a concrete follow-up list.

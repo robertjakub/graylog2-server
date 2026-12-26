@@ -586,3 +586,22 @@ only class 1 was actionable in this batch:
       recorded gap.
     - /fleets control-set flake noted: one run enumerated 6 controls vs 11
       (the Create-fleet button absent at enumeration — load-timing flake).
+21. **R5 burn-down + promotion (queue #1)**: all 18 R5 findings fixed across
+    9 files — the validate() functions are module-level, so every fix uses
+    the non-hook translate() (4 files gained the import). 14 new keys across
+    collectors/common/content-packs/events/indices/search x4 locales, en-GB
+    derived; `Name is required` x3 reuses the existing lookup-tables key.
+    REPORT_ONLY_RULES is empty again — R5 promoted to the gated channel the
+    same day (R4 precedent). Detector: gated 18, unadjudicated 0,
+    report-only 0. Gates: tsgo, eslint (2 import-order errors auto-fixed),
+    jest src/i18n 42/42, full jest 5,388/2.
+22. **Popover wait diagnostic (queue #2)**: the NO-MODAL branch now waits up
+    to 3s for a popover/menu and logs NO-POPOVER when the click opened none.
+    Inconclusive on /streams: the wait matched pre-existing elements and no
+    NEW harvestable items appeared — the discover-context click issue
+    persists (the fresh-page probe collects all 15 column items; the
+    discover context collects none). Also noted: the /streams control-set
+    varies run-to-run (load-timing). Follow-up: debug the discover-context
+    click (coordinate clicks via page.click, re-enumerate controls per
+    iteration, or tighten the popover-wait selector to exclude pre-existing
+    menus).

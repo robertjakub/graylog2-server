@@ -622,5 +622,9 @@
   "Show strategy details": "Afficher les détails de la stratégie",
   "Hide strategy details": "Masquer les détails de la stratégie",
   "Aggregation settings": "Paramètres d’agrégation",
-  "Search query": "Requête de recherche"
+  "Search query": "Requête de recherche",
+  "Show previous": "Afficher la période précédente",
+  "Show next": "Afficher la période suivante",
+  "Show previous {duration}": "Afficher la période précédente ({duration})",
+  "Show next {duration}": "Afficher la période suivante ({duration})"
 }

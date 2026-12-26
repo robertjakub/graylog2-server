@@ -622,5 +622,9 @@
   "Show strategy details": "Show strategy details",
   "Hide strategy details": "Hide strategy details",
   "Aggregation settings": "Aggregation settings",
-  "Search query": "Search query"
+  "Search query": "Search query",
+  "Show previous": "Show previous",
+  "Show next": "Show next",
+  "Show previous {duration}": "Show previous {duration}",
+  "Show next {duration}": "Show next {duration}"
 }

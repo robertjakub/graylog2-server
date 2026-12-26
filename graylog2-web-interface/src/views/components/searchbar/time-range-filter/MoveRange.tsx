@@ -29,6 +29,7 @@ import Icon from 'components/common/Icon';
 import { Button } from 'components/bootstrap';
 import { isNoTimeRangeOverride } from 'views/typeGuards/timeRange';
 import { readableDifference } from 'util/DateTime';
+import useTranslation from 'i18n/useTranslation';
 
 const DIRECTIONS = {
   backward: 'backward',
@@ -91,6 +92,7 @@ const MoveRangeInner = ({
   initialTimerangeFormat,
 }: Props) => {
   const { formatTime, userTimezone } = useUserDateTime();
+  const { t } = useTranslation();
   const { submitForm, isValid } = useFormikContext<{ timerange: TimeRange }>();
 
   const readableDuration = effectiveTimerange
@@ -134,14 +136,14 @@ const MoveRangeInner = ({
         onMoveRange={onMoveRange}
         disabled={disableButton}
         direction={DIRECTIONS.backward}
-        title={disableButton ? 'Show previous' : `Show previous ${readableDuration}`}
+        title={disableButton ? t('Show previous') : t('Show previous {duration}', { duration: readableDuration ?? '' })}
       />
       {children}
       <MoveRangeButton
         onMoveRange={onMoveRange}
         disabled={disableButton}
         direction={DIRECTIONS.forward}
-        title={disableButton ? 'Show next' : `Show next ${readableDuration}`}
+        title={disableButton ? t('Show next') : t('Show next {duration}', { duration: readableDuration ?? '' })}
       />
     </>
   );

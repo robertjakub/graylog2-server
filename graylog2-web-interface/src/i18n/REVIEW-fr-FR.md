@@ -128,6 +128,13 @@ each once ratified or corrected (`STATUS.md` remains the index).
       migration steps`, `Run directory compatibility check`, `Provision Data
       Nodes with certificates` — ratify wording; the en source typo
       'compatibilty' was corrected to 'compatibility' in the key id
+- [ ] CreateEventDefinitionModal / CheckBoxGroup — 4 new keys (2026-12-26),
+      provisional: `Show strategy details` / `Hide strategy details` /
+      `Aggregation settings` / `Search query` — fr-FR: Afficher les détails
+      de la stratégie / Masquer les détails de la stratégie / Paramètres
+      d’agrégation / Requête de recherche (leaks found during the
+      spacer→CSS cleanup; the detector misses ternary children +
+      object-constant indirection)
 
 ## Appendix: termAudit.js output
 

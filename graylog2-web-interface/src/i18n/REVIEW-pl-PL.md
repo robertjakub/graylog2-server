@@ -134,6 +134,12 @@ each once ratified or corrected (`STATUS.md` remains the index).
       'compatibilty' was corrected to 'compatibility' in the key id
 - [ ] `Load balancer` — pl value *Load balancer* keeps the English loanword ⚠ (the de packet carries the de item); ratify a
       native term (fr *Répartiteur de charge* is translated)
+- [ ] CreateEventDefinitionModal / CheckBoxGroup — 4 new keys (2026-12-26),
+      provisional: `Show strategy details` / `Hide strategy details` /
+      `Aggregation settings` / `Search query` — pl-PL: Pokaż szczegóły
+      strategii / Ukryj szczegóły strategii / Ustawienia agregacji /
+      Zapytanie wyszukiwania (leaks found during the spacer→CSS cleanup;
+      the detector misses ternary children + object-constant indirection)
 
 ## Appendix: termAudit.js output (pl-PL)
 

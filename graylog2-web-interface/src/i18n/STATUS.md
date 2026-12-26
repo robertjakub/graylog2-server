@@ -245,6 +245,12 @@ Each earned the hard way:
        the translated label — grammar needs native review: pl instrumental
        (*z użytkownikiem*), fr article (*avec l'utilisateur*), de article
        (*mit dem Benutzer*); en-US side effect: capitalized "the User" ⚠
+     - CreateEventDefinitionModal / CheckBoxGroup leaks (2026-12-26, found
+       during the spacer→CSS cleanup): `Show strategy details` /
+       `Hide strategy details` / `Aggregation settings` / `Search query` —
+       4 new keys, machine-drafted de/pl/fr values ⚠ provisional; the
+       detector misses both shapes (ternary children, object-constant
+       indirection — see the rawStrings.js header)
 2. **Natty language support** (backend queue) — natural-language date ranges stay
    English-only behind a translated caveat; see `IDEAs.md`.
 

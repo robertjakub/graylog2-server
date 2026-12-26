@@ -144,6 +144,16 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 4: backlog 39 → 33
+
+Slice 4 fixes six findings across five components: LiveSettingsErrorAlert
+(two runs around the conditional ' below' / ' in <Link>' fragment),
+InputInUseAlert (whole sentence), IndexMaintenanceStrategiesConfiguration
+("{name} strategy was deactivated…" whole sentence), MessageFieldDescription
+("Field terms:" with the &nbsp; entity replaced by an explicit {'\u00A0'}),
+Automatic ("For more information, check out the" run before the docs link).
+Six new common.json keys ×5 locales (en-GB re-derived), provisional ⚠.
+
 ## 2026-12-26 — R4 burn-down, slice 3: backlog 46 → 39
 
 Slice 3 fixes seven findings across five components: JournalDetails (four

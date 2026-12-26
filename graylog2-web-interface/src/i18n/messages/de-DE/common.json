@@ -1011,5 +1011,11 @@
   "Select the rules evaluated on this stage, or create one in the": "Wählen Sie die Regeln für diese Stage aus oder erstellen Sie eine auf der",
   "No collectors compatible with {os}": "Keine kompatiblen Collectors mit {os}",
   "Stream Rules on this stream are currently paused and will not take effect.": "Stream-Regeln in diesem Stream sind derzeit pausiert und werden nicht wirksam.",
-  "Would you like to start stream": "Möchten Sie den Stream"
+  "Would you like to start stream": "Möchten Sie den Stream",
+  "Correct or remove the value": "Korrigieren oder entfernen Sie den Wert",
+  "The Data Nodes keep trying, and this message disappears once they succeed.": "Die Data Nodes versuchen es weiter, und diese Meldung verschwindet, sobald sie erfolgreich sind.",
+  "To prevent potential duplication, remove any existing routing before continuing.": "Um eine potenzielle Duplizierung zu vermeiden, entfernen Sie vorhandenes Routing vor dem Fortfahren.",
+  "{name} strategy was deactivated. Please configure a valid retention strategy.": "Die Strategie {name} wurde deaktiviert. Bitte konfigurieren Sie eine gültige Aufbewahrungsstrategie.",
+  "Field terms:": "Feldbegriffe:",
+  "For more information, check out the": "Weitere Informationen finden Sie in der"
 }

@@ -64,7 +64,7 @@ const LiveSettingsErrorAlert = ({ nodeId, errors }: Props) => {
           </li>
         ))}
       </ErrorList>
-      Correct or remove the value
+      {t('Correct or remove the value')}
       {nodeId === null ? (
         ' below'
       ) : (
@@ -73,7 +73,8 @@ const LiveSettingsErrorAlert = ({ nodeId, errors }: Props) => {
           in <Link to={RoutePaths.SYSTEM.CLUSTER.DATANODE_CONFIGURATION}>{t('Data Node Configuration')}</Link>
         </>
       )}
-      . The Data Nodes keep trying, and this message disappears once they succeed.
+      {'. '}
+      {t('The Data Nodes keep trying, and this message disappears once they succeed.')}
     </Alert>
   );
 };

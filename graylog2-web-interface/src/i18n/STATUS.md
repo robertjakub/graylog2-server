@@ -231,11 +231,11 @@ Each earned the hard way:
        de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
        same day (title/aria-label/placeholder; 8 example findings
        adjudicated)
-     - R4 burn-down batch (in progress): 39 interpolated-JSX-text fragments
-       remain (60 measured; slices 1-3 → 39; report-only rule, promotion
+     - R4 burn-down batch (in progress): 33 interpolated-JSX-text fragments
+       remain (60 measured; slices 1-4 → 33; report-only rule, promotion
        gate = zero). Keep-EN by decision: the EventSummaryTemplateHelp
-       example output. Deferred to slice 4: ExtractorsListItem (dump came
-       back empty at the probed path)
+       example output. Deferred: ExtractorsListItem (dump came back empty at
+       the probed path)
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

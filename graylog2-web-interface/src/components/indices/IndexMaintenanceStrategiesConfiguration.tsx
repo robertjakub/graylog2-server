@@ -359,7 +359,7 @@ const IndexMaintenanceStrategiesConfiguration = ({
       )}
       {shouldShowInvalidRetentionWarning() && (
         <StyledAlert bsStyle="danger">
-          {getDisplayName()} strategy was deactivated. Please configure a valid retention strategy.
+          {translate('{name} strategy was deactivated. Please configure a valid retention strategy.', { name: getDisplayName() })}
         </StyledAlert>
       )}
       <Row>

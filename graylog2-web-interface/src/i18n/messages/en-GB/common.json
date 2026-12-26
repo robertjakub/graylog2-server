@@ -1010,5 +1010,11 @@
   "Select the rules evaluated on this stage, or create one in the": "Select the rules evaluated on this stage, or create one in the",
   "No collectors compatible with {os}": "No collectors compatible with {os}",
   "Stream Rules on this stream are currently paused and will not take effect.": "Stream Rules on this stream are currently paused and will not take effect.",
-  "Would you like to start stream": "Would you like to start stream"
+  "Would you like to start stream": "Would you like to start stream",
+  "Correct or remove the value": "Correct or remove the value",
+  "The Data Nodes keep trying, and this message disappears once they succeed.": "The Data Nodes keep trying, and this message disappears once they succeed.",
+  "To prevent potential duplication, remove any existing routing before continuing.": "To prevent potential duplication, remove any existing routing before continuing.",
+  "{name} strategy was deactivated. Please configure a valid retention strategy.": "{name} strategy was deactivated. Please configure a valid retention strategy.",
+  "Field terms:": "Field terms:",
+  "For more information, check out the": "For more information, check out the"
 }

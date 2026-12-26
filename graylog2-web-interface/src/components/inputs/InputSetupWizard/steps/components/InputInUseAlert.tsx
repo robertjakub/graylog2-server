@@ -79,7 +79,7 @@ const InputInUseAlert = ({ inputId }: Props = { inputId: undefined }) => {
               </StyledList>
             </>
           )}
-          To prevent potential duplication, remove any existing routing before continuing.
+          {t('To prevent potential duplication, remove any existing routing before continuing.')}
         </StyledAlert>
       </Col>
     </Row>

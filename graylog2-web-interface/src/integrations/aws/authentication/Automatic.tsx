@@ -74,7 +74,7 @@ const Automatic = () => (
       <tr>
         <td colSpan={2}>
           <SectionNote>
-            For more information, check out the{' '}
+            {translate('For more information, check out the')}{' '}
             <a
               href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html"
               target="_blank"

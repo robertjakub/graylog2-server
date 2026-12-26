@@ -26,7 +26,7 @@ import useTriggerMigrationState from 'components/datanode/hooks/useTriggerMigrat
 import { MIGRATION_STATE } from 'components/datanode/Constants';
 import ResetMigrationButton from 'components/datanode/migrations/common/ResetMigrationButton';
 import ClusterConfigurationPageNavigation from 'components/cluster-configuration/ClusterConfigurationPageNavigation';
-import useProductName from 'brand-customization/useProductName';
+import DataNodesIntro from 'components/datanode/DataNodesIntro';
 import { WIZARD_STEP_LIST_CLASS } from 'components/common/Wizard';
 import useTranslation from 'i18n/useTranslation';
 import { translate } from 'i18n/translate';
@@ -41,7 +41,6 @@ const DataNodesMigrationPage = () => {
   const { t } = useTranslation();
   const { step: currentStep, isLoading } = useMigrationWizardStep();
   const { onTriggerNextState } = useTriggerMigrationState();
-  const productName = useProductName();
 
   useEffect(() => {
     if (!isLoading && currentStep.state === MIGRATION_STATE.NEW.key) {
@@ -60,10 +59,7 @@ const DataNodesMigrationPage = () => {
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
         }}>
         <span>
-          {t(
-            '{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.',
-            { product: productName },
-          )}
+          <DataNodesIntro />
         </span>
       </PageHeader>
       <Row className="content">

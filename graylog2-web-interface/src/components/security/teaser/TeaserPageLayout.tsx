@@ -137,7 +137,7 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
                 {LEFT_COLUMN_ITEM_LIST.map((item) => (
                   <Row key={item}>
                     <StyledIcon name="check" />
-                    <span>{item}</span>
+                    <span>{t(item)}</span>
                   </Row>
                 ))}
               </Col>
@@ -145,7 +145,7 @@ const TeaserPageLayout = ({ children }: PropsWithChildren) => {
                 {RIGHT_COLUMN_ITEM_LIST.map((item) => (
                   <Row key={item}>
                     <StyledIcon name="check" />
-                    <span>{item}</span>
+                    <span>{t(item)}</span>
                   </Row>
                 ))}
               </Col>

@@ -31,8 +31,6 @@ import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import WidgetFocusContext from 'views/components/contexts/WidgetFocusContext';
 import { translate } from 'i18n/translate';
 
-const modalTitle = 'Create new widget';
-
 const WidgetList = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -114,7 +112,7 @@ const CreateNewWidgetModal = ({ onCancel, position }: Props) => {
   return (
     <Modal onHide={onCancel} show>
       <Modal.Header>
-        <Modal.Title>{modalTitle}</Modal.Title>
+        <Modal.Title>{translate('Create new widget')}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <WidgetList>{widgetButtons}</WidgetList>

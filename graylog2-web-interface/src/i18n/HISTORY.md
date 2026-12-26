@@ -144,6 +144,17 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 3: backlog 46 → 39
+
+Slice 3 fixes seven findings across five components: JournalDetails (four
+prose runs around the <strong> numerals, incl. the one-word "segments."
+run), JvmHeapUsage (the three segmented runs around the Blob/strong
+decoration — the showcase for the segmented method), StageForm (rules help
+run), CollectorsAdministration ("No collectors compatible with {os}"),
+StartStreamAfterRuleCreateDialog (two runs). Eleven new common.json keys ×5
+locales (en-GB re-derived), provisional ⚠. ExtractorsListItem's dump came
+back empty at the probed path and is deferred to slice 4.
+
 ## 2026-12-26 — R4 burn-down, slice 2: backlog 54 → 46; ICU plurals enter the toolkit
 
 Slice 2 fixes eight findings across seven components: SourceStatusSection

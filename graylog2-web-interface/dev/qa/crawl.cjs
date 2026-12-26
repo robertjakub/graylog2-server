@@ -61,7 +61,14 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
       if (/something went wrong|chunkloaderror|application error/i.test(bodyText)) status = 'CRASH-TEXT';
       if (errs.length) status = 'PAGEERROR';
       if (locale !== 'en') {
-        const texts = await page.evaluate(() => {
+        const { texts, attrs } = await page.evaluate(() => {
+          const visible = (el) => {
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+            // display:none is not inherited: a visible-looking parent can sit under
+            // a hidden ancestor (collapsed menus, dropdowns). Rects are the truth.
+            return el.getClientRects().length > 0;
+          };
           const out = [];
           const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           while (walker.nextNode()) {
@@ -70,30 +77,42 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
             if (!t || t.length < 4) continue;
             const el = n.parentElement;
             if (!el) continue;
-            const cs = getComputedStyle(el);
-            if (cs.display === 'none' || cs.visibility === 'hidden') continue;
             // icon-only controls render their material ligature as text ('search',
             // 'notifications'): not translatable labels, skip them
             const ctl = el.closest('button, a');
             if (ctl && (ctl.textContent || '').trim() === t) continue;
-            // display:none is not inherited: a visible-looking parent can sit under
-            // a hidden ancestor (collapsed menus, dropdowns). Rects are the truth.
-            if (el.getClientRects().length === 0) continue;
+            if (!visible(el)) continue;
             out.push(t);
           }
-          return out;
+          // Attribute harvest: title/aria-label/placeholder carry user-facing
+          // strings that never render as text (tooltips, sr-only labels, search
+          // boxes) — the MoveRange class of leak is invisible to the text walker.
+          const attrOut = [];
+          for (const attr of ['title', 'aria-label', 'placeholder']) {
+            for (const el of document.querySelectorAll(`[${attr}]`)) {
+              const v = (el.getAttribute(attr) || '').trim();
+              if (!v || v.length < 4) continue;
+              if (!visible(el)) continue;
+              attrOut.push(v);
+            }
+          }
+          return { texts: out, attrs: attrOut };
         });
-        for (const t of texts) {
-          if (whitelist.has(t)) continue;
+        const consider = (t, via) => {
+          if (whitelist.has(t)) return;
           if (KEY_RE.test(t)) {
             keyLike.push({ route: routePath, text: t.slice(0, 80) });
-            continue;
+            return;
           }
           if (en.byValue[t] && !target.values.has(t)) {
-            if (!untranslated.has(t)) untranslated.set(t, new Set());
-            untranslated.get(t).add(routePath);
+            if (!untranslated.has(t)) untranslated.set(t, { routes: new Set(), via: new Set() });
+            const rec = untranslated.get(t);
+            rec.routes.add(routePath);
+            rec.via.add(via);
           }
-        }
+        };
+        for (const t of texts) consider(t, 'text');
+        for (const t of attrs) consider(t, 'attr');
       }
     } catch (e) {
       status = `NAV-FAIL: ${e.message.slice(0, 80)}`;
@@ -105,12 +124,12 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
     if (status !== 'ok') failures.push({ route: routePath, label, status });
   }
 
-  const sorted = Array.from(untranslated.entries()).sort((a, b) => b[1].size - a[1].size);
-  fs.writeFileSync(path.join(out, 'untranslated-candidates.json'), JSON.stringify(sorted.map(([t, rs]) => ({ text: t, routes: Array.from(rs) })), null, 2));
+  const sorted = Array.from(untranslated.entries()).sort((a, b) => b[1].routes.size - a[1].routes.size);
+  fs.writeFileSync(path.join(out, 'untranslated-candidates.json'), JSON.stringify(sorted.map(([t, r]) => ({ text: t, routes: Array.from(r.routes), via: Array.from(r.via) })), null, 2));
   console.log('SUMMARY locale:', locale, 'visited:', routes.size, 'page-failures:', failures.length, 'key-like:', keyLike.length, 'untranslated-candidates:', untranslated.size);
   for (const f of failures) console.log('FAILURE', f.route, `[${f.label}]`, f.status);
   for (const h of keyLike) console.log('KEYLIKE', h.route, '=>', h.text);
-  for (const [t, rs] of sorted.slice(0, 40)) console.log('UNTRANSLATED', `[${rs.size} routes]`, t.slice(0, 90), '::', Array.from(rs).slice(0, 3).join(', '));
+  for (const [t, r] of sorted.slice(0, 40)) console.log('UNTRANSLATED', `[${r.routes.size} routes|${Array.from(r.via).join('+')}]`, t.slice(0, 90), '::', Array.from(r.routes).slice(0, 3).join(', '));
   await browser.close();
 })().catch((e) => {
   console.error('CRAWL FAILED:', e.message);

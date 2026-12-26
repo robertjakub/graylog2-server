@@ -28,8 +28,18 @@ Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs 
 For non-en locales, visible text nodes that exactly match an **en-US catalog
 value** while the target locale's catalog has no value equal to it are reported
 as candidates (`untranslated-candidates.json` in the output dir). Key-like
-strings (`streams.delete.title`) are reported separately. Two filters keep the
-signal clean:
+strings (`streams.delete.title`) are reported separately. Since 2026-12-26 the
+harvest also covers **attributes** — `title`, `aria-label`, `placeholder` on
+visible elements — through the same whitelist / `KEY_RE` / catalog-value
+pipeline, because strings that never render as text (tooltips, sr-only labels,
+search boxes) are invisible to the text walker: `InteractableModal`'s raw
+`title="Close"` sat on 45 routes unseen until this pass. Candidates carry their
+provenance in a `via` field (`text`, `attr`, or both). Attribute literals that
+match no en-US catalog value stay invisible — the `byValue` gate is what keeps
+dynamic values (timestamps, ids) out of the list — so source-level detection
+plus recon still cover that class.
+
+Two filters keep the signal clean:
 
 - `KEY_RE` only matches dot-separated purely-alphabetic words, so data values
   (hostnames, `org.graylog.*` FQCNs, sizes, UUIDs) are not flagged as keys;

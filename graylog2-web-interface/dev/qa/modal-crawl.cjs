@@ -6,6 +6,12 @@
 // so the trigger text matches whatever the UI renders. Modals close with
 // Escape; a trigger that navigates instead is noted and skipped. Triggers are
 // added here only once a CRUD/probe cycle has proven the flow end-to-end.
+// Trigger types:
+//   - { trigger: <catalog key> }  — the button/link is resolved per locale and clicked
+//   - { autoOpen: true }          — the route mounts the modal itself on load (e.g.
+//     /system/index_sets/create opens the template modal immediately); no click
+// To add an untriggered modal: grep the modal component's usages to find its
+// route + opening control, prove the flow headlessly, then add an entry here.
 const puppeteer = require('puppeteer');
 const { BASE, resolveChrome, sleep, login, loadCatalog } = require('./lib.cjs');
 
@@ -29,6 +35,13 @@ const TRIGGERS = [
     route: '/system/configurations',
     sweepSections: true,
     trigger: 'Edit configuration',
+    modal: '.mantine-Modal-root, [role="dialog"], .modal',
+  },
+  {
+    // IndexSetCreationPage mounts the template modal on load (useState(true));
+    // the "Select Template" page-header button reopens it after dismissal.
+    route: '/system/index_sets/create',
+    autoOpen: true,
     modal: '.mantine-Modal-root, [role="dialog"], .modal',
   },
 ];
@@ -91,30 +104,37 @@ const TRIGGERS = [
     }
     for (const route of routes) {
     await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    const triggerText = cat.byKey[trigger] ?? en.byKey[trigger] ?? trigger;
-    // the fleets page renders its table (and the trigger) asynchronously;
-    // a fixed sleep raced the mount. Wait for the trigger itself.
-    await page
-      .waitForFunction(
-        (text) =>
-          Array.from(document.querySelectorAll('button, a')).some(
-            (x) => (x.textContent || '').includes(text) && !x.disabled,
-          ),
-        { timeout: 15000 },
-        triggerText,
-      )
-      .catch(() => {});
-    const clicked = await page.evaluate((text) => {
-      const b = Array.from(document.querySelectorAll('button, a')).find(
-        (x) => (x.textContent || '').includes(text) && !x.disabled,
-      );
-      if (!b) return false;
-      b.click();
-      return true;
-    }, triggerText);
-    if (!clicked) {
-      console.log('SKIP', route, 'trigger not found:', triggerText);
-      continue;
+    let triggerText = trigger;
+    if (!entry.autoOpen) {
+      triggerText = cat.byKey[trigger] ?? en.byKey[trigger] ?? trigger;
+      // the fleets page renders its table (and the trigger) asynchronously;
+      // a fixed sleep raced the mount. Wait for the trigger itself.
+      await page
+        .waitForFunction(
+          (text) =>
+            Array.from(document.querySelectorAll('button, a')).some(
+              (x) => (x.textContent || '').includes(text) && !x.disabled,
+            ),
+          { timeout: 15000 },
+          triggerText,
+        )
+        .catch(() => {});
+      const clicked = await page.evaluate((text) => {
+        const b = Array.from(document.querySelectorAll('button, a')).find(
+          (x) => (x.textContent || '').includes(text) && !x.disabled,
+        );
+        if (!b) return false;
+        b.click();
+        return true;
+      }, triggerText);
+      if (!clicked) {
+        console.log('SKIP', route, 'trigger not found:', triggerText);
+        continue;
+      }
+    } else {
+      // autoOpen: give async modal content (template lists fetch on mount)
+      // time to render before harvesting; the template cards render late.
+      await sleep(4000);
     }
     let opened = false;
     try {
@@ -171,7 +191,7 @@ const TRIGGERS = [
     }
     await page.keyboard.press('Escape');
     await sleep(800);
-    console.log('DONE', route, `"${triggerText}"`, 'modal harvested');
+    console.log('DONE', route, entry.autoOpen ? '(auto-open)' : `"${triggerText}"`, 'modal harvested');
     }
   }
 

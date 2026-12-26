@@ -577,3 +577,12 @@ tool). The `DIAG` dump on NO-POPOVER stays as a permanent diagnostic
 The earlier "coordinate clicks / re-enumerate controls / tighten the
 popover-wait selector" follow-up list is superseded — none of those were
 the cause.
+
+Generalization confirmed on /dashboards (2026-12-26): Columns 10 items,
+More 1 (Delete — listed read-only; the destructive blacklist gates
+clicking controls, not harvesting their text), add 3, person_add icon ->
+modal, all clean. One benign quirk: the page-size selector ("10 Rows" /
+"20 Rows") yields neither MENU-ITEMS nor NO-POPOVER — newMenuUp matches
+(a menu opens) but the harvest's `length >= 4` char minimum filters the
+short numeric items ("20", "50", "100"). Not a bug, not a leak; do not
+re-debug.

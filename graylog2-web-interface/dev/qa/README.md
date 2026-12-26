@@ -62,16 +62,17 @@ in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
 Coverage: **streams**, **dashboards**, **inputs**, **searches** and **fleets**
-all work end-to-end (2026-12-26 probe cycles, en + pl). The default run covers
-streams + dashboards; inputs (starts a real GELF UDP listener, self-cleaned),
-searches and fleets (requires a configured collectors setup — signing cert;
-unconfigured instances redirect away and fail loudly) are opt-in. Trigger
-regexes carry de/pl/fr variants from the catalogs, so the driver runs under any
-locale; the input *type* name (`GELF UDP`) and the `configuration[title]` field
-are locale-independent. **sources** have no standalone CRUD: `SourceFormModal`
-lives inside the fleet detail page only (sources are fleet-scoped), so the
-crawl covers their rendering and the fleets adapter covers the create/delete
-path that contains them.
+all work end-to-end (2026-12-26 probe cycles — verified 10/10 under en, pl, de
+and fr). The default run covers streams + dashboards; inputs (starts a real
+GELF UDP listener, self-cleaned), searches and fleets (requires a configured
+collectors setup — signing cert; unconfigured instances redirect away and fail
+loudly) are opt-in. Trigger regexes carry de/pl/fr variants taken from the
+catalogs, so the driver runs under any locale; the input *type* name
+(`GELF UDP`) and the `configuration[title]` field are locale-independent.
+**sources** have no standalone CRUD: `SourceFormModal` lives inside the fleet
+detail page only (sources are fleet-scoped), so the crawl covers their
+rendering and the fleets adapter covers the create/delete path that contains
+them.
 
 Probe lessons (why earlier headless runs produced false negatives — keep these
 in mind when adding entities):
@@ -103,6 +104,20 @@ in mind when adding entities):
   field name), so it is a dead-prop wart, not an a11y break.
 - **Input Setup Wizard opens automatically** after input creation when the
   feature flag is on; close it with `Escape` before touching row actions.
+- **Localized matching needs typographic apostrophes**: the fr-FR catalog uses
+  U+2019 (`Lancer l’entrée`, `Supprimer l’entrée`), not a straight quote —
+  trigger regexes must use a `['’]` character class, or fr runs silently miss
+  the button (the 2026-12-26 fr probe failed on exactly this).
+- **Localized button text can collide by substring**: the de-DE launch button
+  is `Neuen Input starten`, which *contains* the de-DE submit text
+  `Input starten` — a loose regex clicked the launch button a second time
+  instead of submitting the form (30 s timeout, no error). Anchor submit
+  regexes with `^…$` exact matches.
+- **Never guess trigger words — read them from the catalog**: the de-DE
+  bulk-delete menu item and ConfirmDialog confirm button are `Löschen` (the
+  catalog value of `Delete`), not `entfernen`; a wrong guess made every de
+  cleanup fail and left entities behind. Derive trigger text from
+  `src/i18n/messages/<locale>/` before writing the regex.
 - **ConfirmDialog's confirm button is localized** (`translate('Confirm')`
   default, or a call-site `btnConfirmText`): match en/de/pl/fr variants
   (`confirm|bestätigen|potwierdź|confirmer|delete|…`), scoped to the

@@ -9,7 +9,7 @@ round-trips against real backend state.
 
 - The dev stack up: MongoDB + OpenSearch containers running, backend on
   `:9000`, frontend dev server on `:8080` (it proxies `/api` to the backend).
-  Override the base URL with `QA_BASE_URL`.
+  Setup: `../../../dev/README.md`. Override the base URL with `QA_BASE_URL`.
 - Chrome for Testing: `npx puppeteer browsers install chrome` (lands in
   `.cache/puppeteer/`, git-ignored). `PUPPETEER_EXECUTABLE_PATH` overrides
   resolution. **No Edge on purpose** (maintainer preference).

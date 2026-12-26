@@ -276,5 +276,6 @@
   "Continue anyway": "Continuer quand même",
   "Remove group synchronization config": "Supprimer la configuration de synchronisation des groupes",
   "Session automatically end after this amount of time, unless they are actively used. Example, for 60 seconds: PT60S, for 60 minutes: PT60M": "La session se termine automatiquement après cette durée, sauf si elle est activement utilisée. Exemple : pour 60 secondes, PT60S ; pour 60 minutes, PT60M",
-  "Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D": "Les jetons seront automatiquement invalidés après cette durée. Exemple : pour 24 heures, PT24H ; pour 30 jours, P30D"
+  "Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D": "Les jetons seront automatiquement invalidés après cette durée. Exemple : pour 24 heures, PT24H ; pour 30 jours, P30D",
+  "Please select an entity.": "Veuillez sélectionner une entité."
 }

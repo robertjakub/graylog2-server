@@ -181,12 +181,12 @@ const validate = (formValues: IndexSetTemplateFormValues, usesLegacyRetention: b
   if (!formValues.index_set_config.index_analyzer) {
     errors = {
       ...errors,
-      index_set_config: { ...errors.index_set_config, index_analyzer: 'Index Analyzer is required' },
+      index_set_config: { ...errors.index_set_config, index_analyzer: translate('Index Analyzer is required') },
     };
   }
 
   if (!formValues.index_set_config.shards) {
-    errors = { ...errors, index_set_config: { ...errors.index_set_config, shards: 'Index Shards is required' } };
+    errors = { ...errors, index_set_config: { ...errors.index_set_config, shards: translate('Index Shards is required') } };
   }
 
   if (!formValues.index_set_config.index_optimization_max_num_segments) {
@@ -194,18 +194,18 @@ const validate = (formValues: IndexSetTemplateFormValues, usesLegacyRetention: b
       ...errors,
       index_set_config: {
         ...errors.index_set_config,
-        index_optimization_max_num_segments: 'Maximum Number of Segments is required',
+        index_optimization_max_num_segments: translate('Maximum Number of Segments is required'),
       },
     };
   }
 
   if (usesLegacyRetention) {
     if (!formValues.retention_strategy_class) {
-      errors = { ...errors, retention_strategy_class: 'Please select a retention strategy' };
+      errors = { ...errors, retention_strategy_class: translate('Please select a retention strategy') };
     }
 
     if (!formValues.rotation_strategy_class) {
-      errors = { ...errors, rotation_strategy_class: 'Please select a rotation strategy' };
+      errors = { ...errors, rotation_strategy_class: translate('Please select a rotation strategy') };
     }
   }
 

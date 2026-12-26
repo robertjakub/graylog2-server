@@ -361,5 +361,9 @@
   "Replayed Search": "Recherche rejouée",
   "Clear queued notifications": "Vider la file de notifications",
   "Delete event notifications": "Supprimer les notifications d’événements",
-  "Field must be a positive number.": "Le champ doit être un nombre positif."
+  "Field must be a positive number.": "Le champ doit être un nombre positif.",
+  "Function must be set": "La fonction doit être définie",
+  "Threshold must be a valid number": "Le seuil doit être un nombre valide",
+  "Field must be set": "Le champ doit être défini",
+  "Condition must be set": "La condition doit être définie"
 }

@@ -47,7 +47,7 @@ const validate = (values: FormValues) => {
   let errors = {};
 
   if (!values.index_set_id) {
-    errors = { index_set_id: 'Index set is required' };
+    errors = { index_set_id: translate('Index set is required') };
   }
 
   return errors;

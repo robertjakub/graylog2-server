@@ -361,5 +361,9 @@
   "Replayed Search": "Powtórzone wyszukiwanie",
   "Clear queued notifications": "Wyczyść kolejkę powiadomień",
   "Delete event notifications": "Usuń powiadomienia zdarzeń",
-  "Field must be a positive number.": "Pole musi być liczbą dodatnią."
+  "Field must be a positive number.": "Pole musi być liczbą dodatnią.",
+  "Function must be set": "Funkcja musi być ustawiona",
+  "Threshold must be a valid number": "Próg musi być prawidłową liczbą",
+  "Field must be set": "Pole musi być ustawione",
+  "Condition must be set": "Warunek musi być ustawiony"
 }

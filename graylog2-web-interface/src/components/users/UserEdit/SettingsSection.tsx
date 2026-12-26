@@ -24,6 +24,7 @@ import { IfPermitted, Link, NoSearchResult, ReadOnlyFormGroup } from 'components
 import type User from 'logic/users/User';
 import type { StartPage } from 'logic/users/User';
 import SectionComponent from 'components/common/Section/SectionComponent';
+import { translate } from 'i18n/translate';
 import useTranslation from 'i18n/useTranslation';
 
 import TimezoneFormGroup from '../UserCreate/TimezoneFormGroup';
@@ -58,7 +59,7 @@ const _validate = async (values) => {
   const { type, id } = values.startpage ?? {};
 
   if (type && type !== 'graylog_security_welcome' && !id) {
-    errors = { startpage: 'Please select an entity.' };
+    errors = { startpage: translate('Please select an entity.') };
   }
 
   return errors;

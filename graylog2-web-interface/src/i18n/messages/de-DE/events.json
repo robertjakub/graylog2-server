@@ -361,5 +361,9 @@
   "Replayed Search": "Replay-Suche",
   "Clear queued notifications": "Benachrichtigungswarteschlange leeren",
   "Delete event notifications": "Event-Benachrichtigungen löschen",
-  "Field must be a positive number.": "Feld muss eine positive Zahl sein."
+  "Field must be a positive number.": "Feld muss eine positive Zahl sein.",
+  "Function must be set": "Funktion muss festgelegt werden",
+  "Threshold must be a valid number": "Schwellenwert muss eine gültige Zahl sein",
+  "Field must be set": "Feld muss festgelegt werden",
+  "Condition must be set": "Bedingung muss festgelegt werden"
 }

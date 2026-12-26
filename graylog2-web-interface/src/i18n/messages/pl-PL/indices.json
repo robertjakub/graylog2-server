@@ -348,5 +348,10 @@
   "Selected": "Wybrany",
   "Disable dynamic mapping": "Wyłącz dynamiczne mapowanie",
   "Profile name is required": "Nazwa profilu jest wymagana",
-  "Template title is required": "Tytuł szablonu jest wymagany"
+  "Template title is required": "Tytuł szablonu jest wymagany",
+  "Index Analyzer is required": "Analyzer indeksu jest wymagany",
+  "Index Shards is required": "Shards indeksu są wymagane",
+  "Maximum Number of Segments is required": "Maksymalna liczba segmentów jest wymagana",
+  "Please select a retention strategy": "Wybierz strategię retencji",
+  "Please select a rotation strategy": "Wybierz strategię rotacji"
 }

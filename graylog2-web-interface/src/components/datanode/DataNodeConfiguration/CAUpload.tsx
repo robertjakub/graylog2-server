@@ -30,6 +30,7 @@ import UnsecureConnectionAlert from 'preflight/components/ConfigurationWizard/Un
 import { MIGRATION_STATE_QUERY_KEY } from 'components/datanode/hooks/useMigrationState';
 import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
+import { translate } from 'i18n/translate';
 import useTranslation from 'i18n/useTranslation';
 
 type FormValues = {
@@ -82,11 +83,11 @@ const validate = (formValues: FormValues) => {
   let errors = {};
 
   if (!formValues.files?.length) {
-    errors = { ...errors, files: 'Please upload a file.' };
+    errors = { ...errors, files: translate('Please upload a file.') };
   }
 
   if (formValues.files?.length > 1) {
-    errors = { ...errors, files: 'Please upload only a single file.' };
+    errors = { ...errors, files: translate('Please upload only a single file.') };
   }
 
   return errors;

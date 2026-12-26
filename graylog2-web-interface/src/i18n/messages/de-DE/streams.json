@@ -167,5 +167,7 @@
   "Average processing time: {value} ms (last 15 minutes)": "Durchschnittliche Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
   "Max processing time: {value} ms (last 15 minutes)": "Maximale Verarbeitungszeit: {value} ms (letzte 15 Minuten)",
   "{count} messages in the last 24 hours": "{count} Nachrichten in den letzten 24 Stunden",
-  "Delete streams": "Streams löschen"
+  "Delete streams": "Streams löschen",
+  "The \"Title\" field is required.": "Das Feld \"Title\" ist erforderlich.",
+  "Rule needs to contain at least one condition.": "Die Regel muss mindestens eine Bedingung enthalten."
 }

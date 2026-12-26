@@ -69,7 +69,7 @@ const AssignIndexSetModal = ({ toggleShowModal, indexSets, refetchStreams }: Mod
     let errors = {};
 
     if (!index_set_id) {
-      errors = { ...errors, index_set_id: 'Index set is required' };
+      errors = { ...errors, index_set_id: t('Index set is required') };
     }
 
     return errors;

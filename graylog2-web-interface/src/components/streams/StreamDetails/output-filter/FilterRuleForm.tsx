@@ -39,11 +39,11 @@ const FilterRuleForm = ({ title, filterRule, onCancel, handleSubmit }: Props) =>
     let errors = {};
 
     if (!currentTitle) {
-      errors = { ...errors, title: 'The "Title" field is required.' };
+      errors = { ...errors, title: t('The "Title" field is required.') };
     }
 
     if (!rule?.conditions || (rule?.conditions && rule.conditions.length <= 0)) {
-      errors = { ...errors, rule: 'Rule needs to contain at least one condition.' };
+      errors = { ...errors, rule: t('Rule needs to contain at least one condition.') };
     }
 
     return errors;

@@ -16,6 +16,7 @@
  */
 import union from 'lodash/union';
 
+import { translate } from 'i18n/translate';
 import type { EventDefinitionSeries } from 'components/event-definitions/event-definitions-types';
 
 export type Expression = {
@@ -63,10 +64,10 @@ const validateExpressionTree = (
 ): ValidationNode => {
   switch (expression.expr) {
     case 'number':
-      return Number.isFinite(expression.value) ? {} : { message: 'Threshold must be a valid number' };
+      return Number.isFinite(expression.value) ? {} : { message: translate('Threshold must be a valid number') };
     case 'number-ref':
       /* eslint-disable no-case-declarations */
-      const error = { message: 'Function must be set' };
+      const error = { message: translate('Function must be set') };
 
       if (!expression.ref) {
         return error;
@@ -75,7 +76,7 @@ const validateExpressionTree = (
       const selectedSeries = series.find((s) => s.id === expression.ref);
 
       if (selectedSeries?.type === 'percentage' && selectedSeries?.strategy === 'SUM' && !selectedSeries?.field) {
-        return { message: 'Field must be set' };
+        return { message: translate('Field must be set') };
       }
 
       if (
@@ -91,7 +92,7 @@ const validateExpressionTree = (
           selectedSeries?.type === 'sumofsquares' ||
           selectedSeries?.type === 'variance')
       ) {
-        return { message: 'Field must be set' };
+        return { message: translate('Field must be set') };
       }
 
       return selectedSeries?.type ? {} : error;
@@ -110,7 +111,7 @@ const validateExpressionTree = (
     case 'group':
       return { child: validateExpressionTree(expression.child!, series, validationTree) };
     default:
-      return { message: 'Condition must be set' };
+      return { message: translate('Condition must be set') };
   }
 };
 

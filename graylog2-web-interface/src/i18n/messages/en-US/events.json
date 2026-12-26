@@ -361,5 +361,9 @@
   "Replayed Search": "Replayed Search",
   "Clear queued notifications": "Clear queued notifications",
   "Delete event notifications": "Delete event notifications",
-  "Field must be a positive number.": "Field must be a positive number."
+  "Field must be a positive number.": "Field must be a positive number.",
+  "Function must be set": "Function must be set",
+  "Threshold must be a valid number": "Threshold must be a valid number",
+  "Field must be set": "Field must be set",
+  "Condition must be set": "Condition must be set"
 }

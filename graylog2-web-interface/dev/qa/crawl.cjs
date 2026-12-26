@@ -98,6 +98,31 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
           }
           return { texts: out, attrs: attrOut };
         });
+        const isCandidate = (t) => !whitelist.has(t) && !KEY_RE.test(t) && Boolean(en.byValue[t]) && !target.values.has(t);
+        const uniq = Array.from(new Set([...texts, ...attrs].filter(isCandidate)));
+        // Element context per candidate: single-pass text/attr maps so every
+        // future candidate arrives with a "where is this rendered?" answer
+        // instead of a manual probe cycle.
+        const where = uniq.length
+          ? await page.evaluate((list) => {
+              const byText = new Map();
+              const byAttr = new Map();
+              for (const el of document.querySelectorAll('*')) {
+                const own = Array.from(el.childNodes)
+                  .filter((n) => n.nodeType === 3)
+                  .map((n) => n.textContent.trim())
+                  .join(' ');
+                if (own && !byText.has(own)) byText.set(own, `${el.tagName}.${(el.className || '').toString().split(' ')[0]}`);
+                for (const attr of ['title', 'aria-label', 'placeholder']) {
+                  const v = (el.getAttribute(attr) || '').trim();
+                  if (v && !byAttr.has(v)) byAttr.set(v, `${attr} on ${el.tagName}.${(el.className || '').toString().split(' ')[0]}`);
+                }
+              }
+              const out = {};
+              for (const target of list) out[target] = byText.get(target) || byAttr.get(target) || 'NOT-FOUND';
+              return out;
+            }, uniq)
+          : {};
         const consider = (t, via) => {
           if (whitelist.has(t)) return;
           if (KEY_RE.test(t)) {
@@ -105,10 +130,11 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
             return;
           }
           if (en.byValue[t] && !target.values.has(t)) {
-            if (!untranslated.has(t)) untranslated.set(t, { routes: new Set(), via: new Set() });
+            if (!untranslated.has(t)) untranslated.set(t, { routes: new Set(), via: new Set(), where: {} });
             const rec = untranslated.get(t);
             rec.routes.add(routePath);
             rec.via.add(via);
+            rec.where[routePath] = where[t] || 'NOT-FOUND';
           }
         };
         for (const t of texts) consider(t, 'text');
@@ -125,11 +151,11 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
   }
 
   const sorted = Array.from(untranslated.entries()).sort((a, b) => b[1].routes.size - a[1].routes.size);
-  fs.writeFileSync(path.join(out, 'untranslated-candidates.json'), JSON.stringify(sorted.map(([t, r]) => ({ text: t, routes: Array.from(r.routes), via: Array.from(r.via) })), null, 2));
+  fs.writeFileSync(path.join(out, 'untranslated-candidates.json'), JSON.stringify(sorted.map(([t, r]) => ({ text: t, routes: Array.from(r.routes), via: Array.from(r.via), where: r.where })), null, 2));
   console.log('SUMMARY locale:', locale, 'visited:', routes.size, 'page-failures:', failures.length, 'key-like:', keyLike.length, 'untranslated-candidates:', untranslated.size);
   for (const f of failures) console.log('FAILURE', f.route, `[${f.label}]`, f.status);
   for (const h of keyLike) console.log('KEYLIKE', h.route, '=>', h.text);
-  for (const [t, r] of sorted.slice(0, 40)) console.log('UNTRANSLATED', `[${r.routes.size} routes|${Array.from(r.via).join('+')}]`, t.slice(0, 90), '::', Array.from(r.routes).slice(0, 3).join(', '));
+  for (const [t, r] of sorted.slice(0, 40)) console.log('UNTRANSLATED', `[${r.routes.size} routes|${Array.from(r.via).join('+')}]`, t.slice(0, 60), '::', Object.values(r.where)[0] || 'NOT-FOUND', '::', Array.from(r.routes).slice(0, 2).join(', '));
   await browser.close();
 })().catch((e) => {
   console.error('CRAWL FAILED:', e.message);

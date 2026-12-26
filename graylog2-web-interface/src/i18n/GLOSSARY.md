@@ -109,6 +109,12 @@ likewise a product name: kept English in every locale (maintainer decision
 2026-12-25). The pl-PL visual-QA crawler whitelists it accordingly; it is not an
 untranslated leak.
 
+**Security teaser feature bullets** (the Graylog Security demo page feature
+list: “Sigma Rules”, “Compliance Reporting”, “Threat Intel Integrations”, …)
+are marketing/product copy: kept English in every locale (maintainer decision
+2026-12-26). They are not catalog values, so the value-based pl-PL crawler
+cannot see them either; this is a decision, not a leak.
+
 ### 2.3 Fixed names — never translate
 
 The fixed-name list — Graylog · Enterprise · Data Lake · Data Node · Default Stream ·

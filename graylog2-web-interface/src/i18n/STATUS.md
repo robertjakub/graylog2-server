@@ -275,11 +275,13 @@ only class 1 was actionable in this batch:
    `DataTieringSummary` ×2). All now render the pre-existing ICU plural keys
    (`{count, plural, one{# second}…}` / `{… one{# day}…}`), verified live on
    pl-PL ("5 sekund", "40 dni").
-3. **Detector blind spot:** raw marketing/copy strings that are not catalog
-   values at all (security teaser feature bullets, `UserActivity` page copy,
-   `DataTieringVisualisation`'s "Deleted/Archived and deleted after {count} days"
-   sentence — needs parameterized keys ×4 locales). The value-based crawler
-   cannot see them; tracked in `IDEAs.md`.
+3. **Resolved 2026-12-26:** the blind-spot class split up: security teaser
+   feature bullets adjudicated as marketing copy kept EN (GLOSSARY §2.2 note,
+   maintainer decision); the 19 security hotspot sentences and the
+   `DataTieringVisualisation` "Deleted/Archived … after {count} days" sentence
+   gained real keys (wrapped in `TeaserSearch` / parameterized plural),
+   provisional in the review packets. The value-based crawler still cannot see
+   strings outside the catalog; tracked in `IDEAs.md`.
 4. **Not a web gap:** backend-provided content (Graylog Security demo
    dashboard titles and feature bullets, collector input-type titles,
    index-set names). Ignore in future crawls.

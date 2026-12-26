@@ -2259,3 +2259,17 @@ new keys were needed. Verified live on pl-PL: "5 sekund", "40 dni",
 "30 dni". `DataTieringVisualisation`'s "Deleted/Archived and deleted after
 {count} days" sentence stays in the class-3 blind-spot queue (needs
 parameterized keys with per-locale grammar).
+
+## security-copy + data-tiering batch (2026-12-26)
+
+Maintainer ruling 2026-12-26: the Graylog Security teaser feature bullets stay
+English in every locale (marketing/product copy, GLOSSARY §2.2 note). The
+19 security hotspot sentences (Overview, User Activity, Host Activity,
+Network Activity, Anomalies) were raw module-scope constants rendered verbatim
+by `TeaserSearch`; they are now wrapped through `translate()` at the single
+render site and gained 19 keys in `integrations.json` ×4 locales (en-GB
+derived), provisional in the review packets. `DataTieringVisualisation`'s
+"Deleted/Archived and deleted after N days" concatenation became two
+parameterized plural keys in `indices.json` ×4 locales (the `<strong>` emphasis
+on the number was dropped — a whole-sentence key cannot emphasise one token
+without splitting the grammar).

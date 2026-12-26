@@ -81,6 +81,9 @@ Full per-term output: appendix below.
   UI caveat says so. Backend follow-up recorded in IDEAs.md.
 - Backend-provided strings with interpolated values that could not be keyed
   stably (none remain open; the port-help case is rebuilt from parts).
+- Security teaser feature bullets (Graylog Security demo page feature list)
+  — marketing/product copy, EN by maintainer decision 2026-12-26
+  (GLOSSARY §2.2 note); not a leak.
 
 ## 5. Sign-off criteria
 
@@ -116,6 +119,12 @@ Gate-clean but provisional until your sign-off. Cross-references:
 - [ ] threatintel adapter option labels — 12 new keys (2026-12-26), provisional:
       Domain/URL/IP blocklist, IP Auto-Detect, IP v4, IP v6, Domain, File, URL,
       CVE, NIDS, Correlation-Rule — pl-PL: Lista blokowanych domen / Lista blokowanych URL-i / Lista blokowanych IP / Automatyczne wykrywanie IP / IP v4 / IP v6 / Domena / Plik / URL / CVE / NIDS / Reguła korelacji
+
+- [ ] Security teaser hotspot copy — 19 sentences (Overview, User Activity,
+      Host Activity, Network Activity, Anomalies) plus the 2 data-tiering
+      'Deleted/Archived … after {count, plural, one{# day} other{# days}}'
+      keys (2026-12-26) — provisional pl-PL values in integrations.json /
+      indices.json; wrapped in TeaserSearch / parameterized plural
 
 ## Appendix: termAudit.js output (pl-PL)
 

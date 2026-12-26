@@ -46,11 +46,11 @@ const EventDefinitionFormControls = ({
   // eslint-disable-next-line no-nested-ternary
   const submitText = isSubmitting
     ? isEditing
-      ? 'Updating...'
-      : 'Creating...'
+      ? translate('Updating...')
+      : translate('Creating...')
     : isEditing
-      ? 'Update Event Definition'
-      : 'Create Event Definition';
+      ? translate('Update Event Definition')
+      : translate('Create Event Definition');
 
   if (activeStepIndex === steps.length - 1) {
     return (

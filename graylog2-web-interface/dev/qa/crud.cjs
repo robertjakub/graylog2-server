@@ -1,5 +1,6 @@
 // Visual-QA CRUD driver: creates a clearly-named test entity, verifies it, then
-// deletes it again (self-cleaning). Usage: node dev/qa/crud.cjs [streams|dashboards|inputs|searches|all] [locale]
+// deletes it again (self-cleaning). Usage: node dev/qa/crud.cjs
+// [streams|dashboards|inputs|searches|fleets|notifications|eventdefinitions|lookuptables|all] [locale]
 // Adding an entity = one adapter entry below; see README.md.
 const puppeteer = require('puppeteer');
 const { BASE, resolveChrome, sleep, login } = require('./lib.cjs');
@@ -697,6 +698,175 @@ const ADAPTERS = {
         await clickByText(
           page,
           '[role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
+          /^(delete|confirm|bestätigen|potwierdź|confirmer|löschen|usuń|supprimer)$/i,
+        ),
+      );
+    },
+  },
+  lookuptables: {
+    // Lookup table: 4-step wizard (lookup-table -> cache -> data-adapter ->
+    // summary). Steps 2 and 3 have inline create modes (no dialogs): the cache
+    // is created as "Node-local, in-memory" and the adapter as "CSV File" with
+    // a tiny generated CSV uploaded through the real file input. Adapter/cache
+    // type names are backend-provided and stay English in every locale.
+    path: '/system/lookuptables',
+    name: `qa-crud-lut-${STAMP}`,
+    async create(page, name) {
+      const nextRe = /^(next|weiter|dalej|suivant)$/i;
+      const clickNext = () =>
+        page.evaluate((reSrc) => {
+          const re = new RegExp(reSrc, 'i');
+          const b = Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+          if (!b || b.disabled) return false;
+          b.click();
+          return true;
+        }, nextRe.source);
+      const clickButton = (reSrc) =>
+        page.evaluate((src) => {
+          const re = new RegExp(src, 'i');
+          const b = Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()) && !x.disabled);
+          if (!b) return false;
+          b.click();
+          return true;
+        }, reSrc);
+      const pickOption = async (matchText) => {
+        const box = await page.evaluate(() => {
+          const inp = document.querySelector('input[id^="react-select"]');
+          if (!inp) return null;
+          const ctrl = inp.closest('[class*="control"]') || inp.parentElement;
+          const r = ctrl.getBoundingClientRect();
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+        });
+        if (!box) throw new Error(`no react-select visible for option ${matchText}`);
+        await page.mouse.click(box.x, box.y);
+        await page
+          .waitForFunction(() => Boolean(document.querySelector('[class*="MenuPortal"] [id*="option" i]')), { timeout: 15000 })
+          .catch(() => {});
+        await sleep(600);
+        const optBox = await page.evaluate((m) => {
+          const o = Array.from(document.querySelectorAll('[id*="option" i]')).find((x) => (x.textContent || '').includes(m));
+          if (!o) return null;
+          const r = o.getBoundingClientRect();
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+        }, matchText);
+        if (!optBox) throw new Error(`option ${matchText} not found`);
+        await page.mouse.click(optBox.x, optBox.y);
+        await sleep(1200);
+      };
+      await gotoRetry(page, `${BASE}/system/lookuptables/create`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="title"]')), { timeout: 90000 });
+      await (await page.$('input[name="title"]')).type(name);
+      const nameInput = await page.$('input[name="name"]');
+      if (nameInput) await nameInput.type(name.replace(/[^a-z0-9_]/gi, '_').toLowerCase());
+      if (!(await clickNext())) throw new Error('no enabled Next on the lookup-table step');
+      await sleep(2000);
+      // cache step: inline create mode -> Node-local -> name -> Create cache
+      if (!(await clickButton('^(create cache|cache erstellen|utwórz cache|créer un cache)$'))) throw new Error('no Create Cache button');
+      await sleep(1500);
+      await pickOption('Node-local');
+      // the node-local form renders async; poll for its fields (CacheFormFields:
+      // title AND name are required - an empty title keeps Create cache disabled)
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="name"]')), { timeout: 20000 });
+      const cacheTitle = await page.$('input[name="title"]');
+      if (cacheTitle) await cacheTitle.type(name);
+      const cacheName = await page.$('input[name="name"]');
+      await cacheName.type(name.replace(/[^a-z0-9_]/gi, '_').toLowerCase());
+      await sleep(600);
+      if (!(await clickButton('^(create cache|cache erstellen|utwórz cache|créer un cache)$'))) {
+        const st = await page.evaluate(() => ({
+          buttons: Array.from(document.querySelectorAll('button')).map((b) => `${(b.textContent || '').trim().slice(0, 25)}${b.disabled ? '[X]' : ''}`).filter(Boolean).slice(6, 24),
+          fields: Array.from(document.querySelectorAll('input[name], textarea[name]')).map((i) => `${i.name}=${(i.value || '').slice(0, 20)}`).slice(0, 12),
+        }));
+        console.log('CACHE SUBMIT DEBUG:', JSON.stringify(st));
+        throw new Error('no enabled Create cache submit');
+      }
+      await sleep(1500);
+      if (!(await clickNext())) throw new Error('no enabled Next on the cache step');
+      await sleep(2000);
+      // data-adapter step: inline create mode -> CSV File -> upload a tiny CSV
+      if (!(await clickButton('^(create data adapter|data-adapter erstellen|utwórz adapter danych|créer un adaptateur de données)$'))) throw new Error('no Create Data Adapter button');
+      await sleep(1500);
+      await pickOption('CSV File');
+      await sleep(1500);
+      // The CSV adapter reads a path on the GRAYLOG SERVER's filesystem (no
+      // upload input). The dev backend runs on the same host as this driver,
+      // so a file written to os.tmpdir() is directly referenceable.
+      const fs = require('fs');
+      const path = require('path');
+      const csvPath = path.join(require('os').tmpdir(), `${name}.csv`);
+      fs.writeFileSync(csvPath, 'key,value\nqa_key,qa_value\n');
+      await page.waitForFunction(() => Boolean(document.querySelector('input[name="path"]')), { timeout: 20000 });
+      await page.evaluate((csv, title) => {
+        const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+        const fill = (sel, val) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          set.call(el, val);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        fill('input[name="title"]', title);
+        fill('input[name="path"]', csv);
+        fill('input[name="key_column"]', 'key');
+        fill('input[name="value_column"]', 'value');
+      }, csvPath, name);
+      const adapterName = await page.$('input[name="name"]');
+      if (adapterName) await adapterName.type(name.replace(/[^a-z0-9_]/gi, '_').toLowerCase());
+      await sleep(600);
+      if (!(await clickButton("^(create adapter|adapter erstellen|utwórz adapter|créer l[\u2019']adaptateur)$"))) {
+        await dumpControls(page, 'LUT adapter CSV config');
+        throw new Error('no enabled Create adapter submit');
+      }
+      await sleep(1500);
+      if (!(await clickNext())) throw new Error('no enabled Next on the data-adapter step');
+      await sleep(2000);
+      // summary: Create Lookup Table
+      const createRe = /^(create lookup table|lookup-tabelle erstellen|utwórz tabelę wyszukiwania|créer une table de lookup)$/i;
+      const submitted = await page.evaluate((src) => {
+        const re = new RegExp(src, 'i');
+        const btn = Array.from(document.querySelectorAll('button')).find((b) => re.test((b.textContent || '').trim()) && !b.disabled);
+        if (!btn) return 'missing or disabled';
+        btn.click();
+        return 'clicked';
+      }, createRe.source);
+      if (submitted !== 'clicked') {
+        await dumpControls(page, 'LUT summary step');
+        throw new Error(`Create Lookup Table ${submitted}`);
+      }
+      fs.unlinkSync(csvPath);
+      await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 60000 }, name);
+    },
+    async verify(page, name) {
+      await gotoRetry(page, `${BASE}/system/lookuptables`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      return page.evaluate((n) => document.body.innerText.includes(n), name);
+    },
+    async remove(page, name) {
+      await gotoRetry(page, `${BASE}/system/lookuptables`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      // row action menu -> Delete -> BootstrapModalConfirm ("Delete Lookup Table")
+      const menuOpened = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        if (!row) return 'no row';
+        const btns = Array.from(row.querySelectorAll('button'));
+        const b = btns[btns.length - 1];
+        if (!b) return 'no row button';
+        b.click();
+        return 'clicked';
+      }, name);
+      if (menuOpened !== 'clicked') {
+        console.log('LUT REMOVE:', menuOpened);
+        return false;
+      }
+      await sleep(1000);
+      if (!(await clickByText(page, '[role="menuitem"], li, button, a', /^(delete|löschen|usuń|supprimer)$/i))) return false;
+      await sleep(1200);
+      const dlg = await page.$('.modal, [role="dialog"], .mantine-Modal-content, [class*="Modal-content"]');
+      if (!dlg) return false;
+      return Boolean(
+        await clickByText(
+          page,
+          '.modal button, [role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
           /^(delete|confirm|bestätigen|potwierdź|confirmer|löschen|usuń|supprimer)$/i,
         ),
       );

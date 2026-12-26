@@ -108,9 +108,9 @@ in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
 Coverage: **streams**, **dashboards**, **inputs**, **searches**, **fleets**,
-**notifications** and **event definitions** all work end-to-end (2026-12-26
-probe cycles — the first five verified 10/10 under en, pl, de and fr; the last
-two 4/4 the same day). The default run covers streams + dashboards; inputs (starts a real
+**notifications**, **event definitions** and **lookup tables** all work
+end-to-end (2026-12-26 probe cycles — the first five verified 10/10 under en,
+pl, de and fr; the last three 4/4 the same day). The default run covers streams + dashboards; inputs (starts a real
 GELF UDP listener, self-cleaned), searches and fleets (requires a configured
 collectors setup — signing cert; unconfigured instances redirect away and fail
 loudly) are opt-in. Trigger regexes carry de/pl/fr variants taken from the
@@ -144,6 +144,23 @@ More 2026-12-26 lessons from the notifications/event-definitions adapters:
   submit button was an untranslated raw constant until 2026-12-26
   (`EventDefinitionFormControls`' `submitText` — now `translate()`-wrapped with
   `Create/Update Event Definition` keys in `server.json`).
+
+More 2026-12-26 lessons from the lookup-tables adapter (4-step wizard):
+
+- **Inline create modes, not dialogs**: the cache and data-adapter steps have
+  "Create Cache" / "Create Data Adapter" buttons that flip the step into a
+  create mode *in place* (no `[role=dialog]` ever appears).
+- **Required fields hide behind disabled submits**: the cache form needs BOTH
+  `title` and `name` — an empty title keeps "Create cache" disabled with no
+  visible error. Same pattern for the adapter form.
+- **The CSV data adapter is a server path, not an upload**: there is no
+  `input[type="file"]`; the config takes `path` (+ `key_column`/`value_column`)
+  pointing at the Graylog server's filesystem. On a same-host dev stack the
+  driver writes the CSV to `os.tmpdir()` and references it directly.
+- **Wizard buttons are translated** (Create Cache/Data Adapter/adapter/Lookup
+  Table — catalog values in pages/common), so every button regex needs de/pl/fr
+  variants; watch for the fr U+2019 inside single-quoted regex strings (use a
+  `"…[\u2019']…"` double-quoted string or the file won't parse).
 
 Probe lessons (why earlier headless runs produced false negatives — keep these
 in mind when adding entities):

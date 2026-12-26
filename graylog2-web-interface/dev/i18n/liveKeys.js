@@ -61,6 +61,29 @@ const { BASE, resolveChrome, sleep, login, harvestMenuRoutes, loadCatalog } = re
     await harvestBody(routePath);
   }
 
+  // Node-detail pages are not menu routes; they currently join the observed
+  // set only accidentally (when some menu-harvested page happens to link to
+  // one). Resolve them deterministically from /system/cluster so the node
+  // page body always counts toward the evidence.
+  {
+    await page.goto(BASE + '/system/cluster', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(2500);
+    const nodeRoutes = await page.evaluate(() =>
+      Array.from(new Set(Array.from(document.querySelectorAll('a[href*="/system/cluster/node/"]')).map((a) => a.getAttribute('href')))),
+    );
+    for (const nr of nodeRoutes) {
+      try {
+        await page.goto(BASE + nr, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await sleep(2500);
+      } catch (e) {
+        console.log('NAV-FAIL', nr, String(e.message).slice(0, 50));
+        continue;
+      }
+      await harvestBody(nr);
+    }
+    console.log('NODE SURFACES harvested:', nodeRoutes.length);
+  }
+
   // --modals: also harvest the known modal trigger surfaces (mirroring
   // dev/qa/modal-crawl.cjs TRIGGERS: fleets create, the configurations
   // sections, index-set create auto-open). Menu-only harvest misses strings

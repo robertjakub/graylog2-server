@@ -211,6 +211,97 @@ async function discoverMode(route, locale) {
       await sleep(400);
     }
   };
+  // --bulk: this UI's row-action idiom is bulk selection (checkbox ->
+  // "Bulk actions" -> menu), not per-row dropdowns. Select the first row,
+  // open the bulk menu, and classify its non-destructive items.
+  if (process.argv.includes('--bulk')) {
+    const hasBox = await page.evaluate(() => {
+      const box = document.querySelector('tbody tr input[type="checkbox"]');
+      if (!box) return false;
+      box.click();
+      return true;
+    });
+    if (!hasBox) {
+      console.log('NO-CHECKBOXES', route, '- nothing to bulk-select');
+    } else {
+      await sleep(900);
+      const bulkOpened = await page.evaluate(() => {
+        const re = /bulk actions|massenaktionen|akcje masowe|actions groupées/i;
+        const b = Array.from(document.querySelectorAll('button')).find((x) => x.getClientRects().length > 0 && !x.disabled && re.test((x.textContent || '').trim()));
+        if (!b) return false;
+        b.click();
+        return true;
+      });
+      if (!bulkOpened) {
+        console.log('NO-BULK-BUTTON', route);
+      } else {
+        await sleep(900);
+        const items = await page.evaluate(() =>
+          Array.from(
+            new Set(
+              Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] li'))
+                .filter((el) => el.getClientRects().length > 0)
+                .map((el) => (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50))
+                .filter((t) => t && t.length >= 3),
+            ),
+          ),
+        );
+        console.log('BULK-MENU', route, '-', items.length, 'item(s):', items.join(' | ') || '(none)');
+        for (const item of items) {
+          if (DESTRUCTIVE_RE.test(item)) {
+            findings.skipped.push(item);
+            console.log('SKIP-DESTRUCTIVE(bulk)', JSON.stringify(item));
+            continue;
+          }
+          // the menu closes when an item is clicked; reopen it only when the
+          // item is not currently visible (clicking the toggle while open
+          // would close it and lose the item)
+          const itemVisible = await page.evaluate((t) =>
+            Boolean(
+              Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] li')).find(
+                (x) => x.getClientRects().length > 0 && (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+              ),
+            ),
+            item,
+          );
+          if (!itemVisible) {
+            const reopened = await page.evaluate(() => {
+              const re = /bulk actions|massenaktionen|akcje masowe|actions groupées/i;
+              const b = Array.from(document.querySelectorAll('button')).find((x) => x.getClientRects().length > 0 && !x.disabled && re.test((x.textContent || '').trim()));
+              if (!b) return false;
+              b.click();
+              return true;
+            });
+            if (!reopened) {
+              console.log('NO-REOPEN(bulk) — selection likely cleared');
+              break;
+            }
+            await sleep(900);
+          }
+          const urlBefore = page.url();
+          const ok = await page.evaluate((t) => {
+            const el = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] li')).find(
+              (x) => x.getClientRects().length > 0 && (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+            );
+            if (!el) return false;
+            el.click();
+            return true;
+          }, item);
+          if (!ok) {
+            console.log('GONE(bulk)', JSON.stringify(item));
+            continue;
+          }
+          await classifyAfterClick(`bulk > ${item}`, urlBefore);
+        }
+        await page.keyboard.press('Escape');
+        await sleep(500);
+      }
+    }
+    console.log('SUMMARY(bulk)', route, 'discovered:', findings.discovered.length, 'navigates:', findings.navigates.length, 'no-modal:', findings.noModal.length, 'skipped-destructive:', findings.skipped.length);
+    await browser.close();
+    return;
+  }
+
   for (const text of controls) {
     if (DESTRUCTIVE_RE.test(text)) {
       findings.skipped.push(text);

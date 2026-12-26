@@ -218,6 +218,10 @@ Each earned the hard way:
        lighter values de *Validierungsfehler umschalten* / pl *Przełącz błąd
        walidacji* / fr *Basculer l’erreur de validation* — two ⚠ flags cleared;
        the new values are queued for sign-off (see `HISTORY.md`).
+     - MoveRange (searchbar) — "Show previous"/"Show next" + "{duration}"
+       variants ×4 keys (2026-12-26; de/pl/fr values provisional ⚠ — pl case
+       government with numerals, de article choice); the tooltip duration stays
+       English via moment-precise-range-plugin (parked IDEAs note)
      - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
        fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the

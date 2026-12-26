@@ -101,6 +101,9 @@ each once ratified or corrected (`STATUS.md` remains the index).
       third key was renamed (decision C, applied 2026-12-26) to
       `Toggle validation error` = *Basculer l’erreur de validation* — lighter
       parallel form; sign off on the new value
+- [ ] MoveRange — `Show previous` / `Show next` (+`{duration}` variants): fr
+      *Afficher la période précédente/suivante*, duration in parentheses —
+      avoids adjective agreement across unit genders; ⚠ provisional
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: fr

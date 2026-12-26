@@ -105,6 +105,9 @@ each once ratified or corrected (`STATUS.md` remains the index).
       *informację walidacji* ⚠); the third key was renamed (decision C,
       applied 2026-12-26) to `Toggle validation error` = *Przełącz błąd
       walidacji* — lighter parallel form; sign off on the new value
+- [ ] MoveRange — `Show previous` / `Show next` (+`{duration}` variants): pl
+      *Pokaż poprzednie/następne* / *…{duration}* ⚠ provisional (case
+      government with numerals); duration stays English (plugin limitation)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they
       follow the ratified Od/Do terms
 - [ ] SharedEntitiesOverview — **Viewer** as pl loanword ⚠; Found-sentence

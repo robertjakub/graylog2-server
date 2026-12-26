@@ -144,6 +144,26 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — MoveRange tooltip leak: the ternary-literal blind spot, fixed
+
+The recon flagged the last known instance of the detector's documented blind
+spot (raw literals in JSX-expression ternaries): `MoveRange.tsx`'s move-range
+arrows built their tooltips as `'Show previous' : \`Show previous
+${readableDuration}\`` — raw English in every locale, invisible to R1/R2
+(attribute ternary, not a child). Fixed with 4 new `search.json` keys ×5
+locales ("Show previous"/"Show next" + the `{duration}` variants; en-GB
+re-derived, 24 diffs held) and `t()` wiring at the two call sites. Values
+provisional ⚠ for the review queues.
+
+DOM-verified under pl-PL on the running dev stack: the arrows' titles read
+"Pokaż poprzednie 5 minutes" / "Pokaż następne 5 minutes" — words localized,
+duration English. The latter is `moment.preciseDiff`'s doing (the
+moment-precise-range-plugin hardcodes English units — verified in its
+source), a vendored limitation in the plotly family; recorded as a new parked
+IDEAs note rather than swapped mid-flight (the `humanize()` replacement
+changes compound→single-unit display, a product decision). Gates: tsgo 0,
+eslint 0, targeted + full jest green.
+
 ## 2026-12-26 — Un-parking the last two items: decision C rename applied; duration-units question closed
 
 The maintainer un-parked the final two deferred items ahead of the review pass.

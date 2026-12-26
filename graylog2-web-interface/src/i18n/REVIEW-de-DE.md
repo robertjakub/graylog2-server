@@ -102,6 +102,10 @@ each once ratified or corrected (`STATUS.md` remains the index).
       2026-12-26) to `Toggle validation error` = *Validierungsfehler
       umschalten* — lighter parallel form (all three states open the same
       explanations popover); sign off on the new value
+- [ ] MoveRange — `Show previous` / `Show next` (+`{duration}` variants): de
+      *Vorherige/Nächste anzeigen* / *Vorherige {duration} anzeigen* ⚠
+      provisional (article choice); the tooltip duration stays English
+      (moment-precise-range-plugin limitation, parked)
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified, GLOSSARY §2)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they

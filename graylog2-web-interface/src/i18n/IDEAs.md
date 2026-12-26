@@ -364,6 +364,25 @@ follows the UI language. Option 2 (catalog-backed unit strings) is not needed:
 the catalog's `sekundy`/`dni` keys serve their own controls, moment's locale
 data serves humanize.
 
+### `readableDifference` prints English units — moment-precise-range-plugin is locale-blind (parked 2026-12-26)
+
+`util/DateTime.ts`'s `readableDifference` (the MoveRange tooltip duration —
+its only production call site) formats through `moment.preciseDiff`, which
+comes from `moment-precise-range-plugin` — its unit names are **hardcoded
+English** (`year/years`, `month/months`, `day/days`, no locale hook), and its
+sub-second branch returns a raw `${ms} milliseconds` literal. So the MoveRange
+tooltip in a pl UI reads "Pokaż poprzednie 5 minutes" — surrounding words
+localized (2026-12-26 fix), duration still English. Same family as the plotly
+hover dates above: vendored formatting, no app-locale hook. Options:
+
+1. Swap the call site to `moment.duration(...).humanize()` (locale-aware, the
+   proven path) — but preciseDiff's compound output ("1 year, 1 month") would
+   collapse to a single unit ("1 year"), a display-semantics change needing
+   maintainer sign-off; ranges under a month render identically either way.
+2. Keep as-is: record as a known vendored limitation (plotly precedent).
+
+Parked with the plotly hover dates; decide together.
+
 ## Raw label/marketing constants bypass t() and value-based crawlers
 
 Two leak classes escaped every gate in the i18n migration:

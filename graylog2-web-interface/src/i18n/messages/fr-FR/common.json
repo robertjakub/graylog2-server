@@ -1028,5 +1028,17 @@
   "You can turn data collection off or on any time": "Vous pouvez activer ou désactiver la collecte de données à tout moment",
   "Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as": "Les extracteurs sont appliqués à chaque message reçu par cet input. Utilisez-les pour extraire et transformer des données textuelles en champs permettant un filtrage et une analyse faciles par la suite. Exemple : extrayez le code de réponse HTTP d’un message de journal, transformez-le en champ numérique et joignez-le comme",
   "to the message.": "au message.",
-  "Exported extractors can be imported to an input.": "Les extracteurs exportés peuvent être importés vers un input."
+  "Exported extractors can be imported to an input.": "Les extracteurs exportés peuvent être importés vers un input.",
+  "You need to have": "Vous devez avoir",
+  "If you're sure of the data contained within your new": "Si vous êtes sûr des données contenues dans votre nouveau",
+  " stream, then choose your option below to skip our automated check.": " flux, choisissez ci-dessous votre option pour ignorer notre vérification automatique.",
+  "The GreyNoise Quick IP Lookup data adapter uses the": "L’adaptateur de données GreyNoise Quick IP Lookup utilise l’",
+  "to lookup indicators for the given key and returns the values for the IP Quick Context endpoint. See": "pour rechercher les indicateurs pour la clé donnée et renvoyer les valeurs pour le endpoint IP Quick Context. Voir",
+  "Configure settings for {hostname}. Changes apply only to this Data Node.": "Configurez les paramètres pour {hostname}. Les modifications s’appliquent uniquement à ce Data Node.",
+  "Once you have completed the manual upgrade of": "Une fois que vous avez terminé la mise à niveau manuelle de",
+  " on the system, wait until it reconnects and apears in the": " sur le système, attendez qu’il se reconnecte et apparaisse dans le",
+  " panel, then click on": " puis cliquez sur",
+  "and continue with next node.": "et passez au nœud suivant.",
+  "indices with a total of": "index avec un total de",
+  "messages under management, current write-active index is": " messages sous gestion, l’index en écriture actif actuel est"
 }

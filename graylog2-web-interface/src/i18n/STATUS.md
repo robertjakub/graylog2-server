@@ -231,12 +231,12 @@ Each earned the hard way:
        de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
        same day (title/aria-label/placeholder; 8 example findings
        adjudicated)
-     - R4 burn-down batch (in progress): 17 interpolated-JSX-text fragments
-       remain (60 measured; slices 1-6 → 17; report-only rule, promotion
+     - R4 burn-down batch (in progress): 8 interpolated-JSX-text fragments
+       remain (60 measured; slices 1-7 → 8; report-only rule, promotion
        gate = zero). Keep-EN by decision: the EventSummaryTemplateHelp
-       example output. Deferred: ExtractorsListItem. Lesson (slice 5): check
-       pages.json/domain files for an existing key before adding to
-       common.json — duplicates collapse in the merge and fail the count gate
+       example output. Remaining: ExtractorsListItem, SuggestReloadIfVersion
+       Changed, EmptyAggregationContent ×2, ChangeFieldTypeModal ×2,
+       UseProcessHooksForView, EventSummaryTemplateHelp (keep-EN)
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

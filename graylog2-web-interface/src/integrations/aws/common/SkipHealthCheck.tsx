@@ -45,9 +45,8 @@ const SkipHealthCheck = ({ onChange, onSubmit }: SkipHealthCheckProps) => {
         disabled={!(formData.awsCloudWatchKinesisInputType && formData.awsCloudWatchKinesisInputType.value)}
         description={
           <p>
-            If you&apos;re sure of the data contained within your new{' '}
-            <strong>{formData.awsCloudWatchKinesisStream.value}</strong> stream, then choose your option below to skip
-            our automated check.
+            {translate("If you're sure of the data contained within your new")}{' '}
+            <strong>{formData.awsCloudWatchKinesisStream.value}</strong> {translate(' stream, then choose your option below to skip our automated check.')}
           </p>
         }>
         <ValidatedSelect

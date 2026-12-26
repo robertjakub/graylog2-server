@@ -80,13 +80,11 @@ const DataNodeUpgradePage = () => {
   const manualUpgradeAlert = (nodeInProgress: string) => (
     <Alert bsStyle="warning">
       <p>
-        Once you have completed the manual upgrade of {nodeInProgress ? <b>{nodeInProgress}</b> : 'your Data Node'} on
-        the system, wait until it reconnects and apears in the <b>{translate('Upgraded Nodes')}</b> panel, then click
-        on&nbsp;
+        {translate('Once you have completed the manual upgrade of')} {nodeInProgress ? <b>{nodeInProgress}</b> : 'your Data Node'} {translate(' on the system, wait until it reconnects and apears in the')} <b>{translate('Upgraded Nodes')}</b> {translate(' panel, then click on')}{'\u00A0'}
         <Button onClick={confirmNodeUpgrade} bsStyle="link" bsSize="large">
           <b>{translate('Confirm Upgrade')}</b>
         </Button>
-        &nbsp; and continue with next node.
+        {'\u00A0'} {translate('and continue with next node.')}
       </p>
       {upgradeInstructionsDocumentationMessage}
     </Alert>

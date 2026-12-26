@@ -23,9 +23,8 @@ import { translate } from 'i18n/translate';
 const GreyNoiseAdapterDocumentation = () => (
   <div>
     <p style={{ marginBottom: 10 }}>
-      The GreyNoise Quick IP Lookup data adapter uses the{' '}
-      <ExternalLink href="https://developer.greynoise.io/">{translate('Greynoise API')}</ExternalLink> to lookup
-      indicators for the given key and returns the values for the IP Quick Context endpoint. See{' '}
+      {translate('The GreyNoise Quick IP Lookup data adapter uses the')}{' '}
+      <ExternalLink href="https://developer.greynoise.io/">{translate('Greynoise API')}</ExternalLink> {translate('to lookup indicators for the given key and returns the values for the IP Quick Context endpoint. See')}{' '}
       <ExternalLink href="https://developer.greynoise.io/reference/ip-lookup-1#quickcheck-1">
         {translate('IP Quick Context')}
       </ExternalLink>

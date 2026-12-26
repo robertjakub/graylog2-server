@@ -41,7 +41,7 @@ const StreamEditPage = () => {
     <DocumentTitle title={translate('Rules of Stream {title}', { title: stream.title })}>
       <div>
         <PageHeader
-          title={<span>Rules of Stream &quot;{stream.title}&quot;</span>}
+          title={<span>{t('Rules of Stream {title}', { title: stream.title })}</span>}
           documentationLink={{
             title: translate('Streams documentation'),
             path: DocsHelper.PAGES.STREAMS,

@@ -1028,5 +1028,17 @@
   "You can turn data collection off or on any time": "Sie können die Datenerfassung jederzeit deaktivieren oder aktivieren",
   "Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as": "Extraktoren werden auf jede Nachricht angewandt, die von diesem Input empfangen wird. Verwenden Sie sie, um Textdaten in Felder zu extrahieren und zu transformieren, die Ihnen später einfaches Filtern und Analysieren ermöglichen. Beispiel: Extrahieren Sie den HTTP-Antwortcode aus einer Log-Nachricht, transformieren Sie ihn in ein numerisches Feld und hängen Sie ihn als",
   "to the message.": "an die Nachricht an.",
-  "Exported extractors can be imported to an input.": "Exportierte Extraktoren können in einen Input importiert werden."
+  "Exported extractors can be imported to an input.": "Exportierte Extraktoren können in einen Input importiert werden.",
+  "You need to have": "Sie müssen über",
+  "If you're sure of the data contained within your new": "Wenn Sie sicher sind, dass die Daten in Ihrem neuen",
+  " stream, then choose your option below to skip our automated check.": " Stream enthalten sind, wählen Sie unten eine Option, um unseren automatischen Check zu überspringen.",
+  "The GreyNoise Quick IP Lookup data adapter uses the": "Der GreyNoise Quick IP Lookup Datenadapter verwendet die",
+  "to lookup indicators for the given key and returns the values for the IP Quick Context endpoint. See": "um Indikatoren für den angegebenen Key nachzuschlagen und die Werte für den IP Quick Context Endpunkt zurückzugeben. Siehe",
+  "Configure settings for {hostname}. Changes apply only to this Data Node.": "Konfigurieren Sie Einstellungen für {hostname}. Änderungen gelten nur für diesen Data Node.",
+  "Once you have completed the manual upgrade of": "Sobald Sie das manuelle Upgrade von",
+  " on the system, wait until it reconnects and apears in the": " auf dem System abgeschlossen haben, warten Sie, bis er sich wieder verbindet und im",
+  " panel, then click on": " Panel angezeigt wird, klicken Sie auf",
+  "and continue with next node.": "und mit dem nächsten Knoten fortfahren.",
+  "indices with a total of": "Indizes mit insgesamt",
+  "messages under management, current write-active index is": " Nachrichten unter Verwaltung, aktuell schreibaktiver Index ist"
 }

@@ -137,9 +137,8 @@ const IndexSetPage = () => {
     indicesInfo = (
       <span>
         <Alert bsStyle="success" style={{ marginTop: '10' }}>
-          {indexerOverview.indices.length} indices with a total of{' '}
-          {numeral(indexerOverview.counts.events).format('0,0')} messages under management, current write-active index
-          is <i>{deflectorInfo.current_target}</i>.
+          {indexerOverview.indices.length} {translate('indices with a total of')}{' '}
+          {numeral(indexerOverview.counts.events).format('0,0')} {translate('messages under management, current write-active index is')} <i>{deflectorInfo.current_target}</i>.
         </Alert>
         <HideOnCloud>
           <IndexerClusterHealthSummary health={indexerOverview.indexer_cluster.health} />

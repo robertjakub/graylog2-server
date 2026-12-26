@@ -144,6 +144,15 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 7: backlog 17 → 8
+
+Slice 7 fixes nine findings across seven files: CloudTrailApp, SkipHealthCheck
+(two runs), GreyNoiseAdapterDocumentation (two runs), DataNodePage (whole
+sentence), DataNodeUpgradePage (four runs around the <b>/<Button> decoration),
+IndexSetPage (two runs), StreamEditPage (reuses the existing
+"Rules of Stream {title}" key — the &quot; quotes were decorative).
+Twelve new common.json keys ×5 locales (en-GB re-derived), provisional ⚠.
+
 ## 2026-12-26 — R4 burn-down, slice 6: backlog 25 → 17
 
 Slice 6 fixes eight findings across four files: StepReview ("Setting up

@@ -128,7 +128,7 @@ const DataNodePage = () => {
           basePath={RoutePaths.SYSTEM.CLUSTER.DATANODE_SHOW(dataNodeId)}
           nodeId={datanode.node_id}>
           <h2>{t('Configuration')}</h2>
-          <p>Configure settings for {datanode.hostname}. Changes apply only to this Data Node.</p>
+          <p>{t('Configure settings for {hostname}. Changes apply only to this Data Node.', { hostname: datanode.hostname })}</p>
         </DataNodeConfigurationEditor>
       </IfPermitted>
     </DocumentTitle>

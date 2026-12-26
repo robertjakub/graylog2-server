@@ -113,5 +113,8 @@
   "Delete content pack": "Delete content pack",
   "Delete content pack revision": "Delete content pack revision",
   "Download Content Pack": "Download Content Pack",
-  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Please right click the download link below and choose \"Save Link As...\" to download the JSON file."
+  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.",
+  "Must use a URL starting with http or https.": "Must use a URL starting with http or https.",
+  "Invalid URL": "Invalid URL",
+  "Select at least one entity.": "Select at least one entity."
 }

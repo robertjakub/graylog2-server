@@ -346,5 +346,7 @@
   "Archived and deleted after {count, plural, one{# day} other{# days}}": "Zarchiwizowane i usunięte po {count, plural, one{# dniu} few{# dniach} many{# dniach} other{# dniach}}",
   "Select": "Wybierz",
   "Selected": "Wybrany",
-  "Disable dynamic mapping": "Wyłącz dynamiczne mapowanie"
+  "Disable dynamic mapping": "Wyłącz dynamiczne mapowanie",
+  "Profile name is required": "Nazwa profilu jest wymagana",
+  "Template title is required": "Tytuł szablonu jest wymagany"
 }

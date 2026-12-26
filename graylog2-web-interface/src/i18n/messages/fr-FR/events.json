@@ -360,5 +360,6 @@
   "Definition Details": "Détails de la définition",
   "Replayed Search": "Recherche rejouée",
   "Clear queued notifications": "Vider la file de notifications",
-  "Delete event notifications": "Supprimer les notifications d’événements"
+  "Delete event notifications": "Supprimer les notifications d’événements",
+  "Field must be a positive number.": "Le champ doit être un nombre positif."
 }

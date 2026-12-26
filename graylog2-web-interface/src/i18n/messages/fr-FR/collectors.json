@@ -253,5 +253,8 @@
   "Showing messages received since {duration}": "Affichage des messages reçus depuis {duration}",
   "Showing messages received since {duration} - checking every few seconds": "Affichage des messages reçus depuis {duration} - vérification toutes les quelques secondes",
   "Showing Collector system messages received since {duration}": "Affichage des messages système du Collector reçus depuis {duration}",
-  "Showing Collector system messages received since {duration} - checking every few seconds": "Affichage des messages système du Collector reçus depuis {duration} - vérification toutes les quelques secondes"
+  "Showing Collector system messages received since {duration} - checking every few seconds": "Affichage des messages système du Collector reçus depuis {duration} - vérification toutes les quelques secondes",
+  "Fleet is required": "La flotte est requise",
+  "Max poll interval must be at least 1 seconds.": "L’intervalle d’interrogation maximal doit être d’au moins 1 seconde.",
+  "Max log age must be 0 or a positive value.": "L’âge maximal des logs doit être 0 ou une valeur positive."
 }

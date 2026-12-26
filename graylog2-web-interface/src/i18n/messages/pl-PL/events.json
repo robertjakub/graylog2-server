@@ -360,5 +360,6 @@
   "Definition Details": "Szczegóły definicji",
   "Replayed Search": "Powtórzone wyszukiwanie",
   "Clear queued notifications": "Wyczyść kolejkę powiadomień",
-  "Delete event notifications": "Usuń powiadomienia zdarzeń"
+  "Delete event notifications": "Usuń powiadomienia zdarzeń",
+  "Field must be a positive number.": "Pole musi być liczbą dodatnią."
 }

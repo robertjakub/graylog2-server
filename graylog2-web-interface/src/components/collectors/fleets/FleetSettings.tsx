@@ -23,6 +23,7 @@ import { Card, FormikInput, RelativeTime } from 'components/common';
 import FormSubmit from 'components/common/FormSubmit';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import { useCollectorPermissions } from '../hooks';
 import useSendCollectorsTelemetry from '../hooks/useSendCollectorsTelemetry';
@@ -71,7 +72,7 @@ const validate = (values: FormValues) => {
   const errors: Partial<Record<keyof FormValues, string>> = {};
 
   if (!values.name) {
-    errors.name = 'Name is required';
+    errors.name = translate('Name is required');
   }
 
   return errors;

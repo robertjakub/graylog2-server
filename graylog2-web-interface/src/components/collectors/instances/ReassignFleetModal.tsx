@@ -51,7 +51,7 @@ const validate = (values: FormValues) => {
   const errors: Partial<Record<keyof FormValues, string>> = {};
 
   if (!values.fleetId) {
-    errors.fleetId = 'Fleet is required';
+    errors.fleetId = translate('Fleet is required');
   }
 
   return errors;

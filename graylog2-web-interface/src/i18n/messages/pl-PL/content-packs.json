@@ -113,5 +113,8 @@
   "Delete content pack": "Usuń Content Pack",
   "Delete content pack revision": "Usuń rewizję pakietu Content Pack",
   "Download Content Pack": "Pobierz Content Pack",
-  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Kliknij link poniżej prawym przyciskiem myszy i wybierz „Zapisz link jako…”, aby pobrać plik JSON."
+  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Kliknij link poniżej prawym przyciskiem myszy i wybierz „Zapisz link jako…”, aby pobrać plik JSON.",
+  "Must use a URL starting with http or https.": "Musi używać adresu URL zaczynającego się od http lub https.",
+  "Invalid URL": "Nieprawidłowy adres URL",
+  "Select at least one entity.": "Wybierz co najmniej jedną encję."
 }

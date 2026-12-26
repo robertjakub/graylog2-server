@@ -30,6 +30,7 @@ import isReservedField from 'views/logic/IsReservedField';
 import { sortMappingsByField } from 'components/indices/IndexSetFieldTypeProfiles/helpers/mappingsPaging';
 import ProfileMappings from 'components/indices/IndexSetFieldTypeProfiles/ProfileMappings';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledFormSubmit = styled(FormSubmit)`
   margin-top: 30px;
@@ -54,7 +55,7 @@ const validate = (formValues: IndexSetFieldTypeProfileForm) => {
   const errors: { name?: string; customFieldMappings?: Array<{ field?: string; type?: string }> } = {};
 
   if (!formValues.name) {
-    errors.name = 'Profile name is required';
+    errors.name = translate('Profile name is required');
   }
 
   const fieldsOccurrences = countBy(formValues.customFieldMappings, 'field');

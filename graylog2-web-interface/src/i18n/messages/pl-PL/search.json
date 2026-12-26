@@ -632,5 +632,9 @@
   "Show previous {duration}": "Pokaż poprzednie {duration}",
   "Show next {duration}": "Pokaż następne {duration}",
   "Create new widget": "Utwórz nowy widżet",
-  "Select a field": "Wybierz pole"
+  "Select a field": "Wybierz pole",
+  "Must be selected.": "Musi zostać wybrane.",
+  "Must be present.": "Musi być podane.",
+  "Must be a number.": "Musi być liczbą.",
+  "Must be higher than lowest value.": "Musi być wyższa niż najniższa wartość."
 }

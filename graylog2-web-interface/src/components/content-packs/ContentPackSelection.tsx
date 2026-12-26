@@ -146,10 +146,10 @@ class ContentPackSelection extends React.Component<
     if (contentPack.url) {
       try {
         if (!hasAcceptedProtocol(contentPack.url)) {
-          errors.url = 'Must use a URL starting with http or https.';
+          errors.url = translate('Must use a URL starting with http or https.');
         }
       } catch (_e) {
-        errors.url = 'Invalid URL';
+        errors.url = translate('Invalid URL');
       }
     }
 
@@ -157,7 +157,7 @@ class ContentPackSelection extends React.Component<
       Object.keys(selectedEntities).reduce((acc, entityGroup) => acc + selectedEntities[entityGroup].length, 0) <= 0;
 
     if (selectionEmpty) {
-      errors.selection = 'Select at least one entity.';
+      errors.selection = translate('Select at least one entity.');
     }
 
     this.setState({ errors });

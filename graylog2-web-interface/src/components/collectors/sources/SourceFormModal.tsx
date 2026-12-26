@@ -111,11 +111,11 @@ const validateMacOSUnifiedLogging = (
   const errors: FormikErrors<MacOSUnifiedLoggingSourceConfig> = {};
 
   if (moment.duration(config.max_poll_interval).asSeconds() <= 0) {
-    errors.max_poll_interval = 'Max poll interval must be at least 1 seconds.';
+    errors.max_poll_interval = translate('Max poll interval must be at least 1 seconds.');
   }
 
   if (moment.duration(config.max_log_age).asSeconds() < 0) {
-    errors.max_log_age = 'Max log age must be 0 or a positive value.';
+    errors.max_log_age = translate('Max log age must be 0 or a positive value.');
   }
 
   return errors;
@@ -125,7 +125,7 @@ const validate = (values: FormValues) => {
   const errors: FormikErrors<FormValues> = {};
 
   if (!values.name) {
-    errors.name = 'Name is required';
+    errors.name = translate('Name is required');
   }
 
   if (values.source_type === 'macos_unified_logging') {

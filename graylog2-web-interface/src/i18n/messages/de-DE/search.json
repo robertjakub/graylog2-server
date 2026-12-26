@@ -632,5 +632,9 @@
   "Show previous {duration}": "Vorherige {duration} anzeigen",
   "Show next {duration}": "Nächste {duration} anzeigen",
   "Create new widget": "Neues Widget erstellen",
-  "Select a field": "Feld auswählen"
+  "Select a field": "Feld auswählen",
+  "Must be selected.": "Muss ausgewählt werden.",
+  "Must be present.": "Muss angegeben werden.",
+  "Must be a number.": "Muss eine Zahl sein.",
+  "Must be higher than lowest value.": "Muss höher als der niedrigste Wert sein."
 }

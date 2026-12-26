@@ -111,7 +111,7 @@ class FieldForm extends React.Component<
     }
 
     if (isKey && (!isNumber(keyPosition) || Number(keyPosition) < 1)) {
-      errors.key_position = 'Field must be a positive number.';
+      errors.key_position = translate('Field must be a positive number.');
     }
 
     pluginRequiredFields.forEach((requiredField) => {

@@ -253,5 +253,8 @@
   "Showing messages received since {duration}": "Showing messages received since {duration}",
   "Showing messages received since {duration} - checking every few seconds": "Showing messages received since {duration} - checking every few seconds",
   "Showing Collector system messages received since {duration}": "Showing Collector system messages received since {duration}",
-  "Showing Collector system messages received since {duration} - checking every few seconds": "Showing Collector system messages received since {duration} - checking every few seconds"
+  "Showing Collector system messages received since {duration} - checking every few seconds": "Showing Collector system messages received since {duration} - checking every few seconds",
+  "Fleet is required": "Fleet is required",
+  "Max poll interval must be at least 1 seconds.": "Max poll interval must be at least 1 seconds.",
+  "Max log age must be 0 or a positive value.": "Max log age must be 0 or a positive value."
 }

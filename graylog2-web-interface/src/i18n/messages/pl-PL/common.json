@@ -1045,5 +1045,6 @@
   "Regex": "Regex",
   "{distribution} cluster {clusterName} is {status}.": "Klaster {distribution} {clusterName} ma status {status}.",
   "Built-in Templates": "Szablony wbudowane",
-  "Custom Templates": "Szablony niestandardowe"
+  "Custom Templates": "Szablony niestandardowe",
+  "Minimum length must be at least 1": "Minimalna długość musi wynosić co najmniej 1"
 }

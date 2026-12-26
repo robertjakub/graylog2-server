@@ -632,5 +632,9 @@
   "Show previous {duration}": "Show previous {duration}",
   "Show next {duration}": "Show next {duration}",
   "Create new widget": "Create new widget",
-  "Select a field": "Select a field"
+  "Select a field": "Select a field",
+  "Must be selected.": "Must be selected.",
+  "Must be present.": "Must be present.",
+  "Must be a number.": "Must be a number.",
+  "Must be higher than lowest value.": "Must be higher than lowest value."
 }

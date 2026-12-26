@@ -360,5 +360,6 @@
   "Definition Details": "Details der Definition",
   "Replayed Search": "Replay-Suche",
   "Clear queued notifications": "Benachrichtigungswarteschlange leeren",
-  "Delete event notifications": "Event-Benachrichtigungen löschen"
+  "Delete event notifications": "Event-Benachrichtigungen löschen",
+  "Field must be a positive number.": "Feld muss eine positive Zahl sein."
 }

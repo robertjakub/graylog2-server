@@ -30,6 +30,7 @@ import useSendTelemetry from 'logic/telemetry/useSendTelemetry';
 import { TELEMETRY_EVENT_TYPE } from 'logic/telemetry/Constants';
 import { DEFAULT_PASSWORD_COMPLEXITY_CONFIG, PASSWORD_SPECIAL_CHARACTERS } from 'logic/users/passwordComplexity';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 const StyledDefList = styled.dl.attrs({ className: 'deflist' })(
   ({ theme }) => css`
@@ -84,7 +85,7 @@ const PasswordComplexityConfig = () => {
     const errors: Partial<Record<keyof PasswordComplexityConfigType, string>> = {};
 
     if (!values.min_length || Number(values.min_length) < 1) {
-      errors.min_length = 'Minimum length must be at least 1';
+      errors.min_length = translate('Minimum length must be at least 1');
     }
 
     return errors;

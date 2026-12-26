@@ -96,23 +96,23 @@ const validateColor = (values) => {
 
   if (values?.type === 'gradient') {
     if (trim(values?.gradient) === '') {
-      errors.gradient = 'Must be selected.';
+      errors.gradient = translate('Must be selected.');
     }
 
     if (trim(values?.lower) === '') {
-      errors.lower = 'Must be present.';
+      errors.lower = translate('Must be present.');
     } else if (!numericRegex.test(values?.lower)) {
-      errors.lower = 'Must be a number.';
+      errors.lower = translate('Must be a number.');
     }
 
     if (trim(values?.upper) === '') {
-      errors.upper = 'Must be present.';
+      errors.upper = translate('Must be present.');
     } else if (!numericRegex.test(values?.upper)) {
-      errors.upper = 'Must be a number.';
+      errors.upper = translate('Must be a number.');
     }
 
     if (values?.upper <= values?.lower) {
-      errors.upper = 'Must be higher than lowest value.';
+      errors.upper = translate('Must be higher than lowest value.');
     }
   }
 

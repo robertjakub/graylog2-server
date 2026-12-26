@@ -45,6 +45,7 @@ import FieldLimitSettings from 'components/indices/FieldLimitSettings';
 import { extractFieldLimitErrors, prepareFieldLimitValues } from 'components/indices/helpers/fieldLimit';
 import type { FieldLimitErrors } from 'components/indices/helpers/fieldLimit';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 type Props = {
   initialValues?: IndexSetTemplate;
@@ -174,7 +175,7 @@ const validate = (formValues: IndexSetTemplateFormValues, usesLegacyRetention: b
   } = {};
 
   if (!formValues.title) {
-    errors.title = 'Template title is required';
+    errors.title = translate('Template title is required');
   }
 
   if (!formValues.index_set_config.index_analyzer) {

@@ -463,3 +463,13 @@ is itself unobserved because its collector-onboarding surface is not visited).
 Extending the harvest to the modal-crawl trigger surfaces (fleets,
 configurations sections, index-set create) would close most of that gap before
 any future dead-key delete pass.
+
+## discover row-menu positive case + remaining liveKeys gap (2026-12-26)
+
+The row-action-menu enumeration in discover mode is implemented and
+noise-free but has not yet classified a real row menu: fleets and streams do
+not expose the assumed trailing-button structure. Probe a page with genuine
+row menus (e.g. /system/outputs or /dashboards) to prove the path, then the
+promotion list covers menu-triggered modals too. Remaining liveKeys coverage
+gap after --modals: non-modal, non-menu surfaces (e.g. the collector
+onboarding flow, where " - checking every few seconds" renders).

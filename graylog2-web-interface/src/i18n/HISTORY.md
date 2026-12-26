@@ -2756,3 +2756,11 @@ en-GB derived). The LUT CRUD adapter now cleans up its inline-created cache
 (7 old leftovers purged), and modal-crawl gained a discover mode that
 enumerates a route's controls and classifies them into modal/navigate/no-op as
 a TRIGGERS promotion list (validated against the fleets ground truth).
+
+2026-12-26 (cont.) — Open-list #3 delivered: liveKeys gained --modals
+(configurations sections, fleets, index-set create — +298 observed strings),
+and discover gained row-action-menu enumeration plus two false-positive fixes
+(lingering-modal cascade; Mantine's empty modal-root containers). /streams now
+classifies cleanly against two ground truths (Create stream modal, All events
+navigation). The row-menu positive case awaits a probe cycle on a page with
+real row menus.

@@ -418,3 +418,20 @@ only class 1 was actionable in this batch:
     ground truth (re-discovered "Utworz flote", 0 candidates under pl). v1
     limitation: row-menu items are not enumerated (dropdown triggers show as
     NO-MODAL).
+12. **discover v2 + liveKeys --modals (open-list #3)**: modal-crawl discover
+    now enumerates table row action menus (pre-mark-diff of newly visible
+    items, header/nav excluded, destructive verbs never clicked) — implemented
+    and noise-free, but the positive case is unproven: fleets/streams don't
+    expose the assumed trailing-button row-menu structure; a probe cycle on a
+    page with real row menus is needed before relying on it. Also fixed two
+    discover false-positive classes: (a) a lingering modal cascading into every
+    subsequent classification (now verified closed after Escape, with a
+    force-close fallback), (b) Mantine's empty `.mantine-Modal-root` portal
+    containers (visible rects, no text) on /streams matching the modal
+    selector on every control (now requires actual text content). Validated:
+    /streams classifies cleanly against two ground truths (`Create stream`
+    DISCOVERED, `All events` NAVIGATES; dropdowns/docs NO-MODAL).
+    `liveKeys --modals` harvests the known modal trigger surfaces (fleets
+    create, 13 configurations sections, index-set create auto-open): observed
+    rendered strings 1,805 -> 2,103; all 16 duration-unit ids remain OBSERVED
+    (the dead-key keeps stand with wider coverage).

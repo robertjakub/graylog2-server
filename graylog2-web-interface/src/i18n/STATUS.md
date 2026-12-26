@@ -1,12 +1,12 @@
 # i18n migration status
 
-Last updated 2026-12-25. Docs restructured: resolved work and journals live in `HISTORY.md`.
+Last updated 2026-12-26. Docs restructured: resolved work and journals live in `HISTORY.md`.
 
 ## Current state
 
 |                                         |                                                           |
 | --------------------------------------- | --------------------------------------------------------- |
-| Catalog                                 | **5,298 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 24 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
+| Catalog                                 | **5,460 keys × 5 locales**, split into **18 domain files per locale** under `messages/en-US|en-GB|de-DE|pl-PL|fr-FR/<domain>.json`, merged in fixed order by `messages/index.ts`. `en-GB` is **derived** from `en-US` (British spelling only, 25 value differences) — regenerate with `dev/i18n/deriveCatalog.js`, never hand-edit |
 | Commits on `i18n`                       | On top of `master` — see `git log`. Pushed to `origin/i18n` (personal fork). |
 | Full Jest suite                         | 946 suites, 5,388 passed, 2 skipped (measured 2026-12-25 after the raw-string gate; the 945/5,386 figure recorded earlier the same day predates it) |
 | Remaining prose-like strings            | user-facing long tail drained; **LEAK class closed**: 12 distinct strings → 5, all adjudicated non-bugs (backend data titles, index-type names, Polish plural of `Roles`, dashboard-title cards — see `HISTORY.md`). RAW remainder is third-party a11y strings and open-ended backend sets. **Revised 2026-12-25**: the new static detector (`dev/i18n/rawStrings.js`) surfaced a separate, never-swept backlog — the old scan evidently filtered single-word labels and template literals out of its scope. Since burned down the same day: R3 fully closed (0 findings — raw-argument native dialogs translated, detector hardened); R1 burned from 142 → 7 (codemod `fixRawLabels.js` + 32 new keys + 4 fragment fixes; the 7 remaining are non-prose only). R2 burned from 151 → **0** the same day (Batch B: RelativeRangeValueInput, ViewHeader ×3, QueryValidationDisplay, RestrictedAccessTooltip, AbsoluteTimeInput ×6 — see `HISTORY.md`); `--strict` CI promotion **done** (gate: `src/i18n/rawStrings.test.ts`, allowlist in the detector) |
@@ -34,8 +34,8 @@ that drifts now fails the build instead of shipping. The **variable-id gate**
 `dev/i18n/variableIds.js`) fails CI when a `translate(CONST)`/`t(CONST)` call
 site resolves to a constant member missing from the catalog. The **raw-string gate**
 (`src/i18n/rawStrings.test.ts`, added 2026-12-25; detector: `dev/i18n/rawStrings.js`)
-fails CI on any unadjudicated R1/R2/R3 finding or any stale `ADJUDICATED` allowlist
-entry. See
+fails CI on any unadjudicated R1–R4 finding or any stale
+`ADJUDICATED`/`KEEP_EN` allowlist entry. See
 `dev/i18n/README.md` for the full inventory and for the scripts that still need
 a running app.
 
@@ -231,12 +231,21 @@ Each earned the hard way:
        de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
        same day (title/aria-label/placeholder; 8 example findings
        adjudicated)
-     - R4 burn-down batch (in progress): 8 interpolated-JSX-text fragments
-       remain (60 measured; slices 1-7 → 8; report-only rule, promotion
-       gate = zero). Keep-EN by decision: the EventSummaryTemplateHelp
-       example output. Remaining: ExtractorsListItem, SuggestReloadIfVersion
-       Changed, EmptyAggregationContent ×2, ChangeFieldTypeModal ×2,
-       UseProcessHooksForView, EventSummaryTemplateHelp (keep-EN)
+     - R4 burn-down batch — COMPLETE 2026-12-26: 60 interpolated-JSX-text
+       findings burned to zero across 8 slices. Slice 8 wired the last seven
+       (ExtractorsListItem ×2 incl. the unflagged "{hits} hits, {misses}
+       misses" sibling, SuggestReloadIfVersionChanged, EmptyAggregationContent,
+       ChangeFieldTypeModal ×2 + "selected field type", UseProcessHooksForView
+       — reused an existing key) with 7 new keys (common ×3, search ×4;
+       de/pl/fr provisional ⚠). EventSummaryTemplateHelp's example output is
+       adjudicated KEEP_EN (new `KEEP_EN` map in the detector, stale-tracked
+       like `ADJUDICATED`). R4 PROMOTED from report-only to the gated
+       channel — the detector now gates 11 findings (10 adjudicated +
+       1 kept-en), 0 unadjudicated / 0 stale / 0 report-only. Also folded in
+       two slice leftovers where `t()` was wired without the `useTranslation`
+       hook (MessageFieldDescription — slice 4, RuleBuilderBlock — slice 2;
+       tsgo caught both). Caution: `yarn format` (oxfmt) reformats ~70
+       unrelated files repo-wide — do not run it inside a slice
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

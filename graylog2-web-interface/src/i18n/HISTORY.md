@@ -2580,3 +2580,35 @@ derived), provisional in the review packets. `DataTieringVisualisation`'s
 parameterized plural keys in `indices.json` ×4 locales (the `<strong>` emphasis
 on the number was dropped — a whole-sentence key cannot emphasise one token
 without splitting the grammar).
+
+
+## R4 burn-down slice 8 — backlog zero, R4 promoted to the gated channel (2026-12-26)
+
+The final R4 slice burned the interpolated-JSX-text backlog from 8 findings to
+zero. Seven findings were wired in six components: `UseProcessHooksForView`
+reused the pre-existing `common.json` key (call-site wiring only, with the
+`{productName}` interpolation); `SuggestReloadIfVersionChanged` and
+`ExtractorsListItem` (the invocations sentence plus its unflagged sibling
+`{hits} hits, {misses} misses`) moved their interpolated sentences into
+whole-message keys with `<strong>`/numeral interpolation values;
+`EmptyAggregationContent`'s finish sentence interpolates the existing
+`Update widget` and `Cancel` keys; `ChangeFieldTypeModal`'s rotate-indices
+paragraph became two whole-sentence keys (with/without `{fieldName}`) plus
+`selected field type`. Seven new keys total (common ×3, search ×4) × 4 source
+locales, en-GB re-derived; de/pl/fr values provisional in the review packets.
+The eighth finding — `EventSummaryTemplateHelp`'s example output — stays
+English by decision (it illustrates the rendered event-summary shape whose
+variables resolve to backend values) and is now adjudicated in the detector's
+new `KEEP_EN` map, stale-tracked like `ADJUDICATED` so the entry cannot rot.
+With the backlog empty, **R4 was promoted from report-only to the gated
+channel**: the detector now gates 11 findings (10 adjudicated non-prose +
+1 kept-en), 0 unadjudicated / 0 stale / 0 report-only, `--strict` exits 0,
+and `src/i18n/rawStrings.test.ts` covers R1–R4 + `KEEP_EN`.
+
+Two slice leftovers were caught by `yarn tsgo` and fixed here: slice 4 had
+wired `t('Field terms:')` in `MessageFieldDescription` and slice 2 had wired
+`t(...)` in `RuleBuilderBlock` without adding the `useTranslation` hook, so
+both components referenced an undefined `t` (tsc-level breakage that the
+per-slice gates had missed). Also noted: `yarn format` (oxfmt) reformats ~70
+unrelated files repo-wide — it must not be run as part of a slice; only
+touched files should be formatted.

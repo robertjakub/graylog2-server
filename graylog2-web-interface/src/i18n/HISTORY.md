@@ -2643,3 +2643,21 @@ adapter hit first: the Filter & Aggregation query field is `inputId`-driven
 
 Still queued for the CRUD driver: **lookup tables** (4-step wizard:
 lookup-table → cache → data-adapter → summary).
+
+
+## CRUD driver extension — lookup tables, the queue's last entity (2026-12-26)
+
+The **lookuptables** adapter completes the CRUD extension: 4/4 under en/de/pl/fr
+(create → visible → delete → gone, self-cleaning). The 4-step wizard
+(lookup-table → cache → data-adapter → summary) drove three probe lessons into
+`dev/qa/README.md`: the cache/adapter steps use **inline create modes** (no
+dialogs); the cache and adapter forms keep their submits disabled until both
+`title` and `name` are filled; and the **CSV data adapter reads a server-side
+path** (no file-upload input) — on the same-host dev stack the driver writes a
+tiny CSV to `os.tmpdir()` and references it via `path`/`key_column`/`value_column`.
+All wizard buttons are translated (pages/common catalog values), so the adapter
+carries de/pl/fr variants — including the fr U+2019-in-regex quoting trap.
+
+With this, `node dev/qa/crud.cjs all` covers **eight entities** (streams,
+dashboards, inputs, searches, fleets, notifications, event definitions, lookup
+tables), each verified under four locales.

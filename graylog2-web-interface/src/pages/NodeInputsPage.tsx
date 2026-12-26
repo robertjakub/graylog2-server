@@ -52,7 +52,7 @@ const NodeInputsPage = () => {
 
   const title = (
     <span>
-      Inputs of node {node.short_node_id} / {node.hostname}
+      {t('Inputs of node {shortNodeId} / {hostname}', { shortNodeId: node.short_node_id, hostname: node.hostname })}
     </span>
   );
 

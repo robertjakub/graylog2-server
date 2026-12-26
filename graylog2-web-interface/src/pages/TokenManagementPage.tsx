@@ -30,7 +30,7 @@ const TokenManagementPage = () => {
     <DocumentTitle title={t('Token Management')}>
       <UsersPageNavigation />
       <PageHeader title={t('Token Management')}>
-        <span>Access tokens overview configured for {productName}.</span>
+        <span>{t('Access tokens overview configured for {product}.', { product: productName })}</span>
       </PageHeader>
 
       <TokenManagement />

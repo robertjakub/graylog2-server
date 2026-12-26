@@ -88,7 +88,9 @@ const ShowNodePage = () => {
       <div>
         <PageHeader title={title} actions={<NodeMaintenanceDropdown node={node} />}>
           <span>
-            This page shows details of a {productName} server node that is active and reachable in your cluster.
+            {t('This page shows details of a {product} server node that is active and reachable in your cluster.', {
+              product: productName,
+            })}
             <br />
             {node.is_leader ? (
               <span>{t('This is the leader node.')}</span>

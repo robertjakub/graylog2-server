@@ -144,6 +144,20 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 5: backlog 33 → 25
+
+Slice 5 fixes eight findings across six pages: the node-header sentence
+family (NodeInputs, ProcessBufferDump, ShowMetrics, ThreadDump — "…of node
+{shortNodeId} / {hostname}", the first two reusing keys that already lived in
+pages.json) plus ShowMetrics' "This node is reporting a total of {count}
+metrics.", ShowNodePage's intro sentence and TokenManagementPage's subtitle
+(both whole-sentence {placeholder} messages). Six new common.json keys ×5
+locales… minus three: the cross-domain duplicate trap — the three "…of node"
+keys already existed in pages.json in every locale, so adding them to
+common.json created duplicates the merge collapses and the key-count gate
+caught; they were removed from common.json and the components read the keys
+from pages.json. Net new keys: three ×5 locales, provisional ⚠.
+
 ## 2026-12-26 — R4 burn-down, slice 4: backlog 39 → 33
 
 Slice 4 fixes six findings across five components: LiveSettingsErrorAlert

@@ -1017,5 +1017,8 @@
   "To prevent potential duplication, remove any existing routing before continuing.": "To prevent potential duplication, remove any existing routing before continuing.",
   "{name} strategy was deactivated. Please configure a valid retention strategy.": "{name} strategy was deactivated. Please configure a valid retention strategy.",
   "Field terms:": "Field terms:",
-  "For more information, check out the": "For more information, check out the"
+  "For more information, check out the": "For more information, check out the",
+  "This node is reporting a total of {count} metrics.": "This node is reporting a total of {count} metrics.",
+  "This page shows details of a {product} server node that is active and reachable in your cluster.": "This page shows details of a {product} server node that is active and reachable in your cluster.",
+  "Access tokens overview configured for {product}.": "Access tokens overview configured for {product}."
 }

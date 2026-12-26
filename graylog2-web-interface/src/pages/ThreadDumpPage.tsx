@@ -54,7 +54,10 @@ const ThreadDumpPage = () => {
         <PageHeader
           title={
             <span>
-              Thread dump of node {node.short_node_id} / {node.hostname}
+              {t('Thread dump of node {shortNodeId} / {hostname}', {
+                shortNodeId: node.short_node_id,
+                hostname: node.hostname,
+              })}
               &nbsp;
               <small>
                 Taken at <Timestamp dateTime={new Date()} />

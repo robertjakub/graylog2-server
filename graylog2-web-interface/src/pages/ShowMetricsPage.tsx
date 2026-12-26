@@ -70,7 +70,10 @@ const ShowMetricsPage = () => {
 
   const title = (
     <span>
-      Metrics of node {node.short_node_id} / {node.hostname}
+      {translate('Metrics of node {shortNodeId} / {hostname}', {
+        shortNodeId: node.short_node_id,
+        hostname: node.hostname,
+      })}
     </span>
   );
 
@@ -86,7 +89,7 @@ const ShowMetricsPage = () => {
             All {productName} nodes provide a set of internal metrics for diagnosis, debugging and monitoring. Note that
             you can access all metrics via JMX, too.
             <br />
-            This node is reporting a total of {(names || []).length} metrics.
+            {translate('This node is reporting a total of {count} metrics.', { count: (names || []).length })}
           </span>
         </PageHeader>
 

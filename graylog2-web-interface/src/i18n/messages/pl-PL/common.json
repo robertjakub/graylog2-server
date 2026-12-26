@@ -1017,5 +1017,8 @@
   "To prevent potential duplication, remove any existing routing before continuing.": "Aby zapobiec potencjalnej duplikacji, usuń istniejące routowanie przed kontynuacją.",
   "{name} strategy was deactivated. Please configure a valid retention strategy.": "Strategia {name} została dezaktywowana. Skonfiguruj prawidłową strategię retencji.",
   "Field terms:": "Terminy pola:",
-  "For more information, check out the": "Aby uzyskać więcej informacji, zapoznaj się z"
+  "For more information, check out the": "Aby uzyskać więcej informacji, zapoznaj się z",
+  "This node is reporting a total of {count} metrics.": "Ten węzeł zgłasza łącznie {count} metryk.",
+  "This page shows details of a {product} server node that is active and reachable in your cluster.": "Ta strona pokazuje szczegóły aktywnego i osiągalnego węzła serwerowego {product} w Twoim klastrze.",
+  "Access tokens overview configured for {product}.": "Przegląd tokenów dostępu skonfigurowanych dla {product}."
 }

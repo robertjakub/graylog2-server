@@ -370,5 +370,8 @@
   "Configure certificate renewal policy": "Configure certificate renewal policy",
   "Go to migration steps": "Go to migration steps",
   "Run directory compatibility check": "Run directory compatibility check",
-  "Provision Data Nodes with certificates": "Provision Data Nodes with certificates"
+  "Provision Data Nodes with certificates": "Provision Data Nodes with certificates",
+  "All Nodes": "All Nodes",
+  "{product} Nodes": "{product} Nodes",
+  "{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.": "{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database."
 }

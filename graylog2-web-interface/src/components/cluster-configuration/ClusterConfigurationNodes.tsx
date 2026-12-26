@@ -75,10 +75,10 @@ const ClusterConfigurationNodes = () => {
   const searchNodeType = searchNodesConfig?.nodeType;
   const SearchNodesExpandable = searchNodesConfig?.component;
   const nodeTypeOptions: Array<{ label: string; value: NodeType }> = [
-    { label: 'All Nodes', value: 'all' },
-    { label: `${productName} Nodes`, value: 'graylog' },
+    { label: t('All Nodes'), value: 'all' },
+    { label: t('{product} Nodes', { product: productName }), value: 'graylog' },
     ...(searchNodesConfig ? [{ label: searchNodesConfig.label, value: searchNodesConfig.nodeType }] : []),
-    { label: 'MongoDB Nodes', value: 'mongodb' },
+    { label: t('MongoDB Nodes'), value: 'mongodb' },
   ];
   const normalizedSearch = useMemo(() => searchQuery.trim(), [searchQuery]);
   const handleSearch = useCallback((query: string) => setSearchQuery(query), []);

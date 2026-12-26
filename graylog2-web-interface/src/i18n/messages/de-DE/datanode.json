@@ -370,5 +370,8 @@
   "Configure certificate renewal policy": "Policy zur Zertifikatserneuerung konfigurieren",
   "Go to migration steps": "Zu den Migrationsschritten",
   "Run directory compatibility check": "Verzeichnisprüfung auf Kompatibilität ausführen",
-  "Provision Data Nodes with certificates": "Data Nodes mit Zertifikaten bereitstellen"
+  "Provision Data Nodes with certificates": "Data Nodes mit Zertifikaten bereitstellen",
+  "All Nodes": "Alle Knoten",
+  "{product} Nodes": "{product}-Knoten",
+  "{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.": "{product} Data Nodes bieten eine bessere Integration mit {product} und vereinfachen künftige Updates. Sie ermöglichen das Indizieren und Durchsuchen aller Nachrichten in Ihrer {product}-Nachrichtendatenbank."
 }

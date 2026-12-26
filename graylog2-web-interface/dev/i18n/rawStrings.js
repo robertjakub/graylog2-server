@@ -21,10 +21,13 @@
 // 1 on any *unadjudicated* finding or stale adjudication.
 //
 // Known blind spots (2026-12-26): raw literals in JSX-expression children
-// (e.g. ternaries) and object-constant indirection (a literal inside a const
-// object that reaches a display prop) are invisible to R1/R2 — the
-// CreateEventDefinitionModal leak had both shapes (the strategy-details
-// ternary; SECTION_LABELS -> groupLabel -> header). Triage those manually.
+// (e.g. ternaries), object-constant indirection (a literal inside a const
+// object that reaches a display prop), and interpolated JSX text (a raw
+// sentence split by {expression} children) are invisible to R1/R2 — the
+// CreateEventDefinitionModal leak had the first two shapes (the strategy-
+// details ternary; SECTION_LABELS -> groupLabel -> header) and the
+// DataNodesMigrationPage intro had the third. Triage those manually; the
+// crawler's text harvest catches rendered instances of all of them.
 //
 // CI-enforced via src/i18n/rawStrings.test.ts (the jest gates run in the
 // "Frontend Tests" CI job). The 2 adjudicated non-prose findings (JSON/OS

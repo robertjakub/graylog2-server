@@ -60,8 +60,10 @@ const DataNodesMigrationPage = () => {
           path: DocsHelper.PAGES.GRAYLOG_DATA_NODE,
         }}>
         <span>
-          {productName} Data Nodes offer a better integration with {productName} and simplify future updates. They allow
-          you to index and search through all the messages in your {productName} message database.
+          {t(
+            '{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.',
+            { product: productName },
+          )}
         </span>
       </PageHeader>
       <Row className="content">

@@ -966,5 +966,11 @@
   "Delete property": "Property löschen",
   "Leave page?": "Seite verlassen?",
   "Delete dashboard": "Dashboard löschen",
-  "Delete dashboard page": "Dashboard-Seite löschen"
+  "Delete dashboard page": "Dashboard-Seite löschen",
+  "Active page": "Aktive Seite",
+  "Open page {page}": "Seite {page} öffnen",
+  "Open first page": "Erste Seite öffnen",
+  "Open previous page": "Vorherige Seite öffnen",
+  "Open next page": "Nächste Seite öffnen",
+  "Open last page": "Letzte Seite öffnen"
 }

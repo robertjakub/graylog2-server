@@ -966,5 +966,11 @@
   "Delete property": "Delete property",
   "Leave page?": "Leave page?",
   "Delete dashboard": "Delete dashboard",
-  "Delete dashboard page": "Delete dashboard page"
+  "Delete dashboard page": "Delete dashboard page",
+  "Active page": "Active page",
+  "Open page {page}": "Open page {page}",
+  "Open first page": "Open first page",
+  "Open previous page": "Open previous page",
+  "Open next page": "Open next page",
+  "Open last page": "Open last page"
 }

@@ -966,5 +966,11 @@
   "Delete property": "Usuń właściwość",
   "Leave page?": "Opuścić stronę?",
   "Delete dashboard": "Usuń panel",
-  "Delete dashboard page": "Usuń stronę dashboardu"
+  "Delete dashboard page": "Usuń stronę dashboardu",
+  "Active page": "Aktywna strona",
+  "Open page {page}": "Otwórz stronę {page}",
+  "Open first page": "Otwórz pierwszą stronę",
+  "Open previous page": "Otwórz poprzednią stronę",
+  "Open next page": "Otwórz następną stronę",
+  "Open last page": "Otwórz ostatnią stronę"
 }

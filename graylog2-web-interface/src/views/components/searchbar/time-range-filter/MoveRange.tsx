@@ -99,10 +99,6 @@ const MoveRangeInner = ({
     ? readableDifference(effectiveTimerange.from, effectiveTimerange.to)
     : undefined;
 
-  if (effectiveTimerange) {
-    readableDifference(effectiveTimerange.from, effectiveTimerange.to);
-  }
-
   const onMoveRange = (direction: Direction) => {
     // Todo: Add telemetry event
     const currentFrom = new Date(effectiveTimerange.from);

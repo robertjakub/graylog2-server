@@ -18,6 +18,8 @@ import React from 'react';
 import { Pagination as MantinePagination } from '@mantine/core';
 import styled from 'styled-components';
 
+import useTranslation from 'i18n/useTranslation';
+
 import Icon from './Icon';
 
 type Props = {
@@ -85,6 +87,8 @@ const Pagination = ({
   onChange = () => {},
   warnIfPageOutOfBounds = true,
 }: Props) => {
+  const { t } = useTranslation();
+
   if (totalPages <= 1) {
     return null;
   }
@@ -112,10 +116,10 @@ const Pagination = ({
       nextIcon={NextIcon}
       firstIcon={FirstIcon}
       lastIcon={LastIcon}
-      getControlProps={(control) => ({ 'aria-label': controlAriaLabels[control] })}
+      getControlProps={(control) => ({ 'aria-label': t(controlAriaLabels[control]) })}
       getItemProps={(page) => ({
-        'aria-label': `Open page ${page}`,
-        ...(page === currentPage ? { title: 'Active page' } : {}),
+        'aria-label': t('Open page {page}', { page }),
+        ...(page === currentPage ? { title: t('Active page') } : {}),
       })}
       data-testid="graylog-pagination"
     />

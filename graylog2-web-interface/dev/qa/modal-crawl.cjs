@@ -252,8 +252,21 @@ async function discoverMode(route, locale) {
       findings.noModal.push(label);
       console.log('NO-MODAL', JSON.stringify(label));
       // dropdown contents: a menu that opened without a modal still carries
-      // labels (column pickers, page-size menus, "more" menus) — harvest them
+      // labels (column pickers, page-size menus, "more" menus) — harvest them.
+      // Wait for a popover/menu to appear first; NO-POPOVER means the click
+      // never opened one (timing or click-target issue).
       try {
+        const popoverUp = await page
+          .waitForFunction(
+            () =>
+              Array.from(
+                document.querySelectorAll('[class*="popover"], [class*="Popover"], [class*="dropdown"], [class*="menu"], [role="menu"]'),
+              ).some((el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0),
+            { timeout: 3000 },
+          )
+          .then(() => true)
+          .catch(() => false);
+        if (!popoverUp) console.log('  NO-POPOVER after click');
         // menu/dropdown content renders differently per widget: role-based
         // menuitems (Bootstrap), and BUTTONs inside Mantine popovers (the
         // column picker) — match by container class (case-insensitive) too

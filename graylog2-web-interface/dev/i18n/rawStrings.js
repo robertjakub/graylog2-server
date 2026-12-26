@@ -161,11 +161,11 @@ const KEEP_EN = new Map([
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
 
 // Rules measured but not yet gated. R4 was promoted to the gated channel on
-// 2026-12-26 (burn-down slices 1-8). R5 (raw TS-logic validation strings —
-// the FleetFormModal `errors.name = '...'` class, invisible to the JSX
-// scanners R1/R2 and to the runtime harvest) joins report-only with its
-// initial backlog — promote once burned to zero.
-const REPORT_ONLY_RULES = new Set(['R5 raw-ts-validation-string']);
+// 2026-12-26 (burn-down slices 1-8); R5 (raw TS-logic validation strings —
+// the FleetFormModal `errors.name = '...'` class) was promoted the same day
+// after its 18-finding backlog burned in a single slice. The mechanism stays
+// for future report-only rules.
+const REPORT_ONLY_RULES = new Set();
 
 // R4 prose heuristic: >=3 word-like tokens, no code punctuation, printable
 // charset only. Population burned to zero 2026-12-26 (60 measured, slices 1-8);

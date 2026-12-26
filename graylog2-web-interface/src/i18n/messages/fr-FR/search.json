@@ -618,5 +618,9 @@
   "Delete decorator": "Supprimer le décorateur",
   "Delete dashboards": "Supprimer les tableaux de bord",
   "Delete saved searches": "Supprimer les recherches enregistrées",
-  "Delete saved search": "Supprimer la recherche enregistrée"
+  "Delete saved search": "Supprimer la recherche enregistrée",
+  "Show strategy details": "Afficher les détails de la stratégie",
+  "Hide strategy details": "Masquer les détails de la stratégie",
+  "Aggregation settings": "Paramètres d’agrégation",
+  "Search query": "Requête de recherche"
 }

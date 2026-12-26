@@ -618,5 +618,9 @@
   "Delete decorator": "Delete decorator",
   "Delete dashboards": "Delete dashboards",
   "Delete saved searches": "Delete saved searches",
-  "Delete saved search": "Delete saved search"
+  "Delete saved search": "Delete saved search",
+  "Show strategy details": "Show strategy details",
+  "Hide strategy details": "Hide strategy details",
+  "Aggregation settings": "Aggregation settings",
+  "Search query": "Search query"
 }

@@ -20,6 +20,12 @@
 // skipped (leaks live in production code). Exits 0 by default; --strict exits
 // 1 on any *unadjudicated* finding or stale adjudication.
 //
+// Known blind spots (2026-12-26): raw literals in JSX-expression children
+// (e.g. ternaries) and object-constant indirection (a literal inside a const
+// object that reaches a display prop) are invisible to R1/R2 — the
+// CreateEventDefinitionModal leak had both shapes (the strategy-details
+// ternary; SECTION_LABELS -> groupLabel -> header). Triage those manually.
+//
 // CI-enforced via src/i18n/rawStrings.test.ts (the jest gates run in the
 // "Frontend Tests" CI job). The 2 adjudicated non-prose findings (JSON/OS
 // labels) live in ADJUDICATED below; the gate fails on new findings AND on

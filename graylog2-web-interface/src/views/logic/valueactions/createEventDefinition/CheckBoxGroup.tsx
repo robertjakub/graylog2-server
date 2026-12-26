@@ -20,6 +20,7 @@ import mapValues from 'lodash/mapValues';
 import type { Checked } from 'views/logic/valueactions/createEventDefinition/types';
 import { ExpandableCheckboxListItem } from 'components/common';
 import { Input } from 'components/bootstrap';
+import { translate } from 'i18n/translate';
 
 const CHECKBOX_STATES = {
   Checked: 'Checked',
@@ -72,7 +73,9 @@ const CheckBoxGroup = ({ groupLabel, checked, onChange, labels }: Props) => {
 
   return (
     <ExpandableCheckboxListItem
-      header={groupLabel}
+      // groupLabel doubles as the list value (state key), so only the rendered
+      // header is translated — the id stays stable for expand/checked state
+      header={translate(groupLabel)}
       value={groupLabel}
       checked={value === CHECKBOX_STATES.Checked}
       indeterminate={value === CHECKBOX_STATES.Indeterminate}

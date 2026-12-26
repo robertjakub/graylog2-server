@@ -148,7 +148,7 @@ const CreateEventDefinitionModal = ({
         <RadioSection strategyAvailabilities={strategyAvailabilities} strategy={strategy} onChange={onStrategyChange} />
         <Button bsStyle="link" className="btn-text" bsSize="xsmall" onClick={toggleDetailsOpen}>
           <ChevronIcon name={`arrow_${showDetails ? 'drop_down' : 'right'}`} />
-          {showDetails ? 'Hide strategy details' : 'Show strategy details'}
+          {showDetails ? t('Hide strategy details') : t('Show strategy details')}
         </Button>
         {showDetails && (
           <Container>

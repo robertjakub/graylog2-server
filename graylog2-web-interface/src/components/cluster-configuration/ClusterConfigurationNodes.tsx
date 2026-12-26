@@ -77,7 +77,7 @@ const ClusterConfigurationNodes = () => {
   const nodeTypeOptions: Array<{ label: string; value: NodeType }> = [
     { label: t('All Nodes'), value: 'all' },
     { label: t('{product} Nodes', { product: productName }), value: 'graylog' },
-    ...(searchNodesConfig ? [{ label: searchNodesConfig.label, value: searchNodesConfig.nodeType }] : []),
+    ...(searchNodesConfig ? [{ label: t(searchNodesConfig.label), value: searchNodesConfig.nodeType }] : []),
     { label: t('MongoDB Nodes'), value: 'mongodb' },
   ];
   const normalizedSearch = useMemo(() => searchQuery.trim(), [searchQuery]);

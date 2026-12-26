@@ -16,6 +16,8 @@
  */
 import React from 'react';
 
+import useTranslation from 'i18n/useTranslation';
+
 import { buildRatioIndicator, computeRatio } from '../../shared-components/RatioIndicator';
 import { MetricPlaceholder, MetricsColumn, MetricsRow, SecondaryText } from '../../shared-components/NodeMetricsLayout';
 import type { ClusterGraylogNode } from '../fetchClusterGraylogNodes';
@@ -48,14 +50,15 @@ const renderBufferRow = (
 };
 
 const BuffersMetricsCell = ({ node, warningThreshold = Number.NaN, dangerThreshold = Number.NaN }: Props) => {
+  const { t } = useTranslation();
   const rows = [
     {
-      label: 'Input',
+      label: t('Input'),
       usage: node.metrics?.bufferInputUsage,
       size: node.metrics?.bufferInputSize,
     },
     {
-      label: 'Process',
+      label: t('Process'),
       usage: node.metrics?.bufferProcessUsage,
       size: node.metrics?.bufferProcessSize,
     },

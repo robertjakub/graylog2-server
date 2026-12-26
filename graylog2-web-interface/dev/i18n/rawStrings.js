@@ -20,6 +20,16 @@
 //                       and the unbraced scope is title/aria-label/placeholder.)
 //   R3 native-dialog  — window.confirm/alert (or confirm/alert) whose first
 //                       argument is NOT a t()/translate() call
+//   R4 interpolated-jsx-text — JSX text that reads as prose (>=3 word-like
+//                       tokens, no code punctuation) while its element
+//                       interleaves {expression} children: the datanode-
+//                       migration class, a sentence split by interpolated
+//                       values. REPORT-ONLY until burn-down (60 findings
+//                       measured 2026-12-26, all real fragments): adjudicate()
+//                       keeps R4 out of the gate channel; promotion to
+//                       --strict is the burn-down completion gate — the same
+//                       pattern that promoted R2/R3 once their backlogs
+//                       emptied. May overlap R1 inside display components.
 //
 // Known limits: heuristic by design — brands ("Graylog" in an <h1>) and test
 // fixtures can show up; triage the report, don't gate blindly. Test files are
@@ -124,24 +134,39 @@ const ADJUDICATED = new Map([
 
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
 
+// Rules measured but not yet gated — see the header's promotion path.
+const REPORT_ONLY_RULES = new Set(['R4 interpolated-jsx-text']);
+
+// R4 prose heuristic: >=3 word-like tokens, no code punctuation, printable
+// charset only. Measured population 2026-12-26: 60 findings, all real
+// sentence fragments split by interpolated values.
+const R4_WORD = /[A-Za-z]{2,}/;
+const R4_CODE = /[=>{}()[\]`|]/;
+const R4_CHARSET = /^[A-Za-z0-9 ,.'’\-–—/&…:;!%?#*+]+$/;
+
 // Splits findings into the actionable ones and the allowlist state:
-//   unadjudicated — findings with no matching ADJUDICATED entry (gate fails)
+//   unadjudicated — findings with no matching ADJUDICATED entry (gate fails);
+//                   REPORT_ONLY rules are reported but never gate
+//   reportOnly   — findings of report-only rules (the burn-down backlog)
 //   stale         — ADJUDICATED entries that matched nothing (gate fails;
 //                   also a canary that the detector itself still works)
 function adjudicate(findings) {
   const remaining = new Map(ADJUDICATED);
   const unadjudicated = [];
+  const reportOnly = [];
   for (const f of findings) {
     const key = findingKey(f);
     const count = remaining.get(key) ?? 0;
-    if (count > 0) {
+    if (REPORT_ONLY_RULES.has(f.rule)) {
+      reportOnly.push(f);
+    } else if (count > 0) {
       remaining.set(key, count - 1);
     } else {
       unadjudicated.push(f);
     }
   }
   const stale = [...remaining.entries()].filter(([, n]) => n > 0).map(([key]) => key);
-  return { unadjudicated, stale };
+  return { unadjudicated, stale, reportOnly };
 }
 
 function walkSourceFiles(dir, out = []) {
@@ -230,6 +255,18 @@ function analyzeFile(filePath) {
       }
     }
 
+    // R4: prose JSX text interleaved with {expression} children
+    if (ts.isJsxText(node)) {
+      const text = node.getText().trim();
+      const words = text.split(/\s+/).filter((w) => R4_WORD.test(w));
+      if (words.length >= 3 && !R4_CODE.test(text) && R4_CHARSET.test(text)) {
+        const parent = node.parent;
+        if (parent && ts.isJsxElement(parent) && parent.children.some((k) => ts.isJsxExpression(k))) {
+          push('R4 interpolated-jsx-text', node, text.slice(0, 80));
+        }
+      }
+    }
+
     // R3: untranslated native dialogs
     if (ts.isCallExpression(node)) {
       const callee = node.expression.getText();
@@ -259,7 +296,7 @@ function findRawStrings() {
 if (require.main === module) {
   /* eslint-disable no-console */
   const findings = findRawStrings();
-  const { unadjudicated, stale } = adjudicate(findings);
+  const { unadjudicated, stale, reportOnly } = adjudicate(findings);
   const byRule = findings.reduce((acc, f) => {
     (acc[f.rule] = acc[f.rule] || []).push(f);
     return acc;
@@ -271,10 +308,15 @@ if (require.main === module) {
     }
   }
   if (findings.length === 0) console.log('rawStrings: no findings');
+  const gated = findings.filter((f) => !REPORT_ONLY_RULES.has(f.rule));
   console.log(
-    `\ntotal: ${findings.length}  (adjudicated: ${findings.length - unadjudicated.length}, unadjudicated: ${unadjudicated.length}, stale: ${stale.length})`,
+    `\ntotal: ${findings.length}  (gated: ${gated.length}, adjudicated: ${gated.length - unadjudicated.length}, unadjudicated: ${unadjudicated.length}, stale: ${stale.length}, report-only: ${reportOnly.length})`,
   );
   for (const key of stale) console.log(`  STALE adjudication (no longer matches): ${key}`);
+  if (reportOnly.length) {
+    console.log(`\nR4 report-only backlog: ${reportOnly.length} findings (promotion gate: burn to zero)`);
+    for (const f of reportOnly.slice(0, 12)) console.log(`  R4 ${f.file}:${f.line}  ${f.snippet}`);
+  }
   /* eslint-enable no-console */
   process.exit(process.argv.includes('--strict') && (unadjudicated.length > 0 || stale.length > 0) ? 1 : 0);
 }

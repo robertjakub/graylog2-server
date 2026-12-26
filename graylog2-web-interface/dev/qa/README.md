@@ -1,0 +1,60 @@
+# Visual-QA harness
+
+Headless-Chrome tools that smoke-test the running dev stack's UI. They complement
+the jest/RTL suites (which cover component behavior): these cover *rendered*
+behavior — dead routes, crash boundaries, untranslated texts, and create/delete
+round-trips against real backend state.
+
+## Prerequisites
+
+- The dev stack up (`../../dev-start.md`): containers, backend on `:9000`,
+  frontend dev server on `:8080`. Override with `QA_BASE_URL`.
+- Chrome for Testing: `npx puppeteer browsers install chrome` (lands in
+  `.cache/puppeteer/`, git-ignored). `PUPPETEER_EXECUTABLE_PATH` overrides
+  resolution. **No Edge on purpose** (maintainer preference).
+
+## Tools
+
+| script | what it does |
+| --- | --- |
+| `yarn qa:crawl` / `yarn qa:crawl:pl` | visit every route harvested from the live nav menus; screenshot each; report crashes. For non-en locales also flag untranslated texts (see below) |
+| `yarn qa:crud` | create → verify → delete a `qa-crud-*` stream; self-cleaning, warns loudly on leftovers. Other entities: `node dev/qa/crud.cjs <streams\|dashboards\|all>` (dashboards WIP, see below) |
+
+Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs [streams|dashboards|all] [locale]`.
+
+## Untranslated detection
+
+For non-en locales, visible text nodes that exactly match an **en-US catalog
+value** while the target locale's catalog has no value equal to it are reported
+as candidates (`untranslated-candidates.json` in the output dir). Key-like
+strings (`streams.delete.title`) are reported separately. Two filters keep the
+signal clean:
+
+- `KEY_RE` only matches dot-separated purely-alphabetic words, so data values
+  (hostnames, `org.graylog.*` FQCNs, sizes, UUIDs) are not flagged as keys;
+- a per-locale `WHITELIST` in `crawl.cjs` holds product names (`Content Packs`,
+  maintainer decision 2026-12-25) and loanwords awaiting reviewer ratification
+  (pl `Load balancer`) — drop an entry once the catalog value changes.
+
+Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
+(dev-server SPA fallback serves `index.html` for the auxiliary entry's missing
+lazy chunk — pre-existing, see the `dev-start.md` cheat-sheet).
+
+## CRUD driver contract
+
+Entities are created with a unique `qa-crud-<entity>-<stamp>` name, verified,
+then deleted through the real UI (bulk-select → Bulk actions → Delete →
+ConfirmDialog). Cleanup always runs; a leftover entity prints a `WARNING` with
+its name and URL and makes the run exit non-zero. Adding an entity = one entry
+in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
+buttons, inputs and a body snippet to make iteration fast.
+
+Coverage: **streams** works end-to-end. **dashboards** is WIP — `/dashboards/new`
+opens the dashboard editor (no title input; the title lives inside the editor),
+so `create()` needs editor-specific handling before it joins the default set.
+Inputs and sources/fleets are not yet covered: their wizards need type-specific
+form handling (tracked in the review queue, not silently skipped).
+
+Dev-server note: create forms and editors are lazy chunks; on a cold dev server
+they compile for seconds to minutes, so the driver waits on route/input
+conditions with 90 s timeouts rather than fixed sleeps.

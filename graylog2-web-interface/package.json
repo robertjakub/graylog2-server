@@ -12,6 +12,9 @@
   "scripts": {
     "start": "webpack serve -c webpack.bundled.ts",
     "start:preflight": "webpack serve -c webpack.preflight.ts",
+    "qa:crawl": "node dev/qa/crawl.cjs",
+    "qa:crawl:pl": "node dev/qa/crawl.cjs pl",
+    "qa:crud": "node dev/qa/crud.cjs",
     "build": "cross-env disable_plugins=true webpack --config webpack.bundled.ts",
     "build:preflight": "cross-env webpack --config webpack.preflight.ts",
     "build:stats": "cross-env disable_plugins=true webpack --profile --json > ./webpack/stats-$(git rev-parse --abbrev-ref HEAD).json",

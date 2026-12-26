@@ -586,3 +586,41 @@ modal, all clean. One benign quirk: the page-size selector ("10 Rows" /
 (a menu opens) but the harvest's `length >= 4` char minimum filters the
 short numeric items ("20", "50", "100"). Not a bug, not a leak; do not
 re-debug.
+
+## Raw-strings walker widened to .ts + quick-jump nav-description leak (2026-12-26)
+
+The detector walker (dev/i18n/rawStrings.js) now scans .ts as well as .tsx
+(excluding .test/.spec/.d.ts), parsing .ts with ScriptKind.TS so `<Type>`
+casts are not misread as JSX. It scans 3,444 files (1,242 .ts + 2,202
+.tsx). Result: ZERO new findings — there are no R5 validation strings in
+.ts files (validation lives in .tsx forms/components) and no R3 native
+dialogs in .ts. The ".ts validation modules uns scanned" gap is therefore
+closed (there was nothing to find); the widening future-proofs the
+detector and covers R3/R5 in .ts logic files.
+
+The .ts files DO carry raw display strings, but they are the recorded
+object-constant-indirection class (a literal in a const object reaching a
+display prop) — invisible to R1-R5 by design. Tracing one surfaced a REAL
+leak: the plugin pageNavigation descriptions (bindings.ts — 'Lookup
+Tables', 'Data Adapters', 'Users Overview', …; these HAVE catalog keys,
+e.g. fr "Tables de lookup", de "Lookup-Tabellen") flow raw through the
+quick-jump chain:
+
+```
+bindings.ts            description: 'Lookup Tables'   (raw literal)
+  -> useNavItems.ts      title: item.description        (no translate)
+  -> useQuickJumpSearch  feeds the search results
+  -> SearchResultEntry.tsx:149  {item.title}            (raw render)
+```
+
+so the quick-jump (Ctrl+K) palette shows English nav labels under de/fr.
+The crawl harness never opens quick-jump, so this escaped every gate.
+
+NOT fixed here — it is the object-constant-indirection class (not R5), and
+the fix has architectural subtleties: SearchResultEntry renders BOTH nav
+catalog-ids AND entity data-names (stream/dashboard titles), so a blanket
+translate() at the render site would mistranslate entity names. The
+surgical fix is translate() in useNavItems (nav/menu titles only) plus
+handling the compound `${group} / ${page}` titles (useNavItems ~204/226).
+Needs a focused change with a decision on the fix site — flagged for the
+maintainer.

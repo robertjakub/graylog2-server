@@ -624,3 +624,19 @@ only class 1 was actionable in this batch:
     marked). The NO-POPOVER DIAG dump stays as a permanent diagnostic.
     Item 16's "ancestor-class match misses popover internals" hypothesis was
     wrong — the match was fine all along.
+24. **Raw-strings walker widened to .ts (recorded gap)**: the detector now
+    scans .ts as well as .tsx (excluding .test/.spec/.d.ts), parsing .ts
+    with ScriptKind.TS — 3,444 files (1,242 .ts + 2,202 .tsx). ZERO new
+    findings: no R5 validation strings exist in .ts files (validation is in
+    .tsx forms/components), so the ".ts validation modules uns scanned" gap
+    is closed (there was nothing to find); the widening future-proofs the
+    detector and covers R3/R5 in .ts logic files. Gates: jest src/i18n
+    42/42, tsgo clean. Discovery while tracing the .ts scan: the plugin
+    pageNavigation descriptions (bindings.ts — catalog-keyed: 'Lookup
+    Tables' etc.) render UNTRANSLATED in the quick-jump palette (raw literal
+    -> useNavItems `title: item.description` -> SearchResultEntry `{item.title}`,
+    no translate anywhere in the chain); the crawl harness never opens
+    quick-jump, so it escaped every gate. Object-constant-indirection class
+    (not R5); the fix has subtleties (SearchResultEntry renders nav ids AND
+    entity data-names; compound titles) — flagged for a focused change, not
+    fixed here.

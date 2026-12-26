@@ -2831,3 +2831,16 @@ link counted as a control — were each fixed (evaluate-polling, a 2.5s
 post-nav settle, excluding target=_blank/cross-origin links). /streams now
 harvests Columns 18 / More 9 / add 3 / row-menus 11 menu items, all clean.
 The NO-POPOVER DIAG dump stays as a permanent diagnostic.
+
+2026-12-26 (cont.) — The raw-strings walker was widened from .tsx-only to
+.ts + .tsx (ScriptKind.TS for .ts), scanning 3,444 files. Zero new
+findings: no R5 validation strings live in .ts (validation is in .tsx
+forms) — the ".ts validation modules uns scanned" gap is closed (there was
+nothing to find); the widening future-proofs the detector and covers R3/R5
+in .ts logic files. Tracing the .ts scan surfaced a real leak: the plugin
+pageNavigation descriptions (bindings.ts, catalog-keyed) render
+untranslated in the quick-jump palette (raw literal -> useNavItems title ->
+SearchResultEntry raw render); the crawl harness never opens quick-jump, so
+it escaped every gate. Object-constant-indirection class — flagged for a
+focused fix (nav ids vs entity data-names, compound titles), not addressed
+here.

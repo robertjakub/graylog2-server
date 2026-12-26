@@ -39,8 +39,9 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
   const routes = await harvestMenuRoutes(page);
   console.log('locale:', locale, 'harvested routes:', routes.size);
 
+  const DIR = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', pl: 'pl-PL' };
   const en = loadCatalog('en-US');
-  const target = locale === 'en' ? en : loadCatalog(locale);
+  const target = locale === 'en' ? en : loadCatalog(DIR[locale]);
   const whitelist = new Set(WHITELIST[locale] || []);
   const untranslated = new Map();
   const keyLike = [];
@@ -71,6 +72,10 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
             if (!el) continue;
             const cs = getComputedStyle(el);
             if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+            // icon-only controls render their material ligature as text ('search',
+            // 'notifications'): not translatable labels, skip them
+            const ctl = el.closest('button, a');
+            if (ctl && (ctl.textContent || '').trim() === t) continue;
             out.push(t);
           }
           return out;

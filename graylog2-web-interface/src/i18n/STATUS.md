@@ -256,3 +256,21 @@ Each earned the hard way:
   The tracking worksheet was dropped after close-out; the native-review queue moved
   to *Open items* above, the RelativeRangeValueInput adjudications to `HISTORY.md`.
 
+## Visual-QA candidate queue (pl-PL crawl, 2026-12-26)
+
+The `dev/qa` crawler's untranslated candidates decompose into four classes;
+only class 1 was actionable in this batch:
+
+1. **Fixed:** raw literals that bypass `t()` — teaser dialog `Close` button
+   (`TeaserPageLayout`), user segmented-control labels (`editableUserSegments`
+   module-scope constant, wrapped at both render sites; new key
+   `Teams & Roles` ×5 locales, provisional in the review packets).
+2. **Unresolved, needs manual repro:** `seconds`/`days` on the index-set
+   pages. Moment's locale *is* synced (`i18n/momentLocale.ts`), so the cause
+   is still unknown — reproduce by hand before fixing.
+3. **Detector blind spot:** raw marketing/copy strings that are not catalog
+   values at all (security teaser feature bullets, `UserActivity` page copy).
+   The value-based crawler cannot see them; tracked in `IDEAs.md`.
+4. **Not a web gap:** backend-provided content (Graylog Security demo
+   dashboard titles and feature bullets, collector input-type titles,
+   index-set names). Ignore in future crawls.

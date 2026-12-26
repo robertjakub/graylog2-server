@@ -2217,3 +2217,17 @@ locale:
 `pages.json` value while de and fr both kept “Content Packs” / “Content Pack” and 35
 other pl values kept it English. Corrected to the English term.
 
+## QA-driven leak batch (2026-12-26)
+
+First live runs of the committed `dev/qa` harness against pl-PL produced 26
+untranslated candidates. Classification (see `STATUS.md → Visual-QA candidate
+queue`) fixed the two genuine frontend leaks: `TeaserPageLayout`'s
+`btnConfirmText="Close"` and the user segmented-control labels from the
+module-scope `editableUserSegments` constant (wrapped at the `UserDetails`
+and `UserEdit` render sites; new key `Teams & Roles` added to all five
+locales, en-GB re-derived, de/pl/fr values provisional in the review
+packets). The crawler itself gained an ancestor-visibility fix
+(`getClientRects`) after hidden-dropdown duplicates proved the parent-only
+filter insufficient. `seconds`/`days` on index-set pages remain unresolved
+despite the existing `momentLocale` sync; raw marketing copy (teaser bullets)
+is a documented detector blind spot; the rest is backend-provided content.

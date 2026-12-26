@@ -109,6 +109,10 @@ Gate-clean but provisional until your sign-off. Cross-references:
 - [ ] CollectorsAdministrationFilters — raw `OS` dropdown-trigger label: keep
       `OS` or localize ⚠ (detector-adjudicated as non-prose meanwhile)
 
+- [ ] UserDetails/UserEdit SegmentedControl — new key `Teams & Roles`
+      (pl-PL *Zespoły i role* ⚠ provisional; added 2026-12-26 from the pl-PL crawl
+      candidate list; the raw module-scope label constant was wrapped at
+      the render sites)
 ## Appendix: termAudit.js output (pl-PL)
 
 ```

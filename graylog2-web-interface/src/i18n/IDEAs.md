@@ -351,3 +351,21 @@ hook). Options, in preference order:
 
 Option 1 is the better default; verify no call site depends on English output
 (e.g. tests asserting "7 days") before switching.
+
+## Raw label/marketing constants bypass t() and value-based crawlers
+
+Two leak classes escaped every gate in the i18n migration:
+
+1. **Module-scope label constants** (`editableUserSegments` in
+   `components/users/UserDetails/UserDetails.tsx`) hold raw ids that only get
+   translated if a render site wraps them. Fixed there by mapping labels
+   through `t()`/`translate()` at the `SegmentedControl` usage. Audit queue of
+   the same shape: threatintel adapter fieldsets (`AbuseChRansomAdapterFieldSet`
+   `Domain/URL/IP blocklist`, `OTXAdapterFieldSet` `IP Auto-Detect` …) — check
+   their render sites before assuming they leak.
+2. **Raw marketing/copy strings that are not catalog values** (security teaser
+   feature bullets in `TeaserPageLayout`, `UserActivity` page descriptions).
+   The `dev/qa` crawler matches displayed text against en-US catalog values,
+   so strings absent from the catalog are invisible to it; the JSX raw-string
+   gate does not scan array/constant literals. Translating marketing copy is a
+   product decision — queue for the maintainer, do not auto-translate.

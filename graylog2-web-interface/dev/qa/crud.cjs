@@ -920,6 +920,33 @@ const DEFAULT_ENTITIES = ['streams', 'dashboards'];
   await page.setViewport({ width: 1440, height: 900 });
   await login(page, { locale });
 
+  // Toast capture: a read-only MutationObserver records toast/alert text the
+  // moment it appears (toasts are transient); dumped and classified after
+  // each entity's create step. Survives navigations via evaluateOnNewDocument.
+  await page.evaluateOnNewDocument(() => {
+    window.__qaToasts = [];
+    const grab = () => {
+      try {
+        for (const el of document.querySelectorAll(
+          '[role="alert"], .toast, .alert, [class*="toast"], [class*="Toast"], [class*="notification"], [class*="Notification"]',
+        )) {
+          const t = (el.textContent || '').trim();
+          if (t && t.length >= 4 && t.length < 300 && !window.__qaToasts.includes(t)) window.__qaToasts.push(t);
+        }
+      } catch (e) {
+        /* best-effort */
+      }
+    };
+    const install = () => {
+      grab();
+      if (document.documentElement) {
+        new MutationObserver(grab).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+    else install();
+  });
+
   let failed = false;
   for (const entity of entities) {
     const adapter = ADAPTERS[entity];
@@ -938,6 +965,32 @@ const DEFAULT_ENTITIES = ['streams', 'dashboards'];
     } catch (e) {
       console.log('FAIL', entity, 'create/verify threw:', e.message);
       failed = true;
+    }
+    // toast harvest: classify everything the observer caught during create
+    try {
+      const fs = require('fs');
+      const path = require('path');
+      const msgDir = path.join(__dirname, '..', '..', 'src', 'i18n', 'messages');
+      const dirTag = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', pl: 'pl-PL' }[locale];
+      const loadVals = (loc) => {
+        const vals = new Set();
+        for (const f of fs.readdirSync(path.join(msgDir, loc))) {
+          if (!f.endsWith('.json')) continue;
+          for (const v of Object.values(JSON.parse(fs.readFileSync(path.join(msgDir, loc, f), 'utf8')))) vals.add(v);
+        }
+        return vals;
+      };
+      const enVals = loadVals('en-US');
+      const locVals = loadVals(dirTag);
+      const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
+      const toasts = await page.evaluate(() => window.__qaToasts || []);
+      const candidates = toasts.filter((t) => enVals.has(t) && !locVals.has(t) && !KEY_RE.test(t));
+      if (toasts.length) {
+        console.log('TOASTS', entity, toasts.length, 'captured;', candidates.length, 'candidate(s)');
+        for (const c of candidates) console.log('  TOAST-CANDIDATE', JSON.stringify(c.slice(0, 80)));
+      }
+    } catch (e) {
+      console.log('TOAST-HARVEST-FAIL', entity, String(e.message).slice(0, 60));
     }
     // self-cleaning: always attempt removal, report loudly if leftovers remain
     try {

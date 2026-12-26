@@ -133,6 +133,57 @@ async function discoverMode(route, locale) {
       findings.discovered.push({ trigger: label, candidates });
       console.log('DISCOVERED', JSON.stringify(label), '-> modal;', candidates.length, 'candidate(s)');
       for (const c of candidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+      // validation-error harvest: submit with empty required fields. Validation
+      // blocks the submit, so this is side-effect-safe ONLY when the modal
+      // actually has required fields ([required]/[aria-required] or a '* '
+      // label marker) — a form without them would submit for real and is left
+      // alone.
+      try {
+        const hasRequired = await page.evaluate(() => {
+          const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+            (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+          );
+          if (!dlg) return false;
+          return Boolean(
+            dlg.querySelector('[required], [aria-required="true"]') ||
+              Array.from(dlg.querySelectorAll('label')).some((l) => (l.textContent || '').trim().startsWith('*')),
+          );
+        });
+        if (hasRequired) {
+          const submitted = await page.evaluate(() => {
+            const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+              (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+            );
+            if (!dlg) return false;
+            const re = /^(create|save|add|confirm|ok|apply|submit|start|update|weiter|dalej|suivant|utwórz|utworz|zapisz|potwierdź|potwierdz|créer|creer|enregistrer|valider|démarrer|demarrer|aktualisieren|speichern|hinzufügen|hinzu|bestätigen|bestatigen|anwenden|starten)/i;
+            const btn = Array.from(dlg.querySelectorAll('button')).find((b) => b.getClientRects().length > 0 && !b.disabled && re.test((b.textContent || '').trim()));
+            if (!btn) return false;
+            btn.click();
+            return true;
+          });
+          if (submitted) {
+            await sleep(1200);
+            const errors = await page.evaluate(() => {
+              const dlg = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+                (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+              );
+              if (!dlg) return [];
+              const out = [];
+              for (const el of dlg.querySelectorAll('[class*="error"], [class*="invalid"], [role="alert"], .has-error')) {
+                const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+                if (t && t.length >= 4) out.push(t);
+              }
+              return Array.from(new Set(out));
+            });
+            const valCandidates = errors.filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
+            console.log('  VALIDATION', errors.length, 'error string(s);', valCandidates.length, 'candidate(s)');
+            for (const c of valCandidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+            if (valCandidates.length) findings.discovered.push({ trigger: `${label} (validation)`, candidates: valCandidates });
+          }
+        }
+      } catch (e) {
+        console.log('  VALIDATION-FAIL', String(e.message).slice(0, 60));
+      }
       await page.keyboard.press('Escape');
       await sleep(700);
       // make sure the modal actually closed before the next control: a
@@ -207,6 +258,37 @@ async function discoverMode(route, locale) {
     } else {
       findings.noModal.push(label);
       console.log('NO-MODAL', JSON.stringify(label));
+      // dropdown contents: a menu that opened without a modal still carries
+      // labels (column pickers, page-size menus, "more" menus) — harvest them
+      try {
+        // menu/dropdown content renders differently per widget: role-based
+        // menuitems (Bootstrap), and BUTTONs inside Mantine popovers (the
+        // column picker) — match by container class (case-insensitive) too
+        const menuItems = await page.evaluate(() => {
+          const inMenu = (el) => {
+            for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+              if (/popover|dropdown|menu/i.test((p.className || '').toString())) return true;
+            }
+            return false;
+          };
+          const out = [];
+          for (const el of document.querySelectorAll('button, li, [role="option"], [role="menuitem"]')) {
+            if (el.getClientRects().length === 0 || el.closest('header')) continue;
+            if (!inMenu(el)) continue;
+            const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+            if (t && t.length >= 4) out.push(t);
+          }
+          return Array.from(new Set(out));
+        });
+        const menuCandidates = menuItems.filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
+        if (menuItems.length) {
+          console.log('  MENU-ITEMS', menuItems.length, menuCandidates.length ? `(${menuCandidates.length} candidate(s))` : '(clean)');
+          for (const c of menuCandidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+          if (menuCandidates.length) findings.discovered.push({ trigger: `${label} (menu)`, candidates: menuCandidates });
+        }
+      } catch (e) {
+        console.log('  MENU-HARVEST-FAIL', String(e.message).slice(0, 60));
+      }
       await page.keyboard.press('Escape').catch(() => {});
       await sleep(400);
     }
@@ -330,6 +412,55 @@ async function discoverMode(route, locale) {
       console.log('CONTROL-FAIL', JSON.stringify(text), String(e.message).slice(0, 70));
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
       await sleep(2000);
+    }
+  }
+
+  // Row-level icon actions: table rows carry icon buttons whose labels are
+  // material ligatures (skipped in the page-level enumeration). Probe the
+  // first 2 rows' icons; destructive ligature names are never clicked.
+  // after goBack cycles the table re-mounts asynchronously — wait for it
+  await page
+    .waitForFunction(() => document.querySelectorAll('tbody tr').length > 0, { timeout: 8000 })
+    .catch(() => {});
+  const iconRowCount = await page.evaluate(() => Math.min(document.querySelectorAll('tbody tr').length, 2));
+  const ICON_DESTRUCTIVE_RE = /delete|remove|trash|stop|pause|close|disable|delet|entfernen|löschen|usuń|usun|supprimer|stoppen|arrêter|wstrzymaj|zatrzymaj/i;
+  for (let r = 0; r < iconRowCount; r++) {
+    // row action buttons are often hidden until the row is hovered
+    await page.hover(`tbody tr:nth-child(${r + 1})`).catch(() => {});
+    await sleep(400);
+    const icons = await page.evaluate((idx) => {
+      const tr = document.querySelectorAll('tbody tr')[idx];
+      if (!tr) return [];
+      return Array.from(
+        new Set(
+          Array.from(tr.querySelectorAll('button'))
+            .filter((b) => b.getClientRects().length > 0 && !b.disabled)
+            .map((b) => (b.textContent || '').trim())
+            .filter((t) => /^[a-z_]+$/i.test(t)),
+        ),
+      );
+    }, r);
+    console.log('ROW-ICONS', r, JSON.stringify(icons));
+    for (const icon of icons) {
+      if (ICON_DESTRUCTIVE_RE.test(icon)) {
+        console.log('SKIP-DESTRUCTIVE(icon)', JSON.stringify(icon));
+        findings.skipped.push(icon);
+        continue;
+      }
+      const urlBefore = page.url();
+      const ok = await page.evaluate((idx, name) => {
+        const tr = document.querySelectorAll('tbody tr')[idx];
+        if (!tr) return false;
+        const b = Array.from(tr.querySelectorAll('button')).find((x) => (x.textContent || '').trim() === name && x.getClientRects().length > 0 && !x.disabled);
+        if (!b) return false;
+        b.click();
+        return true;
+      }, r, icon);
+      if (!ok) {
+        console.log('GONE(icon)', JSON.stringify(icon));
+        continue;
+      }
+      await classifyAfterClick(`row[${r}] icon:${icon}`, urlBefore);
     }
   }
 

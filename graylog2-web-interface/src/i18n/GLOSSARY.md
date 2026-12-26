@@ -104,6 +104,11 @@ actually inflects it; if none does, it is a fixed name in §2.3. The dividing li
 not loanwords here: de-DE and fr-FR never decline them and pl-PL was normalized to
 match. `Enterprise`, `Content Pack` and `Security` likewise moved to §2.3 (⚠10).
 
+**Content Packs** (plural — the nav label and the content-pack page titles) is
+likewise a product name: kept English in every locale (maintainer decision
+2026-12-25). The pl-PL visual-QA crawler whitelists it accordingly; it is not an
+untranslated leak.
+
 ### 2.3 Fixed names — never translate
 
 The fixed-name list — Graylog · Enterprise · Data Lake · Data Node · Default Stream ·

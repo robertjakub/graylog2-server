@@ -144,6 +144,32 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Visual-QA gaps A/B/C: decisions and fixes
+
+The pl-PL visual-QA crawl (48 routes, menus DOM-harvested) flagged three
+untranslated texts; maintainer decisions and outcomes:
+
+- **Gap A `Content Packs`** — product name, kept English in every locale. No code
+  change; GLOSSARY §2.2 note + crawler whitelist entry.
+- **Gap B wizard `Next`** — `MigrationStepTriggerButtonToolbar` rendered
+  `MIGRATION_ACTIONS[step]?.label || 'Next'` as plain strings; now a literal
+  `t()` switch per step (variableIds-gate safe) covering the four action labels
+  plus the `Next` fallback (de *Weiter*, fr *Suivant*, pl *Dalej* already in
+  catalog). Four new datanode.json keys ×4 locales for the labels (provisional,
+  queued for review); the en source typo "compatibilty" was corrected to
+  "compatibility" in the key id. The switch uses
+  `SHOW_DIRECTORY_COMPATIBILITY_CHECK` (the `MigrationActions` union member)
+  because `MIGRATION_ACTIONS`'s object key `RUN_DIRECTORY_COMPATIBILITY_CHECK`
+  is unreachable from typed `nextSteps` — a pre-existing mismatch, left alone.
+- **Gap C `Load balancer`** — two defects: `GraylogNodeActions` used
+  `t('Load Balancer')` (case-mismatched key → raw-key fallback in every locale),
+  fixed to `t('Load balancer')`; the remaining visible node is the entity-table
+  column header, which already goes through `t(columnLabel)` — the pl-PL value is
+  the English loanword, a terminology question (review queue), not a code leak.
+  The crawler whitelists the string until a pl term is ratified.
+
+Re-crawl: untranslated candidates 3 → 0 (fixes + whitelist); full jest 946/946.
+
 ## 2026-12-25 — Known-noise cleanup: eslint adjudications + the DataNode "flakes"
 
 Two corrections and fixes. (1) The four pre-existing eslint errors are gone:

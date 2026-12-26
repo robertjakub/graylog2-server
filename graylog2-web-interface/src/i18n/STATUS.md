@@ -224,6 +224,13 @@ Each earned the hard way:
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the
        ratified Von/Bis + Od/Do terms; fr *début*/*fin* ⚠)
      - Related, not Batch B: `collectors.json:202` (de/pl/fr ⚠ provisional)
+     - Datanode-migration wizard labels (⚠ provisional 2026-12-26): `Configure
+       certificate renewal policy`, `Go to migration steps`, `Run directory
+       compatibility check`, `Provision Data Nodes with certificates` (de/fr/pl
+       values machine-drafted; the en source typo "compatibilty" was corrected
+       to "compatibility" in the key id)
+     - `Load balancer` — pl-PL keeps the English loanword ⚠ (fr *Répartiteur de
+       charge*, de *Load Balancer* are translated); reviewer to ratify a pl term
      - CollectorsAdministrationFilters — the raw `OS` dropdown-trigger label
        (the surrounding "Filter by OS" strings are translated via t());
        keep the acronym or localize per language (de OS / pl OS / fr OS or

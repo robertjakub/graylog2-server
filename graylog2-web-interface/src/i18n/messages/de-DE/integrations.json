@@ -302,5 +302,17 @@
   "HTTP Connection Timeout": "HTTP-Verbindungs-Timeout",
   "OVERVIEW": "ÜBERSICHT",
   "Toggle {label} field input": "{label}-Feldeingabe umschalten",
-  "If enabled, no new messages will be read from this input until the {productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.": "Wenn aktiviert, werden aus diesem Input keine neuen Nachrichten gelesen, bis der {productName}-Server seine Nachrichtenlast aufgeholt hat. Dies ist typischerweise nützlich für Inputs, die aus Dateien oder Message-Queue-Systemen wie AMQP oder Kafka lesen. Wenn Sie regelmäßig ein externes System abfragen (z. B. via HTTP), sollten Sie dies normalerweise deaktiviert lassen."
+  "If enabled, no new messages will be read from this input until the {productName} server catches up with its message load. This is typically useful for inputs reading from files or message queue systems like AMQP or Kafka. If you regularly poll an external system, e.g. via HTTP, you normally want to leave this disabled.": "Wenn aktiviert, werden aus diesem Input keine neuen Nachrichten gelesen, bis der {productName}-Server seine Nachrichtenlast aufgeholt hat. Dies ist typischerweise nützlich für Inputs, die aus Dateien oder Message-Queue-Systemen wie AMQP oder Kafka lesen. Wenn Sie regelmäßig ein externes System abfragen (z. B. via HTTP), sollten Sie dies normalerweise deaktiviert lassen.",
+  "Domain blocklist": "Domain-Blockliste",
+  "URL blocklist": "URL-Blockliste",
+  "IP blocklist": "IP-Blockliste",
+  "IP Auto-Detect": "IP-Auto-Erkennung",
+  "IP v4": "IP v4",
+  "IP v6": "IP v6",
+  "Domain": "Domäne",
+  "File": "Datei",
+  "URL": "URL",
+  "CVE": "CVE",
+  "NIDS": "NIDS",
+  "Correlation-Rule": "Korrelationsregel"
 }

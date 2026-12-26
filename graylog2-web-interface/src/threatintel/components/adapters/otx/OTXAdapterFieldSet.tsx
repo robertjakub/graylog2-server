@@ -72,7 +72,7 @@ const OTXAdapterFieldSet = ({ updateConfig, config, handleFormEvent, validationS
         <Select
           placeholder={translate('Select indicator')}
           clearable={false}
-          options={OTX_INDICATORS}
+          options={OTX_INDICATORS.map((o) => ({ ...o, label: translate(o.label) }))}
           onChange={handleSelect('indicator')}
           value={config.indicator}
         />

@@ -76,7 +76,7 @@ class AbuseChRansomAdapterFieldSet extends React.Component<
           <Select
             placeholder={translate('Select the type of blocklist')}
             clearable={false}
-            options={blocklistTypes}
+            options={blocklistTypes.map((o) => ({ ...o, label: translate(o.label) }))}
             onChange={this._onBlocklistTypeSelect}
             value={config.blocklist_type}
           />

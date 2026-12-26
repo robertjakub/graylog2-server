@@ -110,6 +110,10 @@ Gate-clean but provisional until your sign-off. Cross-references:
       (de-DE *Teams & Rollen* ⚠ provisional; added 2026-12-26 from the pl-PL crawl
       candidate list; the raw module-scope label constant was wrapped at
       the render sites)
+- [ ] threatintel adapter option labels — 12 new keys (2026-12-26), provisional:
+      Domain/URL/IP blocklist, IP Auto-Detect, IP v4, IP v6, Domain, File, URL,
+      CVE, NIDS, Correlation-Rule — de-DE: Domain-Blockliste / URL-Blockliste / IP-Blockliste / IP-Auto-Erkennung / IP v4 / IP v6 / Domäne / Datei / URL / CVE / NIDS / Korrelationsregel
+
 ## Appendix: termAudit.js output
 
 ```

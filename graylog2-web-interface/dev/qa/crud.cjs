@@ -115,11 +115,11 @@ const ADAPTERS = {
       await sleep(800);
       if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
       await sleep(700);
-      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń|supprimer/i))) return false;
+      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|löschen|usuń|supprimer/i))) return false;
       await sleep(1200);
       const dlg = await page.$('[role="dialog"]');
       if (!dlg) return false;
-      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|usuń|supprimer)$/i));
+      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|löschen|usuń|supprimer)$/i));
     },
   },
   dashboards: {
@@ -181,11 +181,11 @@ const ADAPTERS = {
       await sleep(800);
       if (!(await clickByText(page, 'button', /bulk actions|massenaktionen|akcje masowe|actions groupées/i))) return false;
       await sleep(700);
-      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|usuń|supprimer/i))) return false;
+      if (!(await clickByText(page, '[role="menuitem"]', /delete|entfernen|löschen|usuń|supprimer/i))) return false;
       await sleep(1200);
       const dlg = await page.$('[role="dialog"]');
       if (!dlg) return false;
-      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|usuń|supprimer)$/i));
+      return Boolean(await clickByText(page, '[role="dialog"] button', /^(delete|entfernen|löschen|usuń|supprimer)$/i));
     },
   },
   inputs: {
@@ -252,7 +252,9 @@ const ADAPTERS = {
         el.dispatchEvent(new Event('change', { bubbles: true }));
       }, name, TITLE_SELECTOR);
       await sleep(500);
-      if (!(await clickByText(page, 'button', /launch input|input starten|uruchom źródło|lancer l'entrée/i))) {
+      // exact text match: the de launch button ("Neuen Input starten") contains
+      // the de submit text ("Input starten") as a substring
+      if (!(await clickByText(page, 'button', /^(launch input|input starten|uruchom źródło|lancer l['’]entrée)$/i))) {
         await dumpControls(page, 'input create form');
         throw new Error('no Launch Input submit');
       }
@@ -278,8 +280,8 @@ const ADAPTERS = {
       if (!rowFound) return false;
       // Stop first if running: state controls render late, and stricter backends
       // refuse to delete running inputs. Poll briefly, then proceed either way.
-      const stopRe = 'stop input|input stoppen|zatrzymaj źródło|arrêter l\'entrée';
-      const startRe = 'start input|input starten|uruchom źródło|démarrer l\'entrée';
+      const stopRe = "stop input|input stoppen|zatrzymaj źródło|arrêter l['’]entrée";
+      const startRe = "start input|input starten|uruchom źródło|démarrer l['’]entrée";
       for (let i = 0; i < 10; i += 1) {
         const hasStop = await page.evaluate((n, re) => {
           const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
@@ -314,7 +316,7 @@ const ADAPTERS = {
       if (!moreClicked) return false;
       await sleep(1000);
       const delClicked = await page.evaluate(() => {
-        const els = Array.from(document.querySelectorAll('[role="menuitem"], li, button, a')).filter((x) => /delete input|input löschen|usuń źródło|supprimer l'entrée/i.test((x.textContent || '').trim()));
+        const els = Array.from(document.querySelectorAll('[role="menuitem"], li, button, a')).filter((x) => /delete input|input löschen|usuń źródło|supprimer l['’]entrée/i.test((x.textContent || '').trim()));
         const el = els[els.length - 1];
         if (!el) return false;
         el.click();
@@ -324,7 +326,7 @@ const ADAPTERS = {
       await sleep(1200);
       const confirmed = await page.evaluate(() => {
         const modals = Array.from(document.querySelectorAll('.mantine-Modal-content, [class*="Modal-content"]'));
-        const m = modals.find((x) => /deleting input|eingabe wird gelöscht|usuwanie źródła|suppression de l'entrée|do you really want to delete input|möchten sie das input|czy na pewno chcesz usunąć źródło|voulez-vous vraiment supprimer/i.test(x.textContent || ''));
+        const m = modals.find((x) => /deleting input|eingabe wird gelöscht|usuwanie źródła|suppression de l['’]entrée|do you really want to delete input|möchten sie das input|czy na pewno chcesz usunąć źródło|voulez-vous vraiment supprimer/i.test(x.textContent || ''));
         if (!m) return false;
         const btn = Array.from(m.querySelectorAll('button')).find((b) => /^(confirm|bestätigen|potwierdź|confirmer|delete|ok|yes)$/i.test((b.textContent || '').trim()));
         if (!btn) return false;

@@ -216,7 +216,7 @@ const QueryValidationDisplay = ({ queryStringErrors = undefined, validationExpla
       case 'INFO':
         return t('Toggle validation information');
       default:
-        return t('Toggle validation error explanation');
+        return t('Toggle validation error');
     }
   };
 

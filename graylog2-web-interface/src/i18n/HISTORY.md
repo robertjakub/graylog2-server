@@ -2844,3 +2844,17 @@ SearchResultEntry raw render); the crawl harness never opens quick-jump, so
 it escaped every gate. Object-constant-indirection class — flagged for a
 focused fix (nav ids vs entity data-names, compound titles), not addressed
 here.
+
+2026-12-26 (cont.) — The validation/toast positive case was proved at the
+logic level: the harvest classification (English catalog value absent from the
+locale) was tested against the real catalogs — translated strings classify
+clean, raw-English classifies as a candidate, identical en/de strings do not
+false-positive. The .ts walker widening then surfaced a discovery: R5 only
+matches direct property assignment (errors.title = '...'), missing the
+object-literal/spread form (errors = { ...errors, title: '...' }) — which
+hides 11 raw validation leaks across 8 files (TemplateForm, CAUpload,
+FilterRuleForm, IndexSetUpdateForm, AssignIndexSetModal, SettingsSection,
+AggregationExpressionValidation.ts). Those surfaces sit deeper than the
+discover crawl's create surfaces, so the validation harvest never visited them
+either. The fix (extend R5 + wrap the 11 + catalog keys + en-GB) is a full
+slice — flagged for the maintainer, not started.

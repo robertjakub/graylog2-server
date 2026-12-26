@@ -624,3 +624,51 @@ surgical fix is translate() in useNavItems (nav/menu titles only) plus
 handling the compound `${group} / ${page}` titles (useNavItems ~204/226).
 Needs a focused change with a decision on the fix site — flagged for the
 maintainer.
+
+## Classification proof + R5 syntax gap: 11 raw validation leaks (2026-12-26)
+
+Gap B (validation/toast positive case) — RESOLVED at the logic level: the
+harvest classification (`en.byValue[t] && !cat.values.has(t) && !KEY_RE.test(t)`,
+shared by the modal-crawl validation harvest and the crud toast capture) was
+proved against the real catalogs with a scratch script (since removed): a
+correctly-translated string (German under de-DE) classifies clean; the same
+string rendered raw-English classifies as a CANDIDATE; an identical en/de
+string ("Host") does not false-positive. The DOM-collection half was already
+proven (the /streams VALIDATION run harvested an error string). So the
+positive case is trustworthy: any rendered English catalog value missing from
+the locale is flagged. No real leak existed to observe end-to-end (migration
+complete) — until the .ts walker widening surfaced the following.
+
+DISCOVERY — the R5 rule has a syntax gap hiding 11 raw validation leaks.
+R5 (rawStrings.js ~329) only matches a PropertyAccess LHS — `errors.title =
+'...'`. It does NOT match the object-literal/spread assignment form
+`errors = { ...errors, title: '...' }` / `errors = { index_set_id: '...' }`,
+where the LHS is a plain identifier and the RHS an object literal. Grepping
+that blind spot found 11 raw validation strings (the FleetFormModal class,
+just a different syntax):
+
+```
+logic/alerts/AggregationExpressionValidation.ts:69        error={message:'Function must be set'}  (.ts!)
+indices/IndexSetTemplates/TemplateForm.tsx:189            shards:'Index Shards is required'
+indices/IndexSetTemplates/TemplateForm.tsx:204            retention_strategy_class:'Please select a retention strategy'
+indices/IndexSetTemplates/TemplateForm.tsx:208            rotation_strategy_class:'Please select a rotation strategy'
+datanode/DataNodeConfiguration/CAUpload.tsx:85            files:'Please upload a file.'
+datanode/DataNodeConfiguration/CAUpload.tsx:89            files:'Please upload only a single file.'
+streams/StreamDetails/output-filter/FilterRuleForm.tsx:42 title:'The "Title" field is required.'
+streams/StreamDetails/output-filter/FilterRuleForm.tsx:46 rule:'Rule needs to contain at least one condition.'
+streams/StreamDetails/routing-destination/IndexSetUpdateForm.tsx:50  index_set_id:'Index set is required'
+streams/StreamsOverview/BulkActions/AssignIndexSetModal.tsx:72       index_set_id:'Index set is required'
+users/UserEdit/SettingsSection.tsx:61                     startpage:'Please select an entity.'
+```
+
+'Index set is required' and 'Title is required' ARE in the catalog
+(common.json) — used raw, so they are leaks. 'The "Title" field is required.'
+is NOT in the catalog (raw + no key). These surfaces (output-filter,
+routing-destination, bulk-actions, templates, CA-upload, user-settings) are
+deeper than the discover crawl's create surfaces, so the validation harvest
+never visited them either — a coverage gap on top of the R5 syntax gap.
+
+Fix (a full slice, pending maintainer go): extend R5 to the object-literal/
+spread form, wrap the 11 strings in t() (adding catalog keys where missing,
+re-deriving en-GB), and consider pointing the validation harvest at these
+edit/bulk surfaces. NOT started — flagged for the maintainer.

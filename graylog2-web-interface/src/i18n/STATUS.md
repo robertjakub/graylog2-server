@@ -640,3 +640,21 @@ only class 1 was actionable in this batch:
     (not R5); the fix has subtleties (SearchResultEntry renders nav ids AND
     entity data-names; compound titles) — flagged for a focused change, not
     fixed here.
+25. **Validation/toast positive case proved + R5 syntax gap found (recorded
+    gap)**: the harvest classification (`en.byValue[t] && !cat.values.has(t)`,
+    shared by the validation harvest and toast capture) was proved against
+    the real catalogs — a translated string classifies clean, the same string
+    raw-English classifies as a CANDIDATE, an identical en/de string does not
+    false-positive; the DOM-collection half was already proven (/streams
+    VALIDATION run). Gap B closed at the logic level. The .ts walker widening
+    then surfaced a DISCOVERY: R5 only matches a PropertyAccess LHS
+    (`errors.title = '...'`), missing the object-literal/spread form
+    (`errors = { ...errors, title: '...' }`) — which hides 11 raw validation
+    leaks across 8 files (TemplateForm x3, CAUpload x2, FilterRuleForm x2,
+    IndexSetUpdateForm, AssignIndexSetModal, SettingsSection,
+    AggregationExpressionValidation.ts). 'Index set is required'/'Title is
+    required' are catalog-keyed (used raw = leaks); 'The "Title" field is
+    required.' is not. Those surfaces are deeper than the discover crawl's
+    create surfaces, so the validation harvest never visited them either. Fix
+    (extend R5 + wrap 11 + catalog + en-GB) is a full slice — flagged for the
+    maintainer, not started.

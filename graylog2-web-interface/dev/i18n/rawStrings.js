@@ -280,6 +280,28 @@ function analyzeFile(filePath) {
     return false;
   };
 
+  // R5 extension helper: scan an object literal bound to an errors-ish target
+  // for raw prose string values — the object-literal/spread assignment form
+  // (errors = { ...errors, title: '...' }) and the declaration form
+  // (const error = { message: '...' }) that the PropertyAccess-only check
+  // below misses. Nested object literals recurse (TemplateForm's
+  // index_set_config). Translated values are t()/translate() CallExpressions,
+  // not StringLiterals, so they skip naturally; spread elements are skipped.
+  const scanErrorObjectLiteral = (objNode, contextText) => {
+    for (const prop of objNode.properties) {
+      if (!ts.isPropertyAssignment(prop)) continue; // skips ...spread elements
+      const init = prop.initializer;
+      if (ts.isObjectLiteralExpression(init)) {
+        scanErrorObjectLiteral(init, contextText);
+        continue;
+      }
+      if ((ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) && /[A-Za-z]{3,}/.test(init.text)) {
+        const propName = ts.isIdentifier(prop.name) ? prop.name.text : prop.name.getText();
+        push('R5 raw-ts-validation-string', prop, `${contextText}.{${propName}}='${init.text.slice(0, 50)}'`);
+      }
+    }
+  };
+
   const visit = (node) => {
     // R1: raw JSX text inside display components
     if (ts.isJsxText(node)) {
@@ -335,7 +357,21 @@ function analyzeFile(filePath) {
         if ((/^errors?$/i.test(objName) || /error/i.test(propName)) && /[A-Za-z]{3,}/.test(rhs.text)) {
           push('R5 raw-ts-validation-string', node, `${lhs.getText()}=${rhs.text.slice(0, 60)}`);
         }
+      } else if (ts.isIdentifier(lhs) && /^errors?$/i.test(lhs.text) && ts.isObjectLiteralExpression(rhs)) {
+        // object-literal/spread assignment form: errors = { ...errors, title: '...' }
+        scanErrorObjectLiteral(rhs, lhs.text);
       }
+    }
+
+    // R5 extension: variable-declaration form — const error = { message: '...' }
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      /^errors?$/i.test(node.name.text) &&
+      node.initializer &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      scanErrorObjectLiteral(node.initializer, node.name.text);
     }
 
     // R4: prose JSX text interleaved with {expression} children

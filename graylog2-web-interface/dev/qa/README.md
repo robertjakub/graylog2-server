@@ -60,11 +60,24 @@ its name and URL and makes the run exit non-zero. Adding an entity = one entry
 in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
-Coverage: **streams** works end-to-end. **dashboards** is WIP — `/dashboards/new`
-opens the dashboard editor (no title input; the title lives inside the editor),
-so `create()` needs editor-specific handling before it joins the default set.
-Inputs and sources/fleets are not yet covered: their wizards need type-specific
-form handling (tracked in the review queue, not silently skipped).
+Coverage: **streams** works end-to-end. **dashboards**, **inputs** and
+sources/fleets are WIP; probe findings from 2026-12-26 headless runs:
+
+- **dashboards**: `/dashboards/new` opens the dashboard *editor* — no title
+  input anywhere; the title shows in the breadcrumb as "Unsaved Dashboard".
+  The toolbar has `Save` / `Save as` buttons, but a headless click on `Save`
+  produced no dialog and no inputs within the wait window (possibly disabled
+  until the dashboard has widgets, or a portal modal). Interactive
+  investigation needed before `create()` can work.
+- **inputs**: clicking `Launch new input` on `/system/inputs` produced neither
+  a modal nor a route change within the wait window; the page's
+  `react-select-*` input is the table's type *filter*, not a wizard select.
+  Row actions are `Stop input` / `More`. Re-probe with longer waits and a
+  `[role="dialog"]` check before writing the adapter.
+- **sources/fleets**: not probed yet.
+
+These are documented leads, not silently skipped gaps: each needs one more
+probe cycle before an adapter lands.
 
 Dev-server note: create forms and editors are lazy chunks; on a cold dev server
 they compile for seconds to minutes, so the driver waits on route/input

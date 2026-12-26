@@ -80,6 +80,10 @@ async function discoverMode(route, locale) {
     const out = [];
     for (const el of document.querySelectorAll('button, a[role="button"], a')) {
       if (el.closest('header') || !visible(el) || el.disabled) continue;
+      // External / new-tab links (e.g. documentation) are not in-page
+      // surfaces: clicking them opens a tab that pollutes the run, and their
+      // "menus" are other sites — exclude from the control set.
+      if (el.tagName === 'A' && (el.target === '_blank' || (el.href && !el.href.startsWith(location.origin)))) continue;
       const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
       if (!text || text.length < 3) continue;
       if (/^[a-z_]+$/.test(text)) continue; // material ligature icons
@@ -256,17 +260,56 @@ async function discoverMode(route, locale) {
       // Wait for a popover/menu to appear first; NO-POPOVER means the click
       // never opened one (timing or click-target issue).
       try {
-        const popoverUp = await page
-          .waitForFunction(
-            () =>
-              Array.from(
-                document.querySelectorAll('[class*="popover"], [class*="Popover"], [class*="dropdown"], [class*="menu"], [role="menu"]'),
-              ).some((el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0),
-            { timeout: 3000 },
-          )
-          .then(() => true)
-          .catch(() => false);
-        if (!popoverUp) console.log('  NO-POPOVER after click');
+        // Wait for NEW menu-like content — the harvest condition itself — so
+        // NO-POPOVER means the click genuinely opened nothing (the old wait
+        // matched pre-existing menus and was always true). Evaluate-based
+        // polling, not waitForFunction: after a re-navigation waitForFunction
+        // proved unreliable (bisected 2026-12-26 — timed out on elements a
+        // direct evaluate finds immediately).
+        let newMenuUp = false;
+        for (let i = 0; i < 6 && !newMenuUp; i++) {
+          newMenuUp = await page.evaluate(() => {
+            const inMenu = (el) => {
+              for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+                if (/popover|dropdown|menu/i.test((p.className || '').toString())) return true;
+              }
+              return false;
+            };
+            return Array.from(document.querySelectorAll('button, li, [role="option"], [role="menuitem"]')).some(
+              (el) => el.getClientRects().length > 0 && !el.closest('header') && !el.hasAttribute('data-qa-pre') && inMenu(el),
+            );
+          });
+          if (!newMenuUp) await sleep(500);
+        }
+        if (!newMenuUp) {
+          console.log('  NO-POPOVER after click');
+          const diag = await page.evaluate(() => {
+            const inMenu = (el) => {
+              for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+                if (/popover|dropdown|menu/i.test((p.className || '').toString())) return true;
+              }
+              return false;
+            };
+            const all = Array.from(document.querySelectorAll('button, li, [role="option"], [role="menuitem"]')).filter(
+              (el) => el.getClientRects().length > 0 && !el.closest('header'),
+            );
+            const menus = Array.from(
+              document.querySelectorAll('[class*="Menu-dropdown"], [role="menu"], [class*="dropdown-menu"], [class*="popover"], [class*="Popover"]'),
+            );
+            return {
+              menuContainers: menus.map((m) => ({
+                cls: (m.className || '').toString().slice(0, 40),
+                btns: m.querySelectorAll('button').length,
+                marked: m.querySelectorAll('button[data-qa-pre]').length,
+                h: m.offsetHeight,
+              })),
+              visibleInteractive: all.length,
+              unmarkedInMenu: all.filter((el) => !el.hasAttribute('data-qa-pre') && inMenu(el)).length,
+              markedInMenu: all.filter((el) => el.hasAttribute('data-qa-pre') && inMenu(el)).length,
+            };
+          });
+          console.log('  DIAG', JSON.stringify(diag));
+        }
         // menu/dropdown content renders differently per widget: role-based
         // menuitems (Bootstrap), and BUTTONs inside Mantine popovers (the
         // column picker) — match by container class (case-insensitive) too
@@ -407,14 +450,45 @@ async function discoverMode(route, locale) {
     // dropdown clicks don't open popovers — re-navigate between controls.
     if (!firstControl) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      // Settle: the control poll can catch elements in React's first render
+      // pass (pre-hydration) — clicking a half-mounted tree does nothing.
+      // A short settle lets the tree finish mounting before we touch it
+      // (bisected 2026-12-26: settle+pre-mark+click works, poll-only fails).
       await sleep(2500);
     }
     firstControl = false;
-    // Pre-mark visible menu-like elements so the NO-MODAL harvest can diff:
-    // only NEWLY visible items (the dropdown the click opened) are harvested.
+    // Control freshness: the control-set varies with load timing — poll for
+    // THIS control's button before clicking. Evaluate-based polling, not
+    // waitForFunction: with an argument after a re-navigation, waitForFunction
+    // timed out on elements a direct evaluate finds (bisected 2026-12-26).
+    let controlPresent = false;
+    for (let i = 0; i < 20 && !controlPresent; i++) {
+      controlPresent = await page.evaluate((t) =>
+        Array.from(document.querySelectorAll('button, a[role="button"], a')).some(
+          (x) =>
+            !x.closest('header') && x.getClientRects().length > 0 && !x.disabled &&
+            (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+        ),
+        text,
+      );
+      if (!controlPresent) await sleep(1000);
+    }
+    if (!controlPresent) {
+      console.log('GONE(control)', JSON.stringify(text));
+      continue;
+    }
+    // Pre-mark truly visible menu-like elements so the NO-MODAL harvest can
+    // diff: only NEWLY visible items (the dropdown the click opened) are
+    // harvested. checkVisibility (not just rects): Mantine keeps closed
+    // dropdown content mounted with visibility:hidden — rects exist, so a
+    // rects-only check marks the pre-rendered items and the open-menu diff
+    // then finds nothing (bisected 2026-12-26: mantine-Menu-dropdown, 18
+    // items, all pre-marked before the click).
     await page.evaluate(() => {
       document.querySelectorAll('[role="menuitem"], li, button, [role="option"]').forEach((el) => {
-        if (el.getClientRects().length > 0) el.setAttribute('data-qa-pre', '1');
+        if (el.getClientRects().length > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) {
+          el.setAttribute('data-qa-pre', '1');
+        }
       });
     });
     const urlBefore = page.url();
@@ -504,7 +578,9 @@ async function discoverMode(route, locale) {
       document
         .querySelectorAll('[role="menuitem"], [role="menu"] li, [class*="menu"] li, ul li')
         .forEach((el) => {
-          if (el.getClientRects().length > 0) el.setAttribute('data-qa-pre', '1');
+          if (el.getClientRects().length > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) {
+            el.setAttribute('data-qa-pre', '1');
+          }
         });
     });
     const opened = await page.evaluate((idx) => {

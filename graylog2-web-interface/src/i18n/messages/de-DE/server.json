@@ -266,5 +266,7 @@
   "be present": "vorhanden sein",
   "contain": "enthalten",
   "always match": "immer passt",
-  "match input": "Input entspricht"
+  "match input": "Input entspricht",
+  "Hide Scratchpad": "Scratchpad ausblenden",
+  "Show Scratchpad": "Scratchpad anzeigen"
 }

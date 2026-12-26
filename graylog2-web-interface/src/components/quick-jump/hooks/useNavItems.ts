@@ -15,9 +15,9 @@
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
 import { useContext, useMemo } from 'react';
-import { translate } from 'i18n/translate';
 import type { Permission } from 'graylog-web-plugin/plugin';
 
+import { translate } from 'i18n/translate';
 import usePluginEntities from 'hooks/usePluginEntities';
 import { PAGE_TYPE, ACTION_TYPE, LINK_TYPE } from 'components/quick-jump/Constants';
 import usePermissions from 'hooks/usePermissions';
@@ -94,7 +94,7 @@ const useQuickJumpActions = (): SearchResultItem[] => {
     },
     {
       type: ACTION_TYPE,
-      title: `${isScratchpadVisible ? 'Hide' : 'Show'} Scratchpad`,
+      title: translate(isScratchpadVisible ? 'Hide Scratchpad' : 'Show Scratchpad'),
       action: ({ toggleScratchpad }) => {
         toggleScratchpad();
       },
@@ -128,7 +128,7 @@ const useQuickJumpLinks = () => {
     },
     {
       type: PAGE_TYPE,
-      title: 'Welcome',
+      title: translate('Welcome'),
       link: Routes.WELCOME,
     },
   ];
@@ -145,14 +145,14 @@ const useHelpMenuItems = () => {
         return {
           type: LINK_TYPE,
           externalLink: item.externalLink,
-          title: item.description,
+          title: translate(item.description),
         };
       }
 
       if ('action' in item) {
         return {
           type: ACTION_TYPE,
-          title: item.description,
+          title: translate(item.description),
           action: item.action,
         };
       }
@@ -160,7 +160,7 @@ const useHelpMenuItems = () => {
       if ('path' in item) {
         return {
           type: PAGE_TYPE,
-          title: item.description,
+          title: translate(item.description),
           link: prefixUrl(item.path),
         };
       }
@@ -196,12 +196,12 @@ const useMainNavigationItems = () => {
     }
 
     if (!('children' in item)) {
-      return [item];
+      return [{ ...item, description: translate(item.description) }];
     }
 
     return visibleChildren.map<BaseNavigationItem>((child) => ({
       ...child,
-      description: `${item.description} / ${child.description}`,
+      description: `${translate(item.description)} / ${translate(child.description)}`,
     }));
   });
 
@@ -223,7 +223,7 @@ const usePageNavigationItems = () => {
       )
       .filter((page) => isPermitted(page.permissions))
       .slice(1)
-      .map((page) => ({ type: PAGE_TYPE, link: page.path, title: `${group.description} / ${page.description}` })),
+      .map((page) => ({ type: PAGE_TYPE, link: page.path, title: `${translate(group.description)} / ${translate(page.description)}` })),
   );
 };
 

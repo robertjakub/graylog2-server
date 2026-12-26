@@ -73,7 +73,7 @@ const IndexSetDetailsSection = ({ indexSet }: Props) => (
           <dd>{indexSet.replicas}</dd>
         </HideOnCloud>
         <dt>{translate('Field type refresh interval:')}</dt>
-        <dd>{indexSet.field_type_refresh_interval / 1000.0} seconds</dd>
+        <dd>{translate('{count, plural, one{# second} other{# seconds}}', { count: indexSet.field_type_refresh_interval / 1000.0 })}</dd>
         <dt>{translate('Field type profile:')}</dt>
         <dd>
           <FieldTypeProfileCell profileId={indexSet.field_type_profile} />

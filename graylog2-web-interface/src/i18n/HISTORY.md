@@ -2244,3 +2244,18 @@ across all five locales (en-GB re-derived), using the §2.5 glossary terms
 the review packets. `seconds`/`days` from the crawl were root-caused to
 `TimeUnitInput`'s raw uppercase unit tokens at three call sites (fix queued in
 `STATUS.md`), not to the moment locale, which is correctly plumbed.
+
+## unit-word leak batch (2026-12-26)
+
+The `seconds`/`days` crawl candidates were root-caused by hand repro (the
+`TimeUnitInput` hypothesis from the previous entry was wrong — that component
+already translates its labels). The real cause was raw unit-word
+concatenation in five places: `formatRefreshInterval` in `TemplateDetails`,
+`IndexSetDetails`, `IndexSetsOverview/expanded-sections/IndexSetDetailsSection`,
+`IndexSetsOverview/ColumnRenderers` and `DataTieringSummary` (max+min). All
+five now render the pre-existing ICU plural keys (`one{# second}`,
+`one{# minute}`, `one{# day}` families, present in all five locales), so no
+new keys were needed. Verified live on pl-PL: "5 sekund", "40 dni",
+"30 dni". `DataTieringVisualisation`'s "Deleted/Archived and deleted after
+{count} days" sentence stays in the class-3 blind-spot queue (needs
+parameterized keys with per-locale grammar).

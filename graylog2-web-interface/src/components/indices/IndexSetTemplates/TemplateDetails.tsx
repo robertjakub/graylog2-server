@@ -34,6 +34,7 @@ import type { IndexSetTemplate } from 'components/indices/IndexSetTemplates/type
 import usePluginEntities from 'hooks/usePluginEntities';
 import AppConfig from 'util/AppConfig';
 import { DEFAULT_FIELD_LIMIT } from 'components/indices/helpers/fieldLimit';
+import { translate } from 'i18n/translate';
 import useTranslation from 'i18n/useTranslation';
 
 type Props = {
@@ -93,10 +94,10 @@ const formatRefreshInterval = (intervalInMs: number) => {
   const intervalInSeconds = intervalInMs / 1000;
 
   if (intervalInSeconds > 60) {
-    return `${intervalInSeconds / 60} minutes`;
+    return translate('{count, plural, one{# minute} other{# minutes}}', { count: intervalInSeconds / 60 });
   }
 
-  return `${intervalInSeconds} seconds`;
+  return translate('{count, plural, one{# second} other{# seconds}}', { count: intervalInSeconds });
 };
 
 const TemplateDetails = ({ template, showDescription = false }: Props) => {

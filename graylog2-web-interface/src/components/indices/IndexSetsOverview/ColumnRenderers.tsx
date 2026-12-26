@@ -75,7 +75,7 @@ const customColumnRenderers = (
     },
     field_type_refresh_interval: {
       renderCell: (_interval: unknown, indexSet: IndexSetEntity) => (
-        <>{indexSet.field_type_refresh_interval / 1000.0} seconds</>
+        <>{translate('{count, plural, one{# second} other{# seconds}}', { count: indexSet.field_type_refresh_interval / 1000.0 })}</>
       ),
       staticWidth: 'matchHeader',
       textAlign: 'right',

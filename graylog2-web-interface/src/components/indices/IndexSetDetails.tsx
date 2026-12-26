@@ -51,7 +51,7 @@ const IndexSetDetails = ({ indexSet }: Props) => {
             <dd>{indexSet.replicas}</dd>
           </HideOnCloud>
           <dt>{t('Field type refresh interval:')}</dt>
-          <dd>{indexSet.field_type_refresh_interval / 1000.0} seconds</dd>
+          <dd>{t('{count, plural, one{# second} other{# seconds}}', { count: indexSet.field_type_refresh_interval / 1000.0 })}</dd>
           <dt>{t('Field type profile:')}</dt>
           {!isFetching && (
             <dd>

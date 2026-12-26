@@ -267,16 +267,19 @@ only class 1 was actionable in this batch:
    `Teams & Roles` ×5 locales, provisional in the review packets). Threatintel
    adapter labels (same raw-constant class) fixed 2026-12-26: wrapped at the
    render sites, 12 keys added, provisional in the review packets.
-2. **Root-caused 2026-12-26, fix queued:** `seconds`/`days` on the index-set
-   pages. Moment's locale *is* synced (`i18n/momentLocale.ts`); the cause is
-   `TimeUnitInput` call sites passing raw uppercase unit tokens
-   (`units={['SECONDS', 'MINUTES', 'HOURS', 'DAYS']}` in `GeoIpResolverConfig`,
-   `IndexSetConfigurationForm`, `IndexSetTemplates/TemplateForm`) plus moment
-   `humanize()` paths; the fix translates units inside/around `TimeUnitInput`
-   across all call sites — queued, not guessed.
+2. **Fixed 2026-12-26 (first root-cause guess was wrong):** `seconds`/`days`
+   on the index-set pages. `TimeUnitInput` was a red herring — it already
+   translates its labels. The real cause: raw unit-word concatenation in five
+   places (`formatRefreshInterval` in `TemplateDetails`, `IndexSetDetails`,
+   `IndexSetDetailsSection`, `IndexSetsOverview/ColumnRenderers`,
+   `DataTieringSummary` ×2). All now render the pre-existing ICU plural keys
+   (`{count, plural, one{# second}…}` / `{… one{# day}…}`), verified live on
+   pl-PL ("5 sekund", "40 dni").
 3. **Detector blind spot:** raw marketing/copy strings that are not catalog
-   values at all (security teaser feature bullets, `UserActivity` page copy).
-   The value-based crawler cannot see them; tracked in `IDEAs.md`.
+   values at all (security teaser feature bullets, `UserActivity` page copy,
+   `DataTieringVisualisation`'s "Deleted/Archived and deleted after {count} days"
+   sentence — needs parameterized keys ×4 locales). The value-based crawler
+   cannot see them; tracked in `IDEAs.md`.
 4. **Not a web gap:** backend-provided content (Graylog Security demo
    dashboard titles and feature bullets, collector input-type titles,
    index-set names). Ignore in future crawls.

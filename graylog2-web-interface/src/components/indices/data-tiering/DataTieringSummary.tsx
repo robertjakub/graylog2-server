@@ -30,9 +30,9 @@ const DataTieringSummary = ({ config }: Props) => (
       <dt>{translate('Rotation strategy:')}</dt>
       <dd>{translate('Data Tiering')}</dd>
       <dt>{translate('Max. in storage:')}</dt>
-      <dd>{durationToRoundedDays(config.index_lifetime_max)} days</dd>
+      <dd>{translate('{count, plural, one{# day} other{# days}}', { count: durationToRoundedDays(config.index_lifetime_max) })}</dd>
       <dt>{translate('Min. in storage:')}</dt>
-      <dd>{durationToRoundedDays(config.index_lifetime_min)} days</dd>
+      <dd>{translate('{count, plural, one{# day} other{# days}}', { count: durationToRoundedDays(config.index_lifetime_min) })}</dd>
     </dl>
   </div>
 );

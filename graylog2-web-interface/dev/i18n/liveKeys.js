@@ -14,7 +14,7 @@ const puppeteer = require('puppeteer');
 const { BASE, resolveChrome, sleep, login, harvestMenuRoutes, loadCatalog } = require('../qa/lib.cjs');
 
 (async () => {
-  const filter = process.argv[2] || '';
+  const filter = process.argv.slice(2).find((a) => !a.startsWith('--')) || '';
   const en = loadCatalog('en-US');
   const browser = await puppeteer.launch({ executablePath: resolveChrome(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const page = await browser.newPage();
@@ -24,10 +24,8 @@ const { BASE, resolveChrome, sleep, login, harvestMenuRoutes, loadCatalog } = re
   console.log('routes:', routes.size);
 
   const observed = new Map();
-  for (const [routePath] of routes) {
+  const harvestBody = async (label) => {
     try {
-      await page.goto(BASE + routePath, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await sleep(1800);
       const { texts, attrs } = await page.evaluate(() => {
         const visible = (el) => { const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0; };
         const texts = [];
@@ -47,10 +45,87 @@ const { BASE, resolveChrome, sleep, login, harvestMenuRoutes, loadCatalog } = re
         }
         return { texts, attrs };
       });
-      for (const t of texts.concat(attrs)) if (!observed.has(t)) observed.set(t, routePath);
+      for (const t of texts.concat(attrs)) if (!observed.has(t)) observed.set(t, label);
+    } catch (e) {
+      console.log('HARVEST-FAIL', label, String(e.message).slice(0, 60));
+    }
+  };
+  for (const [routePath] of routes) {
+    try {
+      await page.goto(BASE + routePath, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await sleep(1800);
     } catch (e) {
       console.log('NAV-FAIL', routePath, String(e.message).slice(0, 60));
+      continue;
     }
+    await harvestBody(routePath);
+  }
+
+  // --modals: also harvest the known modal trigger surfaces (mirroring
+  // dev/qa/modal-crawl.cjs TRIGGERS: fleets create, the configurations
+  // sections, index-set create auto-open). Menu-only harvest misses strings
+  // that render solely inside modals.
+  if (process.argv.includes('--modals')) {
+    const clickText = (text) =>
+      page.evaluate((t) => {
+        const b = Array.from(document.querySelectorAll('button, a')).find(
+          (x) => x.getClientRects().length > 0 && !x.disabled && (x.textContent || '').trim().replace(/\s+/g, ' ').includes(t),
+        );
+        if (!b) return false;
+        b.click();
+        return true;
+      }, text);
+    const waitForModal = () =>
+      page
+        .waitForFunction(
+          () => {
+            const r = document.querySelector('.mantine-Modal-root, [role="dialog"], .modal');
+            return Boolean(r && r.getClientRects().length > 0);
+          },
+          { timeout: 10000 },
+        )
+        .catch(() => {});
+    // 1. fleets create modal
+    await page.goto(BASE + '/system/collectors/fleets', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(2500);
+    if (await clickText('Create fleet')) {
+      await waitForModal();
+      await sleep(1500);
+      await harvestBody('modal:/system/collectors/fleets');
+      await page.keyboard.press('Escape');
+      await sleep(600);
+    } else {
+      console.log('TRIGGER-MISS', 'Create fleet');
+    }
+    // 2. configurations sections (relative hrefs = raw section names)
+    await page.goto(BASE + '/system/configurations', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(2500);
+    const sections = await page.evaluate(() => {
+      const out = [];
+      for (const a of document.querySelectorAll('a[href]')) {
+        const h = a.getAttribute('href');
+        if (!h || h.includes('?') || h.startsWith('#') || h.includes('://')) continue;
+        if (h.startsWith('/system/configurations/')) out.push(h);
+        else if (!h.startsWith('/')) out.push('/system/configurations/' + h);
+      }
+      return Array.from(new Set(out));
+    });
+    for (const s of sections) {
+      await page.goto(BASE + s, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await sleep(2000);
+      if (await clickText('Edit configuration')) {
+        await waitForModal();
+        await sleep(1500);
+        await harvestBody('modal:' + s);
+        await page.keyboard.press('Escape');
+        await sleep(600);
+      }
+    }
+    // 3. index-set create auto-open
+    await page.goto(BASE + '/system/index_sets/create', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(4000);
+    await harvestBody('modal:/system/index_sets/create');
+    console.log('MODAL SURFACES harvested; configurations sections:', sections.length);
   }
 
   // trim-normalized observed set (ids may carry leading/trailing whitespace)

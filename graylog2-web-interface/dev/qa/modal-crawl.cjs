@@ -85,30 +85,18 @@ async function discoverMode(route, locale) {
   console.log('DISCOVER', route, locale, '-', controls.length, 'page-level controls');
 
   const findings = { discovered: [], navigates: [], noModal: [], skipped: [] };
-  for (const text of controls) {
-    if (DESTRUCTIVE_RE.test(text)) {
-      findings.skipped.push(text);
-      console.log('SKIP-DESTRUCTIVE', JSON.stringify(text));
-      continue;
-    }
-    const urlBefore = page.url();
-    const clicked = await page.evaluate((t) => {
-      const el = Array.from(document.querySelectorAll('button, a[role="button"], a')).find(
-        (x) => !x.closest('header') && x.getClientRects().length > 0 && !x.disabled &&
-          (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
-      );
-      if (!el) return false;
-      el.click();
-      return true;
-    }, text);
-    if (!clicked) {
-      console.log('GONE', JSON.stringify(text));
-      continue;
-    }
+  // classify what happened after clicking a control: modal (harvest +
+  // candidates + Escape), navigation (goBack), or nothing.
+  const classifyAfterClick = async (label, urlBefore) => {
     await sleep(1300);
     const modalInfo = await page.evaluate(() => {
-      const root = document.querySelector('.mantine-Modal-root, [role="dialog"], .modal');
-      if (!root || root.getClientRects().length === 0) return null;
+      // Mantine keeps empty .mantine-Modal-root portal containers in the DOM
+      // on some pages (visible rects, no text) — require actual content so
+      // they don't false-positive every classification.
+      const root = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+        (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+      );
+      if (!root) return null;
       const visible = (el) => {
         const cs = getComputedStyle(el);
         return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
@@ -136,23 +124,154 @@ async function discoverMode(route, locale) {
     if (modalInfo) {
       const candidates = Array.from(new Set([...modalInfo.texts, ...modalInfo.attrs]))
         .filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
-      findings.discovered.push({ trigger: text, candidates });
-      console.log('DISCOVERED', JSON.stringify(text), '-> modal;', candidates.length, 'candidate(s)');
+      findings.discovered.push({ trigger: label, candidates });
+      console.log('DISCOVERED', JSON.stringify(label), '-> modal;', candidates.length, 'candidate(s)');
       for (const c of candidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
       await page.keyboard.press('Escape');
       await sleep(700);
+      // make sure the modal actually closed before the next control: a
+      // lingering modal would false-positive every subsequent classification
+      const stillOpen = await page
+        .waitForFunction(
+          () => {
+            const r = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+              (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+            );
+            return !r;
+          },
+          { timeout: 3000 },
+        )
+        .then(() => false)
+        .catch(() => true);
+      if (stillOpen) {
+        console.log('  NOTE modal still open after Escape; forcing close');
+        await page.evaluate(() => {
+          const r = Array.from(document.querySelectorAll('.mantine-Modal-root, [role="dialog"], .modal')).find(
+            (el) => el.getClientRects().length > 0 && (el.textContent || '').trim().length > 0,
+          );
+          const btn = r && Array.from(r.querySelectorAll('button')).find((b) => /cancel|close|abbrechen|annuler|anuluj|schlie/i.test((b.textContent || '').trim()) || (b.getAttribute('aria-label') || '').match(/close/i));
+          if (btn) btn.click();
+        });
+        await sleep(700);
+      }
       if (page.url() !== urlBefore) console.log('  NOTE url changed after Escape:', page.url());
     } else if (page.url() !== urlBefore) {
-      findings.navigates.push(text);
-      console.log('NAVIGATES', JSON.stringify(text));
+      findings.navigates.push(label);
+      console.log('NAVIGATES', JSON.stringify(label));
       await page.goBack({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
       await sleep(1500);
     } else {
-      findings.noModal.push(text);
-      console.log('NO-MODAL', JSON.stringify(text));
+      findings.noModal.push(label);
+      console.log('NO-MODAL', JSON.stringify(label));
       await page.keyboard.press('Escape').catch(() => {});
       await sleep(400);
     }
+  };
+  for (const text of controls) {
+    if (DESTRUCTIVE_RE.test(text)) {
+      findings.skipped.push(text);
+      console.log('SKIP-DESTRUCTIVE', JSON.stringify(text));
+      continue;
+    }
+    const urlBefore = page.url();
+    const clicked = await page.evaluate((t) => {
+      const el = Array.from(document.querySelectorAll('button, a[role="button"], a')).find(
+        (x) => !x.closest('header') && x.getClientRects().length > 0 && !x.disabled &&
+          (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+      );
+      if (!el) return false;
+      el.click();
+      return true;
+    }, text);
+    if (!clicked) {
+      console.log('GONE', JSON.stringify(text));
+      continue;
+    }
+    await classifyAfterClick(text, urlBefore);
+  }
+
+  // v2: row action menus. Table rows expose a trailing menu button; open the
+  // menu of up to 6 rows and classify each item like a page-level control.
+  // Items are classified once per unique text (row menus repeat per row);
+  // destructive items are never clicked.
+  const rowCount = await page.evaluate(() => document.querySelectorAll('tbody tr').length);
+  const menuItemsSeen = new Set();
+  for (let r = 0; r < Math.min(rowCount, 6); r++) {
+    // Pre-mark the menu-ish elements that are VISIBLE before opening the row
+    // dropdown, so the enumeration below can diff: only items that NEWLY
+    // became visible (the dropdown) are classified. Marking only the visible
+    // ones keeps hidden pre-rendered dropdown items unmarked; header/nav and
+    // row-content lists are excluded from enumeration anyway.
+    await page.evaluate(() => {
+      document
+        .querySelectorAll('[role="menuitem"], [role="menu"] li, [class*="menu"] li, ul li')
+        .forEach((el) => {
+          if (el.getClientRects().length > 0) el.setAttribute('data-qa-pre', '1');
+        });
+    });
+    const opened = await page.evaluate((idx) => {
+      const tr = document.querySelectorAll('tbody tr')[idx];
+      if (!tr) return false;
+      const btns = Array.from(tr.querySelectorAll('button')).filter((b) => b.getClientRects().length > 0 && !b.disabled);
+      if (!btns.length) return false;
+      btns[btns.length - 1].click();
+      return true;
+    }, r);
+    if (!opened) {
+      await page.evaluate(() => document.querySelectorAll('[data-qa-pre]').forEach((el) => el.removeAttribute('data-qa-pre')));
+      continue;
+    }
+    await sleep(900);
+    const items = await page.evaluate(() =>
+      Array.from(
+        new Set(
+          Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] li, [class*="menu"] li, ul li'))
+            .filter((el) => el.getClientRects().length > 0 && !el.hasAttribute('data-qa-pre') && !el.closest('header') && !el.closest('nav'))
+            .map((el) => (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50))
+            .filter((t) => t && t.length >= 3 && !/^[a-z_]+$/.test(t)),
+        ),
+      ),
+    );
+    await page.evaluate(() => document.querySelectorAll('[data-qa-pre]').forEach((el) => el.removeAttribute('data-qa-pre')));
+    for (const item of items) {
+      if (menuItemsSeen.has(item)) continue;
+      menuItemsSeen.add(item);
+      if (DESTRUCTIVE_RE.test(item)) {
+        findings.skipped.push(item);
+        console.log('SKIP-DESTRUCTIVE(row)', JSON.stringify(item));
+        continue;
+      }
+      // re-open this row's menu and click the item
+      const ok = await page.evaluate((idx) => {
+        const tr = document.querySelectorAll('tbody tr')[idx];
+        if (!tr) return false;
+        const btns = Array.from(tr.querySelectorAll('button')).filter((b) => b.getClientRects().length > 0 && !b.disabled);
+        if (!btns.length) return false;
+        btns[btns.length - 1].click();
+        return true;
+      }, r);
+      if (!ok) continue;
+      await sleep(900);
+      const urlBefore = page.url();
+      const itemClicked = await page.evaluate((t) => {
+        const el = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] li, [class*="menu"] li, ul li')).find(
+          (x) => x.getClientRects().length > 0 && !x.closest('header') && !x.closest('nav') &&
+            (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+        );
+        if (!el) return false;
+        el.click();
+        return true;
+      }, item);
+      if (!itemClicked) {
+        console.log('GONE(row)', JSON.stringify(item));
+        await page.keyboard.press('Escape').catch(() => {});
+        await sleep(400);
+        continue;
+      }
+      await classifyAfterClick(`row[${r}] > ${item}`, urlBefore);
+    }
+    await page.keyboard.press('Escape');
+    await sleep(500);
   }
   console.log('SUMMARY', route, 'discovered:', findings.discovered.length, 'navigates:', findings.navigates.length, 'no-modal:', findings.noModal.length, 'skipped-destructive:', findings.skipped.length);
   await browser.close();

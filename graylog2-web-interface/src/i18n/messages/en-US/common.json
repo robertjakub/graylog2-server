@@ -1020,5 +1020,13 @@
   "For more information, check out the": "For more information, check out the",
   "This node is reporting a total of {count} metrics.": "This node is reporting a total of {count} metrics.",
   "This page shows details of a {product} server node that is active and reachable in your cluster.": "This page shows details of a {product} server node that is active and reachable in your cluster.",
-  "Access tokens overview configured for {product}.": "Access tokens overview configured for {product}."
+  "Access tokens overview configured for {product}.": "Access tokens overview configured for {product}.",
+  "Setting up CloudWatch": "Setting up CloudWatch",
+  "Setting up Kinesis": "Setting up Kinesis",
+  "We do not collect personal data, sensitive information, or content such as logs in your instances.": "We do not collect personal data, sensitive information, or content such as logs in your instances.",
+  "Learn more on our": "Learn more on our",
+  "You can turn data collection off or on any time": "You can turn data collection off or on any time",
+  "Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as": "Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as",
+  "to the message.": "to the message.",
+  "Exported extractors can be imported to an input.": "Exported extractors can be imported to an input."
 }

@@ -33,12 +33,12 @@ const TelemetryInfoText = ({ showProfile = undefined }: Props) => {
       {translate('We would like to collect anonymous usage data to help us prioritize improvements and make')}{' '}
       {productName} {translate('better in the future.')}
       <br />
-      We do not collect personal data, sensitive information, or content such as logs in your instances.
+      {translate('We do not collect personal data, sensitive information, or content such as logs in your instances.')}
       <br />
-      Learn more on our{' '}
+      {translate('Learn more on our')}{' '}
       <ExternalLink href="https://www.graylog.org/privacy-policy/">{translate('Privacy Policy')}</ExternalLink>.
       <br />
-      You can turn data collection off or on any time
+      {translate('You can turn data collection off or on any time')}
       {showProfile && <b> in the user profile</b>}
       {!showProfile && ' here'}.
     </Alert>

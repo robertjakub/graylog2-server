@@ -181,7 +181,7 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
       )}>
       <Container>
         <Subheader>
-          Setting up CloudWatch{' '}
+          {translate('Setting up CloudWatch')}{' '}
           <small>
             <EditAnchor onClick={onEditClick('authorize')}>{translate('Edit')}</EditAnchor>
           </small>
@@ -253,7 +253,7 @@ const StepReview = ({ onSubmit, onEditClick, externalInputSubmit = false }: Step
         </ReviewItems>
 
         <Subheader>
-          Setting up Kinesis{' '}
+          {translate('Setting up Kinesis')}{' '}
           <small>
             <EditAnchor onClick={onEditClick('kinesis-setup')}>{translate('Edit')}</EditAnchor>
           </small>

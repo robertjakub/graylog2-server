@@ -144,6 +144,15 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 6: backlog 25 → 17
+
+Slice 6 fixes eight findings across four files: StepReview ("Setting up
+CloudWatch"/"Setting up Kinesis" subheaders), TelemetryInfoText (three runs
+around the productName/conditional fragments), ExtractorsPage (the long help
+sentence around <em>http_response_code</em> plus its tail run),
+ImportExtractorsPage (whole sentence). Eight new common.json keys ×5 locales
+(en-GB re-derived), provisional ⚠.
+
 ## 2026-12-26 — R4 burn-down, slice 5: backlog 33 → 25
 
 Slice 5 fixes eight findings across six pages: the node-header sentence

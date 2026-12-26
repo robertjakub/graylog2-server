@@ -231,8 +231,8 @@ Each earned the hard way:
        de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
        same day (title/aria-label/placeholder; 8 example findings
        adjudicated)
-     - R4 burn-down batch (in progress): 25 interpolated-JSX-text fragments
-       remain (60 measured; slices 1-5 → 25; report-only rule, promotion
+     - R4 burn-down batch (in progress): 17 interpolated-JSX-text fragments
+       remain (60 measured; slices 1-6 → 17; report-only rule, promotion
        gate = zero). Keep-EN by decision: the EventSummaryTemplateHelp
        example output. Deferred: ExtractorsListItem. Lesson (slice 5): check
        pages.json/domain files for an existing key before adding to

@@ -1020,5 +1020,13 @@
   "For more information, check out the": "Aby uzyskać więcej informacji, zapoznaj się z",
   "This node is reporting a total of {count} metrics.": "Ten węzeł zgłasza łącznie {count} metryk.",
   "This page shows details of a {product} server node that is active and reachable in your cluster.": "Ta strona pokazuje szczegóły aktywnego i osiągalnego węzła serwerowego {product} w Twoim klastrze.",
-  "Access tokens overview configured for {product}.": "Przegląd tokenów dostępu skonfigurowanych dla {product}."
+  "Access tokens overview configured for {product}.": "Przegląd tokenów dostępu skonfigurowanych dla {product}.",
+  "Setting up CloudWatch": "Konfigurowanie CloudWatch",
+  "Setting up Kinesis": "Konfigurowanie Kinesis",
+  "We do not collect personal data, sensitive information, or content such as logs in your instances.": "Nie zbieramy danych osobowych, wrażliwych informacji ani treści takich jak logi w Twoich instancjach.",
+  "Learn more on our": "Dowiedz się więcej w",
+  "You can turn data collection off or on any time": "Możesz włączyć lub wyłączyć zbieranie danych w dowolnym momencie",
+  "Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as": "Ekstraktory są stosowane do każdej wiadomości odebranej przez ten input. Użyj ich, aby wydobywać i przekształcać dowolne dane tekstowe na pola umożliwiające późniejsze łatwe filtrowanie i analizę. Przykład: wyodrębnij kod odpowiedzi HTTP z komunikatu logu, przekształć go na pole liczbowe i dołącz jako",
+  "to the message.": "do wiadomości.",
+  "Exported extractors can be imported to an input.": "Wyeksportowane extraktory można zaimportować do inputu."
 }

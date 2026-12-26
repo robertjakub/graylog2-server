@@ -75,10 +75,10 @@ const ExtractorsPage = () => {
             path: DocsHelper.PAGES.EXTRACTORS,
           }}>
           <span>
-            Extractors are applied on every message that is received by this input. Use them to extract and transform{' '}
-            any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP
-            response code from a log message, transform it to a numeric field and attach it as{' '}
-            <em>http_response_code</em> to the message.
+            {translate(
+              'Extractors are applied on every message that is received by this input. Use them to extract and transform any text data into fields that allow you easy filtering and analysis later on. Example: Extract the HTTP response code from a log message, transform it to a numeric field and attach it as',
+            )}{' '}
+            <em>http_response_code</em> {translate('to the message.')}
           </span>
         </PageHeader>
         <ExtractorsList input={input} node={node} />

@@ -19,9 +19,9 @@ round-trips against real backend state.
 | script | what it does |
 | --- | --- |
 | `yarn qa:crawl` / `yarn qa:crawl:pl` | visit every route harvested from the live nav menus; screenshot each; report crashes. For non-en locales also flag untranslated texts (see below) |
-| `yarn qa:crud` | create → verify → delete a `qa-crud-*` stream **and** dashboard (default run); self-cleaning, warns loudly on leftovers. Other entities: `node dev/qa/crud.cjs <streams\|dashboards\|inputs\|searches\|all>` |
+| `yarn qa:crud` | create → verify → delete a `qa-crud-*` stream **and** dashboard (default run); self-cleaning, warns loudly on leftovers. Other entities: `node dev/qa/crud.cjs <streams\|dashboards\|inputs\|searches\|fleets\|all>` |
 
-Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs [streams|dashboards|inputs|searches|all] [locale]`.
+Direct invocation: `node dev/qa/crawl.cjs [en|de|fr|pl]`, `node dev/qa/crud.cjs [streams|dashboards|inputs|searches|fleets|all] [locale]`.
 
 ## Untranslated detection
 
@@ -61,13 +61,17 @@ its name and URL and makes the run exit non-zero. Adding an entity = one entry
 in `ADAPTERS` (`create` / `verify` / `remove`); selector failures dump the URL,
 buttons, inputs and a body snippet to make iteration fast.
 
-Coverage: **streams**, **dashboards**, **inputs** and **searches** all work
-end-to-end (2026-12-26 probe cycles, en + pl). The default run covers streams +
-dashboards; inputs (starts a real GELF UDP listener, self-cleaned) and searches
-are opt-in. Trigger regexes carry de/pl/fr variants from the catalogs, so the
-driver runs under any locale; the input *type* name (`GELF UDP`) and the
-`configuration[title]` field are locale-independent. **sources/fleets**: not
-probed yet.
+Coverage: **streams**, **dashboards**, **inputs**, **searches** and **fleets**
+all work end-to-end (2026-12-26 probe cycles, en + pl). The default run covers
+streams + dashboards; inputs (starts a real GELF UDP listener, self-cleaned),
+searches and fleets (requires a configured collectors setup — signing cert;
+unconfigured instances redirect away and fail loudly) are opt-in. Trigger
+regexes carry de/pl/fr variants from the catalogs, so the driver runs under any
+locale; the input *type* name (`GELF UDP`) and the `configuration[title]` field
+are locale-independent. **sources** have no standalone CRUD: `SourceFormModal`
+lives inside the fleet detail page only (sources are fleet-scoped), so the
+crawl covers their rendering and the fleets adapter covers the create/delete
+path that contains them.
 
 Probe lessons (why earlier headless runs produced false negatives — keep these
 in mind when adding entities):
@@ -92,6 +96,11 @@ in mind when adding entities):
   (fixed in `TitleField.tsx` — stable literal; label stays translated via
   `optionableLabel`). The adapter selects the title field with a
   locale-independent fallback (`input[id$="-title"]`) as a guard.
+- **`FormikInput` renders `id={name}`** (the passed `id` prop is overridden by
+  the post-spread `id={name}`), so form fields must be targeted via
+  `input[name="…"]`, not the id the caller passed (`id="fleet-name"` never
+  reaches the DOM). The label association stays consistent (both sides get the
+  field name), so it is a dead-prop wart, not an a11y break.
 - **Input Setup Wizard opens automatically** after input creation when the
   feature flag is on; close it with `Escape` before touching row actions.
 - **ConfirmDialog's confirm button is localized** (`translate('Confirm')`

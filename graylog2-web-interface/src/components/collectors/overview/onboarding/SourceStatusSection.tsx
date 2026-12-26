@@ -165,7 +165,7 @@ const SourceStatus = ({
   }
 
   if (instance.os && requiredPlatform && requiredPlatform !== instance.os) {
-    return <RowStatus>Not applicable on {OS_LABELS[instance.os] ?? instance.os}</RowStatus>;
+    return <RowStatus>{t('Not applicable on {os}', { os: OS_LABELS[instance.os] ?? instance.os })}</RowStatus>;
   }
 
   // Deliberately not "Not applicable": that asserts a definite incompatibility, whereas an

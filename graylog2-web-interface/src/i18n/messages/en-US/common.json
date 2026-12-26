@@ -989,5 +989,16 @@
   "{segments} segments, {contexts} open search contexts, {deleted} deleted messages": "{segments} segments, {contexts} open search contexts, {deleted} deleted messages",
   "You have removed all events from the list. You can now return back by clicking": "You have removed all events from the list. You can now return back by clicking",
   "Do not hesitate to consult the Graylog community if your questions are not answered in the": "Do not hesitate to consult the Graylog community if your questions are not answered in the",
-  "needs access to": "needs access to"
+  "needs access to": "needs access to",
+  "Not applicable on {os}": "Not applicable on {os}",
+  "{count, plural, one {# collector ingest input exists but you do not have permission to view it.} other {# collector ingest inputs exist but you do not have permission to view them.}}": "{count, plural, one {# collector ingest input exists but you do not have permission to view it.} other {# collector ingest inputs exist but you do not have permission to view them.}}",
+  "{count, plural, one {# additional input not visible due to permissions.} other {# additional inputs not visible due to permissions.}}": "{count, plural, one {# additional input not visible due to permissions.} other {# additional inputs not visible due to permissions.}}",
+  "Please remove the": "Please remove the",
+  "{product} processing is stopped.": "{product} processing is stopped.",
+  "Select fields to group filter results when they have identical values.": "Select fields to group filter results when they have identical values.",
+  "Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered when there are more than 5 failed log-in attempts overall. Now, add": "Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered when there are more than 5 failed log-in attempts overall. Now, add",
+  "as Group by Field and an alert will be triggered": "as Group by Field and an alert will be triggered",
+  "with more than 5 failed log-in attempts.": "with more than 5 failed log-in attempts.",
+  "Attempts to retrieve them will continue in the background.": "Attempts to retrieve them will continue in the background.",
+  "Insert new action {type} action N°{order}": "Insert new action {type} action N°{order}"
 }

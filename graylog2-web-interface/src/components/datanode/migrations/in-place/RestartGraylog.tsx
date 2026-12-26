@@ -31,7 +31,7 @@ const RestartGraylog = ({ currentStep, onTriggerStep, hideActions }: MigrationSt
     <>
       <p>{t('Almost there!')}</p>
       <p>
-        Please remove the <code>{t('elasticsearch_hosts')}</code> {t('line from your')} <code>{t('server.conf')}</code>
+        {t('Please remove the')} <code>{t('elasticsearch_hosts')}</code> {t('line from your')} <code>{t('server.conf')}</code>
       </p>
       <p>
         E.g.,{' '}

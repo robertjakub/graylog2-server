@@ -989,5 +989,16 @@
   "{segments} segments, {contexts} open search contexts, {deleted} deleted messages": "{segments} segmentów, {contexts} otwarte konteksty wyszukiwania, {deleted} usunięte wiadomości",
   "You have removed all events from the list. You can now return back by clicking": "Wszystkie zdarzenia zostały usunięte z listy. Możesz teraz wrócić, klikając",
   "Do not hesitate to consult the Graylog community if your questions are not answered in the": "Jeśli odpowiedzi na Twoje pytania nie znalazły się w",
-  "needs access to": "potrzebuje dostępu do"
+  "needs access to": "potrzebuje dostępu do",
+  "Not applicable on {os}": "Nie dotyczy {os}",
+  "{count, plural, one {# collector ingest input exists but you do not have permission to view it.} other {# collector ingest inputs exist but you do not have permission to view them.}}": "{count, plural, one {# input ingestu collectora istnieje, ale nie masz uprawnień do jego wyświetlenia.} few {# inputy ingestu collectora istnieją, ale nie masz uprawnień do ich wyświetlenia.} many {# inputów ingestu collectora istnieje, ale nie masz uprawnień do ich wyświetlenia.} other {# inputów ingestu collectora istnieje, ale nie masz uprawnień do ich wyświetlenia.}}",
+  "{count, plural, one {# additional input not visible due to permissions.} other {# additional inputs not visible due to permissions.}}": "{count, plural, one {# dodatkowy input niewidoczny z powodu uprawnień.} few {# dodatkowe inputy niewidoczne z powodu uprawnień.} many {# dodatkowych inputów niewidocznych z powodu uprawnień.} other {# dodatkowych inputów niewidocznych z powodu uprawnień.}}",
+  "Please remove the": "Proszę usunąć",
+  "{product} processing is stopped.": "Przetwarzanie {product} jest zatrzymane.",
+  "Select fields to group filter results when they have identical values.": "Wybierz pola, aby grupować wyniki filtra, gdy mają identyczne wartości.",
+  "Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered when there are more than 5 failed log-in attempts overall. Now, add": "Załóżmy, że utworzyłeś filtr obejmujący wszystkie nieudane próby logowania w sieci; alert może zostać wyzwolony, gdy wystąpi łącznie więcej niż 5 nieudanych prób logowania. Dodaj teraz",
+  "as Group by Field and an alert will be triggered": "jako pole Group by i alert zostanie wyzwolony",
+  "with more than 5 failed log-in attempts.": "z więcej niż 5 nieudanych prób logowania.",
+  "Attempts to retrieve them will continue in the background.": "Próby ich pobrania będą trwać w tle.",
+  "Insert new action {type} action N°{order}": "Wstaw nową akcję {type} akcji nr {order}"
 }

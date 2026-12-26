@@ -989,5 +989,16 @@
   "{segments} segments, {contexts} open search contexts, {deleted} deleted messages": "{segments} Segmente, {contexts} offene Suchkontexte, {deleted} gelöschte Nachrichten",
   "You have removed all events from the list. You can now return back by clicking": "Sie haben alle Ereignisse aus der Liste entfernt. Sie können jetzt zurück, indem Sie klicken auf",
   "Do not hesitate to consult the Graylog community if your questions are not answered in the": "Zögern Sie nicht, die Graylog-Community zu konsultieren, wenn Ihre Fragen in der",
-  "needs access to": "benötigt Zugriff auf"
+  "needs access to": "benötigt Zugriff auf",
+  "Not applicable on {os}": "Nicht anwendbar auf {os}",
+  "{count, plural, one {# collector ingest input exists but you do not have permission to view it.} other {# collector ingest inputs exist but you do not have permission to view them.}}": "{count, plural, one {# Collector-Ingest-Input existiert, aber Sie haben keine Berechtigung, ihn anzuzeigen.} other {# Collector-Ingest-Inputs existieren, aber Sie haben keine Berechtigung, sie anzuzeigen.}}",
+  "{count, plural, one {# additional input not visible due to permissions.} other {# additional inputs not visible due to permissions.}}": "{count, plural, one {# zusätzlicher Input ist aufgrund von Berechtigungen nicht sichtbar.} other {# zusätzliche Inputs sind aufgrund von Berechtigungen nicht sichtbar.}}",
+  "Please remove the": "Bitte entfernen Sie die",
+  "{product} processing is stopped.": "Die Verarbeitung von {product} ist angehalten.",
+  "Select fields to group filter results when they have identical values.": "Wählen Sie Felder, um die Filterergebnisse zu gruppieren, wenn sie identische Werte aufweisen.",
+  "Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered when there are more than 5 failed log-in attempts overall. Now, add": "Angenommen, Sie haben einen Filter mit allen fehlgeschlagenen Anmeldeversuchen in Ihrem Netzwerk erstellt; ein Alert könnte ausgelöst werden, wenn es insgesamt mehr als 5 fehlgeschlagene Anmeldeversuche gibt. Fügen Sie nun hinzu",
+  "as Group by Field and an alert will be triggered": "als Group by Field und ein Alert wird ausgelöst",
+  "with more than 5 failed log-in attempts.": "mit mehr als 5 fehlgeschlagenen Anmeldeversuchen.",
+  "Attempts to retrieve them will continue in the background.": "Versuche, sie abzurufen, laufen im Hintergrund weiter.",
+  "Insert new action {type} action N°{order}": "Neue Aktion einfügen {type} Aktion Nr. {order}"
 }

@@ -97,8 +97,10 @@ const IngestEndpointStatus = ({ isInitialSetup }: Props) => {
         )}
         {loadedInputs.length === 0 && unreadableCount > 0 && (
           <p>
-            {unreadableCount} collector ingest {unreadableCount === 1 ? 'input exists' : 'inputs exist'} but you do not
-            have permission to view {unreadableCount === 1 ? 'it' : 'them'}.
+            {t(
+              '{count, plural, one {# collector ingest input exists but you do not have permission to view it.} other {# collector ingest inputs exist but you do not have permission to view them.}}',
+              { count: unreadableCount },
+            )}
           </p>
         )}
         {!isLoadingInputStates && !hasRunningInput && loadedInputs.length > 0 && (
@@ -160,7 +162,10 @@ const IngestEndpointStatus = ({ isInitialSetup }: Props) => {
         )}
         {unreadableCount > 0 && loadedInputs.length > 0 && (
           <p>
-            {unreadableCount} additional {unreadableCount === 1 ? 'input' : 'inputs'} not visible due to permissions.
+            {t(
+              '{count, plural, one {# additional input not visible due to permissions.} other {# additional inputs not visible due to permissions.}}',
+              { count: unreadableCount },
+            )}
           </p>
         )}
       </Col>

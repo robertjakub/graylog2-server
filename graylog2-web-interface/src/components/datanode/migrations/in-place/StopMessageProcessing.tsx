@@ -28,7 +28,7 @@ const StopMessageProcessing = ({ currentStep, onTriggerStep, hideActions }: Migr
 
   return (
     <>
-      <p>{productName} processing is stopped.</p>
+      <p>{t('{product} processing is stopped.', { product: productName })}</p>
       <Alert bsStyle="warning" title={t('Stop OpenSearch')}>
         <p>{t('Please stop your OpenSearch cluster before proceeding.')}</p>
         <p>

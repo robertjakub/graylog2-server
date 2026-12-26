@@ -244,7 +244,7 @@ const RuleBuilderBlock = ({
             <Modal show bsSize="lg" onHide={resetInsertBlock}>
               <Modal.Header>
                 <Modal.Title>
-                  Insert new action {insertMode} action N°{order + 1}
+                  {t('Insert new action {type} action N°{order}', { type: insertMode, order: order + 1 })}
                 </Modal.Title>
               </Modal.Header>
               <Modal.Body>

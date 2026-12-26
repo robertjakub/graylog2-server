@@ -101,15 +101,16 @@ const AggregationForm = ({ aggregationFunctions, eventDefinition, validation, on
               allowCreate
             />
             <HelpBlock>
-              Select fields to group filter results when they have identical values. <b>{translate('Example:')}</b>
+              {translate('Select fields to group filter results when they have identical values.')} <b>{translate('Example:')}</b>
               <br />
-              Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered
-              when there are more than 5 failed log-in attempts overall. Now, add <code>username</code> as Group by
-              Field and an alert will be triggered{' '}
+              {translate(
+                'Assuming you created a Filter with all failed log-in attempts in your network, an alert could be triggered when there are more than 5 failed log-in attempts overall. Now, add',
+              )}{' '}
+              <code>username</code> {translate('as Group by Field and an alert will be triggered')}{' '}
               <em>
                 for each <code>username</code>
               </em>{' '}
-              with more than 5 failed log-in attempts.
+              {translate('with more than 5 failed log-in attempts.')}
             </HelpBlock>
           </FormGroup>
         </Col>

@@ -105,7 +105,7 @@ class MetricsComponent extends React.Component<Props, State> {
               ) : (
                 <span>{translate('There was a problem fetching node metrics.')}</span>
               )}{' '}
-              Attempts to retrieve them will continue in the background.
+              {translate('Attempts to retrieve them will continue in the background.')}
             </Alert>
           </Col>
         </Row>

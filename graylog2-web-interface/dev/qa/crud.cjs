@@ -863,11 +863,42 @@ const ADAPTERS = {
       await sleep(1200);
       const dlg = await page.$('.modal, [role="dialog"], .mantine-Modal-content, [class*="Modal-content"]');
       if (!dlg) return false;
-      return Boolean(
+      const tableRemoved = Boolean(
         await clickByText(
           page,
           '.modal button, [role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
           /^(delete|confirm|bestätigen|potwierdź|confirmer|löschen|usuń|supprimer)$/i,
+        ),
+      );
+      if (!tableRemoved) return false;
+      // The inline-created cache outlives its table: /system/lookuptables/caches
+      // would otherwise accumulate qa_crud_lut_* leftovers after every run.
+      const cacheName = name.replace(/[^a-z0-9_]/gi, '_').toLowerCase();
+      await gotoRetry(page, `${BASE}/system/lookuptables/caches`, { waitUntil: 'networkidle2', timeout: 60000 });
+      await sleep(2500);
+      const cacheRow = await page.evaluate((n) => {
+        const row = Array.from(document.querySelectorAll('tr')).find((tr) => (tr.textContent || '').includes(n));
+        if (!row) return 'no row';
+        const btns = Array.from(row.querySelectorAll('button'));
+        const b = btns[btns.length - 1];
+        if (!b) return 'no row button';
+        b.click();
+        return 'clicked';
+      }, cacheName);
+      if (cacheRow !== 'clicked') {
+        console.log('LUT CACHE REMOVE:', cacheRow);
+        return false;
+      }
+      await sleep(1000);
+      if (!(await clickByText(page, '[role="menuitem"], li, button, a', /^(delete|löschen|usuń|supprimer)$/i))) return false;
+      await sleep(1200);
+      const cacheDlg = await page.$('.modal, [role="dialog"], .mantine-Modal-content, [class*="Modal-content"]');
+      if (!cacheDlg) return false;
+      return Boolean(
+        await clickByText(
+          page,
+          '.modal button, [role="dialog"] button, .mantine-Modal-content button, [class*="Modal-content"] button',
+          /^(delete( cache)?|confirm|bestätigen|potwierdź|confirmer|löschen|usuń|supprimer)$/i,
         ),
       );
     },

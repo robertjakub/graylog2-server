@@ -46,7 +46,124 @@ const TRIGGERS = [
   },
 ];
 
+// Discovery mode: node dev/qa/modal-crawl.cjs discover <route> [locale]
+// Enumerates the page-level controls of a route, clicks each non-destructive
+// one, and reports which open a modals (with harvest), navigate, or do
+// nothing. Output is a promotion list for TRIGGERS above: take the DISCOVERED
+// lines, find the catalog key of the trigger text, add the entry.
+const DESTRUCTIVE_RE = /delete|remove|launch|stop|start|pause|resume|terminate|purge|destroy|logout|save|submit|close|sign out/i;
+
+async function discoverMode(route, locale) {
+  const en = loadCatalog('en-US');
+  const dirTag = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', pl: 'pl-PL' }[locale];
+  const cat = loadCatalog(dirTag);
+  const whitelist = new Set(WHITELIST[locale] || []);
+  const browser = await puppeteer.launch({
+    executablePath: resolveChrome(),
+    headless: 'new',
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await login(page, { locale });
+  await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await sleep(3000);
+
+  const controls = await page.evaluate(() => {
+    const visible = (el) => el.getClientRects().length > 0;
+    const out = [];
+    for (const el of document.querySelectorAll('button, a[role="button"], a')) {
+      if (el.closest('header') || !visible(el) || el.disabled) continue;
+      const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
+      if (!text || text.length < 3) continue;
+      if (/^[a-z_]+$/.test(text)) continue; // material ligature icons
+      if (/^\d+$/.test(text)) continue; // pagination
+      out.push(text);
+    }
+    return Array.from(new Set(out));
+  });
+  console.log('DISCOVER', route, locale, '-', controls.length, 'page-level controls');
+
+  const findings = { discovered: [], navigates: [], noModal: [], skipped: [] };
+  for (const text of controls) {
+    if (DESTRUCTIVE_RE.test(text)) {
+      findings.skipped.push(text);
+      console.log('SKIP-DESTRUCTIVE', JSON.stringify(text));
+      continue;
+    }
+    const urlBefore = page.url();
+    const clicked = await page.evaluate((t) => {
+      const el = Array.from(document.querySelectorAll('button, a[role="button"], a')).find(
+        (x) => !x.closest('header') && x.getClientRects().length > 0 && !x.disabled &&
+          (x.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) === t,
+      );
+      if (!el) return false;
+      el.click();
+      return true;
+    }, text);
+    if (!clicked) {
+      console.log('GONE', JSON.stringify(text));
+      continue;
+    }
+    await sleep(1300);
+    const modalInfo = await page.evaluate(() => {
+      const root = document.querySelector('.mantine-Modal-root, [role="dialog"], .modal');
+      if (!root || root.getClientRects().length === 0) return null;
+      const visible = (el) => {
+        const cs = getComputedStyle(el);
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
+      };
+      const texts = [];
+      const attrs = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const t = walker.currentNode.textContent.trim();
+        if (!t || t.length < 4) continue;
+        const el = walker.currentNode.parentElement;
+        if (!el || !visible(el)) continue;
+        const ctl = el.closest('button, a');
+        if (ctl && (ctl.textContent || '').trim() === t) continue;
+        texts.push(t);
+      }
+      for (const attr of ['title', 'aria-label', 'placeholder']) {
+        for (const el of root.querySelectorAll(`[${attr}]`)) {
+          const v = (el.getAttribute(attr) || '').trim();
+          if (v && v.length >= 4 && visible(el)) attrs.push(v);
+        }
+      }
+      return { texts, attrs };
+    });
+    if (modalInfo) {
+      const candidates = Array.from(new Set([...modalInfo.texts, ...modalInfo.attrs]))
+        .filter((t) => !whitelist.has(t) && !KEY_RE.test(t) && en.byValue[t] && !cat.values.has(t));
+      findings.discovered.push({ trigger: text, candidates });
+      console.log('DISCOVERED', JSON.stringify(text), '-> modal;', candidates.length, 'candidate(s)');
+      for (const c of candidates) console.log('  CANDIDATE', JSON.stringify(c.slice(0, 80)));
+      await page.keyboard.press('Escape');
+      await sleep(700);
+      if (page.url() !== urlBefore) console.log('  NOTE url changed after Escape:', page.url());
+    } else if (page.url() !== urlBefore) {
+      findings.navigates.push(text);
+      console.log('NAVIGATES', JSON.stringify(text));
+      await page.goBack({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await sleep(1500);
+    } else {
+      findings.noModal.push(text);
+      console.log('NO-MODAL', JSON.stringify(text));
+      await page.keyboard.press('Escape').catch(() => {});
+      await sleep(400);
+    }
+  }
+  console.log('SUMMARY', route, 'discovered:', findings.discovered.length, 'navigates:', findings.navigates.length, 'no-modal:', findings.noModal.length, 'skipped-destructive:', findings.skipped.length);
+  await browser.close();
+}
+
 (async () => {
+  if (process.argv[2] === 'discover') {
+    const locale = ['en', 'de', 'fr', 'pl'].includes(process.argv[4]) ? process.argv[4] : 'en';
+    await discoverMode(process.argv[3] || '/streams', locale);
+    return;
+  }
   const locale = ['en', 'de', 'fr', 'pl'].includes(process.argv[2]) ? process.argv[2] : 'en';
   const en = loadCatalog('en-US');
   // locale short code -> directory tag (de->de-DE etc.); en uses en-US

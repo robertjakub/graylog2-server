@@ -374,6 +374,44 @@ function analyzeFile(filePath) {
       scanErrorObjectLiteral(node.initializer, node.name.text);
     }
 
+    // R5 extension: return-form validation messages — `return { message: '...' }`
+    // and conditional returns (`return cond ? {} : { message: '...' }`). The only
+    // instances in the tree were AggregationExpressionValidation's (already
+    // wrapped); this closes the class for future regressions. Narrow by design:
+    // message/error properties with raw literal values, in a return position
+    // (directly or via a conditional/parenthesized branch) only.
+    if (ts.isObjectLiteralExpression(node)) {
+      let parent = node.parent;
+      let inReturn = false;
+      while (parent) {
+        if (ts.isReturnStatement(parent)) {
+          inReturn = true;
+          break;
+        }
+        if (ts.isConditionalExpression(parent) || ts.isParenthesizedExpression(parent)) {
+          parent = parent.parent;
+          continue;
+        }
+        break;
+      }
+      if (inReturn) {
+        for (const prop of node.properties) {
+          if (
+            ts.isPropertyAssignment(prop) &&
+            /^message$|^error$/i.test(ts.isIdentifier(prop.name) ? prop.name.text : '') &&
+            (ts.isStringLiteral(prop.initializer) || ts.isNoSubstitutionTemplateLiteral(prop.initializer)) &&
+            /[A-Za-z]{3,}/.test(prop.initializer.text)
+          ) {
+            push(
+              'R5 raw-ts-validation-string',
+              prop,
+              `return.{${prop.name.getText()}}='${prop.initializer.text.slice(0, 50)}'`,
+            );
+          }
+        }
+      }
+    }
+
     // R4: prose JSX text interleaved with {expression} children
     if (ts.isJsxText(node)) {
       const text = node.getText().trim();

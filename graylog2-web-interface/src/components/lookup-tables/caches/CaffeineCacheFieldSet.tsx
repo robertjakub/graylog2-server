@@ -76,7 +76,7 @@ const CaffeineCacheFieldSet = ({ config }: Props, ref: any) => {
       <FormikFormGroup
         type="text"
         name="config.max_size"
-        label="* Maximum entries"
+        label={'* ' + t('Maximum entries')}
         required
         help={errors.config?.max_size ? null : 'The limit of the number of entries the cache keeps in memory.'}
         labelClassName="col-sm-3"

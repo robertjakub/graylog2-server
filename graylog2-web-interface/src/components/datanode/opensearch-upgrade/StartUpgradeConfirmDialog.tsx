@@ -64,7 +64,7 @@ const StartUpgradeConfirmDialog = ({
     <ConfirmDialog
       show
       title={translate('Start OpenSearch rolling upgrade?')}
-      btnConfirmText="Start rolling upgrade"
+      btnConfirmText={translate('Start rolling upgrade')}
       isAsyncSubmit
       isSubmitting={isSubmitting}
       onCancel={onCancel}
@@ -94,7 +94,7 @@ const StartUpgradeConfirmDialog = ({
     <ConfirmDialog
       show
       title={translate("Restart Data Nodes' OpenSearch?")}
-      btnConfirmText="Restart"
+      btnConfirmText={translate('Restart')}
       isAsyncSubmit
       isSubmitting={isSubmitting}
       onCancel={onCancel}

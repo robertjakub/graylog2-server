@@ -345,5 +345,6 @@
   "Deleted after {count, plural, one{# day} other{# days}}": "Supprimé après {count, plural, one{# jour} other{# jours}}",
   "Archived and deleted after {count, plural, one{# day} other{# days}}": "Archivé et supprimé après {count, plural, one{# jour} other{# jours}}",
   "Select": "Sélectionner",
-  "Selected": "Sélectionné"
+  "Selected": "Sélectionné",
+  "Disable dynamic mapping": "Désactiver le mapping dynamique"
 }

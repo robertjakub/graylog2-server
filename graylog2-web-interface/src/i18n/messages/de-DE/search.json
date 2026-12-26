@@ -631,5 +631,6 @@
   "Show next": "Nächste anzeigen",
   "Show previous {duration}": "Vorherige {duration} anzeigen",
   "Show next {duration}": "Nächste {duration} anzeigen",
-  "Create new widget": "Neues Widget erstellen"
+  "Create new widget": "Neues Widget erstellen",
+  "Select a field": "Feld auswählen"
 }

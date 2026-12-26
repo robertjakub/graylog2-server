@@ -16,8 +16,10 @@
 //                       attributes — title="…" carries a StringLiteral
 //                       initializer, not a JsxExpression, and had never been
 //                       checked; that gap hid every attribute leak of the
-//                       2026-12-26 session. aria-label joined DISPLAY_PROPS,
-//                       and the unbraced scope is title/aria-label/placeholder.)
+//                       2026-12-26 session. aria-label joined DISPLAY_PROPS.
+//                       Later that day the unbraced scope was widened from
+//                       title/aria-label/placeholder to the full DISPLAY_PROPS
+//                       list.)
 //   R3 native-dialog  — window.confirm/alert (or confirm/alert) whose first
 //                       argument is NOT a t()/translate() call
 //   R4 interpolated-jsx-text — JSX text that reads as prose (>=3 word-like
@@ -129,6 +131,15 @@ const ADJUDICATED = new Map([
   ['R2 raw-prop-literal|src/components/extractors/extractors_configuration/RegexExtractorConfiguration.tsx|placeholder=^.*string(.+)$', 1], // regex example
   ['R2 raw-prop-literal|src/components/extractors/extractors_configuration/RegexReplaceExtractorConfiguration.tsx|placeholder=^.*string(.+)$', 1], // regex example
   ['R2 raw-prop-literal|src/integrations/aws/authentication/ARN.tsx|placeholder=arn:aws:sts::123456789012:assumed-role/some-role', 1], // ARN example
+  // 2026-12-26 R2 scope widening (unbraced -> full DISPLAY_PROPS): acronyms,
+  // identical across locales, stay raw by design
+  ['R2 raw-prop-literal|src/components/authentication/directoryServices/BackendWizard/ServerConfigStep.tsx|label=TLS', 1], // acronym
+  ['R2 raw-prop-literal|src/components/collectors/overview/onboarding/CollectorFactsSection.tsx|label=OS', 1], // acronym
+  ['R2 raw-prop-literal|src/components/content-packs/ContentPackSelection.tsx|label=URL', 1], // acronym
+  ['R2 raw-prop-literal|src/components/event-notifications/event-notification-details/HttpNotificationDetails.tsx|label=URL', 1], // acronym
+  ['R2 raw-prop-literal|src/components/event-notifications/event-notification-details/HttpNotificationDetailsV2.tsx|label=URL', 1], // acronym
+  ['R2 raw-prop-literal|src/components/event-notifications/event-notification-types/HttpNotificationForm.tsx|label=URL', 1], // acronym
+  ['R2 raw-prop-literal|src/components/event-notifications/event-notification-types/HttpNotificationFormV2.tsx|label=URL', 1], // acronym
   ['R2 raw-prop-literal|src/integrations/aws/authentication/KeySecret.tsx|placeholder=AK****************', 1], // masked example
 ]);
 
@@ -267,8 +278,11 @@ function analyzeFile(filePath) {
       // they were invisible while the check required a JsxExpression wrapper
       const bare = ts.isStringLiteral(node.initializer) ? node.initializer : null;
       const expr = ts.isJsxExpression(node.initializer) ? node.initializer.expression : null;
-      const STRING_ATTR_PROPS = new Set(['title', 'aria-label', 'placeholder']);
-      if (bare && STRING_ATTR_PROPS.has(attrName) && /[A-Za-z]{2,}/.test(bare.text)) {
+      // 2026-12-26 hardening: the unbraced scope is the full DISPLAY_PROPS
+      // list, not just title/aria-label/placeholder — a future label="raw"
+      // would otherwise slip past both the static and runtime layers (Mantine
+      // tooltips render their portal on hover only).
+      if (bare && DISPLAY_PROPS.has(attrName) && /[A-Za-z]{2,}/.test(bare.text)) {
         push('R2 raw-prop-literal', node, `${attrName}=${bare.text.slice(0, 60)}`);
       }
       if (expr && ts.isStringLiteral(expr)) {

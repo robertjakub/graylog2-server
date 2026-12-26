@@ -63,7 +63,7 @@ function CacheFormFields() {
       <FormikFormGroup
         type="text"
         name="title"
-        label="* Title"
+        label={'* ' + t('Title')}
         required
         help={touched.title && errors.title ? null : 'A short title for this cache.'}
         onChange={handleTitleChange}
@@ -81,7 +81,7 @@ function CacheFormFields() {
       <FormikFormGroup
         type="text"
         name="name"
-        label="* Name"
+        label={'* ' + t('Name')}
         required
         error={touched.name && errors.name ? errors.name : null}
         onChange={() => setGenerateName(!touched.name)}

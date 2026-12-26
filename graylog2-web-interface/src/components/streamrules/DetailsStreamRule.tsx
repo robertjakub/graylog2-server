@@ -117,7 +117,7 @@ const DetailsStreamRule = ({ stream, streamRule, onSubmit = () => {}, onDelete =
           onConfirm={onConfirmDelete}
           onCancel={() => setShowConfirmDelete(false)}
           title={t('Delete stream rule.')}
-          btnConfirmText="Ok">
+          btnConfirmText={t('Ok')}>
           {t('Do you really want to delete this stream rule?')}
         </ConfirmDialog>
       )}

@@ -373,5 +373,6 @@
   "Provision Data Nodes with certificates": "Przygotuj Data Nodes z certyfikatami",
   "All Nodes": "Wszystkie węzły",
   "{product} Nodes": "Węzły {product}",
-  "{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.": "{product} Data Nodes oferują lepszą integrację z {product} i upraszczają przyszłe aktualizacje. Pozwalają indeksować i przeszukiwać wszystkie wiadomości w bazie danych komunikatów {product}."
+  "{product} Data Nodes offer a better integration with {product} and simplify future updates. They allow you to index and search through all the messages in your {product} message database.": "{product} Data Nodes oferują lepszą integrację z {product} i upraszczają przyszłe aktualizacje. Pozwalają indeksować i przeszukiwać wszystkie wiadomości w bazie danych komunikatów {product}.",
+  "Start rolling upgrade": "Rozpocznij rolling upgrade"
 }

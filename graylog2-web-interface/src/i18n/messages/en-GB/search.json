@@ -631,5 +631,6 @@
   "Show next": "Show next",
   "Show previous {duration}": "Show previous {duration}",
   "Show next {duration}": "Show next {duration}",
-  "Create new widget": "Create new widget"
+  "Create new widget": "Create new widget",
+  "Select a field": "Select a field"
 }

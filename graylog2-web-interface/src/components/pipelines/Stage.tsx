@@ -185,7 +185,7 @@ const Stage = ({ stage, pipeline, isLastStage, onUpdate, onDelete, disableEdit =
           show
           onConfirm={confirmRemoveRoutingRule}
           onCancel={closeRemoveRoutingRuleDialog}
-          btnConfirmText="Remove">
+          btnConfirmText={t('Remove')}>
           <span>
             {t('Do you really want to remove routing rule {rule}?', {
               rule: <b>{rulePendingRemoval.title}</b>,

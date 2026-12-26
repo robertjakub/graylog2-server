@@ -139,7 +139,7 @@ const FieldLimitSettings = ({ namePrefix = '', errors = {}, profile = undefined 
       <ConfirmDialog
         show={showDisableConfirm}
         title={translate('Disable dynamic index mapping?')}
-        btnConfirmText="Disable dynamic mapping"
+        btnConfirmText={translate('Disable dynamic mapping')}
         onCancel={() => setShowDisableConfirm(false)}
         onConfirm={() => {
           setFieldValue(dynamicMappingName, true);

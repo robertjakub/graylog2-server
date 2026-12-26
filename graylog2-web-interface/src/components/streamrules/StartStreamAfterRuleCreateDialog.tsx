@@ -37,7 +37,7 @@ const StartStreamAfterRuleCreateDialog = ({
   <ConfirmDialog
     show={show}
     title={translate('Start stream?')}
-    btnConfirmText="Start Stream"
+    btnConfirmText={translate('Start Stream')}
     submitLoadingText={translate('Starting Stream...')}
     isAsyncSubmit
     isSubmitting={isSubmitting}

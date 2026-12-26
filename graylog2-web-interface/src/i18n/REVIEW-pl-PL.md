@@ -96,8 +96,10 @@ Full per-term output: appendix below.
 
 ## 6. Provisional strings awaiting ratification (message level)
 
-Gate-clean but provisional until your sign-off. Cross-references:
-`STATUS.md → Open items` and `HISTORY.md`. Tick each once ratified or corrected.
+This section is the **consolidated native-review queue** for pl-PL: it
+mirrors `STATUS.md → Open items` filtered to this locale, so the packet
+is self-contained. Gate-clean but provisional until your sign-off; tick
+each once ratified or corrected (`STATUS.md` remains the index).
 
 - [ ] QueryValidationDisplay — `Toggle validation warning/information/error
       explanation` (pl *informację walidacji* ⚠); **bundle decision C**: rename
@@ -125,6 +127,13 @@ Gate-clean but provisional until your sign-off. Cross-references:
       'Deleted/Archived … after {count, plural, one{# day} other{# days}}'
       keys (2026-12-26) — provisional pl-PL values in integrations.json /
       indices.json; wrapped in TeaserSearch / parameterized plural
+- [ ] Datanode-migration wizard labels (provisional 2026-12-26, machine-
+      drafted pl-PL values): `Configure certificate renewal policy`, `Go to
+      migration steps`, `Run directory compatibility check`, `Provision Data
+      Nodes with certificates` — ratify wording; the en source typo
+      'compatibilty' was corrected to 'compatibility' in the key id
+- [ ] `Load balancer` — pl value *Load balancer* keeps the English loanword ⚠ (the de packet carries the de item); ratify a
+      native term (fr *Répartiteur de charge* is translated)
 
 ## Appendix: termAudit.js output (pl-PL)
 

@@ -422,3 +422,25 @@ the idea is not lost, not scheduled:
    modal-crawl + crud-all so one local command covers the matrix.
 
 Decision: parked; revisit when the harness has survived a release cycle.
+
+## Static-rule blind spots, round two (2026-12-26)
+
+Two leak classes caught only by manual pl screenshots + the new modal-crawl
+sweepSections mode, after the configurations-dialog batch:
+
+1. `help=`/`description=` props: rawStrings.js R2 harvests raw string-literal
+   props for title/aria-label/placeholder, not help=/description=/label=.
+   Extending the attribute list would surface a new backlog — decide
+   report-only vs outright fix.
+2. Raw template literals assigned to consts (e.g. the cluster-health summary
+   sentence `${distribution} cluster ${name} is ${status}.`): R4 covers
+   interpolated JSX *text*, not string assembly in code. A rule for
+   template literals containing spaces + `${` passed to render would catch
+   these.
+
+Also recorded: the runtime crawler's exact-match catalog comparison cannot
+see interpolated strings at all (rendered text never equals a catalog value),
+and backend-provided content (processor descriptions, index-set template
+names/descriptions, preset labels) renders as English data by design — both
+the static rules and the crawler correctly ignore them; they need a
+dataflow/runtime-harvest answer or acceptance, not more rules.

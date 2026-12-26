@@ -82,7 +82,7 @@ missing lazy chunk — pre-existing).
 
 ## Modal sweep (interaction-gated surfaces)
 
-`node dev/qa/modal-crawl.cjs [locale]` opens create surfaces that only exist
+`node dev/qa/modal-crawl.cjs [locale]` opens create surfaces that only exist `sweepSections` mode (2026-12-26) discovers the 13 /system/configurations sub-routes at runtime and harvests each section modal.
 after a click — the class that escaped every static gate (the
 CreateEventDefinitionModal leak was found by hand). For each curated trigger
 it clicks the trigger (text resolved per locale from the catalog via

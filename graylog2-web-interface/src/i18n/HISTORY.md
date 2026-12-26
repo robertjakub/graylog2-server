@@ -2724,3 +2724,19 @@ located. **No deletions were made, and none should be made from literal
 membership alone** — a real delete pass needs dataflow resolution or a
 runtime harvest (the crawler's catalog-value comparison already covers the
 rendered side).
+
+2026-12-26 (cont.) — Three pl screenshots (configurations sidebar, cluster
+health alert, index-set-template modal) drove a two-batch fix. Batch 1:
+eight `src/components/configurations/` components wrapped (raw `help=` props,
+hardcoded modalTitles, `Exact match`/`Regex` labels, `${productName}`
+template → ICU); 12 keys. Batch 2, found while verifying: the hardcoded
+modalTitle class extends repo-wide (five more components, one reusing an
+existing datanode key), the cluster-health summary assembled its sentence in
+a raw template literal (now ICU `translate`, status word pending
+ratification), and the index-set-template modal had raw option labels; 8
+keys. Backend-provided content (processor descriptions, template names and
+`Use case:` texts, preset labels) confirmed as data, not web gaps.
+modal-crawl gained `sweepSections` (runtime discovery of the 13
+configurations sub-routes); the pl run is clean apart from backend-provided
+`5 seconds`. The `help=`/`description=` and raw-template-literal static-rule
+gaps remain open (IDEAs.md).

@@ -166,6 +166,44 @@ each once ratified or corrected (`STATUS.md` remains the index).
       spacer→CSS cleanup; the detector misses ternary children +
       object-constant indirection)
 
+### 6.x System → Configurations dialogs (2026-12-26) — 12 provisional keys
+
+From the pl screenshot triage: help texts and modal titles of the
+/system/configurations section dialogs (search, message processors, URL
+allowlist, user, welcome page, markdown, permissions), the
+"Exact match"/"Regex" type options, and the {productName} normalisation help.
+Values in this locale are provisional until ratified.
+
+- [ ] `system-config.json` ⚠ provisional (8 keys)
+      `Update User Configuration` · `Update Markdown Configuration` ·
+      `Configure Permissions` · `Enable normalisation of timestamps …
+      {productName} …` · `A ',' separated list … surrounding messages query.` ·
+      `A ',' separated list … QuickValues … web UI.` · `Select the interval …
+      auto-refresh …` · `If disabled, the message, alert, and event count widgets …`
+- [ ] `users-auth.json` ⚠ provisional (2 keys)
+      `Session automatically end … Example, for 60 seconds: PT60S …` ·
+      `Tokens will be automatically invalidated … Example, for 24 hours: PT24H …`
+- [ ] `common.json` ⚠ provisional (2 keys)
+      `Exact match` (⚠) · `Regex` (⚠ identity loanword — ratify or translate)
+
+### 6.x Follow-up sweep (2026-12-26) — 8 more provisional keys
+
+Cluster-health summary, index-set-template modal, and five more hardcoded
+modal titles found while verifying the screenshot leaks. (`Configure
+Certificate Renewal Policy` reused an existing datanode.json key.)
+
+- [ ] `common.json` ⚠ provisional (3 keys)
+      `{distribution} cluster {clusterName} is {status}.` (status word
+      interpolated raw — green/yellow/red kept as ES status terms, ratify) ·
+      `Built-in Templates` · `Custom Templates`
+- [ ] `system-config.json` ⚠ provisional (2 keys)
+      `Update Geo-Location Processor Configuration` · `Update Default
+      Decorators Configuration`
+- [ ] `content-packs.json` ⚠ provisional (2 keys)
+      `Download Content Pack` · `Please right click the download link below…`
+- [ ] `search.json` ⚠ provisional (1 key)
+      `Create new widget`
+
 ## Appendix: termAudit.js output
 
 ```

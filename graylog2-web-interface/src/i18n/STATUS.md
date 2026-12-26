@@ -352,3 +352,36 @@ only class 1 was actionable in this batch:
 4. **Not a web gap:** backend-provided content (Graylog Security demo
    dashboard titles and feature bullets, collector input-type titles,
    index-set names). Ignore in future crawls.
+
+---
+
+## 2026-12-26 (cont.) — Configurations dialog i18n + modal-crawl section sweep
+
+5. **System → Configurations dialogs** (pl screenshot triage): 8 components
+   in `src/components/configurations/` carried raw `help="…"` props, hardcoded
+   `modalTitle` consts, and object-constant option labels — invisible to R1/R2
+   (which cover `title`/`aria-label`/`placeholder`, not `help=`/`description=`).
+   Fixed: UserConfig (title + 2 help), SearchesConfig (4 help + 2×
+   `addButtonTitle`), WelcomePageConfig, ProcessingConfigModalForm
+   (`${productName}` template → `translate(…, { productName })` ICU),
+   UrlAllowListForm/Config (`Exact match`/`Regex`), MarkdownConfig,
+   PermissionsConfig. 12 new keys; fr-FR values use typographic apostrophes
+   (gate), `','` separator tokens stay ASCII via `CODE_KEEP`. `Add option` and
+   `The time in seconds per widget…` reused existing keys.
+6. **Follow-up sweep** (verifying the screenshot leaks): the hardcoded
+   `modalTitle` class extends repo-wide — fixed GeoIpResolverConfig,
+   DecoratorsConfigUpdate, CertificateRenewalPolicyConfig (reused an existing
+   datanode key), ContentPackDownloadControl (+ raw `infoText`),
+   CreateNewWidgetModal (module-level const → render-site `translate`).
+   Also: IndexerClusterHealthSummary's raw template literal
+   `${distribution} cluster ${name} is ${status}.` → ICU `translate`
+   (status word stays a raw ES term pending ratification);
+   SelectIndexSetTemplateModal's `Built-in/Custom Templates` option labels.
+   8 more keys. Backend-provided (do NOT chase): processor descriptions
+   (`Aws`, `Geo-Location Processor` in the processors dropdown), index-set
+   template names + `Use case:` descriptions (`7 Days Hot` …), time-range
+   preset labels, `5 seconds`.
+7. **modal-crawl `sweepSections`**: `/system/configurations` sub-routes are
+   discovered at runtime (SectionNav renders relative hrefs = raw section
+   names); all 13 section modals open+harvest under pl — clean except the
+   backend-provided `5 seconds`.

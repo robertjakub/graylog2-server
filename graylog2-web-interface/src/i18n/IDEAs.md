@@ -502,3 +502,14 @@ suspect backend-provided label or a non-t() render path; (2) `stream` in the
 person-add (dashboard share) modal under pl. Also: the dropdown-content
 harvest under-reports Mantine popover items (ancestor-class match); a
 portal-rooted selector or a before/after DOM diff would fix the count.
+
+## Round-2 candidates: resolved (2026-12-26)
+
+`Default index set` = backend index-set title rendered as data (not a leak;
+the catalog key is literal-dead but dynamic-id consumption via
+translate(indexSet.title) elsewhere is unproven — deletion only after a
+dynamic-id sweep). `stream` in the person-add modal = non-reproducible
+discover-sequence artifact (re-probe: share modal fully translated).
+Remaining #3 follow-ups: popover ancestor-match gap (dropdown clean verdicts
+provisional), validation-harvest + toast positive cases (stack-dependent —
+need a required-marked modal / a toast-emitting flow, e.g. input launch).

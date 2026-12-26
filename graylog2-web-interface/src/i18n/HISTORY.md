@@ -2793,3 +2793,11 @@ captures toasts via a read-only MutationObserver. A pl locale-matrix run
 immediately paid for itself: two new candidates (Default index set rendered
 in English despite a pl translation existing; stream in the person-add modal)
 await render-site probes.
+
+2026-12-26 (cont.) — Render-site probes resolved both round-2 candidates:
+"Default index set" is a backend index-set title rendered as data (the select
+pre-selects the default index set; the component's own strings are
+t()-wrapped), and "stream" in the person-add modal did not reproduce — the
+share modal is fully translated. The validation-harvest and toast positive
+cases remain stack-dependent: no current-stack modal carries HTML-level
+required markers, and neither streams nor dashboards create emits a toast.

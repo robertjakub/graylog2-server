@@ -508,3 +508,29 @@ only class 1 was actionable in this batch:
     data or a non-t() path — needs a render-site probe); and the person-add
     modal rendered `stream`. Both are findings of the NEW capabilities, not
     regressions.
+18. **Render-site probes + positive-validation round (#1/#3)**:
+    - `Default index set` (pl create-stream modal): RESOLVED as backend data —
+      the dev stack has an index set TITLED "Default index set"
+      (/system/index_sets/6b2ad479...); the table hit is the Index Set column
+      link (title = data), the select hit is the pre-selected default index
+      set (StreamModal picks indexSets.find(s => s.default); option labels are
+      backend titles). The component is properly i18n'd (placeholder
+      t('Select an index set'), error t('Index set is required')). Not a web
+      gap — same class as template names. The catalog key `Default index set`
+      has no literal call site, but translate(indexSet.title) dynamic-id
+      consumption elsewhere cannot be ruled out — deletion candidate only
+      after a dynamic-id sweep.
+    - `stream` (pl person-add modal): NOT REPRODUCIBLE — a re-probe of the
+      same flow shows the share modal fully translated (zero "stream" hits);
+      a transient artifact of the discover sequence (prior-modal residue or
+      loading state), not a leak.
+    - Validation harvest positive case: still pending — users/roles creation
+      are page-based (no modals); the stack's modals (stream/fleet/template/
+      configurations) expose no HTML-level required markers, so the
+      conservative gate correctly skips them (safe-negative proven twice).
+    - Toast capture positive case: still pending — streams and dashboards
+      create flows emit no toast (observer captured nothing; safe). Awaiting
+      a toast-emitting flow (e.g., input launch or a duplicate-entity error).
+    - Popover item counts remain a known limitation (under-reporting); the
+      dropdown clean verdicts are provisional until the Mantine popover
+      ancestor-match gap is fixed.

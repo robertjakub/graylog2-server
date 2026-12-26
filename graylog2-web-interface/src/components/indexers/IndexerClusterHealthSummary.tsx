@@ -61,7 +61,11 @@ const IndexerClusterHealthSummary = ({
   };
 
   const formattedTextForHealth = useMemo(() => {
-    const text = `${name?.distribution || 'Elasticsearch'} cluster ${name?.name || ''} is ${formattedHealthStatus}.`;
+    const text = translate('{distribution} cluster {clusterName} is {status}.', {
+      distribution: name?.distribution || 'Elasticsearch',
+      clusterName: name?.name || '',
+      status: formattedHealthStatus,
+    });
 
     switch (formattedHealthStatus) {
       case 'green':

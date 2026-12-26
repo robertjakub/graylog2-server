@@ -93,7 +93,7 @@ const UserConfig = () => {
   const timeoutIntervalValidator = (milliseconds: number) => milliseconds >= 1000;
   const defaultTokenTtlValidator = (milliseconds: number) => milliseconds >= 86400000;
 
-  const modalTitle = 'Update User Configuration';
+  const modalTitle = t('Update User Configuration');
 
   return (
     <div>
@@ -159,7 +159,9 @@ const UserConfig = () => {
                               duration={values.global_session_timeout_interval}
                               update={(value) => setFieldValue('global_session_timeout_interval', value)}
                               label={t('Global session timeout interval (as ISO8601 Duration)')}
-                              help="Session automatically end after this amount of time, unless they are actively used. Example, for 60 seconds: PT60S, for 60 minutes: PT60M"
+                              help={t(
+                                'Session automatically end after this amount of time, unless they are actively used. Example, for 60 seconds: PT60S, for 60 minutes: PT60M',
+                              )}
                               validator={timeoutIntervalValidator}
                               errorText="invalid (min: 1 second)"
                               disabled={!values.enable_global_session_timeout}
@@ -194,7 +196,9 @@ const UserConfig = () => {
                               duration={values.default_ttl_for_new_tokens}
                               update={(value) => setFieldValue('default_ttl_for_new_tokens', value)}
                               label={t('Default TTL for new tokens (as ISO8601 Duration)')}
-                              help="Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D"
+                              help={t(
+                                'Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D',
+                              )}
                               validator={defaultTokenTtlValidator}
                               errorText="invalid (min: 1 day)"
                               disabled={!values.default_ttl_for_new_tokens}

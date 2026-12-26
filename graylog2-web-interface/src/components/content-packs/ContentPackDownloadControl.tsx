@@ -41,8 +41,10 @@ const ContentPackDownloadControl = ({ contentPackId, revision, show = false, onH
     onHide();
   };
 
-  const infoText = 'Please right click the download link below and choose "Save Link As..." to download the JSON file.';
-  const modalTitle = 'Download Content Pack';
+  const infoText = translate(
+    'Please right click the download link below and choose "Save Link As..." to download the JSON file.',
+  );
+  const modalTitle = translate('Download Content Pack');
 
   return (
     <BootstrapModalWrapper showModal={showDownloadModal} onHide={closeModal} bsSize="large">

@@ -41,10 +41,10 @@ import useMinimumRefreshInterval from 'views/hooks/useMinimumRefreshInterval';
 import Alert from 'components/bootstrap/Alert';
 import ReadableDuration from 'components/common/ReadableDuration';
 import useTranslation from 'i18n/useTranslation';
+import { translate } from 'i18n/translate';
 
 import TimeRangeOptionsForm from './TimeRangeOptionsForm';
 import TimeRangeOptionsSummary from './TimeRangeOptionsSummary';
-import { translate } from 'i18n/translate';
 
 const queryTimeRangeLimitValidator = (milliseconds: number) => milliseconds >= 1;
 
@@ -392,7 +392,9 @@ const SearchesConfig = () => {
               name="cancel_after_seconds_checkbox"
               checked={showCancelAfterSeconds}
               onChange={onCheckedCancelAfterSeconds}
-              help="The time in seconds per widget after which search execution will be canceled automatically. This minimizes the amount of executed searches and improves performance."
+              help={t(
+                'The time in seconds per widget after which search execution will be canceled automatically. This minimizes the amount of executed searches and improves performance.',
+              )}
             />
             {showCancelAfterSeconds && (
               <Input
@@ -415,6 +417,7 @@ const SearchesConfig = () => {
               }
               update={onSurroundingTimeRangeOptionsUpdate}
               validator={surroundingTimeRangeValidator}
+              addButtonTitle={t('Add option')}
               title={t('Surrounding Timerange Options')}
               help={
                 <span>
@@ -435,7 +438,7 @@ const SearchesConfig = () => {
                 surroundingFilterFieldsUpdate ||
                 (formConfig.surrounding_filter_fields && formConfig.surrounding_filter_fields.join(', '))
               }
-              help="A ',' separated list of message fields that will be used as filter for the surrounding messages query."
+              help={t("A ',' separated list of message fields that will be used as filter for the surrounding messages query.")}
               required
             />
 
@@ -448,13 +451,14 @@ const SearchesConfig = () => {
                 analysisDisabledFieldsUpdate ||
                 (formConfig.analysis_disabled_fields && formConfig.analysis_disabled_fields.join(', '))
               }
-              help="A ',' separated list of message fields for which analysis features like QuickValues will be disabled in the web UI."
+              help={t("A ',' separated list of message fields for which analysis features like QuickValues will be disabled in the web UI.")}
               required
             />
             <TimeRangeOptionsForm
               options={autoRefreshOptions(formConfig)}
               update={onAutoRefreshTimeRangeOptionsUpdate}
               validator={autoRefreshTimeRangeValidator(minimumRefreshIntervalMS)}
+              addButtonTitle={t('Add option')}
               title={t('Auto-Refresh Interval Options')}
               help={
                 <span>
@@ -469,7 +473,7 @@ const SearchesConfig = () => {
               label={t('Default Auto-Refresh Option')}
               id="default-auto-refresh-option"
               required
-              help="Select the interval which is used when auto-refresh is started without explicitly selecting one">
+              help={t('Select the interval which is used when auto-refresh is started without explicitly selecting one')}>
               <Select
                 placeholder={t('Select the default interval')}
                 clearable={false}

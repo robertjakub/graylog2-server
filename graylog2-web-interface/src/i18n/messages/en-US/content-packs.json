@@ -111,5 +111,7 @@
   "Apply": "Apply",
   "Uninstall": "Uninstall",
   "Delete content pack": "Delete content pack",
-  "Delete content pack revision": "Delete content pack revision"
+  "Delete content pack revision": "Delete content pack revision",
+  "Download Content Pack": "Download Content Pack",
+  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Please right click the download link below and choose \"Save Link As...\" to download the JSON file."
 }

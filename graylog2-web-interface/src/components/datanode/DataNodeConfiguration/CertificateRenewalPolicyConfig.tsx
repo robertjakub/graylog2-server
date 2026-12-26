@@ -144,7 +144,7 @@ const CertificateRenewalPolicyConfig = ({ className = undefined }: Props) => {
     return <Spinner />;
   }
 
-  const modalTitle = 'Configure Certificate Renewal Policy';
+  const modalTitle = t('Configure Certificate Renewal Policy');
   const loadError = currentConfig === undefined ? error : null;
 
   const resetConfig = () => {

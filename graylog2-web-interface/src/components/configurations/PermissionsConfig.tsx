@@ -79,7 +79,7 @@ const PermissionsConfig = () => {
     setShowModal(false);
   };
 
-  const modalTitle = 'Configure Permissions';
+  const modalTitle = t('Configure Permissions');
 
   return (
     <div>

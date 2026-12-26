@@ -630,5 +630,6 @@
   "Show previous": "Afficher la période précédente",
   "Show next": "Afficher la période suivante",
   "Show previous {duration}": "Afficher la période précédente ({duration})",
-  "Show next {duration}": "Afficher la période suivante ({duration})"
+  "Show next {duration}": "Afficher la période suivante ({duration})",
+  "Create new widget": "Créer un nouveau widget"
 }

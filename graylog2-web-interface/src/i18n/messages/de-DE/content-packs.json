@@ -111,5 +111,7 @@
   "Apply": "Anwenden",
   "Uninstall": "Deinstallieren",
   "Delete content pack": "Content Pack löschen",
-  "Delete content pack revision": "Content-Pack-Revision löschen"
+  "Delete content pack revision": "Content-Pack-Revision löschen",
+  "Download Content Pack": "Content Pack herunterladen",
+  "Please right click the download link below and choose \"Save Link As...\" to download the JSON file.": "Bitte mit der rechten Maustaste auf den Download-Link unten klicken und „Link speichern unter…“ wählen, um die JSON-Datei herunterzuladen."
 }

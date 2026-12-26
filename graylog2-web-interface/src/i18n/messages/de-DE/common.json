@@ -1043,5 +1043,10 @@
   " panel, then click on": " Panel angezeigt wird, klicken Sie auf",
   "and continue with next node.": "und mit dem nächsten Knoten fortfahren.",
   "indices with a total of": "Indizes mit insgesamt",
-  "messages under management, current write-active index is": " Nachrichten unter Verwaltung, aktuell schreibaktiver Index ist"
+  "messages under management, current write-active index is": " Nachrichten unter Verwaltung, aktuell schreibaktiver Index ist",
+  "Exact match": "Exakte Übereinstimmung",
+  "Regex": "Regex",
+  "{distribution} cluster {clusterName} is {status}.": "{distribution}-Cluster {clusterName} ist {status}.",
+  "Built-in Templates": "Integrierte Vorlagen",
+  "Custom Templates": "Benutzerdefinierte Vorlagen"
 }

@@ -274,5 +274,7 @@
   "Deactivate authentication service": "Authentifizierungsdienst deaktivieren",
   "Delete authentication service": "Authentifizierungsdienst löschen",
   "Continue anyway": "Trotzdem fortfahren",
-  "Remove group synchronization config": "Gruppensynchronisierungskonfiguration entfernen"
+  "Remove group synchronization config": "Gruppensynchronisierungskonfiguration entfernen",
+  "Session automatically end after this amount of time, unless they are actively used. Example, for 60 seconds: PT60S, for 60 minutes: PT60M": "Die Sitzung endet automatisch nach diesem Zeitabschnitt, sofern sie nicht aktiv genutzt wird. Beispiel für 60 Sekunden: PT60S, für 60 Minuten: PT60M",
+  "Tokens will be automatically invalidated after this amount of time. Example, for 24 hours: PT24H, for 30 days: P30D": "Token werden nach diesem Zeitabschnitt automatisch ungültig. Beispiel für 24 Stunden: PT24H, für 30 Tage: P30D"
 }

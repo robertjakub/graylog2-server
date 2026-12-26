@@ -127,7 +127,9 @@ const WelcomePageConfig = () => {
                           name="metrics_enabled"
                           id="metrics_enabled"
                           label={<LabelSpan>{t('Enable welcome page metrics')}</LabelSpan>}
-                          help="If disabled, the message, alert, and event count widgets and the top sources chart will be hidden from the welcome page, and their underlying queries will not run. Turn this off on large or busy clusters to reduce query load."
+                          help={t(
+                            'If disabled, the message, alert, and event count widgets and the top sources chart will be hidden from the welcome page, and their underlying queries will not run. Turn this off on large or busy clusters to reduce query load.',
+                          )}
                         />
                       </Col>
                     </Row>

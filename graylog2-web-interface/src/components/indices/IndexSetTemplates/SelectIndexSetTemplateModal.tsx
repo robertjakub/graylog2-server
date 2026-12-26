@@ -63,8 +63,8 @@ const SelectIndexSetTemplateModal = ({ hideModal, show }: Props) => {
   const [showBuiltInWarmTier, setShowBuiltInWarmTier] = useState<boolean>(!!dataTieringPlugin);
 
   const templateCategorySegments: Array<{ value: TemplateCategorySegment; label: string }> = [
-    { value: 'built_in', label: 'Built-in Templates' },
-    { value: 'custom', label: 'Custom Templates' },
+    { value: 'built_in', label: t('Built-in Templates') },
+    { value: 'custom', label: t('Custom Templates') },
   ];
 
   const { isLoading: isLoadingBuiltIn, data: builtInList } = useBuiltInTemplates(showBuiltInWarmTier);

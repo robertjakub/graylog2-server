@@ -87,8 +87,8 @@ const UrlAllowListForm = ({ urls = [], onUpdate = () => {}, disabled = false, ne
   const literal = 'literal';
   const regex = 'regex';
   const options = [
-    { value: literal, label: 'Exact match' },
-    { value: regex, label: 'Regex' },
+    { value: literal, label: t('Exact match') },
+    { value: regex, label: t('Regex') },
   ];
   // eslint-disable-next-line prefer-const
   let inputs = {};

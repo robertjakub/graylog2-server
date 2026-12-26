@@ -117,7 +117,7 @@ const DecoratorsConfigUpdate = ({ streams, decorators, types, show = false, onCa
     onCancel();
   }, [decorators, onCancel]);
 
-  const modalTitle = 'Update Default Decorators Configuration';
+  const modalTitle = t('Update Default Decorators Configuration');
 
   return (
     <BootstrapModalWrapper showModal={show} onHide={_onCancel}>

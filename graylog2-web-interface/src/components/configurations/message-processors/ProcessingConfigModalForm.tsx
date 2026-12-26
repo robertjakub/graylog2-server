@@ -61,7 +61,10 @@ const ProcessingConfigModalForm = ({ closeModal, formConfig }: Props) => {
     { notifyOnSuccess: false },
   );
   const productName = useProductName();
-  const futureTimestampNormalizationHelpText = `Enable normalisation of timestamps that specify a time significantly ahead of the ${productName} system time. This typically happens when a log source runs on a server with an incorrect system clock. Future timestamps will be normalised to match the time it was first received by either a ${productName} Forwarder, or ${productName}. It is important to prevent future timestamps when making use of the Warm Tier, as this can otherwise degrade performance.`;
+  const futureTimestampNormalizationHelpText = translate(
+    'Enable normalisation of timestamps that specify a time significantly ahead of the {productName} system time. This typically happens when a log source runs on a server with an incorrect system clock. Future timestamps will be normalised to match the time it was first received by either a {productName} Forwarder, or {productName}. It is important to prevent future timestamps when making use of the Warm Tier, as this can otherwise degrade performance.',
+    { productName },
+  );
   const hasNoActiveProcessor = (values: FormConfig) =>
     values.processor_order.every(({ class_name }) => values.disabled_processors.includes(class_name));
   const saveConfig = (values: FormConfig) => {

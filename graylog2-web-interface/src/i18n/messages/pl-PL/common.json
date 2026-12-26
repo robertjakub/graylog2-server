@@ -1043,5 +1043,10 @@
   " panel, then click on": " panelu, następnie kliknij",
   "and continue with next node.": "i przejdź do następnego węzła.",
   "indices with a total of": "indexów z łączną liczbą",
-  "messages under management, current write-active index is": " wiadomości pod zarządzaniem, aktualnie zapisywalny index to"
+  "messages under management, current write-active index is": " wiadomości pod zarządzaniem, aktualnie zapisywalny index to",
+  "Exact match": "Dokładne dopasowanie",
+  "Regex": "Regex",
+  "{distribution} cluster {clusterName} is {status}.": "Klaster {distribution} {clusterName} ma status {status}.",
+  "Built-in Templates": "Szablony wbudowane",
+  "Custom Templates": "Szablony niestandardowe"
 }

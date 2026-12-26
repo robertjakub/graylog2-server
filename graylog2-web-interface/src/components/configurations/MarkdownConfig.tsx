@@ -88,7 +88,7 @@ const MarkdownConfig = () => {
     setShowModal(false);
   };
 
-  const modalTitle = 'Update Markdown Configuration';
+  const modalTitle = t('Update Markdown Configuration');
 
   return (
     <div>

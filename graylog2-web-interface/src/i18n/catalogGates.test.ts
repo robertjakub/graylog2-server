@@ -48,7 +48,12 @@ const readDomain = (locale: string, file: string): Record<string, string> =>
  * Only fr-FR is gated on this (see below); the other locales legitimately use
  * ASCII apostrophes in English-derived contractions and quoted code tokens.
  */
-const CODE_KEEP = new Set(["subsystem == 'com.apple.securityd'"]);
+const CODE_KEEP = new Set([
+  "subsystem == 'com.apple.securityd'",
+  // quoted literal separator tokens in the ','-separated field-list help texts
+  "Une liste de champs de messages séparés par des ',' utilisée comme filtre pour la requête de messages environnante.",
+  "Une liste de champs de messages séparés par des ',' pour lesquels les fonctionnalités d’analyse comme QuickValues seront désactivées dans l’interface web.",
+]);
 
 /**
  * An ASCII apostrophe is an ICU escape character. It only actually breaks a

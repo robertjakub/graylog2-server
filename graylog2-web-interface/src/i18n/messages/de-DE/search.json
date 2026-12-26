@@ -630,5 +630,6 @@
   "Show previous": "Vorherige anzeigen",
   "Show next": "Nächste anzeigen",
   "Show previous {duration}": "Vorherige {duration} anzeigen",
-  "Show next {duration}": "Nächste {duration} anzeigen"
+  "Show next {duration}": "Nächste {duration} anzeigen",
+  "Create new widget": "Neues Widget erstellen"
 }

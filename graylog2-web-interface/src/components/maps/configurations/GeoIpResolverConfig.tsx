@@ -94,7 +94,7 @@ const GeoIpResolverConfig = ({ config = defaultConfig, updateConfig }: Props) =>
 
   const activeVendorType = (type: GeoVendorType) => availableVendorTypes().filter((t) => t.value === type)[0].label;
 
-  const modalTitle = 'Update Geo-Location Processor Configuration';
+  const modalTitle = translate('Update Geo-Location Processor Configuration');
 
   return (
     <div>

@@ -1043,5 +1043,10 @@
   " panel, then click on": " panel, then click on",
   "and continue with next node.": "and continue with next node.",
   "indices with a total of": "indices with a total of",
-  "messages under management, current write-active index is": "messages under management, current write-active index is"
+  "messages under management, current write-active index is": "messages under management, current write-active index is",
+  "Exact match": "Exact match",
+  "Regex": "Regex",
+  "{distribution} cluster {clusterName} is {status}.": "{distribution} cluster {clusterName} is {status}.",
+  "Built-in Templates": "Built-in Templates",
+  "Custom Templates": "Custom Templates"
 }

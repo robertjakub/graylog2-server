@@ -21,8 +21,7 @@ const WHITELIST = {
 // capitals and must not be flagged as untranslated keys.
 const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
 
-(async () => {
-  const locale = ['en', 'de', 'fr', 'pl'].includes(process.argv[2]) ? process.argv[2] : 'en';
+const runForLocale = async (locale) => {
   const out = path.join(ROOT, '.cache', 'qa', locale === 'en' ? 'crawl' : `crawl-${locale}`);
   fs.mkdirSync(out, { recursive: true });
 
@@ -157,6 +156,14 @@ const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
   for (const h of keyLike) console.log('KEYLIKE', h.route, '=>', h.text);
   for (const [t, r] of sorted.slice(0, 40)) console.log('UNTRANSLATED', `[${r.routes.size} routes|${Array.from(r.via).join('+')}]`, t.slice(0, 60), '::', Object.values(r.where)[0] || 'NOT-FOUND', '::', Array.from(r.routes).slice(0, 2).join(', '));
   await browser.close();
+};
+
+(async () => {
+  const locales = process.argv[2] === 'all' ? ['en', 'de', 'fr', 'pl'] : [process.argv[2] || 'en'];
+  for (const locale of locales) {
+    // eslint-disable-next-line no-await-in-loop
+    await runForLocale(locale);
+  }
 })().catch((e) => {
   console.error('CRAWL FAILED:', e.message);
   process.exit(1);

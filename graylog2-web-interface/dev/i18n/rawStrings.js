@@ -11,7 +11,13 @@
 //                       (Button, MenuItem, DeleteMenuItem, Headline, Label, h1-h6)
 //   R2 raw-prop-literal — string/template literals in display-ish props
 //                       (title, label, placeholder, …), plus template literals
-//                       in any other attribute that look like prose
+//                       in any other attribute that look like prose.
+//                       (2026-12-26: the string branch now also reads UNBRACED
+//                       attributes — title="…" carries a StringLiteral
+//                       initializer, not a JsxExpression, and had never been
+//                       checked; that gap hid every attribute leak of the
+//                       2026-12-26 session. aria-label joined DISPLAY_PROPS,
+//                       and the unbraced scope is title/aria-label/placeholder.)
 //   R3 native-dialog  — window.confirm/alert (or confirm/alert) whose first
 //                       argument is NOT a t()/translate() call
 //
@@ -61,6 +67,7 @@ const DISPLAY_COMPONENTS = new Set([
 // attributes whose literal values render to the screen
 const DISPLAY_PROPS = new Set([
   'title',
+  'aria-label',
   'label',
   'placeholder',
   'placeholderText',
@@ -104,6 +111,15 @@ const LONG_WORD = /\b[A-Za-z]{7,}\b/;
 const ADJUDICATED = new Map([
   ['R1 raw-jsx-text|src/components/rules/RuleSimulation.tsx|<Button>JSON</Button>', 1],
   ['R1 raw-jsx-text|src/components/sidecars/administration/CollectorsAdministrationFilters.tsx|<Button>OS</Button>', 1],
+  // 2026-12-26 R2 unbraced-string findings: non-prose examples and data values.
+  ['R2 raw-prop-literal|src/components/common/LocaleSelect.tsx|title={option.value} [{option.value}]', 1], // dynamic locale code
+  ['R2 raw-prop-literal|src/components/configurationforms/TitleField.tsx|title=title', 1], // stable data key
+  ['R2 raw-prop-literal|src/components/extractors/converters_configuration/CSVConverterConfiguration.tsx|placeholder=field1,field2,field3', 1], // example list
+  ['R2 raw-prop-literal|src/components/extractors/converters_configuration/DateConverterConfiguration.tsx|placeholder=yyyy-MM-dd HH:mm:ss.SSS', 1], // format example
+  ['R2 raw-prop-literal|src/components/extractors/extractors_configuration/RegexExtractorConfiguration.tsx|placeholder=^.*string(.+)$', 1], // regex example
+  ['R2 raw-prop-literal|src/components/extractors/extractors_configuration/RegexReplaceExtractorConfiguration.tsx|placeholder=^.*string(.+)$', 1], // regex example
+  ['R2 raw-prop-literal|src/integrations/aws/authentication/ARN.tsx|placeholder=arn:aws:sts::123456789012:assumed-role/some-role', 1], // ARN example
+  ['R2 raw-prop-literal|src/integrations/aws/authentication/KeySecret.tsx|placeholder=AK****************', 1], // masked example
 ]);
 
 const findingKey = (f) => `${f.rule}|${f.file}|${f.snippet}`;
@@ -190,9 +206,16 @@ function analyzeFile(filePath) {
     }
 
     // R2: literals in display-ish props
-    if (ts.isJsxAttribute(node) && node.initializer && ts.isJsxExpression(node.initializer)) {
-      const expr = node.initializer.expression;
+    if (ts.isJsxAttribute(node) && node.initializer) {
       const attrName = node.name.getText();
+      // unbraced string attributes (title="…") carry a StringLiteral directly;
+      // they were invisible while the check required a JsxExpression wrapper
+      const bare = ts.isStringLiteral(node.initializer) ? node.initializer : null;
+      const expr = ts.isJsxExpression(node.initializer) ? node.initializer.expression : null;
+      const STRING_ATTR_PROPS = new Set(['title', 'aria-label', 'placeholder']);
+      if (bare && STRING_ATTR_PROPS.has(attrName) && /[A-Za-z]{2,}/.test(bare.text)) {
+        push('R2 raw-prop-literal', node, `${attrName}=${bare.text.slice(0, 60)}`);
+      }
       if (expr && ts.isStringLiteral(expr)) {
         if (DISPLAY_PROPS.has(attrName) && /[A-Za-z]{2,}/.test(expr.text)) {
           push('R2 raw-prop-literal', node, `${attrName}=${expr.text.slice(0, 60)}`);

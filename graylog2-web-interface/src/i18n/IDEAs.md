@@ -333,3 +333,21 @@ preference order:
    time-range control.
 
 Recorded as a backend-team item; no web-UI action until the parser changes.
+
+## Duration units come from moment's locale, not the catalog
+
+`readableDuration` (`src/util/DateTime.ts`) renders units via
+`moment.duration(...).humanize()`, which prints English units ("7 days",
+"30 seconds") unless moment's locale is set. The pl-PL crawl flagged the
+index-set retention editor's `seconds`/`days` labels for this reason: the
+catalog *does* carry `sekundy`/`dni`, but the control bypasses it. Same family
+as the plotly hover-tooltip dates (vendored library formatting, no app locale
+hook). Options, in preference order:
+
+1. Set moment's locale alongside the app locale at boot (and on language
+   switch); cheap, covers every humanize() call site at once.
+2. Replace humanize() at the few user-visible call sites with catalog-backed
+   unit strings; more invasive, but independent of moment locale plumbing.
+
+Option 1 is the better default; verify no call site depends on English output
+(e.g. tests asserting "7 days") before switching.

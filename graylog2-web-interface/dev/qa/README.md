@@ -36,6 +36,17 @@ signal clean:
   maintainer decision 2026-12-25) and loanwords awaiting reviewer ratification
   (pl `Load balancer`) — drop an entry once the catalog value changes.
 
+### Reading the candidate list
+
+Candidates are *leads*, not verdicts. The 2026-12-26 pl-PL crawl's 26
+candidates decomposed into: backend-provided content (the Graylog Security
+demo dashboard's titles and feature bullets, collector input-type titles,
+index-set names), library-formatted strings (`seconds`/`days` come from
+moment's `humanize()`, see `src/i18n/IDEAs.md`), marketing/product names, and
+icon ligatures (since filtered). Spot-check each candidate against the source
+before whitelisting or fixing; never bulk-whitelist, because the list also
+carries genuine signals.
+
 Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
 (dev-server SPA fallback serves `index.html` for the auxiliary entry's missing
 lazy chunk — pre-existing, see the `dev-start.md` cheat-sheet).

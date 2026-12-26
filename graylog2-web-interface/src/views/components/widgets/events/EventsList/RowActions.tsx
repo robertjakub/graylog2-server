@@ -97,7 +97,7 @@ const RowActions = ({ eventId, hasReplayInfo, eventDefinitionId }: Props) => {
               displayCancel={false}
               onSubmit={toggleDetailsModal}
               submitButtonType="button"
-              submitButtonText="Close"
+              submitButtonText={t('Close')}
             />
           </Modal.Footer>
         </Modal>

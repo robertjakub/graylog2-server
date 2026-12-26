@@ -207,7 +207,7 @@ const Metric = ({ index }: Props) => {
                     isFieldQualified={isFieldQualified}
                     name={name}
                     value={value}
-                    ariaLabel="Select a field"
+                    ariaLabel={t('Select a field')}
                   />
                 </Input>
               )}
@@ -285,7 +285,7 @@ const Metric = ({ index }: Props) => {
                     isFieldQualified={isFieldQualified}
                     name={name}
                     value={value}
-                    ariaLabel="Select a field"
+                    ariaLabel={t('Select a field')}
                   />
                 </Input>
               )}

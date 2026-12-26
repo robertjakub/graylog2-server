@@ -22,6 +22,7 @@ import debounce from 'lodash/debounce';
 import { Button } from 'components/bootstrap';
 import Icon from 'components/common/Icon';
 import zIndices from 'theme/z-indices';
+import useTranslation from 'i18n/useTranslation';
 
 const DEFAULT_SIZE = { width: 450, height: 400 };
 const DEFAULT_STRING_SIZE = { width: DEFAULT_SIZE.width.toString(), height: DEFAULT_SIZE.height.toString() };
@@ -134,6 +135,7 @@ const InteractableModal = ({
   title = '',
   wrapperClassName = undefined,
 }: React.PropsWithChildren<Props>) => {
+  const { t } = useTranslation();
   const dragHandleRef = useRef(null);
   const [dragHandleClassName, setDragHandleClassName] = useState(null);
   const [dragPosition, setDragPosition] = useState(position);
@@ -243,7 +245,7 @@ const InteractableModal = ({
             {title}
           </Title>
 
-          <CloseButton bsStyle="link" onClick={onClose} bsSize="small" title="Close">
+          <CloseButton bsStyle="link" onClick={onClose} bsSize="small" title={t('Close')}>
             <Icon name="close" size="lg" />
           </CloseButton>
         </Header>

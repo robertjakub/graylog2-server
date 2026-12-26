@@ -66,11 +66,15 @@ raw (`security/bindings.ts` tab descriptions, `ClusterConfigurationNodes`
 node-type labels — the documented raw-constants class, queued as a sweep
 batch); **interpolated JSX text** (the datanode-migration intro — a raw
 sentence split by `{productName}` children, invisible to R1/R2 and now
-documented in the detector header; fixed 2026-12-26); and **unattributed**
-strings that did not reproduce under direct visits or per-route screenshots
-("Authentication", "User", "Security", "Node").
+documented in the detector header; fixed 2026-12-26); and **transient
+mid-render residue** (the four former leads — "Authentication", "User",
+"Security", "Node" — report `NOT-FOUND` from the crawler's own `where` pass:
+present during harvest, gone milliseconds later; not leaks).
 Genuine frontend leaks found by the same pass and fixed: `Pagination`'s six
-raw a11y strings and `InteractableModal`'s `title="Close"`.
+raw a11y strings and `InteractableModal`'s `title="Close"`. Since the
+2026-12-26 instrumentation pass every candidate also carries a `where`
+descriptor (element tag/class per route, text or attribute), so triage reads
+the answer instead of probing by hand.
 
 Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
 (the dev-server SPA fallback serves `index.html` for the auxiliary entry's

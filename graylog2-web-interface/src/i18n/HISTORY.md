@@ -144,6 +144,29 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Security teaser bullets, the shared DataNodesIntro, and crawler candidate context
+
+Three closers from the sweep remainder and the leads.
+
+- **Security teaser bullets**: the demo modal's feature lists rendered their
+  raw module constants (`<span>{item}</span>`); 'Archiving' was the one that
+  happened to match a catalog value and get flagged. Both lists are now
+  `t(item)`-wrapped — the flagged string is fixed via its existing pl key and
+  the rest fall back to the id until native input lands (marketing copy; no
+  provisional keys invented). The other "security tab" candidates turned out
+  to be backend demo-dashboard widget titles (the nav breadcrumb renders
+  "Przegląd"), closing the renderer hunt.
+- **DataNodesIntro**: the datanode intro sentence now lives in one component
+  (`components/datanode/DataNodesIntro.tsx`) used by the migration, upgrade,
+  cluster-management and certificate-management pages — the expression-bodied
+  pages render it without calling hooks, so the queued block-body conversion
+  became unnecessary.
+- **Crawler candidate context**: every candidate now records a `where`
+  descriptor (element tag/class, text or attribute) per route via a single
+  in-page pass, so future triage reads the answer instead of probing by hand.
+
+Gates: tsgo 0, eslint 0, targeted + full jest green.
+
 ## 2026-12-26 — Sweep-remainder disposition: BuffersMetricsCell fixed; the rest re-queued with reasons
 
 The raw-constants sweep remainder closed out as far as it can without product

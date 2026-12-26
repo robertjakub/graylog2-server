@@ -224,28 +224,30 @@ Each earned the hard way:
        English via moment-precise-range-plugin (parked IDEAs note)
      - Pagination (common) — "Active page"/"Open page {page}"/"Open first|"
        previous|next|last page" ×6 keys (2026-12-26; de/pl/fr provisional ⚠)
-     - Raw-constants sweep batch (queued remainder): security/bindings.ts tab
-       descriptions (renderer not located — nav, SecurityPage, TeaserPageLayout
-       and NavigationItem all translate; suspected enterprise-plugin entity
-       path), and the raw sentence tails on DataNodeUpgradePage/
-       DataNodesClusterManagementPage/ClusterCertificateManagementPage (fix
-       needs an expression-body→block-body conversion for the productName
-       param; unflagged routes, deferred to avoid diff churn). Resolved
-       2026-12-26: cluster section headers (already translated), Input/Process
-       metric labels (BuffersMetricsCell now t()-wired), and the plugin-supplied
-       search-backend option label (wrapped in t(); falls back to the id when
-       it is not a catalog key)
+     - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
+       security tab-label candidates ("Overview", "User Activity", …) are
+       backend demo-dashboard widget titles (the nav breadcrumb renders
+       "Przegląd"; screenshot-confirmed), not a frontend leak; the security
+       teaser's feature-bullet lists rendered raw and are now t(item)-wrapped
+       ('Archiving' had a pl key and is fixed; the remaining marketing bullets
+       need native input — queued, no provisional keys invented); the datanode
+       intro sentence is now the shared DataNodesIntro component on all four
+       pages (no hook conversion needed). Earlier same day: cluster section
+       headers (already translated), Input/Process metric labels
+       (BuffersMetricsCell), plugin-supplied search-backend option label
+       (t()-wrapped with id fallback)
+     - Marketing bullet translations (security teaser, ~27 items) — queued for
+       native input (product/feature names; per-item keep-EN decisions)
      - Datanode-migration intro — RESOLVED 2026-12-26: raw interpolated JSX
        text (a third blind-spot shape), not a translate() fallback; fixed with
        one {product} sentence key (provisional ⚠)
      - Datanode/cluster provisional keys: "{product} Data Nodes offer …" +
        "All Nodes" + "{product} Nodes" (2026-12-26; de/pl/fr provisional ⚠)
-     - Unattributed crawl leads: "Authentication" (/system/logging), "User"
-       (/system/overview), "Security" (/system/enterprise), "Node" (node
-       detail) — did not reproduce under 6 s direct visits, attribute-aware
-       probes, the per-route crawl screenshots, or a 1440×900 probe; suspected
-       transient mid-transition DOM or crawl-session-state artifacts; keep as
-       leads
+     - Transient-residue artifacts (CLOSED 2026-12-26 with evidence): the four
+       former leads ("Authentication", "User", "Security", "Node") report
+       `NOT-FOUND` from the crawler's own `where` pass — present during text
+       harvest, gone milliseconds later (the where-map is more permissive than
+       the walker), i.e. mid-render residue, not leaks
      - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
        fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the

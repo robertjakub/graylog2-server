@@ -92,15 +92,17 @@ async function harvestMenuRoutes(page) {
 function loadCatalog(locale) {
   const dir = path.join(ROOT, 'src', 'i18n', 'messages', locale);
   const map = {};
+  const byKey = {};
   const values = new Set();
   for (const f of fs.readdirSync(dir)) {
     const json = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     for (const [k, v] of Object.entries(json)) {
       map[String(v)] = k;
+      byKey[k] = String(v);
       values.add(String(v));
     }
   }
-  return { byValue: map, values };
+  return { byValue: map, byKey, values };
 }
 
 module.exports = { ROOT, BASE, resolveChrome, sleep, login, harvestMenuRoutes, loadCatalog };

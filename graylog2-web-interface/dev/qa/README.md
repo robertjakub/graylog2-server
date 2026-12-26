@@ -80,6 +80,24 @@ Known false positive to ignore: `/api-browser` fails with `Unexpected token '<'`
 (the dev-server SPA fallback serves `index.html` for the auxiliary entry's
 missing lazy chunk — pre-existing).
 
+## Modal sweep (interaction-gated surfaces)
+
+`node dev/qa/modal-crawl.cjs [locale]` opens create surfaces that only exist
+after a click — the class that escaped every static gate (the
+CreateEventDefinitionModal leak was found by hand). For each curated trigger
+it clicks the trigger (text resolved per locale from the catalog via
+`loadCatalog().byKey`), waits for the modal (Mantine portal /
+`[role=dialog]`), harvests its visible text and title/aria-label/placeholder
+attributes through the same whitelist / KEY_RE / en-US-catalog-value pipeline
+as the crawler, then closes with Escape.
+
+Triggers are added only after a CRUD/probe cycle has proven the flow
+end-to-end; the pilot covers `/system/collectors/fleets` → "Create fleet"
+(FleetFormModal). Lessons baked in: the trigger may render as `<a>` rather
+than `<button>` depending on breakpoint, and async pages need a
+`waitForFunction` on the trigger instead of a fixed sleep. The WHITELIST is
+mirrored from crawl.cjs — keep the two in sync.
+
 ## CRUD driver contract
 
 Entities are created with a unique `qa-crud-<entity>-<stamp>` name, verified,

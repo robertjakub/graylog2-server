@@ -1,0 +1,136 @@
+// dev/qa/modal-crawl.cjs — modal sweep: opens interaction-gated create
+// surfaces on curated routes and runs the same candidate pipeline as
+// crawl.cjs over the opened modal's text and attributes. Usage:
+//   node dev/qa/modal-crawl.cjs [locale]   (locale: en|de|fr|pl, default en)
+// Triggers are catalog keys, resolved per locale through loadCatalog().byKey,
+// so the trigger text matches whatever the UI renders. Modals close with
+// Escape; a trigger that navigates instead is noted and skipped. Triggers are
+// added here only once a CRUD/probe cycle has proven the flow end-to-end.
+const puppeteer = require('puppeteer');
+const { BASE, resolveChrome, sleep, login, loadCatalog } = require('./lib.cjs');
+
+// Mirror of crawl.cjs's WHITELIST (product names / loanwords awaiting review).
+const WHITELIST = {
+  en: [],
+  de: ['Content Packs'],
+  fr: ['Content Packs'],
+  pl: ['Content Packs', 'Load balancer'],
+};
+const KEY_RE = /^[a-z][a-z-]*(\.[a-z][a-z-]*){1,4}$/;
+
+// route -> { trigger: catalog key, modal: selector for the opened surface }
+const TRIGGERS = [
+  { route: '/system/collectors/fleets', trigger: 'Create fleet', modal: '.mantine-Modal-root, [role="dialog"]' },
+];
+
+(async () => {
+  const locale = ['en', 'de', 'fr', 'pl'].includes(process.argv[2]) ? process.argv[2] : 'en';
+  const en = loadCatalog('en-US');
+  // locale short code -> directory tag (de->de-DE etc.); en uses en-US
+  const dirTag = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', pl: 'pl-PL' }[locale];
+  const cat = loadCatalog(dirTag);
+  const whitelist = new Set(WHITELIST[locale] || []);
+  const untranslated = new Map();
+
+  const browser = await puppeteer.launch({
+    executablePath: resolveChrome(),
+    headless: 'new',
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await login(page, { locale });
+
+  for (const { route, trigger, modal } of TRIGGERS) {
+    await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const triggerText = cat.byKey[trigger] ?? en.byKey[trigger] ?? trigger;
+    // the fleets page renders its table (and the trigger) asynchronously;
+    // a fixed sleep raced the mount. Wait for the trigger itself.
+    await page
+      .waitForFunction(
+        (text) =>
+          Array.from(document.querySelectorAll('button, a')).some(
+            (x) => (x.textContent || '').includes(text) && !x.disabled,
+          ),
+        { timeout: 15000 },
+        triggerText,
+      )
+      .catch(() => {});
+    const clicked = await page.evaluate((text) => {
+      const b = Array.from(document.querySelectorAll('button, a')).find(
+        (x) => (x.textContent || '').includes(text) && !x.disabled,
+      );
+      if (!b) return false;
+      b.click();
+      return true;
+    }, triggerText);
+    if (!clicked) {
+      console.log('SKIP', route, 'trigger not found:', triggerText);
+      continue;
+    }
+    let opened = false;
+    try {
+      await page.waitForSelector(modal, { timeout: 8000 });
+      opened = true;
+    } catch {
+      opened = false;
+    }
+    if (!opened) {
+      console.log('NOTE', route, 'trigger navigated (no modal); skipping harvest');
+      continue;
+    }
+    const { texts, attrs } = await page.evaluate((sel) => {
+      const root = document.querySelector(sel);
+      const visible = (el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+        return el.getClientRects().length > 0;
+      };
+      const out = [];
+      const attrOut = [];
+      if (!root) return { texts: out, attrs: attrOut };
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const t = walker.currentNode.textContent.trim();
+        if (!t || t.length < 4) continue;
+        const el = walker.currentNode.parentElement;
+        if (!el || !visible(el)) continue;
+        const ctl = el.closest('button, a');
+        if (ctl && (ctl.textContent || '').trim() === t) continue;
+        out.push(t);
+      }
+      for (const attr of ['title', 'aria-label', 'placeholder']) {
+        for (const el of root.querySelectorAll(`[${attr}]`)) {
+          const v = (el.getAttribute(attr) || '').trim();
+          if (v && v.length >= 4 && visible(el)) attrOut.push(v);
+        }
+      }
+      return { texts: out, attrs: attrOut };
+    }, modal);
+    for (const t of texts) {
+      if (whitelist.has(t) || KEY_RE.test(t)) continue;
+      if (en.byValue[t] && !cat.values.has(t)) {
+        if (!untranslated.has(t)) untranslated.set(t, new Set());
+        untranslated.get(t).add('text');
+      }
+    }
+    for (const t of attrs) {
+      if (whitelist.has(t) || KEY_RE.test(t)) continue;
+      if (en.byValue[t] && !cat.values.has(t)) {
+        if (!untranslated.has(t)) untranslated.set(t, new Set());
+        untranslated.get(t).add('attr');
+      }
+    }
+    await page.keyboard.press('Escape');
+    await sleep(800);
+    console.log('DONE', route, `"${triggerText}"`, 'modal harvested');
+  }
+
+  const sorted = Array.from(untranslated.entries()).sort((a, b) => b[1].size - a[1].size);
+  console.log('SUMMARY locale:', locale, 'triggers:', TRIGGERS.length, 'untranslated-candidates:', sorted.length);
+  for (const [t, via] of sorted) console.log('UNTRANSLATED', `[${Array.from(via).join('+')}]`, t.slice(0, 90));
+  await browser.close();
+})().catch((e) => {
+  console.error('MODAL-CRAWL FAILED:', e.message);
+  process.exit(1);
+});

@@ -483,3 +483,28 @@ only class 1 was actionable in this batch:
     identical-across-locales. Detector state: gated 18 (adjudicated 18 +
     kept-en 1), unadjudicated 0, stale 0. The fr-FR typographic-apostrophe
     gate caught `d'entrées` → `d’entrées`.
+16. **QA expansion round 2 (#1-#5)**: discover gained (a) dropdown-content
+    harvest — NO-MODAL controls now harvest their menu items (container-class
+    aware: role-based menuitems AND Mantine popover BUTTONs); (b) validation-
+    error harvest — discovered modals with detectable required fields
+    ([required]/[aria-required]/'* ' labels) get an empty submit + error-text
+    harvest (conservative gate: forms without markers are left alone — a
+    side-effect risk); (c) row-level icon actions — table-row ligature-icon
+    buttons probed (first 2 rows, hover-aware, destructive ligature names
+    never clicked), table-wait after goBack cycles; and crud.cjs gained a
+    read-only MutationObserver toast capture (evaluateOnNewDocument, dumped +
+    classified after each entity's create). Validation: row icons proven
+    end-to-end (/dashboards person_add -> modal discovered); validation gate
+    proven safe-negative (stream/fleet modals have no HTML-level required
+    markers -> skipped); toast observer safe but the streams flow emits no
+    toast (positive case pending a toast-emitting flow); dropdown harvest
+    fires and classifies clean, though popover item counts under-report
+    (15 column-picker items in a probe vs 2 harvested — the ancestor-class
+    match misses some popover internals).
+17. **Locale-matrix run surfaced 2 new candidates (triage pending)**: under
+    pl, the create-stream modal rendered `Default index set` in English — the
+    pl catalog HAS `Domyślny zestaw indeksów` and the string is NOT raw in
+    frontend source, so something renders it bypassing the catalog (backend
+    data or a non-t() path — needs a render-site probe); and the person-add
+    modal rendered `stream`. Both are findings of the NEW capabilities, not
+    regressions.

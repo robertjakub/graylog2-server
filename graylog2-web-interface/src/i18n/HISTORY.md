@@ -2785,3 +2785,11 @@ tooltip hardening question with evidence: 21 findings surfaced and were all
 burned (14 raw props fixed across 10 components — 4 new keys, 7 reused;
 7 acronym labels adjudicated). The fr-FR apostrophe gate did its job on
 d'entrées.
+
+2026-12-26 (cont.) — QA expansion round two: discover harvests dropdown
+contents (container-class aware), validation errors (conservative required-
+field gate), and row-level icon actions (proven: person_add -> modal); crud
+captures toasts via a read-only MutationObserver. A pl locale-matrix run
+immediately paid for itself: two new candidates (Default index set rendered
+in English despite a pl translation existing; stream in the person-add modal)
+await render-site probes.

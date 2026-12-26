@@ -491,3 +491,14 @@ Supersedes the parked note above: discover --bulk now exercises the
 bulk-selection menu (conditional reopen — the toggle closes an open menu),
 and liveKeys resolves node-detail pages deterministically from
 /system/cluster. Remaining idea from that note: nothing — both closed.
+
+## Render-site probes for the round-2 candidates (2026-12-26)
+
+Two candidates need a render-site probe (the `where` descriptor technique
+from the attribute-harvest work): (1) `Default index set` renders in English
+under pl inside the create-stream modal although the pl catalog carries
+`Domyłny zestaw indeksów` and the string is not raw in frontend source —
+suspect backend-provided label or a non-t() render path; (2) `stream` in the
+person-add (dashboard share) modal under pl. Also: the dropdown-content
+harvest under-reports Mantine popover items (ancestor-class match); a
+portal-rooted selector or a before/after DOM diff would fix the count.

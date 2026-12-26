@@ -211,14 +211,13 @@ Each earned the hard way:
      - RelativeRangeValueInput — "Set the from value" / "Set the to value" (de/fr)
      - ViewHeader — "Edit search/dashboard {title} metadata" (de/fr inherit the
        awkward en-US word order; low-risk — reuses GLOSSARY §2 terms)
-     - QueryValidationDisplay — "Toggle validation warning/information/error
-       explanation" (de compounds ⚠, pl *informację walidacji* ⚠). The third
-       key's "error explanation" wording is a pre-migration leftover (all
-       three states open the same explanations popover; the panel header
-       shows the bare status) — renaming it to "Toggle validation error"
-       (+ lighter de/pl/fr values, clearing two ⚠ flags) is **parked for this
-       review pass**: bundle the rename with the reviewer's feedback
-       (decision C, 2026-12-25 — see `HISTORY.md`).
+     - QueryValidationDisplay — "Toggle validation warning/information"
+       (de compounds ⚠, pl *informację walidacji* ⚠). The former third key
+       "…error explanation" was a pre-migration leftover; decision C's rename
+       **applied 2026-12-26**: key is now `Toggle validation error` with the
+       lighter values de *Validierungsfehler umschalten* / pl *Przełącz błąd
+       walidacji* / fr *Basculer l’erreur de validation* — two ⚠ flags cleared;
+       the new values are queued for sign-off (see `HISTORY.md`).
      - RestrictedAccessTooltip — the 10 "view this …" sentences + the generic
        fallback frames (provisional; sigma-rule term ✅ ratified, GLOSSARY §2)
      - AbsoluteTimeInput — "Hours/Minutes/Seconds (from|to)" ×6 (de/pl follow the

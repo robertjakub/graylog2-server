@@ -97,9 +97,10 @@ each once ratified or corrected (`STATUS.md` remains the index).
       word order ⚠
 - [ ] ViewHeader — `Edit search/dashboard {title} metadata`: fr inherits the
       awkward en-US word order (low risk, reuses GLOSSARY §2 terms)
-- [ ] QueryValidationDisplay — `Toggle validation warning/information/error
-      explanation`; **bundle decision C**: rename the third key to
-      `Toggle validation error` + lighter fr value
+- [ ] QueryValidationDisplay — `Toggle validation warning/information`; the
+      third key was renamed (decision C, applied 2026-12-26) to
+      `Toggle validation error` = *Basculer l’erreur de validation* — lighter
+      parallel form; sign off on the new value
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: fr

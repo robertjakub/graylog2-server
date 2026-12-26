@@ -352,6 +352,18 @@ hook). Options, in preference order:
 Option 1 is the better default; verify no call site depends on English output
 (e.g. tests asserting "7 days") before switching.
 
+**RESOLVED (2026-12-26) — option 1 shipped and verified.** `i18n/momentLocale.ts`
+imports the de/pl/fr moment locales and `AppIntlProvider` calls
+`setMomentLocale(locale)` from its render body (before any child formats, and
+re-synced on every language switch). Verified: `moment.duration(86400,
+'seconds').humanize()` → "a day" / "1 dzień" / "ein Tag" / "un jour" per
+locale, and humanize output is display-only — no call site parses it, no test
+asserts English units — so every `readableDuration`/`humanize()` site
+(retention editor, shard meter, onboarding timeline, MoveRange tooltips)
+follows the UI language. Option 2 (catalog-backed unit strings) is not needed:
+the catalog's `sekundy`/`dni` keys serve their own controls, moment's locale
+data serves humanize.
+
 ## Raw label/marketing constants bypass t() and value-based crawlers
 
 Two leak classes escaped every gate in the i18n migration:

@@ -97,10 +97,11 @@ each once ratified or corrected (`STATUS.md` remains the index).
       word order ⚠
 - [ ] ViewHeader — `Edit search/dashboard {title} metadata`: de inherits the
       awkward en-US word order (low risk, reuses GLOSSARY §2 terms)
-- [ ] QueryValidationDisplay — `Toggle validation warning/information/error
-      explanation` (de compounds ⚠); **bundle decision C**: rename the third
-      key to `Toggle validation error` + lighter de value (all three states
-      open the same explanations popover)
+- [ ] QueryValidationDisplay — `Toggle validation warning/information` (de
+      compounds ⚠); the third key was renamed (decision C, applied
+      2026-12-26) to `Toggle validation error` = *Validierungsfehler
+      umschalten* — lighter parallel form (all three states open the same
+      explanations popover); sign off on the new value
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified, GLOSSARY §2)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they

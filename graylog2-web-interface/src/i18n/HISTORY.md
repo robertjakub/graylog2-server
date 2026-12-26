@@ -144,6 +144,34 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Un-parking the last two items: decision C rename applied; duration-units question closed
+
+The maintainer un-parked the final two deferred items ahead of the review pass.
+
+**Decision C applied** (rationale in the 2026-12-25 entry): the
+`QueryValidationDisplay` error-state tooltip key `Toggle validation error
+explanation` — a pre-migration leftover, not parallel with its siblings — is
+renamed in place to `Toggle validation error` across the 4 source catalogs
+(en-US `search.json:610`, key-order preserved) + 1 call site, with the lighter
+values pre-approved there: de *Validierungsfehler umschalten*, pl *Przełącz
+błąd walidacji*, fr *Basculer l’erreur de validation* (U+2019). en-GB
+re-derived (still 24 diffs). The component test queries `/Toggle validation/`
+(a prefix regex) and survives unchanged. Two ⚠ review flags cleared; the new
+values enter the review queues for sign-off (`STATUS.md`, the three REVIEW
+packets).
+
+**Duration units closed** (IDEAs note "Duration units come from moment's
+locale, not the catalog"): option 1 was already implemented —
+`i18n/momentLocale.ts` imports the de/pl/fr moment locales and
+`AppIntlProvider` calls `setMomentLocale(locale)` from its render body (before
+any child formats, re-synced on switch). Verified: `moment.duration(86400,
+'seconds').humanize()` → "a day" / "1 dzień" / "ein Tag" / "un jour" per
+locale; humanize output is display-only (no call site parses it, no test
+asserts English units), so every `readableDuration`/`humanize()` call site
+(retention editor, shard meter, onboarding timeline, MoveRange tooltips) follows
+the UI language. The IDEAs note is marked resolved; option 2 (catalog-backed
+unit strings) is not needed.
+
 ## 2026-12-26 — Visual-QA gaps A/B/C: decisions and fixes
 
 The pl-PL visual-QA crawl (48 routes, menus DOM-harvested) flagged three

@@ -101,9 +101,10 @@ mirrors `STATUS.md → Open items` filtered to this locale, so the packet
 is self-contained. Gate-clean but provisional until your sign-off; tick
 each once ratified or corrected (`STATUS.md` remains the index).
 
-- [ ] QueryValidationDisplay — `Toggle validation warning/information/error
-      explanation` (pl *informację walidacji* ⚠); **bundle decision C**: rename
-      the third key to `Toggle validation error` + lighter pl value
+- [ ] QueryValidationDisplay — `Toggle validation warning/information` (pl
+      *informację walidacji* ⚠); the third key was renamed (decision C,
+      applied 2026-12-26) to `Toggle validation error` = *Przełącz błąd
+      walidacji* — lighter parallel form; sign off on the new value
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they
       follow the ratified Od/Do terms
 - [ ] SharedEntitiesOverview — **Viewer** as pl loanword ⚠; Found-sentence

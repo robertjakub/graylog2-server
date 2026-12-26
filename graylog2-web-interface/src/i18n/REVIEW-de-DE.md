@@ -12,13 +12,16 @@ class no gate can catch. The fill-in worksheet is `REVIEW-{loc}-worksheet.md`.
 
 ## 1. Gate results (mechanical, all green)
 
-- Catalog: 5260 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
+- Catalog: 5514 keys x 5 locales (en-US, en-GB — derived from en-US, spelling only,
   not review-bound — de-DE, pl-PL, fr-FR), 18 domain files.
-- Catalog gates: 39/39 jest tests (key order, placeholder parity, script purity,
+- Catalog gates: 42/42 jest tests (key order, placeholder parity, script purity,
   ICU validity, render-through-react-intl, variable-id gate).
-- Full suite: 943/943 jest suites (5,377 passed).
+- Full suite: 946/946 jest suites (5,388 passed).
 - (Gate numbers refreshed 2026-12-25: en-GB derived catalog + 3 dialog-render
   suites + variable-id gate landed after this packet was generated.)
+- (Gate numbers refreshed 2026-12-26: catalog 5260 -> 5514 keys — the R5
+  object-literal + quick-jump scratchpad provisional batches landed; catalog
+  gates 42/42; full suite 946/946 (5,388 passed).)
 - Render sweep: LEAK class closed -- 5 distinct strings remain, all adjudicated
   in section 2 (four are backend data or third-party; the fifth, the Polish
   plural of `t('Roles')`, is pl-PL-only and does not apply to this locale).

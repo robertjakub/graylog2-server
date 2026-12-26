@@ -144,6 +144,24 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — R4 burn-down, slice 1: seven keys, backlog 60 → 54
+
+First slice of the interpolated-text burn-down: RolesOverview ("Found {total}
+roles on the system."), SharedWithOthersSection (two strings incl. the error
+state), IndexDetails (the segments/contexts/deleted run rebuilt as ONE
+three-placeholder message), BulkEventReplay, SupportSources and
+DependenciesWarning. Seven new common.json keys ×5 locales (en-GB re-derived),
+all provisional ⚠ for the review queues.
+
+Two method notes for the remaining 54: (1) where inline decoration (Blob,
+<strong>, links) interleaves the prose — e.g. JvmHeapUsage — a whole-sentence
+message cannot preserve the decoration, so contiguous prose runs get segmented
+t() messages whose translations must respect the run boundaries; where the
+interpolation is a plain value, the whole sentence becomes one {placeholder}
+message (IndexDetails precedent). (2) Gendered adjectives are dodged with
+neutral frames in de/pl/fr ("Das Element …" / "Ten element …" / "L'élément
+…") until native review ratifies the grammar per entityTypeTitle.
+
 ## 2026-12-26 — R4: the interpolated-JSX-text blind spot gets a rule (report-only, 60-finding backlog)
 
 The third documented blind spot (a sentence split by {expression} children —

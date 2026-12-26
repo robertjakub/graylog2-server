@@ -122,6 +122,16 @@ each once ratified or corrected (`STATUS.md` remains the index).
 - [ ] Datanode migration intro + cluster filter — "{product} Data Nodes offer …"
       = *…oferują lepszą integrację z {product} i upraszczają…*, "All Nodes" =
       *Wszystkie węzły*, "{product} Nodes" = *Węzły {product}* ⚠ provisional
+- [ ] R4 burn-down slice 1 — "Found {total} roles on the system." = *Znaleziono
+      {total} role w systemie.*; "This {entityTypeTitle} is not shared with
+      others." = *Ten element {entityTypeTitle} nie jest udostępniony innym.*;
+      "Could not load sharing information." = *Nie udało się załadować
+      informacji o udostępnianiu.*; "{segments} segments, …" = *{segments}
+      segmentów, {contexts} otwarte konteksty wyszukiwania, {deleted} usunięte
+      wiadomości*; "You have removed all events …" = *Wszystkie zdarzenia
+      zostały usunięte z listy. Możesz teraz wrócić, klikając*; "Do not
+      hesitate to consult …" = *Jeśli odpowiedzi na Twoje pytania nie znalazły
+      się w*; "needs access to" = *potrzebuje dostępu do* ⚠ provisional
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: confirm they
       follow the ratified Od/Do terms
 - [ ] SharedEntitiesOverview — **Viewer** as pl loanword ⚠; Found-sentence

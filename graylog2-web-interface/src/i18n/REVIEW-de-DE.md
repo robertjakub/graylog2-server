@@ -117,6 +117,17 @@ each once ratified or corrected (`STATUS.md` remains the index).
       *Hex-Farbe*, "Main" = *Hauptbereich*, "Utility" = *Extras*, "Type a
       metric name to filter…" = *Metricnamen zum Filtern eingeben…* ⚠
       provisional
+- [ ] R4 burn-down slice 1 — "Found {total} roles on the system." = *{total}
+      Rollen im System gefunden.*; "This {entityTypeTitle} is not shared with
+      others." = *Das Element {entityTypeTitle} wird nicht mit anderen geteilt.*;
+      "Could not load sharing information." = *Share-Informationen konnten
+      nicht geladen werden.*; "{segments} segments, …" = *{segments} Segmente,
+      {contexts} offene Suchkontexte, {deleted} gelöschte Nachrichten*;
+      "You have removed all events …" = *Sie haben alle Ereignisse aus der
+      Liste entfernt. Sie können jetzt zurück, indem Sie klicken auf*;
+      "Do not hesitate to consult …" = *Zögern Sie nicht, die Graylog-Community
+      zu konsultieren, wenn Ihre Fragen in der*; "needs access to" = *benötigt
+      Zugriff auf* ⚠ provisional (gender-neutral frames pending ratification)
 - [ ] Datanode migration intro + cluster filter — "{product} Data Nodes offer …"
       = *…bieten eine bessere Integration mit {product} und vereinfachen…*,
       "All Nodes" = *Alle Knoten*, "{product} Nodes" = *{product}-Knoten* ⚠

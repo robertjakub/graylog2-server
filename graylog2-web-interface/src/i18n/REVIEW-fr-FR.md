@@ -119,6 +119,17 @@ each once ratified or corrected (`STATUS.md` remains the index).
       = *…offrent une meilleure intégration avec {product} et simplifient…*,
       "All Nodes" = *Tous les nœuds*, "{product} Nodes" = *Nœuds {product}* ⚠
       provisional
+- [ ] R4 burn-down slice 1 — "Found {total} roles on the system." = *{total}
+      rôles trouvés dans le système.*; "This {entityTypeTitle} is not shared
+      with others." = *L’élément {entityTypeTitle} n’est pas partagé avec
+      d’autres.*; "Could not load sharing information." = *Impossible de
+      charger les informations de partage.*; "{segments} segments, …" =
+      *{segments} segments, {contexts} contextes de recherche ouverts, {deleted}
+      messages supprimés*; "You have removed all events …" = *Vous avez supprimé
+      tous les événements de la liste. Vous pouvez maintenant revenir en
+      cliquant sur*; "Do not hesitate to consult …" = *N’hésitez pas à
+      consulter la communauté Graylog si vos questions ne trouvent pas de
+      réponse dans la*; "needs access to" = *a besoin d’accès à* ⚠ provisional
 - [ ] RestrictedAccessTooltip — the 10 `view this …` sentences + generic
       fallback frames (sigma-rule term ✅ ratified)
 - [ ] AbsoluteTimeInput — `Hours/Minutes/Seconds (from|to)` ×6: fr

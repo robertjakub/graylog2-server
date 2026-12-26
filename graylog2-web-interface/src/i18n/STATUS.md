@@ -231,11 +231,14 @@ Each earned the hard way:
        de/pl/fr provisional ⚠); detector R2 unbraced-string coverage closed
        same day (title/aria-label/placeholder; 8 example findings
        adjudicated)
-     - R4 burn-down batch (queued): 60 interpolated-JSX-text fragments
-       (2026-12-26 measurement; report-only rule, promotion gate = zero).
-       Each needs a sentence-level {placeholder} message, not fragment
-       wrapping — e.g. SourceStatusSection "Not applicable on", JvmHeapUsage
-       "The JVM is using … heap space …", AggregationForm help text
+     - R4 burn-down batch (in progress): 54 interpolated-JSX-text fragments
+       remain (60 measured 2026-12-26; slice 1 fixed 7 strings → 54; report-
+       only rule, promotion gate = zero). Slice-1 keys queued with the other
+       provisional batches: "Found {total} roles on the system.", "This
+       {entityTypeTitle} is not shared with others.", "Could not load sharing
+       information.", "{segments} segments, {contexts} open search contexts,
+       {deleted} deleted messages", "You have removed all events … clicking",
+       "Do not hesitate to consult … in the", "needs access to"
      - Raw-constants sweep batch — RESOLVED 2026-12-26, remainder closed:
        security tab-label candidates ("Overview", "User Activity", …) are
        backend demo-dashboard widget titles (the nav breadcrumb renders

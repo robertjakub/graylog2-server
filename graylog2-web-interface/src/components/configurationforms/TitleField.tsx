@@ -17,7 +17,6 @@
 import React from 'react';
 
 import { TextField } from 'components/configurationforms';
-import useTranslation from 'i18n/useTranslation';
 
 import type { TextField as TextFieldType } from './types';
 
@@ -29,7 +28,6 @@ type Props = {
 };
 
 const TitleField = ({ typeName, helpText = '', value = '', onChange = () => {} }: Props) => {
-  const { t } = useTranslation();
   const titleField: TextFieldType = {
     is_optional: false,
     attributes: [],
@@ -46,7 +44,10 @@ const TitleField = ({ typeName, helpText = '', value = '', onChange = () => {} }
     <TextField
       key={`${typeName}-title`}
       typeName={typeName}
-      title={t('title')}
+      // The field name/id (`configuration[title]`, `${typeName}-title`) is a data
+      // key, not UI text: it must stay a stable literal across locales. The visible
+      // label is translated separately via `optionableLabel(field)` below.
+      title="title"
       field={titleField}
       value={value}
       onChange={(title, newValue) => {

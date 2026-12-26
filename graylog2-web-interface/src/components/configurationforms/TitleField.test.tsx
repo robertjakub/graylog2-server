@@ -32,6 +32,8 @@ describe('<TitleField>', () => {
 
     expect(titleField).toBeInTheDocument();
     expect(titleField).toHaveAttribute('required');
+    // the field name is a data key, not UI text: it must not be localized
+    expect(titleField).toHaveAttribute('name', 'configuration[title]');
     expect(titleField).not.toHaveValue(undefined);
   });
 

@@ -144,6 +144,27 @@ shared key.
 **Lesson recorded:** any fragment that interpolates a *shared nav/label key* is
 a suspect. De-DE/pl-PL were never swept for this before fr-FR made it visible.
 
+## 2026-12-26 — Crawler attribute harvest: first catch is InteractableModal's raw title="Close"
+
+The crawler only harvested visible text nodes, so strings that never render as
+text — tooltips, sr-only labels, search boxes — were invisible to it (the
+MoveRange class). The harvest now also walks `title`, `aria-label`, and
+`placeholder` on visible elements through the same whitelist / `KEY_RE` /
+catalog-value pipeline, and candidates carry a `via` field (`text`/`attr`) for
+triage.
+
+First run under pl-PL: one attr-only candidate, `Close`, on 45 of 46 routes —
+`InteractableModal`'s close button carried a raw `title="Close"` (the
+Scratchpad uses the modal and sits open on every page). The `Close` key
+already exists in all five catalogs, so the fix is a one-line `t()` wiring;
+the re-crawl confirms the candidate gone (22 → 21). The remaining 21 are the
+pre-existing triage queue: security demo content and tab labels (5,
+text+attr), backend-provided strings (collector input-type names on the node
+page), and a few real leads ("Default index set" on /streams/new, "Sources"
+on a dashboard). Attribute literals that match no en-US catalog value stay
+invisible by design (the `byValue` gate keeps timestamps/ids out) — source
+detection plus recon cover that class; the QA README documents the boundary.
+
 ## 2026-12-26 — MoveRange tooltip leak: the ternary-literal blind spot, fixed
 
 The recon flagged the last known instance of the detector's documented blind

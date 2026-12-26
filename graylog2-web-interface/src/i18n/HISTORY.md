@@ -2231,3 +2231,16 @@ packets). The crawler itself gained an ancestor-visibility fix
 filter insufficient. `seconds`/`days` on index-set pages remain unresolved
 despite the existing `momentLocale` sync; raw marketing copy (teaser bullets)
 is a documented detector blind spot; the rest is backend-provided content.
+
+## threatintel label batch (2026-12-26)
+
+The threatintel audit queue closed: `AbuseChRansomAdapterFieldSet`'s
+`blocklistTypes` and `OTXAdapterFieldSet`'s `OTX_INDICATORS` are module-scope
+raw-label constants of the same class as `editableUserSegments`; both are now
+wrapped through `translate()` at the `Select` render sites. The nine keyless
+labels (plus the three blocklist labels) gained 12 keys in `integrations.json`
+across all five locales (en-GB re-derived), using the §2.5 glossary terms
+(Blockliste / lista blokowanych / liste de blocage); values are provisional in
+the review packets. `seconds`/`days` from the crawl were root-caused to
+`TimeUnitInput`'s raw uppercase unit tokens at three call sites (fix queued in
+`STATUS.md`), not to the moment locale, which is correctly plumbed.

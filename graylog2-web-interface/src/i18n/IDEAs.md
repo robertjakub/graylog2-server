@@ -362,7 +362,9 @@ Two leak classes escaped every gate in the i18n migration:
    through `t()`/`translate()` at the `SegmentedControl` usage. Audit queue of
    the same shape: threatintel adapter fieldsets (`AbuseChRansomAdapterFieldSet`
    `Domain/URL/IP blocklist`, `OTXAdapterFieldSet` `IP Auto-Detect` …) — check
-   their render sites before assuming they leak.
+   their render sites before assuming they leak. Audit done 2026-12-26: they were module-scope raw constants like the
+users case — wrapped at the render sites, 12 keys added (provisional in the
+review packets).
 2. **Raw marketing/copy strings that are not catalog values** (security teaser
    feature bullets in `TeaserPageLayout`, `UserActivity` page descriptions).
    The `dev/qa` crawler matches displayed text against en-US catalog values,
